@@ -1,0 +1,109 @@
+/* Futura Font Family - ABSOLUTE PATH VERSION for Server */
+/* Use this if relative paths don't work on your server */
+
+/* Light Weight (300) */
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaLight.TTF') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaLightOblique.TTF') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Book Weight (400) - NORMAL DEFAULT BODY TEXT */
+/* Using Light file mapped to 400 because Book file has wrong internal metadata */
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaLight.TTF') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaLightOblique.TTF') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Medium Weight (500) */
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaRegular.TTF') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaObliqueTTF.TTF') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaBold.TTF') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaBoldOblique.TTF') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaExtraBold.TTF') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaExtraBoldOblique.TTF') format('truetype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaHeavy.TTF') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('/Website/assets/fonts/FUTURA-VH/SFUFuturaHeavyOblique.TTF') format('truetype');
+    font-weight: 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* 
+NOTES:
+- Paths start with /Website/ (adjust if your root is different)
+- If your domain root is /public_html/, paths should be: /assets/fonts/...
+- Check your server folder structure to adjust accordingly
+*/

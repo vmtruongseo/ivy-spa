@@ -1,0 +1,270 @@
+﻿<!-- Services Listing Grid Component -->
+<section class="services-listing">
+    <!-- View Mode Toggle -->
+    <div class="listing-controls">
+        <div class="view-mode-toggle" role="group" aria-label="View Mode">
+            <button class="view-toggle-btn active" 
+                    data-view="grid" 
+                    aria-label="Grid View"
+                    title="Grid View">
+                <span class="material-icons">grid_view</span>
+            </button>
+            <button class="view-toggle-btn" 
+                    data-view="list" 
+                    aria-label="List View"
+                    title="List View">
+                <span class="material-icons">view_list</span>
+            </button>
+            <button class="view-toggle-btn" 
+                    data-view="card" 
+                    aria-label="Card View"
+                    title="Card View">
+                <span class="material-icons">view_module</span>
+            </button>
+        </div>
+        
+        <div class="listing-sort">
+            <select id="sortServices" class="sort-select">
+                <option value="default" data-i18n="services.sort.default">Default Order</option>
+                <option value="name-asc" data-i18n="services.sort.nameAsc">Name A-Z</option>
+                <option value="name-desc" data-i18n="services.sort.nameDesc">Name Z-A</option>
+                <option value="price-asc" data-i18n="services.sort.priceAsc">Price Low-High</option>
+                <option value="price-desc" data-i18n="services.sort.priceDesc">Price High-Low</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Services Grid -->
+    <div id="servicesListingGrid" class="services-grid view-grid">
+        <!-- Services will be rendered here -->
+    </div>
+    
+    <!-- Loading State -->
+    <div id="listingLoader" class="listing-loader">
+        <div class="loader-spinner"></div>
+        <p data-i18n="services.loading">Loading services...</p>
+    </div>
+    
+    <!-- Empty State -->
+    <div id="listingEmpty" class="listing-empty" style="display: none;">
+        <span class="material-icons">spa</span>
+        <p data-i18n="services.noResults">No services found</p>
+    </div>
+</section>
+
+<style>
+/* Listing Controls */
+.listing-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* View Mode Toggle */
+.view-mode-toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(10, 186, 181, 0.05);
+    border-radius: 8px;
+}
+
+.view-toggle-btn {
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: rgba(43, 44, 40, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.view-toggle-btn .material-icons {
+    font-size: 22px;
+}
+
+.view-toggle-btn:hover {
+    background: white;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.view-toggle-btn.active {
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+}
+
+/* Sort Dropdown */
+.listing-sort {
+    position: relative;
+}
+
+.sort-select {
+    padding: 12px 40px 12px 16px;
+    background: white;
+    border: 2px solid rgba(10, 186, 181, 0.2);
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivy-ink, #2B2C28);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%230ABAB5' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 24px;
+    transition: border-color 0.3s ease;
+}
+
+.sort-select:hover,
+.sort-select:focus {
+    border-color: var(--ivy-primary, #0ABAB5);
+    outline: none;
+}
+
+/* Services Grid - Shared Base */
+.services-grid {
+    display: grid;
+    gap: 24px;
+}
+
+/* Grid View - 3 columns */
+.services-grid.view-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* List View - 1 column */
+.services-grid.view-list {
+    grid-template-columns: 1fr;
+}
+
+/* Card View - 3 columns glassmorphism */
+.services-grid.view-card {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Loading State */
+.listing-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    gap: 20px;
+}
+
+.loader-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(10, 186, 181, 0.1);
+    border-top-color: var(--ivy-primary, #0ABAB5);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.listing-loader p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    color: rgba(43, 44, 40, 0.6);
+    margin: 0;
+}
+
+/* Empty State */
+.listing-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    gap: 16px;
+}
+
+.listing-empty .material-icons {
+    font-size: 64px;
+    color: rgba(10, 186, 181, 0.3);
+}
+
+.listing-empty p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    color: rgba(43, 44, 40, 0.5);
+    margin: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .services-grid.view-grid,
+    .services-grid.view-card {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .listing-controls {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+    }
+    
+    .view-mode-toggle {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .services-grid.view-grid,
+    .services-grid.view-card,
+    .services-grid.view-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .listing-controls {
+        padding: 16px;
+    }
+    
+    .sort-select {
+        width: 100%;
+    }
+}
+
+/* Dark Theme */
+[data-theme="dark"] .listing-controls {
+    background: rgba(232, 230, 227, 0.05);
+}
+
+[data-theme="dark"] .view-mode-toggle {
+    background: rgba(16, 200, 194, 0.1);
+}
+
+[data-theme="dark"] .view-toggle-btn:hover {
+    background: rgba(232, 230, 227, 0.1);
+    color: var(--ivy-primary, #10C8C2);
+}
+
+[data-theme="dark"] .view-toggle-btn.active {
+    background: var(--ivy-primary, #10C8C2);
+    color: #1a1a1a;
+}
+
+[data-theme="dark"] .sort-select {
+    background: rgba(232, 230, 227, 0.05);
+    border-color: rgba(16, 200, 194, 0.2);
+    color: var(--ivy-bone, #E8E6E3);
+}
+
+[data-theme="dark"] .listing-loader p,
+[data-theme="dark"] .listing-empty p {
+    color: rgba(232, 230, 227, 0.6);
+}
+</style>
+
+<script type="module" src="assets/js/dist/pages/services-listing.js"></script>

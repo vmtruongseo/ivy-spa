@@ -1,0 +1,437 @@
+﻿<!-- About IVY Introduction Section -->
+<section class="about-intro">
+    <div class="about-intro-container">
+        <div class="about-intro-content">
+            <span class="section-label">Về Chúng Tôi</span>
+            <h1 class="page-title">
+                IVY Beauty & Spa
+                <span class="title-highlight">Điểm Đến Thẩm Mỹ Y Khoa Hàng Đầu</span>
+            </h1>
+            
+            <div class="intro-description">
+                <p class="lead-text">
+                    Tại IVY Beauty & Spa, chúng tôi kết hợp tinh hoa dưỡng da phương Đông với công nghệ 
+                    điều trị tiên tiến nhất từ Bắc Mỹ, nhằm mang đến làn da khỏe đẹp với hiệu quả rõ rệt và bền vững.
+                </p>
+                
+                <p>
+                    Mỗi liệu trình tại IVY là sự kết tinh giữa <strong>chuyên môn vững vàng</strong>, 
+                    <strong>sự tận tâm</strong> và <strong>tinh thần tử tế</strong> - những giá trị mà 
+                    chúng tôi gìn giữ trong từng bước chăm sóc làn da của khách hàng.
+                </p>
+            </div>
+
+            <div class="intro-pillars">
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <span class="material-icons">psychology</span>
+                    </div>
+                    <h3>Chuyên Môn Vững Vàng</h3>
+                    <p>Đội ngũ chuyên viên được đào tạo bài bản, chuẩn y khoa</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <span class="material-icons">favorite</span>
+                    </div>
+                    <h3>Sự Tận Tâm</h3>
+                    <p>Chăm sóc từng khách hàng như người thân trong gia đình</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <span class="material-icons">volunteer_activism</span>
+                    </div>
+                    <h3>Tinh Thần Tử Tế</h3>
+                    <p>Lắng nghe, thấu hiểu và đồng hành cùng hành trình làm đẹp</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="intro-visual">
+            <div class="visual-card">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=800&fit=crop&q=80" 
+                     alt="IVY Beauty & Spa Facility" 
+                     loading="lazy">
+                <div class="visual-badge">
+                    <span class="badge-number">8+</span>
+                    <span class="badge-text">Năm Kinh Nghiệm</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quote Section - Full Width Breathing Space -->
+    <div class="quote-container">
+        <p class="highlight-quote">
+            "Với sự tin yêu của hàng ngàn khách hàng, IVY không chỉ là một medispa - 
+            mà còn là nơi bạn tìm thấy sự an tâm, tái sinh và vẻ đẹp hoàn toàn tự tin 
+            từ chính làn da của mình."
+        </p>
+    </div>
+</section>
+
+<style>
+/* About Intro Section */
+.about-intro {
+    padding: 80px 0 0 0; /* Remove bottom padding - quote section handles it */
+    background: var(--ivy-body-bg, #FFFAFB);
+}
+
+[data-theme="dark"] .about-intro {
+    background: var(--ivy-body-dark, #1a1d1d);
+}
+
+.about-intro-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+}
+
+/* Quote Container - Full Width Section */
+.quote-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 64px 40px 80px 40px;
+}
+
+/* Content */
+.about-intro-content .section-label {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--ivy-primary, #0ABAB5);
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    font-family: 'Playfair', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 32px;
+}
+
+[data-theme="dark"] .page-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.title-highlight {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    font-size: 28px;
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+}
+
+.intro-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(43, 44, 40, 0.85);
+    margin-bottom: 48px;
+}
+
+[data-theme="dark"] .intro-description {
+    color: rgba(232, 230, 227, 0.85);
+}
+
+.intro-description p {
+    margin-bottom: 20px;
+}
+
+.intro-description .lead-text {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ivy-ink, #2B2C28);
+    line-height: 1.7;
+}
+
+[data-theme="dark"] .intro-description .lead-text {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.intro-description strong {
+    color: var(--ivy-gold, #BF9850);
+    font-weight: 600;
+}
+
+.highlight-quote {
+    position: relative;
+    font-family: 'Playfair', serif;
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0; /* No margin - container handles spacing */
+    padding: 48px 64px;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.08) 0%, 
+        rgba(10, 186, 181, 0.03) 100%);
+    border-radius: 20px;
+    border: 2px solid rgba(10, 186, 181, 0.15);
+    overflow: hidden;
+    line-height: 1.8;
+    text-align: center;
+    width: 100%; /* Full width for visual break */
+    max-width: 100%;
+}
+
+/* Quote icon background - decorative */
+.highlight-quote::before {
+    content: '"';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair', serif;
+    font-size: 200px;
+    font-weight: 700;
+    color: rgba(10, 186, 181, 0.05);
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Quote icon - closing - hide on full width design */
+.highlight-quote::after {
+    content: '';
+    display: none;
+}
+
+[data-theme="dark"] .highlight-quote {
+    color: var(--ivy-ink, #e8e6e3);
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.12) 0%, 
+        rgba(10, 186, 181, 0.05) 100%);
+    border-color: rgba(10, 186, 181, 0.2);
+}
+
+[data-theme="dark"] .highlight-quote::before,
+[data-theme="dark"] .highlight-quote::after {
+    color: rgba(10, 186, 181, 0.08);
+}
+
+/* Pillars */
+.intro-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.pillar-card {
+    text-align: center;
+    padding: 32px 20px;
+    background: white;
+    border: 2px solid rgba(191, 152, 80, 0.15);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .pillar-card {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(191, 152, 80, 0.2);
+}
+
+.pillar-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--ivy-gold, #BF9850);
+    box-shadow: 0 12px 32px rgba(191, 152, 80, 0.2);
+}
+
+.pillar-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, 
+        rgba(191, 152, 80, 0.12) 0%, 
+        rgba(191, 152, 80, 0.08) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pillar-icon .material-icons {
+    font-size: 36px;
+    color: var(--ivy-gold, #BF9850);
+}
+
+.pillar-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 12px;
+}
+
+[data-theme="dark"] .pillar-card h3 {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.pillar-card p {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.7);
+    line-height: 1.6;
+    margin: 0;
+}
+
+[data-theme="dark"] .pillar-card p {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Visual */
+.intro-visual {
+    position: relative;
+}
+
+.visual-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.visual-card img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    display: block;
+}
+
+.visual-badge {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    background: white;
+    padding: 24px 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+[data-theme="dark"] .visual-badge {
+    background: rgba(43, 44, 40, 0.95);
+}
+
+.badge-number {
+    display: block;
+    font-family: 'Playfair', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ivy-gold, #BF9850);
+    line-height: 1;
+}
+
+.badge-text {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(43, 44, 40, 0.7);
+    margin-top: 8px;
+}
+
+[data-theme="dark"] .badge-text {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .about-intro-container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    
+    .quote-container {
+        padding: 48px 32px 64px 32px;
+    }
+
+    .intro-visual {
+        order: -1;
+    }
+
+    .page-title {
+        font-size: 44px;
+    }
+
+    .title-highlight {
+        font-size: 24px;
+    }
+
+    .intro-pillars {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-intro {
+        padding: 60px 0 0 0;
+    }
+
+    .about-intro-container {
+        padding: 0 24px;
+    }
+    
+    .quote-container {
+        padding: 40px 20px 60px 20px;
+    }
+
+    .page-title {
+        font-size: 36px;
+    }
+
+    .title-highlight {
+        font-size: 20px;
+    }
+
+    .intro-description {
+        font-size: 16px;
+    }
+
+    .intro-description .lead-text {
+        font-size: 18px;
+    }
+
+    .highlight-quote {
+        font-size: 17px;
+        padding: 36px 24px;
+        margin: 32px 0;
+    }
+
+    .highlight-quote::before {
+        font-size: 140px;
+        top: -20px;
+    }
+
+    .visual-card img {
+        height: 400px;
+    }
+
+    .visual-badge {
+        bottom: 20px;
+        right: 20px;
+        padding: 16px 24px;
+    }
+
+    .badge-number {
+        font-size: 36px;
+    }
+}
+</style>

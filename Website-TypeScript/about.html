@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Về IVY Beauty & Spa - Câu chuyện thương hiệu, đội ngũ chuyên gia, cơ sở vật chất và giải thưởng của thẩm mỹ viện chuẩn y khoa hàng đầu Việt Nam.">
+    <title>Về IVY Beauty & Spa - Câu Chuyện Thương Hiệu</title>
+    
+    <link rel="icon" type="image/png" href="assets/images/logo-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FUTURA Font -->
+    <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+    
+    <!-- Material Icons -->
+    <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13-fix">
+    
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+    <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+    <link rel="stylesheet" href="assets/css/layout-fix.css">
+    
+    <!-- Tailwind CSS CDN with IVY Custom Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spa-primary': '#0ABAB5',
+                        'spa-gold': '#BF9850',
+                        'spa-highlight': '#EBFBFA',
+                        'spa-accent': '#2B2C28',
+                        'spa-ink': '#2B2C28',
+                        'spa-body': '#FFFAFB'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'futura': ['Futura', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Prevent icon selection */
+        .material-icons, svg, [class*="icon"] {
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+        }
+        
+        button .material-icons, 
+        a .material-icons {
+            pointer-events: auto;
+        }
+    </style>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Futura', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ivy-body, #FFFAFB);
+            color: var(--ivy-ink, #2B2C28);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        [data-theme="dark"] body {
+            background: var(--ivy-body, #1a1d1d);
+            color: var(--ivy-ink, #e8e6e3);
+        }
+        
+        .page-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        @media (max-width: 768px) {
+            .page-container {
+                padding: 0 16px;
+            }
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .section-label {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(10, 186, 181, 0.1);
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ivy-primary, #0ABAB5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        
+        [data-theme="dark"] .section-label {
+            background: rgba(16, 200, 194, 0.1);
+        }
+        
+        /* Section title, description, label utilities now in ivy-utilities.css */
+        
+        /* Loading screen styles now in components/loading-screen.html */
+        /* Skip-to-content styles now in components/skip-to-content.html */
+        
+        main {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="skipToContent"></div>
+    
+    <div id="loadingScreen"></div>
+    
+    <div id="globalHeader"></div>
+    <div id="globalSearchPanel"></div>
+
+    <!-- Breadcrumb -->
+    <div id="breadcrumb"></div>
+    
+    
+    
+    <main id="main-content">
+        <!-- 1. Ưu đãi mới nhất / Công nghệ mới -->
+        <div id="promoAnnouncement"></div>
+        
+        <!-- 2. Thương hiệu IVY Beauty and Spa -->
+        <div id="aboutIntro"></div>
+        <div id="brandStory"></div>
+        
+        <!-- 3. Founder / Chuyên gia -->
+        <div id="expertTeam"></div>
+        
+        <!-- 4. Cơ sở vật chất -->
+        <div id="facilities"></div>
+        
+        <!-- 5. Giải thưởng – Danh hiệu -->
+        <div id="awardsShowcase"></div>
+        
+        <!-- 6. Form liên hệ / Hotline IVY -->
+        <div id="contactSection"></div>
+        <div id="hotlineCta"></div>
+    </main>
+    
+    <div id="footer"></div>
+    <div id="quickContactDock"></div>
+    <div id="cartSidebar"></div>
+    <div id="bookingModal"></div>
+    
+    <script>
+        (function() {
+            'use strict';
+            
+            const components = [
+                { id: 'loadingScreen', path: 'components/loading-screen.html' },
+                { id: 'skipToContent', path: 'components/skip-to-content.html' },
+                { id: 'globalHeader', path: 'components/global-header-center.html' },
+                { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+                { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+                { id: 'promoAnnouncement', path: 'components/about/promo-announcement.html' },
+                { id: 'aboutIntro', path: 'components/about/about-intro.html' },
+                { id: 'brandStory', path: 'components/about/brand-story.html' },
+                { id: 'expertTeam', path: 'components/about/expert-team.html' },
+                { id: 'facilities', path: 'components/about/facilities.html' },
+                { id: 'awardsShowcase', path: 'components/about/awards-showcase-simple.html' },
+                { id: 'contactSection', path: 'components/about/contact-section.html' },
+                { id: 'hotlineCta', path: 'components/about/hotline-cta.html' },
+                { id: 'footer', path: 'components/footer.html' },
+                { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+                { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
+                { id: 'bookingModal', path: 'components/booking-modal.html' },
+                { id: 'goToTop', path: 'components/go-to-top.html' }
+            ];
+            
+            const scripts = [
+                'assets/js/dist/utils/lazy-load.js',
+                'assets/js/dist/utils/i18n.js',
+                'assets/js/dist/pages/global-header.js',
+                'assets/js/dist/components/global-search.js',
+                'assets/js/dist/utils/global-hotkeys.js?v=2025-11-18',
+                'assets/js/dist/components/quick-contact-dock.js',
+                'assets/js/dist/components/cart-sidebar.js?v=2025-11-20',
+                'assets/js/dist/components/booking-modal.js'
+            ];
+            
+            async function loadComponent(component) {
+                try {
+                    const response = await fetch(component.path);
+                    if (!response.ok) throw new Error(`Failed to load ${component.path}`);
+                    const html = await response.text();
+                    const container = document.getElementById(component.id);
+                    if (container) {
+                        container.innerHTML = html;
+                        
+                        // Execute inline scripts in loaded component
+                        const scripts = container.querySelectorAll('script');
+                        scripts.forEach(oldScript => {
+                            const newScript = document.createElement('script');
+                            // Add type="module" for ES6 modules (TypeScript compiled files)
+                            if (oldScript.type) {
+                                newScript.type = oldScript.type;
+                            } else if (oldScript.src && oldScript.src.includes('/dist/')) {
+                                newScript.type = 'module';
+                            }
+                            if (oldScript.src) {
+                                newScript.src = oldScript.src;
+                            } else {
+                                newScript.textContent = oldScript.textContent;
+                            }
+                            oldScript.parentNode.replaceChild(newScript, oldScript);
+                        });
+                    }
+                } catch (error) {
+                    console.error(`Error loading component ${component.id}:`, error);
+                }
+            }
+            
+            async function loadAllComponents() {
+                await Promise.all(components.map(loadComponent));
+            }
+            
+            function loadScripts() {
+                return new Promise((resolve) => {
+                    let loadedCount = 0;
+                    scripts.forEach(src => {
+                        const script = document.createElement('script');
+                        // Add type="module" for ES6 modules (TypeScript compiled files)
+                        if (src.includes('/dist/')) {
+                            script.type = 'module';
+                        }
+                        script.src = src;
+                        script.async = false;
+                        script.onload = () => {
+                            loadedCount++;
+                            if (loadedCount === scripts.length) resolve();
+                        };
+                        script.onerror = () => {
+                            loadedCount++;
+                            if (loadedCount === scripts.length) resolve();
+                        };
+                        document.body.appendChild(script);
+                    });
+                });
+            }
+            
+            function hideLoadingScreen() {
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                    setTimeout(() => loadingScreen.remove(), 500);
+                }
+            }
+            
+            
+            // Helper: Wait for i18n to initialize
+            async function waitForI18n(maxWait = 2000) {
+                const startTime = Date.now();
+                while (!window.i18n || typeof window.i18n.t !== 'function' || !window.i18n.isReady()) {
+                    if (Date.now() - startTime > maxWait) {
+                        console.warn(`i18n not ready after ${maxWait}ms, proceeding anyway`);
+                        break;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, 50));
+                }
+            }
+            
+            
+            async function initPage() {
+                await loadAllComponents();
+                await loadScripts();
+                
+                // Initialize breadcrumb after components loaded
+                try {
+                    const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
+                    const breadcrumb = new BreadcrumbRenderer({
+                        containerId: 'breadcrumb',
+                        items: [
+                            { label: 'nav.home', href: 'home.html', icon: 'home' },
+                            { label: 'nav.about' }
+                        ]
+                    });
+                    breadcrumb.render();
+                    
+                    // Re-render when i18n ready or language changes
+                    window.addEventListener('i18nReady', () => breadcrumb.render());
+                    window.addEventListener('languagechange', () => breadcrumb.render());
+                } catch (error) {
+                    console.error('Error initializing breadcrumb:', error);
+                }
+                
+                // Re-initialize global search (CRITICAL: must be called after globalSearchPanel component loaded)
+                if (typeof window.reinitGlobalSearch === 'function') {
+                    console.log('[About] Reinitializing global search...');
+                    const searchInitialized = window.reinitGlobalSearch();
+                    if (searchInitialized) {
+                        console.log('[About] ✅ Global search initialized');
+                    } else {
+                        console.error('[About] ❌ Global search failed to initialize');
+                    }
+                }
+                
+                // Re-initialize components after scripts loaded
+                if (typeof initBookingModal === 'function') {
+                    initBookingModal();
+                }
+                
+                if (typeof initIvySearch === 'function') {
+                    initIvySearch();
+                }
+                
+                // Quick contact dock auto-initializes via script
+                
+                setTimeout(hideLoadingScreen, 300);
+            }
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPage);
+            } else {
+                initPage();
+            }
+            
+            // Theme toggle
+            const savedTheme = localStorage.getItem('ivy-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            document.addEventListener('theme-toggle', function(e) {
+                const newTheme = e.detail.theme;
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('ivy-theme', newTheme);
+            });
+        })();
+    </script>
+    <div id="goToTop"></div>
+</body>
+</html>

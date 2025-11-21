@@ -1,0 +1,683 @@
+/**
+ * IVY BEAUTY SPA - Mobile & Tablet Optimization
+ * iOS-optimized, Detail-oriented, Pixel-perfect responsive design
+ * Target: Premium mobile UX for luxury spa customers
+ */
+
+/* ========================================
+   1. iOS SAFE AREA & VIEWPORT FIX
+   ======================================== */
+
+:root {
+  /* iOS Safe Areas */
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+  --safe-left: env(safe-area-inset-left);
+  --safe-right: env(safe-area-inset-right);
+  
+  /* Mobile-optimized spacing */
+  --mobile-padding: 20px;
+  --tablet-padding: 32px;
+  --mobile-section-gap: 48px;
+  --tablet-section-gap: 64px;
+}
+
+/* Prevent text size adjustment on iOS */
+body {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* iOS smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* iOS tap highlight removal */
+* {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-touch-callout: none;
+}
+
+/* Safe area padding for notch devices */
+.ios-safe-top {
+  padding-top: calc(var(--safe-top) + 12px);
+}
+
+.ios-safe-bottom {
+  padding-bottom: calc(var(--safe-bottom) + 12px);
+}
+
+/* ========================================
+   2. MOBILE TOUCH INTERACTIONS
+   ======================================== */
+
+/* Larger touch targets (min 44x44px per Apple HIG) */
+@media (max-width: 768px) {
+  button,
+  .btn,
+  a.button-style,
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 24px;
+  }
+  
+  /* Mobile-friendly links */
+  a:not(.btn) {
+    padding: 8px 4px;
+    margin: -8px -4px;
+  }
+  
+  /* Enlarged form controls */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  textarea,
+  select {
+    min-height: 44px;
+    font-size: 16px; /* Prevent iOS zoom on focus */
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+  
+  /* Prevent iOS zoom on focus */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    font-size: 16px;
+  }
+}
+
+/* Active state feedback */
+.btn:active,
+button:active,
+.card:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* ========================================
+   3. MOBILE ANIMATIONS & MICRO-INTERACTIONS
+   ======================================== */
+
+/* Smooth entrance animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton-loader {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0px,
+    #f8f8f8 50px,
+    #f0f0f0 100px
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Floating CTA button */
+@media (max-width: 768px) {
+  .floating-cta {
+    position: fixed;
+    bottom: calc(var(--safe-bottom) + 16px);
+    left: var(--mobile-padding);
+    right: var(--mobile-padding);
+    z-index: 100;
+    
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+    border: none;
+    border-radius: 16px;
+    padding: 16px 24px;
+    
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    
+    box-shadow: 
+      0 8px 32px rgba(10, 186, 181, 0.3),
+      0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    animation: floatPulse 3s ease-in-out infinite;
+  }
+  
+  @keyframes floatPulse {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-4px) scale(1.02);
+    }
+  }
+  
+  .floating-cta:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ========================================
+   4. MOBILE HERO SECTIONS
+   ======================================== */
+
+@media (max-width: 768px) {
+  .hero-section,
+  .contact-hero,
+  .blog-hero,
+  .promotions-hero {
+    min-height: 60vh;
+    padding: calc(var(--safe-top) + 80px) var(--mobile-padding) 48px;
+  }
+  
+  .hero-title {
+    font-size: 32px !important;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  
+  .hero-description {
+    font-size: 16px !important;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  
+  .hero-cta,
+  .hero-actions {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  
+  .hero-cta .btn,
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ========================================
+   5. MOBILE CARDS & GRIDS
+   ======================================== */
+
+@media (max-width: 768px) {
+  /* Single column layout */
+  .blog-grid,
+  .service-grid,
+  .promo-grid,
+  .video-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+  }
+  
+  /* Optimized card design */
+  .blog-card,
+  .service-card,
+  .promo-card,
+  .video-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .blog-card:active,
+  .service-card:active,
+  .promo-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Card images */
+  .card-image {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+  }
+  
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .card:active .card-image img {
+    transform: scale(1.05);
+  }
+  
+  /* Card content spacing */
+  .card-content {
+    padding: 20px;
+  }
+  
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  
+  .card-meta {
+    font-size: 13px;
+    color: var(--ivy-text-secondary, rgba(43, 44, 40, 0.7));
+    margin-bottom: 12px;
+  }
+}
+
+/* ========================================
+   6. MOBILE NAVIGATION
+   ======================================== */
+
+@media (max-width: 768px) {
+  /* Mobile header */
+  .global-header {
+    padding: calc(var(--safe-top) + 12px) var(--mobile-padding) 12px;
+    background: rgba(255, 250, 251, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  /* Hamburger menu */
+  .mobile-menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+  
+  .hamburger-icon {
+    position: relative;
+    width: 24px;
+    height: 2px;
+    background: var(--ivy-ink, #2B2C28);
+    transition: all 0.3s ease;
+  }
+  
+  .hamburger-icon::before,
+  .hamburger-icon::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: var(--ivy-ink, #2B2C28);
+    transition: all 0.3s ease;
+  }
+  
+  .hamburger-icon::before {
+    top: -8px;
+  }
+  
+  .hamburger-icon::after {
+    bottom: -8px;
+  }
+  
+  /* Animated hamburger to X */
+  .mobile-menu-toggle.active .hamburger-icon {
+    background: transparent;
+  }
+  
+  .mobile-menu-toggle.active .hamburger-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+  
+  .mobile-menu-toggle.active .hamburger-icon::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+  }
+  
+  /* Slide-out menu */
+  .mobile-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 85%;
+    max-width: 320px;
+    height: 100vh;
+    background: white;
+    padding: calc(var(--safe-top) + 80px) 24px var(--safe-bottom);
+    overflow-y: auto;
+    z-index: 999;
+    
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.1);
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .mobile-nav.open {
+    right: 0;
+  }
+  
+  /* Menu overlay */
+  .mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(43, 44, 40, 0.5);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 998;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  
+  .mobile-nav-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ========================================
+   7. MOBILE FORMS
+   ======================================== */
+
+@media (max-width: 768px) {
+  .contact-form,
+  .booking-form,
+  .newsletter-form {
+    padding: 24px;
+    background: white;
+    border-radius: 16px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 8px;
+  }
+  
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Futura', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--ivy-primary, #0ABAB5);
+    box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+  }
+  
+  .form-submit {
+    width: 100%;
+    min-height: 48px;
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.25);
+    transition: all 0.3s ease;
+  }
+  
+  .form-submit:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(10, 186, 181, 0.3);
+  }
+}
+
+/* ========================================
+   8. TABLET OPTIMIZATIONS (768px - 1024px)
+   ======================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --container-padding: var(--tablet-padding);
+    --section-gap: var(--tablet-section-gap);
+  }
+  
+  /* Two-column grids */
+  .blog-grid,
+  .service-grid,
+  .promo-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 32px;
+  }
+  
+  /* Optimized hero */
+  .hero-section {
+    min-height: 70vh;
+    padding: 120px var(--tablet-padding) 80px;
+  }
+  
+  .hero-title {
+    font-size: 48px !important;
+  }
+  
+  .hero-description {
+    font-size: 18px !important;
+  }
+  
+  /* Tablet cards */
+  .card {
+    border-radius: 20px;
+  }
+  
+  .card-content {
+    padding: 24px;
+  }
+}
+
+/* ========================================
+   9. MOBILE SCROLL INDICATORS
+   ======================================== */
+
+@media (max-width: 768px) {
+  /* Horizontal scroll snap */
+  .scroll-snap-container {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+  
+  .scroll-snap-container::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+      /* Apply padding to the top and bottom of the track */
+  padding-top: 10px; /* Adjust as needed for top margin */
+  padding-bottom: 10px; /* Adjust as needed for bottom margin */
+
+  }
+  
+  .scroll-snap-item {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  
+  /* Scroll indicator dots */
+  .scroll-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 0;
+  }
+  
+  .scroll-indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d1d5db;
+    transition: all 0.3s ease;
+  }
+  
+  .scroll-indicator-dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: var(--ivy-primary, #0ABAB5);
+  }
+}
+
+/* ========================================
+   10. PERFORMANCE & LOADING STATES
+   ======================================== */
+
+/* Lazy load images fade in */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+img[loading="lazy"].loaded {
+  opacity: 1;
+}
+
+/* Skeleton screens */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f3f4f6 0px,
+    #e5e7eb 40px,
+    #f3f4f6 80px
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Loading spinner */
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f4f6;
+  border-top-color: var(--ivy-primary, #0ABAB5);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   11. ACCESSIBILITY ENHANCEMENTS
+   ======================================== */
+
+/* Focus visible for keyboard navigation */
+@media (max-width: 768px) {
+  *:focus-visible {
+    outline: 3px solid var(--ivy-primary, #0ABAB5);
+    outline-offset: 2px;
+  }
+  
+  /* Skip to main content */
+  .skip-to-main {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+    padding: 12px 24px;
+    z-index: 1000;
+    transition: top 0.3s ease;
+  }
+  
+  .skip-to-main:focus {
+    top: 0;
+  }
+}
+
+/* ========================================
+   12. DARK MODE SUPPORT
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mobile-bg: #1a1d1d;
+    --mobile-card-bg: #2b2e2e;
+    --mobile-text: #e8e6e3;
+  }
+  
+  @media (max-width: 768px) {
+    body {
+      background: var(--mobile-bg);
+      color: var(--mobile-text);
+    }
+    
+    .card {
+      background: var(--mobile-card-bg);
+    }
+    
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: var(--mobile-card-bg);
+      border-color: #404343;
+      color: var(--mobile-text);
+    }
+  }
+}

@@ -1,0 +1,343 @@
+﻿<!-- Services Hero Section -->
+<section class="services-hero section-padding">
+    <div class="hero-content-wrapper">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title" data-i18n-key="servicesPage.hero.title">
+                    Giải Pháp Làm Đẹp Toàn Diện
+                </h1>
+                <p class="hero-subtitle" data-i18n-key="servicesPage.hero.description">
+                    Kết hợp tinh hoa dưỡng da phương Đông với công nghệ y khoa tiên tiến từ Bắc Mỹ, 
+                    IVY Beauty & Spa mang đến làn da khỏe đẹp với hiệu quả rõ rệt và bền vững.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">28+</div>
+                        <div class="stat-label" data-i18n-key="servicesPage.hero.stats.services">Dịch Vụ</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label" data-i18n-key="servicesPage.hero.stats.categories">Danh Mục</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">20K+</div>
+                        <div class="stat-label" data-i18n-key="servicesPage.hero.stats.clients">Khách Hàng</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn-primary" data-booking-modal-open>
+                        <span class="material-icons">event</span>
+                        <span data-i18n-key="servicesPage.hero.bookNow">Đặt Lịch Ngay</span>
+                    </button>
+                    <a href="#service-categories" class="btn-secondary smooth-scroll">
+                        <span class="material-icons">expand_more</span>
+                        <span data-i18n-key="servicesPage.hero.viewServices">Xem Dịch Vụ</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=600&q=80&fit=crop" alt="IVY Beauty Services" loading="lazy">
+                <div class="hero-badge">
+                    <span class="material-icons">workspace_premium</span>
+                    <div>
+                        <div class="badge-title" data-i18n-key="servicesPage.hero.qualityBadge">Chất Lượng Đảm Bảo</div>
+                        <div class="badge-subtitle">ISO 9001:2015</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.services-hero {
+    padding-top: 140px;
+    padding-bottom: 80px;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.05) 0%, 
+        var(--ivy-body, #FFFAFB) 50%, 
+        rgba(191, 152, 80, 0.05) 100%);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.hero-content-wrapper {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+@media (min-width: 1400px) {
+    .hero-content-wrapper {
+        padding: 0 64px;
+    }
+}
+
+[data-theme="dark"] .services-hero {
+    background: linear-gradient(135deg, 
+        rgba(16, 200, 194, 0.05) 0%, 
+        var(--ivy-body, #1a1d1d) 50%, 
+        rgba(212, 175, 106, 0.05) 100%);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.hero-title {
+    font-family: 'Playfair', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 24px 0;
+}
+
+[data-theme="dark"] .hero-title {
+    color: #e8e6e3;
+}
+
+.hero-subtitle {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(43, 44, 40, 0.8);
+    margin: 0 0 32px 0;
+}
+
+[data-theme="dark"] .hero-subtitle {
+    color: rgba(232, 230, 227, 0.8);
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+    padding: 24px 0;
+    border-top: 2px solid rgba(43, 44, 40, 0.1);
+    border-bottom: 2px solid rgba(43, 44, 40, 0.1);
+}
+
+[data-theme="dark"] .hero-stats {
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-family: 'Playfair', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+}
+
+[data-theme="dark"] .stat-label {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+/* .btn-primary {
+    background: var(--ivy-ink, #2B2C28);
+    border: none;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: rgba(43, 44, 40, 0.85);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(43, 44, 40, 0.3);
+} */
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.btn-secondary:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.hero-image {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    height: 550px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-badge {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    right: 32px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .hero-badge {
+    background: rgba(43, 44, 40, 0.95);
+}
+
+.hero-badge .material-icons {
+    font-size: 40px;
+    color: var(--ivy-gold, #BF9850);
+}
+
+.badge-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .badge-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.badge-subtitle {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+}
+
+[data-theme="dark"] .badge-subtitle {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+@media (max-width: 768px) {
+    .services-hero {
+        padding: 60px 0;
+    }
+    
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .hero-title {
+        font-size: 36px;
+    }
+    
+    .hero-description {
+        font-size: 15px;
+    }
+    
+    .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+    
+    .stat-number {
+        font-size: 28px;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .hero-image {
+        height: 400px;
+    }
+}
+</style>
+
+<script>
+// Smooth scroll for "Xem Dịch Vụ" button
+(function() {
+    'use strict';
+    
+    function initSmoothScroll() {
+        const smoothScrollLinks = document.querySelectorAll('.services-hero .smooth-scroll');
+        
+        smoothScrollLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                
+                // Wait for component to load if target doesn't exist yet
+                function scrollToTarget() {
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        const headerHeight = 80; // Adjust based on your header height
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        // Target not loaded yet, wait 100ms and retry
+                        setTimeout(scrollToTarget, 100);
+                    }
+                }
+                
+                scrollToTarget();
+            });
+        });
+    }
+    
+    // Initialize after component loads
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSmoothScroll);
+    } else {
+        initSmoothScroll();
+    }
+})();
+</script>

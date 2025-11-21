@@ -1,0 +1,1080 @@
+﻿<!-- Service Search & Filter Component -->
+<section class="service-search-filter">
+    <div class="filter-container">
+        <!-- Combined Search + Filter Controls -->
+        <div class="filter-controls-combined">
+            <!-- Search Bar -->
+            <div class="search-bar-inline">
+                <label class="filter-label">
+                    <span class="material-icons">search</span>
+                    <span>Tìm Kiếm</span>
+                </label>
+                <div class="search-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="serviceSearchInput" 
+                        class="search-input" 
+                        placeholder="Tìm kiếm dịch vụ..."
+                        data-i18n="placeholder:serviceFilter.searchPlaceholder"
+                        aria-label="Tìm kiếm dịch vụ">
+                    <button class="clear-search" id="clearSearchBtn" style="display: none;">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="filter-group">
+                <label for="categoryFilter" class="filter-label">
+                    <span class="material-icons">category</span>
+                    <span data-i18n="common.category">Danh mục</span>
+                </label>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all" data-i18n="serviceFilter.allCategories">Tất cả danh mục</option>
+                    <!-- Populated by JavaScript -->
+                </select>
+            </div>
+            
+            <!-- Price Range Filter -->
+            <div class="filter-group">
+                <label for="priceRangeFilter" class="filter-label">
+                    <span class="material-icons">payments</span>
+                    <span data-i18n="common.price">Giá</span>
+                </label>
+                <select id="priceRangeFilter" class="filter-select">
+                    <option value="all" data-i18n="serviceFilter.allPrices">Tất cả mức giá</option>
+                    <option value="under-200" data-i18n="serviceFilter.under200">Dưới $200</option>
+                    <option value="200-500" data-i18n="serviceFilter.range200to500">$200 - $500</option>
+                    <option value="500-1000" data-i18n="serviceFilter.range500to1000">$500 - $1,000</option>
+                    <option value="over-1000" data-i18n="serviceFilter.over1000">Trên $1,000</option>
+                </select>
+            </div>
+            
+            <!-- Sort Options -->
+            <div class="filter-group">
+                <label for="sortBySelect" class="filter-label">
+                    <span class="material-icons">sort</span>
+                    <span data-i18n="serviceFilter.sortBy">Sắp xếp</span>
+                </label>
+                <select id="sortBySelect" class="filter-select">
+                    <option value="name" data-i18n="serviceFilter.sortName">Tên A-Z</option>
+                    <option value="price-low" data-i18n="serviceFilter.sortPriceLow">Giá thấp đến cao</option>
+                    <option value="price-high" data-i18n="serviceFilter.sortPriceHigh">Giá cao đến thấp</option>
+                    <option value="popular" data-i18n="serviceFilter.sortPopular">Phổ biến nhất</option>
+                </select>
+            </div>
+            
+            <!-- Reset Button -->
+            <button class="btn-reset-filters" id="resetFiltersBtn" onclick="window.serviceFilter.resetFilters()">
+                <span class="material-icons">restart_alt</span>
+                <span data-i18n="serviceFilter.resetFilters">Đặt lại</span>
+            </button>
+        </div>
+        
+        <!-- Results Count -->
+        <div class="results-summary">
+            <p id="resultCount" class="result-count" data-i18n="common.loading">Loading...</p>
+            
+            <!-- View Mode Toggle -->
+            <div class="view-mode-toggle">
+                <button class="view-mode-btn" data-view="grid" title="Grid View">
+                    <span class="material-icons">grid_view</span>
+                </button>
+                <button class="view-mode-btn" data-view="list" title="List View">
+                    <span class="material-icons">view_list</span>
+                </button>
+                <button class="view-mode-btn active" data-view="card" title="Card View">
+                    <span class="material-icons">view_carousel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Grid -->
+    <div class="filter-results-grid view-card" id="filterResults">
+        <!-- Populated by JavaScript -->
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p data-i18n="serviceFilter.loading">Đang tải dịch vụ...</p>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Service Search & Filter Styles */
+.service-search-filter {
+    padding: 60px 0;
+    background: linear-gradient(180deg, #FFFAFB 0%, #F8FFFE 100%);
+}
+
+.filter-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Combined Search + Filter Controls */
+.filter-controls-combined {
+    position: sticky;
+    top: 160px; /* Header 80px + Tabs Nav height (~72px + 8px padding) */
+    z-index: 85; /* Below tabs (90), above content */
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.3s ease, top 0.3s ease;
+}
+
+/* Reduce padding/margin when inside tabs */
+.services-tab-panel .filter-controls-combined {
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.filter-controls-combined.scrolled {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Inline Search Bar */
+.search-bar-inline {
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+}
+
+.search-bar-inline .search-input-wrapper {
+    position: relative;
+    width: 100%;
+    padding: inherit;
+}
+
+.search-bar-inline .search-input {
+    width: 100%;
+    padding: 10px 40px 10px 12px; /* Match filter select padding - no left icon padding */
+    border: 1px solid rgba(10, 186, 181, 0.2); /* Match filter select border */
+    border-radius: 8px;
+    font-family: var(--font-futura, 'Futura', sans-serif);
+    font-size: 14px;
+    color: var(--color-ink, #2B2C28);
+    background: white;
+    transition: all 0.3s ease;
+    height: 44px; /* Explicit height to match selects */
+}
+
+.search-bar-inline .search-input:focus {
+    outline: none;
+    border-color: var(--color-primary, #0ABAB5);
+    box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+}
+
+.search-bar-inline .clear-search {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: rgba(43, 44, 40, 0.5);
+    transition: color 0.2s ease;
+}
+
+.search-bar-inline .clear-search:hover {
+    color: var(--color-ink, #2B2C28);
+}
+
+.filter-group {
+    flex: 0 0 auto;
+    min-width: 180px;
+}
+
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink, #2B2C28);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-label .material-icons {
+    font-size: 18px;
+    color: var(--color-primary, #0ABAB5);
+}
+
+.filter-select {
+    width: 100%;
+    padding: 10px 36px 10px 12px;
+    border: 1px solid rgba(10, 186, 181, 0.2);
+    border-radius: 8px;
+    font-family: var(--font-futura, 'Futura', sans-serif);
+    font-size: 14px;
+    color: var(--color-ink, #2B2C28);
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%230ABAB5' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 24px;
+    height: 44px; /* Match search input height */
+}
+
+.filter-select:hover {
+    border-color: var(--color-primary, #0ABAB5);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--color-primary, #0ABAB5);
+    box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+}
+
+/* Active Filters Badge */
+.active-filters {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--color-primary, #0ABAB5);
+    color: white;
+    border-radius: 20px;
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.active-filters .material-icons {
+    font-size: 18px;
+}
+
+.active-filters .count {
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: var(--color-primary, #0ABAB5);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Reset Button */
+.btn-reset-filters {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid rgba(10, 186, 181, 0.3);
+    border-radius: 8px;
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-primary, #0ABAB5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-reset-filters:hover {
+    background: var(--color-primary, #0ABAB5);
+    color: white;
+    border-color: var(--color-primary, #0ABAB5);
+}
+
+.btn-reset-filters .material-icons {
+    font-size: 18px;
+}
+
+/* Results Summary */
+.results-summary {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Reduce spacing when inside tabs */
+.services-tab-panel .results-summary {
+    margin-bottom: 16px;
+}
+
+.result-count {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(43, 44, 40, 0.7);
+    margin: 0;
+}
+
+/* View Mode Toggle */
+.view-mode-toggle {
+    display: flex;
+    gap: 8px;
+    background: white;
+    padding: 4px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.view-mode-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    color: rgba(43, 44, 40, 0.5);
+    transition: all 0.2s ease;
+}
+
+.view-mode-btn:hover {
+    background: rgba(10, 186, 181, 0.08);
+    color: var(--color-primary, #0ABAB5);
+}
+
+.view-mode-btn.active {
+    background: var(--color-primary, #0ABAB5);
+    color: white;
+}
+
+.view-mode-btn .material-icons {
+    font-size: 22px;
+}
+
+/* Results Grid - Default Grid View */
+.filter-results-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    gap: 24px;
+    transition: all 0.3s ease;
+}
+
+/* Grid View (Default) - 3 columns desktop, 2 tablet, 1 mobile */
+.filter-results-grid.view-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .service-search-filter {
+    background: rgba(26, 29, 29, 0.5);
+}
+
+[data-theme="dark"] .filter-controls-combined {
+    background: rgba(26, 29, 29, 0.7);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+[data-theme="dark"] .filter-label {
+    color: rgba(232, 230, 227, 0.9);
+}
+
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .filter-select {
+    background: rgba(26, 29, 29, 0.8);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: var(--text-primary-dark, #e8e6e3);
+}
+
+[data-theme="dark"] .search-input:focus,
+[data-theme="dark"] .filter-select:focus {
+    border-color: var(--primary-color);
+    background: rgba(26, 29, 29, 0.9);
+}
+
+[data-theme="dark"] .btn-reset-filters {
+    background: rgba(10, 186, 181, 0.15);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+[data-theme="dark"] .result-count {
+    color: rgba(232, 230, 227, 0.8);
+}
+
+[data-theme="dark"] .view-mode-btn {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+    color: rgba(232, 230, 227, 0.7);
+}
+
+[data-theme="dark"] .view-mode-btn.active {
+    background: var(--primary-color);
+    color: #2B2C28;
+}
+
+@media (max-width: 1024px) {
+    .filter-results-grid.view-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .filter-results-grid.view-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/* List View */
+.filter-results-grid.view-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+/* Card View - 3 columns desktop, 2 tablet, 1 mobile */
+.filter-results-grid.view-card {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .filter-results-grid.view-card {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .filter-results-grid.view-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/* Service Filter Card - Grid View (Default) */
+.service-filter-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.view-grid .service-filter-card,
+.view-card .service-filter-card {
+    flex-direction: column;
+}
+
+/* Card View - Needs relative positioning for absolute overlay */
+.view-card .service-filter-card {
+    position: relative;
+}
+
+.view-list .service-filter-card {
+    flex-direction: row;
+    max-height: 200px;
+}
+
+.service-filter-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.15);
+}
+
+/* Card Image Wrapper */
+.service-card-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.view-grid .service-card-image {
+    height: 200px;
+}
+
+.view-list .service-card-image {
+    width: 240px;
+    height: 200px;
+}
+
+.view-card .service-card-image {
+    height: 420px;
+}
+
+.service-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.service-filter-card:hover .service-card-image img {
+    transform: scale(1.05);
+}
+
+.view-card .service-filter-card:hover .service-card-image img {
+    transform: scale(1.08);
+    filter: blur(4px) brightness(0.85);
+}
+
+.badge-bestseller {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #BF9850 0%, #D4A96A 100%);
+    color: white;
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 12px;
+}
+
+.service-card-content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card View - Glassmorphism Overlay (Best Seller style) */
+.view-card .service-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 90px; /* Collapsed: only show category + title */
+    padding: 18px 24px 20px;
+    background: rgba(255, 250, 251, 0.75);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 -4px 24px rgba(10, 186, 181, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+    z-index: 10;
+}
+
+.view-card .service-filter-card:hover .service-card-content,
+.view-card .service-filter-card.show-description .service-card-content {
+    height: 100%; /* Expand to fill entire card on hover/tap */
+    background: rgba(255, 250, 251, 0.95);
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.view-card .service-filter-card:hover .service-card-content::-webkit-scrollbar,
+.view-card .service-filter-card.show-description .service-card-content::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* Card View - Category and Title always visible */
+.view-card .service-card-category {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary, #0ABAB5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.view-card .service-card-title {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-ink, #2B2C28);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Card View - Hide description, meta, footer initially */
+.view-card .service-card-description,
+.view-card .service-card-meta,
+.view-card .service-card-footer {
+    opacity: 0;
+    max-height: 0;
+    margin: 0;
+    padding: 0;
+    transition: opacity 0.5s ease 0.2s, max-height 0.5s ease 0.2s, margin 0.5s ease 0.2s, padding 0.5s ease 0.2s;
+}
+
+/* Card View - Show all content on hover/tap */
+.view-card .service-filter-card:hover .service-card-description,
+.view-card .service-filter-card.show-description .service-card-description {
+    opacity: 1;
+    max-height: 300px;
+    margin: 20px 0 16px;
+}
+
+.view-card .service-filter-card:hover .service-card-meta,
+.view-card .service-filter-card.show-description .service-card-meta {
+    opacity: 1;
+    max-height: 100px;
+    padding-top: 12px;
+    margin-bottom: 16px;
+}
+
+.view-card .service-filter-card:hover .service-card-footer,
+.view-card .service-filter-card.show-description .service-card-footer {
+    opacity: 1;
+    max-height: 100px;
+    margin-top: auto;
+}
+
+/* List View - Horizontal Layout */
+.view-list .service-card-content {
+    padding: 16px 20px;
+    justify-content: center;
+}
+
+.view-list .service-card-description {
+    -webkit-line-clamp: 3;
+}
+
+.service-card-category {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary, #0ABAB5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.service-card-title {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-ink, #2B2C28);
+    margin: 0 0 12px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.service-card-description {
+    font-family: var(--font-futura, 'Futura', sans-serif);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.7);
+    margin: 0 0 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.service-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid rgba(10, 186, 181, 0.1);
+    margin-bottom: 16px;
+}
+
+.service-card-meta .duration {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+.service-card-meta .duration .material-icons {
+    font-size: 16px;
+}
+
+.service-card-meta .price {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary, #0ABAB5);
+}
+
+/* Service Card Footer with Action Buttons */
+.service-card-footer {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* Quick View Button - Outline Style */
+.service-card-footer .btn-quick-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--color-primary, #0ABAB5);
+    border-radius: 8px;
+    color: var(--color-primary, #0ABAB5);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    flex-shrink: 0;
+}
+
+.service-card-footer .btn-quick-view:hover {
+    background: var(--color-primary, #0ABAB5);
+    color: var(--color-ink, #2B2C28);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.2);
+}
+
+.service-card-footer .btn-quick-view .material-icons {
+    font-size: 20px;
+}
+
+/* Details Button - Secondary Style */
+.service-card-footer .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: rgba(10, 186, 181, 0.1);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--color-primary, #0ABAB5);
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    flex-shrink: 0;
+}
+
+.service-card-footer .btn-secondary:hover {
+    background: rgba(10, 186, 181, 0.15);
+    border-color: var(--color-primary, #0ABAB5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.15);
+}
+
+.service-card-footer .btn-secondary .material-icons {
+    font-size: 20px;
+}
+
+.service-card-footer .btn-secondary span:not(.material-icons) {
+    display: none; /* Hide text on mobile */
+}
+
+/* Book Now Button - Primary CTA */
+.service-card-footer .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 40px;
+    padding: 0 20px;
+    background: var(--color-ink, #2B2C28);
+    border: 1px solid var(--color-ink, #2B2C28);
+    border-radius: 8px;
+    color: var(--color-body, #FFFAFB);
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    gap: 6px;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    letter-spacing: 0.5px;
+}
+
+.service-card-footer .btn-primary:hover {
+    background: var(--color-primary, #0ABAB5);
+    border-color: var(--color-primary, #0ABAB5);
+    color: var(--color-ink, #2B2C28);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.25);
+}
+
+.service-card-footer .btn-primary .material-icons {
+    font-size: 18px;
+}
+
+/* Load More Button */
+.load-more-container {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding: 32px 0 16px;
+}
+
+.btn-load-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: white;
+    border: 2px solid var(--color-primary, #0ABAB5);
+    border-radius: 10px;
+    color: var(--color-primary, #0ABAB5);
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    letter-spacing: 0.3px;
+}
+
+.btn-load-more:hover {
+    background: var(--color-primary, #0ABAB5);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.25);
+}
+
+.btn-load-more .material-icons {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.btn-load-more:hover .material-icons {
+    transform: translateY(2px);
+}
+
+/* Empty State */
+.empty-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-state .material-icons {
+    font-size: 80px;
+    color: rgba(10, 186, 181, 0.2);
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-family: var(--font-playfair, 'Playfair', serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-ink, #2B2C28);
+    margin: 0 0 12px;
+}
+
+.empty-state p {
+    font-family: var(--font-futura, 'Futura', sans-serif);
+    font-size: 16px;
+    color: rgba(43, 44, 40, 0.6);
+    margin: 0 0 24px;
+}
+
+/* Loading State */
+.loading-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.loading-state .spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(10, 186, 181, 0.1);
+    border-top-color: var(--color-primary, #0ABAB5);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-state p {
+    font-family: var(--font-futura, 'Futura', sans-serif);
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .filter-controls-combined {
+        top: 142px; /* Header 72px + Tabs Nav 70px */
+    }
+}
+
+@media (max-width: 768px) {
+    .service-search-filter {
+        padding: 40px 0;
+    }
+    
+    /* When inside tabs, no padding needed */
+    .services-tab-panel .service-search-filter {
+        padding: 0;
+    }
+    
+    .filter-controls-combined {
+        top: 120px; /* Header 60px + Tabs Nav 60px */
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+    
+    /* Reduce padding when inside tabs */
+    .services-tab-panel .filter-controls-combined {
+        padding: 12px;
+        margin-bottom: 16px;
+    }
+    
+    .search-bar-inline {
+        min-width: 100%;
+        max-width: 100%;
+    }
+    
+    .filter-group {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .btn-reset-filters {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .filter-results-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
+    }
+    
+    /* Mobile: List view becomes vertical */
+    .view-list .service-filter-card {
+        flex-direction: column;
+        max-height: none;
+    }
+    
+    .view-list .service-card-image {
+        width: 100%;
+        height: 200px;
+    }
+    
+    /* Mobile: Card view reduces image height */
+    .view-card .service-card-image {
+        height: 340px;
+    }
+    
+    /* Mobile: Card view collapsed state slightly smaller */
+    .view-card .service-card-content {
+        height: 80px;
+        padding: 14px 18px 16px;
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+    }
+    
+    .view-card .service-filter-card:hover .service-card-content,
+    .view-card .service-filter-card.show-description .service-card-content {
+        height: 100%;
+        background: rgba(255, 250, 251, 0.95);
+    }
+    
+    /* Mobile: Enable touch-friendly description toggle */
+    .view-card .service-filter-card {
+        cursor: pointer;
+    }
+    
+    /* Mobile: Add tap indicator (bottom right corner) */
+    .view-card .service-card-image::after {
+        content: 'touch_app';
+        font-family: 'Material Icons';
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        font-size: 20px;
+        color: white;
+        background: rgba(10, 186, 181, 0.9);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.8;
+        z-index: 5;
+        transition: opacity 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .view-card .service-filter-card.show-description .service-card-image::after {
+        opacity: 0;
+    }
+    
+    /* Mobile: Adjust button text visibility */
+    .service-card-footer .btn-primary span:not(.material-icons) {
+        font-size: 13px;
+    }
+    
+    /* Mobile: Reduce button gaps */
+    .service-card-footer {
+        gap: 6px;
+    }
+    
+    .service-card-footer .btn-primary {
+        padding: 0 12px;
+        gap: 4px;
+    }
+}
+
+</style>
+
+<script src="assets/js/service-filter.js"></script>
+
+<script>
+// Add scroll tracking for filter controls
+(function() {
+    const filterControls = document.querySelector('.filter-controls-combined');
+    if (!filterControls) return;
+    
+    let ticking = false;
+    function handleFilterScroll() {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                const rect = filterControls.getBoundingClientRect();
+                const threshold = window.innerWidth <= 768 ? 120 : 152;
+                
+                if (rect.top <= threshold) {
+                    filterControls.classList.add('scrolled');
+                } else {
+                    filterControls.classList.remove('scrolled');
+                }
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }
+    
+    window.addEventListener('scroll', handleFilterScroll, { passive: true });
+})();
+</script>

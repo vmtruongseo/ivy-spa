@@ -1,0 +1,355 @@
+﻿<!-- Author Bio -->
+<div class="author-bio-section">
+  <h3 class="section-title font-playfair">Về Tác Giả</h3>
+  
+  <div class="author-card">
+    <!-- Avatar Column -->
+    <div class="author-avatar-wrapper">
+      <div class="author-avatar">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&q=80&fit=crop&face=1" alt="Chuyên gia Nguyễn Lan" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%230ABAB5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2248%22 fill=%22white%22%3ENL%3C/text%3E%3C/svg%3E'">
+        <span class="verified-badge" title="Chuyên gia xác thực">
+          <span class="material-symbols-outlined">verified</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Info Column -->
+    <div class="author-info">
+      <div class="author-header">
+        <h4 class="author-name font-playfair">Chuyên gia Nguyễn Lan</h4>
+        <p class="author-title">Giám đốc kỹ thuật IVY Beauty Spa</p>
+      </div>
+      
+      <p class="author-bio">
+        Với hơn 12 năm kinh nghiệm trong ngành thẩm mỹ, chuyên gia Nguyễn Lan là người tiên phong đưa công nghệ phun xăm Nano vào Việt Nam. Được đào tạo bài bản tại Hàn Quốc và Nhật Bản, cô đã thực hiện hơn 5.000 ca phun mày thành công.
+      </p>
+
+      <a href="about.html#team" class="view-profile-btn">
+        <span>Xem Hồ Sơ</span>
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .author-bio-section {
+    margin: 48px 0;
+  }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  .author-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 48px 40px;
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.03) 0%, rgba(255, 250, 251, 1) 100%);
+    border: 2px solid rgba(10, 186, 181, 0.15);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .author-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(10, 186, 181, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Avatar Wrapper */
+  .author-avatar-wrapper {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .author-avatar {
+    position: relative;
+    width: 140px;
+    height: 140px;
+  }
+
+  .author-avatar img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-color);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.2);
+  }
+
+  .verified-badge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-color);
+    border: 3px solid var(--background-secondary);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .verified-badge .material-symbols-outlined {
+    font-size: 18px;
+    color: white;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  /* Author Info */
+  .author-info {
+    width: 100%;
+    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+    align-items: center;
+  }
+
+  .author-header {
+    text-align: center;
+  }
+
+  .author-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+  }
+
+  .author-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+    letter-spacing: 0.3px;
+  }
+
+  .author-bio {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* View Profile Button */
+  .view-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    align-self: center;
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.2);
+  }
+
+  .view-profile-btn:hover {
+    background: transparent;
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.3);
+  }
+
+  .view-profile-btn .material-symbols-outlined {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .view-profile-btn:hover .material-symbols-outlined {
+    transform: translateX(4px);
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .section-title {
+    color: var(--text-primary-dark, #e8e6e3);
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .author-card {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.08) 0%, rgba(26, 29, 29, 0.5) 100%);
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .author-card::before {
+    background: radial-gradient(circle, rgba(10, 186, 181, 0.12) 0%, transparent 70%);
+  }
+
+  [data-theme="dark"] .author-name {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .author-title {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .author-bio {
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .verified-badge {
+    background: rgba(10, 186, 181, 0.2);
+  }
+
+  [data-theme="dark"] .view-profile-btn {
+    background: rgba(10, 186, 181, 0.15);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .view-profile-btn:hover {
+    background: transparent;
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.4);
+  }
+
+  /* Tablet breakpoint */
+  @media (max-width: 1024px) {
+    .author-card {
+      gap: 24px;
+      padding: 40px 32px;
+    }
+
+    .author-avatar {
+      width: 120px;
+      height: 120px;
+    }
+
+    .author-avatar img {
+      width: 120px;
+      height: 120px;
+    }
+
+    .verified-badge {
+      width: 28px;
+      height: 28px;
+    }
+
+    .verified-badge .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .author-name {
+      font-size: 24px;
+    }
+  }
+
+  /* Mobile breakpoint */
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+    }
+
+    .author-card {
+      gap: 20px;
+      padding: 32px 24px;
+    }
+
+    .author-avatar {
+      width: 100px;
+      height: 100px;
+    }
+
+    .author-avatar img {
+      width: 100px;
+      height: 100px;
+      border: 3px solid var(--primary-color);
+    }
+
+    .verified-badge {
+      width: 24px;
+      height: 24px;
+      border-width: 2px;
+      bottom: 2px;
+      right: 2px;
+    }
+
+    .verified-badge .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    .author-info {
+      gap: 16px;
+    }
+
+    .author-name {
+      font-size: 20px;
+    }
+
+    .author-title {
+      font-size: 14px;
+    }
+
+    .author-bio {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .view-profile-btn {
+      padding: 12px 24px;
+      font-size: 14px;
+    }
+  }
+
+  /* Small mobile breakpoint */
+  @media (max-width: 480px) {
+    .author-card {
+      gap: 20px;
+      padding: 28px 20px;
+    }
+
+    .author-avatar {
+      width: 90px;
+      height: 90px;
+    }
+
+    .author-avatar img {
+      width: 90px;
+      height: 90px;
+    }
+
+    .verified-badge {
+      width: 26px;
+      height: 26px;
+    }
+
+    .verified-badge .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .view-profile-btn {
+      width: 100%;
+    }
+  }
+</style>

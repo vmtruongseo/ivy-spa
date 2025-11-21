@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Data Debugger - IVY Spa</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #0ABAB5;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { margin-bottom: 20px; color: #fff; }
+        .section {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #0ABAB5;
+        }
+        .section h2 {
+            color: #BF9850;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        pre {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            border-left: 3px solid #0ABAB5;
+        }
+        .btn {
+            background: #0ABAB5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .btn:hover { background: #088C88; }
+        .btn-danger { background: #D32F2F; }
+        .btn-danger:hover { background: #B71C1C; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+        .stat-card h3 {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+        .stat-card p {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0ABAB5;
+        }
+        .error { color: #D32F2F; }
+        .warning { color: #FFA726; }
+        .success { color: #66BB6A; }
+        .item {
+            background: #1a1a1a;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border-left: 3px solid #0ABAB5;
+        }
+        .item.has-error { border-left-color: #D32F2F; }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .item-id { color: #BF9850; font-weight: 700; }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge.error { background: #D32F2F; color: white; }
+        .badge.warning { background: #FFA726; color: white; }
+        .badge.success { background: #66BB6A; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Cart Data Debugger</h1>
+        
+        <div class="section">
+            <h2>Statistics</h2>
+            <div class="stats" id="stats"></div>
+        </div>
+
+        <div class="section">
+            <h2>Actions</h2>
+            <button class="btn" onclick="refreshData()">Refresh Data</button>
+            <button class="btn" onclick="runMigration()">Run Migration</button>
+            <button class="btn" onclick="fixAllIssues()">Fix All Issues</button>
+            <button class="btn btn-danger" onclick="clearCart()">Clear Cart</button>
+        </div>
+
+        <div class="section">
+            <h2>Cart Items Detail</h2>
+            <div id="items"></div>
+        </div>
+
+        <div class="section">
+            <h2>Raw localStorage Data</h2>
+            <pre id="rawData"></pre>
+        </div>
+
+        <div class="section">
+            <h2>Console Logs</h2>
+            <pre id="logs"></pre>
+        </div>
+    </div>
+
+    <script>
+        let logs = [];
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${message}`;
+            logs.unshift(logEntry);
+            
+            const logsEl = document.getElementById('logs');
+            if (logsEl) {
+                logsEl.textContent = logs.slice(0, 50).join('\n');
+            }
+            
+            console.log(message);
+        }
+
+        function getCartData() {
+            try {
+                const stored = localStorage.getItem('ivySpaCart');
+                if (!stored) return [];
+                return JSON.parse(stored);
+            } catch (error) {
+                log('❌ Error parsing cart data: ' + error.message, 'error');
+                return [];
+            }
+        }
+
+        function analyzeCart() {
+            const cart = getCartData();
+            const stats = {
+                total: cart.length,
+                undefinedNames: 0,
+                objectNames: 0,
+                stringNames: 0,
+                missingBrands: 0,
+                missingImages: 0,
+                lazyImages: 0,
+                validItems: 0
+            };
+
+            const issues = [];
+
+            cart.forEach((item, index) => {
+                const itemIssues = [];
+
+                // Check name
+                if (!item.name || item.name === undefined || item.name === null) {
+                    stats.undefinedNames++;
+                    itemIssues.push('undefined name');
+                } else if (typeof item.name === 'object') {
+                    stats.objectNames++;
+                    itemIssues.push('object name (needs migration)');
+                } else if (typeof item.name === 'string') {
+                    stats.stringNames++;
+                } else {
+                    itemIssues.push(`invalid name type: ${typeof item.name}`);
+                }
+
+                // Check brand
+                if (!item.brand) {
+                    stats.missingBrands++;
+                    itemIssues.push('missing brand');
+                }
+
+                // Check image
+                if (!item.image) {
+                    stats.missingImages++;
+                    itemIssues.push('missing image');
+                } else if (item.image.includes('data:image')) {
+                    stats.lazyImages++;
+                    itemIssues.push('lazy loading placeholder');
+                }
+
+                if (itemIssues.length === 0) {
+                    stats.validItems++;
+                } else {
+                    issues.push({ index, id: item.id, issues: itemIssues, item });
+                }
+            });
+
+            return { stats, issues, cart };
+        }
+
+        function renderStats(stats) {
+            const statsEl = document.getElementById('stats');
+            if (!statsEl) return;
+
+            statsEl.innerHTML = `
+                <div class="stat-card">
+                    <h3>Total Items</h3>
+                    <p>${stats.total}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Valid Items</h3>
+                    <p class="success">${stats.validItems}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Undefined Names</h3>
+                    <p class="${stats.undefinedNames > 0 ? 'error' : 'success'}">${stats.undefinedNames}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Object Names</h3>
+                    <p class="${stats.objectNames > 0 ? 'warning' : 'success'}">${stats.objectNames}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>String Names</h3>
+                    <p class="success">${stats.stringNames}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Missing Brands</h3>
+                    <p class="${stats.missingBrands > 0 ? 'warning' : 'success'}">${stats.missingBrands}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Missing Images</h3>
+                    <p class="${stats.missingImages > 0 ? 'error' : 'success'}">${stats.missingImages}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Lazy Images</h3>
+                    <p class="${stats.lazyImages > 0 ? 'warning' : 'success'}">${stats.lazyImages}</p>
+                </div>
+            `;
+        }
+
+        function renderItems(issues, cart) {
+            const itemsEl = document.getElementById('items');
+            if (!itemsEl) return;
+
+            if (issues.length === 0) {
+                itemsEl.innerHTML = '<p class="success">✅ All cart items are valid!</p>';
+                return;
+            }
+
+            itemsEl.innerHTML = issues.map(({ index, id, issues, item }) => {
+                const hasError = issues.some(i => i.includes('undefined') || i.includes('missing image'));
+                
+                return `
+                    <div class="item ${hasError ? 'has-error' : ''}">
+                        <div class="item-header">
+                            <span class="item-id">#${index} - ${id}</span>
+                            <span class="badge ${hasError ? 'error' : 'warning'}">
+                                ${issues.length} issue${issues.length > 1 ? 's' : ''}
+                            </span>
+                        </div>
+                        <ul style="margin-left: 20px; color: #888;">
+                            ${issues.map(issue => `<li class="${issue.includes('undefined') || issue.includes('missing') ? 'error' : 'warning'}">${issue}</li>`).join('')}
+                        </ul>
+                        <details style="margin-top: 10px;">
+                            <summary style="cursor: pointer; color: #0ABAB5;">Show Raw Data</summary>
+                            <pre style="margin-top: 10px; font-size: 12px;">${JSON.stringify(item, null, 2)}</pre>
+                        </details>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderRawData(cart) {
+            const rawDataEl = document.getElementById('rawData');
+            if (!rawDataEl) return;
+            rawDataEl.textContent = JSON.stringify(cart, null, 2);
+        }
+
+        function refreshData() {
+            log('🔄 Refreshing data...');
+            const { stats, issues, cart } = analyzeCart();
+            renderStats(stats);
+            renderItems(issues, cart);
+            renderRawData(cart);
+            log(`✅ Data refreshed: ${stats.total} items, ${issues.length} issues`);
+        }
+
+        function runMigration() {
+            log('🔧 Running migration...');
+            
+            const cart = getCartData();
+            const currentLang = localStorage.getItem('ivy_language') || 'vi';
+            let migrated = false;
+            
+            const migratedCart = cart.map(item => {
+                const migratedItem = { ...item };
+                let changed = false;
+                
+                // Fix undefined names
+                if (!item.name || item.name === undefined || item.name === null) {
+                    migratedItem.name = `Product ${item.id}`;
+                    changed = true;
+                    log(`⚠️ Fixed undefined name for ${item.id}`, 'warning');
+                }
+                // Convert object names
+                else if (typeof item.name === 'object') {
+                    migratedItem.name = item.name[currentLang] || item.name.vi || item.name.en || `Product ${item.id}`;
+                    changed = true;
+                    log(`🔄 Converted object name to string for ${item.id}`, 'info');
+                }
+                
+                // Add missing brand
+                if (!item.brand) {
+                    migratedItem.brand = 'IVY Beauty';
+                    changed = true;
+                }
+                
+                // Fix missing/lazy images
+                if (!item.image || item.image.includes('data:image')) {
+                    migratedItem.image = 'assets/images/placeholder-product.jpg';
+                    changed = true;
+                }
+                
+                if (changed) migrated = true;
+                return migratedItem;
+            });
+            
+            if (migrated) {
+                localStorage.setItem('ivySpaCart', JSON.stringify(migratedCart));
+                log('✅ Migration complete!', 'success');
+            } else {
+                log('✅ No migration needed - data already correct', 'success');
+            }
+            
+            setTimeout(refreshData, 500);
+        }
+
+        function fixAllIssues() {
+            log('🔧 Fixing all issues...');
+            runMigration();
+        }
+
+        function clearCart() {
+            if (!confirm('⚠️ This will delete all cart data. Are you sure?')) return;
+            
+            localStorage.removeItem('ivySpaCart');
+            log('🗑️ Cart cleared', 'warning');
+            setTimeout(refreshData, 500);
+        }
+
+        // Auto-refresh on load
+        window.addEventListener('DOMContentLoaded', () => {
+            log('🚀 Cart Data Debugger initialized');
+            refreshData();
+        });
+
+        // Listen for storage changes
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'ivySpaCart') {
+                log('📡 Cart data changed in another tab');
+                refreshData();
+            }
+        });
+    </script>
+</body>
+</html>

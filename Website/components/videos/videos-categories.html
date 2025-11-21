@@ -1,0 +1,202 @@
+﻿<!-- Videos Categories -->
+<div class="videos-categories">
+  <button class="category-btn active" data-category="all" onclick="filterVideos('all')">
+    <span class="material-symbols-outlined">grid_view</span>
+    <span>Tất Cả</span>
+    <span class="count">48</span>
+  </button>
+  
+  <button class="category-btn" data-category="permanent-makeup" onclick="filterVideos('permanent-makeup')">
+    <span class="material-symbols-outlined">style</span>
+    <span>Phun Xăm</span>
+    <span class="count">18</span>
+  </button>
+  
+  <button class="category-btn" data-category="lash-extensions" onclick="filterVideos('lash-extensions')">
+    <span class="material-symbols-outlined">visibility</span>
+    <span>Nối Mi</span>
+    <span class="count">14</span>
+  </button>
+  
+  <button class="category-btn" data-category="facial-care" onclick="filterVideos('facial-care')">
+    <span class="material-symbols-outlined">face_retouching_natural</span>
+    <span>Chăm Sóc Da Mặt</span>
+    <span class="count">9</span>
+  </button>
+  
+  <button class="category-btn" data-category="body-care" onclick="filterVideos('body-care')">
+    <span class="material-symbols-outlined">spa</span>
+    <span>Chăm Sóc Cơ Thể</span>
+    <span class="count">4</span>
+  </button>
+  
+  <button class="category-btn" data-category="tips" onclick="filterVideos('tips')">
+    <span class="material-symbols-outlined">tips_and_updates</span>
+    <span>Mẹo Làm Đẹp</span>
+    <span class="count">12</span>
+  </button>
+  
+  <button class="category-btn" data-category="behind-scenes" onclick="filterVideos('behind-scenes')">
+    <span class="material-symbols-outlined">camera</span>
+    <span>Hậu Trường</span>
+    <span class="count">6</span>
+  </button>
+</div>
+
+<style>
+  .videos-categories {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border-color);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--background-secondary);
+  }
+
+  .videos-categories::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .videos-categories::-webkit-scrollbar-track {
+    background: var(--background-secondary);
+    border-radius: 3px;
+  }
+
+  .videos-categories::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 3px;
+  }
+
+  .category-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .category-btn:hover {
+    border-color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 5%, var(--background-color));
+    color: var(--primary-color);
+  }
+
+  .category-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+  }
+
+  .category-btn .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .category-btn .count {
+    padding: 2px 8px;
+    background: color-mix(in srgb, white 20%, transparent);
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .category-btn.active .count {
+    background: color-mix(in srgb, white 25%, transparent);
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .videos-categories {
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .category-btn {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .category-btn:hover {
+    border-color: var(--primary-color);
+    background: rgba(26, 29, 29, 0.7);
+  }
+
+  [data-theme="dark"] .category-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+  }
+
+  [data-theme="dark"] .category-btn .material-symbols-outlined {
+    color: inherit;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .videos-categories {
+      gap: 8px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+    }
+
+    .category-btn {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .category-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+  }
+</style>
+
+<script>
+  function filterVideos(category) {
+    // Remove active class from all buttons
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    
+    // Add active class to clicked button
+    const clickedBtn = document.querySelector(`[data-category="${category}"]`);
+    if (clickedBtn) {
+      clickedBtn.classList.add('active');
+    }
+    
+    // Filter videos in grid
+    const videoCards = document.querySelectorAll('.video-card');
+    videoCards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    
+    // Update featured video if needed
+    const featuredVideo = document.querySelector('.featured-video-card');
+    if (featuredVideo && category !== 'all') {
+      if (featuredVideo.dataset.category !== category) {
+        featuredVideo.style.display = 'none';
+      } else {
+        featuredVideo.style.display = 'block';
+      }
+    } else if (featuredVideo) {
+      featuredVideo.style.display = 'block';
+    }
+    
+    // Dispatch custom event
+    const event = new CustomEvent('videosFiltered', { detail: { category } });
+    document.dispatchEvent(event);
+    
+    console.log('Filtering videos by category:', category);
+  }
+</script>

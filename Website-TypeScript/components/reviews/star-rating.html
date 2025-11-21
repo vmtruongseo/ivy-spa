@@ -1,0 +1,374 @@
+<!-- 
+  ⭐ Star Rating Component
+  Reusable star rating display and input
+  
+  Usage:
+  <div id="rating-display"></div>
+  <script type="module">
+    import StarRating from './components/reviews/star-rating.js';
+    
+    // Display mode (read-only)
+    new StarRating({
+      container: 'rating-display',
+      rating: 4.5,
+      readonly: true,
+      showCount: true,
+      count: 1247
+    });
+    
+    // Input mode (interactive)
+    new StarRating({
+      container: 'rating-input',
+      rating: 0,
+      readonly: false,
+      onChange: (rating) => console.log('Selected:', rating)
+    });
+  </script>
+-->
+
+<template id="star-rating-template">
+  <div class="star-rating-wrapper">
+    <!-- Stars Container -->
+    <div class="star-rating-stars" role="img" aria-label="Rating">
+      <div class="star-rating-bg">
+        <!-- Background stars (gray) -->
+        <i class="material-icons star-icon">star</i>
+        <i class="material-icons star-icon">star</i>
+        <i class="material-icons star-icon">star</i>
+        <i class="material-icons star-icon">star</i>
+        <i class="material-icons star-icon">star</i>
+      </div>
+      <div class="star-rating-fill" style="width: 0%">
+        <!-- Foreground stars (gold) -->
+        <i class="material-icons star-icon">star</i>
+        <i class="material-icons star-icon">star</i>
+        <i class="material-icons star-icon">star</i>
+        <i class="material-icons star-icon">star</i>
+        <i class="material-icons star-icon">star</i>
+      </div>
+    </div>
+    
+    <!-- Rating Text -->
+    <span class="star-rating-text"></span>
+    
+    <!-- Review Count (optional) -->
+    <span class="star-rating-count"></span>
+  </div>
+</template>
+
+<style>
+.star-rating-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-rating-stars {
+  position: relative;
+  display: inline-flex;
+  font-size: 0; /* Remove whitespace between icons */
+}
+
+.star-rating-bg,
+.star-rating-fill {
+  display: flex;
+  gap: 2px;
+}
+
+.star-rating-bg {
+  color: #E5E7EB; /* Gray background stars */
+}
+
+.star-rating-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #BF9850; /* Gold fill stars */
+}
+
+.star-icon {
+  font-size: 20px;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+/* Interactive mode */
+.star-rating-wrapper.interactive .star-rating-stars {
+  cursor: pointer;
+}
+
+.star-rating-wrapper.interactive .star-icon {
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-rating-wrapper.interactive .star-rating-stars:hover .star-icon {
+  transform: scale(1.1);
+}
+
+/* Size variants */
+.star-rating-wrapper.size-sm .star-icon {
+  font-size: 16px;
+}
+
+.star-rating-wrapper.size-lg .star-icon {
+  font-size: 24px;
+}
+
+.star-rating-wrapper.size-xl .star-icon {
+  font-size: 32px;
+}
+
+/* Rating text */
+.star-rating-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2B2C28;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Review count */
+.star-rating-count {
+  font-size: 13px;
+  color: #6B7280;
+  font-family: 'Futura', sans-serif;
+  font-weight: 400;
+}
+
+.star-rating-count::before {
+  content: '(';
+}
+
+.star-rating-count::after {
+  content: ')';
+}
+
+/* Dark Mode */
+[data-theme="dark"] .star-rating-bg {
+  color: rgba(232, 230, 227, 0.15);
+}
+
+[data-theme="dark"] .star-rating-text {
+  color: rgba(232, 230, 227, 0.8);
+}
+
+[data-theme="dark"] .star-rating-count {
+  color: rgba(232, 230, 227, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .star-rating-wrapper {
+    gap: 6px;
+  }
+  
+  .star-icon {
+    font-size: 18px;
+  }
+  
+  .star-rating-text {
+    font-size: 13px;
+  }
+  
+  .star-rating-count {
+    font-size: 12px;
+  }
+}
+</style>
+
+<script type="module">
+/**
+ * Star Rating Component
+ * 
+ * Features:
+ * - Display mode (readonly) with fractional ratings
+ * - Input mode (interactive) for user selection
+ * - Multiple sizes (sm, md, lg, xl)
+ * - Accessible with ARIA labels
+ * - Smooth animations
+ */
+class StarRating {
+  constructor(config) {
+    this.config = {
+      container: null,           // Container element ID or DOM element
+      rating: 0,                 // Rating value (0-5)
+      readonly: true,            // Read-only display or interactive input
+      showText: true,            // Show numeric rating text
+      showCount: false,          // Show review count
+      count: 0,                  // Number of reviews
+      size: 'md',                // Size: 'sm', 'md', 'lg', 'xl'
+      onChange: null,            // Callback when rating changes (input mode)
+      ...config
+    };
+    
+    this.container = typeof this.config.container === 'string' 
+      ? document.getElementById(this.config.container)
+      : this.config.container;
+      
+    if (!this.container) {
+      console.error('[StarRating] Container not found');
+      return;
+    }
+    
+    this.currentRating = this.config.rating;
+    this.hoverRating = 0;
+    
+    this.render();
+    this.attachEvents();
+  }
+  
+  render() {
+    const template = document.getElementById('star-rating-template');
+    if (!template) {
+      console.error('[StarRating] Template not found');
+      return;
+    }
+    
+    const clone = template.content.cloneNode(true);
+    const wrapper = clone.querySelector('.star-rating-wrapper');
+    
+    // Add size class
+    wrapper.classList.add(`size-${this.config.size}`);
+    
+    // Add interactive class if not readonly
+    if (!this.config.readonly) {
+      wrapper.classList.add('interactive');
+    }
+    
+    // Set ARIA label
+    const starsContainer = clone.querySelector('.star-rating-stars');
+    starsContainer.setAttribute('aria-label', `${this.currentRating} out of 5 stars`);
+    
+    // Set initial fill width
+    const fillPercent = (this.currentRating / 5) * 100;
+    const fillElement = clone.querySelector('.star-rating-fill');
+    fillElement.style.width = `${fillPercent}%`;
+    
+    // Rating text
+    const textElement = clone.querySelector('.star-rating-text');
+    if (this.config.showText && this.currentRating > 0) {
+      textElement.textContent = this.currentRating.toFixed(1);
+    } else {
+      textElement.style.display = 'none';
+    }
+    
+    // Review count
+    const countElement = clone.querySelector('.star-rating-count');
+    if (this.config.showCount && this.config.count > 0) {
+      countElement.textContent = this.formatCount(this.config.count);
+    } else {
+      countElement.style.display = 'none';
+    }
+    
+    this.container.innerHTML = '';
+    this.container.appendChild(clone);
+    
+    // Store references
+    this.wrapper = this.container.querySelector('.star-rating-wrapper');
+    this.starsContainer = this.container.querySelector('.star-rating-stars');
+    this.fillElement = this.container.querySelector('.star-rating-fill');
+    this.textElement = this.container.querySelector('.star-rating-text');
+  }
+  
+  attachEvents() {
+    if (this.config.readonly) return;
+    
+    // Mouse events for desktop
+    this.starsContainer.addEventListener('mousemove', (e) => this.handleHover(e));
+    this.starsContainer.addEventListener('mouseleave', () => this.handleMouseLeave());
+    this.starsContainer.addEventListener('click', (e) => this.handleClick(e));
+    
+    // Touch events for mobile
+    this.starsContainer.addEventListener('touchmove', (e) => this.handleTouch(e));
+    this.starsContainer.addEventListener('touchend', (e) => this.handleTouchEnd(e));
+  }
+  
+  handleHover(e) {
+    const rect = this.starsContainer.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const percent = Math.max(0, Math.min(1, x / rect.width));
+    const rating = Math.ceil(percent * 5);
+    
+    this.hoverRating = rating;
+    this.updateDisplay(rating);
+  }
+  
+  handleMouseLeave() {
+    this.hoverRating = 0;
+    this.updateDisplay(this.currentRating);
+  }
+  
+  handleClick(e) {
+    const rect = this.starsContainer.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const percent = Math.max(0, Math.min(1, x / rect.width));
+    const rating = Math.ceil(percent * 5);
+    
+    this.setRating(rating);
+  }
+  
+  handleTouch(e) {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const rect = this.starsContainer.getBoundingClientRect();
+    const x = touch.clientX - rect.left;
+    const percent = Math.max(0, Math.min(1, x / rect.width));
+    const rating = Math.ceil(percent * 5);
+    
+    this.hoverRating = rating;
+    this.updateDisplay(rating);
+  }
+  
+  handleTouchEnd(e) {
+    if (this.hoverRating > 0) {
+      this.setRating(this.hoverRating);
+    }
+  }
+  
+  setRating(rating) {
+    this.currentRating = rating;
+    this.updateDisplay(rating);
+    
+    if (typeof this.config.onChange === 'function') {
+      this.config.onChange(rating);
+    }
+  }
+  
+  updateDisplay(rating) {
+    const fillPercent = (rating / 5) * 100;
+    this.fillElement.style.width = `${fillPercent}%`;
+    
+    if (this.config.showText) {
+      this.textElement.textContent = rating > 0 ? rating.toFixed(1) : '';
+      this.textElement.style.display = rating > 0 ? 'inline' : 'none';
+    }
+    
+    this.starsContainer.setAttribute('aria-label', `${rating} out of 5 stars`);
+  }
+  
+  formatCount(count) {
+    if (count >= 1000) {
+      return (count / 1000).toFixed(1) + 'k';
+    }
+    return count.toString();
+  }
+  
+  // Public API
+  getRating() {
+    return this.currentRating;
+  }
+  
+  destroy() {
+    if (this.container) {
+      this.container.innerHTML = '';
+    }
+  }
+}
+
+// Export for use in other modules
+if (typeof window !== 'undefined') {
+  window.StarRating = StarRating;
+}
+
+export default StarRating;
+</script>

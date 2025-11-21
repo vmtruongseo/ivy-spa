@@ -1,0 +1,587 @@
+﻿<!-- Hero Banner Component - Auto-rotating 3 Slides -->
+<section class="hero-banner">
+    <div class="hero-slider">
+        <!-- Slide 1: Main Brand Message -->
+        <div class="hero-slide hero-slide-active" data-slide="1">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1920&q=80" alt="IVY Beauty & Spa - Vẻ đẹp tự nhiên, an toàn y khoa" loading="eager">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-container">
+                    <span class="hero-label">Medical Aesthetics Excellence</span>
+                    <h1 class="hero-title">
+                        Vẻ Đẹp Tự Nhiên<br>
+                        <span class="hero-highlight">Chuẩn Y Khoa</span>
+                    </h1>
+<!--                     <p class="hero-description">
+                        Khám phá dịch vụ thẩm mỹ y khoa hàng đầu với công nghệ tiên tiến từ Mỹ, Hàn Quốc cùng đội ngũ chuyên gia giàu kinh nghiệm
+                    </p> -->
+                    <div class="hero-actions">
+                        <button type="button" class="hero-btn hero-btn-primary" data-booking-modal-open>
+                            <span class="material-icons">event_available</span>
+                            Đặt Lịch Ngay
+                        </button>
+                        <a href="/services.html" class="hero-btn hero-btn-secondary">
+                            <span class="material-icons">medical_services</span>
+                            Khám Phá Dịch Vụ
+                        </a>
+                    </div>
+                    <!-- Trust Badges -->
+                    <div class="hero-badges">
+                        <div class="hero-badge">
+                            <span class="material-icons">verified</span>
+                            <span>Chứng Nhận Y Tế</span>
+                        </div>
+                        <div class="hero-badge">
+                            <span class="material-icons">workspace_premium</span>
+                            <span>10,000+ Khách Hàng</span>
+                        </div>
+                        <div class="hero-badge">
+                            <span class="material-icons">star</span>
+                            <span>4.9/5 Google Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Promotion -->
+        <div class="hero-slide" data-slide="2">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=1920&q=80" alt="Ưu đãi chào hè 2025" loading="lazy">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-container">
+                    <span class="hero-label hero-label-gold">Ưu Đãi Đặc Biệt</span>
+                    <h2 class="hero-title">
+                        Chào Hè 2025<br>
+                        <span class="hero-highlight">Giảm đến 40%</span>
+                    </h2>
+                    <p class="hero-description">
+                        Combo trị mụn + trẻ hóa da toàn diện. Ưu đãi có hạn, áp dụng đến 30/06/2025
+                    </p>
+                    <div class="hero-actions">
+                        <a href="/promotions.html" class="hero-btn hero-btn-primary">
+                            <span class="material-icons">local_offer</span>
+                            Xem Ưu Đãi
+                        </a>
+                        <button type="button" class="hero-btn hero-btn-secondary" data-booking-modal-open>
+                            Đăng Ký Ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Technology Focus -->
+        <div class="hero-slide" data-slide="3">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&q=80" alt="Công nghệ thẩm mỹ tiên tiến" loading="lazy">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-container">
+                    <span class="hero-label">Advanced Technology</span>
+                    <h2 class="hero-title">
+                        Công Nghệ<br>
+                        <span class="hero-highlight">Thế Hệ Mới</span>
+                    </h2>
+                    <p class="hero-description">
+                        Pico Laser, HIFU, Thermage - Máy móc hiện đại nhập khẩu chính hãng, mang lại hiệu quả tối ưu và an toàn tuyệt đối
+                    </p>
+                    <div class="hero-actions">
+                        <a href="/about.html#technology" class="hero-btn hero-btn-primary">
+                            <span class="material-icons">biotech</span>
+                            Tìm Hiểu Thêm
+                        </a>
+                        <button type="button" class="hero-btn hero-btn-secondary" data-booking-modal-open>
+                            Tư Vấn Miễn Phí
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slider Controls -->
+    <div class="hero-controls">
+        <button type="button" class="hero-control hero-prev" aria-label="Slide trước">
+            <span class="material-icons">chevron_left</span>
+        </button>
+        <button type="button" class="hero-control hero-next" aria-label="Slide tiếp theo">
+            <span class="material-icons">chevron_right</span>
+        </button>
+    </div>
+
+    <!-- Slider Indicators -->
+    <div class="hero-indicators">
+        <button type="button" class="hero-indicator hero-indicator-active" data-slide-to="1" aria-label="Slide 1"></button>
+        <button type="button" class="hero-indicator" data-slide-to="2" aria-label="Slide 2"></button>
+        <button type="button" class="hero-indicator" data-slide-to="3" aria-label="Slide 3"></button>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero-scroll-indicator">
+        <span class="material-icons">keyboard_arrow_down</span>
+    </div>
+</section>
+
+<style>
+/* ===================================
+   HERO BANNER STYLES
+   =================================== */
+
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    max-height: 900px;
+    overflow: hidden;
+    background: var(--ivy-ink, #2B2C28);
+}
+
+/* Slider Container */
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Individual Slide */
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+}
+
+.hero-slide-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+/* Hero Image */
+.hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Overlay */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(43, 44, 40, 0.7) 0%,
+        rgba(43, 44, 40, 0.4) 50%,
+        rgba(10, 186, 181, 0.2) 100%
+    );
+}
+
+/* ==================== DARK MODE ==================== */
+[data-theme="dark"] .hero-overlay {
+    background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.6) 50%,
+        rgba(10, 186, 181, 0.25) 100%
+    );
+}
+
+[data-theme="dark"] .hero-title {
+    color: var(--text-primary-dark, #e8e6e3);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .hero-highlight {
+    color: var(--primary-color);
+}
+
+[data-theme="dark"] .hero-description {
+    color: rgba(232, 230, 227, 0.9);
+}
+
+[data-theme="dark"] .hero-badge {
+    background: rgba(26, 29, 29, 0.8);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.9);
+}
+
+[data-theme="dark"] .hero-btn-primary {
+    background: var(--primary-color);
+}
+
+[data-theme="dark"] .hero-btn-secondary {
+    background: rgba(26, 29, 29, 0.8);
+    border-color: rgba(232, 230, 227, 0.3);
+    color: rgba(232, 230, 227, 0.9);
+}
+
+/* Hero Content */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+}
+
+/* Animations for active slide */
+.hero-slide-active .hero-label {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero-slide-active .hero-title {
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.hero-slide-active .hero-description {
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.hero-slide-active .hero-actions {
+    animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
+.hero-slide-active .hero-badges {
+    animation: fadeInUp 0.8s ease-out 1s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Label */
+.hero-label {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(10, 186, 181, 0.9);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 24px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+}
+
+.hero-label-gold {
+    background: rgba(191, 152, 80, 0.9);
+}
+
+/* Hero Title */
+.hero-title {
+    font-family: 'Playfair', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: white;
+    margin: 0 0 24px 0;
+    max-width: 700px;
+}
+
+.hero-highlight {
+    color: var(--ivy-primary, #0ABAB5);
+    display: block;
+}
+
+/* Hero Description */
+.hero-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 32px 0;
+    max-width: 600px;
+}
+
+/* Hero Actions */
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-btn .material-icons {
+    font-size: 20px;
+}
+
+.hero-btn-primary {
+    background: linear-gradient(135deg, #0ABAB5 0%, #089d99 100%);
+    color: white;
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.3);
+}
+
+.hero-btn-primary:hover {
+    background: linear-gradient(135deg, #089d99 0%, #067873 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.4);
+}
+
+.hero-btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+.hero-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-4px);
+}
+
+/* Hero Badges */
+.hero-badges {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-badge .material-icons {
+    font-size: 20px;
+    color: var(--ivy-gold, #BF9850);
+}
+
+/* Slider Controls */
+.hero-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 24px;
+    pointer-events: none;
+}
+
+.hero-control {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    pointer-events: auto;
+}
+
+.hero-control:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.1);
+}
+
+.hero-control .material-icons {
+    font-size: 32px;
+}
+
+/* Slider Indicators */
+.hero-indicators {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 12px;
+}
+
+.hero-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.hero-indicator:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.2);
+}
+
+.hero-indicator-active {
+    width: 32px;
+    border-radius: 6px;
+    background: var(--ivy-primary, #0ABAB5);
+}
+
+/* Scroll Indicator */
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    animation: bounce 2s infinite;
+    color: white;
+    display: none;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero-banner {
+        height: 80vh;
+        min-height: 500px;
+    }
+    
+    .hero-title {
+        font-size: clamp(36px, 5vw, 56px);
+    }
+    
+    .hero-description {
+        font-size: 16px;
+    }
+    
+    .hero-badges {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-banner {
+        height: 100vh;
+        min-height: 600px;
+        max-height: none;
+    }
+    
+    .hero-container {
+        padding: 0 20px;
+    }
+    
+    .hero-title {
+        margin-bottom: 16px;
+    }
+    
+    .hero-description {
+        margin-bottom: 24px;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+    
+    .hero-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 24px;
+    }
+    
+    .hero-badges {
+        gap: 16px;
+    }
+    
+    .hero-badge {
+        font-size: 14px;
+    }
+    
+    .hero-control {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .hero-control .material-icons {
+        font-size: 28px;
+    }
+    
+    .hero-indicators {
+        bottom: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-badges {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+</style>

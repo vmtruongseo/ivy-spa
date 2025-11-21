@@ -1,0 +1,401 @@
+<!-- Service Reviews Component -->
+<section class="service-reviews section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title--medium" data-i18n="service.reviews.title">Đánh Giá Từ Khách Hàng</h2>
+            <p class="section-subtitle" data-i18n="service.reviews.subtitle">
+                Những trải nghiệm thực tế từ khách hàng đã sử dụng dịch vụ
+            </p>
+        </div>
+        
+        <div class="reviews-stats" id="reviewsStats">
+            <div class="stat-item">
+                <div class="stat-value">4.9</div>
+                <div class="stat-label" data-i18n="service.reviews.averageRating">Đánh giá trung bình</div>
+                <div class="stat-stars">★★★★★</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">500+</div>
+                <div class="stat-label" data-i18n="service.reviews.totalReviews">Lượt đánh giá</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">98%</div>
+                <div class="stat-label" data-i18n="service.reviews.satisfaction">Hài lòng</div>
+            </div>
+        </div>
+        
+        <div class="reviews-grid" id="reviewsGrid">
+            <!-- Sample reviews -->
+        </div>
+        
+        <div class="reviews-cta">
+            <button class="btn btn-secondary" data-i18n="service.reviews.viewMore">
+                Xem thêm đánh giá
+            </button>
+        </div>
+    </div>
+</section>
+
+<style>
+.service-reviews {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.02) 0%, rgba(191, 152, 80, 0.02) 100%);
+}
+
+[data-theme="dark"] .service-reviews {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+}
+
+.service-reviews .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 48px auto;
+}
+
+.service-reviews .section-title {
+    font-family: 'Playfair', serif !important;
+    font-size: 48px !important;
+    font-weight: 700 !important;
+    color: var(--ivy-ink, #2B2C28) !important;
+    margin: 0 0 16px 0 !important;
+    line-height: 1.2 !important;
+}
+
+[data-theme="dark"] .service-reviews .section-title {
+    color: #e8e6e3 !important;
+}
+
+.service-reviews .section-subtitle {
+    font-family: 'Futura', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    color: rgba(43, 44, 40, 0.7) !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
+[data-theme="dark"] .service-reviews .section-subtitle {
+    color: rgba(232, 230, 227, 0.7) !important;
+}
+
+.reviews-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto 48px auto;
+}
+
+.stat-item {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+[data-theme="dark"] .stat-item {
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.stat-value {
+    font-family: 'Playfair', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .stat-label {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.stat-stars {
+    color: var(--ivy-gold, #BF9850);
+    font-size: 20px;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.review-card {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+[data-theme="dark"] .review-card {
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ivy-primary, #0ABAB5) 0%, var(--ivy-gold, #BF9850) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.review-info {
+    flex: 1;
+}
+
+.review-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 4px 0;
+}
+
+[data-theme="dark"] .review-name {
+    color: #e8e6e3;
+}
+
+.review-rating {
+    color: var(--ivy-gold, #BF9850);
+    font-size: 14px;
+}
+
+.review-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.75);
+    line-height: 1.6;
+    margin: 0 0 12px 0;
+}
+
+[data-theme="dark"] .review-text {
+    color: rgba(232, 230, 227, 0.75);
+}
+
+.review-date {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.5);
+}
+
+[data-theme="dark"] .review-date {
+    color: rgba(232, 230, 227, 0.5);
+}
+
+.reviews-cta {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-value {
+        font-size: 36px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    let currentServiceId = null;
+    let allReviews = [];
+    
+    /**
+     * Get service ID from URL parameter
+     */
+    function getServiceIdFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('id');
+    }
+    
+    /**
+     * Load reviews data from JSON
+     */
+    async function loadReviewsData() {
+        try {
+            const response = await fetch('assets/data/reviews.json');
+            if (!response.ok) throw new Error('Failed to load reviews');
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            console.error('[Reviews] Error loading data:', error);
+            return null;
+        }
+    }
+    
+    /**
+     * Filter reviews by service ID
+     */
+    function filterReviewsByService(reviews, serviceId) {
+        if (!serviceId) return reviews;
+        return reviews.filter(review => review.serviceId === serviceId);
+    }
+    
+    /**
+     * Calculate stats for filtered reviews
+     */
+    function calculateStats(reviews) {
+        if (reviews.length === 0) {
+            return {
+                averageRating: 0,
+                totalReviews: 0,
+                satisfaction: 0
+            };
+        }
+        
+        const totalRating = reviews.reduce((sum, r) => sum + r.rating, 0);
+        const averageRating = (totalRating / reviews.length).toFixed(1);
+        const fiveStarReviews = reviews.filter(r => r.rating >= 4).length;
+        const satisfaction = Math.round((fiveStarReviews / reviews.length) * 100);
+        
+        return {
+            averageRating,
+            totalReviews: reviews.length,
+            satisfaction
+        };
+    }
+    
+    /**
+     * Render review stats
+     */
+    function renderStats(stats) {
+        const statsEl = document.getElementById('reviewsStats');
+        if (!statsEl) return;
+        
+        const lang = localStorage.getItem('language') || 'vi';
+        const stars = '★'.repeat(Math.round(stats.averageRating));
+        
+        statsEl.innerHTML = `
+            <div class="stat-item">
+                <div class="stat-value">${stats.averageRating}</div>
+                <div class="stat-label">${lang === 'vi' ? 'Đánh giá trung bình' : 'Average Rating'}</div>
+                <div class="stat-stars">${stars}</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">${stats.totalReviews}+</div>
+                <div class="stat-label">${lang === 'vi' ? 'Lượt đánh giá' : 'Total Reviews'}</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">${stats.satisfaction}%</div>
+                <div class="stat-label">${lang === 'vi' ? 'Hài lòng' : 'Satisfaction'}</div>
+            </div>
+        `;
+    }
+    
+    /**
+     * Render reviews grid
+     */
+    function renderReviews(reviews) {
+        const gridEl = document.getElementById('reviewsGrid');
+        if (!gridEl) return;
+        
+        const lang = localStorage.getItem('language') || 'vi';
+        
+        if (reviews.length === 0) {
+            gridEl.innerHTML = `
+                <div class="no-reviews">
+                    <span class="material-icons">rate_review</span>
+                    <p>${lang === 'vi' ? 'Chưa có đánh giá cho dịch vụ này' : 'No reviews yet for this service'}</p>
+                </div>
+            `;
+            return;
+        }
+        
+        // Show first 3 reviews
+        const displayReviews = reviews.slice(0, 3);
+        
+        gridEl.innerHTML = displayReviews.map(review => {
+            const initial = review.reviewerName[lang].charAt(0);
+            const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+            const content = review.content[lang];
+            const title = review.title ? review.title[lang] : '';
+            
+            return `
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">${initial}</div>
+                        <div class="review-info">
+                            <div class="review-name">${review.reviewerName[lang]}</div>
+                            <div class="review-rating">${stars}</div>
+                        </div>
+                    </div>
+                    ${title ? `<h4 class="review-title">${title}</h4>` : ''}
+                    <p class="review-text">${content}</p>
+                    <div class="review-date">${new Date(review.date).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-US')}</div>
+                    ${review.verified ? `<div class="review-verified"><span class="material-icons">verified</span> ${lang === 'vi' ? 'Đã xác minh' : 'Verified'}</div>` : ''}
+                </div>
+            `;
+        }).join('');
+    }
+    
+    /**
+     * Initialize reviews component
+     */
+    async function initReviews() {
+        currentServiceId = getServiceIdFromURL();
+        
+        if (!currentServiceId) {
+            console.warn('[Reviews] No service ID found');
+            return;
+        }
+        
+        const data = await loadReviewsData();
+        if (!data) return;
+        
+        allReviews = data.reviews || [];
+        let filteredReviews = filterReviewsByService(allReviews, currentServiceId);
+        
+        // Fallback: If no reviews found for this service, show latest 3 reviews
+        if (filteredReviews.length === 0) {
+            console.log(`[Reviews] No reviews for service ${currentServiceId}, showing latest reviews`);
+            filteredReviews = allReviews.slice(0, 3);
+        }
+        
+        const stats = calculateStats(filteredReviews);
+        renderStats(stats);
+        renderReviews(filteredReviews);
+        
+        console.log(`[Reviews] Loaded ${filteredReviews.length} reviews for service: ${currentServiceId}`);
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initReviews);
+    } else {
+        initReviews();
+    }
+    
+    // Re-load on language change
+    window.addEventListener('languageChanged', initReviews);
+})();
+</script>

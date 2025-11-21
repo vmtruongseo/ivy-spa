@@ -1,0 +1,432 @@
+{
+  "categories": [
+    {
+      "id": "skincare",
+      "name": {
+        "vi": "Chăm Sóc Da",
+        "en": "Skincare"
+      },
+      "icon": "spa",
+      "color": "#0ABAB5",
+      "description": {
+        "vi": "Dòng sản phẩm chăm sóc da cao cấp từ các thương hiệu hàng đầu thế giới",
+        "en": "Premium skincare products from world-leading brands"
+      }
+    },
+    {
+      "id": "cosmetics",
+      "name": {
+        "vi": "Mỹ Phẩm",
+        "en": "Cosmetics"
+      },
+      "icon": "palette",
+      "color": "#BF9850",
+      "description": {
+        "vi": "Mỹ phẩm trang điểm chính hãng, an toàn cho mọi loại da",
+        "en": "Authentic cosmetics, safe for all skin types"
+      }
+    },
+    {
+      "id": "supplements",
+      "name": {
+        "vi": "Thực Phẩm Chức Năng",
+        "en": "Supplements"
+      },
+      "icon": "medication",
+      "color": "#0ABAB5",
+      "description": {
+        "vi": "Thực phẩm chức năng làm đẹp từ bên trong",
+        "en": "Beauty supplements from within"
+      }
+    },
+    {
+      "id": "tools",
+      "name": {
+        "vi": "Dụng Cụ Làm Đẹp",
+        "en": "Beauty Tools"
+      },
+      "icon": "build",
+      "color": "#BF9850",
+      "description": {
+        "vi": "Công cụ chăm sóc da chuyên nghiệp tại nhà",
+        "en": "Professional skincare tools for home use"
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "product-001",
+      "slug": "vitamin-c-serum-brightening",
+      "name": {
+        "vi": "Serum Vitamin C Dưỡng Sáng Da",
+        "en": "Vitamin C Brightening Serum"
+      },
+      "category": "skincare",
+      "brand": "SkinCeuticals",
+      "price": 189,
+      "originalPrice": 229,
+      "currency": "CAD",
+      "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&h=800&fit=crop&q=80"
+      ],
+      "description": {
+        "vi": "Serum Vitamin C 20% nguyên chất giúp làm sáng da, mờ thâm nám và bảo vệ da khỏi tác hại của môi trường. Công thức ổn định giúp Vitamin C phát huy tối đa hiệu quả.",
+        "en": "Pure 20% Vitamin C serum brightens skin, fades dark spots and protects against environmental damage. Stable formula ensures maximum Vitamin C efficacy."
+      },
+      "shortDescription": {
+        "vi": "Serum Vitamin C 20% nguyên chất làm sáng da, mờ thâm nám",
+        "en": "Pure 20% Vitamin C serum for brightening and dark spot reduction"
+      },
+      "ingredients": {
+        "vi": "L-Ascorbic Acid 20%, Ferulic Acid, Vitamin E, Hyaluronic Acid",
+        "en": "L-Ascorbic Acid 20%, Ferulic Acid, Vitamin E, Hyaluronic Acid"
+      },
+      "howToUse": {
+        "vi": "Sử dụng 3-5 giọt vào buổi sáng sau khi rửa mặt. Massage nhẹ nhàng để serum thấm sâu. Thoa kem chống nắng sau 5 phút.",
+        "en": "Apply 3-5 drops in the morning after cleansing. Massage gently for absorption. Follow with sunscreen after 5 minutes."
+      },
+      "volume": "30ml",
+      "inStock": true,
+      "stockQuantity": 45,
+      "rating": 4.8,
+      "reviewCount": 234,
+      "tags": ["vitamin-c", "brightening", "anti-aging", "dark-spots"],
+      "featured": true,
+      "bestseller": true,
+      "new": false,
+      "benefits": {
+        "vi": [
+          "Làm sáng da đều màu",
+          "Mờ thâm nám, tàn nhang",
+          "Chống oxy hóa mạnh mẽ",
+          "Kích thích sản sinh collagen",
+          "Bảo vệ da khỏi tia UV"
+        ],
+        "en": [
+          "Brightens and evens skin tone",
+          "Fades dark spots and freckles",
+          "Powerful antioxidant protection",
+          "Stimulates collagen production",
+          "Protects against UV damage"
+        ]
+      },
+      "suitableFor": {
+        "vi": "Da thiếu sức sống, da xỉn màu, da có nám, tàn nhang",
+        "en": "Dull skin, uneven tone, dark spots, freckles"
+      }
+    },
+    {
+      "id": "product-002",
+      "slug": "hyaluronic-acid-hydrating-serum",
+      "name": {
+        "vi": "Serum Hyaluronic Acid Cấp Ẩm Sâu",
+        "en": "Hyaluronic Acid Hydrating Serum"
+      },
+      "category": "skincare",
+      "brand": "La Roche-Posay",
+      "price": 89,
+      "originalPrice": null,
+      "currency": "CAD",
+      "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop&q=80"
+      ],
+      "description": {
+        "vi": "Serum Hyaluronic Acid 5 trọng lượng phân tử khác nhau giúp cấp ẩm đa tầng cho da. Công thức nhẹ, thấm nhanh, phù hợp cho mọi loại da kể cả da nhạy cảm.",
+        "en": "Hyaluronic Acid serum with 5 molecular weights for multi-layer hydration. Lightweight formula absorbs quickly, suitable for all skin types including sensitive."
+      },
+      "shortDescription": {
+        "vi": "Serum HA 5 trọng lượng phân tử cấp ẩm đa tầng",
+        "en": "5-weight HA serum for multi-layer hydration"
+      },
+      "ingredients": {
+        "vi": "Hyaluronic Acid (5 MW), Glycerin, Niacinamide, Panthenol",
+        "en": "Hyaluronic Acid (5 MW), Glycerin, Niacinamide, Panthenol"
+      },
+      "howToUse": {
+        "vi": "Sử dụng 2 lần/ngày sau khi làm sạch da. Thoa đều lên mặt và cổ khi da còn ẩm. Thoa kem dưỡng để khóa ẩm.",
+        "en": "Use twice daily after cleansing. Apply evenly to face and neck on damp skin. Follow with moisturizer to lock in hydration."
+      },
+      "volume": "50ml",
+      "inStock": true,
+      "stockQuantity": 67,
+      "rating": 4.9,
+      "reviewCount": 456,
+      "tags": ["hyaluronic-acid", "hydration", "moisturizing", "sensitive-skin"],
+      "featured": true,
+      "bestseller": true,
+      "new": false,
+      "benefits": {
+        "vi": [
+          "Cấp ẩm sâu đa tầng",
+          "Làm căng mịn nếp nhăn",
+          "Tăng độ đàn hồi cho da",
+          "Không gây bít tắc lỗ chân lông",
+          "An toàn cho da nhạy cảm"
+        ],
+        "en": [
+          "Multi-layer deep hydration",
+          "Plumps fine lines and wrinkles",
+          "Improves skin elasticity",
+          "Non-comedogenic",
+          "Safe for sensitive skin"
+        ]
+      },
+      "suitableFor": {
+        "vi": "Mọi loại da, đặc biệt da khô, da thiếu ẩm",
+        "en": "All skin types, especially dry and dehydrated skin"
+      }
+    },
+    {
+      "id": "product-003",
+      "slug": "retinol-anti-aging-cream",
+      "name": {
+        "vi": "Kem Retinol Chống Lão Hóa",
+        "en": "Retinol Anti-Aging Cream"
+      },
+      "category": "skincare",
+      "brand": "CeraVe",
+      "price": 129,
+      "originalPrice": null,
+      "currency": "CAD",
+      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop&q=80"
+      ],
+      "description": {
+        "vi": "Kem đêm Retinol 0.5% kết hợp Ceramide giúp giảm nếp nhăn, làm mờ vết thâm, cải thiện kết cấu da. Công thức nhẹ nhàng phù hợp cho người mới dùng Retinol.",
+        "en": "0.5% Retinol night cream with Ceramides reduces wrinkles, fades dark spots, improves skin texture. Gentle formula perfect for retinol beginners."
+      },
+      "shortDescription": {
+        "vi": "Kem đêm Retinol 0.5% + Ceramide chống lão hóa",
+        "en": "0.5% Retinol + Ceramide night cream for anti-aging"
+      },
+      "ingredients": {
+        "vi": "Retinol 0.5%, Ceramide Complex, Niacinamide, Hyaluronic Acid",
+        "en": "Retinol 0.5%, Ceramide Complex, Niacinamide, Hyaluronic Acid"
+      },
+      "howToUse": {
+        "vi": "Chỉ sử dụng vào buổi tối. Bắt đầu với 2-3 lần/tuần, tăng dần lên hàng đêm. Bôi một lớp mỏng sau bước serum. BẮT BUỘC dùng kem chống nắng ban ngày.",
+        "en": "Use only at night. Start 2-3 times/week, gradually increase to nightly. Apply thin layer after serum. MUST use sunscreen during the day."
+      },
+      "volume": "40ml",
+      "inStock": true,
+      "stockQuantity": 32,
+      "rating": 4.7,
+      "reviewCount": 189,
+      "tags": ["retinol", "anti-aging", "wrinkles", "night-cream"],
+      "featured": false,
+      "bestseller": true,
+      "new": false,
+      "benefits": {
+        "vi": [
+          "Giảm nếp nhăn rõ rệt",
+          "Làm mờ vết thâm mụn",
+          "Cải thiện kết cấu da",
+          "Tăng độ đàn hồi",
+          "Làm săn chắc da"
+        ],
+        "en": [
+          "Visibly reduces wrinkles",
+          "Fades acne marks",
+          "Improves skin texture",
+          "Increases elasticity",
+          "Firms skin"
+        ]
+      },
+      "suitableFor": {
+        "vi": "Da có dấu hiệu lão hóa, da chảy xệ, da sạm màu",
+        "en": "Aging skin, sagging skin, hyperpigmentation"
+      }
+    },
+    {
+      "id": "product-004",
+      "slug": "cushion-foundation-natural-glow",
+      "name": {
+        "vi": "Phấn Nước Cushion Che Phủ Tự Nhiên",
+        "en": "Natural Glow Cushion Foundation"
+      },
+      "category": "cosmetics",
+      "brand": "Laneige",
+      "price": 59,
+      "originalPrice": 69,
+      "currency": "CAD",
+      "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&h=800&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&h=800&fit=crop&q=80"
+      ],
+      "description": {
+        "vi": "Phấn nước cushion che phủ tự nhiên với công thức SPF 50+ PA+++. Kết cấu mỏng nhẹ, lâu trôi 24h, kiểm soát dầu nhưng vẫn giữ ẩm cho da.",
+        "en": "Natural coverage cushion foundation with SPF 50+ PA+++. Lightweight formula, 24-hour wear, controls oil while maintaining hydration."
+      },
+      "shortDescription": {
+        "vi": "Phấn nước SPF 50+ che phủ tự nhiên, lâu trôi 24h",
+        "en": "SPF 50+ cushion foundation, 24-hour wear"
+      },
+      "ingredients": {
+        "vi": "Titanium Dioxide, Hyaluronic Acid, Niacinamide, Adenosine",
+        "en": "Titanium Dioxide, Hyaluronic Acid, Niacinamide, Adenosine"
+      },
+      "howToUse": {
+        "vi": "Chấm đều phấn lên mặt bằng bông phấn. Tán đều từ trong ra ngoài. Phủ thêm lớp để tăng độ che phủ.",
+        "en": "Pat foundation evenly onto face with puff. Blend outward from center. Layer for more coverage."
+      },
+      "volume": "15g + Refill",
+      "shades": ["21 Natural Beige", "23 Sand Beige", "25 Medium Beige"],
+      "inStock": true,
+      "stockQuantity": 28,
+      "rating": 4.6,
+      "reviewCount": 342,
+      "tags": ["cushion", "foundation", "spf", "long-wear", "natural-finish"],
+      "featured": false,
+      "bestseller": false,
+      "new": true,
+      "benefits": {
+        "vi": [
+          "Che phủ tự nhiên mịn màng",
+          "SPF 50+ PA+++ bảo vệ UVA/UVB",
+          "Kiểm soát dầu suốt ngày",
+          "Giữ ẩm cho da",
+          "Lâu trôi 24 giờ"
+        ],
+        "en": [
+          "Natural seamless coverage",
+          "SPF 50+ PA+++ UVA/UVB protection",
+          "All-day oil control",
+          "Maintains hydration",
+          "24-hour long wear"
+        ]
+      },
+      "suitableFor": {
+        "vi": "Mọi loại da, đặc biệt da hỗn hợp, da dầu",
+        "en": "All skin types, especially combination and oily skin"
+      }
+    },
+    {
+      "id": "product-005",
+      "slug": "collagen-beauty-drink",
+      "name": {
+        "vi": "Nước Uống Collagen Làm Đẹp Da",
+        "en": "Collagen Beauty Drink"
+      },
+      "category": "supplements",
+      "brand": "Shiseido",
+      "price": 79,
+      "originalPrice": null,
+      "currency": "CAD",
+      "image": "https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=800&h=800&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=800&h=800&fit=crop&q=80"
+      ],
+      "description": {
+        "vi": "Nước uống Collagen peptide 5000mg kết hợp Vitamin C, Hyaluronic Acid giúp cải thiện độ đàn hồi da, giảm nếp nhăn từ bên trong. Hương đào tự nhiên dễ uống.",
+        "en": "5000mg Collagen peptide drink with Vitamin C, Hyaluronic Acid improves skin elasticity, reduces wrinkles from within. Natural peach flavor."
+      },
+      "shortDescription": {
+        "vi": "Collagen 5000mg + Vitamin C làm đẹp da từ bên trong",
+        "en": "5000mg Collagen + Vitamin C for beauty from within"
+      },
+      "ingredients": {
+        "vi": "Collagen Peptide 5000mg, Vitamin C, Hyaluronic Acid, Ceramide",
+        "en": "Collagen Peptide 5000mg, Vitamin C, Hyaluronic Acid, Ceramide"
+      },
+      "howToUse": {
+        "vi": "Uống 1 chai/ngày vào buổi tối trước khi ngủ. Lắc đều trước khi uống. Sử dụng liên tục tối thiểu 3 tháng để thấy hiệu quả rõ rệt.",
+        "en": "Drink 1 bottle daily at night before sleep. Shake well before drinking. Use continuously for at least 3 months for visible results."
+      },
+      "volume": "50ml x 30 bottles",
+      "inStock": true,
+      "stockQuantity": 18,
+      "rating": 4.8,
+      "reviewCount": 267,
+      "tags": ["collagen", "supplement", "anti-aging", "beauty-drink"],
+      "featured": true,
+      "bestseller": true,
+      "new": false,
+      "benefits": {
+        "vi": [
+          "Tăng độ đàn hồi cho da",
+          "Giảm nếp nhăn, chống lão hóa",
+          "Làm sáng da đều màu",
+          "Tăng cường độ ẩm cho da",
+          "Cải thiện móng tóc"
+        ],
+        "en": [
+          "Improves skin elasticity",
+          "Reduces wrinkles, anti-aging",
+          "Brightens and evens skin tone",
+          "Boosts skin hydration",
+          "Strengthens hair and nails"
+        ]
+      },
+      "suitableFor": {
+        "vi": "Người từ 25 tuổi trở lên, da có dấu hiệu lão hóa",
+        "en": "Ages 25+, skin showing aging signs"
+      }
+    },
+    {
+      "id": "product-006",
+      "slug": "jade-roller-gua-sha-set",
+      "name": {
+        "vi": "Bộ Lăn Ngọc Bích + Gua Sha Massage Mặt",
+        "en": "Jade Roller + Gua Sha Facial Massage Set"
+      },
+      "category": "tools",
+      "brand": "Mount Lai",
+      "price": 45,
+      "originalPrice": null,
+      "currency": "CAD",
+      "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=800&h=800&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=800&h=800&fit=crop&q=80"
+      ],
+      "description": {
+        "vi": "Bộ dụng cụ massage mặt bằng ngọc bích 100% tự nhiên. Lăn ngọc bích giúp tăng tuần hoàn máu, giảm phù nề. Gua Sha định hình khuôn mặt, giảm căng cơ.",
+        "en": "100% natural jade facial massage tool set. Jade roller boosts circulation, reduces puffiness. Gua Sha contours face, relieves muscle tension."
+      },
+      "shortDescription": {
+        "vi": "Ngọc bích 100% tự nhiên massage mặt, giảm phù nề",
+        "en": "100% natural jade facial massage, reduces puffiness"
+      },
+      "ingredients": {
+        "vi": "Ngọc Bích Tự Nhiên (Jade Stone)",
+        "en": "Natural Jade Stone"
+      },
+      "howToUse": {
+        "vi": "Sử dụng sau khi thoa serum/kem dưỡng. Lăn từ trong ra ngoài, từ dưới lên trên. Dùng Gua Sha vuốt theo đường massage. Làm lạnh trong tủ lạnh trước dùng để tăng hiệu quả giảm phù.",
+        "en": "Use after applying serum/moisturizer. Roll outward and upward. Use Gua Sha following massage lines. Refrigerate before use for enhanced de-puffing."
+      },
+      "volume": "1 set (Roller + Gua Sha)",
+      "inStock": true,
+      "stockQuantity": 54,
+      "rating": 4.7,
+      "reviewCount": 178,
+      "tags": ["jade-roller", "gua-sha", "facial-massage", "beauty-tool"],
+      "featured": false,
+      "bestseller": false,
+      "new": false,
+      "benefits": {
+        "vi": [
+          "Tăng tuần hoàn máu",
+          "Giảm phù nề, bọng mắt",
+          "Định hình khuôn mặt V-line",
+          "Giúp serum thấm sâu",
+          "Thư giãn cơ mặt"
+        ],
+        "en": [
+          "Boosts blood circulation",
+          "Reduces puffiness and eye bags",
+          "Contours V-line face shape",
+          "Enhances serum absorption",
+          "Relaxes facial muscles"
+        ]
+      },
+      "suitableFor": {
+        "vi": "Mọi loại da, đặc biệt da phù nề buổi sáng",
+        "en": "All skin types, especially morning puffiness"
+      }
+    }
+  ]
+}

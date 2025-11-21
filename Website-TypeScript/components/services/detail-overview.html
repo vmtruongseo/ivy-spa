@@ -1,0 +1,523 @@
+<!-- Service Detail Overview Component -->
+<section class="service-overview section-padding">
+    <div class="container">
+        <div class="overview-grid">
+            <!-- Main Description -->
+            <div class="overview-description">
+                <div class="section-header">
+                    <h2 class="section-title--medium" data-i18n="service.overview.title">Tổng Quan Dịch Vụ</h2>
+                    <p class="section-subtitle" data-i18n="service.overview.subtitle">
+                        Tìm hiểu chi tiết về dịch vụ và quy trình thực hiện
+                    </p>
+                </div>
+                <p class="service-short-desc" id="serviceShortDesc"></p>
+                <div class="service-long-desc" id="serviceLongDesc"></div>
+                
+                <!-- Key Highlights -->
+                <div class="service-highlights" id="serviceHighlights">
+                    <!-- Will be populated dynamically -->
+                </div>
+            </div>
+            
+            <!-- Quick Info Sidebar -->
+            <div class="overview-sidebar">
+                <div class="quick-info-card">
+                    <h3 class="quick-info-title" data-i18n="service.overview.quickInfo">Thông Tin Nhanh</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <span class="material-icons">schedule</span>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label" data-i18n="service.overview.duration">Thời gian</span>
+                            <span class="info-value" id="infoDuration">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" id="infoSessionsContainer" style="display:none;">
+                        <div class="info-icon">
+                            <span class="material-icons">event_repeat</span>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label" data-i18n="service.overview.sessions">Số buổi</span>
+                            <span class="info-value" id="infoSessions">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" id="infoWarrantyContainer" style="display:none;">
+                        <div class="info-icon">
+                            <span class="material-icons">verified</span>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label" data-i18n="service.overview.warranty">Bảo hành</span>
+                            <span class="info-value" id="infoWarranty">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item info-price">
+                        <div class="info-icon">
+                            <span class="material-icons">payments</span>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label" data-i18n="service.overview.price">Giá dịch vụ</span>
+                            <span class="info-value price-value" id="infoPrice">-</span>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Button -->
+                    <button class="btn btn-primary btn-block" id="overviewBookingBtn">
+                        <span class="material-icons">event_available</span>
+                        <span data-i18n="common.bookNow">Đặt lịch ngay</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Service Overview Section */
+.service-overview {
+    background: var(--spa-body, #FFFAFB);
+}
+
+[data-theme="dark"] .service-overview {
+    background: #0f1010;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 64px;
+}
+
+/* Description Column */
+.overview-description {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.section-header {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-family: 'Playfair', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 12px 0;
+}
+
+[data-theme="dark"] .section-title {
+    color: #e8e6e3;
+}
+
+.section-subtitle {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    margin: 0;
+}
+
+[data-theme="dark"] .section-subtitle {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.service-short-desc {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ivy-primary, #0ABAB5);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.service-long-desc {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.8);
+    line-height: 1.8;
+}
+
+[data-theme="dark"] .service-long-desc {
+    color: rgba(232, 230, 227, 0.8);
+}
+
+.service-long-desc p {
+    margin: 0 0 16px 0;
+}
+
+.service-long-desc p:last-child {
+    margin-bottom: 0;
+}
+
+/* Highlights */
+.service-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(10, 186, 181, 0.05);
+    border-left: 3px solid var(--ivy-primary, #0ABAB5);
+    border-radius: 4px;
+}
+
+[data-theme="dark"] .highlight-item {
+    background: rgba(10, 186, 181, 0.1);
+}
+
+.highlight-item .material-icons {
+    color: var(--ivy-primary, #0ABAB5);
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.highlight-item .highlight-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .highlight-item .highlight-text {
+    color: #e8e6e3;
+}
+
+/* Quick Info Sidebar */
+.overview-sidebar {
+    position: relative;
+}
+
+.quick-info-card {
+    position: sticky;
+    top: 120px;
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.1);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .quick-info-card {
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.quick-info-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 24px 0;
+}
+
+[data-theme="dark"] .quick-info-title {
+    color: #e8e6e3;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(43, 44, 40, 0.08);
+}
+
+[data-theme="dark"] .info-item {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.info-item:last-of-type {
+    border-bottom: none;
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.info-icon .material-icons {
+    color: var(--ivy-primary, #0ABAB5);
+    font-size: 22px;
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.info-label {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .info-label {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+.info-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .info-value {
+    color: #e8e6e3;
+}
+
+.info-price {
+    margin-top: 8px;
+    padding-top: 24px;
+    border-top: 2px solid rgba(10, 186, 181, 0.2);
+}
+
+.price-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 24px;
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .overview-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    
+    .quick-info-card {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .service-short-desc {
+        font-size: 16px;
+    }
+    
+    .service-long-desc {
+        font-size: 15px;
+    }
+    
+    .quick-info-card {
+        padding: 24px;
+    }
+    
+    .service-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    function initOverview() {
+        if (!window.serviceData) {
+            console.warn('[Detail Overview] Waiting for serviceData...');
+            return;
+        }
+        
+        const data = window.serviceData;
+        const lang = localStorage.getItem('language') || 'vi';
+        
+        // Populate descriptions
+        const shortDescEl = document.getElementById('serviceShortDesc');
+        const longDescEl = document.getElementById('serviceLongDesc');
+        
+        // Get description from data.description[lang] or data.description object
+        let descriptionText = '';
+        if (typeof data.description === 'object') {
+            descriptionText = data.description[lang] || data.description.vi || data.description.en || '';
+        } else if (typeof data.description === 'string') {
+            descriptionText = data.description;
+        }
+        
+        // Use first 100 chars as short description if exists
+        if (shortDescEl && descriptionText) {
+            const shortText = descriptionText.length > 150 ? 
+                descriptionText.substring(0, 150) + '...' : 
+                descriptionText;
+            shortDescEl.textContent = shortText;
+        }
+        
+        // Use full description as long description
+        if (longDescEl && descriptionText) {
+            // Support paragraph breaks
+            if (descriptionText.includes('\n\n')) {
+                longDescEl.innerHTML = descriptionText.split('\n\n').map(p => `<p>${p}</p>`).join('');
+            } else {
+                longDescEl.innerHTML = `<p>${descriptionText}</p>`;
+            }
+        }
+        
+        // Populate quick info - Duration
+        const durationEl = document.getElementById('infoDuration');
+        if (durationEl && data.duration) {
+            const durationText = typeof data.duration === 'number' ? 
+                `${data.duration} ${lang === 'vi' ? 'phút' : 'minutes'}` : 
+                data.duration;
+            durationEl.textContent = durationText;
+        }
+        
+        // Sessions - only show if data exists
+        const sessionsContainer = document.getElementById('infoSessionsContainer');
+        const sessionsEl = document.getElementById('infoSessions');
+        if (data.sessions && data.sessions !== 'N/A') {
+            if (sessionsContainer) sessionsContainer.style.display = 'flex';
+            if (sessionsEl) {
+                const sessionsText = typeof data.sessions === 'string' ? 
+                    data.sessions : 
+                    `${data.sessions} ${lang === 'vi' ? 'buổi' : 'sessions'}`;
+                sessionsEl.textContent = sessionsText;
+            }
+        } else {
+            if (sessionsContainer) sessionsContainer.style.display = 'none';
+        }
+        
+        // Warranty - only show if data exists
+        const warrantyContainer = document.getElementById('infoWarrantyContainer');
+        const warrantyEl = document.getElementById('infoWarranty');
+        if (data.warranty && data.warranty !== 'N/A') {
+            if (warrantyContainer) warrantyContainer.style.display = 'flex';
+            if (warrantyEl) {
+                warrantyEl.textContent = typeof data.warranty === 'object' 
+                    ? (data.warranty[lang] || data.warranty.vi || data.warranty)
+                    : data.warranty;
+            }
+        } else {
+            if (warrantyContainer) warrantyContainer.style.display = 'none';
+        }
+        
+        // Price - handle multiple formats
+        const priceEl = document.getElementById('infoPrice');
+        if (priceEl) {
+            if (data.isFree) {
+                priceEl.textContent = lang === 'en' ? 'Free' : 'Miễn Phí';
+            } else if (data.price) {
+                if (typeof data.price === 'object') {
+                    // Object with display, from, to, etc
+                    if (data.price.display) {
+                        priceEl.textContent = data.price.display[lang] || data.price.display.vi || data.price.display;
+                    } else if (data.price.from && data.price.to) {
+                        priceEl.textContent = `$${data.price.from} - $${data.price.to}`;
+                    } else if (data.price.from) {
+                        priceEl.textContent = lang === 'en' ? `From $${data.price.from}` : `Từ $${data.price.from}`;
+                    } else {
+                        priceEl.textContent = lang === 'en' ? 'Contact for pricing' : 'Liên hệ';
+                    }
+                } else if (typeof data.price === 'number') {
+                    // Simple number
+                    priceEl.textContent = `$${data.price}`;
+                } else {
+                    priceEl.textContent = lang === 'en' ? 'Contact for pricing' : 'Liên hệ';
+                }
+            } else {
+                priceEl.textContent = lang === 'en' ? 'Contact for pricing' : 'Liên hệ';
+            }
+        }
+        
+        // Highlights (optional feature)
+        renderHighlights();
+        
+        // Booking button
+        const bookingBtn = document.getElementById('overviewBookingBtn');
+        if (bookingBtn) {
+            bookingBtn.addEventListener('click', function() {
+                if (typeof window.openBookingModal === 'function') {
+                    window.openBookingModal(data.id);
+                } else {
+                    console.warn('openBookingModal function not found');
+                }
+            });
+        }
+    }
+    
+    function renderHighlights() {
+        const highlightsContainer = document.getElementById('serviceHighlights');
+        if (!highlightsContainer) return;
+        
+        const data = window.serviceData;
+        const lang = localStorage.getItem('language') || 'vi';
+        
+        // If service has explicit highlights, use them
+        if (data.highlights && Array.isArray(data.highlights) && data.highlights.length > 0) {
+            highlightsContainer.innerHTML = data.highlights.map(h => {
+                const text = typeof h === 'object' ? (h.text?.[lang] || h.text?.vi || h.text) : h;
+                const icon = typeof h === 'object' ? (h.icon || 'check_circle') : 'check_circle';
+                return `
+                    <div class="highlight-item">
+                        <span class="material-icons">${icon}</span>
+                        <span class="highlight-text">${text}</span>
+                    </div>
+                `;
+            }).join('');
+            highlightsContainer.style.display = 'grid';
+        } else {
+            // Don't show auto-generated highlights - keep it clean
+            highlightsContainer.style.display = 'none';
+        }
+    }
+    
+    // Initialize when serviceData is loaded
+    function handleInit() {
+        if (window.serviceData) {
+            initOverview();
+        } else {
+            // Listen for serviceDataLoaded event
+            window.addEventListener('serviceDataLoaded', initOverview, { once: true });
+            
+            // Fallback: Try again after a short delay
+            setTimeout(() => {
+                if (window.serviceData && !document.querySelector('.overview-grid .service-short-desc')?.textContent) {
+                    initOverview();
+                }
+            }, 500);
+        }
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', handleInit);
+    } else {
+        handleInit();
+    }
+    
+    // Re-render on language change
+    window.addEventListener('languageChanged', initOverview);
+})();
+</script>

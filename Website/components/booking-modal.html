@@ -1,0 +1,439 @@
+﻿<!-- IVY Spa Booking Modal Component -->
+<!-- Include this HTML in your page and import booking-modal.js -->
+
+<!-- Message Box Notification -->
+<div id="message-box" class="hidden fixed top-6 left-1/2 transform -translate-x-1/2 z-[10000] bg-white px-6 py-4 rounded-xl shadow-2xl border-l-4 border-spa-primary animate-fade-in">
+    <div class="flex items-center gap-3">
+        <i class="material-icons text-spa-primary">info</i>
+        <p id="message-content" class="font-montserrat text-sm text-spa-ink"></p>
+    </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal">
+    <div class="modal-content">
+        <!-- Modal Header with Close Button -->
+        <div class="bg-spa-subtle px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+            <h3 class="text-2xl font-playfair font-semibold text-spa-ink">Đặt Lịch Hẹn</h3>
+            <button class="modal-close w-10 h-10 rounded-full hover:bg-gray-200 transition-colors flex items-center justify-center" id="close-booking-modal">
+                <i class="material-icons text-gray-600">close</i>
+            </button>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="bg-white px-6 py-5 border-b border-gray-100">
+            <div class="flex items-center justify-between mb-3">
+                <h4 id="booking-step-title" class="text-lg font-montserrat font-semibold text-spa-ink">Bước 1: Chọn Chi Nhánh & Dịch Vụ</h4>
+                <span class="text-sm font-montserrat font-medium text-gray-500">
+                    <span id="booking-current-step">1</span>/4
+                </span>
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
+                <div id="booking-step-indicator" class="bg-spa-secondary h-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Step Content Container -->
+        <div id="booking-steps-container" class="px-6 py-6 bg-white">
+            <!-- Content will be dynamically inserted here by booking-modal.js -->
+        </div>
+
+        <!-- Modal Footer with Navigation Buttons -->
+        <div class="px-6 py-4 bg-spa-subtle border-t border-gray-100 flex justify-between items-center gap-4">
+            <button id="booking-prev-btn" onclick="handlePrevStep()" class="btn btn-ghost" style="display: none;">
+                <i class="material-icons mr-2">arrow_back</i>
+                QUAY LẠI
+            </button>
+            <div class="flex-1"></div>
+            <button id="booking-next-btn" onclick="handleNextStep()" class="btn btn-primary">
+                TIẾP TỤC
+                <i class="material-icons ml-2">arrow_forward</i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Modal Base Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        z-index: 9999;
+        overflow: hidden;
+        padding: 0;
+    }
+    
+    .modal.active,
+    .modal.is-open {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .modal-content {
+        background: white;
+        border-radius: 16px;
+        max-width: 900px;
+        width: 100%;
+        height: auto;
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalSlideIn 0.3s ease-out;
+        overflow: hidden;
+    }
+    
+    /* Sticky Header */
+    .modal-content > .bg-spa-subtle:first-child,
+    .modal-content > .bg-white:nth-child(2) {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: white;
+        flex-shrink: 0;
+    }
+    
+    /* Scrollable Content */
+    #booking-steps-container {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        min-height: 0;
+    }
+    
+    /* Hide scrollbar but keep functionality */
+    #booking-steps-container::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    #booking-steps-container::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    
+    #booking-steps-container::-webkit-scrollbar-thumb {
+        background: rgba(10, 186, 181, 0.2);
+        border-radius: 3px;
+    }
+    
+    #booking-steps-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(10, 186, 181, 0.4);
+    }
+    
+    /* Sticky Footer */
+    .modal-content > .bg-spa-subtle:last-child {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        background: #FFFAFB;
+        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+        flex-shrink: 0;
+    }
+    
+    /* Dark Mode */
+    [data-theme="dark"] .modal {
+        background: rgba(0, 0, 0, 0.8);
+    }
+    
+    [data-theme="dark"] .modal-content {
+        background: rgba(26, 29, 29, 0.95);
+        border: 1px solid rgba(232, 230, 227, 0.1);
+    }
+    
+    [data-theme="dark"] .modal-content > .bg-spa-subtle {
+        background: rgba(26, 29, 29, 0.8) !important;
+        border-color: rgba(232, 230, 227, 0.1);
+    }
+    
+    [data-theme="dark"] .modal-content h3,
+    [data-theme="dark"] .modal-content h4 {
+        color: var(--text-primary-dark, #e8e6e3);
+    }
+    
+    [data-theme="dark"] #booking-step-indicator {
+        background: var(--primary-color);
+    }
+    
+    [data-theme="dark"] #booking-steps-container {
+        background: rgba(26, 29, 29, 0.7);
+    }
+    
+    [data-theme="dark"] .modal-content > .bg-spa-subtle:last-child {
+        background: rgba(26, 29, 29, 0.9) !important;
+        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    [data-theme="dark"] .btn-ghost {
+        color: rgba(232, 230, 227, 0.8);
+        border-color: rgba(232, 230, 227, 0.2);
+    }
+    
+    [data-theme="dark"] .btn-ghost:hover {
+        background: rgba(232, 230, 227, 0.1);
+    }
+    
+    [data-theme="dark"] #message-box {
+        background: rgba(26, 29, 29, 0.95);
+        border-left-color: var(--primary-color);
+        color: var(--text-primary-dark, #e8e6e3);
+    }
+    
+    /* Dark Mode - Progress Step Text */
+    [data-theme="dark"] #booking-current-step,
+    [data-theme="dark"] .text-gray-500 {
+        color: rgba(232, 230, 227, 0.7) !important;
+    }
+    
+    /* Dark Mode - Promotion Banner */
+    [data-theme="dark"] .bg-teal-50 {
+        background: rgba(10, 186, 181, 0.15) !important;
+    }
+    
+    [data-theme="dark"] .text-gray-700 {
+        color: rgba(232, 230, 227, 0.85) !important;
+    }
+    
+    /* Dark Mode - Checkbox Labels */
+    [data-theme="dark"] .bg-white\/60 {
+        background: rgba(26, 29, 29, 0.6) !important;
+    }
+    
+    [data-theme="dark"] .bg-white\/60:hover,
+    [data-theme="dark"] .hover\:bg-white:hover {
+        background: rgba(26, 29, 29, 0.8) !important;
+    }
+    
+    /* Dark Mode - Location Cards */
+    [data-theme="dark"] .location-card {
+        background: rgba(26, 29, 29, 0.6);
+        border-color: rgba(232, 230, 227, 0.2) !important;
+    }
+    
+    [data-theme="dark"] .location-card.border-spa-primary {
+        background: rgba(10, 186, 181, 0.15);
+        border-color: var(--primary-color) !important;
+    }
+    
+    [data-theme="dark"] .location-card h4 {
+        color: var(--text-primary-dark) !important;
+    }
+    
+    [data-theme="dark"] .text-gray-600 {
+        color: rgba(232, 230, 227, 0.75) !important;
+    }
+    
+    /* Dark Mode - Service Cards */
+    [data-theme="dark"] .service-card {
+        background: rgba(26, 29, 29, 0.6);
+        border-color: rgba(232, 230, 227, 0.2) !important;
+    }
+    
+    [data-theme="dark"] .service-card.border-spa-primary {
+        background: rgba(10, 186, 181, 0.15);
+        border-color: var(--primary-color) !important;
+    }
+    
+    [data-theme="dark"] .service-card h5 {
+        color: var(--text-primary-dark) !important;
+    }
+    
+    /* Dark Mode - Search Input */
+    [data-theme="dark"] .bg-gray-50 {
+        background: rgba(26, 29, 29, 0.8) !important;
+        color: var(--text-primary-dark);
+    }
+    
+    [data-theme="dark"] .border-gray-200 {
+        border-color: rgba(232, 230, 227, 0.2) !important;
+    }
+    
+    [data-theme="dark"] .text-gray-400 {
+        color: rgba(232, 230, 227, 0.6) !important;
+    }
+    
+    /* Dark Mode - Category Filter Buttons */
+    [data-theme="dark"] .category-filter-btn {
+        background: rgba(26, 29, 29, 0.6);
+        border-color: rgba(232, 230, 227, 0.2) !important;
+        color: rgba(232, 230, 227, 0.8);
+    }
+    
+    [data-theme="dark"] .category-filter-btn.border-spa-primary {
+        background: rgba(10, 186, 181, 0.2);
+        border-color: var(--primary-color) !important;
+    }
+    
+    /* Dark Mode - Quick Date/Time Buttons */
+    [data-theme="dark"] .quick-date-btn,
+    [data-theme="dark"] .quick-time-btn {
+        background: rgba(26, 29, 29, 0.6);
+        border-color: rgba(232, 230, 227, 0.2) !important;
+        color: rgba(232, 230, 227, 0.8);
+    }
+    
+    [data-theme="dark"] .quick-date-btn:hover,
+    [data-theme="dark"] .quick-time-btn:hover {
+        background: rgba(26, 29, 29, 0.8);
+        border-color: var(--primary-color) !important;
+    }
+    
+    [data-theme="dark"] .quick-date-btn.border-spa-primary,
+    [data-theme="dark"] .quick-time-btn.border-spa-primary {
+        background: rgba(10, 186, 181, 0.2);
+        border-color: var(--primary-color) !important;
+    }
+    
+    /* Dark Mode - Form Inputs */
+    [data-theme="dark"] input[type="text"],
+    [data-theme="dark"] input[type="email"],
+    [data-theme="dark"] input[type="tel"],
+    [data-theme="dark"] textarea,
+    [data-theme="dark"] select {
+        background: rgba(26, 29, 29, 0.8) !important;
+        color: var(--text-primary-dark) !important;
+        border-color: rgba(232, 230, 227, 0.2) !important;
+    }
+    
+    [data-theme="dark"] input::placeholder,
+    [data-theme="dark"] textarea::placeholder {
+        color: rgba(232, 230, 227, 0.4) !important;
+    }
+    
+    /* Dark Mode - Summary Section */
+    [data-theme="dark"] .border-b {
+        border-color: rgba(232, 230, 227, 0.15) !important;
+    }
+    
+    [data-theme="dark"] .bg-white {
+        background: rgba(26, 29, 29, 0.5) !important;
+    }
+    
+    /* Dark Mode - Modal Close Button */
+    [data-theme="dark"] .modal-close {
+        color: rgba(232, 230, 227, 0.8);
+    }
+    
+    [data-theme="dark"] .modal-close:hover {
+        background: rgba(232, 230, 227, 0.15) !important;
+        color: var(--text-primary-dark);
+    }
+    
+    /* Dark Mode - Material Icons */
+    [data-theme="dark"] .material-icons {
+        color: rgba(232, 230, 227, 0.7);
+    }
+    
+    [data-theme="dark"] .text-spa-primary .material-icons {
+        color: var(--primary-color);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .modal.is-open {
+            padding: 10px;
+        }
+        
+        .modal-content {
+            height: auto;
+            max-height: 95vh;
+            border-radius: 12px;
+        }
+    }
+    
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    .modal-close {
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .modal-close:hover {
+        background: #f3f4f6;
+        transform: rotate(90deg);
+    }
+    
+    /* Animation for message box */
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -20px);
+        }
+        to {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    }
+    
+    .animate-fade-in {
+        animation: fade-in 0.3s ease-out;
+    }
+    
+    /* Ensure message box is always on top */
+    #message-box {
+        z-index: 10000 !important;
+    }
+    
+    /* Selected Item Styles - Following IVY Design Guidelines */
+    .location-card.border-spa-primary,
+    .service-card.border-spa-primary,
+    .category-card.border-spa-primary,
+    button.border-spa-primary.bg-spa-subtle {
+        background: color-mix(in srgb, var(--primary-color, #0ABAB5) 5%, white) !important;
+        border-color: var(--primary-color, #0ABAB5) !important;
+    }
+    
+    /* Hover state for selectable items */
+    .location-card:hover,
+    .service-card:hover,
+    .category-card:hover {
+        box-shadow: 0 4px 12px rgba(10, 186, 181, 0.15);
+    }
+    
+    /* Selected state with check icon */
+    .location-card.border-spa-primary .material-icons.text-spa-primary,
+    .service-card.border-spa-primary .material-icons.text-spa-primary {
+        filter: drop-shadow(0 2px 4px rgba(10, 186, 181, 0.3));
+    }
+    
+    /* Custom scrollbar styling */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(10, 186, 181, 0.3);
+        border-radius: 3px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(10, 186, 181, 0.5);
+    }
+    
+    /* Firefox scrollbar */
+    .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(10, 186, 181, 0.3) #f1f1f1;
+    }
+</style>

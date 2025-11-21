@@ -1,0 +1,318 @@
+﻿<!-- Facilities Gallery Section -->
+<section class="facilities-gallery">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Our Facilities</span>
+            <h2 class="section-title">
+                Modern & <span class="title-highlight">Luxurious</span> Spaces
+            </h2>
+            <p class="section-description">
+                Each location features premium equipment, private treatment rooms, 
+                and comfortable relaxation areas designed for your ultimate experience.
+            </p>
+        </div>
+
+        <!-- Facilities Grid -->
+        <div class="facilities-grid">
+            <!-- Reception & Lobby -->
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <span class="material-icons">meeting_room</span>
+                </div>
+                <h3 class="facility-title">Elegant Reception</h3>
+                <p class="facility-description">
+                    Welcoming lobby with comfortable seating and refreshments
+                </p>
+            </div>
+
+            <!-- Treatment Rooms -->
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <span class="material-icons">king_bed</span>
+                </div>
+                <h3 class="facility-title">Private Treatment Rooms</h3>
+                <p class="facility-description">
+                    8-12 individual rooms with state-of-the-art equipment
+                </p>
+            </div>
+
+            <!-- Technology -->
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <span class="material-icons">science</span>
+                </div>
+                <h3 class="facility-title">Korean Technology</h3>
+                <p class="facility-description">
+                    Advanced IPL, RF, and laser systems from South Korea
+                </p>
+            </div>
+
+            <!-- Hygiene -->
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <span class="material-icons">health_and_safety</span>
+                </div>
+                <h3 class="facility-title">Sanitation Standards</h3>
+                <p class="facility-description">
+                    Medical-grade sterilization and strict hygiene protocols
+                </p>
+            </div>
+
+            <!-- Products -->
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <span class="material-icons">spa</span>
+                </div>
+                <h3 class="facility-title">Premium Products</h3>
+                <p class="facility-description">
+                    Korean and European skincare brands certified for safety
+                </p>
+            </div>
+
+            <!-- Parking -->
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <span class="material-icons">local_parking</span>
+                </div>
+                <h3 class="facility-title">Free Parking</h3>
+                <p class="facility-description">
+                    Ample parking space available at all locations
+                </p>
+            </div>
+        </div>
+
+        <!-- Image Showcase (Placeholder for actual photos) -->
+        <div class="facilities-showcase">
+            <div class="showcase-item showcase-large">
+                <div class="showcase-placeholder">
+                    <span class="material-icons">photo_camera</span>
+                    <p>Reception Area</p>
+                </div>
+            </div>
+            <div class="showcase-item">
+                <div class="showcase-placeholder">
+                    <span class="material-icons">photo_camera</span>
+                    <p>Treatment Room</p>
+                </div>
+            </div>
+            <div class="showcase-item">
+                <div class="showcase-placeholder">
+                    <span class="material-icons">photo_camera</span>
+                    <p>Equipment</p>
+                </div>
+            </div>
+            <div class="showcase-item">
+                <div class="showcase-placeholder">
+                    <span class="material-icons">photo_camera</span>
+                    <p>Relaxation Area</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.facilities-gallery {
+    padding: 100px 0; /* Increased padding */
+    background: linear-gradient(to bottom, 
+        var(--ivy-body, #FFFAFB) 0%, 
+        rgba(10, 186, 181, 0.03) 50%, 
+        var(--ivy-body, #FFFAFB) 100%);
+}
+
+[data-theme="dark"] .facilities-gallery {
+    background: linear-gradient(to bottom, 
+        var(--ivy-body, #1a1d1d) 0%, 
+        rgba(10, 186, 181, 0.05) 50%, 
+        var(--ivy-body, #1a1d1d) 100%);
+}
+
+.facilities-gallery .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.facilities-gallery .section-header {
+    text-align: center;
+    margin-bottom: 80px; /* Increased white space */
+}
+
+/* Facilities Grid */
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px; /* Increased white space between cards */
+    margin-bottom: 80px; /* Increased section spacing */
+}
+
+.facility-card {
+    text-align: center;
+    padding: 40px 32px; /* Increased padding for more white space */
+    background: white;
+    border-radius: 16px;
+    border: 1px solid rgba(10, 186, 181, 0.15); /* Subtle border */
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .facility-card {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+.facility-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--ivy-primary, #0ABAB5);
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.15);
+}
+
+.facility-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.1) 0%, 
+        rgba(191, 152, 80, 0.1) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.facility-icon .material-icons {
+    font-size: 36px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.facility-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 12px;
+}
+
+[data-theme="dark"] .facility-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.facility-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400; /* Ensure Futura stays at regular weight */
+    color: rgba(43, 44, 40, 0.7);
+    margin: 0;
+    line-height: 1.6;
+}
+
+[data-theme="dark"] .facility-description {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Facilities Showcase */
+.facilities-showcase {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.showcase-item {
+    aspect-ratio: 4/3;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(10, 186, 181, 0.05);
+}
+
+.showcase-item.showcase-large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.showcase-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.1) 0%, 
+        rgba(191, 152, 80, 0.1) 100%);
+}
+
+.showcase-placeholder .material-icons {
+    font-size: 48px;
+    color: var(--ivy-primary, #0ABAB5);
+    opacity: 0.5;
+}
+
+.showcase-placeholder p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(43, 44, 40, 0.5);
+    margin: 0;
+}
+
+[data-theme="dark"] .showcase-placeholder p {
+    color: rgba(232, 230, 227, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .facilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .facilities-showcase {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .showcase-item.showcase-large {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .facilities-gallery {
+        padding: 60px 0;
+    }
+    
+    .facilities-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 48px;
+    }
+    
+    .facility-card {
+        padding: 24px 20px;
+    }
+    
+    .facility-icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 16px;
+    }
+    
+    .facility-icon .material-icons {
+        font-size: 28px;
+    }
+    
+    .facility-title {
+        font-size: 16px;
+    }
+    
+    .facilities-showcase {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .showcase-item.showcase-large {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+</style>

@@ -1,0 +1,298 @@
+﻿<!-- Blog Tags Widget -->
+<div class="sidebar-widget tags-widget">
+  <div class="widget-header" onclick="toggleWidget(this)">
+    <h3 class="widget-title font-playfair">Tags Phổ Biến</h3>
+    <button class="widget-toggle" aria-label="Toggle tags">
+      <span class="material-symbols-outlined">expand_less</span>
+    </button>
+  </div>
+  
+  <div class="tag-cloud widget-content">
+    <a href="blog.html?tag=phun-may" class="tag-item">Phun Mày</a>
+    <a href="blog.html?tag=phun-moi" class="tag-item">Phun Môi</a>
+    <a href="blog.html?tag=noi-mi" class="tag-item">Nối Mi</a>
+    <a href="blog.html?tag=hydrafacial" class="tag-item">HydraFacial</a>
+    <a href="blog.html?tag=laser-pico" class="tag-item">Laser Pico</a>
+    <a href="blog.html?tag=cham-soc-da" class="tag-item">Chăm Sóc Da</a>
+    <a href="blog.html?tag=tri-mun" class="tag-item">Trị Mụn</a>
+    <a href="blog.html?tag=tri-nam" class="tag-item">Trị Nám</a>
+    <a href="blog.html?tag=da-sach" class="tag-item">Da Sạch</a>
+    <a href="blog.html?tag=xu-huong" class="tag-item">Xu Hướng</a>
+    <a href="blog.html?tag=cong-nghe" class="tag-item">Công Nghệ</a>
+    <a href="blog.html?tag=meo-hay" class="tag-item">Mẹo Hay</a>
+    <a href="blog.html?tag=vitamin-c" class="tag-item">Vitamin C</a>
+    <a href="blog.html?tag=duong-am" class="tag-item">Dưỡng Ẩm</a>
+    <a href="blog.html?tag=chong-nang" class="tag-item">Chống Nắng</a>
+    <a href="blog.html?tag=lam-trang" class="tag-item">Làm Trắng</a>
+    <a href="blog.html?tag=chong-lao-hoa" class="tag-item">Chống Lão Hóa</a>
+    <a href="blog.html?tag=da-nhay-cam" class="tag-item">Da Nhạy Cảm</a>
+    <a href="blog.html?tag=da-dau" class="tag-item">Da Dầu</a>
+    <a href="blog.html?tag=da-kho" class="tag-item">Da Khô</a>
+  </div>
+</div>
+
+<!-- Newsletter CTA -->
+<div class="sidebar-widget newsletter-widget">
+  <div class="widget-header" onclick="toggleWidget(this)">
+    <h3 class="newsletter-title font-playfair">Đăng Ký Newsletter</h3>
+    <button class="widget-toggle" aria-label="Toggle newsletter">
+      <span class="material-symbols-outlined">expand_less</span>
+    </button>
+  </div>
+  
+  <div class="widget-content">
+    <div class="newsletter-icon">
+      <span class="material-symbols-outlined">mail</span>
+    </div>
+    
+    <p class="newsletter-desc">
+      Nhận bài viết mới, khuyến mãi đặc biệt và mẹo làm đẹp qua email
+    </p>
+
+    <form class="newsletter-form">
+      <input 
+        type="email" 
+        class="newsletter-input" 
+        placeholder="Email của bạn..." 
+        required
+      aria-label="Email để nhận newsletter"
+    >
+    <button type="submit" class="newsletter-btn">
+      <span>Đăng Ký</span>
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+  </form>
+
+  <p class="newsletter-note">
+    <span class="material-symbols-outlined">lock</span>
+    <span>Chúng tôi không spam. Hủy đăng ký bất cứ lúc nào.</span>
+  </p>
+  </div>
+</div>
+
+<style>
+  /* Tag Cloud */
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag-item {
+    padding: 8px 14px;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .tag-link:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* Newsletter Widget */
+  .newsletter-widget {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--primary-color) 8%, var(--background-color)) 0%,
+      color-mix(in srgb, var(--primary-color) 3%, var(--background-color)) 100%);
+    border: 2px solid var(--primary-color);
+    text-align: center;
+  }
+
+  .newsletter-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-color);
+    border-radius: 50%;
+  }
+
+  .newsletter-icon .material-symbols-outlined {
+    font-size: 32px;
+    color: white;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .newsletter-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 12px;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .newsletter-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+
+  .newsletter-form {
+    margin-bottom: 16px;
+  }
+
+  .newsletter-input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+  }
+
+  .newsletter-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+
+  .newsletter-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    background: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .newsletter-btn:hover {
+    background: color-mix(in srgb, var(--primary-color) 90%, black);
+    transform: translateY(-2px);
+  }
+
+  .newsletter-btn .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .newsletter-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--text-tertiary);
+  }
+
+  .newsletter-note .material-symbols-outlined {
+    font-size: 14px;
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .tags-section {
+    border-top-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .tag-item {
+    background: rgba(26, 29, 29, 0.5);
+    color: rgba(232, 230, 227, 0.8);
+    border-color: rgba(232, 230, 227, 0.15);
+  }
+
+  [data-theme="dark"] .tag-item:hover {
+    background: var(--primary-color);
+    color: var(--ivy-ink);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+  }
+
+  [data-theme="dark"] .newsletter-widget {
+    background: linear-gradient(135deg,
+      rgba(26, 29, 29, 0.6) 0%,
+      rgba(10, 186, 181, 0.1) 50%,
+      rgba(26, 29, 29, 0.5) 100%);
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .newsletter-title {
+    color: var(--text-primary-dark);
+  }
+
+  [data-theme="dark"] .newsletter-input {
+    background: rgba(26, 29, 29, 0.8);
+    color: var(--text-primary-dark);
+    border-color: rgba(232, 230, 227, 0.2);
+  }
+
+  [data-theme="dark"] .newsletter-input::placeholder {
+    color: rgba(232, 230, 227, 0.4);
+  }
+
+  [data-theme="dark"] .newsletter-btn {
+    background: var(--primary-color);
+    color: var(--ivy-ink);
+  }
+
+  [data-theme="dark"] .newsletter-note {
+    color: rgba(232, 230, 227, 0.5);
+  }
+</style>
+
+<script>
+  // Newsletter form submission
+  (function() {
+    const newsletterForm = document.querySelector('.newsletter-form');
+    const newsletterInput = newsletterForm?.querySelector('.newsletter-input');
+    const newsletterBtn = newsletterForm?.querySelector('.newsletter-btn');
+
+    if (newsletterForm && newsletterInput && newsletterBtn) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const email = newsletterInput.value.trim();
+        if (!email) return;
+
+        // Disable button during submission
+        newsletterBtn.disabled = true;
+        newsletterBtn.innerHTML = '<span class="material-symbols-outlined rotating">sync</span><span>Đang xử lý...</span>';
+
+        // Simulate API call
+        setTimeout(() => {
+          newsletterBtn.innerHTML = '<span class="material-symbols-outlined">check_circle</span><span>Đã đăng ký!</span>';
+          newsletterBtn.style.background = '#4CAF50';
+          newsletterInput.value = '';
+
+          // Reset after 3 seconds
+          setTimeout(() => {
+            newsletterBtn.disabled = false;
+            newsletterBtn.innerHTML = '<span>Đăng Ký</span><span class="material-symbols-outlined">arrow_forward</span>';
+            newsletterBtn.style.background = '';
+          }, 3000);
+        }, 1500);
+      });
+    }
+  })();
+</script>
+
+<style>
+  @keyframes rotating {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .rotating {
+    animation: rotating 1s linear infinite;
+  }
+</style>

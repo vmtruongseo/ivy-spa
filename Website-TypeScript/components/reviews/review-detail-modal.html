@@ -1,0 +1,624 @@
+<!-- Review Detail Modal -->
+<div id="review-modal-overlay" class="modal-overlay" style="display: none;" onclick="closeReviewModal(event)">
+    <div class="modal-container" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeReviewModal()" aria-label="Close">
+            <span class="material-icons">close</span>
+        </button>
+        
+        <div class="modal-content">
+            <!-- Review Header -->
+            <div class="review-modal-header">
+                <div class="reviewer-info-large">
+                    <img src="" alt="" class="reviewer-avatar-large" id="modalReviewerAvatar">
+                    <div class="reviewer-details-large">
+                        <h3 class="reviewer-name-large" id="modalReviewerName">Nguyễn Thanh Hà</h3>
+                        <div class="review-meta">
+                            <div class="review-rating-large" id="modalReviewRating">
+                                <span class="material-icons">star</span>
+                                <span class="material-icons">star</span>
+                                <span class="material-icons">star</span>
+                                <span class="material-icons">star</span>
+                                <span class="material-icons">star</span>
+                            </div>
+                            <span class="review-date" id="modalReviewDate">15/11/2024</span>
+                        </div>
+                        <div class="service-tag-large" id="modalServiceTag">Phun Mày Ombre</div>
+                    </div>
+                </div>
+                <span class="verified-badge-large" id="modalVerifiedBadge">
+                    <span class="material-icons">verified</span>
+                    <span>Đã xác thực</span>
+                </span>
+            </div>
+
+            <!-- Review Content -->
+            <div class="review-modal-body">
+                <p class="review-text-full" id="modalReviewText">
+                    Mình đã trải nghiệm dịch vụ phun mày ở IVY và rất hài lòng! Chị phun mày rất tỉ mỉ, tư vấn kỹ càng về hình dáng phù hợp với gương mặt...
+                </p>
+
+                <!-- Review Photos Gallery -->
+                <div class="review-photos-gallery" id="modalReviewPhotos">
+                    <!-- Photos will be injected here -->
+                </div>
+
+                <!-- Review Stats -->
+                <div class="review-stats">
+                    <div class="stat-item">
+                        <span class="material-icons">schedule</span>
+                        <span id="modalServiceDuration">90 phút</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="material-icons">payments</span>
+                        <span id="modalServicePrice">$120</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="material-icons">location_on</span>
+                        <span id="modalLocation">IVY Spa Quận 1</span>
+                    </div>
+                </div>
+
+                <!-- IVY Response -->
+                <div class="ivy-response" id="modalIvyResponse" style="display: none;">
+                    <div class="response-header">
+                        <img src="assets/images/logo-icon.png" alt="IVY Spa" class="response-logo">
+                        <div>
+                            <strong>IVY Beauty Spa</strong>
+                            <span class="response-date" id="modalResponseDate">18/11/2024</span>
+                        </div>
+                    </div>
+                    <p class="response-text" id="modalResponseText">
+                        Cảm ơn chị đã tin tưởng và lựa chọn IVY!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal Actions -->
+            <div class="modal-actions">
+                <button class="btn-helpful" onclick="markHelpful()">
+                    <span class="material-icons">thumb_up</span>
+                    <span>Hữu ích</span>
+                    <span class="helpful-count" id="modalHelpfulCount">(28)</span>
+                </button>
+                <button class="btn-share" onclick="shareReview()">
+                    <span class="material-icons">share</span>
+                    <span>Chia sẻ</span>
+                </button>
+                <button class="btn-book-service" onclick="bookService()">
+                    <span class="material-icons">event_available</span>
+                    <span>Đặt Lịch Dịch Vụ Này</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-container {
+    background: var(--background-color, #FFFAFB);
+    border-radius: 16px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+[data-theme="dark"] .review-modal {
+    background: rgba(0, 0, 0, 0.92);
+}
+
+[data-theme="dark"] .modal-container {
+    background: rgba(26, 29, 29, 0.95);
+    border: 1px solid rgba(232, 230, 227, 0.15);
+}
+
+[data-theme="dark"] .modal-close {
+    background: rgba(232, 230, 227, 0.1);
+    color: var(--text-primary-dark);
+}
+
+[data-theme="dark"] .modal-close:hover {
+    background: var(--primary-color);
+    color: var(--ivy-ink);
+}
+
+[data-theme="dark"] .review-header h3 {
+    color: var(--text-primary-dark);
+}
+
+[data-theme="dark"] .review-rating {
+    color: var(--color-gold);
+}
+
+[data-theme="dark"] .review-content {
+    color: rgba(232, 230, 227, 0.8);
+}
+
+[data-theme="dark"] .review-author {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+[data-theme="dark"] .helpful-actions button {
+    background: rgba(26, 29, 29, 0.8);
+    color: rgba(232, 230, 227, 0.7);
+    border-color: rgba(232, 230, 227, 0.2);
+}
+
+.modal-close {
+    position: sticky;
+    top: 16px;
+    right: 16px;
+    float: right;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(43, 44, 40, 0.1);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 1;
+}
+
+.modal-close:hover {
+    background: rgba(43, 44, 40, 0.2);
+    transform: scale(1.1);
+}
+
+.modal-close .material-icons {
+    font-size: 24px;
+    color: var(--text-primary, #2B2C28);
+}
+
+.modal-content {
+    padding: 48px 40px 32px;
+}
+
+/* Review Header */
+.review-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid rgba(43, 44, 40, 0.1);
+}
+
+.reviewer-info-large {
+    display: flex;
+    gap: 16px;
+}
+
+.reviewer-avatar-large {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(10, 186, 181, 0.2);
+}
+
+.reviewer-name-large {
+    font-family: 'Playfair', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary, #2B2C28);
+    margin: 0 0 8px 0;
+}
+
+.review-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.review-rating-large {
+    display: flex;
+    gap: 4px;
+}
+
+.review-rating-large .material-icons {
+    font-size: 20px;
+    color: #FFB800;
+}
+
+.review-date {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+.service-tag-large {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color, #0ABAB5);
+}
+
+.verified-badge-large {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary-color, #0ABAB5);
+}
+
+.verified-badge-large .material-icons {
+    font-size: 20px;
+}
+
+/* Review Body */
+.review-modal-body {
+    margin-bottom: 32px;
+}
+
+.review-text-full {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--text-secondary, rgba(43, 44, 40, 0.9));
+    margin-bottom: 24px;
+    white-space: pre-line;
+}
+
+.review-photos-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.review-photos-gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.review-photos-gallery img:hover {
+    transform: scale(1.05);
+}
+
+.review-stats {
+    display: flex;
+    gap: 24px;
+    padding: 20px;
+    background: rgba(10, 186, 181, 0.05);
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.review-stats .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary, #2B2C28);
+}
+
+.review-stats .material-icons {
+    font-size: 20px;
+    color: var(--primary-color, #0ABAB5);
+}
+
+/* IVY Response */
+.ivy-response {
+    padding: 20px;
+    background: rgba(191, 152, 80, 0.05);
+    border-left: 4px solid var(--gold-color, #BF9850);
+    border-radius: 8px;
+}
+
+.response-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.response-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.response-header strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary, #2B2C28);
+    display: block;
+}
+
+.response-date {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+.response-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-secondary, rgba(43, 44, 40, 0.9));
+    margin: 0;
+}
+
+/* Modal Actions */
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 2px solid rgba(43, 44, 40, 0.1);
+    flex-wrap: wrap;
+}
+
+.modal-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-helpful {
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--primary-color, #0ABAB5);
+}
+
+.btn-helpful:hover {
+    background: rgba(10, 186, 181, 0.2);
+}
+
+.btn-share {
+    background: rgba(43, 44, 40, 0.1);
+    color: var(--text-primary, #2B2C28);
+}
+
+.btn-share:hover {
+    background: rgba(43, 44, 40, 0.15);
+}
+
+.btn-book-service {
+    background: var(--primary-color, #0ABAB5);
+    color: white;
+    margin-left: auto;
+}
+
+.btn-book-service:hover {
+    background: #099d99;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+}
+
+.modal-actions .material-icons {
+    font-size: 18px;
+}
+
+.helpful-count {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modal-container {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .modal-content {
+        padding: 32px 20px 24px;
+    }
+
+    .review-modal-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .reviewer-avatar-large {
+        width: 60px;
+        height: 60px;
+    }
+
+    .reviewer-name-large {
+        font-size: 20px;
+    }
+
+    .review-photos-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-stats {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .btn-book-service {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+// Open review detail modal
+window.openReviewModal = function(reviewData) {
+    const modal = document.getElementById('review-modal-overlay');
+    
+    // Populate modal with review data
+    document.getElementById('modalReviewerAvatar').src = reviewData.avatar || '';
+    document.getElementById('modalReviewerAvatar').alt = reviewData.name || '';
+    document.getElementById('modalReviewerName').textContent = reviewData.name || '';
+    document.getElementById('modalReviewDate').textContent = reviewData.date || '';
+    document.getElementById('modalServiceTag').textContent = reviewData.service || '';
+    document.getElementById('modalReviewText').textContent = reviewData.text || '';
+    document.getElementById('modalHelpfulCount').textContent = `(${reviewData.helpfulCount || 0})`;
+    
+    // Set rating stars
+    const ratingContainer = document.getElementById('modalReviewRating');
+    ratingContainer.innerHTML = '';
+    const rating = reviewData.rating || 5;
+    for (let i = 0; i < 5; i++) {
+        const star = document.createElement('span');
+        star.className = 'material-icons';
+        star.textContent = i < rating ? 'star' : 'star_border';
+        ratingContainer.appendChild(star);
+    }
+    
+    // Set verified badge
+    const verifiedBadge = document.getElementById('modalVerifiedBadge');
+    verifiedBadge.style.display = reviewData.verified ? 'flex' : 'none';
+    
+    // Set photos
+    const photosContainer = document.getElementById('modalReviewPhotos');
+    photosContainer.innerHTML = '';
+    if (reviewData.photos && reviewData.photos.length > 0) {
+        reviewData.photos.forEach(photo => {
+            const img = document.createElement('img');
+            img.src = photo;
+            img.alt = 'Review photo';
+            img.onclick = () => window.open(photo, '_blank');
+            photosContainer.appendChild(img);
+        });
+    }
+    
+    // Set service stats
+    if (reviewData.duration) {
+        document.getElementById('modalServiceDuration').textContent = reviewData.duration;
+    }
+    if (reviewData.price) {
+        document.getElementById('modalServicePrice').textContent = reviewData.price;
+    }
+    if (reviewData.location) {
+        document.getElementById('modalLocation').textContent = reviewData.location;
+    }
+    
+    // Set IVY response
+    const responseContainer = document.getElementById('modalIvyResponse');
+    if (reviewData.ivyResponse) {
+        responseContainer.style.display = 'block';
+        document.getElementById('modalResponseText').textContent = reviewData.ivyResponse.text || '';
+        document.getElementById('modalResponseDate').textContent = reviewData.ivyResponse.date || '';
+    } else {
+        responseContainer.style.display = 'none';
+    }
+    
+    // Show modal
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+};
+
+// Close review modal
+window.closeReviewModal = function(event) {
+    if (event && event.target !== event.currentTarget) return;
+    
+    const modal = document.getElementById('review-modal-overlay');
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+};
+
+// Modal actions
+window.markHelpful = function() {
+    const countEl = document.getElementById('modalHelpfulCount');
+    const currentCount = parseInt(countEl.textContent.match(/\d+/)[0]);
+    countEl.textContent = `(${currentCount + 1})`;
+    console.log('Marked as helpful');
+};
+
+window.shareReview = function() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'Đánh giá tại IVY Spa',
+            text: document.getElementById('modalReviewText').textContent.substring(0, 100) + '...',
+            url: window.location.href
+        });
+    } else {
+        // Fallback: copy to clipboard
+        navigator.clipboard.writeText(window.location.href);
+        alert('Link đã được copy!');
+    }
+};
+
+window.bookService = function() {
+    const serviceName = document.getElementById('modalServiceTag').textContent;
+    closeReviewModal();
+    // Open booking modal with pre-selected service
+    if (window.openBookingModal) {
+        window.openBookingModal(serviceName);
+    }
+};
+
+// Close on ESC key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeReviewModal();
+    }
+});
+</script>

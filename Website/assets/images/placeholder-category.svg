@@ -1,0 +1,31 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#FFFAFB"/>
+  
+  <!-- Subtle Gradient -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFAFB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0ABAB5;stop-opacity:0.05" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#grad)"/>
+  
+  <!-- Center Icon -->
+  <g transform="translate(400, 300)">
+    <!-- Category Icon -->
+    <circle cx="0" cy="0" r="100" fill="#0ABAB5" opacity="0.08"/>
+    <circle cx="0" cy="0" r="70" fill="#0ABAB5" opacity="0.12"/>
+    
+    <!-- Spa Icon -->
+    <path d="M-40,-30 L-40,30 M0,-30 L0,30 M40,-30 L40,30" stroke="#0ABAB5" stroke-width="3" opacity="0.3" stroke-linecap="round"/>
+    <circle cx="-40" cy="-35" r="5" fill="#BF9850" opacity="0.5"/>
+    <circle cx="0" cy="-35" r="5" fill="#BF9850" opacity="0.5"/>
+    <circle cx="40" cy="-35" r="5" fill="#BF9850" opacity="0.5"/>
+  </g>
+  
+  <!-- Bottom Text -->
+  <text x="400" y="450" font-family="Playfair, serif" font-size="20" fill="#2B2C28" opacity="0.3" text-anchor="middle" letter-spacing="1">
+    Premium Services
+  </text>
+</svg>

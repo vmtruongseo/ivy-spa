@@ -1,0 +1,284 @@
+<!-- Videos Hero -->
+<section class="videos-hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="material-symbols-outlined">play_circle</span>
+        <span>Video Library</span>
+      </div>
+      
+      <h1 class="hero-title font-playfair">
+        Khám Phá <strong>Nghệ Thuật Làm Đẹp</strong>
+      </h1>
+      
+      <p class="hero-description">
+        Tham khảo hơn 48 video hướng dẫn chi tiết về kỹ thuật phun xăm, chăm sóc da, 
+        và bí quyết làm đẹp từ đội ngũ chuyên gia IVY Beauty Spa
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="material-symbols-outlined">videocam</span>
+          <div class="stat-content">
+            <strong>48</strong>
+            <span>Videos</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="material-symbols-outlined">folder</span>
+          <div class="stat-content">
+            <strong>6</strong>
+            <span>Danh mục</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="material-symbols-outlined">visibility</span>
+          <div class="stat-content">
+            <strong>120K+</strong>
+            <span>Lượt xem</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-decoration">
+    <div class="circle"></div>
+  </div>
+</section>
+
+<style>
+  .videos-hero {
+    position: relative;
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg,
+      var(--background-color) 0%,
+      color-mix(in srgb, var(--primary-color) 4%, var(--background-color)) 50%,
+      var(--background-color) 100%);
+    overflow: hidden;
+  }
+
+  .videos-hero::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: 10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle,
+      color-mix(in srgb, var(--primary-color) 10%, transparent) 0%,
+      transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .videos-hero .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .videos-hero {
+    position: relative;
+    padding: 80px 0 60px;
+    background: linear-gradient(135deg, 
+      color-mix(in srgb, var(--primary-color) 5%, var(--background-color)) 0%,
+      var(--background-color) 100%);
+    overflow: hidden;
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-color);
+    margin: 0 0 24px 0;
+  }
+
+  .hero-title strong {
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  .hero-description {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0 0 48px 0;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .stat-item .material-symbols-outlined {
+    font-size: 32px;
+    color: var(--primary-color);
+  }
+
+  .stat-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stat-content strong {
+    font-family: 'Playfair', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+  }
+
+  .stat-content span {
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  .hero-decoration {
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    transform: translateY(-50%);
+    width: 400px;
+    height: 400px;
+    pointer-events: none;
+  }
+
+  .hero-decoration .circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, 
+      color-mix(in srgb, var(--primary-color) 8%, transparent) 0%,
+      transparent 70%);
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .videos-hero {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--primary-color) 5%, #1a1d1d) 0%,
+      #1a1d1d 50%,
+      color-mix(in srgb, var(--primary-color) 8%, #1a1d1d) 100%);
+  }
+
+  [data-theme="dark"] .videos-hero::before {
+    background: radial-gradient(circle,
+      color-mix(in srgb, var(--primary-color) 15%, transparent) 0%,
+      transparent 70%);
+  }
+
+  [data-theme="dark"] .hero-badge {
+    background: rgba(10, 186, 181, 0.15);
+    border-color: rgba(10, 186, 181, 0.3);
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .hero-title {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .hero-description {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .stat-item {
+    background: rgba(26, 29, 29, 0.6);
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .stat-item .material-symbols-outlined {
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .stat-content strong {
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .stat-content span {
+    color: rgba(232, 230, 227, 0.6);
+  }
+
+  [data-theme="dark"] .hero-decoration .circle {
+    border-color: rgba(10, 186, 181, 0.2);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero-decoration {
+      right: 5%;
+      width: 300px;
+      height: 300px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .videos-hero {
+      padding: 60px 0 40px;
+    }
+
+    .hero-title {
+      font-size: 36px;
+    }
+
+    .hero-description {
+      font-size: 16px;
+    }
+
+    .hero-stats {
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-decoration {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title {
+      font-size: 28px;
+    }
+
+    .stat-content strong {
+      font-size: 24px;
+    }
+  }
+</style>

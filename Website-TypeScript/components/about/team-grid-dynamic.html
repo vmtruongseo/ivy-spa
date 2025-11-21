@@ -1,0 +1,286 @@
+<!-- Team Grid Section -->
+<section class="team-grid-section">
+    <div class="container">
+        <!-- Loading State -->
+        <div id="teamGridLoading" class="team-loading">
+            <div class="spinner"></div>
+            <p data-i18n="team.loading">Đang tải đội ngũ...</p>
+        </div>
+
+        <!-- Team Grid Container -->
+        <div id="teamMembersGrid" class="team-grid" style="display: none;">
+            <!-- Team cards will be loaded dynamically via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="teamGridEmpty" class="team-empty" style="display: none;">
+            <span class="material-icons">person_search</span>
+            <p data-i18n="team.noResults">Không tìm thấy chuyên gia phù hợp</p>
+        </div>
+    </div>
+</section>
+
+<style>
+.team-grid-section {
+    padding: 60px 0 100px;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+[data-theme="dark"] .team-grid-section {
+    background: var(--ivy-body, #1a1d1d);
+}
+
+.team-grid-section .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Loading State */
+.team-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.team-loading .spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(10, 186, 181, 0.1);
+    border-top-color: var(--ivy-primary, #0ABAB5);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.team-loading p {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    color: var(--ivy-primary, #0ABAB5);
+    margin-top: 16px;
+}
+
+/* Empty State */
+.team-empty {
+    text-align: center;
+    padding: 80px 0;
+}
+
+.team-empty .material-icons {
+    font-size: 80px;
+    color: rgba(43, 44, 40, 0.2);
+    margin-bottom: 16px;
+}
+
+[data-theme="dark"] .team-empty .material-icons {
+    color: rgba(245, 245, 245, 0.2);
+}
+
+.team-empty p {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    color: rgba(43, 44, 40, 0.5);
+}
+
+[data-theme="dark"] .team-empty p {
+    color: rgba(245, 245, 245, 0.5);
+}
+
+/* Team Grid */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+/* Team Card */
+.team-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(43, 44, 40, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .team-card {
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(43, 44, 40, 0.12);
+}
+
+[data-theme="dark"] .team-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Team Avatar */
+.team-avatar {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: rgba(10, 186, 181, 0.05);
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover .team-avatar img {
+    transform: scale(1.05);
+}
+
+.badge-featured {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--ivy-gold, #BF9850);
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-featured .material-icons {
+    font-size: 16px;
+}
+
+/* Team Info */
+.team-info {
+    padding: 24px;
+}
+
+.team-name {
+    font-family: 'Playfair', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .team-name {
+    color: var(--ivy-text-light, #f5f5f5);
+}
+
+.team-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivy-primary, #0ABAB5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.team-experience {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.6);
+    margin-bottom: 16px;
+}
+
+[data-theme="dark"] .team-experience {
+    color: rgba(245, 245, 245, 0.6);
+}
+
+.team-experience .material-icons {
+    font-size: 18px;
+    color: var(--ivy-gold, #BF9850);
+}
+
+/* Specialties */
+.team-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.specialty-tag {
+    font-family: 'Futura', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    padding: 6px 12px;
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--ivy-primary, #0ABAB5);
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .specialty-tag {
+    background: rgba(10, 186, 181, 0.2);
+}
+
+/* View Profile Button */
+.btn-view-profile {
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    background: transparent;
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-primary, #0ABAB5);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-view-profile:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .team-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .team-grid-section {
+        padding: 40px 0 60px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .team-name {
+        font-size: 20px;
+    }
+
+    .team-info {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

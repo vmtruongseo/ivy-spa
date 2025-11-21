@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i18n Demo - IVY Beauty & Spa</title>
+    
+    <!-- Base URL Auto-detection -->
+    <script src="assets/js/base-url-auto.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Theme Variables -->
+    <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+    
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    
+    <!-- i18n System -->
+    <script type="module" src="assets/js/i18n.js"></script>
+    
+    <style>
+        .demo-section {
+            background: var(--ivy-white);
+            border-radius: var(--ivy-radius-2xl);
+            padding: var(--ivy-space-10);
+            margin-bottom: var(--ivy-space-8);
+            border: 1px solid var(--ivy-border-color);
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: var(--ivy-radius-md);
+            padding: var(--ivy-space-6);
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: var(--ivy-space-4) 0;
+        }
+        
+        .lang-switcher-demo {
+            display: inline-flex;
+            gap: var(--ivy-space-3);
+            padding: var(--ivy-space-2);
+            background: var(--ivy-primary-light);
+            border-radius: var(--ivy-radius-full);
+        }
+        
+        .lang-btn {
+            padding: var(--ivy-space-2) var(--ivy-space-6);
+            border-radius: var(--ivy-radius-full);
+            border: none;
+            background: transparent;
+            color: var(--ivy-text-secondary);
+            font-family: var(--ivy-font-ui);
+            font-weight: var(--ivy-weight-semibold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn.active {
+            background: var(--ivy-primary);
+            color: white;
+            box-shadow: var(--ivy-shadow-sm);
+        }
+        
+        .translation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--ivy-space-6);
+            margin-top: var(--ivy-space-6);
+        }
+        
+        .translation-card {
+            background: var(--ivy-body-bg);
+            border-radius: var(--ivy-radius-lg);
+            padding: var(--ivy-space-5);
+            border-left: 4px solid var(--ivy-primary);
+        }
+        
+        .translation-key {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: var(--ivy-text-muted);
+            margin-bottom: var(--ivy-space-2);
+        }
+        
+        .translation-value {
+            font-family: var(--ivy-font-body);
+            font-size: 1rem;
+            color: var(--ivy-text-primary);
+        }
+    </style>
+</head>
+<body class="bg-spa-body">
+    <!-- Header Component -->
+    <div id="header-placeholder"></div>
+    
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-24">
+        <!-- Hero Section -->
+        <section class="text-center mb-20">
+            <h1 class="font-playfair font-bold text-5xl text-spa-ink mb-6" data-i18n="demo.title">
+                i18n System Demo
+            </h1>
+            <p class="font-futura text-lg text-spa-ink/75 max-w-3xl mx-auto" data-i18n="demo.description">
+                Universal internationalization system compatible with Vanilla JS, React, WordPress, and more.
+            </p>
+        </section>
+        
+        <!-- Language Switcher Demo -->
+        <div class="demo-section">
+            <h2 class="font-montserrat font-semibold text-2xl text-spa-ink mb-6">
+                <i class="material-icons align-middle mr-2">language</i>
+                Language Switcher
+            </h2>
+            
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <p class="font-futura text-sm text-spa-ink/60 mb-3">Current Language:</p>
+                    <div class="lang-switcher-demo">
+                        <button class="lang-btn active" data-lang="vi">Tiếng Việt</button>
+                        <button class="lang-btn" data-lang="en">English</button>
+                    </div>
+                </div>
+                
+                <div class="text-right">
+                    <p class="font-futura text-sm text-spa-ink/60 mb-2">Selected:</p>
+                    <p class="font-montserrat font-semibold text-2xl text-spa-primary" id="current-lang-display">vi</p>
+                </div>
+            </div>
+            
+            <div class="code-block">
+                <pre>// Vanilla JS
+i18n.changeLanguage('en');
+
+// React Hook
+const { changeLanguage } = useI18n();
+changeLanguage('en');</pre>
+            </div>
+        </div>
+        
+        <!-- Translation Examples -->
+        <div class="demo-section">
+            <h2 class="font-montserrat font-semibold text-2xl text-spa-ink mb-6">
+                <i class="material-icons align-middle mr-2">translate</i>
+                Translation Examples
+            </h2>
+            
+            <div class="translation-grid" id="translation-examples">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+        
+        <!-- DOM Update Demo -->
+        <div class="demo-section">
+            <h2 class="font-montserrat font-semibold text-2xl text-spa-ink mb-6">
+                <i class="material-icons align-middle mr-2">auto_fix_high</i>
+                Auto DOM Update
+            </h2>
+            
+            <p class="font-futura text-spa-ink/75 mb-6">
+                Elements with <code class="bg-spa-highlight px-2 py-1 rounded">data-i18n</code> attribute are automatically updated:
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 bg-spa-body rounded-xl border-2 border-spa-primary/20">
+                    <h3 class="font-montserrat font-semibold text-lg mb-3" data-i18n="header.bookAppointment">Đặt Lịch Hẹn</h3>
+                    <p class="font-futura text-sm text-spa-ink/60" data-i18n="booking.selectService">Chọn Dịch Vụ</p>
+                </div>
+                
+                <div class="p-6 bg-spa-body rounded-xl border-2 border-gold/20">
+                    <h3 class="font-montserrat font-semibold text-lg mb-3" data-i18n="search.placeholder">Tìm kiếm dịch vụ...</h3>
+                    <p class="font-futura text-sm text-spa-ink/60" data-i18n="common.loading">Đang tải...</p>
+                </div>
+            </div>
+            
+            <div class="code-block mt-6">
+                <pre>&lt;h1 data-i18n="header.home"&gt;Trang Chủ&lt;/h1&gt;
+&lt;input data-i18n="search.placeholder" data-i18n-attr="placeholder" /&gt;</pre>
+            </div>
+        </div>
+        
+        <!-- Variable Interpolation Demo -->
+        <div class="demo-section">
+            <h2 class="font-montserrat font-semibold text-2xl text-spa-ink mb-6">
+                <i class="material-icons align-middle mr-2">code</i>
+                Variable Interpolation
+            </h2>
+            
+            <div class="p-6 bg-gradient-to-r from-spa-primary/5 to-gold/5 rounded-xl">
+                <p class="font-futura text-lg mb-4" id="interpolation-demo">
+                    <!-- Will be populated by JS -->
+                </p>
+                
+                <div class="code-block">
+                    <pre>// Translation: "Xin chào {{name}}, chào mừng đến với {{spa}}"
+i18n.t('greeting', { name: 'John', spa: 'IVY Beauty Spa' });</pre>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Platform Compatibility -->
+        <div class="demo-section">
+            <h2 class="font-montserrat font-semibold text-2xl text-spa-ink mb-6">
+                <i class="material-icons align-middle mr-2">devices</i>
+                Platform Compatibility
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center p-6 bg-spa-body rounded-xl">
+                    <i class="material-icons text-5xl text-spa-primary mb-4">code</i>
+                    <h3 class="font-montserrat font-semibold text-lg mb-2">Vanilla JS</h3>
+                    <p class="font-futura text-sm text-spa-ink/60">Static HTML/CSS/JS</p>
+                </div>
+                
+                <div class="text-center p-6 bg-spa-body rounded-xl">
+                    <i class="material-icons text-5xl text-spa-primary mb-4">web</i>
+                    <h3 class="font-montserrat font-semibold text-lg mb-2">React/Next.js</h3>
+                    <p class="font-futura text-sm text-spa-ink/60">useI18n() Hook</p>
+                </div>
+                
+                <div class="text-center p-6 bg-spa-body rounded-xl">
+                    <i class="material-icons text-5xl text-spa-primary mb-4">account_tree</i>
+                    <h3 class="font-montserrat font-semibold text-lg mb-2">WordPress</h3>
+                    <p class="font-futura text-sm text-spa-ink/60">Headless CMS</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Implementation Guide -->
+        <div class="demo-section">
+            <h2 class="font-montserrat font-semibold text-2xl text-spa-ink mb-6">
+                <i class="material-icons align-middle mr-2">integration_instructions</i>
+                Quick Start Guide
+            </h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-montserrat font-semibold text-lg mb-3 text-spa-primary">1. Include i18n Script</h3>
+                    <div class="code-block">
+                        <pre>&lt;script type="module" src="assets/js/i18n.js"&gt;&lt;/script&gt;</pre>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-montserrat font-semibold text-lg mb-3 text-spa-primary">2. Initialize (Auto-initialized)</h3>
+                    <div class="code-block">
+                        <pre>// Auto-init on page load
+// Or manual:
+await i18n.init();</pre>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-montserrat font-semibold text-lg mb-3 text-spa-primary">3. Use Translations</h3>
+                    <div class="code-block">
+                        <pre>// HTML (auto-update)
+&lt;h1 data-i18n="header.home"&gt;&lt;/h1&gt;
+
+// JavaScript
+const text = i18n.t('header.home');
+
+// React
+const { t } = useI18n();
+return &lt;h1&gt;{t('header.home')}&lt;/h1&gt;;</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer Component -->
+    <div id="footer-placeholder"></div>
+    
+    <!-- Scripts -->
+    <script>
+        // Load header
+        fetch('components/global-header-center.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('header-placeholder').innerHTML = html;
+                // Re-run header scripts if needed
+                if (window.reinitGlobalHeader) {
+                    window.reinitGlobalHeader();
+                }
+            });
+        
+        // Wait for i18n to be ready
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Wait for global i18n instance
+            await new Promise(resolve => {
+                if (window.i18n) {
+                    resolve();
+                } else {
+                    window.addEventListener('i18n:ready', resolve);
+                }
+            });
+            
+            const i18n = window.i18n;
+            
+            // Language switcher
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const currentLangDisplay = document.getElementById('current-lang-display');
+            
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const lang = btn.getAttribute('data-lang');
+                    
+                    // Change language
+                    const success = await i18n.changeLanguage(lang);
+                    
+                    if (success) {
+                        // Update UI
+                        langButtons.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        currentLangDisplay.textContent = lang;
+                        
+                        // Update examples
+                        updateTranslationExamples();
+                        updateInterpolationDemo();
+                    }
+                });
+            });
+            
+            // Populate translation examples
+            function updateTranslationExamples() {
+                const examples = [
+                    'common.search',
+                    'common.bookNow',
+                    'header.home',
+                    'header.services',
+                    'booking.title',
+                    'booking.selectService',
+                    'search.placeholder',
+                    'contact.title'
+                ];
+                
+                const container = document.getElementById('translation-examples');
+                container.innerHTML = examples.map(key => `
+                    <div class="translation-card">
+                        <div class="translation-key">${key}</div>
+                        <div class="translation-value">${i18n.t(key)}</div>
+                    </div>
+                `).join('');
+            }
+            
+            // Interpolation demo
+            function updateInterpolationDemo() {
+                const demo = document.getElementById('interpolation-demo');
+                const lang = i18n.getLanguage();
+                
+                if (lang === 'vi') {
+                    demo.innerHTML = `Xin chào <strong class="text-spa-primary">John Doe</strong>, chào mừng đến với <strong class="text-gold">IVY Beauty Spa</strong>!`;
+                } else {
+                    demo.innerHTML = `Hello <strong class="text-spa-primary">John Doe</strong>, welcome to <strong class="text-gold">IVY Beauty Spa</strong>!`;
+                }
+            }
+            
+            // Initial population
+            updateTranslationExamples();
+            updateInterpolationDemo();
+        });
+    </script>
+</body>
+</html>

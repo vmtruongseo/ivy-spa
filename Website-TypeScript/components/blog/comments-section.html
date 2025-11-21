@@ -1,0 +1,673 @@
+﻿<!-- Comments Section -->
+<div class="comments-section">
+  <h3 class="section-title font-playfair">
+    <span class="material-symbols-outlined">comment</span>
+    <span>234 Bình Luận</span>
+  </h3>
+
+  <!-- Comment Form -->
+  <div class="comment-form-card">
+    <div class="form-avatar">
+      <span class="material-symbols-outlined">account_circle</span>
+    </div>
+    <form class="comment-form" onsubmit="handleCommentSubmit(event)">
+      <textarea 
+        class="comment-textarea" 
+        placeholder="Chia sẻ suy nghĩ của bạn về bài viết này..."
+        rows="3"
+        required
+      ></textarea>
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">
+          <span class="material-symbols-outlined">send</span>
+          <span>Đăng Bình Luận</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Comments List -->
+  <div class="comments-list">
+    <!-- Comment 1 -->
+    <div class="comment-item">
+      <img src="assets/images/avatars/user1.jpg" alt="Minh Anh" class="comment-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2224%22 fill=%22%230ABAB5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2218%22 fill=%22white%22%3EMA%3C/text%3E%3C/svg%3E'">
+      <div class="comment-content">
+        <div class="comment-header">
+          <strong class="comment-author">Minh Anh</strong>
+          <span class="comment-date">2 ngày trước</span>
+        </div>
+        <p class="comment-text">
+          Mình đã phun mày Ombre Powder tại IVY được 3 tháng rồi, hiệu quả rất tốt! Màu đẹp tự nhiên và không bị phai. Cảm ơn chị đã chia sẻ bài viết hữu ích!
+        </p>
+        <div class="comment-actions">
+          <button class="action-btn" onclick="toggleCommentLike(this)">
+            <span class="material-symbols-outlined">thumb_up</span>
+            <span class="count">24</span>
+          </button>
+          <button class="action-btn" onclick="toggleReplyForm(this)">
+            <span class="material-symbols-outlined">reply</span>
+            <span>Trả lời</span>
+          </button>
+        </div>
+
+        <!-- Reply Form (Hidden) -->
+        <div class="reply-form-container" style="display: none;">
+          <form class="comment-form" onsubmit="handleReplySubmit(event, this)">
+            <textarea 
+              class="comment-textarea" 
+              placeholder="Viết câu trả lời..."
+              rows="2"
+              required
+            ></textarea>
+            <div class="form-actions">
+              <button type="button" class="cancel-btn" onclick="toggleReplyForm(this.closest('.reply-form-container').previousElementSibling.querySelector('.action-btn:last-child'))">Hủy</button>
+              <button type="submit" class="submit-btn small">
+                <span>Gửi</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Replies -->
+        <div class="replies">
+          <div class="comment-item reply">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&q=80&fit=crop&face=1" alt="Chuyên gia Nguyễn Lan" class="comment-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2224%22 fill=%22%23BF9850%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2218%22 fill=%22white%22%3ENL%3C/text%3E%3C/svg%3E'">
+            <div class="comment-content">
+              <div class="comment-header">
+                <strong class="comment-author">
+                  Chuyên gia Nguyễn Lan
+                  <span class="author-badge">Tác giả</span>
+                </strong>
+                <span class="comment-date">1 ngày trước</span>
+              </div>
+              <p class="comment-text">
+                Cảm ơn bạn Minh Anh đã tin tưởng IVY! Chúc bạn luôn xinh đẹp và tự tin nhé. Nếu cần tư vấn thêm, đừng ngại liên hệ IVY bất cứ lúc nào ❤️
+              </p>
+              <div class="comment-actions">
+                <button class="action-btn" onclick="toggleCommentLike(this)">
+                  <span class="material-symbols-outlined">thumb_up</span>
+                  <span class="count">8</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comment 2 -->
+    <div class="comment-item">
+      <img src="assets/images/avatars/user2.jpg" alt="Thu Hương" class="comment-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2224%22 fill=%22%230ABAB5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2218%22 fill=%22white%22%3ETH%3C/text%3E%3C/svg%3E'">
+      <div class="comment-content">
+        <div class="comment-header">
+          <strong class="comment-author">Thu Hương</strong>
+          <span class="comment-date">3 ngày trước</span>
+        </div>
+        <p class="comment-text">
+          Mình đang phân vân giữa Nano 6D và Combo, không biết kiểu nào tự nhiên hơn ạ? Da mình hơi nhạy cảm nữa.
+        </p>
+        <div class="comment-actions">
+          <button class="action-btn" onclick="toggleCommentLike(this)">
+            <span class="material-symbols-outlined">thumb_up</span>
+            <span class="count">12</span>
+          </button>
+          <button class="action-btn" onclick="toggleReplyForm(this)">
+            <span class="material-symbols-outlined">reply</span>
+            <span>Trả lời</span>
+          </button>
+        </div>
+
+        <div class="reply-form-container" style="display: none;">
+          <form class="comment-form" onsubmit="handleReplySubmit(event, this)">
+            <textarea 
+              class="comment-textarea" 
+              placeholder="Viết câu trả lời..."
+              rows="2"
+              required
+            ></textarea>
+            <div class="form-actions">
+              <button type="button" class="cancel-btn" onclick="toggleReplyForm(this.closest('.reply-form-container').previousElementSibling.querySelector('.action-btn:last-child'))">Hủy</button>
+              <button type="submit" class="submit-btn small">
+                <span>Gửi</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="replies">
+          <div class="comment-item reply">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&q=80&fit=crop&face=1" alt="Chuyên gia Nguyễn Lan" class="comment-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2224%22 fill=%22%23BF9850%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2218%22 fill=%22white%22%3ENL%3C/text%3E%3C/svg%3E'">
+            <div class="comment-content">
+              <div class="comment-header">
+                <strong class="comment-author">
+                  Chuyên gia Nguyễn Lan
+                  <span class="author-badge">Tác giả</span>
+                </strong>
+                <span class="comment-date">2 ngày trước</span>
+              </div>
+              <p class="comment-text">
+                Chào Thu Hương! Nano 6D cho hiệu ứng sợi lông mày tự nhiên hơn, còn Combo kết hợp cả phủ bóng nên sẽ đậm hơn một chút. Với da nhạy cảm, mình khuyên bạn nên đến IVY để được tư vấn trực tiếp và test da trước nhé. Hotline: 0908 925 365
+              </p>
+              <div class="comment-actions">
+                <button class="action-btn" onclick="toggleCommentLike(this)">
+                  <span class="material-symbols-outlined">thumb_up</span>
+                  <span class="count">15</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="comment-item reply">
+            <img src="assets/images/avatars/user2.jpg" alt="Thu Hương" class="comment-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2224%22 fill=%22%230ABAB5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2218%22 fill=%22white%22%3ETH%3C/text%3E%3C/svg%3E'">
+            <div class="comment-content">
+              <div class="comment-header">
+                <strong class="comment-author">Thu Hương</strong>
+                <span class="comment-date">2 ngày trước</span>
+              </div>
+              <p class="comment-text">
+                Cảm ơn chị nhiều ạ! Mình sẽ đặt lịch tư vấn ngay 😊
+              </p>
+              <div class="comment-actions">
+                <button class="action-btn" onclick="toggleCommentLike(this)">
+                  <span class="material-symbols-outlined">thumb_up</span>
+                  <span class="count">3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comment 3 -->
+    <div class="comment-item">
+      <img src="assets/images/avatars/user3.jpg" alt="Phương Anh" class="comment-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2224%22 fill=%22%230ABAB5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2218%22 fill=%22white%22%3EPA%3C/text%3E%3C/svg%3E'">
+      <div class="comment-content">
+        <div class="comment-header">
+          <strong class="comment-author">Phương Anh</strong>
+          <span class="comment-date">5 ngày trước</span>
+        </div>
+        <p class="comment-text">
+          Bài viết rất chi tiết! Mình đã lưu lại để tham khảo. Cho mình hỏi giá phun mày Nano 6D khoảng bao nhiêu vậy ạ?
+        </p>
+        <div class="comment-actions">
+          <button class="action-btn" onclick="toggleCommentLike(this)">
+            <span class="material-symbols-outlined">thumb_up</span>
+            <span class="count">7</span>
+          </button>
+          <button class="action-btn" onclick="toggleReplyForm(this)">
+            <span class="material-symbols-outlined">reply</span>
+            <span>Trả lời</span>
+          </button>
+        </div>
+
+        <div class="reply-form-container" style="display: none;">
+          <form class="comment-form" onsubmit="handleReplySubmit(event, this)">
+            <textarea 
+              class="comment-textarea" 
+              placeholder="Viết câu trả lời..."
+              rows="2"
+              required
+            ></textarea>
+            <div class="form-actions">
+              <button type="button" class="cancel-btn" onclick="toggleReplyForm(this.closest('.reply-form-container').previousElementSibling.querySelector('.action-btn:last-child'))">Hủy</button>
+              <button type="submit" class="submit-btn small">
+                <span>Gửi</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comment 4 -->
+    <div class="comment-item">
+      <img src="assets/images/avatars/user4.jpg" alt="Lan Nhi" class="comment-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2224%22 fill=%22%230ABAB5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2218%22 fill=%22white%22%3ELN%3C/text%3E%3C/svg%3E'">
+      <div class="comment-content">
+        <div class="comment-header">
+          <strong class="comment-author">Lan Nhi</strong>
+          <span class="comment-date">1 tuần trước</span>
+        </div>
+        <p class="comment-text">
+          Mình vừa phun xong Ombre Powder tại IVY, kỹ thuật viên rất tận tâm và chuyên nghiệp. Recommend luôn! 💯
+        </p>
+        <div class="comment-actions">
+          <button class="action-btn" onclick="toggleCommentLike(this)">
+            <span class="material-symbols-outlined">thumb_up</span>
+            <span class="count">18</span>
+          </button>
+          <button class="action-btn" onclick="toggleReplyForm(this)">
+            <span class="material-symbols-outlined">reply</span>
+            <span>Trả lời</span>
+          </button>
+        </div>
+
+        <div class="reply-form-container" style="display: none;">
+          <form class="comment-form" onsubmit="handleReplySubmit(event, this)">
+            <textarea 
+              class="comment-textarea" 
+              placeholder="Viết câu trả lời..."
+              rows="2"
+              required
+            ></textarea>
+            <div class="form-actions">
+              <button type="button" class="cancel-btn" onclick="toggleReplyForm(this.closest('.reply-form-container').previousElementSibling.querySelector('.action-btn:last-child'))">Hủy</button>
+              <button type="submit" class="submit-btn small">
+                <span>Gửi</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load More Button -->
+  <button class="load-more-btn" onclick="loadMoreComments()">
+    <span class="material-symbols-outlined">expand_more</span>
+    <span>Tải Thêm Bình Luận</span>
+  </button>
+</div>
+
+<style>
+  .comments-section {
+    margin: 48px 0;
+  }
+
+/*   .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border-color);
+  }
+ */
+  .section-title .material-symbols-outlined {
+    font-size: 28px;
+    color: var(--primary-color);
+  }
+
+  /* Comment Form */
+  .comment-form-card {
+    display: flex;
+    gap: 16px;
+    padding: 24px;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 32px;
+  }
+
+  .form-avatar {
+    flex-shrink: 0;
+  }
+
+  .form-avatar .material-symbols-outlined {
+    font-size: 48px;
+    color: var(--text-tertiary);
+  }
+
+  .comment-form {
+    flex: 1;
+  }
+
+  .comment-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    color: var(--text-color);
+    resize: vertical;
+    transition: border-color 0.3s ease;
+  }
+
+  .comment-textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .submit-btn:hover {
+    background: color-mix(in srgb, var(--primary-color) 90%, black);
+  }
+
+  .submit-btn .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .submit-btn.small {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .cancel-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .cancel-btn:hover {
+    border-color: var(--text-tertiary);
+    background: var(--background-secondary);
+  }
+
+  /* Comments List */
+  .comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .comment-item {
+    display: flex;
+    gap: 16px;
+  }
+
+  .comment-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .comment-content {
+    flex: 1;
+  }
+
+  .comment-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .comment-author {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .author-badge {
+    padding: 2px 8px;
+    background: var(--primary-color);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+  }
+
+  .comment-date {
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  .comment-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0 0 12px 0;
+  }
+
+  .comment-actions {
+    display: flex;
+    gap: 16px;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .action-btn:hover {
+    background: var(--background-secondary);
+    color: var(--primary-color);
+  }
+
+  .action-btn .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .action-btn.liked {
+    color: var(--primary-color);
+  }
+
+  .action-btn.liked .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1;
+  }
+
+  /* Replies */
+  .replies {
+    margin-top: 16px;
+    padding-left: 24px;
+    border-left: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .comment-item.reply .comment-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .reply-form-container {
+    margin-top: 16px;
+  }
+
+  /* Load More Button */
+  .load-more-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    margin-top: 32px;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .load-more-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 5%, transparent);
+  }
+
+  .load-more-btn .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .section-title {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .comment-form-card {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .comment-textarea {
+    background: rgba(26, 29, 29, 0.7);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .comment-textarea:focus {
+    border-color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .comment-item {
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .comment-author {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .comment-text {
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .comment-date {
+    color: rgba(232, 230, 227, 0.5);
+  }
+
+  [data-theme="dark"] .action-btn {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .action-btn:hover {
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--primary-color);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .comment-avatar {
+      width: 40px;
+      height: 40px;
+    }
+
+    .comment-item.reply .comment-avatar {
+      width: 32px;
+      height: 32px;
+    }
+
+    .replies {
+      padding-left: 16px;
+    }
+
+    .form-actions {
+      flex-direction: column;
+    }
+
+    .cancel-btn,
+    .submit-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  function handleCommentSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const textarea = form.querySelector('.comment-textarea');
+    
+    // TODO: Send comment to server
+    console.log('Submitting comment:', textarea.value);
+    
+    // Show success message
+    alert('Cảm ơn bạn đã bình luận! Bình luận của bạn sẽ được hiển thị sau khi được duyệt.');
+    
+    // Clear form
+    textarea.value = '';
+  }
+
+  function handleReplySubmit(event, form) {
+    event.preventDefault();
+    const textarea = form.querySelector('.comment-textarea');
+    
+    // TODO: Send reply to server
+    console.log('Submitting reply:', textarea.value);
+    
+    // Show success message
+    alert('Cảm ơn bạn đã trả lời! Phản hồi của bạn sẽ được hiển thị sau khi được duyệt.');
+    
+    // Clear and hide form
+    textarea.value = '';
+    form.closest('.reply-form-container').style.display = 'none';
+  }
+
+  function toggleCommentLike(button) {
+    button.classList.toggle('liked');
+    const countSpan = button.querySelector('.count');
+    if (countSpan) {
+      const currentCount = parseInt(countSpan.textContent);
+      countSpan.textContent = button.classList.contains('liked') 
+        ? currentCount + 1 
+        : currentCount - 1;
+    }
+    
+    // TODO: Send like status to server
+    console.log('Comment like toggled:', button.classList.contains('liked'));
+  }
+
+  function toggleReplyForm(button) {
+    const replyForm = button.closest('.comment-content').querySelector('.reply-form-container');
+    if (replyForm) {
+      replyForm.style.display = replyForm.style.display === 'none' ? 'block' : 'none';
+      if (replyForm.style.display === 'block') {
+        replyForm.querySelector('textarea').focus();
+      }
+    }
+  }
+
+  function loadMoreComments() {
+    // TODO: Load more comments from server
+    console.log('Loading more comments...');
+    alert('Đang tải thêm bình luận...');
+  }
+</script>

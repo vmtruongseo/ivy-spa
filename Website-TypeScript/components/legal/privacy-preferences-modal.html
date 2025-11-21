@@ -1,0 +1,654 @@
+<!-- Privacy Preferences Modal Component -->
+<div id="privacyPreferencesModal" class="privacy-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+  <div class="privacy-modal-overlay" onclick="closePrivacyPreferences()"></div>
+  
+  <div class="privacy-modal-content">
+    <!-- Header -->
+    <div class="privacy-modal-header">
+      <h2 id="privacyModalTitle" data-i18n="privacy.title">Cài Đặt Quyền Riêng Tư</h2>
+      <button class="privacy-close-btn" onclick="closePrivacyPreferences()" aria-label="Close">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    
+    <!-- Body -->
+    <div class="privacy-modal-body">
+      <p class="privacy-description" data-i18n="privacy.description">
+        Chúng tôi sử dụng cookies để cải thiện trải nghiệm của bạn. 
+        Vui lòng chọn loại cookies bạn muốn cho phép.
+      </p>
+      
+      <!-- Cookie Categories -->
+      <div class="cookie-categories">
+        
+        <!-- Essential Cookies (Always On) -->
+        <div class="cookie-category">
+          <div class="category-header">
+            <div class="category-info">
+              <span class="material-icons category-icon">shield</span>
+              <div>
+                <h3 data-i18n="cookies.categories.essential.title">Cookies Thiết Yếu</h3>
+                <span class="category-badge required" data-i18n="cookies.categories.required">Bắt Buộc</span>
+              </div>
+            </div>
+            <label class="toggle-switch disabled">
+              <input type="checkbox" id="essentialCookies" checked disabled>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p class="category-description" data-i18n="cookies.categories.essential.description">
+            Cookies cần thiết để website hoạt động. Bao gồm đăng nhập, giỏ hàng, 
+            và các chức năng bảo mật cơ bản. Không thể tắt.
+          </p>
+          <div class="category-examples">
+            <strong data-i18n="cookies.categories.examples">Ví dụ:</strong>
+            <span>Session ID, CSRF Token, Language Preference</span>
+          </div>
+        </div>
+        
+        <!-- Analytics Cookies -->
+        <div class="cookie-category">
+          <div class="category-header">
+            <div class="category-info">
+              <span class="material-icons category-icon">analytics</span>
+              <div>
+                <h3 data-i18n="cookies.categories.analytics.title">Cookies Phân Tích</h3>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="analyticsCookies">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p class="category-description" data-i18n="cookies.categories.analytics.description">
+            Giúp chúng tôi hiểu cách khách hàng sử dụng website để cải thiện trải nghiệm. 
+            Bao gồm Google Analytics và các công cụ phân tích khác.
+          </p>
+          <div class="category-examples">
+            <strong data-i18n="cookies.categories.examples">Ví dụ:</strong>
+            <span>Google Analytics (_ga, _gid), Page Views, User Behavior</span>
+          </div>
+        </div>
+        
+        <!-- Marketing Cookies -->
+        <div class="cookie-category">
+          <div class="category-header">
+            <div class="category-info">
+              <span class="material-icons category-icon">campaign</span>
+              <div>
+                <h3 data-i18n="cookies.categories.marketing.title">Cookies Tiếp Thị</h3>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="marketingCookies">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p class="category-description" data-i18n="cookies.categories.marketing.description">
+            Theo dõi hoạt động trên nhiều website để hiển thị quảng cáo phù hợp. 
+            Bao gồm Facebook Pixel, Google Ads remarketing.
+          </p>
+          <div class="category-examples">
+            <strong data-i18n="cookies.categories.examples">Ví dụ:</strong>
+            <span>Facebook Pixel (_fbp), Google Ads (_gcl), Remarketing Tags</span>
+          </div>
+        </div>
+        
+        <!-- Functional Cookies -->
+        <div class="cookie-category">
+          <div class="category-header">
+            <div class="category-info">
+              <span class="material-icons category-icon">settings</span>
+              <div>
+                <h3 data-i18n="cookies.categories.functional.title">Cookies Chức Năng</h3>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="functionalCookies">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p class="category-description" data-i18n="cookies.categories.functional.description">
+            Lưu trữ tùy chọn của bạn như ngôn ngữ, giao diện tối/sáng, 
+            và các cài đặt cá nhân hóa khác.
+          </p>
+          <div class="category-examples">
+            <strong data-i18n="cookies.categories.examples">Ví dụ:</strong>
+            <span>Language (lang), Theme (theme), User Preferences</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="privacy-modal-footer">
+      <div class="privacy-links">
+        <a href="/privacy-policy.html" target="_blank" data-i18n="footer.privacyPolicy">
+          Chính Sách Bảo Mật
+        </a>
+        <span>•</span>
+        <a href="/terms-of-service.html" target="_blank" data-i18n="footer.termsOfService">
+          Điều Khoản Dịch Vụ
+        </a>
+      </div>
+      <div class="privacy-actions">
+        <button class="btn-secondary" onclick="closePrivacyPreferences()" data-i18n="common.cancel">
+          Hủy
+        </button>
+        <button class="btn-primary" onclick="savePrivacyPreferences()" data-i18n="privacy.savePreferences">
+          Lưu Cài Đặt
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.privacy-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.privacy-modal.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.privacy-modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.privacy-modal-content {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  max-width: 800px;
+  width: 90%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] .privacy-modal-content {
+  background: #1a1a1a;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+}
+
+.privacy-modal.active .privacy-modal-content {
+  transform: scale(1);
+}
+
+/* Header */
+.privacy-modal-header {
+  padding: 32px 32px 24px;
+  border-bottom: 2px solid rgba(43, 44, 40, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+[data-theme="dark"] .privacy-modal-header {
+  border-bottom-color: rgba(232, 230, 227, 0.1);
+}
+
+.privacy-modal-header h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin: 0;
+}
+
+[data-theme="dark"] .privacy-modal-header h2 {
+  color: var(--text-color);
+}
+
+.privacy-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(43, 44, 40, 0.05);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .privacy-close-btn {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.privacy-close-btn:hover {
+  background: rgba(43, 44, 40, 0.1);
+  transform: rotate(90deg);
+}
+
+[data-theme="dark"] .privacy-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.privacy-close-btn .material-icons {
+  font-size: 24px;
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .privacy-close-btn .material-icons {
+  color: var(--text-color);
+}
+
+/* Body */
+.privacy-modal-body {
+  padding: 32px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.privacy-description {
+  font-family: 'Futura', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--secondary-text);
+  margin: 0 0 32px 0;
+  line-height: 1.6;
+}
+
+[data-theme="dark"] .privacy-description {
+  color: rgba(232, 230, 227, 0.7);
+}
+
+/* Cookie Categories */
+.cookie-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cookie-category {
+  padding: 24px;
+  border: 2px solid rgba(43, 44, 40, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 250, 251, 0.5);
+  transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .cookie-category {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(232, 230, 227, 0.1);
+}
+
+.cookie-category:hover {
+  border-color: rgba(10, 186, 181, 0.3);
+  background: rgba(10, 186, 181, 0.03);
+}
+
+.privacy-category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  
+}
+
+.category-info {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.category-icon {
+  font-size: 32px;
+  color: var(--primary-color);
+}
+
+.category-info h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin: 0 0 4px 0;
+}
+
+[data-theme="dark"] .category-info h3 {
+  color: var(--text-color);
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.category-badge.required {
+  background: rgba(191, 152, 80, 0.15);
+  color: #BF9850;
+}
+
+.category-description {
+  font-family: 'Futura', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secondary-text);
+  margin: 0 0 12px 0;
+  line-height: 1.6;
+}
+
+[data-theme="dark"] .category-description {
+  color: rgba(232, 230, 227, 0.7);
+}
+
+.category-examples {
+  font-family: 'Futura', sans-serif;
+  font-size: 13px;
+  color: var(--secondary-text);
+  padding: 12px;
+  background: rgba(43, 44, 40, 0.03);
+  border-radius: 8px;
+}
+
+[data-theme="dark"] .category-examples {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(232, 230, 227, 0.6);
+}
+
+.category-examples strong {
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .category-examples strong {
+  color: var(--text-color);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.toggle-switch.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(43, 44, 40, 0.2);
+  border-radius: 32px;
+  transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .toggle-slider {
+  background-color: rgba(232, 230, 227, 0.2);
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 24px;
+  width: 24px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .toggle-slider {
+  background-color: var(--primary-color);
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(24px);
+}
+
+/* Footer */
+.privacy-modal-footer {
+  padding: 24px 32px;
+  border-top: 2px solid rgba(43, 44, 40, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+[data-theme="dark"] .privacy-modal-footer {
+  border-top-color: rgba(232, 230, 227, 0.1);
+}
+
+.privacy-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-family: 'Futura', sans-serif;
+  font-size: 13px;
+}
+
+.privacy-links a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.privacy-links a:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+.privacy-links span {
+  color: var(--secondary-text);
+}
+
+.privacy-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.privacy-actions button {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 32px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--primary-text);
+}
+
+.btn-primary:hover {
+  background: #09a9a5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--secondary-text);
+  border: 2px solid rgba(43, 44, 40, 0.2);
+}
+
+[data-theme="dark"] .btn-secondary {
+  color: var(--text-color);
+  border-color: rgba(232, 230, 227, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(43, 44, 40, 0.05);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .privacy-modal-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+  
+  .privacy-modal-header {
+    padding: 24px 24px 16px;
+  }
+  
+  .privacy-modal-header h2 {
+    font-size: 22px;
+  }
+  
+  .privacy-modal-body {
+    padding: 24px;
+  }
+  
+  .cookie-category {
+    padding: 16px;
+  }
+  
+  .privacy-category-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .privacy-modal-footer {
+    padding: 16px 24px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .privacy-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  
+  .privacy-actions button {
+    width: 100%;
+  }
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+  
+  // Open privacy preferences modal
+  window.openPrivacyPreferencesModal = function() {
+    const modal = document.getElementById('privacyPreferencesModal');
+    if (modal) {
+      // Load current preferences
+      loadCurrentPreferences();
+      
+      // Show modal
+      modal.style.display = 'flex';
+      setTimeout(function() {
+        modal.classList.add('active');
+      }, 10);
+      
+      // Prevent body scroll
+      document.body.style.overflow = 'hidden';
+    }
+  };
+  
+  // Close privacy preferences modal
+  window.closePrivacyPreferences = function() {
+    const modal = document.getElementById('privacyPreferencesModal');
+    if (modal) {
+      modal.classList.remove('active');
+      setTimeout(function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }, 300);
+    }
+  };
+  
+  // Load current preferences into toggles
+  function loadCurrentPreferences() {
+    const consent = window.getCookieConsent();
+    
+    if (consent) {
+      document.getElementById('analyticsCookies').checked = consent.analytics || false;
+      document.getElementById('marketingCookies').checked = consent.marketing || false;
+      document.getElementById('functionalCookies').checked = consent.functional || false;
+    } else {
+      // Default: All off except essential
+      document.getElementById('analyticsCookies').checked = false;
+      document.getElementById('marketingCookies').checked = false;
+      document.getElementById('functionalCookies').checked = false;
+    }
+  }
+  
+  // Save privacy preferences
+  window.savePrivacyPreferences = function() {
+    const preferences = {
+      essential: true, // Always true
+      analytics: document.getElementById('analyticsCookies').checked,
+      marketing: document.getElementById('marketingCookies').checked,
+      functional: document.getElementById('functionalCookies').checked,
+      timestamp: new Date().toISOString()
+    };
+    
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    
+    console.log('[Privacy] ✅ Preferences saved:', preferences);
+    
+    // Close modal
+    closePrivacyPreferences();
+    
+    // Show success message (optional)
+    showSuccessMessage();
+  };
+  
+  // Show success message
+  function showSuccessMessage() {
+    // TODO: Implement toast notification
+    console.log('[Privacy] Preferences saved successfully');
+  }
+  
+  // Make function available globally for cookie banner
+  window.openPrivacyPreferences = window.openPrivacyPreferencesModal;
+  
+})();
+</script>

@@ -1,0 +1,435 @@
+﻿<!-- Reviews Hero Section -->
+<section class="reviews-hero">
+  <div class="container">
+    <div class="hero-content">
+      <!-- Badge -->
+      <div class="section-badge">
+        <span class="material-symbols-outlined">star</span>
+        <span>Đánh Giá Từ Khách Hàng</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="hero-title font-playfair">
+        Hơn <span class="title-highlight">2,450+ Khách Hàng</span><br>
+        Đã Tin Tưởng & Yêu Thích
+      </h1>
+
+      <!-- Description -->
+      <p class="hero-description">
+        Cảm nhận thực tế từ những người đã trải nghiệm dịch vụ tại IVY Beauty Spa. 
+        Chúng tôi tự hào về chất lượng phục vụ và cam kết mang đến kết quả tốt nhất cho mọi khách hàng.
+      </p>
+
+      <!-- Overall Rating Display -->
+      <div class="rating-display">
+        <div class="rating-score">
+          <span class="score-number font-playfair">4.9</span>
+          <div class="score-details">
+            <div class="stars">
+              <span class="material-symbols-outlined filled">star</span>
+              <span class="material-symbols-outlined filled">star</span>
+              <span class="material-symbols-outlined filled">star</span>
+              <span class="material-symbols-outlined filled">star</span>
+              <span class="material-symbols-outlined filled">star</span>
+            </div>
+            <p class="score-text">Dựa trên 2,458 đánh giá</p>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+          <div class="stat-item">
+            <span class="material-symbols-outlined">verified</span>
+            <div>
+              <strong>98%</strong>
+              <span>Hài lòng</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="material-symbols-outlined">thumb_up</span>
+            <div>
+              <strong>95%</strong>
+              <span>Giới thiệu</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="material-symbols-outlined">workspace_premium</span>
+            <div>
+              <strong>Top 1</strong>
+              <span>Hà Nội 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges">
+        <div class="badge-item">
+          <span class="material-symbols-outlined">shield_check</span>
+          <span>100% đánh giá thực</span>
+        </div>
+        <div class="badge-item">
+          <span class="material-symbols-outlined">fact_check</span>
+          <span>Xác thực booking</span>
+        </div>
+        <div class="badge-item">
+          <span class="material-symbols-outlined">workspace_premium</span>
+          <span>ISO 9001 chứng nhận</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Fullwidth Hero Section with Gradient Background */
+  .reviews-hero {
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, 
+      var(--background-color) 0%, 
+      color-mix(in srgb, var(--primary-color) 5%, var(--background-color)) 50%,
+      var(--background-color) 100%
+    );
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reviews-hero::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, 
+      color-mix(in srgb, var(--primary-color) 12%, transparent) 0%, 
+      transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .reviews-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, 
+      color-mix(in srgb, var(--gold-color) 8%, transparent) 0%, 
+      transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .reviews-hero .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Badge */
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--background-color);
+    border: 1.5px solid var(--primary-color);
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.15);
+  }
+
+  .section-badge .material-symbols-outlined {
+    font-size: 20px;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  /* Title */
+  .hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-color);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .title-highlight {
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Description */
+  .hero-description {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 48px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Rating Display */
+  .rating-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 40px;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .rating-score {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .score-number {
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+  }
+
+  .score-details {
+    text-align: left;
+  }
+
+  .stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .stars .material-symbols-outlined {
+    font-size: 28px;
+    color: #FFB800;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .score-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  /* Quick Stats */
+  .quick-stats {
+    display: flex;
+    gap: 40px;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .stat-item .material-symbols-outlined {
+    font-size: 36px;
+    color: var(--primary-color);
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .stat-item div {
+    text-align: left;
+  }
+
+  .stat-item strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-item span {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* Trust Badges */
+  .trust-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .badge-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .badge-item .material-symbols-outlined {
+    font-size: 20px;
+    color: var(--primary-color);
+  }
+
+  /* ==================== DARK MODE ==================== */
+  [data-theme="dark"] .reviews-hero {
+    background: linear-gradient(135deg, 
+      rgba(26, 29, 29, 0.5) 0%, 
+      rgba(10, 186, 181, 0.08) 50%,
+      rgba(26, 29, 29, 0.5) 100%);
+  }
+
+  [data-theme="dark"] .hero-title {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .title-highlight {
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .hero-description {
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .section-badge {
+    background: rgba(26, 29, 29, 0.7);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.9);
+  }
+
+  [data-theme="dark"] .rating-display {
+    background: rgba(26, 29, 29, 0.7);
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .score-number,
+  [data-theme="dark"] .stat-item strong {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .score-text,
+  [data-theme="dark"] .stat-item span {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .trust-badges .badge-item {
+    background: rgba(26, 29, 29, 0.6);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.9);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .rating-display {
+      flex-direction: column;
+      gap: 32px;
+      padding: 32px;
+    }
+
+    .quick-stats {
+      width: 100%;
+      justify-content: space-around;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .reviews-hero {
+      padding: 60px 0 40px;
+    }
+
+    .reviews-hero::before {
+      width: 400px;
+      height: 400px;
+      top: -30%;
+      right: -20%;
+    }
+
+    .hero-title {
+      font-size: 40px;
+    }
+
+    .hero-description {
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    .rating-display {
+      padding: 24px;
+    }
+
+    .score-number {
+      font-size: 56px;
+    }
+
+    .stat-item strong {
+      font-size: 20px;
+    }
+
+    .quick-stats {
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .stat-item {
+      width: 100%;
+      padding: 12px;
+      background: color-mix(in srgb, var(--primary-color) 5%, var(--background-color));
+      border-radius: 12px;
+    }
+
+    .trust-badges {
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 24px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title {
+      font-size: 32px;
+    }
+
+    .rating-score {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .score-details {
+      text-align: center;
+    }
+
+    .stars {
+      justify-content: center;
+    }
+  }
+</style>

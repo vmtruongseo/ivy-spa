@@ -1,0 +1,1670 @@
+<!-- Beauty Journeys Carousel - Full Width Visual-First Storytelling -->
+<section class="beauty-journeys-carousel-section journeys-carousel-wrapper">
+    <div class="carousel-container">
+        <!-- Main Carousel Container -->
+        <div class="journeys-carousel" id="journeysCarousel">
+            <!-- Slides will be dynamically loaded -->
+            <div class="carousel-loading">
+                <span class="material-icons">autorenew</span>
+                <p>Đang tải hành trình...</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="carousel-nav">
+            <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous journey">
+                <span class="material-icons">chevron_left</span>
+            </button>
+            <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next journey">
+                <span class="material-icons">chevron_right</span>
+            </button>
+        </div>
+
+        <!-- Progress Indicators -->
+        <div class="carousel-indicators" id="carouselIndicators">
+            <!-- Dots will be dynamically generated -->
+        </div>
+    </div>
+</section>
+
+<!-- Journey Slide Component Container -->
+<div id="journeySlideComponentContainer" style="display: none;"></div><style>
+/* ============================================
+   BEAUTY JOURNEYS CAROUSEL - VISUAL STORYTELLING
+   Tiffany & Co. Design Principles
+   ============================================ */
+
+.beauty-journeys-carousel-section {
+    width: 100%;
+    padding: 0;
+    background: linear-gradient(135deg, #E8F8F8 0%, #FFFAFB 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-container {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0;
+    padding: 80px 0;
+    position: relative;
+}
+
+/* ============================================
+   CAROUSEL CONTAINER
+   ============================================ */
+
+.journeys-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    min-height: 85vh;
+    max-height: 85vh;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.carousel-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 600px;
+    color: var(--spa-primary, #0ABAB5);
+}
+
+.carousel-loading .material-icons {
+    font-size: 48px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   JOURNEY SLIDE - TWO COLUMN LAYOUT
+   ============================================ */
+
+.journey-slide {
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none; /* ⚠️ CRITICAL: Prevent inactive slides from blocking interactions */
+    z-index: 1;
+}
+
+.journey-slide.active {
+    opacity: 1;
+    position: relative;
+    pointer-events: all; /* ✅ Enable interactions on active slide */
+    z-index: 10;
+}
+
+.slide-container {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: 0;
+    background: white;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+    height: 85vh;
+    max-height: 85vh;
+}
+
+/* ============================================
+   LEFT COLUMN - VISUAL CONTENT (60%)
+   ============================================ */
+
+.slide-visual {
+    position: relative;
+    background: linear-gradient(135deg, #E8F8F8 0%, #FFFAFB 100%);
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 85vh; /* Match parent height */
+    overflow: hidden; /* Prevent content overflow */
+}
+
+/* Display Mode Switcher */
+.display-mode-switcher {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 8px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.12);
+    z-index: 10;
+}
+
+.mode-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    color: rgba(43, 44, 40, 0.5);
+}
+
+.mode-btn:hover {
+    background: rgba(10, 186, 181, 0.08);
+    color: var(--spa-primary, #0ABAB5);
+}
+
+.mode-btn.active {
+    background: var(--spa-primary, #0ABAB5);
+    color: #2B2C28;
+}
+
+.mode-btn .material-icons {
+    font-size: 22px;
+}
+
+/* Visual Mode Containers */
+.visual-mode {
+    display: none;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    padding-bottom: 24px;
+}
+
+.visual-mode.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Before/After Image Comparison */
+.before-after-viewer {
+    flex: 1;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 8px 32px rgba(10, 186, 181, 0.12);
+}
+
+/* Mode 2: Gallery View */
+.visual-mode-gallery {
+    gap: 16px;
+}
+
+.media-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+}
+
+.gallery-main-display {
+    flex: 1;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 8px 32px rgba(10, 186, 181, 0.12);
+}
+
+.gallery-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(43, 44, 40, 0.95);
+    z-index: 10;
+}
+
+.gallery-video {
+    width: 100%;
+    height: 100%;
+}
+
+.close-video-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 11;
+}
+
+.close-video-btn:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+.close-video-btn .material-icons {
+    color: var(--spa-ink, #2B2C28);
+    font-size: 24px;
+}
+
+.gallery-thumbnails-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+    max-height: 140px;
+    overflow-y: auto;
+    padding: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--spa-primary, #0ABAB5) rgba(10, 186, 181, 0.1);
+}
+
+.gallery-thumbnails-grid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.gallery-thumbnails-grid::-webkit-scrollbar-track {
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 2px;
+}
+
+.gallery-thumbnails-grid::-webkit-scrollbar-thumb {
+    background: var(--spa-primary, #0ABAB5);
+    border-radius: 2px;
+}
+
+.gallery-thumb {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid transparent;
+}
+
+.gallery-thumb:hover {
+    border-color: var(--spa-primary, #0ABAB5);
+    transform: scale(1.05);
+}
+
+.gallery-thumb.active {
+    border-color: var(--spa-primary, #0ABAB5);
+}
+
+.gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-thumb-video::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    background: var(--spa-primary, #0ABAB5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-thumb-video::before {
+    content: '\e037'; /* play_arrow icon */
+    font-family: 'Material Icons';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    color: #2B2C28;
+    z-index: 1;
+}
+
+/* Mode 3: Three-Section View */
+.visual-mode-three-section {
+    padding: 0;
+}
+
+.three-section-view {
+    display: flex; /* Change to flex for expanding effect */
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Hide overflow during expansion */
+}
+
+.section-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.08);
+    overflow-y: auto; /* Enable scroll if content overflows */
+    max-height: 100%; /* Don't exceed parent */
+    flex: 1; /* Equal width by default */
+    transition: flex 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    pointer-events: auto; /* ✅ Ensure interactions work */
+}
+
+/* Custom scrollbar for section columns */
+.section-column::-webkit-scrollbar {
+    width: 4px;
+}
+
+.section-column::-webkit-scrollbar-track {
+    background: rgba(43, 44, 40, 0.05);
+    border-radius: 2px;
+}
+
+.section-column::-webkit-scrollbar-thumb {
+    background: var(--spa-primary, #0ABAB5);
+    border-radius: 2px;
+}
+
+.section-column::-webkit-scrollbar-thumb:hover {
+    background: var(--spa-accent, #088C88);
+}
+
+/* Hover effect - expand the hovered column */
+.three-section-view:hover .section-column {
+    flex: 0.5; /* Shrink non-hovered columns */
+}
+
+.three-section-view .section-column:hover {
+    flex: 2; /* Expand hovered column to 2x size */
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.2);
+    z-index: 10;
+}
+
+/* Enhance visual feedback on hover */
+.section-column:hover .section-label {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.section-column:hover .section-image-wrapper {
+    transform: scale(1.03);
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--spa-ink, #2B2C28);
+}
+
+.section-problem .section-label {
+    color: #E63946;
+}
+
+.section-problem .section-label .material-icons {
+    color: #E63946;
+}
+
+/* Problem section hover glow */
+.section-problem:hover {
+    box-shadow: 0 12px 32px rgba(230, 57, 70, 0.25) !important;
+    border: 2px solid rgba(230, 57, 70, 0.3);
+}
+
+.section-solution .section-label {
+    color: var(--spa-primary, #0ABAB5);
+}
+
+.section-solution .section-label .material-icons {
+    color: var(--spa-primary, #0ABAB5);
+}
+
+/* Solution section hover glow */
+.section-solution:hover {
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.3) !important;
+    border: 2px solid rgba(10, 186, 181, 0.4);
+}
+
+.section-results .section-label {
+    color: #52B788;
+}
+
+.section-results .section-label .material-icons {
+    color: #52B788;
+}
+
+/* Results section hover glow */
+.section-results:hover {
+    box-shadow: 0 12px 32px rgba(82, 183, 136, 0.25) !important;
+    border: 2px solid rgba(82, 183, 136, 0.3);
+}
+
+.section-label .material-icons {
+    font-size: 20px;
+}
+
+.section-image-wrapper {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 3/4; /* Consistent portrait ratio */
+    max-height: 350px; /* Prevent oversized images */
+    cursor: pointer; /* Indicate clickable for zoom */
+    transition: transform 0.3s ease;
+    pointer-events: auto; /* ✅ Ensure click works for lightbox */
+}
+
+.section-image-wrapper:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.2);
+}
+
+.section-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.section-image-wrapper:hover .section-image {
+    transform: scale(1.05);
+}
+
+.section-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(43, 44, 40, 0.7);
+    margin: 0;
+}
+
+/* Visual Stats - Update for gallery count */
+.visual-stats .stat-badge:has(.gallery-count) {
+    display: none;
+}
+
+.visual-mode-gallery.active ~ .visual-stats .stat-badge:has(.gallery-count) {
+    display: flex;
+}
+
+/* Visual Stats Overlay */
+.visual-stats {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    gap: 12px;
+    z-index: 50;
+}
+
+.image-comparison {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+}
+
+.image-before,
+.image-after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.journey-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Image Labels */
+.image-label {
+    position: absolute;
+    top: 20px;
+    padding: 8px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    border-radius: 100px;
+    background: rgba(43, 44, 40, 0.85);
+    color: white;
+    backdrop-filter: blur(8px);
+}
+
+.label-before {
+    left: 20px;
+}
+
+.label-after {
+    right: 20px;
+}
+
+/* Comparison Slider */
+.comparison-slider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--spa-primary, #0ABAB5);
+    cursor: ew-resize;
+    z-index: 10;
+    transform: translateX(-2px);
+}
+
+.slider-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    background: var(--spa-primary, #0ABAB5);
+    border-radius: 50%;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.slider-handle:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.slider-handle .material-icons {
+    color: #2B2C28;
+    font-size: 24px;
+}
+
+/* Thumbnails */
+.journey-thumbnails {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 8px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--spa-primary, #0ABAB5) rgba(10, 186, 181, 0.1);
+}
+
+.journey-thumbnails::-webkit-scrollbar {
+    height: 4px;
+}
+
+.journey-thumbnails::-webkit-scrollbar-track {
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 2px;
+}
+
+.journey-thumbnails::-webkit-scrollbar-thumb {
+    background: var(--spa-primary, #0ABAB5);
+    border-radius: 2px;
+}
+
+.thumbnail-item {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid transparent;
+}
+
+.thumbnail-item:hover {
+    border-color: var(--spa-primary, #0ABAB5);
+    transform: translateY(-4px);
+}
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Visual Stats Overlay */
+.visual-stats {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    gap: 12px;
+}
+
+.stat-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 100px;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.15);
+}
+
+.stat-badge .material-icons {
+    font-size: 18px;
+    color: var(--spa-primary, #0ABAB5);
+}
+
+.stat-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--spa-ink, #2B2C28);
+}
+
+/* ============================================
+   RIGHT COLUMN - STORY CONTENT (40%)
+   ============================================ */
+
+.slide-story {
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    overflow-y: auto;
+    background: white;
+    height: 85vh; /* Match parent height */
+    max-height: 85vh; /* Ensure scroll works */
+}
+
+/* Custom Scrollbar for Story Column */
+.slide-story::-webkit-scrollbar {
+    width: 6px;
+}
+
+.slide-story::-webkit-scrollbar-track {
+    background: rgba(43, 44, 40, 0.05);
+    border-radius: 3px;
+}
+
+.slide-story::-webkit-scrollbar-thumb {
+    background: var(--spa-primary, #0ABAB5);
+    border-radius: 3px;
+}
+
+.slide-story::-webkit-scrollbar-thumb:hover {
+    background: var(--spa-accent, #088C88);
+}
+
+/* Customer Header */
+.story-customer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(43, 44, 40, 0.08);
+}
+
+.customer-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--spa-primary, #0ABAB5);
+}
+
+.customer-meta {
+    flex: 1;
+}
+
+.customer-name {
+    font-family: 'Playfair', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--spa-ink, #2B2C28);
+    margin: 0 0 6px 0;
+}
+
+.customer-details {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+.separator {
+    color: rgba(43, 44, 40, 0.3);
+}
+
+.membership-badge {
+    padding: 4px 12px;
+    background: var(--spa-gold, #BF9850);
+    color: #2B2C28;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-radius: 12px;
+}
+
+/* Story Title */
+.story-title {
+    font-family: 'Playfair', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--spa-ink, #2B2C28);
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* Service Badge */
+.service-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(10, 186, 181, 0.08);
+    border-radius: 100px;
+    align-self: flex-start;
+}
+
+.service-badge .material-icons {
+    font-size: 18px;
+    color: var(--spa-primary, #0ABAB5);
+}
+
+.service-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--spa-primary, #0ABAB5);
+}
+
+/* Story Content Blocks */
+.story-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.story-block {
+    display: flex;
+    gap: 16px;
+}
+
+.block-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 186, 181, 0.08);
+    border-radius: 10px;
+}
+
+.block-icon .material-icons {
+    font-size: 20px;
+    color: var(--spa-primary, #0ABAB5);
+}
+
+.block-content {
+    flex: 1;
+}
+
+.block-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--spa-ink, #2B2C28);
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.block-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.75);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.results-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.results-list li {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.75);
+    padding-left: 24px;
+    position: relative;
+}
+
+.results-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--spa-primary, #0ABAB5);
+    font-weight: 700;
+}
+
+/* Testimonial Quote */
+.story-testimonial {
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.06) 0%, rgba(10, 186, 181, 0.02) 100%);
+    border-left: 4px solid var(--spa-primary, #0ABAB5);
+    border-radius: 12px;
+    position: relative;
+}
+
+.quote-icon {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 32px;
+    color: var(--spa-primary, #0ABAB5);
+    opacity: 0.3;
+}
+
+.testimonial-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(43, 44, 40, 0.85);
+    line-height: 1.8;
+    margin: 0;
+    padding-left: 40px;
+}
+
+/* Expert Info */
+.story-expert {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(43, 44, 40, 0.02);
+    border-radius: 12px;
+}
+
+.expert-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--spa-primary, #0ABAB5);
+}
+
+.expert-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.expert-label {
+    font-family: 'Futura', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.expert-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--spa-ink, #2B2C28);
+}
+
+.expert-title {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+/* Action Button */
+.btn-story-action {
+    width: 100%;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--spa-ink, #2B2C28);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-story-action:hover {
+    background: var(--spa-primary, #0ABAB5);
+    color: #2B2C28;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.25);
+}
+
+.btn-story-action .material-icons {
+    font-size: 20px;
+}
+
+/* ============================================
+   CAROUSEL NAVIGATION
+   ============================================ */
+
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    padding: 0 8px;
+    z-index: 20;
+}
+
+.carousel-btn {
+    pointer-events: all;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 2px solid var(--spa-primary, #0ABAB5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.15);
+}
+
+.carousel-btn:hover {
+    background: var(--spa-primary, #0ABAB5);
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(10, 186, 181, 0.3);
+}
+
+.carousel-btn .material-icons {
+    font-size: 28px;
+    color: var(--spa-primary, #0ABAB5);
+    transition: color 0.3s ease;
+}
+
+.carousel-btn:hover .material-icons {
+    color: #2B2C28;
+}
+
+.carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ============================================
+   CAROUSEL INDICATORS
+   ============================================ */
+
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.indicator-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(10, 186, 181, 0.2);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.indicator-dot:hover {
+    background: rgba(10, 186, 181, 0.5);
+    transform: scale(1.2);
+}
+
+.indicator-dot.active {
+    width: 32px;
+    border-radius: 5px;
+    background: var(--spa-primary, #0ABAB5);
+}
+
+/* Dark Mode */
+[data-theme="dark"] .slide-container {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+[data-theme="dark"] .slide-title {
+    color: var(--text-primary-dark, #e8e6e3);
+}
+
+[data-theme="dark"] .slide-description {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+[data-theme="dark"] .nav-arrow {
+    background: rgba(26, 29, 29, 0.8);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.8);
+}
+
+[data-theme="dark"] .nav-arrow:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #2B2C28;
+}
+
+[data-theme="dark"] .indicator-dot {
+    background: rgba(232, 230, 227, 0.2);
+}
+
+[data-theme="dark"] .indicator-dot.active {
+    background: var(--primary-color);
+}
+
+/* Dark Mode - Story Content */
+[data-theme="dark"] .slide-story {
+    background: rgba(26, 29, 29, 0.6) !important;
+}
+
+[data-theme="dark"] .customer-name,
+[data-theme="dark"] .story-title,
+[data-theme="dark"] .block-title,
+[data-theme="dark"] .expert-name {
+    color: var(--text-primary-dark, #e8e6e3) !important;
+}
+
+[data-theme="dark"] .customer-details,
+[data-theme="dark"] .block-text,
+[data-theme="dark"] .testimonial-text,
+[data-theme="dark"] .expert-title,
+[data-theme="dark"] .results-list li {
+    color: rgba(232, 230, 227, 0.75) !important;
+}
+
+[data-theme="dark"] .expert-label {
+    color: rgba(232, 230, 227, 0.5) !important;
+}
+
+[data-theme="dark"] .story-customer {
+    border-bottom-color: rgba(232, 230, 227, 0.1) !important;
+}
+
+[data-theme="dark"] .service-badge {
+    background: rgba(10, 186, 181, 0.15) !important;
+}
+
+[data-theme="dark"] .block-icon {
+    background: rgba(10, 186, 181, 0.12) !important;
+}
+
+[data-theme="dark"] .story-testimonial {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.12) 0%, rgba(10, 186, 181, 0.06) 100%) !important;
+    border-left-color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .story-expert {
+    background: rgba(26, 29, 29, 0.4) !important;
+}
+
+[data-theme="dark"] .btn-story-action {
+    background: var(--spa-primary, #0ABAB5) !important;
+    color: #2B2C28 !important;
+}
+
+[data-theme="dark"] .btn-story-action:hover {
+    background: rgba(10, 186, 181, 0.9) !important;
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.4) !important;
+}
+
+/* Dark Mode - Carousel Navigation Buttons */
+[data-theme="dark"] .carousel-btn {
+    background: rgba(26, 29, 29, 0.8) !important;
+    border-color: rgba(10, 186, 181, 0.5) !important;
+}
+
+[data-theme="dark"] .carousel-btn .material-icons {
+    color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .carousel-btn:hover {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .carousel-btn:hover .material-icons {
+    color: #2B2C28 !important;
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .slide-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
+    }
+
+    .slide-visual {
+        padding: 32px 24px;
+        min-height: 50vh;
+    }
+
+    .image-comparison {
+        min-height: 400px;
+    }
+
+    .slide-story {
+        padding: 32px 24px;
+    }
+
+    .story-title {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .beauty-journeys-carousel-section {
+        padding: 60px 0;
+    }
+
+    .carousel-wrapper {
+        padding: 0 16px;
+    }
+
+    .slide-visual {
+        padding: 24px 16px;
+    }
+
+    .image-comparison {
+        min-height: 320px;
+    }
+
+    .slide-story {
+        padding: 24px 20px;
+        gap: 20px;
+    }
+
+    .story-title {
+        font-size: 22px;
+    }
+
+    .carousel-nav {
+        padding: 0 4px;
+    }
+
+    .carousel-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .carousel-btn .material-icons {
+        font-size: 24px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+
+    let journeysData = [];
+    let servicesData = [];
+    let categoriesData = [];
+    let currentSlide = 0;
+    let isAnimating = false;
+
+    // Load services data for name lookup
+    async function loadServicesData() {
+        try {
+            const response = await fetch('assets/data/services.json');
+            const data = await response.json();
+            servicesData = data.services || [];
+            categoriesData = data.categories || [];
+            return data;
+        } catch (error) {
+            console.error('[Beauty Journeys Carousel] Error loading services:', error);
+            return { services: [], categories: [] };
+        }
+    }
+
+    // Load journey data from JSON file
+    async function loadJourneysData() {
+        try {
+            // Load services first for name lookup
+            await loadServicesData();
+            
+            const response = await fetch('assets/data/beauty-journeys.json');
+            const data = await response.json();
+            
+            // Get all journeys and map to carousel format
+            journeysData = data.journeys.map(journey => mapJourneyToCarousel(journey));
+            
+            return journeysData;
+        } catch (error) {
+            console.error('[Beauty Journeys Carousel] Error loading data:', error);
+            return [];
+        }
+    }
+
+    // Get service name from ID
+    function getServiceName(serviceId) {
+        const service = servicesData.find(s => s.id === serviceId);
+        if (service && service.name) {
+            const lang = getCurrentLanguage();
+            return service.name[lang] || service.name.vi || service.name.en || serviceId;
+        }
+        return serviceId;
+    }
+
+    // Get category name from ID
+    function getCategoryName(categoryId) {
+        const category = categoriesData.find(c => c.id === categoryId);
+        if (category && category.name) {
+            const lang = getCurrentLanguage();
+            return category.name[lang] || category.name.vi || category.name.en || categoryId;
+        }
+        return categoryId;
+    }
+
+    // Get current language
+    function getCurrentLanguage() {
+        if (window.i18n && typeof window.i18n.getLanguage === 'function') {
+            return window.i18n.getLanguage();
+        }
+        return localStorage.getItem('ivy_language') || 'vi';
+    }
+
+    // Map journey data schema to carousel format
+    function mapJourneyToCarousel(journey) {
+        // Get service name from primary service ID
+        const primaryServiceId = journey.primary_service_ids?.[0];
+        const serviceName = primaryServiceId ? getServiceName(primaryServiceId) : getCategoryName(journey.category_id);
+        
+        // Determine service icon based on category
+        const serviceIcons = {
+            'medical-treatment': 'spa',
+            'anti-aging': 'auto_awesome',
+            'advanced-treatment': 'healing',
+            'body-treatment': 'self_improvement',
+            'pmu': 'brush',
+            'lashes': 'visibility',
+            'massage': 'spa',
+            'facial': 'water_drop',
+            'waxing': 'soap'
+        };
+        
+        const serviceIcon = serviceIcons[journey.category_id] || 'spa';
+        
+        // Extract challenge, solution, results from timeline
+        const firstPhase = journey.timeline?.[0] || {};
+        const lastPhase = journey.timeline?.[journey.timeline.length - 1] || {};
+        
+        // Extract media gallery data (NEW for UGC architecture)
+        const mediaGallery = journey.media_gallery || {};
+        
+        // Get before/after images from media_gallery or fallback to cover_photos
+        const beforeImage = mediaGallery.before_photo || journey.cover_photos?.[0] || 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=800&h=1000&fit=crop&q=85';
+        const afterImage = mediaGallery.after_photo || journey.cover_photos?.[journey.cover_photos.length - 1] || beforeImage;
+        
+        // Three-section photos
+        const problemPhoto = mediaGallery.problem_section?.photo || beforeImage;
+        const solutionPhoto = mediaGallery.solution_section?.photo || journey.cover_photos?.[1] || beforeImage;
+        const resultsPhoto = mediaGallery.results_section?.photo || afterImage;
+        
+        // Extract descriptions with better fallbacks
+        const problemDesc = mediaGallery.problem_section?.description || firstPhase.description || journey.initial_concern || 'Tình trạng da ban đầu cần được cải thiện';
+        const solutionDesc = mediaGallery.solution_section?.description || firstPhase.goals || `Liệu trình ${serviceName} chuyên sâu tại IVY Beauty & Spa`;
+        const resultsDesc = mediaGallery.results_section?.description || lastPhase.results_achieved || (journey.key_results && journey.key_results.length > 0 ? journey.key_results.join('. ') : 'Kết quả vượt mong đợi');
+        
+        console.log(`[Carousel] Journey ${journey.journey_id} three sections:`, {
+            problem: problemDesc,
+            solution: solutionDesc,
+            results: resultsDesc
+        });
+        
+        // Gallery media (photos + videos)
+        const galleryPhotos = mediaGallery.photos || journey.cover_photos?.map((url, idx) => ({
+            url,
+            type: 'photo',
+            caption: `Ảnh ${idx + 1}`,
+            phase: idx === 0 ? 'before' : (idx === journey.cover_photos.length - 1 ? 'after' : 'during')
+        })) || [];
+        
+        const galleryVideos = mediaGallery.videos || [];
+        const totalMediaCount = galleryPhotos.length + galleryVideos.length;
+        
+        // Create testimonial from summary
+        const testimonial = journey.summary || 'Trải nghiệm tuyệt vời tại IVY Beauty & Spa!';
+        
+        return {
+            id: `journey-${journey.journey_id}`,
+            customer: {
+                name: journey.customer.name,
+                age: 28, // Default age if not in data
+                avatar: journey.customer.avatar,
+                membership: journey.customer.membership_tier
+            },
+            title: journey.title,
+            service: {
+                icon: serviceIcon,
+                name: serviceName
+            },
+            images: {
+                before: beforeImage,
+                after: afterImage,
+                thumbnails: journey.cover_photos || []
+            },
+            // NEW: Three-section data for problem-solution-results view
+            threeSections: {
+                problem: {
+                    photo: problemPhoto,
+                    description: problemDesc
+                },
+                solution: {
+                    photo: solutionPhoto,
+                    description: solutionDesc
+                },
+                results: {
+                    photo: resultsPhoto,
+                    description: resultsDesc
+                }
+            },
+            // NEW: Gallery media data
+            gallery: {
+                photos: galleryPhotos,
+                videos: galleryVideos,
+                totalCount: totalMediaCount
+            },
+            stats: {
+                rating: journey.stats?.average_rating?.toFixed(1) || '5.0',
+                duration: `${journey.duration_months} tháng`,
+                sessions: `${journey.total_treatments} buổi`,
+                mediaCount: totalMediaCount
+            },
+            challenge: firstPhase.description || 'Tình trạng da ban đầu cần được cải thiện',
+            solution: firstPhase.goals || 'Liệu trình điều trị chuyên sâu tại IVY',
+            results: journey.key_results || [],
+            testimonial: testimonial,
+            expert: {
+                name: journey.expert.name,
+                title: journey.expert.title,
+                avatar: journey.expert.avatar
+            },
+            // Primary service IDs for booking modal
+            primaryServiceIds: journey.primary_service_ids || [],
+            // NEW: Raw journey data for reference
+            rawData: journey
+        };
+    }
+
+    // Load journey slide component
+    let journeySlideComponentHTML = '';
+    
+    async function loadJourneySlideComponent() {
+        try {
+            const response = await fetch('components/reviews/journey-slide.html');
+            const html = await response.text();
+            
+            // Extract component HTML (without script tags)
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            
+            // Extract and inject component styles into head
+            const styles = tempDiv.querySelectorAll('style');
+            styles.forEach(style => {
+                // Check if style not already injected
+                if (!document.querySelector('style[data-component="journey-slide"]')) {
+                    const newStyle = document.createElement('style');
+                    newStyle.setAttribute('data-component', 'journey-slide');
+                    newStyle.textContent = style.textContent;
+                    document.head.appendChild(newStyle);
+                    console.log('[Carousel] Journey slide styles injected into head');
+                }
+            });
+            
+            // Get component HTML
+            const component = tempDiv.querySelector('.journey-slide-component');
+            if (component) {
+                journeySlideComponentHTML = component.outerHTML;
+            }
+            
+            // Execute component scripts using eval (innerHTML doesn't auto-execute)
+            const scripts = tempDiv.querySelectorAll('script');
+            let scriptsExecuted = 0;
+            scripts.forEach(script => {
+                if (script.src) {
+                    // External script
+                    const newScript = document.createElement('script');
+                    newScript.src = script.src;
+                    document.body.appendChild(newScript);
+                } else if (script.textContent.trim()) {
+                    // Inline script - execute via eval in global context
+                    try {
+                        (0, eval)(script.textContent);
+                        scriptsExecuted++;
+                    } catch (e) {
+                        console.error('[Carousel] Error executing component script:', e);
+                    }
+                }
+            });
+            
+            console.log(`[Carousel] Journey slide component loaded - ${scriptsExecuted} scripts executed`);
+            console.log('[Carousel] initJourneySlide now available:', typeof window.initJourneySlide);
+        } catch (error) {
+            console.error('[Carousel] Failed to load journey slide component:', error);
+        }
+    }
+
+    // Initialize carousel
+    async function initCarousel() {
+        const carousel = document.getElementById('journeysCarousel');
+        const indicators = document.getElementById('carouselIndicators');
+        
+        if (!carousel || !indicators) return;
+
+        // Load component first
+        await loadJourneySlideComponent();
+        
+        // Wait for component scripts to execute and become available
+        await new Promise(resolve => setTimeout(resolve, 200));
+        
+        // Verify initJourneySlide is available before proceeding
+        if (typeof window.initJourneySlide !== 'function') {
+            console.error('[Carousel] ❌ CRITICAL: initJourneySlide not available after component load!');
+            carousel.innerHTML = '<div class="carousel-loading"><p>Component initialization failed</p></div>';
+            return;
+        }
+        console.log('[Carousel] ✅ initJourneySlide confirmed available');
+
+        // Load data from JSON
+        await loadJourneysData();
+        
+        if (journeysData.length === 0) {
+            carousel.innerHTML = '<div class="carousel-loading"><p>Không có dữ liệu hành trình</p></div>';
+            return;
+        }
+
+        // Render slide wrappers
+        carousel.innerHTML = journeysData.map((_, index) => 
+            `<div class="journey-slide ${index === 0 ? 'active' : ''}" data-slide-index="${index}"></div>`
+        ).join('');
+
+        // Initialize each slide with component
+        const slideWrappers = carousel.querySelectorAll('.journey-slide');
+        console.log(`[Carousel] Found ${slideWrappers.length} slide wrappers to initialize`);
+        console.log('[Carousel] Component HTML template length:', journeySlideComponentHTML?.length || 0);
+        console.log('[Carousel] initJourneySlide available:', typeof window.initJourneySlide);
+        
+        slideWrappers.forEach((wrapper, index) => {
+            // Use already-mapped journey data (don't map again!)
+            const journeyData = journeysData[index];
+            console.log(`[Carousel] Using mapped journey data for slide ${index + 1}:`, {
+                id: journeyData.id,
+                title: journeyData.title,
+                challenge: journeyData.challenge?.substring(0, 50),
+                solution: journeyData.solution?.substring(0, 50),
+                results: journeyData.results,
+                threeSections: journeyData.threeSections,
+                gallery: { photoCount: journeyData.gallery.photos.length, videoCount: journeyData.gallery.videos.length }
+            });
+            
+            // Insert component HTML
+            wrapper.innerHTML = journeySlideComponentHTML;
+            const hasComponent = !!wrapper.querySelector('.journey-slide-component');
+            console.log(`[Carousel] Slide ${index + 1}: HTML inserted, has component: ${hasComponent}`);
+            
+            // Initialize component (should be available after loadJourneySlideComponent)
+            if (typeof window.initJourneySlide === 'function') {
+                const result = window.initJourneySlide(wrapper, journeyData, { mode: 'carousel' });
+                console.log(`[Carousel] ✅ Slide ${index + 1}/${journeysData.length} initialized, result:`, result);
+            } else {
+                console.error('[Carousel] ❌ initJourneySlide function not available - component may not have loaded');
+            }
+        });
+
+        // Render indicators
+        indicators.innerHTML = journeysData.map((_, index) => 
+            `<div class="indicator-dot ${index === 0 ? 'active' : ''}" data-slide="${index}"></div>`
+        ).join('');
+
+        // Setup event listeners
+        setupNavigation();
+        setupIndicators();
+
+        // Show first slide
+        showSlide(0);
+        
+        console.log('[Carousel] Initialized with', journeysData.length, 'slides');
+    }
+    
+    // Display mode switchers and interactions now handled by journey-slide component
+
+    // Navigation
+    function setupNavigation() {
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+
+        if (prevBtn) prevBtn.addEventListener('click', () => changeSlide(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => changeSlide(1));
+    }
+
+    // Indicators
+    function setupIndicators() {
+        const indicators = document.querySelectorAll('.indicator-dot');
+        indicators.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const slideIndex = parseInt(e.target.dataset.slide);
+                showSlide(slideIndex);
+            });
+        });
+    }
+
+    
+    // Image comparison and display modes now handled by journey-slide component
+
+    // Change slide
+    function changeSlide(direction) {
+        if (isAnimating) return;
+
+        const newSlide = currentSlide + direction;
+        if (newSlide < 0 || newSlide >= journeysData.length) return;
+
+        showSlide(newSlide);
+    }
+
+    // Show slide
+    function showSlide(index) {
+        if (isAnimating || index === currentSlide) return;
+
+        isAnimating = true;
+        currentSlide = index;
+
+        const slides = document.querySelectorAll('.journey-slide');
+        const indicators = document.querySelectorAll('.indicator-dot');
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+        });
+
+        indicators.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+
+        setTimeout(() => {
+            isAnimating = false;
+        }, 600);
+    }
+
+    // Auto-initialize
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCarousel);
+    } else {
+        initCarousel();
+    }
+
+})();
+</script>

@@ -1,0 +1,257 @@
+﻿<style>
+    .service-listing {
+        background: var(--color-body, #FFFAFB);
+        padding: 80px 0;
+    }
+    
+    .service-listing-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+    
+    .service-listing-header {
+        text-align: center;
+        margin-bottom: 64px;
+    }
+    
+    .service-listing h2 {
+        font-family: var(--font-playfair, 'Playfair', serif);
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--color-ink, #2B2C28);
+        margin: 0 0 16px;
+    }
+    
+    .service-listing-subtitle {
+        font-family: var(--font-futura, 'Futura', sans-serif);
+        font-size: 18px;
+        font-weight: 400;
+        color: rgba(43, 44, 40, 0.7);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+    
+    .service-card {
+        display: flex;
+        gap: 24px;
+        padding: 32px;
+        background: white;
+        border: 1px solid rgba(10, 186, 181, 0.1);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .service-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(10, 186, 181, 0.02) 0%, transparent 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .service-card:hover {
+        border-color: var(--color-primary, #0ABAB5);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(10, 186, 181, 0.12);
+    }
+    
+    .service-card:hover::before {
+        opacity: 1;
+    }
+    
+    .service-card-image {
+        flex-shrink: 0;
+        width: 180px;
+        height: 180px;
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .service-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    
+    .service-card:hover .service-card-image img {
+        transform: scale(1.08);
+    }
+    
+    .service-card-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .service-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .service-card h3 {
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--color-ink, #2B2C28);
+        margin: 0;
+        line-height: 1.4;
+    }
+    
+    .service-card h3 a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+    
+    .service-card:hover h3 a {
+        color: var(--color-primary, #0ABAB5);
+    }
+    
+    .service-price {
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-primary, #0ABAB5);
+        white-space: nowrap;
+    }
+    
+    .service-description {
+        font-family: var(--font-futura, 'Futura', sans-serif);
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.6;
+        color: rgba(43, 44, 40, 0.7);
+        margin: 0;
+    }
+    
+    .service-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: auto;
+    }
+    
+    .service-detail {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(43, 44, 40, 0.6);
+    }
+    
+    .service-detail .material-icons {
+        font-size: 18px;
+        color: var(--color-primary, #0ABAB5);
+    }
+    
+    .service-card-footer {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+    }
+    
+    .service-card-footer .btn {
+        flex: 1;
+        justify-content: center;
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+    
+    .service-card-footer .btn-primary {
+        flex: 2;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .service-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .service-listing {
+            padding: 60px 0;
+        }
+        
+        .service-listing h2 {
+            font-size: 32px;
+        }
+        
+        .service-card {
+            flex-direction: column;
+            padding: 24px;
+        }
+        
+        .service-card-image {
+            width: 100%;
+            height: 240px;
+        }
+        
+        .service-card-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .service-card-footer {
+            flex-direction: column;
+        }
+    }
+    
+    /* Dark Theme */
+    [data-theme="dark"] .service-listing {
+        background: var(--color-ink, #2B2C28);
+    }
+    
+    [data-theme="dark"] .service-listing h2 {
+        color: var(--color-body, #FFFAFB);
+    }
+    
+    [data-theme="dark"] .service-card {
+        background: rgba(255, 250, 251, 0.05);
+        border-color: rgba(10, 186, 181, 0.2);
+    }
+    
+    [data-theme="dark"] .service-card h3 {
+        color: var(--color-body, #FFFAFB);
+    }
+    
+    [data-theme="dark"] .service-description {
+        color: rgba(255, 250, 251, 0.7);
+    }
+</style>
+
+<section class="service-listing" id="service-list">
+    <div class="service-listing-container">
+        <div class="service-listing-header">
+            <h2 data-i18n="servicesPage.categories.title">Danh Sách Dịch Vụ</h2>
+            <p class="service-listing-subtitle" data-i18n="servicesPage.categories.description">
+                Chọn dịch vụ phù hợp với nhu cầu chăm sóc da của bạn
+            </p>
+        </div>
+        
+        <div class="service-grid" id="serviceGridContainer">
+            <!-- Services will be loaded dynamically from services.json -->
+        </div>
+    </div>
+</section>
+
+<script src="../assets/js/service-listing.js"></script>

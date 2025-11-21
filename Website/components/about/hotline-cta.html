@@ -1,0 +1,364 @@
+﻿<!-- Hotline CTA Banner -->
+<section class="hotline-cta">
+    <div class="container">
+        <div class="hotline-wrapper">
+            <div class="hotline-content">
+                <div class="hotline-badge">
+                    <span class="material-icons">support_agent</span>
+                    <span>Hỗ Trợ 24/7</span>
+                </div>
+                <h2 class="hotline-title">Cần Tư Vấn Ngay?</h2>
+                <p class="hotline-text">
+                    Gọi ngay đến hotline của IVY để được tư vấn miễn phí bởi đội ngũ chuyên gia 
+                    giàu kinh nghiệm. Chúng tôi luôn sẵn sàng hỗ trợ bạn.
+                </p>
+                <div class="hotline-phone">
+                    <a href="tel:905-232-7899" class="phone-link">
+                        <span class="material-icons">phone_in_talk</span>
+                        <span class="phone-number">905-232-7899</span>
+                    </a>
+                    <p class="phone-note">Miễn phí cuộc gọi • Phản hồi trong 30 giây</p>
+                </div>
+            </div>
+            
+            <div class="hotline-actions">
+                <button class="btn-call-now">
+                    <span class="material-icons">call</span>
+                    Gọi Ngay
+                </button>
+                <button class="btn-book-now" data-booking-modal-open>
+                    <span class="material-icons">event</span>
+                    Đặt Lịch Online
+                </button>
+            </div>
+
+            <div class="hotline-decoration">
+                <div class="decoration-circle circle-1"></div>
+                <div class="decoration-circle circle-2"></div>
+                <div class="decoration-circle circle-3"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.hotline-cta {
+    padding: 0 0 80px 0;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+/* ==================== DARK MODE ==================== */
+[data-theme="dark"] .hotline-cta {
+    background: rgba(26, 29, 29, 0.5);
+}
+
+[data-theme="dark"] .hotline-wrapper {
+    background: linear-gradient(135deg, 
+        color-mix(in srgb, var(--primary-color) 90%, black) 0%, 
+        color-mix(in srgb, var(--primary-color) 85%, black) 100%);
+    box-shadow: 0 16px 48px rgba(10, 186, 181, 0.4);
+}
+
+[data-theme="dark"] .hotline-content h2 {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="dark"] .hotline-content p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .hotline-phone {
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .hotline-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="dark"] .hotline-btn:hover {
+    background: white;
+    color: var(--primary-color);
+}
+
+.hotline-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.hotline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(43, 44, 40, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 24px;
+}
+
+.hotline-badge .material-icons {
+    font-size: 18px;
+}
+
+.hotline-title {
+    font-family: 'Playfair', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.hotline-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.9);
+    margin-bottom: 32px;
+    max-width: 600px;
+}
+
+.hotline-phone {
+    margin-bottom: 40px;
+}
+
+.phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 32px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+}
+
+.phone-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.phone-link .material-icons {
+    font-size: 32px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.phone-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    letter-spacing: 1px;
+}
+
+.phone-note {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.8);
+    margin-top: 8px;
+}
+
+.hotline-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-call-now,
+.btn-book-now {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-call-now {
+    background: var(--ivy-ink, #2B2C28);
+    color: white;
+}
+
+.btn-call-now:hover {
+    background: rgba(43, 44, 40, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.btn-book-now {
+    background: white;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.btn-book-now:hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Decorative Elements */
+.hotline-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 40%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(43, 44, 40, 0.1);
+}
+
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: -50px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.circle-2 {
+    width: 200px;
+    height: 200px;
+    top: 50%;
+    right: 10%;
+    animation: float 8s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.circle-3 {
+    width: 150px;
+    height: 150px;
+    bottom: -50px;
+    right: 20%;
+    animation: float 7s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hotline-decoration {
+        width: 30%;
+    }
+    
+    .circle-1 {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .circle-2 {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .circle-3 {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hotline-cta {
+        padding: 0 0 60px 0;
+    }
+    
+    .hotline-wrapper {
+        padding: 48px 32px;
+    }
+    
+    .hotline-title {
+        font-size: 36px;
+    }
+    
+    .phone-link {
+        padding: 16px 24px;
+    }
+    
+    .phone-number {
+        font-size: 24px;
+    }
+    
+    .hotline-actions {
+        flex-direction: column;
+    }
+    
+    .btn-call-now,
+    .btn-book-now {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .hotline-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hotline-wrapper {
+        padding: 40px 24px;
+    }
+    
+    .hotline-title {
+        font-size: 28px;
+    }
+    
+    .hotline-text {
+        font-size: 14px;
+    }
+    
+    .phone-link {
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .phone-number {
+        font-size: 20px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Call now button - trigger phone call
+    const btnCallNow = document.querySelector('.btn-call-now');
+    
+    if (btnCallNow) {
+        btnCallNow.addEventListener('click', function() {
+            window.location.href = 'tel:905-232-7899';
+        });
+    }
+})();
+</script>

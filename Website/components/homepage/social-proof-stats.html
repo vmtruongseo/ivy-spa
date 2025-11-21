@@ -1,0 +1,220 @@
+<!-- Social Proof Stats Component (Stats Only) -->
+<section class="social-proof-stats">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <span class="section-label">ĐÁNH GIÁ KHÁCH HÀNG</span>
+            <h2 class="section-title">
+                Hơn <span class="title-highlight">10,000+</span> Khách Hàng Tin Tưởng
+            </h2>
+            <p class="section-description">
+                Đọc những phản hồi chân thực từ khách hàng đã trải nghiệm dịch vụ tại IVY Beauty & Spa
+            </p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <span class="material-icons">star</span>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">4.9</div>
+                    <div class="stat-label">Đánh giá trung bình</div>
+                    <div class="stat-sublabel">Từ 2,847 đánh giá</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <span class="material-icons">people</span>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">10,000+</div>
+                    <div class="stat-label">Khách hàng hài lòng</div>
+                    <div class="stat-sublabel">Tại 3 chi nhánh</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <span class="material-icons">verified</span>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">98%</div>
+                    <div class="stat-label">Tỷ lệ quay lại</div>
+                    <div class="stat-sublabel">Khách hàng trung thành</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ===================================
+   SOCIAL PROOF STATS STYLES
+   =================================== */
+
+.social-proof-stats {
+    padding: 80px 0;
+    background: var(--ivy-body-bg, #FFFAFB);
+}
+
+[data-theme="dark"] .social-proof-stats {
+    background: var(--ivy-body-dark, #1a1d1d);
+}
+
+/* Stats Overview Grid */
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Stat Card */
+.stat-card {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.08);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .stat-card {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.08);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(10, 186, 181, 0.15);
+    border-color: var(--ivy-primary, #0ABAB5);
+}
+
+[data-theme="dark"] .stat-card:hover {
+    box-shadow: 0 12px 40px rgba(16, 200, 194, 0.2);
+}
+
+/* Stat Icon */
+.stat-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 24px;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.1) 0%, 
+        rgba(10, 186, 181, 0.05) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.stat-card:hover .stat-icon {
+    background: var(--ivy-primary, #0ABAB5);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.stat-icon .material-icons {
+    font-size: 36px;
+    color: var(--ivy-primary, #0ABAB5);
+    transition: color 0.4s ease;
+}
+
+.stat-card:hover .stat-icon .material-icons {
+    color: white;
+}
+
+/* Stat Content */
+.stat-value {
+    font-family: 'Playfair', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ivy-primary, #0ABAB5);
+    margin-bottom: 12px;
+}
+
+[data-theme="dark"] .stat-value {
+    color: var(--ivy-primary-dark, #10C8C2);
+}
+
+.stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .stat-label {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+.stat-sublabel {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+[data-theme="dark"] .stat-sublabel {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .stats-overview {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+    
+    .stat-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .social-proof-stats {
+        padding: 60px 0;
+    }
+    
+    .stats-overview {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .stat-card:last-child {
+        grid-column: auto;
+        max-width: none;
+    }
+    
+    .stat-card {
+        padding: 32px 24px;
+    }
+    
+    .stat-icon {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 20px;
+    }
+    
+    .stat-icon .material-icons {
+        font-size: 32px;
+    }
+    
+    .stat-value {
+        font-size: 42px;
+    }
+    
+    .stat-label {
+        font-size: 15px;
+    }
+}
+</style>

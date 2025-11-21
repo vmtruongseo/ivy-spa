@@ -1,0 +1,138 @@
+<!-- Product Category Hero Component -->
+<section class="category-hero-section bg-gradient-to-br from-spa-body to-spa-highlight">
+  <div class="category-hero-container max-w-7xl mx-auto px-6 py-16">
+    
+    <!-- Category Icon & Title -->
+    <div class="category-hero-content text-center mb-12">
+      <div class="category-icon-wrapper mb-6">
+        <span id="categoryIcon" class="material-icons text-8xl text-spa-primary">category</span>
+      </div>
+      <h1 id="categoryTitle" class="font-playfair text-5xl md:text-6xl font-bold text-spa-ink mb-4">
+        Loading...
+      </h1>
+      <p id="categoryDescription" class="font-futura text-lg text-spa-ink/70 max-w-3xl mx-auto">
+        <!-- Description loaded by JS -->
+      </p>
+    </div>
+
+    <!-- Category Stats (Products Count) -->
+    <div class="category-stats flex justify-center gap-8 mb-8">
+      <div class="stat-item text-center">
+        <div class="stat-value font-montserrat text-4xl font-bold text-spa-primary" id="productsCount">0</div>
+        <div class="stat-label font-futura text-sm text-spa-ink/60" data-i18n="category.productsAvailable">Sản phẩm</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .category-hero-section {
+    margin-top: 80px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+  }
+
+  .category-icon-wrapper {
+    display: inline-block;
+    padding: 24px;
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 50%;
+  }
+
+  .category-hero-content h1 {
+    line-height: 1.2;
+  }
+
+  .category-stats {
+    padding: 24px 0;
+    border-top: 1px solid rgba(43, 44, 40, 0.1);
+    border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .category-hero-section {
+      margin-top: 60px;
+      padding: 48px 0;
+    }
+
+    .category-hero-content h1 {
+      font-size: 2.5rem;
+    }
+
+    .category-icon-wrapper .material-icons {
+      font-size: 4rem;
+    }
+  }
+</style>
+
+<script>
+  // Initialize category hero with data
+  (function() {
+    const categoryId = window.currentProductCategory || new URLSearchParams(window.location.search).get('category');
+    
+    if (!categoryId) {
+      console.warn('[CategoryHero] No category ID provided');
+      return;
+    }
+
+    // Category data mapping
+    const categoryData = {
+      'skincare': {
+        icon: 'spa',
+        title: { vi: 'Chăm Sóc Da', en: 'Skincare' },
+        description: { 
+          vi: 'Bộ sưu tập sản phẩm chăm sóc da cao cấp từ các thương hiệu uy tín hàng đầu thế giới',
+          en: 'Premium skincare collection from world-leading trusted brands'
+        }
+      },
+      'supplements': {
+        icon: 'medication',
+        title: { vi: 'Thực Phẩm Chức Năng', en: 'Supplements' },
+        description: { 
+          vi: 'Thực phẩm chức năng hỗ trợ sức khỏe và làm đẹp từ bên trong',
+          en: 'Health and beauty supplements supporting wellness from within'
+        }
+      },
+      'cosmetics': {
+        icon: 'face_retouching_natural',
+        title: { vi: 'Mỹ Phẩm', en: 'Cosmetics' },
+        description: { 
+          vi: 'Mỹ phẩm trang điểm cao cấp giúp tôn lên vẻ đẹp tự nhiên',
+          en: 'Premium cosmetics enhancing your natural beauty'
+        }
+      },
+      'haircare': {
+        icon: 'face_3',
+        title: { vi: 'Chăm Sóc Tóc', en: 'Haircare' },
+        description: { 
+          vi: 'Sản phẩm chăm sóc tóc chuyên nghiệp phục hồi và nuôi dưỡng',
+          en: 'Professional haircare products for restoration and nourishment'
+        }
+      },
+      'bodycare': {
+        icon: 'self_improvement',
+        title: { vi: 'Chăm Sóc Cơ Thể', en: 'Body Care' },
+        description: { 
+          vi: 'Dòng sản phẩm chăm sóc cơ thể toàn diện từ đầu đến chân',
+          en: 'Complete body care solutions from head to toe'
+        }
+      }
+    };
+
+    const category = categoryData[categoryId] || categoryData['skincare'];
+    const currentLang = localStorage.getItem('ivy_language') || 'vi';
+
+    // Update hero content
+    const iconEl = document.getElementById('categoryIcon');
+    const titleEl = document.getElementById('categoryTitle');
+    const descEl = document.getElementById('categoryDescription');
+
+    if (iconEl) iconEl.textContent = category.icon;
+    if (titleEl) titleEl.textContent = category.title[currentLang];
+    if (descEl) descEl.textContent = category.description[currentLang];
+
+    console.log('[CategoryHero] Initialized for category:', categoryId);
+  })();
+</script>

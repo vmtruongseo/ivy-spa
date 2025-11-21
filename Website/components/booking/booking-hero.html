@@ -1,0 +1,163 @@
+<!-- Booking Hero Section -->
+<section class="booking-hero">
+  <div class="booking-hero-container">
+    <div class="booking-hero-content">
+      <h1 class="font-playfair">Đặt Lịch Hẹn</h1>
+      <p class="booking-hero-subtitle">
+        Chọn dịch vụ, chuyên gia và thời gian phù hợp chỉ trong vài bước đơn giản
+      </p>
+      <div class="booking-hero-steps">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <span>Chọn Dịch Vụ</span>
+        </div>
+        <div class="step-divider">→</div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <span>Chọn Chuyên Gia</span>
+        </div>
+        <div class="step-divider">→</div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <span>Chọn Ngày Giờ</span>
+        </div>
+        <div class="step-divider">→</div>
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <span>Xác Nhận</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .booking-hero {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+    padding: 60px 24px;
+    margin-bottom: 48px;
+  }
+
+  .booking-hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .booking-hero-content {
+    text-align: center;
+  }
+
+  .booking-hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .booking-hero-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .booking-hero-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-number {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+  }
+
+  .step-item.active .step-number {
+    background: var(--primary-color);
+    color: white;
+  }
+
+  .step-item span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .step-item.active span {
+    color: var(--primary-color);
+    font-weight: 600;
+  }
+
+  .step-divider {
+    font-size: 24px;
+    color: var(--text-tertiary);
+    margin: 0 8px;
+  }
+
+  @media (max-width: 768px) {
+    .booking-hero {
+      padding: 48px 20px;
+    }
+
+    .booking-hero h1 {
+      font-size: 36px;
+    }
+
+    .booking-hero-subtitle {
+      font-size: 16px;
+    }
+
+    .booking-hero-steps {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-divider {
+      transform: rotate(90deg);
+      margin: 0;
+    }
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .booking-hero {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.08) 0%, rgba(191, 152, 80, 0.08) 100%);
+  }
+
+  [data-theme="dark"] .booking-hero h1 {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .booking-hero-subtitle {
+    color: var(--text-secondary-dark, rgba(232, 230, 227, 0.7));
+  }
+
+  [data-theme="dark"] .step-number {
+    background: rgba(26, 29, 29, 0.7);
+  }
+
+  [data-theme="dark"] .step-item.active .step-number {
+    background: var(--primary-color);
+  }
+</style>

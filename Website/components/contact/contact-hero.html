@@ -1,0 +1,412 @@
+﻿<!-- Contact Hero -->
+<div class="text-center py-20 md:py-24 lg:py-32 px-6 md:px-8 bg-gradient-to-b from-spa-primary/5 to-transparent">
+    <span class="inline-block bg-spa-primary/10 text-spa-primary font-montserrat text-xs sm:text-sm font-semibold px-4 py-2 rounded-full mb-5 sm:mb-6">
+      LIÊN HỆ
+    </span>
+    <h1 class="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-playfair font-bold text-spa-ink mb-5 sm:mb-6 leading-tight max-w-4xl mx-auto">
+      Chúng Tôi Luôn Sẵn Sàng<br class="hidden sm:block">Lắng Nghe Bạn
+    </h1>
+    <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-base text-spa-ink/70 mb-12 sm:mb-16 px-4 leading-relaxed">
+      Đội ngũ tư vấn viên chuyên nghiệp của IVY sẽ hỗ trợ bạn 24/7.
+      Liên hệ ngay để được tư vấn miễn phí và đặt lịch hẹn.
+    </p>
+
+    <!-- Quick Contacts -->
+    <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-7 lg:gap-10 mb-10 sm:mb-14">
+      <!-- Hotline -->
+      <a href="tel:905-232-7899" class="p-5 sm:p-6 lg:p-7 bg-white rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-200/80 flex items-center gap-3 sm:gap-4">
+        <div class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-spa-primary/10 text-spa-primary rounded-lg flex items-center justify-center">
+          <i class="material-icons text-xl sm:text-2xl">phone</i>
+        </div>
+        <div class="text-left">
+          <p class="font-montserrat font-semibold text-spa-ink text-sm sm:text-base">Hotline</p>
+          <p class="font-montserrat text-xs sm:text-sm text-spa-ink/80">905-232-7899</p>
+        </div>
+      </a>
+      <!-- Email -->
+      <a href="mailto:IvyBeautyAndSpa@gmail.com" class="p-5 sm:p-6 lg:p-7 bg-white rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-200/80 flex items-center gap-3 sm:gap-4">
+        <div class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-spa-primary/10 text-spa-primary rounded-lg flex items-center justify-center">
+          <i class="material-icons text-xl sm:text-2xl">email</i>
+        </div>
+        <div class="min-w-0 flex-1 text-left">
+          <p class="font-montserrat font-semibold text-spa-ink text-sm sm:text-base">Email</p>
+          <p class="font-montserrat text-xs text-spa-ink/80 truncate">IvyBeautyAndSpa@gmail.com</p>
+        </div>
+      </a>
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/ivybeautyspainc" target="_blank" class="p-5 sm:p-6 lg:p-7 bg-white rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-200/80 flex items-center gap-3 sm:gap-4 sm:col-span-2 md:col-span-1">
+        <div class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-spa-primary/10 text-spa-primary rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+        </div>
+        <div class="text-left">
+          <p class="font-montserrat font-semibold text-spa-ink text-sm sm:text-base">Facebook</p>
+          <p class="font-montserrat text-xs sm:text-sm text-spa-ink/80">ivybeautyspainc</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- Action Links -->
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
+      <a href="#contact-form-section" class="font-montserrat font-semibold text-sm sm:text-base text-spa-ink hover:text-spa-primary transition-colors duration-300 flex items-center gap-2">
+        Gửi Tin Nhắn
+        <i class="material-icons text-lg sm:text-xl">arrow_forward</i>
+      </a>
+      <a href="#branch-locations" class="font-montserrat font-semibold text-sm sm:text-base text-spa-ink hover:text-spa-primary transition-colors duration-300 flex items-center gap-2">
+        Xem Chi Nhánh
+        <i class="material-icons text-lg sm:text-xl">place</i>
+      </a>
+    </div>
+  </div>
+
+<style>
+  .contact-hero {
+    position: relative;
+    padding: 120px 0 80px;
+    overflow: hidden;
+  }
+
+  .hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+      var(--background-color) 0%,
+      color-mix(in srgb, var(--primary-color) 4%, var(--background-color)) 50%,
+      var(--background-color) 100%);
+    z-index: 0;
+  }
+
+  .hero-background::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle,
+      color-mix(in srgb, var(--primary-color) 12%, transparent) 0%,
+      transparent 70%);
+    border-radius: 50%;
+  }
+
+  .contact-hero .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, 
+      color-mix(in srgb, var(--primary-color) 10%, var(--background-color)),
+      color-mix(in srgb, var(--primary-color) 5%, var(--background-color)));
+    border: 2px solid var(--primary-color);
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .hero-badge .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-color);
+    margin: 24px 0;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0 0 40px 0;
+  }
+
+  .hero-quick-contacts {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .quick-contact {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 28px;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quick-contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+    transition: left 0.4s ease;
+    z-index: 0;
+  }
+
+  .quick-contact:hover::before {
+    left: 0;
+  }
+
+  .quick-contact > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .quick-contact:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.15);
+  }
+
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 80%, #BF9850));
+    border-radius: 12px;
+    color: var(--spa-body);
+  }
+
+  .contact-icon .material-symbols-outlined,
+  .contact-icon svg {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .contact-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .contact-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  /* Hero CTA Buttons */
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-btn-primary::before,
+  .hero-btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    transition: left 0.4s ease;
+    z-index: 0;
+  }
+
+  .hero-btn-primary:hover::before,
+  .hero-btn-secondary:hover::before {
+    left: 0;
+  }
+
+  .hero-btn-primary > *,
+  .hero-btn-secondary > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-btn-primary {
+    background: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    color: var(--spa-ink);
+  }
+
+  .hero-btn-primary::before {
+    background: color-mix(in srgb, var(--primary-color) 85%, black);
+  }
+
+  .hero-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.4);
+  }
+
+  .hero-btn-secondary {
+    background: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+  }
+
+  .hero-btn-secondary::before {
+    background: var(--background-secondary);
+  }
+
+  .hero-btn-secondary:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+  }
+
+  .hero-btn-primary .material-symbols-outlined,
+  .hero-btn-secondary .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  /* ==================== DARK MODE ==================== */
+  [data-theme="dark"] .contact-hero {
+    background: linear-gradient(135deg, 
+      rgba(26, 29, 29, 0.5) 0%, 
+      rgba(26, 29, 29, 0.3) 50%,
+      rgba(26, 29, 29, 0.5) 100%);
+  }
+
+  [data-theme="dark"] .hero-background {
+    background: linear-gradient(135deg,
+      rgba(26, 29, 29, 0.8) 0%,
+      rgba(10, 186, 181, 0.08) 50%,
+      rgba(26, 29, 29, 0.8) 100%);
+  }
+
+  [data-theme="dark"] .hero-title {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .hero-description {
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .quick-contact {
+    background: rgba(26, 29, 29, 0.8);
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .quick-contact:hover {
+    background: rgba(26, 29, 29, 0.95);
+    border-color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .quick-contact .contact-label,
+  [data-theme="dark"] .quick-contact .contact-value {
+    color: rgba(232, 230, 227, 0.9);
+  }
+  
+  /* Dark Mode - Inline Elements */
+  [data-theme="dark"] .bg-gradient-to-b {
+    background: transparent !important;
+  }
+  
+  [data-theme="dark"] h1,
+  [data-theme="dark"] h2,
+  [data-theme="dark"] h3 {
+    color: var(--text-primary-dark, #e8e6e3) !important;
+  }
+  
+  [data-theme="dark"] p {
+    color: rgba(232, 230, 227, 0.8) !important;
+  }
+  
+  [data-theme="dark"] .bg-white {
+    background: rgba(26, 29, 29, 0.8) !important;
+  }
+  
+  [data-theme="dark"] .border-gray-200\/80 {
+    border-color: rgba(232, 230, 227, 0.15) !important;
+  }
+  
+  [data-theme="dark"] a:hover {
+    border-color: var(--primary-color) !important;
+  }
+  
+  [data-theme="dark"] .text-spa-ink {
+    color: var(--text-primary-dark, #e8e6e3) !important;
+  }
+  
+  [data-theme="dark"] .text-spa-ink\/70,
+  [data-theme="dark"] .text-spa-ink\/80,
+  [data-theme="dark"] .text-spa-ink\/90 {
+    color: rgba(232, 230, 227, 0.8) !important;
+  }
+
+  @media (max-width: 768px) {
+    .contact-hero {
+      padding: 40px 0;
+    }
+
+    .hero-title {
+      font-size: 32px;
+    }
+
+    .hero-description {
+      font-size: 15px;
+    }
+
+    .hero-quick-contacts {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .quick-contact {
+      justify-content: flex-start;
+    }
+  }
+</style>

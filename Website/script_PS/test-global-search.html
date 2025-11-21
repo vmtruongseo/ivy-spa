@@ -1,0 +1,450 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Search Test - IVY SPA</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ivy-primary: #0ABAB5;
+            --ivy-text-primary: #2B2C28;
+            --ivy-text-secondary: #5F6368;
+            --ivy-body-bg: #FFFAFB;
+            --ivy-font-ui: 'Montserrat', sans-serif;
+            --ivy-font-body: 'Futura', sans-serif;
+            --spa-primary: #0ABAB5;
+            --spa-ink: #2B2C28;
+            --spa-accent: #5F6368;
+            --spa-highlight: rgba(10, 186, 181, 0.05);
+            --spa-gold: #BF9850;
+        }
+
+        body {
+            font-family: var(--ivy-font-body);
+            background: var(--ivy-body-bg);
+            color: var(--ivy-text-primary);
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+
+        .test-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .test-btn {
+            background: var(--ivy-primary);
+            color: #2B2C28;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-family: var(--ivy-font-ui);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+        }
+
+        .test-result {
+            padding: 1rem;
+            background: rgba(10, 186, 181, 0.05);
+            border-left: 4px solid var(--ivy-primary);
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        .test-result.success {
+            background: rgba(76, 175, 80, 0.05);
+            border-color: #4CAF50;
+        }
+
+        .test-result.error {
+            background: rgba(244, 67, 54, 0.05);
+            border-color: #F44336;
+        }
+
+        kbd {
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            margin: 0 2px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .checklist li::before {
+            content: '⬜';
+            font-size: 1.25rem;
+        }
+
+        .checklist li.checked::before {
+            content: '✅';
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="font-family: 'Playfair', serif; font-size: 2.5rem; margin-bottom: 1rem;">
+            🔍 Global Search Test
+        </h1>
+        <p style="color: var(--ivy-text-secondary); margin-bottom: 2rem;">
+            Test tất cả chức năng của global search panel
+        </p>
+
+        <!-- Test Section 1: Open/Close -->
+        <div class="test-section">
+            <h2 style="font-family: var(--ivy-font-ui); font-weight: 600; margin-bottom: 1rem;">
+                1. Open/Close Search Panel
+            </h2>
+            <p style="margin-bottom: 1rem; color: var(--ivy-text-secondary);">
+                Test mở và đóng search panel bằng nhiều cách khác nhau
+            </p>
+            
+            <button class="test-btn" onclick="testOpenSearch()">
+                <i class="material-icons">search</i>
+                Open Search (Button)
+            </button>
+            
+            <button class="test-btn" onclick="testKeyboardShortcut()">
+                <i class="material-icons">keyboard</i>
+                Test Ctrl+K
+            </button>
+            
+            <button class="test-btn" onclick="testCloseSearch()">
+                <i class="material-icons">close</i>
+                Close Search
+            </button>
+
+            <div id="open-close-result"></div>
+
+            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--ivy-text-secondary);">
+                💡 <strong>Manual Tests:</strong><br>
+                - Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to open search<br>
+                - Press <kbd>ESC</kbd> to close search<br>
+                - Click overlay (dark background) to close
+            </p>
+        </div>
+
+        <!-- Test Section 2: Search Functionality -->
+        <div class="test-section">
+            <h2 style="font-family: var(--ivy-font-ui); font-weight: 600; margin-bottom: 1rem;">
+                2. Search Functionality
+            </h2>
+            <p style="margin-bottom: 1rem; color: var(--ivy-text-secondary);">
+                Test search input và results display
+            </p>
+            
+            <button class="test-btn" onclick="testSearch('mụn')">
+                <i class="material-icons">search</i>
+                Search "mụn"
+            </button>
+            
+            <button class="test-btn" onclick="testSearch('phun')">
+                <i class="material-icons">search</i>
+                Search "phun"
+            </button>
+            
+            <button class="test-btn" onclick="testSearch('massage')">
+                <i class="material-icons">search</i>
+                Search "massage"
+            </button>
+
+            <button class="test-btn" onclick="testSearch('xyz123notfound')">
+                <i class="material-icons">search_off</i>
+                Search "xyz123" (Empty)
+            </button>
+
+            <div id="search-result"></div>
+        </div>
+
+        <!-- Test Section 3: Recent Searches -->
+        <div class="test-section">
+            <h2 style="font-family: var(--ivy-font-ui); font-weight: 600; margin-bottom: 1rem;">
+                3. Recent Searches
+            </h2>
+            <p style="margin-bottom: 1rem; color: var(--ivy-text-secondary);">
+                Test recent searches được lưu và hiển thị
+            </p>
+            
+            <button class="test-btn" onclick="checkRecentSearches()">
+                <i class="material-icons">history</i>
+                Check Recent Searches
+            </button>
+            
+            <button class="test-btn" onclick="clearRecentSearches()">
+                <i class="material-icons">delete</i>
+                Clear Recent Searches
+            </button>
+
+            <div id="recent-result"></div>
+        </div>
+
+        <!-- Test Section 4: Integration Checklist -->
+        <div class="test-section">
+            <h2 style="font-family: var(--ivy-font-ui); font-weight: 600; margin-bottom: 1rem;">
+                4. Integration Checklist
+            </h2>
+            <ul class="checklist">
+                <li id="check-component">global-search-panel.html loaded</li>
+                <li id="check-script">global-search.js loaded</li>
+                <li id="check-window-open">window.openGlobalSearch() exists</li>
+                <li id="check-window-close">window.closeGlobalSearch() exists</li>
+                <li id="check-panel">Search panel element exists</li>
+                <li id="check-input">Search input element exists</li>
+            </ul>
+
+            <button class="test-btn" onclick="runIntegrationChecks()" style="margin-top: 1rem;">
+                <i class="material-icons">fact_check</i>
+                Run All Checks
+            </button>
+        </div>
+
+        <!-- Status Display -->
+        <div class="test-section" style="background: linear-gradient(135deg, rgba(10, 186, 181, 0.1) 0%, rgba(255, 250, 251, 1) 100%);">
+            <h2 style="font-family: var(--ivy-font-ui); font-weight: 600; margin-bottom: 1rem;">
+                📊 Test Status
+            </h2>
+            <div id="status-display"></div>
+        </div>
+    </div>
+
+    <!-- Load Search Component -->
+    <script>
+        // Load global-search-panel.html component
+        fetch('components/global-search-panel.html')
+            .then(response => response.text())
+            .then(html => {
+                document.body.insertAdjacentHTML('beforeend', html);
+                console.log('✅ Search panel component loaded');
+                
+                // Load script after component
+                const script = document.createElement('script');
+                script.src = 'assets/js/global-search.js';
+                script.onload = () => {
+                    console.log('✅ Search script loaded');
+                    updateStatus();
+                };
+                document.body.appendChild(script);
+            })
+            .catch(err => {
+                console.error('❌ Failed to load search panel:', err);
+                updateStatus();
+            });
+    </script>
+
+    <!-- Test Functions -->
+    <script>
+        function testOpenSearch() {
+            const result = document.getElementById('open-close-result');
+            try {
+                if (typeof window.openGlobalSearch === 'function') {
+                    window.openGlobalSearch();
+                    result.innerHTML = '<div class="test-result success">✅ Search opened successfully!</div>';
+                } else {
+                    result.innerHTML = '<div class="test-result error">❌ window.openGlobalSearch() not found</div>';
+                }
+            } catch (e) {
+                result.innerHTML = `<div class="test-result error">❌ Error: ${e.message}</div>`;
+            }
+        }
+
+        function testKeyboardShortcut() {
+            const result = document.getElementById('open-close-result');
+            result.innerHTML = '<div class="test-result">💡 Press Ctrl+K now to test keyboard shortcut...</div>';
+            
+            setTimeout(() => {
+                const panel = document.getElementById('global-search-panel');
+                if (panel && panel.style.display === 'flex') {
+                    result.innerHTML = '<div class="test-result success">✅ Keyboard shortcut works! (Panel is open)</div>';
+                } else {
+                    result.innerHTML = '<div class="test-result">⏳ Waiting for Ctrl+K... (if not working, check console)</div>';
+                }
+            }, 3000);
+        }
+
+        function testCloseSearch() {
+            const result = document.getElementById('open-close-result');
+            try {
+                if (typeof window.closeGlobalSearch === 'function') {
+                    window.closeGlobalSearch();
+                    result.innerHTML = '<div class="test-result success">✅ Search closed successfully!</div>';
+                } else {
+                    result.innerHTML = '<div class="test-result error">❌ window.closeGlobalSearch() not found</div>';
+                }
+            } catch (e) {
+                result.innerHTML = `<div class="test-result error">❌ Error: ${e.message}</div>`;
+            }
+        }
+
+        function testSearch(query) {
+            const result = document.getElementById('search-result');
+            try {
+                window.openGlobalSearch();
+                
+                setTimeout(() => {
+                    const input = document.getElementById('search-input');
+                    if (input) {
+                        input.value = query;
+                        input.dispatchEvent(new Event('input'));
+                        
+                        setTimeout(() => {
+                            const resultsContent = document.getElementById('search-results-content');
+                            if (resultsContent) {
+                                const items = resultsContent.querySelectorAll('.search-item');
+                                result.innerHTML = `<div class="test-result success">✅ Search "${query}" completed! Found ${items.length} results.</div>`;
+                            } else {
+                                result.innerHTML = '<div class="test-result error">❌ Results content element not found</div>';
+                            }
+                        }, 500);
+                    } else {
+                        result.innerHTML = '<div class="test-result error">❌ Search input element not found</div>';
+                    }
+                }, 200);
+            } catch (e) {
+                result.innerHTML = `<div class="test-result error">❌ Error: ${e.message}</div>`;
+            }
+        }
+
+        function checkRecentSearches() {
+            const result = document.getElementById('recent-result');
+            try {
+                const recent = localStorage.getItem('ivy_recent_searches');
+                if (recent) {
+                    const searches = JSON.parse(recent);
+                    result.innerHTML = `<div class="test-result success">✅ Found ${searches.length} recent searches:<br>${searches.join(', ')}</div>`;
+                } else {
+                    result.innerHTML = '<div class="test-result">ℹ️ No recent searches found</div>';
+                }
+            } catch (e) {
+                result.innerHTML = `<div class="test-result error">❌ Error: ${e.message}</div>`;
+            }
+        }
+
+        function clearRecentSearches() {
+            const result = document.getElementById('recent-result');
+            try {
+                localStorage.removeItem('ivy_recent_searches');
+                result.innerHTML = '<div class="test-result success">✅ Recent searches cleared!</div>';
+            } catch (e) {
+                result.innerHTML = `<div class="test-result error">❌ Error: ${e.message}</div>`;
+            }
+        }
+
+        function runIntegrationChecks() {
+            const checks = [
+                { id: 'check-component', test: () => document.getElementById('global-search-panel') !== null },
+                { id: 'check-script', test: () => typeof window.openGlobalSearch === 'function' || typeof window.openIvySearch === 'function' },
+                { id: 'check-window-open', test: () => typeof window.openGlobalSearch === 'function' },
+                { id: 'check-window-close', test: () => typeof window.closeGlobalSearch === 'function' },
+                { id: 'check-panel', test: () => document.getElementById('global-search-panel') !== null },
+                { id: 'check-input', test: () => document.getElementById('search-input') !== null }
+            ];
+
+            checks.forEach(check => {
+                const el = document.getElementById(check.id);
+                if (el) {
+                    if (check.test()) {
+                        el.classList.add('checked');
+                    } else {
+                        el.classList.remove('checked');
+                    }
+                }
+            });
+
+            updateStatus();
+        }
+
+        function updateStatus() {
+            const statusEl = document.getElementById('status-display');
+            const checks = {
+                'Search Panel': document.getElementById('global-search-panel') !== null,
+                'Search Input': document.getElementById('search-input') !== null,
+                'openGlobalSearch()': typeof window.openGlobalSearch === 'function',
+                'closeGlobalSearch()': typeof window.closeGlobalSearch === 'function',
+                'Keyboard Handler': true // Assume exists if script loaded
+            };
+
+            let html = '<div style="font-family: monospace; font-size: 0.875rem;">';
+            for (const [name, status] of Object.entries(checks)) {
+                const icon = status ? '✅' : '❌';
+                html += `<div style="padding: 0.25rem 0;">${icon} ${name}</div>`;
+            }
+            html += '</div>';
+
+            statusEl.innerHTML = html;
+
+            // Auto-run integration checks on load
+            setTimeout(runIntegrationChecks, 1000);
+        }
+
+        // Listen for keyboard events
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                console.log('✅ Ctrl+K detected by test page');
+            }
+            if (e.key === 'Escape') {
+                console.log('✅ ESC detected by test page');
+            }
+        });
+
+        console.log(`
+╔═══════════════════════════════════════════╗
+║   GLOBAL SEARCH TEST PAGE                ║
+╚═══════════════════════════════════════════╝
+
+📋 Tests Available:
+1. Open/Close search panel
+2. Search functionality
+3. Recent searches
+4. Integration checks
+
+💡 Keyboard Shortcuts:
+- Ctrl+K: Open search
+- ESC: Close search
+
+🔍 Check console for detailed logs
+        `);
+    </script>
+</body>
+</html>

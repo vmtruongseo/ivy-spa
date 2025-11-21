@@ -1,0 +1,237 @@
+<!-- Join Team CTA Section -->
+<section class="join-team-cta-section">
+    <div class="container">
+        <div class="join-cta-content">
+            <div class="join-cta-text">
+                <h2 data-i18n="team.join.title">Gia Nhập Đội Ngũ IVY</h2>
+                <p data-i18n="team.join.description">
+                    Bạn là chuyên gia thẩm mỹ tài năng? Muốn phát triển sự nghiệp tại môi trường chuyên nghiệp, 
+                    năng động với cơ hội thăng tiến không giới hạn? Hãy liên hệ với chúng tôi!
+                </p>
+                <ul class="join-benefits">
+                    <li>
+                        <span class="material-icons">trending_up</span>
+                        <span data-i18n="team.join.benefit1">Cơ hội thăng tiến rõ ràng</span>
+                    </li>
+                    <li>
+                        <span class="material-icons">school</span>
+                        <span data-i18n="team.join.benefit2">Đào tạo chuyên sâu định kỳ</span>
+                    </li>
+                    <li>
+                        <span class="material-icons">payments</span>
+                        <span data-i18n="team.join.benefit3">Thu nhập hấp dẫn + thưởng</span>
+                    </li>
+                    <li>
+                        <span class="material-icons">groups</span>
+                        <span data-i18n="team.join.benefit4">Môi trường làm việc tích cực</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="join-cta-action">
+                <a href="contact.html?subject=career" class="btn-join-team">
+                    <span data-i18n="team.join.button">Ứng Tuyển Ngay</span>
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+                <p class="join-note" data-i18n="team.join.note">
+                    Hoặc gửi CV về: careers@ivybeauty.ca
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.join-team-cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--ivy-primary, #0ABAB5) 0%, #099995 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.join-team-cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.join-team-cta-section::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.join-team-cta-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.join-cta-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.join-cta-text h2 {
+    font-family: 'Playfair', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.join-cta-text p {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 32px;
+}
+
+.join-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.join-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    color: #FFFFFF;
+}
+
+.join-benefits li .material-icons {
+    font-size: 24px;
+    color: var(--ivy-gold, #BF9850);
+    flex-shrink: 0;
+}
+
+.join-cta-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-join-team {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 20px 48px;
+    background: #FFFFFF;
+    color: var(--ivy-primary, #0ABAB5);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.btn-join-team:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.btn-join-team .material-icons {
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+.btn-join-team:hover .material-icons {
+    transform: translateX(4px);
+}
+
+.join-note {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .join-team-cta-section {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--ivy-primary, #0ABAB5) 90%, black) 0%, #066662 100%);
+}
+
+[data-theme="dark"] .join-team-cta-section::before {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+}
+
+[data-theme="dark"] .join-team-cta-section::after {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+}
+
+[data-theme="dark"] .join-cta-text h2,
+[data-theme="dark"] .join-cta-text p,
+[data-theme="dark"] .join-benefits li {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-join-team {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme="dark"] .btn-join-team:hover {
+    background: white;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+@media (max-width: 968px) {
+    .join-cta-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .join-cta-text h2 {
+        font-size: 36px;
+    }
+
+    .join-benefits {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .join-team-cta-section {
+        padding: 60px 0;
+    }
+
+    .join-cta-text h2 {
+        font-size: 28px;
+    }
+
+    .join-cta-text p {
+        font-size: 15px;
+    }
+
+    .btn-join-team {
+        font-size: 16px;
+        padding: 16px 36px;
+    }
+}
+</style>

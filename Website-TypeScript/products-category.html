@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Danh mục sản phẩm làm đẹp tại IVY Beauty & Spa - Mỹ phẩm chính hãng theo từng danh mục">
+  <title>Danh Mục Sản Phẩm | IVY Beauty & Spa</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+  
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+  <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+  <link rel="stylesheet" href="assets/css/layout-fix.css">
+  <link rel="stylesheet" href="assets/css/mobile-optimization.css">
+  <link rel="stylesheet" href="assets/css/products-listing-views.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Prevent icon selection */
+    .material-icons {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="page-products-category">
+  
+  <!-- Skip to content -->
+  <div id="skipToContent"></div>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen"></div>
+
+  <!-- Global Header -->
+  <div id="globalHeader"></div>
+
+  <!-- Global Search Panel -->
+  <div id="globalSearchPanel"></div>
+
+  <!-- Breadcrumb -->
+  <div id="breadcrumb"></div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    
+    <!-- Category Hero -->
+    <div id="categoryHero"></div>
+
+    <!-- Products Grid for Category -->
+    <div id="productsGrid"></div>
+
+    <!-- Related Categories -->
+    <div id="relatedCategories"></div>
+
+    <!-- Reviews Preview -->
+    <div id="reviewsPreview"></div>
+
+  </main>
+
+  <!-- Prefooter CTA -->
+  <div id="prefooterCta"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Quick Contact Dock -->
+  <div id="quickContactDock"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar"></div>
+
+  <!-- Go To Top -->
+  <div id="goToTop"></div>
+
+  <!-- Component Loader Script -->
+  <script>
+    (async function() {
+      'use strict';
+      
+      // Get category from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const categoryId = urlParams.get('category') || 'skincare';
+      
+      // Store category globally for scripts to access
+      window.currentProductCategory = categoryId;
+      
+      console.log('[ProductsCategory] Loading category:', categoryId);
+      
+      const components = [
+        { id: 'skipToContent', path: 'components/skip-to-content.html' },
+        { id: 'loadingScreen', path: 'components/loading-screen.html' },
+        { id: 'globalHeader', path: 'components/global-header-center.html' },
+        { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+        { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+        { id: 'categoryHero', path: 'components/products/category-hero.html' },
+        { id: 'productsGrid', path: 'components/products/category-grid.html' },
+        { id: 'relatedCategories', path: 'components/products/related-categories.html' },
+        { id: 'reviewsPreview', path: 'components/reviews/reviews-preview.html' },
+        { id: 'prefooterCta', path: 'components/prefooter-cta.html' },
+        { id: 'footer', path: 'components/footer.html' },
+        { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+        { id: 'bookingModal', path: 'components/booking-modal.html' },
+        { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
+        { id: 'goToTop', path: 'components/go-to-top.html' }
+      ];
+      
+      const externalScripts = [
+        'assets/js/dist/utils/i18n.js?v=2025-11-20',
+        'assets/js/dist/pages/global-header.js?v=2025-11-20',
+        'assets/js/dist/components/global-search.js?v=2025-11-20',
+        'assets/js/dist/utils/global-hotkeys.js?v=2025-11-20',
+        'assets/js/dist/components/quick-contact-dock.js?v=2025-11-20',
+        'assets/js/dist/components/booking-modal.js?v=2025-11-20',
+        'assets/js/dist/components/cart-sidebar.js?v=2025-11-20'
+      ];
+      
+      async function loadComponent(component) {
+        try {
+          const response = await fetch(component.path);
+          if (!response.ok) {
+            console.warn(`Component not found: ${component.path}`);
+            return;
+          }
+          const html = await response.text();
+          const container = document.getElementById(component.id);
+          if (container) {
+            container.innerHTML = html;
+            
+            // Execute inline scripts
+            const scripts = container.querySelectorAll('script');
+            scripts.forEach(oldScript => {
+              const newScript = document.createElement('script');
+              if (oldScript.src) {
+                newScript.src = oldScript.src;
+              } else {
+                newScript.textContent = oldScript.textContent;
+              }
+              if (oldScript.type) {
+                newScript.type = oldScript.type;
+              }
+              document.body.appendChild(newScript);
+              oldScript.remove();
+            });
+          }
+        } catch (error) {
+          console.error(`Error loading component ${component.id}:`, error);
+        }
+      }
+      
+      // Load all components first
+      console.log('[ProductsCategory] Loading components...');
+      await Promise.all(components.map(loadComponent));
+      
+      // Wait for component scripts to execute
+      await new Promise(resolve => setTimeout(resolve, 500));
+      console.log('[ProductsCategory] Component scripts executed');
+      
+      // Load external TypeScript compiled scripts
+      console.log('[ProductsCategory] Loading external scripts...');
+      await Promise.all(externalScripts.map(src => {
+        return new Promise((resolve) => {
+          const script = document.createElement('script');
+          script.type = 'module';
+          script.src = src;
+          script.onload = () => {
+            console.log(`[ProductsCategory] ✓ Loaded: ${src}`);
+            resolve();
+          };
+          script.onerror = () => {
+            console.warn(`[ProductsCategory] ✗ Failed: ${src}`);
+            resolve(); // Don't block on errors
+          };
+          document.body.appendChild(script);
+        });
+      }));
+      
+      // Wait for global functions to be available (polling pattern)
+      let retries = 0;
+      while (retries < 20 && typeof window.reinitGlobalHeader !== 'function') {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        retries++;
+      }
+      console.log(`[ProductsCategory] Global functions ready after ${retries * 100}ms`);
+      
+      // Re-initialize components
+      if (typeof window.reinitGlobalHeader === 'function') {
+        window.reinitGlobalHeader();
+        console.log('[ProductsCategory] ✅ reinitGlobalHeader() called');
+      } else {
+        console.warn('[ProductsCategory] ⚠️ window.reinitGlobalHeader not found');
+      }
+      
+      if (typeof window.reinitGlobalSearch === 'function') {
+        window.reinitGlobalSearch();
+        console.log('[ProductsCategory] ✅ reinitGlobalSearch() called');
+      }
+      
+      if (typeof window.initCartSidebar === 'function') {
+        window.initCartSidebar();
+        console.log('[ProductsCategory] ✅ initCartSidebar() called');
+      }
+      
+      if (typeof window.initBookingModal === 'function') {
+        window.initBookingModal();
+        console.log('[ProductsCategory] ✅ initBookingModal() called');
+      }
+      
+      // Load page-specific script for category filtering
+      console.log('[ProductsCategory] Loading category grid script...');
+      const categoryScript = document.createElement('script');
+      categoryScript.type = 'module';
+      categoryScript.src = 'assets/js/dist/pages/products-category.js?v=2025-11-20';
+      categoryScript.onload = () => {
+        console.log('[ProductsCategory] ✅ Category grid script loaded');
+        
+        // Hide loading screen after page script loaded
+        setTimeout(() => {
+          const loadingScreen = document.getElementById('loadingScreen');
+          if (loadingScreen) {
+            loadingScreen.style.opacity = '0';
+            setTimeout(() => loadingScreen.remove(), 300);
+            console.log('[ProductsCategory] ✅ Loading screen hidden');
+          }
+        }, 500);
+      };
+      document.body.appendChild(categoryScript);
+      
+      console.log('[ProductsCategory] ✅ Initialization complete');
+    })();
+  </script>
+
+</body>
+</html>

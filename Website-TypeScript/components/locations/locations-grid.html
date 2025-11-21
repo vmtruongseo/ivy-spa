@@ -1,0 +1,407 @@
+﻿<!-- Locations Grid Section -->
+<section class="locations-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Greater Toronto Area</span>
+            <h2 class="section-title">
+                Our <span class="title-highlight">3 Locations</span>
+            </h2>
+            <p class="section-description">
+                All branches feature state-of-the-art facilities and highly experienced professional teams.
+            </p>
+        </div>
+
+        <div class="locations-grid" id="locations-container">
+            <!-- Locations will be loaded dynamically from JSON -->
+        </div>
+    </div>
+</section>
+
+<style>
+.locations-section {
+    padding: 100px 0; /* Increased padding for more white space */
+    background: var(--ivy-body, #FFFAFB);
+}
+
+[data-theme="dark"] .locations-section {
+    background: var(--ivy-body, #1a1d1d);
+}
+
+.locations-section .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.locations-section .section-header {
+    text-align: center;
+    margin-bottom: 80px; /* Increased white space */
+}
+
+.locations-section .section-label {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--ivy-primary, #0ABAB5);
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.locations-section .section-title {
+    font-family: 'Playfair', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 16px;
+}
+
+[data-theme="dark"] .locations-section .section-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.locations-section .title-highlight {
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.locations-section .section-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    color: rgba(43, 44, 40, 0.7);
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+[data-theme="dark"] .locations-section .section-description {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 40px; /* Increased white space for elegance */
+}
+
+.location-card {
+    background: white;
+    border: 1px solid rgba(10, 186, 181, 0.15);
+    border-radius: 20px;
+    padding: 40px; /* Increased padding for more breathing room */
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+[data-theme="dark"] .location-card {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+.location-card.is-primary {
+    border-color: var(--ivy-gold, #BF9850);
+    border-width: 3px;
+}
+
+.location-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(10, 186, 181, 0.15);
+    border-color: var(--ivy-primary, #0ABAB5);
+}
+
+.location-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, var(--ivy-gold, #BF9850), #d4a760);
+    color: #2B2C28; /* Changed from white for better contrast */
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.location-card-header {
+    margin-bottom: 24px;
+}
+
+.location-name {
+    font-family: 'Playfair', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 8px;
+    padding-right: 100px; /* Space for badge */
+}
+
+[data-theme="dark"] .location-name {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.location-info {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+}
+
+.location-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.9);
+}
+
+[data-theme="dark"] .location-info-item {
+    color: rgba(232, 230, 227, 0.9);
+}
+
+.location-info-item:last-child {
+    margin-bottom: 0;
+}
+
+.location-info-item .material-icons {
+    color: var(--ivy-primary, #0ABAB5);
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.location-info-item a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.location-info-item a:hover {
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.location-hours {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(10, 186, 181, 0.1);
+}
+
+.hours-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .hours-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400; /* Ensure Futura stays at regular weight */
+}
+
+.hours-item {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(43, 44, 40, 0.7);
+}
+
+[data-theme="dark"] .hours-item {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.hours-day {
+    font-weight: 500;
+}
+
+.location-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.location-btn {
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.location-btn-primary {
+    background: var(--ivy-primary, #0ABAB5);
+    color: #2B2C28; /* Changed from white for WCAG compliance */
+}
+
+.location-btn-primary:hover {
+    background: #099d99;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(10, 186, 181, 0.3);
+}
+
+.location-btn-outline {
+    background: transparent;
+    border: 1px solid var(--ivy-primary, #0ABAB5); /* Changed to 1px for lighter look */
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.location-btn-outline:hover {
+    background: rgba(10, 186, 181, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .locations-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .locations-section {
+        padding: 60px 0;
+    }
+    
+    .locations-section .section-title {
+        font-size: 32px;
+    }
+    
+    .locations-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .location-card {
+        padding: 24px;
+    }
+    
+    .location-name {
+        font-size: 20px;
+        padding-right: 0;
+    }
+    
+    .location-badge {
+        position: static;
+        display: inline-block;
+        margin-bottom: 12px;
+    }
+    
+    .location-actions {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+(function loadLocationsData() {
+    const container = document.getElementById('locations-container');
+    if (!container) {
+        console.warn('Locations container not found');
+        return;
+    }
+
+    // Fetch locations data
+    fetch(`${window.BASE_URL || ''}/assets/data/locations.json`)
+        .then(response => response.json())
+        .then(data => {
+            const locations = data.locations;
+            
+            locations.forEach(location => {
+                const card = createLocationCard(location);
+                container.appendChild(card);
+            });
+        })
+        .catch(error => {
+            console.error('Error loading locations:', error);
+            container.innerHTML = '<p style="text-align: center; color: red;">Unable to load locations data.</p>';
+        });
+
+    function createLocationCard(location) {
+        const card = document.createElement('div');
+        card.className = `location-card ${location.isPrimary ? 'is-primary' : ''}`;
+        
+        const hours = location.hours;
+        const weekdayHours = hours.monday.display.en;
+        const saturdayHours = hours.saturday.display.en;
+        const sundayHours = hours.sunday.display.en;
+        
+        card.innerHTML = `
+            ${location.isPrimary ? '<div class="location-badge">PRIMARY LOCATION</div>' : ''}
+            
+            <div class="location-card-header">
+                <h3 class="location-name">${location.name.en}</h3>
+            </div>
+            
+            <ul class="location-info">
+                <li class="location-info-item">
+                    <span class="material-icons">place</span>
+                    <span>${location.address.full.en}</span>
+                </li>
+                <li class="location-info-item">
+                    <span class="material-icons">phone</span>
+                    <a href="tel:${location.phone}">${location.phone}</a>
+                </li>
+                <li class="location-info-item">
+                    <span class="material-icons">email</span>
+                    <a href="mailto:${location.email}">${location.email}</a>
+                </li>
+            </ul>
+            
+            <div class="location-hours">
+                <div class="hours-title">Business Hours</div>
+                <div class="hours-list">
+                    <div class="hours-item">
+                        <span class="hours-day">Mon - Fri</span>
+                        <span>${weekdayHours}</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Saturday</span>
+                        <span>${saturdayHours}</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Sunday</span>
+                        <span>${sundayHours}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="location-actions">
+                <a href="${location.googleMaps.url}" target="_blank" class="location-btn location-btn-outline">
+                    <span class="material-icons" style="font-size: 18px;">directions</span>
+                    Directions
+                </a>
+                <button onclick="openBookingModal('${location.id}')" class="location-btn location-btn-primary">
+                    <span class="material-icons" style="font-size: 18px;">event</span>
+                    Book Now
+                </button>
+            </div>
+        `;
+        
+        return card;
+    }
+})();
+</script>

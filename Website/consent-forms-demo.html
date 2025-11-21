@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consent Forms Demo - IVY Beauty & Spa</title>
+  <meta name="description" content="Medical consent forms for aesthetic treatments - bilingual Vietnamese/English">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- Material Icons -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13-fix">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB',
+            'spa-highlight': '#EBFBFA',
+            'spa-gold': '#BF9850'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Futura', sans-serif;
+      background: var(--ivy-body, #FFFAFB);
+      color: var(--ivy-ink, #2B2C28);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .demo-header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid rgba(10, 186, 181, 0.2);
+    }
+
+    .demo-header h1 {
+      font-family: 'Playfair', serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--ivy-ink);
+      margin-bottom: 16px;
+    }
+
+    .demo-header .highlight {
+      color: var(--ivy-primary, #0ABAB5);
+    }
+
+    .demo-header p {
+      font-size: 16px;
+      color: rgba(43, 44, 40, 0.7);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Controls */
+    .demo-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+      padding: 32px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(10, 186, 181, 0.08);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-group label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ivy-ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-group select,
+    .control-group button {
+      padding: 14px 20px;
+      font-family: 'Futura', sans-serif;
+      font-size: 15px;
+      border: 2px solid rgba(43, 44, 40, 0.1);
+      border-radius: 12px;
+      background: white;
+      color: var(--ivy-ink);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .control-group select:hover,
+    .control-group select:focus {
+      border-color: var(--ivy-primary);
+      outline: none;
+    }
+
+    .control-group button {
+      background: var(--ivy-ink);
+      color: white;
+      border-color: var(--ivy-ink);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .control-group button:hover {
+      background: var(--ivy-primary);
+      border-color: var(--ivy-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(10, 186, 181, 0.25);
+    }
+
+    .control-group button.secondary {
+      background: white;
+      color: var(--ivy-ink);
+      border-color: rgba(43, 44, 40, 0.2);
+    }
+
+    .control-group button.secondary:hover {
+      background: rgba(10, 186, 181, 0.05);
+      border-color: var(--ivy-primary);
+    }
+
+    /* Form Container */
+    .form-container {
+      background: white;
+      padding: 48px;
+      border-radius: 16px;
+      box-shadow: 0 4px 32px rgba(10, 186, 181, 0.1);
+      margin-bottom: 40px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid rgba(10, 186, 181, 0.15);
+    }
+
+    .form-number {
+      display: inline-block;
+      padding: 8px 20px;
+      background: rgba(10, 186, 181, 0.1);
+      color: var(--ivy-primary);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .form-title {
+      font-family: 'Playfair', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--ivy-ink);
+      margin-bottom: 12px;
+    }
+
+    .form-subtitle {
+      font-size: 16px;
+      color: rgba(43, 44, 40, 0.6);
+      font-style: italic;
+    }
+
+    .form-description {
+      font-size: 15px;
+      color: rgba(43, 44, 40, 0.75);
+      line-height: 1.8;
+      margin-bottom: 32px;
+      padding: 20px;
+      background: rgba(10, 186, 181, 0.04);
+      border-left: 4px solid var(--ivy-primary);
+      border-radius: 8px;
+    }
+
+    /* Form Sections */
+    .form-section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ivy-ink);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-field label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(43, 44, 40, 0.8);
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      padding: 12px 16px;
+      font-family: 'Futura', sans-serif;
+      font-size: 14px;
+      border: 1px solid rgba(43, 44, 40, 0.15);
+      border-radius: 8px;
+      background: white;
+      color: var(--ivy-ink);
+      transition: border-color 0.3s ease;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--ivy-primary);
+    }
+
+    .form-field.required label::after {
+      content: ' *';
+      color: #dc2626;
+    }
+
+    /* Checkboxes */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(10, 186, 181, 0.02);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-item:hover {
+      background: rgba(10, 186, 181, 0.05);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: var(--ivy-primary);
+    }
+
+    .checkbox-item label {
+      flex: 1;
+      font-size: 14px;
+      color: rgba(43, 44, 40, 0.85);
+      cursor: pointer;
+    }
+
+    /* Risk Sections */
+    .risk-section {
+      margin: 32px 0;
+      padding: 24px;
+      background: rgba(220, 38, 38, 0.04);
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+    }
+
+    .risk-section.warning {
+      background: rgba(245, 158, 11, 0.04);
+      border-left-color: #f59e0b;
+    }
+
+    .risk-section h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #dc2626;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .risk-section.warning h3 {
+      color: #f59e0b;
+    }
+
+    .risk-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .risk-section li {
+      padding: 8px 0;
+      padding-left: 28px;
+      position: relative;
+      font-size: 14px;
+      color: rgba(43, 44, 40, 0.85);
+    }
+
+    .risk-section li::before {
+      content: '⚠️';
+      position: absolute;
+      left: 0;
+      font-size: 16px;
+    }
+
+    /* Signature Section */
+    .signature-section {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 2px solid rgba(43, 44, 40, 0.1);
+    }
+
+    .signature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .signature-box {
+      padding: 20px;
+      border: 2px dashed rgba(43, 44, 40, 0.2);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .signature-box label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(43, 44, 40, 0.7);
+      margin-bottom: 8px;
+    }
+
+    .signature-line {
+      margin-top: 40px;
+      padding-top: 2px;
+      border-top: 1px solid rgba(43, 44, 40, 0.3);
+    }
+
+    /* E-Signature Canvas */
+    .signature-canvas-wrapper {
+      margin-top: 16px;
+      border: 2px solid rgba(10, 186, 181, 0.3);
+      border-radius: 8px;
+      background: white;
+      position: relative;
+    }
+
+    .signature-canvas {
+      display: block;
+      width: 100%;
+      height: 150px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .signature-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(10, 186, 181, 0.05);
+      border-top: 1px solid rgba(10, 186, 181, 0.2);
+    }
+
+    .signature-controls button {
+      padding: 6px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(43, 44, 40, 0.2);
+      border-radius: 6px;
+      background: white;
+      color: var(--ivy-ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .signature-controls button:hover {
+      background: rgba(10, 186, 181, 0.1);
+      border-color: var(--ivy-primary);
+    }
+
+    .signature-placeholder {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(43, 44, 40, 0.3);
+      font-size: 13px;
+      pointer-events: none;
+      font-style: italic;
+    }
+
+    [data-theme="dark"] .signature-canvas-wrapper {
+      background: rgba(26, 29, 29, 0.6);
+      border-color: rgba(232, 230, 227, 0.2);
+    }
+
+    [data-theme="dark"] .signature-canvas {
+      background: rgba(26, 29, 29, 0.4);
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .loading .spinner {
+      width: 64px;
+      height: 64px;
+      border: 5px solid rgba(10, 186, 181, 0.1);
+      border-top-color: var(--ivy-primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 24px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Dark Mode */
+    [data-theme="dark"] body {
+      background: var(--ivy-body, #1a1d1d);
+      color: var(--text-primary-dark, #e8e6e3);
+    }
+
+    [data-theme="dark"] .demo-controls,
+    [data-theme="dark"] .form-container {
+      background: rgba(26, 29, 29, 0.8);
+    }
+
+    [data-theme="dark"] .demo-header h1,
+    [data-theme="dark"] .form-title {
+      color: var(--text-primary-dark, #e8e6e3);
+    }
+
+    [data-theme="dark"] .control-group select,
+    [data-theme="dark"] .form-field input,
+    [data-theme="dark"] .form-field textarea,
+    [data-theme="dark"] .form-field select {
+      background: rgba(26, 29, 29, 0.6);
+      border-color: rgba(232, 230, 227, 0.15);
+      color: rgba(232, 230, 227, 0.9);
+    }
+
+    [data-theme="dark"] .checkbox-item {
+      background: rgba(26, 29, 29, 0.4);
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4;
+        margin: 1.5cm;
+      }
+
+      body {
+        background: white !important;
+        color: black !important;
+        padding: 0;
+        font-size: 10pt;
+        line-height: 1.4;
+      }
+
+      .demo-header,
+      .demo-controls {
+        display: none !important;
+      }
+
+      .form-container {
+        box-shadow: none !important;
+        padding: 20px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin: 0;
+      }
+
+      .form-header {
+        margin-bottom: 16px !important;
+        padding-bottom: 12px !important;
+      }
+
+      .form-number {
+        padding: 4px 12px !important;
+        font-size: 9pt !important;
+      }
+
+      .form-title {
+        font-size: 16pt !important;
+        margin-bottom: 8px !important;
+      }
+
+      .form-subtitle,
+      .form-description {
+        font-size: 9pt !important;
+        margin-bottom: 12px !important;
+      }
+
+      .form-section {
+        margin-bottom: 16px !important;
+        padding: 0 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .section-title {
+        font-size: 10pt !important;
+        margin-bottom: 8px !important;
+        padding-bottom: 6px !important;
+      }
+
+      .form-fields {
+        gap: 8px !important;
+      }
+
+      .form-field {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .form-field label {
+        font-size: 9pt !important;
+        margin-bottom: 2px !important;
+        display: block;
+      }
+
+      .form-field input,
+      .form-field textarea,
+      .form-field select {
+        border: 1px solid #000 !important;
+        background: white !important;
+        padding: 4px 8px !important;
+        font-size: 9pt !important;
+      }
+
+      .checkbox-group {
+        gap: 4px !important;
+      }
+
+      .checkbox-item {
+        padding: 4px 8px !important;
+        background: white !important;
+        border: 1px solid #ddd !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        font-size: 9pt !important;
+        margin-bottom: 4px !important;
+      }
+
+      .checkbox-item label {
+        font-size: 9pt !important;
+      }
+
+      .risk-section {
+        margin: 12px 0 !important;
+        padding: 12px !important;
+        border: 1px solid #000 !important;
+        border-left-width: 3px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .risk-section h3 {
+        font-size: 10pt !important;
+        margin-bottom: 8px !important;
+      }
+
+      .risk-section li {
+        font-size: 9pt !important;
+        padding: 3px 0 !important;
+        line-height: 1.3 !important;
+      }
+
+      .signature-section {
+        margin-top: 20px !important;
+        padding-top: 16px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .signature-grid {
+        gap: 16px !important;
+        margin-top: 12px !important;
+      }
+
+      .signature-box {
+        padding: 12px !important;
+        border: 2px solid #000 !important;
+      }
+
+      .signature-box label {
+        font-size: 9pt !important;
+        font-weight: bold !important;
+        margin-bottom: 6px !important;
+      }
+
+      .signature-canvas-wrapper {
+        border: 1px solid #000 !important;
+        background: white !important;
+        height: 100px !important;
+      }
+
+      .signature-canvas {
+        height: 80px !important;
+      }
+
+      .signature-controls {
+        display: none !important;
+      }
+
+      .signature-placeholder {
+        color: #999 !important;
+        font-size: 8pt !important;
+      }
+
+      /* Compact spacing for print */
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      p, ul, ol {
+        orphans: 3;
+        widows: 3;
+      }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+
+      .demo-header h1 {
+        font-size: 32px;
+      }
+
+      .form-container {
+        padding: 24px;
+      }
+
+      .form-title {
+        font-size: 24px;
+      }
+
+      .demo-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .form-fields {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Placeholder divs for header/footer components -->
+  <div id="headerPlaceholder"></div>
+
+  <!-- Main Content -->
+  <main style="padding-top: 120px; padding-bottom: 80px;">
+  <!-- Consent Forms Demo Content -->
+  <div class="demo-header">
+    <h1>Medical <span class="highlight">Consent Forms</span></h1>
+    <p>Interactive demo of bilingual medical consent forms for aesthetic treatments</p>
+    
+    <!-- Demo Disclaimer -->
+    <div style="margin-top: 24px; padding: 20px; background: rgba(245, 158, 11, 0.08); border-left: 4px solid #f59e0b; border-radius: 12px; text-align: left; max-width: 900px; margin-left: auto; margin-right: auto;">
+      <div style="display: flex; align-items: flex-start; gap: 12px;">
+        <span class="material-icons" style="color: #f59e0b; font-size: 24px; flex-shrink: 0;">info</span>
+        <div>
+          <h3 style="font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: #f59e0b; margin-bottom: 8px;">DEMO VERSION / PHIÊN BẢN DEMO</h3>
+          <p style="font-size: 14px; line-height: 1.7; margin-bottom: 8px;">
+            <strong>English:</strong> This is a demonstration page only. In the production version, these forms will be auto-populated with client information from the booking system during check-in, eliminating manual data entry.
+          </p>
+          <p style="font-size: 14px; line-height: 1.7;">
+            <strong>Tiếng Việt:</strong> Đây chỉ là trang demo. Ở phiên bản thực tế, các form sẽ được điền tự động thông tin khách hàng từ hệ thống booking trong quá trình check-in, không cần nhập thủ công.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="demo-controls">
+    <div class="control-group">
+      <label>
+        <span class="material-icons" style="font-size: 18px;">category</span>
+        Select Form Type
+      </label>
+      <select id="formSelector">
+        <option value="">-- Choose a form --</option>
+        <option value="medical-history">Form 1: Medical History (All Services)</option>
+        <option value="dermal-filler">Form 2: Dermal Filler Consent</option>
+        <option value="botox">Form 3: Botox/Dysport Consent</option>
+        <option value="chemical-peels">Form 4: Chemical Peels Consent</option>
+        <option value="photo-consent">Form 5: Photo Consent (Optional)</option>
+        <option value="facials-technology">Form 6: Facials & Technology</option>
+        <option value="body-massage">Form 7: Body Massage</option>
+        <option value="eyelash-extensions">Form 8: Eyelash Extensions</option>
+        <option value="waxing-services">Form 9: Waxing Services</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>
+        <span class="material-icons" style="font-size: 18px;">translate</span>
+        Language / Ngôn Ngữ
+      </label>
+      <select id="languageSelector">
+        <option value="vi">Tiếng Việt</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>
+        <span class="material-icons" style="font-size: 18px;">print</span>
+        Actions
+      </label>
+      <button onclick="window.print()" class="secondary">
+        <span class="material-icons">print</span>
+        Print Form
+      </button>
+    </div>
+  </div>
+
+  <!-- Form Display Container -->
+  <div id="formDisplay">
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Select a form type to begin...</p>
+    </div>
+  </div>
+  </main>
+
+  <!-- Footer Placeholder -->
+  <div id="footerPlaceholder"></div>
+
+  <!-- Global Search Panel Placeholder -->
+  <div id="globalSearchPanel"></div>
+
+  <!-- Booking Modal Placeholder -->
+  <div id="bookingModal"></div>
+
+  <!-- Scripts loaded dynamically in loadComponents() -->
+  <script>
+    let consentData = null;
+    let currentLanguage = 'vi';
+    let currentForm = null;
+
+    // Load consent forms data
+    async function loadConsentData() {
+      try {
+        const response = await fetch('/assets/data/consent-forms.json');
+        if (!response.ok) throw new Error('Failed to load consent forms');
+        consentData = await response.json();
+        console.log('✅ Consent forms loaded:', consentData);
+        
+        // Set Form 1 as default and render it
+        setTimeout(() => {
+          const formSelector = document.getElementById('formSelector');
+          if (formSelector) {
+            formSelector.value = 'medical-history';
+            renderForm('medical-history', 'vi');
+          }
+        }, 100);
+      } catch (error) {
+        console.error('❌ Error loading consent forms:', error);
+        document.getElementById('formDisplay').innerHTML = `
+          <div style="text-align: center; padding: 80px 20px;">
+            <span class="material-icons" style="font-size: 64px; color: #dc2626;">error</span>
+            <h2 style="margin-top: 24px;">Failed to load consent forms</h2>
+            <p style="color: rgba(43, 44, 40, 0.6);">Please check console for details</p>
+          </div>
+        `;
+      }
+    }
+
+    // Render form
+    function renderForm(formId, language) {
+      if (!consentData || !formId) return;
+
+      const form = consentData.consentForms[formId];
+      if (!form) {
+        console.error(`Form not found: ${formId}`);
+        return;
+      }
+
+      currentForm = form;
+      currentLanguage = language;
+
+      const container = document.getElementById('formDisplay');
+      const title = form.title[language];
+      const description = form.description ? form.description[language] : '';
+
+      let html = `
+        <div class="form-container">
+          <div class="form-header">
+            <div class="form-number">Form #${form.formNumber}</div>
+            <h2 class="form-title">${title}</h2>
+            ${description ? `<p class="form-subtitle">${description}</p>` : ''}
+          </div>
+      `;
+
+      // Intro Text (formal opening statement for treatment consent forms)
+      if (form.introText) {
+        html += `
+          <div class="form-section" style="border-left: 4px solid #0ABAB5; padding-left: 16px; background: rgba(10, 186, 181, 0.03);">
+            <p style="font-size: 14px; line-height: 1.7; font-style: italic; color: rgba(43, 44, 40, 0.8);">
+              ${form.introText[language]}
+            </p>
+          </div>
+        `;
+      }
+
+      // Medical History Form
+      if (formId === 'medical-history' && form.sections) {
+        form.sections.forEach(section => {
+          html += `
+            <div class="form-section">
+              <h3 class="section-title">${section.title[language]}</h3>
+              <div class="form-fields">
+          `;
+
+          section.fields.forEach(field => {
+            const label = field.label[language];
+            const required = field.required ? 'required' : '';
+
+            if (field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'date') {
+              html += `
+                <div class="form-field ${required}">
+                  <label>${label}</label>
+                  <input type="${field.type}" placeholder="${label}">
+                </div>
+              `;
+            } else if (field.type === 'textarea') {
+              html += `
+                <div class="form-field ${required}" style="grid-column: 1 / -1;">
+                  <label>${label}</label>
+                  <textarea rows="3" placeholder="${field.placeholder ? field.placeholder[language] : label}"></textarea>
+                </div>
+              `;
+            } else if (field.type === 'checkbox-group' && field.options) {
+              html += `
+                <div class="form-field" style="grid-column: 1 / -1;">
+                  <label style="margin-bottom: 12px;">${label}</label>
+                  <div class="checkbox-group">
+              `;
+              field.options.forEach(option => {
+                const optionLabel = option.label[language];
+                html += `
+                  <div class="checkbox-item">
+                    <input type="checkbox" id="${option.id}">
+                    <label for="${option.id}">${optionLabel}</label>
+                  </div>
+                `;
+              });
+              html += `</div></div>`;
+            } else if (field.type === 'yes-no') {
+              html += `
+                <div class="form-field" style="grid-column: 1 / -1;">
+                  <label>${label}</label>
+                  <div style="display: flex; gap: 16px; margin-top: 8px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                      <input type="radio" name="${field.id}" value="yes">
+                      ${language === 'vi' ? 'Có' : 'Yes'}
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                      <input type="radio" name="${field.id}" value="no">
+                      ${language === 'vi' ? 'Không' : 'No'}
+                    </label>
+                  </div>
+                </div>
+              `;
+            }
+          });
+
+          html += `</div></div>`;
+        });
+      }
+
+      // Procedure Outcome (Forms 2, 3 - Dermal Filler, Botox)
+      if (form.procedureOutcome) {
+        html += `
+          <div class="form-section">
+            <h3 class="section-title">${form.procedureOutcome.title[language]}</h3>
+            <p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">
+              <strong>${language === 'vi' ? 'Thủ thuật:' : 'Procedure:'}</strong> ${form.procedureOutcome.procedure[language]}
+            </p>
+            <p style="font-size: 14px; line-height: 1.7; color: rgba(43, 44, 40, 0.8);">
+              <strong>${language === 'vi' ? 'Kết quả:' : 'Results:'}</strong> ${form.procedureOutcome.results[language]}
+            </p>
+          </div>
+        `;
+      }
+
+      // Procedure Details (Forms 8, 9 - Eyelash Extensions, Waxing)
+      if (form.procedureDetails) {
+        html += `
+          <div class="form-section">
+            <h3 class="section-title">${form.procedureDetails.title[language]}</h3>
+            <p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">
+              ${form.procedureDetails.description[language]}
+            </p>
+        `;
+        
+        if (form.procedureDetails.types) {
+          html += `
+            <p style="margin-bottom: 8px; font-size: 14px;">
+              <strong>${language === 'vi' ? 'Loại:' : 'Types:'}</strong>
+            </p>
+            <div class="checkbox-group">
+          `;
+          form.procedureDetails.types.forEach((type, idx) => {
+            const label = type.label ? type.label[language] : (typeof type === 'string' ? type : 'N/A');
+            const typeId = type.id || `type-${idx}`;
+            html += `
+              <div class="checkbox-item">
+                <input type="checkbox" id="${typeId}">
+                <label for="${typeId}">${label}</label>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (form.procedureDetails.areas) {
+          html += `
+            <p style="margin-bottom: 8px; font-size: 14px;">
+              <strong>${language === 'vi' ? 'Vùng:' : 'Areas:'}</strong>
+            </p>
+            <div class="checkbox-group">
+          `;
+          form.procedureDetails.areas.forEach((area, idx) => {
+            const label = area.label ? area.label[language] : (typeof area === 'string' ? area : 'N/A');
+            const areaId = area.id || `area-${idx}`;
+            html += `
+              <div class="checkbox-item">
+                <input type="checkbox" id="${areaId}">
+                <label for="${areaId}">${label}</label>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (form.procedureDetails.duration) {
+          html += `
+            <p style="font-size: 14px; color: rgba(43, 44, 40, 0.8);">
+              <strong>${language === 'vi' ? 'Thời gian duy trì:' : 'Duration:'}</strong> ${form.procedureDetails.duration[language]}
+            </p>
+          `;
+        }
+
+        html += `</div>`;
+      }
+
+      // Risks Section (Enhanced with formal titles)
+      if (form.risks) {
+        // Serious Risks (Forms 2, 3)
+        if (form.risks.serious && form.risks.serious.length > 0) {
+          html += `
+            <div class="risk-section">
+              <h3>
+                <span class="material-icons">warning</span>
+                ${form.risks.seriousTitle ? form.risks.seriousTitle[language] : (language === 'vi' ? 'RỦI RO NGHIÊM TRỌNG' : 'SERIOUS RISKS')}
+              </h3>
+              ${form.risks.seriousIntro ? `<p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">${form.risks.seriousIntro[language]}</p>` : ''}
+              <ul>
+          `;
+          form.risks.serious.forEach(risk => {
+            html += `<li>${risk[language]}</li>`;
+          });
+          html += `</ul></div>`;
+        }
+
+        // Common Risks (All forms)
+        if (form.risks.common && form.risks.common.length > 0) {
+          html += `
+            <div class="risk-section warning">
+              <h3>
+                <span class="material-icons">info</span>
+                ${form.risks.commonTitle ? form.risks.commonTitle[language] : (language === 'vi' ? 'RỦI RO THƯỜNG GẶP' : 'COMMON RISKS')}
+              </h3>
+              ${form.risks.commonIntro ? `<p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">${form.risks.commonIntro[language]}</p>` : ''}
+              <ul>
+          `;
+          form.risks.common.forEach(risk => {
+            html += `<li>${risk[language]}</li>`;
+          });
+          html += `</ul></div>`;
+        }
+      }
+
+      // Procedures (Forms 6, 7 - Facials, Massage)
+      if (form.procedures && form.procedures.length > 0) {
+        html += `
+          <div class="form-section">
+            <h3 class="section-title">${language === 'vi' ? 'THỦ THUẬT ĐƯỢC THỰC HIỆN' : 'PROCEDURES PERFORMED'}</h3>
+            <div class="checkbox-group">
+        `;
+        form.procedures.forEach(proc => {
+          html += `
+            <div class="checkbox-item">
+              <input type="checkbox" id="${proc.id}">
+              <label for="${proc.id}">${proc.label[language]}</label>
+            </div>
+          `;
+        });
+        html += `</div></div>`;
+      }
+
+      // Contraindications (Enhanced with intro text)
+      if (form.contraindications) {
+        const contraItems = form.contraindications.items || form.contraindications;
+        if (contraItems && contraItems.length > 0) {
+          html += `
+            <div class="risk-section">
+              <h3>
+                <span class="material-icons">block</span>
+                ${form.contraindications.title ? form.contraindications.title[language] : (language === 'vi' ? 'CHỐNG CHỈ ĐỊNH' : 'CONTRAINDICATIONS')}
+              </h3>
+              ${form.contraindications.intro ? `<p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">${form.contraindications.intro[language]}</p>` : ''}
+              <p style="margin-bottom: 12px; font-size: 14px;">
+                ${language === 'vi' ? 'Tôi xác nhận KHÔNG có bất kỳ tình trạng nào sau:' : 'I confirm I do NOT have any of the following conditions:'}
+              </p>
+              <ul>
+          `;
+          contraItems.forEach(contra => {
+            html += `<li>${contra[language]}</li>`;
+          });
+          html += `</ul></div>`;
+        }
+      }
+
+      // Client Responsibilities (Enhanced with title)
+      if (form.clientResponsibilities) {
+        const respItems = form.clientResponsibilities.items || form.clientResponsibilities;
+        if (respItems && respItems.length > 0) {
+          html += `
+            <div class="form-section">
+              <h3 class="section-title">${form.clientResponsibilities.title ? form.clientResponsibilities.title[language] : (language === 'vi' ? 'TRÁCH NHIỆM CỦA KHÁCH HÀNG' : 'CLIENT RESPONSIBILITIES')}</h3>
+              <div class="checkbox-group">
+          `;
+          respItems.forEach((resp, idx) => {
+            html += `
+              <div class="checkbox-item">
+                <input type="checkbox" id="resp${idx}" required>
+                <label for="resp${idx}">${resp[language]}</label>
+              </div>
+            `;
+          });
+          html += `</div></div>`;
+        }
+      }
+
+      // Patient Agreement (Forms 2, 3, 6, 7)
+      if (form.patientAgreement && form.patientAgreement.items) {
+        html += `
+          <div class="form-section" style="border: 2px solid #0ABAB5; padding: 20px; border-radius: 12px; background: rgba(10, 186, 181, 0.03);">
+            <h3 class="section-title" style="color: #0ABAB5;">
+              ${form.patientAgreement.title[language]}
+            </h3>
+            <div class="checkbox-group">
+        `;
+        form.patientAgreement.items.forEach((item, idx) => {
+          html += `
+            <div class="checkbox-item" style="align-items: flex-start;">
+              <input type="checkbox" id="agreement${idx}" required style="margin-top: 4px;">
+              <label for="agreement${idx}" style="font-size: 14px; line-height: 1.7;">
+                ${item[language]}
+              </label>
+            </div>
+          `;
+        });
+        html += `
+            </div>
+          </div>
+        `;
+      }
+
+      // Photo Consent Special Structure (Form 5)
+      if (formId === 'photo-consent') {
+        // Mandatory Consent
+        if (form.mandatoryConsent) {
+          html += `
+            <div class="form-section">
+              <h3 class="section-title">${form.mandatoryConsent.title[language]}</h3>
+              <p style="font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+                ${form.mandatoryConsent.text[language]}
+              </p>
+              <div class="checkbox-item">
+                <input type="checkbox" id="mandatoryConsent" required>
+                <label for="mandatoryConsent">
+                  ${language === 'vi' ? 'Tôi đồng ý (bắt buộc)' : 'I agree (required)'}
+                </label>
+              </div>
+            </div>
+          `;
+        }
+
+        // Optional Consent
+        if (form.optionalConsent) {
+          html += `
+            <div class="form-section">
+              <h3 class="section-title">${form.optionalConsent.title[language]}</h3>
+          `;
+          form.optionalConsent.options.forEach((option, idx) => {
+            const label = option.label ? option.label[language] : (option[language] || 'N/A');
+            html += `
+              <div class="checkbox-item">
+                <input type="radio" name="optionalConsent" id="optional${idx}">
+                <label for="optional${idx}">${label}</label>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        // Liability Release
+        if (form.liabilityRelease) {
+          html += `
+            <div class="risk-section">
+              <h3>
+                <span class="material-icons">verified_user</span>
+                ${form.liabilityRelease.title[language]}
+              </h3>
+              <p style="font-size: 14px; line-height: 1.7;">
+                ${form.liabilityRelease.text[language]}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      // Signature Section
+      html += `
+        <div class="signature-section">
+          <h3 class="section-title">${language === 'vi' ? 'CHỮ KÝ XÁC NHẬN' : 'SIGNATURES'}</h3>
+          <p style="margin-bottom: 24px; font-size: 14px; color: rgba(43, 44, 40, 0.7);">
+            ${language === 'vi' ? 'Vui lòng ký bằng chuột hoặc ngón tay (trên thiết bị cảm ứng)' : 'Please sign using mouse or finger (on touch devices)'}
+          </p>
+          <div class="signature-grid">
+            <div class="signature-box">
+              <label>${language === 'vi' ? 'Chữ ký Khách hàng' : 'Client Signature'}</label>
+              <div class="signature-canvas-wrapper">
+                <canvas id="clientSignature" class="signature-canvas" width="400" height="150"></canvas>
+                <div class="signature-placeholder" id="clientPlaceholder">
+                  ${language === 'vi' ? 'Ký tại đây' : 'Sign here'}
+                </div>
+                <div class="signature-controls">
+                  <button onclick="clearSignature('clientSignature', 'clientPlaceholder')">
+                    <span class="material-icons" style="font-size: 14px; vertical-align: middle;">clear</span>
+                    ${language === 'vi' ? 'Xóa' : 'Clear'}
+                  </button>
+                  <span style="font-size: 11px; color: rgba(43, 44, 40, 0.5);">
+                    ${language === 'vi' ? 'Ngày:' : 'Date:'} ${new Date().toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US')}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="signature-box">
+              <label>${language === 'vi' ? 'Chữ ký Người thực hiện' : 'Clinician Signature'}</label>
+              <div class="signature-canvas-wrapper">
+                <canvas id="clinicianSignature" class="signature-canvas" width="400" height="150"></canvas>
+                <div class="signature-placeholder" id="clinicianPlaceholder">
+                  ${language === 'vi' ? 'Ký tại đây' : 'Sign here'}
+                </div>
+                <div class="signature-controls">
+                  <button onclick="clearSignature('clinicianSignature', 'clinicianPlaceholder')">
+                    <span class="material-icons" style="font-size: 14px; vertical-align: middle;">clear</span>
+                    ${language === 'vi' ? 'Xóa' : 'Clear'}
+                  </button>
+                  <span style="font-size: 11px; color: rgba(43, 44, 40, 0.5);">
+                    ${language === 'vi' ? 'Ngày:' : 'Date:'} ${new Date().toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US')}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      html += `</div>`;
+      container.innerHTML = html;
+
+      // Initialize signature pads after rendering
+      setTimeout(() => {
+        initSignaturePad('clientSignature', 'clientPlaceholder');
+        initSignaturePad('clinicianSignature', 'clinicianPlaceholder');
+      }, 100);
+    }
+
+    // Event Listeners
+    document.getElementById('formSelector').addEventListener('change', (e) => {
+      const formId = e.target.value;
+      if (formId) {
+        renderForm(formId, currentLanguage);
+      }
+    });
+
+    document.getElementById('languageSelector').addEventListener('change', (e) => {
+      const language = e.target.value;
+      if (currentForm) {
+        const formId = document.getElementById('formSelector').value;
+        renderForm(formId, language);
+      }
+    });
+
+    // Signature Pad Functions
+    function initSignaturePad(canvasId, placeholderId) {
+      const canvas = document.getElementById(canvasId);
+      const placeholder = document.getElementById(placeholderId);
+      if (!canvas || !placeholder) return;
+
+      const ctx = canvas.getContext('2d');
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+      let hasSignature = false;
+
+      // Set canvas style
+      ctx.strokeStyle = '#0ABAB5'; // Tiffany Blue
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Get canvas coordinates
+      function getCoordinates(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        
+        if (e.touches && e.touches[0]) {
+          return {
+            x: (e.touches[0].clientX - rect.left) * scaleX,
+            y: (e.touches[0].clientY - rect.top) * scaleY
+          };
+        }
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      }
+
+      // Start drawing
+      function startDrawing(e) {
+        e.preventDefault();
+        isDrawing = true;
+        const coords = getCoordinates(e);
+        lastX = coords.x;
+        lastY = coords.y;
+        
+        // Hide placeholder on first stroke
+        if (!hasSignature) {
+          placeholder.style.display = 'none';
+          hasSignature = true;
+        }
+      }
+
+      // Draw
+      function draw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+
+        const coords = getCoordinates(e);
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(coords.x, coords.y);
+        ctx.stroke();
+
+        lastX = coords.x;
+        lastY = coords.y;
+      }
+
+      // Stop drawing
+      function stopDrawing(e) {
+        if (isDrawing) {
+          e.preventDefault();
+          isDrawing = false;
+        }
+      }
+
+      // Mouse events
+      canvas.addEventListener('mousedown', startDrawing);
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', stopDrawing);
+      canvas.addEventListener('mouseout', stopDrawing);
+
+      // Touch events
+      canvas.addEventListener('touchstart', startDrawing);
+      canvas.addEventListener('touchmove', draw);
+      canvas.addEventListener('touchend', stopDrawing);
+
+      // Store signature state in canvas element
+      canvas.hasSignature = () => hasSignature;
+      canvas.clearSignature = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        placeholder.style.display = 'block';
+        hasSignature = false;
+      };
+    }
+
+    // Clear signature function
+    function clearSignature(canvasId, placeholderId) {
+      const canvas = document.getElementById(canvasId);
+      if (canvas && canvas.clearSignature) {
+        canvas.clearSignature();
+      }
+    }
+
+    // Initialize
+    loadConsentData();
+
+    // Load header and footer components
+    async function loadComponents() {
+      try {
+        // STEP 1: Load i18n FIRST
+        console.log('[Consent Forms] Loading i18n...');
+        await new Promise((resolve) => {
+          const script = document.createElement('script');
+          script.src = 'assets/js/i18n.js';
+          script.async = false;
+          script.onload = () => {
+            console.log('[Consent Forms] i18n.js loaded');
+            resolve();
+          };
+          script.onerror = () => {
+            console.error('[Consent Forms] Failed to load i18n.js');
+            resolve();
+          };
+          document.body.appendChild(script);
+        });
+
+        // Wait for i18n to initialize
+        let i18nWaitCount = 0;
+        while (!window.i18n && i18nWaitCount < 50) {
+          await new Promise(resolve => setTimeout(resolve, 50));
+          i18nWaitCount++;
+        }
+
+        if (window.i18n) {
+          console.log('[Consent Forms] i18n initialized successfully');
+        } else {
+          console.warn('[Consent Forms] i18n not initialized after waiting');
+        }
+
+        // STEP 2: Load component HTML
+        console.log('[Consent Forms] Loading components...');
+        const [headerRes, footerRes, searchRes, bookingRes] = await Promise.all([
+          fetch('/components/global-header-center.html'),
+          fetch('/components/footer.html'),
+          fetch('/components/global-search-panel.html'),
+          fetch('/components/booking-modal.html')
+        ]);
+
+        const [headerHTML, footerHTML, searchHTML, bookingHTML] = await Promise.all([
+          headerRes.text(),
+          footerRes.text(),
+          searchRes.text(),
+          bookingRes.text()
+        ]);
+
+        document.getElementById('headerPlaceholder').innerHTML = headerHTML;
+        document.getElementById('footerPlaceholder').innerHTML = footerHTML;
+        document.getElementById('globalSearchPanel').innerHTML = searchHTML;
+        document.getElementById('bookingModal').innerHTML = bookingHTML;
+
+        // Execute inline scripts from components
+        const headerContainer = document.getElementById('headerPlaceholder');
+        const scripts = headerContainer.querySelectorAll('script');
+        scripts.forEach(oldScript => {
+          const newScript = document.createElement('script');
+          if (oldScript.src) {
+            newScript.src = oldScript.src;
+          } else {
+            newScript.textContent = oldScript.textContent;
+          }
+          oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+        console.log('[Consent Forms] Components loaded');
+
+        // STEP 3: Load scripts in order
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        // Load global-header.js
+        await new Promise((resolve) => {
+          const globalHeaderScript = document.createElement('script');
+          globalHeaderScript.src = '/assets/js/global-header.js';
+          globalHeaderScript.async = false;
+          globalHeaderScript.onload = () => {
+            console.log('[Consent Forms] global-header.js loaded');
+            resolve();
+          };
+          globalHeaderScript.onerror = () => {
+            console.warn('⚠️ global-header.js failed');
+            resolve();
+          };
+          document.body.appendChild(globalHeaderScript);
+        });
+
+        // Load global-search.js
+        await new Promise((resolve) => {
+          const searchScript = document.createElement('script');
+          searchScript.src = '/assets/js/global-search.js';
+          searchScript.async = false;
+          searchScript.onload = () => {
+            console.log('[Consent Forms] global-search.js loaded');
+            resolve();
+          };
+          searchScript.onerror = () => {
+            console.warn('⚠️ global-search.js failed');
+            resolve();
+          };
+          document.body.appendChild(searchScript);
+        });
+
+        // Load booking-modal.js
+        await new Promise((resolve) => {
+          const bookingScript = document.createElement('script');
+          bookingScript.src = '/assets/js/booking-modal.js';
+          bookingScript.async = false;
+          bookingScript.onload = () => {
+            console.log('[Consent Forms] booking-modal.js loaded');
+            resolve();
+          };
+          bookingScript.onerror = () => {
+            console.warn('⚠️ booking-modal.js failed');
+            resolve();
+          };
+          document.body.appendChild(bookingScript);
+        });
+
+        // STEP 4: Small delay for DOM readiness
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        // STEP 5: Re-initialize components
+        if (typeof window.reinitGlobalHeader === 'function') {
+          console.log('[Consent Forms] Calling reinitGlobalHeader...');
+          window.reinitGlobalHeader();
+        }
+
+        if (typeof initBookingModal === 'function') {
+          console.log('[Consent Forms] Calling initBookingModal...');
+          initBookingModal();
+        }
+
+        if (typeof initIvySearch === 'function') {
+          console.log('[Consent Forms] Calling initIvySearch...');
+          initIvySearch();
+        }
+
+        console.log('✅ Consent forms page initialized successfully');
+
+      } catch (error) {
+        console.error('❌ Component loading error:', error);
+      }
+    }
+
+    // Load components on page load
+    loadComponents();
+  </script>
+</body>
+</html>

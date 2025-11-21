@@ -1,0 +1,258 @@
+<!-- Team Hero Section -->
+<section class="team-hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <span class="section-label" data-i18n="team.label">Our Team</span>
+            <h1 class="hero-title" data-i18n="team.hero.title">Đội Ngũ Chuyên Gia IVY</h1>
+            <p class="hero-subtitle" data-i18n="team.hero.subtitle">19 năm kinh nghiệm trong ngành thẩm mỹ Y khoa tại Canada</p>
+            
+            <div class="team-stats">
+                <div class="stat-item">
+                    <span class="stat-number">16+</span>
+                    <span class="stat-label" data-i18n="team.stats.experts">Chuyên Gia</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label" data-i18n="team.stats.locations">Cơ Sở</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label" data-i18n="team.stats.clients">Khách Hàng</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label" data-i18n="team.stats.certifications">Chứng Chỉ</span>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="team-filters">
+                <button class="filter-btn active" data-filter="all" onclick="filterTeamMembers('all')">
+                    <span data-i18n="team.filters.all">Tất Cả</span>
+                </button>
+                <button class="filter-btn" data-filter="leadership" onclick="filterTeamMembers('leadership')">
+                    <span data-i18n="team.filters.leadership">Ban Lãnh Đạo</span>
+                </button>
+                <button class="filter-btn" data-filter="aesthetician" onclick="filterTeamMembers('aesthetician')">
+                    <span data-i18n="team.filters.aesthetician">Chuyên Viên</span>
+                </button>
+                <button class="filter-btn" data-filter="pmu" onclick="filterTeamMembers('pmu')">
+                    <span data-i18n="team.filters.pmu">Phun Xăm</span>
+                </button>
+                <button class="filter-btn" data-filter="lashes" onclick="filterTeamMembers('lashes')">
+                    <span data-i18n="team.filters.lashes">Nối Mi</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.team-hero-section {
+    padding: 140px 0 80px;
+    background: var(--ivy-body, #FFFAFB);
+    position: relative;
+}
+
+[data-theme="dark"] .team-hero-section {
+    background: var(--ivy-body, #1a1d1d);
+}
+
+.team-hero-section .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.section-label {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ivy-primary, #0ABAB5);
+    margin-bottom: 16px;
+}
+
+.hero-title {
+    font-family: 'Playfair', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 24px;
+}
+
+[data-theme="dark"] .hero-title {
+    color: var(--ivy-text-light, #f5f5f5);
+}
+
+.hero-subtitle {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.7);
+    margin-bottom: 48px;
+}
+
+[data-theme="dark"] .hero-subtitle {
+    color: rgba(245, 245, 245, 0.7);
+}
+
+/* Team Stats */
+.team-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 40px;
+    background: rgba(10, 186, 181, 0.05);
+    border-radius: 16px;
+    margin-bottom: 48px;
+}
+
+[data-theme="dark"] .team-stats {
+    background: rgba(10, 186, 181, 0.1);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-number {
+    font-family: 'Playfair', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .stat-label {
+    color: var(--ivy-text-light, #f5f5f5);
+}
+
+.stat-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(43, 44, 40, 0.1);
+}
+
+[data-theme="dark"] .stat-divider {
+    background: rgba(245, 245, 245, 0.1);
+}
+
+/* Team Filters */
+.team-filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border: 2px solid rgba(43, 44, 40, 0.1);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--ivy-ink, #2B2C28);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .filter-btn {
+    border-color: rgba(245, 245, 245, 0.1);
+    color: var(--ivy-text-light, #f5f5f5);
+}
+
+.filter-btn:hover {
+    border-color: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.filter-btn.active {
+    background: var(--ivy-primary, #0ABAB5);
+    border-color: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .team-hero-section {
+        padding: 120px 0 60px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .team-stats {
+        flex-direction: column;
+        gap: 24px;
+        padding: 32px 20px;
+    }
+
+    .stat-divider {
+        width: 60px;
+        height: 1px;
+    }
+
+    .stat-number {
+        font-size: 40px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .filter-btn {
+        font-size: 13px;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .team-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        font-size: 12px;
+        padding: 8px 16px;
+    }
+}
+</style>

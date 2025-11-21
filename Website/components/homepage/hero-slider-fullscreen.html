@@ -1,0 +1,622 @@
+﻿<!-- IVY SPA - Hero Slider with Fullscreen Background (Transparent Header Compatible) -->
+<!-- 4 slides: Brand Message, Summer Promo, Technology, Customer Review -->
+
+<style>
+    /* Hero Slider Fullscreen Styles */
+    .hero-slider-fullscreen {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        min-height: 600px;
+        overflow: hidden;
+    }
+    
+    .hero-slide-fs {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    
+    .hero-slide-fs.active {
+        opacity: 1;
+        visibility: visible;
+        z-index: 1;
+    }
+    
+    /* Background with overlay */
+    .hero-slide-fs::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(43, 44, 40, 0.7) 0%, rgba(10, 186, 181, 0.6) 100%);
+        z-index: 1;
+    }
+    
+    .hero-slide-fs-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+    
+    /* Video background specific styles */
+    .hero-slide-fs-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        z-index: 0;
+    }
+    
+    /* Content positioning */
+    .hero-slide-fs-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        height: 100%;
+        padding: 8rem 2rem;
+        text-align: center;
+    }
+    
+    .hero-slide-fs-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        color: white;
+    }
+    
+    /* Typography */
+    .hero-slide-fs-label {
+        display: inline-block;
+        font-family: var(--ivy-font-ui);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1.25rem;
+        border-radius: 9999px;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .hero-slide-fs-label.gold {
+        background: rgba(191, 152, 80, 0.2);
+        color: #BF9850;
+        border-color: rgba(191, 152, 80, 0.3);
+    }
+    
+    .hero-slide-fs h1,
+    .hero-slide-fs h2 {
+        font-family: var(--ivy-font-display);
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        color: white;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    
+    .hero-slide-fs .hero-highlight {
+        color:var(--ivy-hero-highlight);
+        display: block;
+    }
+    
+    .hero-slide-fs-description {
+        font-family: var(--ivy-font-body);
+        font-size: 1.25rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 2.5rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* Buttons */
+    .hero-slide-fs-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: nowrap;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-slide-fs-btn {
+        font-family: var(--ivy-font-ui);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        padding: 1rem 2rem;
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-slide-fs-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        transition: left 0.3s ease;
+    }
+    
+    .hero-slide-fs-btn:hover::before {
+        left: 0;
+    }
+    
+    .hero-slide-fs-btn-primary {
+        background-color: #0ABAB5;
+        color: #2B2C28;
+        border-color: #0ABAB5;
+    }
+    
+    .hero-slide-fs-btn-primary:hover {
+        background-color: #089994;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(10, 186, 181, 0.4);
+    }
+    
+    .hero-slide-fs-btn-secondary {
+        background-color: transparent;
+        color: white;
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .hero-slide-fs-btn-secondary:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: white;
+    }
+    
+    /* Trust Badges */
+    .hero-slide-fs-badges {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+    }
+    
+    .hero-slide-fs-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--ivy-font-ui);
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 0.75rem 1.25rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .hero-slide-fs-badge .material-icons {
+        font-size: 1.25rem;
+        color: #0ABAB5;
+    }
+    
+    /* Slider Controls */
+    .hero-slider-fs-controls {
+        position: absolute;
+        bottom: 3rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        display: flex;
+        gap: 0.75rem;
+    }
+    
+    .hero-slider-fs-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .hero-slider-fs-dot:hover {
+        background: rgba(255, 255, 255, 0.6);
+    }
+    
+    .hero-slider-fs-dot.active {
+        background: #0ABAB5;
+        border-color: white;
+        width: 36px;
+        border-radius: 6px;
+    }
+    
+    /* Arrow Navigation */
+    .hero-slider-fs-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 3;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .hero-slider-fs-nav:hover {
+        background: rgba(10, 186, 181, 0.3);
+        border-color: #0ABAB5;
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    .hero-slider-fs-nav.prev {
+        left: 2rem;
+    }
+    
+    .hero-slider-fs-nav.next {
+        right: 2rem;
+    }
+    
+    /* ==================== DARK MODE ==================== */
+    [data-theme="dark"] .hero-slider-fs-slide::before {
+        background: linear-gradient(135deg, rgba(26, 29, 29, 0.7) 0%, rgba(26, 29, 29, 0.5) 100%);
+    }
+
+    [data-theme="dark"] .hero-slider-fs-content h1 {
+        color: var(--text-primary-dark, #e8e6e3);
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="dark"] .hero-slider-fs-content p {
+        color: rgba(232, 230, 227, 0.9);
+    }
+
+    [data-theme="dark"] .hero-slider-fs-btn {
+        background: var(--primary-color);
+        box-shadow: 0 8px 24px rgba(10, 186, 181, 0.3);
+    }
+
+    [data-theme="dark"] .hero-slider-fs-btn:hover {
+        background: color-mix(in srgb, var(--primary-color) 90%, white);
+        box-shadow: 0 12px 32px rgba(10, 186, 181, 0.4);
+    }
+
+    [data-theme="dark"] .hero-slider-fs-dots .dot {
+        background: rgba(232, 230, 227, 0.3);
+    }
+
+    [data-theme="dark"] .hero-slider-fs-dots .dot.active {
+        background: var(--primary-color);
+    }
+
+    [data-theme="dark"] .hero-slider-fs-nav {
+        background: rgba(26, 29, 29, 0.8);
+        border-color: rgba(232, 230, 227, 0.2);
+    }
+
+    [data-theme="dark"] .hero-slider-fs-nav:hover {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-slider-fullscreen {
+            min-height: 500px;
+            height: 100vh;
+        }
+        
+        .hero-slide-fs-content {
+            padding: 5rem 1.5rem 4rem;
+        }
+        
+        .hero-slide-fs h1,
+        .hero-slide-fs h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-slide-fs-description {
+            font-size: 0.9375rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        
+        .hero-slide-fs-actions {
+            flex-direction: row;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-slide-fs-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 0.875rem 1.5rem;
+            font-size: 0.875rem;
+        }
+        
+        /* Hide some badges on mobile to reduce clutter */
+        .hero-slide-fs-badges {
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        
+        .hero-slide-fs-badge {
+            font-size: 0.6875rem;
+            padding: 0.5rem 0.875rem;
+        }
+        
+        /* Hide 3rd badge on mobile (keep only 2) */
+        .hero-slide-fs-badge:nth-child(3) {
+            display: none;
+        }
+        
+        /* Hide arrow navigation on mobile */
+        .hero-slider-fs-nav {
+            display: none;
+        }
+        
+        .hero-slider-fs-controls {
+            bottom: 2rem;
+        }
+        
+        /* Hide secondary button on mobile */
+        .hero-slide-fs-btn-secondary {
+/*             display: ; */
+        }
+        
+        /* Simplify labels on mobile */
+        .hero-slide-fs-label {
+            font-size: 0.6875rem;
+            padding: 0.375rem 0.75rem;
+        }
+    }
+    
+    @media (min-width: 769px) and (max-width: 1024px) {
+        /* Tablet optimizations */
+        .hero-slider-fullscreen {
+            height: 100vh;
+        }
+        
+        .hero-slide-fs-content {
+            padding: 6rem 2rem 5rem;
+        }
+        
+        .hero-slide-fs h1,
+        .hero-slide-fs h2 {
+            font-size: 2.5rem;
+        }
+        
+        .hero-slide-fs-description {
+            font-size: 1.125rem;
+            max-width: 600px;
+        }
+        
+        /* Hide 1 badge on tablet */
+        .hero-slide-fs-badge:nth-child(3) {
+            display: none;
+        }
+        
+        .hero-slider-fs-nav {
+            width: 44px;
+            height: 44px;
+        }
+        
+        .hero-slider-fs-nav.prev {
+            left: 1.5rem;
+        }
+        
+        .hero-slider-fs-nav.next {
+            right: 1.5rem;
+        }
+    }
+</style>
+
+<section class="hero-slider-fullscreen">
+    <!-- Slide 1: IVY Brand Excellence -->
+    <div class="hero-slide-fs active" data-slide="1">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1920&q=80" 
+             alt="IVY Beauty & Spa - Canada Premier Medical Esthetics" 
+             class="hero-slide-fs-bg"
+             loading="eager">
+        <div class="hero-slide-fs-content">
+            <div class="hero-slide-fs-inner">
+<!--                 <span class="hero-slide-fs-label gold">Canada Premier Medical Esthetics</span>
+ -->                <h1>
+                    IVY Beauty & Spa<br>
+                    <span class="hero-highlight">Expert Care. Proven Results</span>
+                </h1>
+                <p class="hero-slide-fs-description">
+Canada Premier Medical Esthetics & Beauty Destination
+                </p> 
+                <div class="hero-slide-fs-actions">
+                    <button type="button" class="hero-slide-fs-btn hero-slide-fs-btn-primary" data-booking-modal-open>
+                        <i class="material-icons">calendar_month</i>
+                        Đặt Lịch Ngay
+                    </button>
+                    <a href="/services.html" class="hero-slide-fs-btn hero-slide-fs-btn-secondary">
+                        <i class="material-icons">explore</i>
+                        Khám Phá Dịch Vụ
+                    </a>
+                </div>
+<!--                 <div class="hero-slide-fs-badges">
+                    <div class="hero-slide-fs-badge">
+                        <i class="material-icons">verified</i>
+                        <span>Chứng Nhận Y Tế</span>
+                    </div>
+                    <div class="hero-slide-fs-badge">
+                        <i class="material-icons">workspace_premium</i>
+                        <span>10,000+ Khách Hàng</span>
+                    </div>
+                    <div class="hero-slide-fs-badge">
+                        <i class="material-icons">star</i>
+                        <span>4.9/5 Rating</span>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 2: Summer Promotion 2025 -->
+    <div class="hero-slide-fs" data-slide="2">
+        <video src="assets/images/mock/istockphoto-2168219486-640_adpp_is.mp4" 
+               class="hero-slide-fs-video hero-slide-fs-bg"
+               autoplay 
+               loop 
+               muted 
+               playsinline
+               aria-label="Ưu đãi chào hè 2025 - Giảm đến 40%">
+        </video>
+        <div class="hero-slide-fs-content">
+            <div class="hero-slide-fs-inner">
+                <!-- <span class="hero-slide-fs-label gold">Ưu Đãi Đặc Biệt</span> -->
+                <h2>
+                    Chào Hè 2025<br>
+                    <span class="hero-highlight">Giảm đến 40%</span>
+                </h2>
+                <p class="hero-slide-fs-description">
+                    Combo trị mụn + trẻ hóa da toàn diện. Ưu đãi có hạn, áp dụng đến 30/06/2025
+                </p>
+                <div class="hero-slide-fs-actions">
+                    <a href="/promotions.html" class="hero-slide-fs-btn hero-slide-fs-btn-primary">
+                        <i class="material-icons">local_offer</i>
+                        Xem Ưu Đãi
+                    </a>
+                    <button type="button" class="hero-slide-fs-btn hero-slide-fs-btn-secondary" data-booking-modal-open>
+                        Đăng Ký Ngay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 3: Advanced Technology -->
+    <div class="hero-slide-fs" data-slide="3">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&q=80" 
+             alt="Công nghệ thẩm mỹ tiên tiến - Pico Laser, HIFU, Thermage" 
+             class="hero-slide-fs-bg"
+             loading="lazy">
+        <div class="hero-slide-fs-content">
+            <div class="hero-slide-fs-inner">
+                <!-- <span class="hero-slide-fs-label">Advanced Technology</span> -->
+                <h2>
+                    Công Nghệ<br>
+                    <span class="hero-highlight">Thế Hệ Mới</span>
+                </h2>
+                <p class="hero-slide-fs-description">
+                    Pico Laser, HIFU, Thermage - Máy móc hiện đại nhập khẩu chính hãng, mang lại hiệu quả tối ưu và an toàn tuyệt đối
+                </p>
+                <div class="hero-slide-fs-actions">
+                    <a href="/about.html#technology" class="hero-slide-fs-btn hero-slide-fs-btn-primary">
+                        <i class="material-icons">biotech</i>
+                        Tìm Hiểu Thêm
+                    </a>
+                    <button type="button" class="hero-slide-fs-btn hero-slide-fs-btn-secondary" data-booking-modal-open>
+                        Tư Vấn Miễn Phí
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 4: Customer Reviews -->
+    <div class="hero-slide-fs" data-slide="4">
+        <video src="assets/images/mock/istockphoto-1165318723-640_adpp_is.mp4" 
+               class="hero-slide-fs-video hero-slide-fs-bg"
+               autoplay 
+               loop 
+               muted 
+               playsinline
+               aria-label="Khách hàng tin tưởng - 10,000+ review 5 sao">
+        </video>
+        <div class="hero-slide-fs-content">
+            <div class="hero-slide-fs-inner">
+                <!-- <span class="hero-slide-fs-label gold">Trusted by 10,000+ Customers</span> -->
+                <h2>
+                    Hàng Ngàn<br>
+                    <span class="hero-highlight">Khách Hàng Tin Tưởng</span>
+                </h2>
+                <p class="hero-slide-fs-description">
+                    "Đội ngũ chuyên nghiệp, tận tâm. Kết quả vượt ngoài mong đợi. Tôi rất hài lòng với dịch vụ tại IVY Spa!" - Ms. Thanh Hương
+                </p>
+                <div class="hero-slide-fs-actions">
+                    <a href="/reviews.html" class="hero-slide-fs-btn hero-slide-fs-btn-primary">
+                        <i class="material-icons">rate_review</i>
+                        Xem Review
+                    </a>
+                    <button type="button" class="hero-slide-fs-btn hero-slide-fs-btn-secondary" data-booking-modal-open>
+                        Trải Nghiệm Ngay
+                    </button>
+                </div>
+                <div class="hero-slide-fs-badges">
+                    <div class="hero-slide-fs-badge gold">
+                        <i class="material-icons">star</i>
+                        <span>4.9/5 Google</span>
+                    </div>
+                    <div class="hero-slide-fs-badge gold">
+                        <i class="material-icons">people</i>
+                        <span>10,000+ Khách Hàng</span>
+                    </div>
+                    <div class="hero-slide-fs-badge gold">
+                        <i class="material-icons">favorite</i>
+                        <span>98% Hài Lòng</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation Arrows -->
+    <button class="hero-slider-fs-nav prev" aria-label="Previous slide">
+        <i class="material-icons">chevron_left</i>
+    </button>
+    <button class="hero-slider-fs-nav next" aria-label="Next slide">
+        <i class="material-icons">chevron_right</i>
+    </button>
+    
+    <!-- Slider Dots -->
+    <div class="hero-slider-fs-controls">
+        <button class="hero-slider-fs-dot active" data-slide-to="1" aria-label="Slide 1"></button>
+        <button class="hero-slider-fs-dot" data-slide-to="2" aria-label="Slide 2"></button>
+        <button class="hero-slider-fs-dot" data-slide-to="3" aria-label="Slide 3"></button>
+        <button class="hero-slider-fs-dot" data-slide-to="4" aria-label="Slide 4"></button>
+    </div>
+</section>
+
+<!-- Load slider script -->
+<script src="assets/js/hero-slider-fullscreen.js"></script>
+

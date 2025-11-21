@@ -1,0 +1,617 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Analysis · IVY BEAUTY SPA</title>
+    
+    <!-- Fonts -->
+    <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="assets/css/ivy-components.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spa-body': '#FFFAFB',        // Page background (85% of design)
+                        'spa-ink': '#2B2C28',         // Main text color (10%)
+                        'spa-primary': '#0ABAB5',     // Tiffany Blue - Main brand (4% accents)
+                        'spa-secondary': '#0ABAB5',   // Tiffany Blue - Consistent naming
+                        'spa-accent': '#131515',      // Dark accents
+                        'spa-gold': '#BF9850',        // Premium badges (1%)
+                        'spa-highlight': '#EBFBFA',   // Light tint backgrounds
+                        'spa-subtle': '#F5FEFD',      // Subtle hover states
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --ivy-primary: #0ABAB5;
+            --ivy-primary-light: #EBFBFA;
+            --ivy-primary-subtle: #F5FEFD;
+            --ivy-ink: #2B2C28;
+            --ivy-body-bg: #FFFAFB;
+            --ivy-gold: #BF9850;
+            --ivy-accent: #131515;
+            --ivy-text-primary: #2B2C28;
+            --ivy-text-secondary: rgba(43, 44, 40, 0.75);
+            --ivy-text-muted: rgba(43, 44, 40, 0.5);
+            --ivy-font-display: 'Playfair', serif;
+            --ivy-font-ui: 'Montserrat', sans-serif;
+            --ivy-font-body: 'Futura', sans-serif;
+            --ivy-transition-fast: 0.2s ease;
+            --ivy-transition-smooth: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: var(--ivy-font-body);
+            background-color: var(--ivy-body-bg);
+            color: var(--ivy-text-primary);
+            line-height: 1.6;
+        }
+        
+        .font-playfair { font-family: var(--ivy-font-display); }
+        .font-montserrat { font-family: var(--ivy-font-ui); }
+        .font-futura { font-family: var(--ivy-font-body); }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(43, 44, 40, 0.15);
+            background: rgba(255, 250, 251, 0.9);
+            backdrop-filter: blur(8px);
+            color: #2B2C28;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .back-to-top.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            background: #FFFAFB;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+        
+        .header-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 250, 251, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .header-sticky.scrolled {
+            background: rgba(255, 250, 251, 0.95);
+            border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-sticky">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <i class="material-icons text-spa-primary text-2xl group-hover:scale-110 transition-transform">arrow_back</i>
+                    <span class="font-montserrat font-semibold text-sm text-spa-ink">Back to Home</span>
+                </a>
+                
+                <!-- Documentation Navigation -->
+                <nav class="hidden lg:flex items-center gap-2 font-montserrat text-sm">
+                                        <a href="design-analysis.html" class="px-4 py-2 rounded-full bg-spa-primary/10 text-spa-primary font-semibold">
+                        Design Analysis
+                    </a>
+                                        <a href="design-system.html" class="px-4 py-2 rounded-full hover:bg-spa-surface-hover text-spa-ink transition-colors">
+                        Design System
+                    </a>
+                    <a href="ui-component-inventory.html" class="px-4 py-2 rounded-full hover:bg-spa-surface-hover text-spa-ink transition-colors">
+                        UI Components
+                    </a>
+
+
+                </nav>
+                
+                <div class="flex items-center gap-4">
+                    <span class="font-montserrat text-xs uppercase tracking-wider text-gray-500">Design Analysis</span>
+                    <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                    <span class="font-montserrat text-xs font-semibold text-spa-primary">IVY SPA</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-16">
+        <!-- Design Analysis Section -->
+        <div id="design-analysis" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-playfair font-semibold mb-2">Design Analysis</h2>
+            <p class="text-base text-gray-600 mb-8">Luxury brand design principles inspired by Tiffany & Co. and TR Spa</p>
+            
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-br from-spa-highlight to-spa-subtle rounded-2xl p-12 mb-8 text-center border border-spa-secondary/20">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white shadow-lg mb-6">
+                    <i class="material-icons text-5xl text-spa-secondary">palette</i>
+                </div>
+                <h3 class="text-4xl font-playfair font-bold text-spa-ink mb-4">Timeless Elegance over Trendy Flashiness</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+                    Phân tích phong cách thiết kế luxury từ Tiffany & Co. và TR Spa - Áp dụng cho IVY Beauty Spa
+                </p>
+                <div class="inline-flex items-center gap-2 bg-white px-6 py-3 rounded-full shadow-md">
+                    <i class="material-icons text-spa-secondary">auto_awesome</i>
+                    <span class="font-montserrat font-semibold text-spa-ink">White Space = Luxury Perception</span>
+                </div>
+            </div>
+
+            <!-- Design Formula -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
+                <h3 class="text-2xl font-playfair font-semibold text-center mb-6">Công Thức Thiết Kế Luxury Brand</h3>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-spa-secondary mb-2">40%</div>
+                        <div class="font-montserrat font-semibold text-spa-ink mb-2">White Space</div>
+                        <p class="text-sm text-gray-600">Breathing room & Clarity</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-spa-secondary mb-2">35%</div>
+                        <div class="font-montserrat font-semibold text-spa-ink mb-2">Imagery</div>
+                        <p class="text-sm text-gray-600">High-quality visuals</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-spa-secondary mb-2">15%</div>
+                        <div class="font-montserrat font-semibold text-spa-ink mb-2">Text</div>
+                        <p class="text-sm text-gray-600">Minimal & Clear</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-spa-gold mb-2">10%</div>
+                        <div class="font-montserrat font-semibold text-spa-ink mb-2">Color</div>
+                        <p class="text-sm text-gray-600">Strategic accents</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Insights Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Card 1: Minimalism -->
+                <div class="ivy-card hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="material-icons text-3xl text-spa-secondary">crop_free</i>
+                        <h4 class="font-playfair font-bold text-xl text-spa-ink">Minimalism</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">White space aggressive - Đừng sợ "bỏ trống". Typography đơn giản, rõ ràng.</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>Less is more approach</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>Clear visual hierarchy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Visual-First -->
+                <div class="ivy-card hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="material-icons text-3xl text-spa-secondary">photo_camera</i>
+                        <h4 class="font-playfair font-bold text-xl text-spa-ink">Visual-First</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Hình ảnh chất lượng cao chiếm trung tâm, background neutral.</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>Images > Text descriptions</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>White/neutral backgrounds</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Color Usage -->
+                <div class="ivy-card hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="material-icons text-3xl text-spa-secondary">color_lens</i>
+                        <h4 class="font-playfair font-bold text-xl text-spa-ink">Brand Colors</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Tiffany Blue làm accent ONLY - không overwhelming, gold cho premium badges.</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>85% White background</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>4% Tiffany Blue accents</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Navigation -->
+                <div class="ivy-card hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="material-icons text-3xl text-spa-secondary">menu_open</i>
+                        <h4 class="font-playfair font-bold text-xl text-spa-ink">Mega Menu</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Horizontal mega menu với clear categories, sticky header cho easy access.</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>Visual previews</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>3-second findability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Grid System -->
+                <div class="ivy-card hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="material-icons text-3xl text-spa-secondary">grid_on</i>
+                        <h4 class="font-playfair font-bold text-xl text-spa-ink">Grid Layout</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">3-4 columns consistent spacing, breathing sections với padding lớn.</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>Order & predictability</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-secondary text-base">check</i>
+                            <span>One message per section</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Trust Signals -->
+                <div class="ivy-card hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="material-icons text-3xl text-spa-gold">verified</i>
+                        <h4 class="font-playfair font-bold text-xl text-spa-ink">Trust Signals</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Social proof subtle nhưng strategic, quality indicators cho premium positioning.</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-gold text-base">check</i>
+                            <span>Authority elements</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="material-icons text-spa-gold text-base">check</i>
+                            <span>Specifications visible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design Principles -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
+                <h3 class="text-2xl font-playfair font-semibold text-center mb-8">5 Design Principles</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-spa-subtle border-l-4 border-spa-secondary">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-spa-secondary text-spa-ink flex items-center justify-center font-bold text-xl">1</div>
+                        <div>
+                            <h4 class="font-montserrat font-bold text-spa-ink mb-2">CLARITY</h4>
+                            <p class="text-gray-600">Mọi element phải có purpose rõ ràng. Nếu không add value → Remove it.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-spa-subtle border-l-4 border-spa-secondary">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-spa-secondary text-spa-ink flex items-center justify-center font-bold text-xl">2</div>
+                        <div>
+                            <h4 class="font-montserrat font-bold text-spa-ink mb-2">CONSISTENCY</h4>
+                            <p class="text-gray-600">Spacing, colors, typography phải consistent across all pages.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-spa-subtle border-l-4 border-spa-secondary">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-spa-secondary text-spa-ink flex items-center justify-center font-bold text-xl">3</div>
+                        <div>
+                            <h4 class="font-montserrat font-bold text-spa-ink mb-2">HIERARCHY</h4>
+                            <p class="text-gray-600">Visual hierarchy rõ ràng: What's most important → Largest, boldest.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-spa-subtle border-l-4 border-spa-gold">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-spa-gold text-spa-ink flex items-center justify-center font-bold text-xl">4</div>
+                        <div>
+                            <h4 class="font-montserrat font-bold text-spa-ink mb-2">ACCESSIBILITY</h4>
+                            <p class="text-gray-600">Contrast ratios đạt WCAG AA, touch targets ≥ 44px.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-spa-subtle border-l-4 border-spa-gold">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-spa-gold text-spa-ink flex items-center justify-center font-bold text-xl">5</div>
+                        <div>
+                            <h4 class="font-montserrat font-bold text-spa-ink mb-2">PERFORMANCE</h4>
+                            <p class="text-gray-600">Images optimized, lazy loading, fast load times = Better UX.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typography Scale -->
+            <div class="bg-gradient-to-br from-white to-spa-subtle rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
+                <h3 class="text-2xl font-playfair font-semibold mb-6">Typography Hierarchy</h3>
+                <div class="space-y-6">
+                    <div class="border-b border-gray-200 pb-4">
+                        <div class="text-5xl font-playfair font-bold text-spa-ink mb-2">Hero Heading</div>
+                        <p class="text-sm text-gray-500 font-montserrat">Playfair Bold • 3.5rem - 4.5rem</p>
+                    </div>
+                    <div class="border-b border-gray-200 pb-4">
+                        <div class="text-3xl font-montserrat font-medium text-spa-ink mb-2">Page Heading</div>
+                        <p class="text-sm text-gray-500 font-montserrat">Montserrat Medium • 2.5rem - 3rem</p>
+                    </div>
+                    <div class="border-b border-gray-200 pb-4">
+                        <div class="text-xl font-montserrat text-spa-ink mb-2">Section Heading</div>
+                        <p class="text-sm text-gray-500 font-montserrat">Montserrat Regular • 1.75rem - 2rem</p>
+                    </div>
+                    <div class="border-b border-gray-200 pb-4">
+                        <div class="text-base font-futura text-spa-ink mb-2">Body Text - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</div>
+                        <p class="text-sm text-gray-500 font-montserrat">Futura Book • 1rem • Line-height: 1.6</p>
+                    </div>
+                    <div>
+                        <div class="text-xs font-montserrat font-semibold uppercase tracking-wider text-spa-secondary mb-2">LABELS & TAGS</div>
+                        <p class="text-sm text-gray-500 font-montserrat">Montserrat Semibold • 0.75rem • UPPERCASE</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Usage Rules -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
+                <h3 class="text-2xl font-playfair font-semibold mb-6">Color Application Strategy</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-montserrat font-bold text-spa-ink mb-4">✅ NÊN ÁP DỤNG</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-spa-secondary text-base mt-1">check_circle</i>
+                                <span>White space aggressive (40%+)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-spa-secondary text-base mt-1">check_circle</i>
+                                <span>Tiffany Blue accent only (≤15%)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-spa-secondary text-base mt-1">check_circle</i>
+                                <span>Gold for badges/premium tags</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-spa-secondary text-base mt-1">check_circle</i>
+                                <span>Hero images full-width</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-spa-secondary text-base mt-1">check_circle</i>
+                                <span>Mega menu với visual previews</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-montserrat font-bold text-red-600 mb-4">❌ TRÁNH</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-red-500 text-base mt-1">cancel</i>
+                                <span>Quá nhiều colors trong 1 section</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-red-500 text-base mt-1">cancel</i>
+                                <span>Text quá dài trong cards</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-red-500 text-base mt-1">cancel</i>
+                                <span>CTAs quá aggressive (red, flashing)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-red-500 text-base mt-1">cancel</i>
+                                <span>Animations quá nhiều</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-red-500 text-base mt-1">cancel</i>
+                                <span>Font mixing > 3 typefaces</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Implementation Priority -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+                <h3 class="text-3xl font-playfair font-bold mb-6 text-center text-spa-ink">Implementation Roadmap</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-spa-highlight rounded-xl p-6 border border-spa-secondary/20">
+                        <div class="text-4xl font-bold mb-2 text-spa-secondary">Phase 1</div>
+                        <h4 class="font-montserrat font-bold text-xl mb-3 text-spa-ink">Foundation</h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>✅ White space rules</li>
+                            <li>✅ Typography system</li>
+                            <li>✅ Color guidelines</li>
+                            <li>✅ Component library</li>
+                        </ul>
+                    </div>
+                    <div class="bg-spa-subtle rounded-xl p-6 border border-spa-secondary/20">
+                        <div class="text-4xl font-bold mb-2 text-spa-secondary">Phase 2</div>
+                        <h4 class="font-montserrat font-bold text-xl mb-3 text-spa-ink">Content</h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>📸 Service photography</li>
+                            <li>📸 Product shots</li>
+                            <li>📸 Before/after galleries</li>
+                            <li>📸 Team portraits</li>
+                        </ul>
+                    </div>
+                    <div class="bg-spa-highlight rounded-xl p-6 border border-spa-secondary/20">
+                        <div class="text-4xl font-bold mb-2 text-spa-secondary">Phase 3</div>
+                        <h4 class="font-montserrat font-bold text-xl mb-3 text-spa-ink">Refinement</h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>✨ Micro-interactions</li>
+                            <li>✨ Smooth transitions</li>
+                            <li>✨ Loading states</li>
+                            <li>✨ Error handling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Takeaway -->
+            <div class="mt-8 bg-gradient-to-br from-spa-gold/10 to-spa-gold/5 rounded-2xl p-8 border-2 border-spa-gold/30">
+                <div class="flex items-start gap-4">
+                    <i class="material-icons text-5xl text-spa-gold">auto_awesome</i>
+                    <div>
+                        <h3 class="text-2xl font-playfair font-bold text-spa-ink mb-3">Key Takeaway</h3>
+                        <p class="text-lg text-gray-700 mb-4">
+                            Cả Tiffany và TR Spa đều chứng minh rằng <b>"less is more"</b> trong luxury brand design. 
+                            IVY SPA nên học theo approach này: <strong>Clean, sophisticated, và để chất lượng service tự nói lên giá trị của thương hiệu</strong>.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="ivy-badge ivy-badge-primary">
+                                <i class="material-icons" style="font-size: 14px;">check</i>
+                                Timeless Design
+                            </span>
+                            <span class="ivy-badge ivy-badge-primary">
+                                <i class="material-icons" style="font-size: 14px;">check</i>
+                                Premium Feel
+                            </span>
+                            <span class="ivy-badge ivy-badge-gold">
+                                <i class="material-icons" style="font-size: 14px;">workspace_premium</i>
+                                Luxury Brand
+                            </span>
+                            <span class="ivy-badge ivy-badge-primary">
+                                <i class="material-icons" style="font-size: 14px;">warning</i>
+                                Futura ≤500 weight
+                            </span>
+                            <span class="ivy-badge ivy-badge-primary">
+                                <i class="material-icons" style="font-size: 14px;">contrast</i>
+                                WCAG AA Compliant
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Cards Section -->
+        <div class="mt-16">
+            <h2 class="text-2xl font-playfair font-bold text-spa-ink mb-6">Explore More</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Design System Card -->
+                <a href="design-system.html" class="group relative bg-gradient-to-br from-spa-primary/10 to-spa-highlight rounded-2xl p-8 border-2 border-spa-primary/20 hover:border-spa-primary transition-all hover:shadow-xl hover:-translate-y-1">
+                    <div class="absolute top-6 right-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="material-icons" style="font-size: 80px;">palette</i>
+                    </div>
+                    <div class="relative">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-spa-primary/20 rounded-full mb-4">
+                            <i class="material-icons text-spa-primary" style="font-size: 16px;">auto_awesome</i>
+                            <span class="text-xs font-montserrat font-semibold text-spa-primary uppercase tracking-wide">Complete System</span>
+                        </div>
+                        <h3 class="text-2xl font-playfair font-bold text-spa-ink mb-2 group-hover:text-spa-primary transition-colors">
+                            Design System
+                        </h3>
+                        <p class="text-gray-600 mb-4 font-montserrat text-sm">
+                            Comprehensive guide to colors, typography, spacing, and design principles. Everything you need to maintain visual consistency.
+                        </p>
+                        <div class="flex items-center gap-2 text-spa-primary font-montserrat font-semibold text-sm">
+                            <span>View Design System</span>
+                            <i class="material-icons text-base group-hover:translate-x-1 transition-transform">arrow_forward</i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- UI Components Card -->
+                <a href="ui-component-inventory.html" class="group relative bg-gradient-to-br from-spa-gold/10 to-orange-50 rounded-2xl p-8 border-2 border-spa-gold/20 hover:border-spa-gold transition-all hover:shadow-xl hover:-translate-y-1">
+                    <div class="absolute top-6 right-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="material-icons" style="font-size: 80px;">widgets</i>
+                    </div>
+                    <div class="relative">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-spa-gold/20 rounded-full mb-4">
+                            <i class="material-icons text-spa-gold" style="font-size: 16px;">extension</i>
+                            <span class="text-xs font-montserrat font-semibold text-spa-gold uppercase tracking-wide">Interactive Library</span>
+                        </div>
+                        <h3 class="text-2xl font-playfair font-bold text-spa-ink mb-2 group-hover:text-spa-gold transition-colors">
+                            UI Components
+                        </h3>
+                        <p class="text-gray-600 mb-4 font-montserrat text-sm">
+                            Browse all buttons, cards, forms, and interactive elements. Live examples with code snippets ready to use.
+                        </p>
+                        <div class="flex items-center gap-2 text-spa-gold font-montserrat font-semibold text-sm">
+                            <span>Browse Components</span>
+                            <i class="material-icons text-base group-hover:translate-x-1 transition-transform">arrow_forward</i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="mt-16 pt-8 border-t border-gray-200">
+            <div class="flex items-center justify-between">
+                <a href="ui-component-inventory.html" class="inline-flex items-center gap-2 text-spa-primary hover:text-spa-ink transition-colors group">
+                    <i class="material-icons group-hover:-translate-x-1 transition-transform">arrow_back</i>
+                    <span class="font-montserrat font-semibold text-sm">Back to Components</span>
+                </a>
+                <div class="flex items-center gap-3 text-sm text-gray-500">
+                    <span class="font-montserrat">v2.1</span>
+                    <span>•</span>
+                    <span>October 2025</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+        <i class="material-icons">arrow_upward</i>
+        <span>Top</span>
+    </button>
+
+    <script>
+        // Back to Top
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('is-visible');
+            } else {
+                backToTopBtn.classList.remove('is-visible');
+            }
+        });
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('.header-sticky');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Giỏ hàng - IVY Beauty & Spa">
+  <title data-i18n="cart.title">Giỏ Hàng | IVY Beauty & Spa</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+  
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+  <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+  <link rel="stylesheet" href="assets/css/layout-fix.css">
+  <link rel="stylesheet" href="assets/css/mobile-optimization.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    .cart-page {
+      min-height: 100vh;
+      background: var(--background-color);
+      padding-top: 80px;
+    }
+
+    .cart-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .cart-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .cart-items-section {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid #E8E6E3;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .cart-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cart-item-brand {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .cart-item-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .cart-item-price {
+      font-size: 16px;
+      color: var(--primary-color);
+      font-weight: 600;
+      margin-top: auto;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #F8F7F5;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .quantity-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 1px solid #E8E6E3;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: var(--text-primary);
+    }
+
+    .quantity-btn:hover {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+
+    .quantity-display {
+      min-width: 32px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .btn-remove {
+      color: #E74C3C;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.3s;
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .btn-remove:hover {
+      background: #FEE;
+    }
+
+    .cart-summary {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+
+    .summary-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #E8E6E3;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .summary-row.total {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px solid #E8E6E3;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .summary-label {
+      color: var(--text-secondary);
+    }
+
+    .summary-value {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .summary-value.total {
+      color: var(--primary-color);
+      font-size: 24px;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      background: var(--primary-color);
+      color: #2B2C28;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-checkout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 186, 181, 0.3);
+    }
+
+    .btn-continue-shopping {
+      width: 100%;
+      background: transparent;
+      color: var(--primary-color);
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 2px solid var(--primary-color);
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-continue-shopping:hover {
+      background: var(--primary-color);
+      color: #2B2C28;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 80px 20px;
+      background: white;
+      border-radius: 16px;
+    }
+
+    .empty-cart-icon {
+      font-size: 120px;
+      color: #E8E6E3;
+      margin-bottom: 24px;
+    }
+
+    .empty-cart h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .empty-cart p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .btn-shop-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-color);
+      color: #2B2C28;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-shop-now:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 186, 181, 0.3);
+    }
+
+    .cart-notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateX(400px);
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 1000;
+    }
+
+    .cart-notification.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .cart-notification.success {
+      border-left: 4px solid #27AE60;
+    }
+
+    .cart-notification.error {
+      border-left: 4px solid #E74C3C;
+    }
+
+    @media (max-width: 1024px) {
+      .cart-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-summary {
+        position: relative;
+        top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cart-page {
+        padding-top: 70px;
+      }
+
+      .cart-container {
+        padding: 24px 16px;
+      }
+
+      .cart-items-section {
+        padding: 20px;
+      }
+
+      .cart-item {
+        grid-template-columns: 80px 1fr;
+        gap: 16px;
+      }
+
+      .cart-item-actions {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .cart-item-image {
+        width: 80px;
+        height: 80px;
+      }
+
+      .cart-item-name {
+        font-size: 16px;
+      }
+
+      .cart-summary {
+        padding: 24px;
+      }
+
+      .empty-cart {
+        padding: 60px 20px;
+      }
+
+      .empty-cart-icon {
+        font-size: 80px;
+      }
+
+      .empty-cart h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="cart-page" data-theme="light">
+  
+  <!-- Skip to Content Link -->
+  <div id="skipToContent"></div>
+  
+  <!-- Loading Screen -->
+  <div id="loadingScreen"></div>
+  
+  <!-- Header -->
+  <div id="globalHeader"></div>
+  
+  <!-- Global Search Panel -->
+  <div id="globalSearchPanel"></div>
+  
+  <!-- Breadcrumb -->
+  <div id="breadcrumb"></div>
+
+  <main id="main-content">
+    <div class="cart-container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="breadcrumb">
+          <ol>
+            <li><a href="index.html" data-i18n="header.home">Trang Chủ</a></li>
+            <li aria-current="page" data-i18n="cart.title">Giỏ Hàng</li>
+          </ol>
+        </nav>
+        <h1 class="page-title" data-i18n="cart.title">Giỏ Hàng</h1>
+        <p class="page-subtitle" id="cartItemCount" data-i18n="cart.itemCount_other" data-i18n-count="0">0 sản phẩm</p>
+      </div>
+
+      <!-- Cart Content (will be populated by TypeScript) -->
+      <div id="cartContent">
+        <!-- Loading state -->
+        <div class="cart-loading" style="text-align: center; padding: 60px;">
+          <div class="spinner" style="width: 50px; height: 50px; border: 4px solid #E8E6E3; border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+          <p style="margin-top: 20px; color: var(--text-secondary);" data-i18n="common.loading">Đang tải...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pre-Footer CTA -->
+  <div id="prefooterCta"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Quick Contact Dock -->
+  <div id="quickContactDock"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar"></div>
+
+  <!-- Go to Top Button -->
+  <div id="goToTop"></div>
+
+  <!-- Notification Toast -->
+  <div id="cartNotification" class="cart-notification">
+    <i class="material-icons">check_circle</i>
+    <span id="notificationMessage"></span>
+  </div>
+
+  <!-- Component Loading & Initialization -->
+  <script>
+    (async function() {
+      try {
+        console.log('[Cart] 1️⃣ Loading i18n system...');
+        
+        // 1. Load i18n system FIRST
+        const i18nScript = document.createElement('script');
+        i18nScript.src = 'assets/js/dist/utils/i18n.js?v=2025-11-13';
+        i18nScript.type = 'module';
+        document.body.appendChild(i18nScript);
+
+        // 2. Wait for i18n to be FULLY INITIALIZED (i18nReady event)
+        await new Promise((resolve) => {
+          window.addEventListener('i18nReady', () => {
+            console.log('[Cart] ✅ i18n system ready');
+            resolve();
+          }, { once: true });
+          
+          // Fallback: Check after 2 seconds
+          setTimeout(() => {
+            if (window.i18nSystem && typeof window.t === 'function') {
+              console.log('[Cart] ✅ i18n ready (fallback)');
+              resolve();
+            }
+          }, 2000);
+        });
+
+        // 3. Define components to load
+        const components = [
+          { id: 'skipToContent', path: 'components/skip-to-content.html' },
+          { id: 'loadingScreen', path: 'components/loading-screen.html' },
+          { id: 'globalHeader', path: 'components/global-header-center.html' },
+          { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+          { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+          { id: 'prefooterCta', path: 'components/prefooter-cta.html' },
+          { id: 'footer', path: 'components/footer.html' },
+          { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+          { id: 'bookingModal', path: 'components/booking-modal.html' },
+          { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
+          { id: 'goToTop', path: 'components/go-to-top.html' }
+        ];
+
+        // 4. Load component HTML + execute scripts
+        async function loadComponent(component) {
+          try {
+            const response = await fetch(component.path);
+            const html = await response.text();
+            const container = document.getElementById(component.id);
+            if (container) {
+              container.innerHTML = html;
+              const scripts = container.querySelectorAll('script');
+              scripts.forEach(oldScript => {
+                const newScript = document.createElement('script');
+                if (oldScript.src) {
+                  newScript.src = oldScript.src;
+                } else {
+                  newScript.textContent = oldScript.textContent;
+                }
+                if (oldScript.type) newScript.type = oldScript.type;
+                document.body.appendChild(newScript);
+                oldScript.remove();
+              });
+            }
+          } catch (error) {
+            console.warn(`Failed to load component ${component.id}:`, error);
+          }
+        }
+
+        // 5. Load all components (i18n is ready now)
+        console.log('[Cart] 2️⃣ Loading components...');
+        await Promise.all(components.map(loadComponent));
+        console.log('[Cart] ✅ All components loaded');
+        
+        // 5.5. Wait for component scripts to execute (CRITICAL: menu-renderer.js, footer scripts)
+        await new Promise(resolve => setTimeout(resolve, 500));
+        console.log('[Cart] Component scripts executed');
+
+        // 6. Initialize breadcrumb
+        if (typeof window.updateBreadcrumb === 'function') {
+          window.updateBreadcrumb([
+            { name: { vi: 'Trang chủ', en: 'Home' }, url: 'index.html' },
+            { name: { vi: 'Giỏ hàng', en: 'Shopping Cart' }, url: '' }
+          ]);
+        }
+
+        // 7. Load external scripts (COMPILED TypeScript)
+        console.log('[Cart] 3️⃣ Loading external scripts...');
+        const externalScripts = [
+          'assets/js/dist/utils/lazy-load.js?v=2025-11-20',  // CRITICAL: Load first for image lazy loading
+          'assets/js/dist/pages/global-header.js?v=2025-11-20',
+          'assets/js/dist/components/global-search.js?v=2025-11-20',
+          'assets/js/dist/utils/global-hotkeys.js?v=2025-11-20',
+          'assets/js/dist/components/quick-contact-dock.js?v=2025-11-20',
+          'assets/js/dist/components/booking-modal.js?v=2025-11-20',
+          'assets/js/dist/components/cart-sidebar.js?v=2025-11-20'
+        ];
+
+        await Promise.all(externalScripts.map(src => {
+          return new Promise((resolve) => {
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = src;
+            script.onload = () => {
+              console.log(`✅ ${src.split('/').pop()}`);
+              resolve();
+            };
+            script.onerror = () => {
+              console.warn(`Failed to load: ${src}`);
+              resolve();
+            };
+            document.body.appendChild(script);
+          });
+        }));
+
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        // 8. Wait for global functions to be defined (module scripts are async)
+        let retries = 0;
+        while (retries < 20 && typeof window.reinitGlobalHeader !== 'function') {
+          await new Promise(resolve => setTimeout(resolve, 100));
+          retries++;
+        }
+        console.log(`[Cart] Global functions ready after ${retries * 100}ms`);
+
+        // 9. Re-initialize components (CRITICAL for header/footer to work)
+        if (typeof window.reinitGlobalHeader === 'function') {
+          window.reinitGlobalHeader();
+          console.log('[Cart] ✅ reinitGlobalHeader() called');
+        } else {
+          console.warn('[Cart] ⚠️ window.reinitGlobalHeader not found');
+        }
+        if (typeof window.reinitGlobalSearch === 'function') {
+          window.reinitGlobalSearch();
+          console.log('[Cart] ✅ reinitGlobalSearch() called');
+        }
+        if (typeof initBookingModal === 'function') {
+          initBookingModal();
+          console.log('[Cart] ✅ initBookingModal() called');
+        }
+
+        // 9. Load cart page script (TypeScript compiled)
+        const cartScript = document.createElement('script');
+        cartScript.type = 'module';
+        cartScript.src = 'assets/js/dist/pages/cart.js?v=2025-11-20';
+        cartScript.onload = () => {
+          console.log('[Cart] ✅ cart.js loaded');
+          
+          // CRITICAL: Update DOM translations after content rendered
+          setTimeout(() => {
+            if (window.i18n && typeof window.i18n.updateDOM === 'function') {
+              window.i18n.updateDOM();
+              console.log('[Cart] ✅ i18n.updateDOM() called after cart render');
+            }
+          }, 200);
+          
+          // Hide loading screen after cart script loaded
+          setTimeout(() => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+              loadingScreen.style.opacity = '0';
+              setTimeout(() => loadingScreen.remove(), 300);
+              console.log('[Cart] ✅ Loading screen hidden');
+            }
+          }, 500);
+        };
+        document.body.appendChild(cartScript);
+
+        console.log('✅ Cart page initialized');
+
+      } catch (error) {
+        console.error('Error loading cart page:', error);
+      }
+    })();
+  </script>
+
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

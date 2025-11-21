@@ -1,0 +1,193 @@
+<!-- Related Product Categories Component -->
+<section class="related-categories-section bg-spa-highlight/30 py-20">
+  <div class="related-categories-container max-w-7xl mx-auto px-6">
+    
+    <h2 class="section-title font-playfair text-4xl font-bold text-spa-ink text-center mb-12">
+      <span data-i18n="relatedCategories.title">Danh Mục Khác</span>
+    </h2>
+
+    <div class="categories-grid grid grid-cols-2 md:grid-cols-4 gap-6">
+      
+      <!-- Skincare -->
+      <a href="products-category.html?category=skincare" class="category-card">
+        <div class="category-icon">
+          <span class="material-icons">spa</span>
+        </div>
+        <h3 class="category-name" data-i18n="categories.skincare">Chăm Sóc Da</h3>
+        <p class="category-count">25+ sản phẩm</p>
+      </a>
+
+      <!-- Supplements -->
+      <a href="products-category.html?category=supplements" class="category-card">
+        <div class="category-icon">
+          <span class="material-icons">medication</span>
+        </div>
+        <h3 class="category-name" data-i18n="categories.supplements">Thực Phẩm Chức Năng</h3>
+        <p class="category-count">18+ sản phẩm</p>
+      </a>
+
+      <!-- Cosmetics -->
+      <a href="products-category.html?category=cosmetics" class="category-card">
+        <div class="category-icon">
+          <span class="material-icons">face_retouching_natural</span>
+        </div>
+        <h3 class="category-name" data-i18n="categories.cosmetics">Mỹ Phẩm</h3>
+        <p class="category-count">30+ sản phẩm</p>
+      </a>
+
+      <!-- Haircare -->
+      <a href="products-category.html?category=haircare" class="category-card">
+        <div class="category-icon">
+          <span class="material-icons">face_3</span>
+        </div>
+        <h3 class="category-name" data-i18n="categories.haircare">Chăm Sóc Tóc</h3>
+        <p class="category-count">15+ sản phẩm</p>
+      </a>
+
+    </div>
+
+    <!-- View All Button -->
+    <div class="text-center mt-12">
+      <a href="products.html" class="btn-view-all">
+        <span data-i18n="relatedCategories.viewAll">Xem Tất Cả Sản Phẩm</span>
+        <i class="material-icons">arrow_forward</i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .related-categories-section {
+    margin: 80px 0 0;
+  }
+
+  .section-title {
+    position: relative;
+    padding-bottom: 20px;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #0ABAB5, #BF9850);
+    border-radius: 2px;
+  }
+
+  /* Category Cards */
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 20px;
+    background: white;
+    border: 2px solid rgba(10, 186, 181, 0.1);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .category-card:hover {
+    border-color: #0ABAB5;
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.15);
+  }
+
+  .category-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.1), rgba(191, 152, 80, 0.1));
+    border-radius: 50%;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .category-card:hover .category-icon {
+    background: linear-gradient(135deg, #0ABAB5, #BF9850);
+  }
+
+  .category-icon .material-icons {
+    font-size: 40px;
+    color: #0ABAB5;
+    transition: color 0.3s ease;
+  }
+
+  .category-card:hover .category-icon .material-icons {
+    color: white;
+  }
+
+  .category-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2B2C28;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .category-count {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.6);
+  }
+
+  /* View All Button */
+  .btn-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: white;
+    color: #0ABAB5;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    border: 2px solid #0ABAB5;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-view-all:hover {
+    background: #0ABAB5;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+  }
+
+  .btn-view-all .material-icons {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .btn-view-all:hover .material-icons {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 768px) {
+    .categories-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .category-card {
+      padding: 24px 16px;
+    }
+
+    .category-icon {
+      width: 60px;
+      height: 60px;
+    }
+
+    .category-icon .material-icons {
+      font-size: 32px;
+    }
+  }
+</style>

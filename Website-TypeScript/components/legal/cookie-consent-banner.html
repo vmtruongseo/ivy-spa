@@ -1,0 +1,393 @@
+<!-- Cookie Consent Banner Component -->
+<div id="cookieConsentBanner" class="cookie-consent-banner" style="display: none;">
+  <div class="cookie-consent-content">
+    <div class="cookie-icon">
+      <span class="material-icons">cookie</span>
+    </div>
+    
+    <div class="cookie-text">
+      <h3 data-i18n="cookies.banner.title">Chúng Tôi Sử Dụng Cookies</h3>
+      <p data-i18n="cookies.banner.description">
+        Để cải thiện trải nghiệm của bạn trên website. Chúng tôi sử dụng cookies 
+        để phân tích lưu lượng truy cập và cá nhân hóa nội dung. Bạn có thể chọn 
+        chấp nhận hoặc tùy chỉnh cài đặt.
+      </p>
+    </div>
+    
+    <div class="cookie-actions">
+      <button 
+        class="btn-customize" 
+        onclick="openPrivacyPreferences()"
+        data-i18n="cookies.banner.customize">
+        Tùy Chỉnh
+      </button>
+      <button 
+        class="btn-reject" 
+        onclick="rejectAllCookies()"
+        data-i18n="cookies.banner.rejectAll">
+        Từ Chối Tất Cả
+      </button>
+      <button 
+        class="btn-accept" 
+        onclick="acceptAllCookies()"
+        data-i18n="cookies.banner.acceptAll">
+        Chấp Nhận Tất Cả
+      </button>
+    </div>
+    
+    <div class="cookie-links">
+      <a href="/privacy-policy.html" data-i18n="footer.privacyPolicy">Chính Sách Bảo Mật</a>
+      <span>•</span>
+      <a href="/terms-of-service.html" data-i18n="footer.termsOfService">Điều Khoản Dịch Vụ</a>
+    </div>
+  </div>
+</div>
+
+<style>
+.cookie-consent-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 2px solid var(--primary-color);
+}
+
+.cookie-consent-banner.show {
+  transform: translateY(0);
+}
+
+[data-theme="dark"] .cookie-consent-banner {
+  background: #1a1a1a;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.4);
+  border-top-color: var(--primary-color);
+}
+
+.cookie-consent-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 48px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.cookie-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: rgba(10, 186, 181, 0.1);
+  border-radius: 50%;
+}
+
+.cookie-icon .material-icons {
+  font-size: 32px;
+  color: var(--primary-color);
+}
+
+.cookie-text {
+  flex: 1;
+}
+
+.cookie-text h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin: 0 0 8px 0;
+}
+
+[data-theme="dark"] .cookie-text h3 {
+  color: var(--text-color);
+}
+
+.cookie-text p {
+  font-family: 'Futura', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secondary-text);
+  margin: 0;
+  line-height: 1.6;
+}
+
+[data-theme="dark"] .cookie-text p {
+  color: rgba(232, 230, 227, 0.7);
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cookie-actions button {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-accept {
+  background: var(--primary-color);
+  color: var(--primary-text);
+}
+
+.btn-accept:hover {
+  background: #09a9a5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+}
+
+.btn-reject {
+  background: transparent;
+  color: var(--secondary-text);
+  border: 2px solid rgba(43, 44, 40, 0.2);
+}
+
+[data-theme="dark"] .btn-reject {
+  color: var(--text-color);
+  border-color: rgba(232, 230, 227, 0.2);
+}
+
+.btn-reject:hover {
+  background: rgba(43, 44, 40, 0.05);
+  border-color: rgba(43, 44, 40, 0.3);
+}
+
+[data-theme="dark"] .btn-reject:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(232, 230, 227, 0.3);
+}
+
+.btn-customize {
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-customize:hover {
+  background: rgba(10, 186, 181, 0.1);
+  transform: translateY(-2px);
+}
+
+.cookie-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-family: 'Futura', sans-serif;
+  font-size: 13px;
+}
+
+.cookie-links a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.cookie-links a:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+.cookie-links span {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .cookie-links span {
+  color: rgba(232, 230, 227, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .cookie-consent-content {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 16px;
+  }
+  
+  .cookie-icon {
+    display: none;
+  }
+  
+  .cookie-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  
+  .cookie-actions button {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .cookie-links {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .cookie-text h3 {
+    font-size: 16px;
+  }
+  
+  .cookie-text p {
+    font-size: 13px;
+  }
+  
+  .cookie-actions {
+    flex-direction: column;
+  }
+  
+  .cookie-actions button {
+    width: 100%;
+  }
+  
+  .cookie-links {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .cookie-links span {
+    display: none;
+  }
+}
+
+/* Animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.cookie-consent-banner.show {
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+  
+  // Initialize banner immediately (called when script executes)
+  function initCookieBanner() {
+    console.log('[Cookie Banner] Script executing...');
+    
+    const banner = document.getElementById('cookieConsentBanner');
+    const consent = localStorage.getItem('cookieConsent');
+    
+    console.log('[Cookie Banner] Banner element:', banner ? 'Found' : 'Not found');
+    console.log('[Cookie Banner] Consent in localStorage:', consent);
+    
+    // If no consent preference saved, show banner after 1 second
+    if (!consent) {
+      console.log('[Cookie Banner] No consent found, will show banner in 1s');
+      setTimeout(function() {
+        if (banner) {
+          banner.style.display = 'block';
+          // Trigger reflow for animation
+          banner.offsetHeight;
+          banner.classList.add('show');
+          console.log('[Cookie Banner] ✅ Banner displayed with .show class');
+        } else {
+          console.error('[Cookie Banner] ❌ Banner element still not found after 1s');
+        }
+      }, 1000);
+    } else {
+      console.log('[Cookie Banner] Consent already exists, not showing banner');
+      console.log('[Cookie Banner] Current consent:', JSON.parse(consent));
+    }
+  }
+  
+  // Execute immediately when script loads
+  // No need to wait for DOMContentLoaded since footer loads after DOM is ready
+  console.log('[Cookie Banner] Initializing...');
+  initCookieBanner();
+  
+  // Accept all cookies
+  window.acceptAllCookies = function() {
+    const preferences = {
+      essential: true,
+      analytics: true,
+      marketing: true,
+      functional: true,
+      timestamp: new Date().toISOString()
+    };
+    
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    hideBanner();
+    
+    // Enable tracking scripts (TODO: Next.js phase)
+    console.log('[Cookies] ✅ All cookies accepted');
+  };
+  
+  // Reject all non-essential cookies
+  window.rejectAllCookies = function() {
+    const preferences = {
+      essential: true,
+      analytics: false,
+      marketing: false,
+      functional: false,
+      timestamp: new Date().toISOString()
+    };
+    
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    hideBanner();
+    
+    // Disable tracking scripts (TODO: Next.js phase)
+    console.log('[Cookies] ❌ Non-essential cookies rejected');
+  };
+  
+  // Open privacy preferences modal
+  window.openPrivacyPreferences = function() {
+    hideBanner();
+    // TODO: Open privacy preferences modal
+    // For now, just hide banner and let user customize in modal
+    if (typeof window.openPrivacyPreferencesModal === 'function') {
+      window.openPrivacyPreferencesModal();
+    } else {
+      console.log('[Cookies] Privacy preferences modal not yet implemented');
+      // Fallback: Accept all for now
+      acceptAllCookies();
+    }
+  };
+  
+  // Hide banner with animation
+  function hideBanner() {
+    const banner = document.getElementById('cookieConsentBanner');
+    if (banner) {
+      banner.classList.remove('show');
+      setTimeout(function() {
+        banner.style.display = 'none';
+      }, 400);
+    }
+  }
+  
+  // Get current consent preferences
+  window.getCookieConsent = function() {
+    const consent = localStorage.getItem('cookieConsent');
+    return consent ? JSON.parse(consent) : null;
+  };
+  
+  // Check if specific cookie category is allowed
+  window.isCookieAllowed = function(category) {
+    const consent = window.getCookieConsent();
+    return consent ? consent[category] === true : false;
+  };
+  
+})();
+</script>

@@ -1,0 +1,496 @@
+<!-- Quick View Modal Component -->
+<!-- Usage: Include in pages with service listings (pricing.html, services-search.html, services.html) -->
+<!-- Trigger: <button class="btn-quick-view" data-service-id="{id}">Quick View</button> -->
+
+<!-- Modal Overlay -->
+<div class="modal-overlay" onclick="window.closeQuickView()" aria-label="Close modal"></div>
+
+<!-- Modal Container -->
+<div class="modal-container">
+        <!-- Loading State -->
+        <div class="quick-view-loading" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <p data-i18n="quickView.loading">Đang tải thông tin dịch vụ...</p>
+        </div>
+        
+        <!-- Content Container -->
+        <div class="quick-view-content" style="display: none;">
+            <!-- Header -->
+            <div class="quick-view-header">
+                <div class="service-category" aria-label="Service category"></div>
+                <h2 id="quickViewTitle" class="service-name"></h2>
+                <button class="btn-close" onclick="window.closeQuickView()" aria-label="Close quick view">
+                    <i class="material-icons" aria-hidden="true">close</i>
+                </button>
+            </div>
+            
+            <!-- Body -->
+            <div class="quick-view-body">
+                <!-- Left: Image Gallery -->
+                <div class="quick-view-gallery">
+                    <img class="service-image" src="" alt="" loading="lazy">
+                </div>
+                
+                <!-- Right: Info -->
+                <div class="quick-view-info">
+                    <!-- Price & Duration -->
+                    <div class="quick-info-row">
+                        <div class="info-item">
+                            <i class="material-icons" aria-hidden="true">payments</i>
+                            <span class="label" data-i18n="quickView.price">Giá</span>
+                            <span class="value price"></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="material-icons" aria-hidden="true">schedule</i>
+                            <span class="label" data-i18n="quickView.duration">Thời gian</span>
+                            <span class="value duration"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="service-description"></div>
+                    
+                    <!-- Benefits/Highlights -->
+                    <div class="service-highlights">
+                        <h4 data-i18n="quickView.highlights">Đặc điểm nổi bật</h4>
+                        <ul class="highlights-list" role="list"></ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="quick-view-footer">
+                <a href="" class="btn btn-secondary full-details-link">
+                    <i class="material-icons" aria-hidden="true">info</i>
+                    <span data-i18n="quickView.viewDetails">Xem Chi Tiết Đầy Đủ</span>
+                </a>
+                <button class="btn btn-primary" onclick="window.bookFromQuickView()">
+                    <i class="material-icons" aria-hidden="true">calendar_month</i>
+                    <span data-i18n="quickView.bookNow">Đặt Lịch Ngay</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+<style>
+/* ===================================
+   QUICK VIEW MODAL STYLES
+   =================================== */
+
+/* Modal Base */
+.quick-view-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.quick-view-modal[style*="display: flex"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Overlay */
+.quick-view-modal .modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(43, 44, 40, 0.7);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+}
+
+[data-theme="dark"] .quick-view-modal .modal-overlay {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+/* Container */
+.quick-view-modal .modal-container {
+    position: relative;
+    background: var(--ivy-body-bg, #FFFAFB);
+    border-radius: 16px;
+    max-width: 900px;
+    width: 90%;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: center bottom;
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Loading State */
+.quick-view-loading {
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.quick-view-loading .spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(10, 186, 181, 0.1);
+    border-top-color: var(--ivy-primary, #0ABAB5);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.quick-view-loading p {
+    font-family: var(--font-futura, 'Futura', sans-serif);
+    font-size: 15px;
+    color: var(--ivy-ink, #2B2C28);
+    opacity: 0.7;
+}
+
+[data-theme="dark"] .quick-view-loading p {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Header */
+.quick-view-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+    position: relative;
+}
+
+[data-theme="dark"] .quick-view-header {
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+}
+
+.quick-view-header .service-category {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ivy-primary, #0ABAB5);
+    margin-bottom: 8px;
+}
+
+.quick-view-header .service-name {
+    font-family: var(--font-playfair, 'Playfair', serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0;
+    padding-right: 40px;
+    line-height: 1.3;
+}
+
+[data-theme="dark"] .quick-view-header .service-name {
+    color: rgba(232, 230, 227, 0.95);
+}
+
+.quick-view-header .btn-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(43, 44, 40, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.quick-view-header .btn-close:hover {
+    background: rgba(43, 44, 40, 0.05);
+    border-color: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+[data-theme="dark"] .quick-view-header .btn-close {
+    border-color: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.7);
+}
+
+[data-theme="dark"] .quick-view-header .btn-close:hover {
+    background: rgba(232, 230, 227, 0.1);
+    border-color: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+/* Body */
+.quick-view-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 32px;
+    max-height: calc(85vh - 200px);
+    overflow-y: auto;
+}
+
+/* Custom scrollbar */
+.quick-view-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.quick-view-body::-webkit-scrollbar-track {
+    background: rgba(43, 44, 40, 0.05);
+}
+
+.quick-view-body::-webkit-scrollbar-thumb {
+    background: rgba(10, 186, 181, 0.3);
+    border-radius: 4px;
+}
+
+.quick-view-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(10, 186, 181, 0.5);
+}
+
+/* Gallery */
+.quick-view-gallery {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: rgba(10, 186, 181, 0.05);
+}
+
+.quick-view-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Info Section */
+.quick-info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.info-item {
+    padding: 16px;
+    background: rgba(10, 186, 181, 0.05);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+[data-theme="dark"] .info-item {
+    background: rgba(10, 186, 181, 0.1);
+}
+
+.info-item .material-icons {
+    font-size: 24px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.info-item .label {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+[data-theme="dark"] .info-item .label {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+.info-item .value {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .info-item .value {
+    color: rgba(232, 230, 227, 0.95);
+}
+
+.info-item .value.price {
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+/* Description */
+.service-description {
+    font-family: var(--font-futura, 'Futura', sans-serif);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.8);
+    margin-bottom: 24px;
+}
+
+[data-theme="dark"] .service-description {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Highlights */
+.service-highlights h4 {
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 12px;
+}
+
+[data-theme="dark"] .service-highlights h4 {
+    color: rgba(232, 230, 227, 0.9);
+}
+
+.highlights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.highlights-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: var(--font-futura, 'Futura', sans-serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    line-height: 1.5;
+}
+
+[data-theme="dark"] .highlights-list li {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.highlights-list li::before {
+    content: '✓';
+    color: var(--ivy-primary, #0ABAB5);
+    font-weight: bold;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Footer */
+.quick-view-footer {
+    padding: 20px 32px;
+    border-top: 1px solid rgba(43, 44, 40, 0.1);
+    display: flex;
+    gap: 12px;
+    background: var(--ivy-body-bg, #FFFAFB);
+}
+
+[data-theme="dark"] .quick-view-footer {
+    border-top-color: rgba(232, 230, 227, 0.1);
+}
+
+.quick-view-footer .btn {
+    flex: 1;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .quick-view-modal .modal-container {
+        width: 95%;
+        max-height: 90vh;
+        border-radius: 12px;
+    }
+    
+    .quick-view-body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+        max-height: calc(90vh - 180px);
+    }
+    
+    .quick-view-header {
+        padding: 20px;
+    }
+    
+    .quick-view-header .service-name {
+        font-size: 24px;
+    }
+    
+    .quick-view-gallery {
+        aspect-ratio: 16/9;
+    }
+    
+    .quick-info-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .quick-view-footer {
+        flex-direction: column;
+        padding: 16px 20px;
+    }
+    
+    .quick-view-footer .btn span {
+        display: inline;
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-view-header .service-name {
+        font-size: 20px;
+    }
+    
+    .info-item .value {
+        font-size: 18px;
+    }
+    
+    .service-description {
+        font-size: 14px;
+    }
+}
+
+/* Accessibility: Focus States */
+.quick-view-header .btn-close:focus,
+.quick-view-footer .btn:focus {
+    outline: 2px solid var(--ivy-primary, #0ABAB5);
+    outline-offset: 2px;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .quick-view-modal .modal-container {
+        animation: none;
+    }
+    
+    .quick-view-loading .spinner {
+        animation: none;
+        border-top-color: transparent;
+    }
+}
+</style>

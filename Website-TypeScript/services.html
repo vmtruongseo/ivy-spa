@@ -1,0 +1,450 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dịch vụ làm đẹp chuyên sâu tại IVY Beauty & Spa - Chăm sóc da, điều trị da, body, phun xăm, nối mi, thư giãn với công nghệ Hàn Quốc.">
+    <title>Dịch Vụ | IVY Beauty & Spa</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    <!-- FUTURA Font -->
+    <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+    
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+    <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+    <link rel="stylesheet" href="assets/css/layout-fix.css">
+
+    <!-- Tailwind CSS CDN with IVY Custom Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spa-primary': '#0ABAB5',
+                        'spa-gold': '#BF9850',
+                        'spa-highlight': '#E8F8F8',
+                        'spa-accent': '#088C88',
+                        'spa-ink': '#2B2C28',
+                        'spa-body': '#FFFAFB'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'futura': ['Futura', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Prevent icon selection/highlighting */
+        .material-icons {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Skip to content - hidden until focused */
+        /* Skip-to-content styles now in components/skip-to-content.html */
+        /* Loading screen styles now in components/loading-screen.html */
+        /* Breadcrumb styles now in breadcrumb-renderer.js */
+        /* Container utility now in ivy-utilities.css */
+    </style>
+</head>
+<body class="page-services">
+    <!-- Skip to content (loaded from component) -->
+    <div id="skipToContent"></div>
+
+    <!-- Loading Screen (loaded from component) -->
+    <div id="loadingScreen"></div>
+
+    <!-- Global Header -->
+    <div id="globalHeader"></div>
+
+    <!-- Global Search Panel -->
+    <div id="globalSearchPanel"></div>
+    
+    <!-- Breadcrumb (auto-loaded by Script Manager) -->
+    <div id="breadcrumb"></div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        
+
+        <!-- Best Seller Services Carousel -->
+        <div id="bestSellerCarousel"></div>
+
+        <!-- Services Hero -->
+        <div id="servicesHero"></div>
+
+        <!-- Services Tabs Navigation -->
+        <div id="servicesTabs"></div>
+
+        <!-- Why Choose IVY -->
+        <div id="whyChooseIvy"></div>
+        
+        <!-- Customer Testimonials Slider -->
+        <div id="customerTestimonialsSlider"></div>
+
+        <!-- Service Process -->
+        <div id="serviceProcess"></div>
+    </main>
+
+    <!-- Prefooter CTA (Strategic Booking Placement) -->
+    <div id="prefooterCta"></div>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <!-- Quick Contact Dock -->
+    <div id="quickContactDock"></div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar"></div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal"></div>
+    
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="modal quick-view-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"></div>
+
+    <!-- Component Loader Script -->
+    <script>
+        (async function() {
+            'use strict';
+            
+            // Wait for DOM to be ready
+            if (document.readyState === 'loading') {
+                await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve));
+            }
+            
+            console.log('[Services] DOM ready, loading components...');
+            
+            // Check URL params for service/category to auto-open booking modal
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceId = urlParams.get('service');
+            const categoryId = urlParams.get('category');
+            
+            if (serviceId) {
+                console.log('[Services] URL param detected: service =', serviceId);
+            } else if (categoryId) {
+                console.log('[Services] URL param detected: category =', categoryId);
+            }
+            
+            const components = [
+                // Loading screen (loads first for immediate display)
+                { id: 'loadingScreen', path: 'components/loading-screen.html' },
+                { id: 'skipToContent', path: 'components/skip-to-content.html' },
+                
+                // Global components
+                { id: 'globalHeader', path: 'components/global-header-center.html' },
+                { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+                { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+                
+                // Services page components
+                { id: 'bestSellerCarousel', path: 'components/services/best-seller-carousel.html' },
+                { id: 'servicesHero', path: 'components/services/services-hero.html' },
+                { id: 'servicesTabs', path: 'components/services/services-tabs.html' },
+                { id: 'whyChooseIvy', path: 'components/services/why-choose-ivy.html' },
+                { id: 'customerTestimonialsSlider', path: 'components/shared/customer-testimonials-slider.html' },
+                { id: 'serviceProcess', path: 'components/services/service-process.html' },
+                
+                // Global components (bottom)
+                { id: 'prefooterCta', path: 'components/prefooter-cta.html' },
+                { id: 'footer', path: 'components/footer.html' },
+                { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+                { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
+                { id: 'bookingModal', path: 'components/booking-modal.html' },
+                { id: 'quickViewModal', path: 'components/service-quick-view-modal.html' },
+                { id: 'goToTop', path: 'components/go-to-top.html' }
+            ];
+
+            let loadedCount = 0;
+
+            function loadComponent(component) {
+                return fetch(component.path)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.text();
+                    })
+                    .then(html => {
+                        const container = document.getElementById(component.id);
+                        if (container) {
+                            container.innerHTML = html;
+                            
+                            // Execute scripts in the loaded HTML
+                            const scripts = container.querySelectorAll('script');
+                            scripts.forEach(script => {
+                                const newScript = document.createElement('script');
+                                // Add type="module" for ES6 modules (TypeScript compiled files)
+                                if (script.type) {
+                                    newScript.type = script.type;
+                                } else if (script.src && script.src.includes('/dist/')) {
+                                    newScript.type = 'module';
+                                }
+                                if (script.src) {
+                                    newScript.src = script.src;
+                                } else {
+                                    newScript.textContent = script.textContent;
+                                }
+                                document.body.appendChild(newScript);
+                            });
+                        }
+                        loadedCount++;
+                    })
+                    .catch(error => {
+                        console.error(`Error loading component ${component.id}:`, error);
+                        loadedCount++;
+                    });
+            }
+
+            // Load all components
+            // CRITICAL: Load i18n FIRST before components
+            console.log('[Services] Loading i18n first...');
+            await new Promise((resolve) => {
+                const script = document.createElement('script');
+                script.type = 'module'; script.src = 'assets/js/dist/utils/i18n.js';
+                script.async = false;
+                script.onload = () => {
+                    console.log('[Services] i18n.js loaded');
+                    resolve();
+                };
+                script.onerror = () => {
+                    console.error('[Services] Failed to load i18n.js');
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+            
+            // Wait for i18n to initialize
+            await waitForI18n();
+            console.log('[Services] i18n ready, now loading components...');
+            
+            // Now load components (i18n is ready)
+            await Promise.all(components.map(loadComponent));
+            
+            console.log('[Services] Components loaded');
+            
+            // i18n already waited for above, skip redundant wait
+            // await waitForI18n();
+            
+            // Initialize breadcrumb
+            await initBreadcrumb();
+
+            // Initialize global features
+            initializeGlobalFeatures();
+            
+            // Load external JavaScript files AFTER components (skip duplicates already loaded by components)
+            console.log('[Services] Loading additional scripts...');
+            
+            // Get list of already loaded scripts from components
+            const loadedScripts = new Set(
+                Array.from(document.querySelectorAll('script[src]')).map(s => s.src)
+            );
+            
+            const scripts = [
+                'assets/js/dist/utils/lazy-load.js',
+                'assets/js/dist/pages/global-header.js',
+                // 'assets/js/global-search-panel.js', // Removed - doesn't exist, using global-search.js instead
+                'assets/js/dist/components/global-search.js',
+                'assets/js/dist/utils/global-hotkeys.js?v=2025-11-18',
+                'assets/js/dist/components/booking-modal.js',
+                'assets/js/dist/components/quick-contact-dock.js',
+                'assets/js/dist/components/cart-sidebar.js?v=2025-11-20',
+                'assets/js/dist/components/quick-view-modal.js',
+                'assets/js/dist/pages/pricing-list.js'
+            ];
+            
+            // Filter out already loaded scripts
+            const scriptsToLoad = scripts.filter(src => {
+                const fullUrl = new URL(src, window.location.href).href;
+                const isLoaded = loadedScripts.has(fullUrl);
+                if (isLoaded) {
+                    console.log(`[Services] ⏭️  Skipped (already loaded): ${src}`);
+                }
+                return !isLoaded;
+            });
+            
+            // Load remaining scripts with type="module" for TypeScript files
+            await Promise.all(scriptsToLoad.map(src => {
+                return new Promise((resolve) => {
+                    const script = document.createElement('script');
+                    // Add type="module" for ES6 modules (TypeScript compiled files)
+                    if (src.includes('/dist/')) {
+                        script.type = 'module';
+                    }
+                    script.src = src;
+                    script.async = false;
+                    script.onload = () => {
+                        console.log(`[Services] ✅ Loaded: ${src}`);
+                        resolve();
+                    };
+                    script.onerror = () => {
+                        console.error(`[Services] ❌ Failed to load: ${src}`);
+                        resolve();
+                    };
+                    document.body.appendChild(script);
+                });
+            }));
+            
+            console.log('[Services] ✅ All additional scripts loaded');
+            
+            // Load service-matrix.js for categories tab
+            console.log('[Services] Loading service-matrix.js...');
+            await new Promise((resolve) => {
+                const script = document.createElement('script');
+                script.type = 'module'; script.src = 'assets/js/dist/pages/service-matrix.js';
+                script.async = false;
+                script.onload = () => {
+                    console.log('[Services] ✅ service-matrix.js loaded');
+                    resolve();
+                };
+                script.onerror = () => {
+                    console.error('[Services] ❌ Failed to load service-matrix.js');
+                    resolve();
+                };
+                document.body.appendChild(script);
+            });
+            
+            // Small delay to ensure scripts are ready
+            await new Promise(resolve => setTimeout(resolve, 100));
+            
+            // Re-initialize components after scripts loaded
+            if (typeof initBookingModal === 'function') {
+                initBookingModal();
+                console.log('[Services] ✅ Booking modal re-initialized');
+            } else {
+                console.error('[Services] ❌ initBookingModal not available');
+            }
+            
+            if (typeof initIvySearch === 'function') {
+                initIvySearch();
+                console.log('[Services] ✅ Search re-initialized');
+            }
+            
+            // Hide loading screen after all components loaded
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 300);
+            }
+            
+            // Auto-open booking modal if service/category in URL
+            if (serviceId || categoryId) {
+                setTimeout(() => {
+                    if (serviceId && window.openBookingModalWithService) {
+                        console.log('[Services] Auto-opening booking modal with service:', serviceId);
+                        window.openBookingModalWithService(serviceId);
+                    } else if (categoryId && window.openBookingModalWithCategory) {
+                        console.log('[Services] Auto-opening booking modal with category:', categoryId);
+                        window.openBookingModalWithCategory(categoryId);
+                    } else if (window.openBookingModal) {
+                        console.log('[Services] Auto-opening booking modal (fallback)');
+                        window.openBookingModal();
+                    }
+                }, 1000); // Wait for booking modal to fully initialize
+            }
+            
+            console.log('[Services] All initialization complete');
+        })();
+        
+        // Wait for i18n to be ready
+        async function waitForI18n() {
+            const maxWait = 3000; // 3 seconds max
+            const startTime = Date.now();
+            
+            while (!window.i18n || !window.i18n.isReady || !window.i18n.isReady()) {
+                if (Date.now() - startTime > maxWait) {
+                    console.warn('[Services] i18n not ready after 3s, proceeding anyway');
+                    break;
+                }
+                await new Promise(resolve => setTimeout(resolve, 50));
+            }
+            
+            if (window.i18n && window.i18n.isReady && window.i18n.isReady()) {
+                console.log('[Services] i18n is ready');
+            }
+        }
+        
+        // Initialize global features after components loaded
+        function initializeGlobalFeatures() {
+            console.log('[Services] Initializing global features...');
+            
+            // Update i18n translations
+            if (window.i18n && typeof window.i18n.updateDOM === 'function') {
+                window.i18n.updateDOM();
+                console.log('[Services] i18n updated');
+            }
+            
+            // Re-init global header features (language switcher, dark mode)
+            if (typeof window.reinitGlobalHeader === 'function') {
+                window.reinitGlobalHeader();
+                console.log('[Services] Global header reinitialized');
+            }
+            
+            // Re-initialize global search (CRITICAL: must be called after globalSearchPanel component loaded)
+            if (typeof window.reinitGlobalSearch === 'function') {
+                console.log('[Services] Reinitializing global search...');
+                const searchInitialized = window.reinitGlobalSearch();
+                if (searchInitialized) {
+                    console.log('[Services] ✅ Global search initialized');
+                } else {
+                    console.error('[Services] ❌ Global search failed to initialize');
+                }
+            }
+        }
+        
+    // Initialize breadcrumb after component loaded
+    async function initBreadcrumb() {
+      try {
+        const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
+        const breadcrumb = new BreadcrumbRenderer({
+          containerId: 'breadcrumb',
+          items: [
+            { label: 'nav.home', href: 'home.html', icon: 'home' },
+            { label: { vi: 'Dịch Vụ', en: 'Services' } }
+          ]
+        });
+        breadcrumb.render();
+        
+        // Re-render when i18n ready or language changes
+        window.addEventListener('i18nReady', () => breadcrumb.render());
+        window.addEventListener('languagechange', () => breadcrumb.render());
+      } catch (error) {
+        console.error('Error initializing breadcrumb:', error);
+      }
+    }
+    </script>
+
+    <!-- Load External Scripts (excluding i18n which is loaded inline) -->
+    <script>
+        (function() {
+            'use strict';
+            
+        })();
+    </script>
+
+    <!-- Theme Toggle -->
+    <script>
+        // Initialize theme from localStorage
+        const currentTheme = localStorage.getItem('ivy-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+    </script>
+    <div id="goToTop"></div>
+</body>
+</html>

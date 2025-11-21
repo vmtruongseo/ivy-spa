@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="100" fill="#FFFAFB"/>
+  
+  <!-- Decorative border -->
+  <rect x="40" y="40" width="220" height="20" 
+        fill="none" stroke="#0ABAB5" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Inner accent line -->
+  <rect x="50" y="50" width="200" height="0" 
+        fill="none" stroke="#0ABAB5" stroke-width="1" opacity="0.2"/>
+  
+  <!-- Center icon -->
+  <g transform="translate(150, -10)">
+    <rect x="-30" y="-30" width="60" height="60" rx="8" fill="none" stroke="#0ABAB5" stroke-width="2" opacity="0.4"/>
+           <text x="0" y="10" font-family="Playfair, serif" font-size="24" font-weight="700" fill="#0ABAB5" text-anchor="middle" opacity="0.5">IVY</text>
+  </g>
+  
+  <!-- Title text -->
+  <text x="150" y="70" 
+        font-family="'Playfair', Georgia, serif" 
+        font-size="24" 
+        font-weight="700"
+        fill="#2B2C28" 
+        text-anchor="middle"
+        letter-spacing="2"></text>
+  
+  <!-- Subtitle text -->
+  <text x="150" y="95" 
+        font-family="'Futura', 'Montserrat', sans-serif" 
+        font-size="12" 
+        font-weight="300"
+        fill="#2B2C28" 
+        text-anchor="middle"
+        opacity="0.6"
+        letter-spacing="3"></text>
+  
+  <!-- Bottom accent -->
+  <line x1="90" y1="115" 
+        x2="210" y2="115" 
+        stroke="#0ABAB5" stroke-width="1" opacity="0.4"/>
+</svg>

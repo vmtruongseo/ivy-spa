@@ -1,0 +1,452 @@
+﻿<!-- Quick Contact Dock - Consolidated Multi-Action Button -->
+<div id="quick-contact-dock" class="contact-dock">
+    <!-- Main Contact Button (opens menu) -->
+    <button type="button" id="quick-contact-toggle" class="dock-item dock-main" data-tooltip="Liên hệ">
+        <span class="material-icons dock-icon-main">headset_mic</span>
+        <span class="material-icons dock-icon-close">close</span>
+    </button>
+    
+    <!-- Contact Options Menu (hidden by default) -->
+    <div id="quick-contact-menu" class="contact-menu">
+        <!-- Hotline -->
+        <a href="tel:0909123456" class="contact-menu-item" data-label="Hotline">
+            <div class="contact-menu-icon dock-hotline">
+                <span class="material-icons">phone</span>
+            </div>
+            <span class="contact-menu-label">0909 123 456</span>
+        </a>
+        
+        <!-- Zalo -->
+        <a href="https://zalo.me/0909123456" target="_blank" rel="noopener" class="contact-menu-item" data-label="Zalo">
+            <div class="contact-menu-icon dock-zalo">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.803 1.352 5.298 3.446 7.042l-.614 2.464c-.046.184.064.37.248.417.053.013.108.013.161 0l3.288-.987c1.444.539 2.982.821 4.471.821 5.523 0 10-4.145 10-9.243S17.523 2 12 2zm.964 13.5l-2.143-2.571-4.179 2.571 4.607-6 2.143 2.571 4.179-2.571-4.607 6z"/>
+                </svg>
+            </div>
+            <span class="contact-menu-label">Chat Zalo</span>
+        </a>
+        
+        <!-- Messenger -->
+        <a href="https://m.me/ivybeautyspa" target="_blank" rel="noopener" class="contact-menu-item" data-label="Messenger">
+            <div class="contact-menu-icon dock-messenger">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.874 1.456 5.44 3.727 7.09V22l3.57-1.96c.953.27 1.963.416 3.003.416 5.523 0 10-4.145 10-9.243S17.523 2 12 2zm.994 12.39l-2.556-2.723-4.988 2.723 5.483-5.817 2.618 2.723 4.925-2.723-5.482 5.817z"/>
+                </svg>
+            </div>
+            <span class="contact-menu-label">Messenger</span>
+        </a>
+        
+        <!-- WhatsApp -->
+        <a href="https://wa.me/84909123456" target="_blank" rel="noopener" class="contact-menu-item" data-label="WhatsApp">
+            <div class="contact-menu-icon dock-whatsapp">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+            </div>
+            <span class="contact-menu-label">WhatsApp</span>
+        </a>
+    </div>
+    
+    <!-- Separate Booking Button (Primary CTA) -->
+    <button type="button" class="dock-item dock-booking" data-booking-modal-open data-tooltip="Đặt lịch ngay">
+        <span class="material-icons">event_available</span>
+    </button>
+</div>
+
+<style>
+/* ===================================
+   CONSOLIDATED QUICK CONTACT DOCK
+   =================================== */
+
+.contact-dock {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+/* Main Toggle Button */
+.dock-main {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--spa-primary, #0ABAB5) 0%, var(--spa-accent, #088C88) 100%);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.dock-main:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(10, 186, 181, 0.4);
+}
+
+.dock-main:active {
+    transform: scale(1.05);
+}
+
+.dock-main .material-icons {
+    font-size: 28px;
+    color: white;
+    position: absolute;
+    transition: all 0.3s ease;
+}
+
+.dock-main .dock-icon-main {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.dock-main .dock-icon-close {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+.dock-main.active .dock-icon-main {
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+
+.dock-main.active .dock-icon-close {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+/* Contact Menu (expandable) */
+.contact-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.contact-menu.open {
+    max-height: 400px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.contact-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    transform-origin: right center;
+    animation: slideInFromRight 0.3s ease-out backwards;
+}
+
+.contact-menu-item:nth-child(1) { animation-delay: 0.05s; }
+.contact-menu-item:nth-child(2) { animation-delay: 0.1s; }
+.contact-menu-item:nth-child(3) { animation-delay: 0.15s; }
+.contact-menu-item:nth-child(4) { animation-delay: 0.2s; }
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.contact-menu-item:hover {
+    transform: translateX(-8px) scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.contact-menu-item:active {
+    transform: translateX(-6px) scale(1.02);
+}
+
+.contact-menu-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-menu-icon .material-icons,
+.contact-menu-icon svg {
+    color: white;
+    font-size: 20px;
+}
+
+.contact-menu-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--spa-ink, #2B2C28);
+    white-space: nowrap;
+}
+
+/* Icon Colors */
+.dock-hotline {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+}
+
+.dock-zalo {
+    background: linear-gradient(135deg, #0068FF 0%, #0052CC 100%);
+}
+
+.dock-messenger {
+    background: linear-gradient(135deg, #00B2FF 0%, #006AFF 100%);
+}
+
+.dock-whatsapp {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+}
+
+/* Booking Button */
+.dock-booking {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--spa-gold, #BF9850) 0%, #A67C37 100%);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(191, 152, 80, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.dock-booking::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.dock-booking:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.dock-booking:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(191, 152, 80, 0.4);
+}
+
+.dock-booking:active {
+    transform: scale(1.05);
+}
+
+.dock-booking .material-icons {
+    font-size: 28px;
+    color: white;
+    position: relative;
+    z-index: 1;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ==================== DARK MODE ==================== */
+[data-theme="dark"] .contact-dock {
+    background: rgba(26, 29, 29, 0.8);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+[data-theme="dark"] .dock-toggle {
+    background: rgba(26, 29, 29, 0.9);
+    border-color: rgba(232, 230, 227, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .dock-toggle:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 16px rgba(10, 186, 181, 0.3);
+}
+
+[data-theme="dark"] .dock-menu {
+    background: rgba(26, 29, 29, 0.95);
+    border-color: rgba(232, 230, 227, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .dock-item {
+    background: rgba(26, 29, 29, 0.7);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+[data-theme="dark"] .dock-item:hover {
+    background: rgba(10, 186, 181, 0.15);
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .dock-label {
+    color: var(--text-primary-dark, #e8e6e3);
+}
+
+[data-theme="dark"] .dock-booking {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 90%, black), color-mix(in srgb, var(--primary-color) 75%, black));
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.3);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .contact-dock {
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        gap: 12px;
+    }
+    
+    .dock-main,
+    .dock-booking {
+        width: 52px;
+        height: 52px;
+    }
+    
+    .dock-main .material-icons,
+    .dock-booking .material-icons {
+        font-size: 24px;
+    }
+    
+    .contact-menu-item {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+    
+    .contact-menu-icon {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .contact-menu-label {
+        font-size: 14px;
+    }
+}
+
+/* Tooltip */
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 68px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(43, 44, 40, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    [data-tooltip]::after {
+        display: none;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Wait for DOM
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+    
+    function init() {
+        const toggleBtn = document.getElementById('quick-contact-toggle');
+        const menu = document.getElementById('quick-contact-menu');
+        
+        if (!toggleBtn || !menu) return;
+        
+        // Toggle menu
+        toggleBtn.addEventListener('click', () => {
+            const isOpen = menu.classList.contains('open');
+            
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+        
+        function openMenu() {
+            menu.classList.add('open');
+            toggleBtn.classList.add('active');
+        }
+        
+        function closeMenu() {
+            menu.classList.remove('open');
+            toggleBtn.classList.remove('active');
+        }
+        
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+            const dock = document.getElementById('quick-contact-dock');
+            if (dock && !dock.contains(e.target)) {
+                closeMenu();
+            }
+        });
+        
+        // Close on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMenu();
+            }
+        });
+        
+        // Track contact method clicks
+        const menuItems = menu.querySelectorAll('.contact-menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const label = item.getAttribute('data-label');
+                console.log('Contact method clicked:', label);
+                // Add analytics tracking here if needed
+                closeMenu();
+            });
+        });
+    }
+})();
+</script>

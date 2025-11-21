@@ -1,0 +1,643 @@
+﻿<style>
+    .best-seller-section {
+        background: linear-gradient(180deg, #FFFAFB 0%, #F8FFFE 100%);
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .best-seller-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(10, 186, 181, 0.2) 50%, transparent 100%);
+    }
+    
+    .best-seller-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+    
+    .best-seller-header {
+        text-align: center;
+        margin-bottom: 48px;
+    }
+    
+    .best-seller-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 20px;
+        background: linear-gradient(135deg, rgba(10, 186, 181, 0.1) 0%, rgba(191, 152, 80, 0.1) 100%);
+        border: 1px solid rgba(10, 186, 181, 0.3);
+        border-radius: 24px;
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-primary, #0ABAB5);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+    
+    .best-seller-badge .material-icons {
+        font-size: 18px;
+        color: var(--color-gold, #BF9850);
+    }
+    
+    .best-seller-section h2 {
+        font-family: var(--font-playfair, 'Playfair', serif);
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--color-ink, #2B2C28);
+        margin: 0 0 16px;
+        line-height: 1.2;
+    }
+    
+    .best-seller-subtitle {
+        font-family: var(--font-futura, 'Futura', sans-serif);
+        font-size: 18px;
+        font-weight: 400;
+        color: rgba(43, 44, 40, 0.7);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .carousel-wrapper {
+        position: relative;
+        margin: 0 -24px;
+        padding: 0 24px;
+    }
+    
+    .carousel-container {
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .carousel-track {
+        display: flex;
+        gap: 24px;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 8px 0;
+    }
+    
+    .carousel-slide {
+        flex: 0 0 calc(33.333% - 16px);
+        min-width: calc(33.333% - 16px);
+    }
+    
+    .best-seller-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(10, 186, 181, 0.08);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .best-seller-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--color-primary, #0ABAB5) 0%, var(--color-gold, #BF9850) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 11;
+    }
+    
+    .best-seller-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 32px rgba(10, 186, 181, 0.16);
+    }
+    
+    .best-seller-card:hover::before {
+        opacity: 1;
+    }
+    
+    .card-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 420px;
+        flex-shrink: 0;
+        overflow: hidden;
+        background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+    }
+    
+    /* Tap indicator for mobile - bottom right corner */
+    @media (max-width: 768px) {
+        .card-image-wrapper::after {
+            content: 'touch_app';
+            font-family: 'Material Icons';
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            font-size: 20px;
+            color: white;
+            background: rgba(10, 186, 181, 0.9);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.8;
+            z-index: 5;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .best-seller-card.show-description .card-image-wrapper::after {
+            opacity: 0;
+        }
+    }
+    
+    .card-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s ease;
+    }
+    
+    /* Subtle zoom and blur on hover/show */
+    .best-seller-card:hover .card-image-wrapper img,
+    .best-seller-card.show-description .card-image-wrapper img {
+        transform: scale(1.08);
+        filter: blur(4px) brightness(0.85);
+    }
+    
+    .best-seller-ribbon {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: linear-gradient(135deg, var(--color-gold, #BF9850) 0%, #D4A96A 100%);
+        color: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 12px rgba(191, 152, 80, 0.4);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        z-index: 12;
+    }
+    
+    .best-seller-ribbon .material-icons {
+        font-size: 14px;
+    }
+    
+    /* Single content card - positioned at bottom, expands upward on hover */
+    .card-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 250, 251, 0.75);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        padding: 18px 24px 20px;
+        box-shadow: 
+            0 -4px 24px rgba(10, 186, 181, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        z-index: 10;
+        
+        /* Default: only show category + title (about 90px with spacing) */
+        height: 90px;
+        overflow: hidden;
+        transition: height 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    background 0.5s ease,
+                    box-shadow 0.5s ease;
+    }
+    
+    /* On hover/tap: expand upward from bottom to fill entire card */
+    .best-seller-card:hover .card-content,
+    .best-seller-card.show-description .card-content {
+        height: 100%;
+        background: rgba(255, 250, 251, 0.92);
+        box-shadow: 
+            0 -8px 32px rgba(10, 186, 181, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        padding-top: 60px; /* Push content down to keep title in safe viewing area */
+    }
+    
+    /* Remove gradient fade - not needed when filling entire card */
+    
+    .card-description {
+        font-family: var(--font-futura, 'Futura', sans-serif);
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.7;
+        color: var(--color-ink, #2B2C28);
+        margin: 0 0 16px;
+        padding-top: 4px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .card-category {
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-primary, #0ABAB5);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .card-category .material-icons {
+        font-size: 16px;
+    }
+    
+    .card-title {
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--color-ink, #2B2C28);
+        margin: 0 0 20px 0;
+        padding-bottom: 4px;
+        line-height: 1.4;
+    }
+    
+    .card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px 0;
+        border-top: 1px solid rgba(10, 186, 181, 0.15);
+        border-bottom: 1px solid rgba(10, 186, 181, 0.15);
+        margin-bottom: 20px;
+    }
+    
+    .card-duration {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(43, 44, 40, 0.8);
+    }
+    
+    .card-duration .material-icons {
+        font-size: 18px;
+        color: var(--color-primary, #0ABAB5);
+    }
+    
+    .card-price {
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--color-primary, #0ABAB5);
+    }
+    
+    .card-footer {
+        display: flex;
+        gap: 12px;
+    }
+    
+    /* Button Styles */
+    .card-footer .btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 12px 20px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    
+    .card-footer .btn .material-icons {
+        font-size: 18px;
+    }
+    
+    /* Secondary Button (View Details) */
+    .card-footer .btn-secondary {
+        background: white;
+        color: var(--color-primary, #0ABAB5);
+        border: 2px solid var(--color-primary, #0ABAB5);
+    }
+    
+    .card-footer .btn-secondary:hover {
+        background: var(--color-primary, #0ABAB5);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+    }
+    
+    /* Primary Button (Book Now) */
+    .card-footer .btn-primary {
+        background: var(--color-primary, #0ABAB5);
+        color: white;
+        border: 2px solid var(--color-primary, #0ABAB5);
+    }
+    
+    .card-footer .btn-primary:hover {
+        background: #099590;
+        border-color: #099590;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(10, 186, 181, 0.4);
+    }
+    
+    .card-footer .btn-primary .material-icons,
+    .card-footer .btn-secondary .material-icons {
+        transition: transform 0.3s ease;
+    }
+    
+    .card-footer .btn:hover .material-icons {
+        transform: scale(1.1);
+    }
+    
+    /* Carousel Controls */
+    .carousel-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin-top: 40px;
+    }
+    
+    .carousel-nav-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 2px solid var(--color-primary, #0ABAB5);
+        background: white;
+        color: var(--color-primary, #0ABAB5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(10, 186, 181, 0.1);
+    }
+    
+    .carousel-nav-btn:hover:not(:disabled) {
+        background: var(--color-primary, #0ABAB5);
+        color: white;
+        transform: scale(1.1);
+        box-shadow: 0 4px 16px rgba(10, 186, 181, 0.3);
+    }
+    
+    .carousel-nav-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        border-color: rgba(43, 44, 40, 0.2);
+        color: rgba(43, 44, 40, 0.3);
+    }
+    
+    .carousel-dots {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .carousel-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(10, 186, 181, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .carousel-dot.active {
+        background: var(--color-primary, #0ABAB5);
+        width: 32px;
+        border-radius: 5px;
+    }
+    
+    /* Dark Mode */
+    [data-theme="dark"] .best-seller-section {
+        background: linear-gradient(180deg, #1a1d1d 0%, rgba(26, 29, 29, 0.95) 100%);
+    }
+    
+    [data-theme="dark"] .best-seller-section h2 {
+        color: var(--text-primary-dark, #e8e6e3);
+    }
+    
+    [data-theme="dark"] .best-seller-subtitle {
+        color: rgba(232, 230, 227, 0.7);
+    }
+    
+    [data-theme="dark"] .carousel-slide {
+        background: rgba(26, 29, 29, 0.5);
+        border-color: rgba(232, 230, 227, 0.1);
+    }
+    
+    [data-theme="dark"] .carousel-slide:hover {
+        border-color: var(--color-primary, #0ABAB5);
+        background: rgba(26, 29, 29, 0.7);
+    }
+    
+    [data-theme="dark"] .service-badge {
+        background: rgba(191, 152, 80, 0.2);
+        color: var(--color-gold, #BF9850);
+    }
+    
+    [data-theme="dark"] .service-content h3 {
+        color: var(--text-primary-dark, #e8e6e3);
+    }
+    
+    [data-theme="dark"] .service-description {
+        color: rgba(232, 230, 227, 0.7);
+    }
+    
+    [data-theme="dark"] .service-meta {
+        border-color: rgba(232, 230, 227, 0.1);
+    }
+    
+    [data-theme="dark"] .meta-item {
+        color: rgba(232, 230, 227, 0.6);
+    }
+    
+    [data-theme="dark"] .carousel-dot {
+        background: rgba(232, 230, 227, 0.2);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .carousel-slide {
+            flex: 0 0 calc(50% - 12px);
+            min-width: calc(50% - 12px);
+        }
+        
+        .best-seller-section h2 {
+            font-size: 36px;
+        }
+        
+        .card-image-wrapper {
+            height: 380px;
+        }
+        
+        .card-content {
+            padding: 16px 20px 18px;
+            height: 85px;
+        }
+        
+        .best-seller-card:hover .card-content,
+        .best-seller-card.show-description .card-content {
+            height: 100%;
+            padding-top: 40px; /* Push content down to keep title in safe viewing area */
+
+        }
+        
+        .card-title {
+            margin-bottom: 18px;
+        }
+        
+        .card-price {
+            font-size: 24px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .best-seller-section {
+            padding: 60px 0;
+        }
+        
+        .best-seller-section h2 {
+            font-size: 32px;
+        }
+        
+        .carousel-slide {
+            flex: 0 0 calc(100% - 48px);
+            min-width: calc(100% - 48px);
+        }
+        
+        .card-image-wrapper {
+            height: 340px;
+        }
+        
+        .card-content {
+            padding: 14px 18px 16px;
+            height: 80px;
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+        }
+        
+        .best-seller-card:hover .card-content,
+        .best-seller-card.show-description .card-content {
+            height: 100%;
+            background: rgba(255, 250, 251, 0.95);
+            padding-top: 24px; /* Push content down to keep title in safe viewing area */
+
+        }
+        
+        .card-category {
+            margin-bottom: 8px;
+        }
+        
+        .card-description {
+            font-size: 14px;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            margin-bottom: 14px;
+        }
+        
+        .card-title {
+            margin-bottom: 16px;
+        }
+        
+        .card-title {
+            font-size: 16px;
+        }
+        
+        .card-meta {
+            padding: 12px 0;
+            margin-bottom: 16px;
+        }
+        
+        .card-duration {
+            font-size: 14px;
+        }
+        
+        .card-price {
+            font-size: 22px;
+        }
+        
+        .card-footer {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .card-footer .btn {
+            width: 100%;
+            padding: 10px 16px;
+            font-size: 13px;
+        }
+        
+        .card-footer .btn .material-icons {
+            font-size: 16px;
+        }
+        
+        /* Enable touch-friendly description toggle on mobile */
+        .best-seller-card {
+            cursor: pointer;
+        }
+    }
+</style>
+
+<section class="best-seller-section">
+    <div class="best-seller-container">
+        <div class="best-seller-header">
+            <div class="best-seller-badge">
+                <span class="material-icons">star</span>
+                <span data-i18n-key="bestSeller.badge">Dịch Vụ Nổi Bật</span>
+            </div>
+            <h2 data-i18n-key="bestSeller.title">Best Seller Services</h2>
+            <p class="best-seller-subtitle" data-i18n-key="bestSeller.subtitle">
+                Những dịch vụ được yêu thích nhất tại IVY Beauty & Spa
+            </p>
+        </div>
+        
+        <div class="carousel-wrapper">
+            <div class="carousel-container">
+                <div class="carousel-track" id="bestSellerCarouselTrack">
+                    <!-- Services will be loaded dynamically -->
+                </div>
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-nav-btn" id="carouselPrevBtn" onclick="navigateCarousel(-1)">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+                
+                <div class="carousel-dots" id="carouselDots">
+                    <!-- Dots will be generated dynamically -->
+                </div>
+                
+                <button class="carousel-nav-btn" id="carouselNextBtn" onclick="navigateCarousel(1)">
+                    <span class="material-icons">chevron_right</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="module" src="../assets/js/dist/components/best-seller-carousel.js"></script>

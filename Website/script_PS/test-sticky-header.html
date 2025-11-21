@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sticky Center Header - IVY SPA</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400..900;1,400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Theme Variables -->
+    <link rel="stylesheet" href="/assets/css/ivy-theme-variables.css">
+    
+    <style>
+        /* Futura Font */
+        @font-face {
+            font-family: 'Futura';
+            src: url('/assets/fonts/futura/FuturaPTLight.otf') format('opentype');
+            font-weight: 300;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Futura';
+            src: url('/assets/fonts/futura/FuturaPTBook.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        body {
+            font-family: 'Futura', sans-serif;
+            background: var(--ivy-body-bg);
+            color: var(--ivy-text-primary);
+        }
+        
+        /* Test Content */
+        .test-section {
+            min-height: 100vh;
+            padding: 120px 2rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+        }
+        
+        .test-section:nth-child(even) {
+            background: rgba(10, 186, 181, 0.02);
+        }
+        
+        .test-content {
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .test-content h2 {
+            font-family: 'Playfair', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--ivy-text-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .test-content p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--ivy-text-secondary);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Center Header Component -->
+    <div data-component="global-header-center"></div>
+    
+    <!-- Test Content -->
+    <section class="test-section">
+        <div class="test-content">
+            <h2>Section 1: Header Test</h2>
+            <p>Scroll down to see the header hide. Scroll up to see it appear again.</p>
+            <p>Header is sticky with minimal height (60px) for better content visibility.</p>
+            <p>Try hovering over menu items to see the megamenu.</p>
+            <p>Test dark mode toggle and language switcher.</p>
+        </div>
+    </section>
+    
+    <section class="test-section">
+        <div class="test-content">
+            <h2>Section 2: Scroll Behavior</h2>
+            <p>When you scroll down past 100px, the header slides up and hides.</p>
+            <p>When you scroll up at any position, the header slides down and shows.</p>
+            <p>At the very top (< 10px), the header is always visible.</p>
+            <p>This provides a clean reading experience while keeping navigation accessible.</p>
+        </div>
+    </section>
+    
+    <section class="test-section">
+        <div class="test-content">
+            <h2>Section 3: Dark Mode</h2>
+            <p>Click the dark mode toggle button (sun/moon icon) in the header.</p>
+            <p>The entire page should switch to dark theme.</p>
+            <p>Header background changes to dark with proper contrast.</p>
+            <p>All text and icons adapt to dark mode colors.</p>
+        </div>
+    </section>
+    
+    <section class="test-section">
+        <div class="test-content">
+            <h2>Section 4: Search Panel</h2>
+            <p>Click the search icon in the header.</p>
+            <p>A fullscreen search panel should appear.</p>
+            <p>You can search for services, blog posts, and more.</p>
+            <p>Try typing "massage" or "facial" to see results.</p>
+        </div>
+    </section>
+    
+    <section class="test-section">
+        <div class="test-content">
+            <h2>Section 5: Navigation</h2>
+            <p>The header contains center-aligned navigation with megamenus.</p>
+            <p>Hover over "Dịch vụ" or "Giới thiệu" to see dropdown menus.</p>
+            <p>Active page indicator shows with Tiffany Blue underline.</p>
+            <p>Smooth transitions for all hover effects.</p>
+        </div>
+    </section>
+    
+    <section class="test-section">
+        <div class="test-content">
+            <h2>Section 6: Booking Button</h2>
+            <p>Click "Đặt Lịch" button in the header to open booking modal.</p>
+            <p>Button matches the visual style of other controls.</p>
+            <p>Tiffany Blue background with dark text for proper contrast.</p>
+            <p>Smooth hover effects with lift animation.</p>
+        </div>
+    </section>
+    
+    <section class="test-section">
+        <div class="test-content">
+            <h2>Section 7: Keep Scrolling</h2>
+            <p>Continue scrolling to test the hide/show behavior.</p>
+            <p>The header should disappear when scrolling down.</p>
+            <p>And reappear immediately when scrolling up.</p>
+            <p>This is the same UX pattern used by Medium and modern news sites.</p>
+        </div>
+    </section>
+    
+    <section class="test-section">
+        <div class="test-content">
+            <h2>Section 8: Final Test</h2>
+            <p>Scroll back to top to see header always visible at top.</p>
+            <p>Try rapid scroll changes - header should respond smoothly.</p>
+            <p>All interactions should feel natural and polished.</p>
+            <p>Ready to apply to all content pages!</p>
+        </div>
+    </section>
+
+    <!-- Component Loader & Scripts -->
+    <script src="/assets/js/components-loader.js"></script>
+    <script src="/assets/js/global-header.js"></script>
+    <script src="/assets/js/global-search-panel.js"></script>
+    <script src="/assets/js/global-search.js"></script>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/booking-modal.js"></script>
+    
+    <!-- Search Panel Component -->
+    <div data-component="global-search-panel"></div>
+    
+    <!-- Booking Modal Component -->
+    <div data-component="booking-modal"></div>
+    
+    <!-- Mobile Navigation Component -->
+    <div data-component="mobile-nav"></div>
+    
+    <script>
+        // Test scroll position logger
+        let lastLogTime = 0;
+        window.addEventListener('scroll', () => {
+            const now = Date.now();
+            if (now - lastLogTime > 1000) { // Log every second
+                console.log('Scroll position:', window.scrollY);
+                lastLogTime = now;
+            }
+        });
+    </script>
+</body>
+</html>

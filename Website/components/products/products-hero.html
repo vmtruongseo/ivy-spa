@@ -1,0 +1,133 @@
+<!-- Products Hero Section -->
+<section class="products-hero">
+  <div class="products-hero-container">
+    <div class="products-hero-content">
+      <h1 class="font-playfair">Sản Phẩm Làm Đẹp Cao Cấp</h1>
+      <p class="products-hero-subtitle">
+        Mỹ phẩm, dược mỹ phẩm và thực phẩm chức năng chính hãng từ các thương hiệu hàng đầu thế giới
+      </p>
+      <div class="products-hero-features">
+        <div class="feature-item">
+          <i class="material-icons">verified</i>
+          <span>100% Chính Hãng</span>
+        </div>
+        <div class="feature-item">
+          <i class="material-icons">local_shipping</i>
+          <span>Miễn Phí Vận Chuyển</span>
+        </div>
+        <div class="feature-item">
+          <i class="material-icons">card_giftcard</i>
+          <span>Tích Điểm Đổi Quà</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .products-hero {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.03) 0%, rgba(191, 152, 80, 0.03) 100%);
+    padding: 80px 24px 60px;
+    margin-bottom: 48px;
+  }
+
+  .products-hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .products-hero-content {
+    text-align: center;
+  }
+
+  .products-hero h1 {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .products-hero-subtitle {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 48px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .products-hero-features {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .feature-item .material-icons {
+    font-size: 28px;
+    color: var(--primary-color);
+  }
+
+  @media (max-width: 768px) {
+    .products-hero {
+      padding: 60px 20px 40px;
+    }
+
+    .products-hero h1 {
+      font-size: 40px;
+    }
+
+    .products-hero-subtitle {
+      font-size: 18px;
+      margin-bottom: 32px;
+    }
+
+    .products-hero-features {
+      gap: 24px;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .products-hero h1 {
+      font-size: 32px;
+    }
+
+    .products-hero-subtitle {
+      font-size: 16px;
+    }
+
+    .feature-item {
+      font-size: 14px;
+    }
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .products-hero {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+  }
+
+  [data-theme="dark"] .products-hero h1 {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .products-hero-subtitle {
+    color: var(--text-secondary-dark, rgba(232, 230, 227, 0.7));
+  }
+
+  [data-theme="dark"] .feature-item {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+</style>

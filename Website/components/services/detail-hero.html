@@ -1,0 +1,704 @@
+<!-- Service Detail Hero -->
+<section class="service-detail-hero">
+    <div class="container">
+        <div class="hero-grid" id="heroContent">
+            <!-- Loading state -->
+            <div class="hero-loading" id="heroLoading" style="grid-column: 1/-1; text-align: center; padding: 60px 0;">
+                <div class="spinner"></div>
+                <p style="margin-top: 16px; color: var(--ivy-primary, #0ABAB5); font-family: 'Futura', sans-serif;">Đang tải...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.service-detail-hero {
+    padding: 140px 0 100px;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+[data-theme="dark"] .service-detail-hero {
+    background: var(--ivy-body, #1a1d1d);
+}
+
+.hero-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(10, 186, 181, 0.1);
+    border-top-color: var(--ivy-primary, #0ABAB5);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-image {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-badge {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #ff4444;
+    color: white;
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero-badge.hot {
+    background: linear-gradient(135deg, #ff4444 0%, #ff6666 100%);
+}
+
+.hero-badge.new {
+    background: linear-gradient(135deg, var(--ivy-primary, #0ABAB5) 0%, #0dd4ce 100%);
+}
+
+.hero-badge.premium {
+    background: linear-gradient(135deg, var(--ivy-gold, #BF9850) 0%, #d4ad6a 100%);
+}
+
+.hero-badge .material-icons {
+    font-size: 20px;
+}
+
+.service-category a {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--ivy-primary, #0ABAB5);
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+}
+
+.service-category a:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.service-title {
+    font-family: 'Playfair', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+[data-theme="dark"] .service-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.service-tagline {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    margin-bottom: 32px;
+}
+
+[data-theme="dark"] .service-tagline {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.service-meta {
+    display: flex;
+    gap: 32px;
+    padding: 24px 0;
+    margin-bottom: 24px;
+    border-top: 1px solid rgba(43, 44, 40, 0.1);
+    border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+}
+
+[data-theme="dark"] .service-meta {
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.meta-item .material-icons {
+    font-size: 32px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.meta-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-text strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    line-height: 1.2;
+}
+
+[data-theme="dark"] .meta-text strong {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.meta-text span {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+[data-theme="dark"] .meta-text span {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+.service-price {
+    background: rgba(10, 186, 181, 0.05);
+    border: 2px solid rgba(10, 186, 181, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.price-label {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .price-label {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+.price-value {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.price-from,
+.price-to {
+    font-family: 'Playfair', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.price-separator {
+    font-family: 'Futura', sans-serif;
+    font-size: 24px;
+    color: rgba(43, 44, 40, 0.3);
+}
+
+.price-note {
+    font-family: 'Futura', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.5);
+    font-style: italic;
+}
+
+[data-theme="dark"] .price-note {
+    color: rgba(232, 230, 227, 0.5);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--ivy-ink, #2B2C28);
+    color: white;
+}
+
+[data-theme="dark"] .btn-primary {
+    background: var(--ivy-ink, #e8e6e3);
+    color: #1a1d1d;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--ivy-primary, #0ABAB5);
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+}
+
+.btn-secondary:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.btn .material-icons {
+    font-size: 20px;
+}
+
+.hero-trust {
+    display: flex;
+    gap: 24px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ivy-primary, #0ABAB5);
+    
+}
+.trust-item-label {
+    font-size: 16px!important;
+    text-transform: uppercase;
+    font-weight: 600;
+
+}
+
+.trust-item .material-icons {
+    font-size: 32px;
+}
+
+.hero-quick-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.quick-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(10, 186, 181, 0.08);
+    border-radius: 20px;
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ivy-primary, #0ABAB5);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.quick-link:hover {
+    background: rgba(10, 186, 181, 0.15);
+    transform: translateY(-1px);
+}
+
+.quick-link .material-icons {
+    font-size: 18px;
+}
+
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-title {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .service-detail-hero {
+        padding: 120px 0 80px;
+    }
+    
+    .service-title {
+        font-size: 32px;
+    }
+    
+    .service-meta {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .hero-trust {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .hero-image img {
+        height: 400px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // I18N translations
+    const i18n = {
+        vi: {
+            loading: 'Đang tải...',
+            priceLabel: 'Giá dịch vụ',
+            priceNote: '*Tùy thuộc vào tình trạng và yêu cầu',
+            bookNow: 'Đặt Lịch Ngay',
+            callConsult: 'Tư Vấn',
+            duration: 'Thời gian thực hiện',
+            warranty: 'Bảo hành dịch vụ',
+            moneyBack: 'Cam kết hoàn tiền 100%',
+            safety: 'An toàn tuyệt đối',
+            badge: {
+                hot: 'Hot Nhất Tháng',
+                new: 'Dịch Vụ Mới',
+                premium: 'Premium'
+            }
+        },
+        en: {
+            loading: 'Loading...',
+            priceLabel: 'Service Price',
+            priceNote: '*Depends on condition and requirements',
+            bookNow: 'Book Now',
+            callConsult: 'Consult',
+            duration: 'Duration',
+            warranty: 'Warranty',
+            moneyBack: '100% Money Back Guarantee',
+            safety: 'Absolute Safety',
+            badge: {
+                hot: 'Most Popular',
+                new: 'New Service',
+                premium: 'Premium'
+            }
+        }
+    };
+    
+    function formatPrice(price, lang) {
+        if (typeof price === 'number') {
+            return lang === 'en' ? 
+                `$${price.toFixed(2)}` : 
+                `${price.toLocaleString('vi-VN')}đ`;
+        }
+        return price;
+    }
+    
+    let heroRetryCount = 0;
+    const heroMaxRetries = 20;
+    
+    function renderHero() {
+        if (!window.serviceData) {
+            heroRetryCount++;
+            if (heroRetryCount < heroMaxRetries) {
+                setTimeout(renderHero, 100);
+                return;
+            } else {
+                console.error('detail-hero: window.serviceData not available. Component hidden.');
+                const section = document.getElementById('serviceHero');
+                if (section) section.style.display = 'none';
+                return;
+            }
+        }
+        
+        const data = window.serviceData;
+        const lang = localStorage.getItem('language') || 'vi';
+        const t = i18n[lang];
+        const contentEl = document.getElementById('heroContent');
+        const loadingEl = document.getElementById('heroLoading');
+        
+        if (!contentEl) return;
+        
+        // Hide loading
+        if (loadingEl) loadingEl.style.display = 'none';
+        
+        // Get data with fallbacks
+        const name = data.name?.[lang] || data.name?.vi || data.name || '';
+        const tagline = data.tagline?.[lang] || data.tagline?.vi || data.description?.[lang]?.substring(0, 100) || '';
+        const categoryName = data.category?.name?.[lang] || data.category?.name?.vi || '';
+        const categorySlug = data.categoryId || data.category?.id || 'services';
+        
+        // Image handling - support both "image" and "images.hero"
+        const image = data.images?.hero || data.images?.main || data.image || '../assets/images/services/default-hero.jpg';
+        
+        // Badge - optional
+        const badge = data.badge || null;
+        
+        // Duration handling - support both number and object
+        let durationText = '';
+        if (typeof data.duration === 'number') {
+            durationText = `${data.duration} ${lang === 'vi' ? 'phút' : 'minutes'}`;
+        } else if (typeof data.duration === 'string') {
+            durationText = data.duration;
+        } else if (data.duration?.[lang]) {
+            durationText = data.duration[lang];
+        }
+        
+        // Warranty handling - support both string and object
+        let warrantyText = '';
+        if (typeof data.warranty === 'string' && data.warranty !== 'N/A') {
+            warrantyText = data.warranty;
+        } else if (data.warranty?.[lang]) {
+            warrantyText = data.warranty[lang];
+        }
+        
+        // Price handling - support both number and object
+        let priceHTML = '';
+        if (typeof data.price === 'number') {
+            // Simple number format
+            priceHTML = `
+                <div class="price-value">
+                    <span class="price-from">$${data.price}</span>
+                </div>
+            `;
+        } else if (typeof data.price === 'object' && data.price) {
+            const priceFrom = data.price.from || data.price.amount;
+            const priceTo = data.price.to;
+            
+            if (priceFrom && priceTo && priceFrom !== priceTo) {
+                priceHTML = `
+                    <div class="price-value">
+                        <span class="price-from">$${priceFrom}</span>
+                        <span class="price-separator">-</span>
+                        <span class="price-to">$${priceTo}</span>
+                    </div>
+                `;
+            } else if (data.price.display) {
+                const displayPrice = typeof data.price.display === 'object' ? 
+                    (data.price.display[lang] || data.price.display.vi) : 
+                    data.price.display;
+                priceHTML = `
+                    <div class="price-value">
+                        <span class="price-from">${displayPrice}</span>
+                    </div>
+                `;
+            } else if (priceFrom) {
+                priceHTML = `
+                    <div class="price-value">
+                        <span class="price-from">$${priceFrom}</span>
+                    </div>
+                `;
+            }
+        }
+        
+        // Badge HTML
+        let badgeHTML = '';
+        if (badge) {
+            const badgeType = badge.type || 'hot';
+            const badgeIcon = badge.icon || (badgeType === 'hot' ? 'local_fire_department' : badgeType === 'new' ? 'new_releases' : 'workspace_premium');
+            const badgeText = badge.text?.[lang] || t.badge?.[badgeType] || '';
+            badgeHTML = `
+                <div class="hero-badge ${badgeType}">
+                    <span class="material-icons">${badgeIcon}</span>
+                    <span>${badgeText}</span>
+                </div>
+            `;
+        }
+        
+        const html = `
+            <div class="hero-image">
+                <img src="${image}" 
+                     alt="${name}" 
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;width:100%;height:400px;background:linear-gradient(135deg,rgba(10,186,181,0.1) 0%,rgba(191,152,80,0.1) 100%);display:flex;align-items:center;justify-content:center;border-radius:12px;&quot;><svg width=&quot;120&quot; height=&quot;120&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#0ABAB5&quot; stroke-width=&quot;1.5&quot;><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;2&quot;/><circle cx=&quot;8.5&quot; cy=&quot;8.5&quot; r=&quot;1.5&quot;/><path d=&quot;M21 15l-5-5L5 21&quot;/></svg></div>';">
+                ${badgeHTML}
+            </div>
+            
+            <div class="hero-content">
+                <div class="service-category">
+                    <a href="${categorySlug}.html">${categoryName}</a>
+                </div>
+                <h1 class="service-title">${name}</h1>
+                ${tagline ? `<p class="service-tagline">${tagline}</p>` : ''}
+                
+                <div class="service-meta">
+                    ${durationText ? `
+                        <div class="meta-item">
+                            <span class="material-icons">schedule</span>
+                            <div class="meta-text">
+                                <strong>${durationText}</strong>
+                                <span>${t.duration}</span>
+                            </div>
+                        </div>
+                    ` : ''}
+                    ${warrantyText ? `
+                        <div class="meta-item">
+                            <span class="material-icons">verified_user</span>
+                            <div class="meta-text">
+                                <strong>${warrantyText}</strong>
+                                <span>${t.warranty}</span>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+                
+                ${priceHTML ? `
+                    <div class="service-price">
+                        <div class="price-label">${t.priceLabel}</div>
+                        ${priceHTML}
+                        <div class="price-note">${t.priceNote}</div>
+                    </div>
+                ` : ''}
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="detailHeroBookingBtn">
+                        <span class="material-icons">event_available</span>
+                        ${t.bookNow}
+                    </button>
+                    <a href="tel:9052327899" class="btn btn-secondary">
+                        <span class="material-icons">phone</span>
+                        ${t.callConsult}: 905-232-7899
+                    </a>
+                </div>
+                
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <span class="material-icons">verified</span>
+                        <span class="trust-item-label">${t.moneyBack}</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="material-icons">health_and_safety</span>
+                        <span class="trust-item-label">${t.safety}</span>
+                    </div>
+                </div>
+                
+                <div class="hero-quick-links">
+                    <a href="#serviceOverview" class="quick-link" onclick="scrollToSection('serviceOverview', event)">
+                        <span class="material-icons">summarize</span>
+                        <span>Tổng Quan</span>
+                    </a>
+                    <a href="#service-info" class="quick-link" onclick="switchDetailsTab('service-info'); event.preventDefault();">
+                        <span class="material-icons">info</span>
+                        <span>Chi Tiết</span>
+                    </a>
+                    <a href="#results-pricing" class="quick-link" onclick="switchDetailsTab('results-pricing'); event.preventDefault();">
+                        <span class="material-icons">photo_camera</span>
+                        <span>Kết Quả</span>
+                    </a>
+                    <a href="#reviews" class="quick-link" onclick="switchDetailsTab('reviews'); event.preventDefault();">
+                        <span class="material-icons">star</span>
+                        <span>Đánh Giá</span>
+                    </a>
+                    <a href="#faq" class="quick-link" onclick="switchDetailsTab('faq'); event.preventDefault();">
+                        <span class="material-icons">help_outline</span>
+                        <span>FAQ</span>
+                    </a>
+                </div>
+            </div>
+        `;
+        
+        contentEl.innerHTML = html;
+        
+        // Attach booking modal event
+        const bookingBtn = document.getElementById('detailHeroBookingBtn');
+        if (bookingBtn) {
+            bookingBtn.addEventListener('click', function() {
+                // Get current service ID from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const serviceId = urlParams.get('id');
+                
+                console.log('[Detail Hero] Opening booking modal with service:', serviceId);
+                
+                if (serviceId && window.openBookingModalWithService) {
+                    window.openBookingModalWithService(serviceId);
+                } else if (window.openBookingModal) {
+                    window.openBookingModal();
+                } else {
+                    const modal = document.getElementById('bookingModal');
+                    if (modal) {
+                        modal.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+                    }
+                }
+            });
+        }
+    }
+    
+    // Smooth scroll function for quick links
+    window.scrollToSection = function(sectionId, event) {
+        if (event) event.preventDefault();
+        
+        const section = document.getElementById(sectionId);
+        if (section) {
+            const offset = 80; // Header height
+            const elementPosition = section.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - offset;
+            
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        } else {
+            console.warn(`Section not found: ${sectionId}`);
+        }
+    };
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderHero);
+    } else {
+        renderHero();
+    }
+    
+    window.addEventListener('languageChanged', renderHero);
+})();
+</script>

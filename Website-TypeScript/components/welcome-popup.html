@@ -1,0 +1,1301 @@
+﻿<!-- Welcome Popup - Location & Language Selection -->
+<div id="welcomePopup" class="welcome-popup-overlay" style="display: none;" onclick="closeWelcomePopupOnOverlay(event)">
+  <div class="welcome-popup" onclick="event.stopPropagation()">
+    <!-- Close Button -->
+    <button class="popup-close-btn" onclick="closeWelcomePopup()" aria-label="Đóng popup">
+      <span class="material-icons">close</span>
+    </button>
+    
+    <div class="popup-header">
+<!--       <div class="popup-icon">
+        <span class="material-icons">location_on</span>
+      </div> -->
+      <h2 class="font-playfair">Chào Mừng Đến IVY Beauty & Spa</h2>
+      <p class="popup-subtitle font-futura">Chọn chi nhánh và ngôn ngữ để trải nghiệm tốt nhất</p>
+      
+      <!-- Free Gift Badge -->
+      <div class="free-gift-badge">
+        <div class="gift-icon">
+          <span class="material-icons">card_giftcard</span>
+        </div>
+        <div class="gift-text">
+          <h4 class="font-montserrat">🎁 Quà Tặng Đặc Biệt!</h4>
+          <p class="font-futura"><strong>Khách hàng mới lần đầu</strong> nhận ngay dịch vụ <strong>Phân Tích Da Chuyên Sâu</strong> miễn phí khi đặt lịch hẹn</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-content">
+      <!-- Location Selection -->
+      <div class="selection-section">
+        <label class="selection-label" for="location-select">
+          <span class="material-icons">place</span>
+          <span class="font-montserrat">Chi Nhánh</span>
+        </label>
+        
+        <!-- Location Dropdown -->
+        <div class="location-select-wrapper">
+          <select id="location-select" class="location-select" onchange="selectLocationFromDropdown(this.value)">
+            <option value="" disabled selected>Chọn chi nhánh của bạn...</option>
+            <!-- Options will be loaded dynamically -->
+          </select>
+          <span class="select-arrow material-icons">expand_more</span>
+        </div>
+        
+        <!-- GPS Location Button (compact) -->
+        <button class="gps-btn-compact" onclick="findNearestLocation()">
+          <span class="material-icons">my_location</span>
+          <span class="font-montserrat">Tìm chi nhánh gần nhất</span>
+        </button>
+        <div id="gps-status" class="gps-status" style="display: none;"></div>
+      </div>
+
+      <!-- Language Selection -->
+      <div class="selection-section">
+        <label class="selection-label" for="language-select">
+          <span class="material-icons">language</span>
+          <span class="font-montserrat">Ngôn Ngữ / Language</span>
+        </label>
+        
+        <!-- Language Dropdown -->
+        <div class="language-select-wrapper">
+          <select id="language-select" class="language-select" onchange="selectLanguageFromDropdown(this.value)">
+            <option value="" disabled selected>Chọn ngôn ngữ / Select language...</option>
+            <option value="vi">🇻🇳 Tiếng Việt</option>
+            <option value="en">🇺🇸 English</option>
+          </select>
+          <span class="select-arrow material-icons">expand_more</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-footer">
+      <button class="popup-btn secondary" onclick="closeWelcomePopup()">
+        <span class="font-montserrat">Bỏ Qua</span>
+      </button>
+      <button class="popup-btn primary" onclick="savePreferences()">
+        <span class="font-montserrat">Xác Nhận</span>
+        <span class="material-icons">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Welcome Popup Overlay */
+.welcome-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(43, 44, 40, 0.5);
+  backdrop-filter: blur(8px);
+  z-index: 9998; /* Below header (10000) but above everything else */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Popup Container */
+.welcome-popup {
+  background: var(--spa-body, #FFFAFB);
+  border-radius: 24px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.4s ease;
+  /* Hide scrollbar but keep functionality */
+  overflow: hidden;
+  position: relative;
+}
+
+/* Close Button */
+.popup-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--ivy-ink-20, rgba(43, 44, 40, 0.2));
+  background: var(--ivy-body, #FFFAFB);
+  color: var(--ivy-ink, #2B2C28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  font-size: 0;
+  padding: 0;
+}
+
+.popup-close-btn .material-icons {
+  font-size: 24px;
+  transition: transform 0.3s ease;
+}
+
+.popup-close-btn:hover {
+  background: var(--ivy-tiffany, #0ABAB5);
+  border-color: var(--ivy-tiffany, #0ABAB5);
+  color: var(--ivy-body, #FFFAFB);
+  transform: scale(1.1);
+}
+
+.popup-close-btn:hover .material-icons {
+  transform: rotate(90deg);
+}
+
+.popup-close-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==================== DARK MODE ==================== */
+[data-theme="dark"] .welcome-popup-overlay {
+  background: rgba(0, 0, 0, 0.92);
+}
+
+[data-theme="dark"] .welcome-popup {
+  background: rgba(26, 29, 29, 0.98);
+  border-color: rgba(232, 230, 227, 0.1);
+}
+
+[data-theme="dark"] .popup-title {
+  color: var(--text-primary-dark, #e8e6e3);
+}
+
+[data-theme="dark"] .popup-content p {
+  color: rgba(232, 230, 227, 0.8);
+}
+
+[data-theme="dark"] .popup-close-btn {
+  background: rgba(26, 29, 29, 0.9);
+  border-color: rgba(232, 230, 227, 0.2);
+  color: rgba(232, 230, 227, 0.9);
+}
+
+[data-theme="dark"] .popup-close-btn:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #2B2C28;
+}
+
+[data-theme="dark"] .popup-actions .btn-primary {
+  background: var(--primary-color);
+}
+
+/* Custom scrollbar for popup content (only if needed) */
+.welcome-popup::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+.welcome-popup {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.popup-header {
+  text-align: center;
+  padding: 32px 28px 24px;
+  border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+  flex-shrink: 0;
+}
+
+.popup-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, rgba(10, 186, 181, 0.1), rgba(10, 186, 181, 0.05));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-icon .material-icons {
+  font-size: 28px;
+  color: var(--spa-primary, #0ABAB5);
+}
+
+.popup-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--spa-ink, #2B2C28);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.popup-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(43, 44, 40, 0.7);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* Free Gift Badge */
+.free-gift-badge {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(191, 152, 80, 0.1), rgba(191, 152, 80, 0.05));
+  border: 2px solid var(--spa-gold, #BF9850);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gift-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--spa-gold, #BF9850), #D4A574);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: pulse-icon 2s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+  0%, 100% { 
+    transform: scale(1); 
+    box-shadow: 0 4px 12px rgba(191, 152, 80, 0.3);
+  }
+  50% { 
+    transform: scale(1.1); 
+    box-shadow: 0 6px 16px rgba(191, 152, 80, 0.5);
+  }
+}
+
+.gift-icon .material-icons {
+  font-size: 24px;
+  color: white;
+}
+
+.gift-text {
+  text-align: left;
+  flex: 1;
+}
+
+.gift-text h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--spa-gold, #BF9850);
+  margin: 0 0 2px 0;
+}
+
+.gift-text p {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--spa-ink, #2B2C28);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.gift-text strong {
+  font-weight: 600;
+  color: var(--spa-gold, #BF9850);
+}
+
+/* GPS Location Button */
+.gps-location-container {
+  margin-bottom: 16px;
+}
+
+.gps-btn {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(10, 186, 181, 0.1), rgba(10, 186, 181, 0.05));
+  border: 2px dashed var(--spa-primary, #0ABAB5);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--spa-primary, #0ABAB5);
+}
+
+.gps-btn:hover {
+  background: linear-gradient(135deg, rgba(10, 186, 181, 0.15), rgba(10, 186, 181, 0.08));
+  border-color: var(--spa-primary, #0ABAB5);
+  border-style: solid;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 186, 181, 0.2);
+}
+
+.gps-btn:active {
+  transform: translateY(0);
+}
+
+.gps-btn .material-icons {
+  font-size: 20px;
+}
+
+.gps-hint {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(10, 186, 181, 0.05);
+  border: 1px solid rgba(10, 186, 181, 0.15);
+  border-radius: 8px;
+  font-size: 14px;
+  color: rgba(43, 44, 40, 0.7);
+  line-height: 1.4;
+}
+
+.gps-hint .material-icons {
+  font-size: 18px;
+  color: var(--spa-primary, #0ABAB5);
+  flex-shrink: 0;
+}
+
+.gps-status {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.gps-status.loading {
+  background: rgba(10, 186, 181, 0.1);
+  color: var(--spa-primary, #0ABAB5);
+}
+
+.gps-status.success {
+  background: rgba(52, 211, 153, 0.1);
+  color: #059669;
+}
+
+.gps-status.error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #DC2626;
+}
+
+/* Loading Skeleton */
+.loading-skeleton {
+  display: grid;
+  gap: 12px;
+}
+
+.skeleton-location {
+  height: 80px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Content */
+.popup-content {
+  padding: 24px 28px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Hide scrollbar but keep scroll functionality */
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.popup-content::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+.selection-section {
+  margin-bottom: 24px;
+}
+
+.selection-section:last-child {
+  margin-bottom: 0;
+}
+
+.selection-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--spa-ink, #2B2C28);
+  margin-bottom: 16px;
+}
+
+.selection-label .material-icons {
+  font-size: 20px;
+  color: var(--spa-primary, #0ABAB5);
+}
+
+/* Location Grid */
+.location-grid {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Location Dropdown Select */
+.location-select-wrapper {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.location-select {
+  width: 100%;
+  padding: 14px 40px 14px 16px;
+  background: white;
+  border: 2px solid rgba(43, 44, 40, 0.1);
+  border-radius: 12px;
+  font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--spa-ink, #2B2C28);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.location-select:hover {
+  border-color: var(--spa-primary, #0ABAB5);
+  background: rgba(10, 186, 181, 0.02);
+}
+
+.location-select:focus {
+  outline: none;
+  border-color: var(--spa-primary, #0ABAB5);
+  box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+}
+
+.location-select option {
+  padding: 12px;
+  font-size: 15px;
+}
+
+.location-select option:disabled {
+  color: rgba(43, 44, 40, 0.4);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--spa-primary, #0ABAB5);
+  font-size: 24px;
+}
+
+/* GPS Button Compact */
+.gps-btn-compact {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(10, 186, 181, 0.08);
+  border: 1px solid rgba(10, 186, 181, 0.2);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--spa-primary, #0ABAB5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gps-btn-compact:hover {
+  background: rgba(10, 186, 181, 0.12);
+  border-color: var(--spa-primary, #0ABAB5);
+  transform: translateY(-1px);
+}
+
+.gps-btn-compact .material-icons {
+  font-size: 18px;
+}
+
+/* Remove old location grid styles */
+.location-grid {
+  display: none;
+}
+
+.location-btn {
+  display: none;
+}
+
+/* Language Dropdown Select */
+.language-select-wrapper {
+  position: relative;
+}
+
+.language-select {
+  width: 100%;
+  padding: 14px 40px 14px 16px;
+  background: white;
+  border: 2px solid rgba(43, 44, 40, 0.1);
+  border-radius: 12px;
+  font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--spa-ink, #2B2C28);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.language-select:hover {
+  border-color: var(--spa-primary, #0ABAB5);
+  background: rgba(10, 186, 181, 0.02);
+}
+
+.language-select:focus {
+  outline: none;
+  border-color: var(--spa-primary, #0ABAB5);
+  box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+}
+
+.language-select option {
+  padding: 12px;
+  font-size: 15px;
+}
+
+/* Remove old language grid styles */
+.language-grid {
+  display: none;
+}
+
+.language-btn {
+  display: none;
+}
+
+/* Footer */
+.popup-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 28px 24px;
+  border-top: 1px solid rgba(43, 44, 40, 0.1);
+  flex-shrink: 0;
+}
+
+.popup-btn {
+  flex: 1 1 calc(33.333% - 8px);
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.popup-btn.secondary {
+  background: rgba(43, 44, 40, 0.05);
+  color: var(--spa-ink, #2B2C28);
+}
+
+.popup-btn.secondary:hover {
+  background: rgba(43, 44, 40, 0.1);
+}
+
+.popup-btn.tertiary {
+  background: linear-gradient(135deg, var(--spa-primary, #0ABAB5) 0%, #099B96 100%);
+  color: white;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.popup-btn.tertiary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.popup-btn.tertiary:hover::before {
+  left: 100%;
+}
+
+.popup-btn.tertiary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(10, 186, 181, 0.4);
+}
+
+.popup-btn.primary {
+  background: var(--spa-primary, #0ABAB5);
+  color: var(--spa-ink, #2B2C28);
+}
+
+.popup-btn.primary:hover {
+  background: #099B96;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+}
+
+.popup-btn .material-icons {
+  font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .welcome-popup {
+    border-radius: 16px;
+    max-height: 98vh;
+    margin: 0;
+  }
+
+  .popup-header {
+    padding: 28px 20px 20px;
+    margin: 28px 0px 0px 0px;
+  }
+
+  .popup-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+  }
+
+  .popup-icon .material-icons {
+    font-size: 28px;
+  }
+
+  .popup-header h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .popup-subtitle {
+    font-size: 14px;
+  }
+
+  .popup-content {
+    padding: 20px;
+  }
+
+  .selection-section {
+    margin-bottom: 24px;
+  }
+
+  .selection-label {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  /* Location buttons - stack vertically on mobile */
+  .location-grid {
+    gap: 10px;
+  }
+
+  .location-btn {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .location-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .location-icon .material-icons {
+    font-size: 22px;
+  }
+
+  .location-info h4 {
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+
+  .location-info p {
+    font-size: 14px;
+  }
+
+  .location-check {
+    font-size: 22px;
+  }
+
+  /* Language grid - keep 2 columns but smaller */
+  .language-grid {
+    gap: 10px;
+  }
+
+  .language-btn {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .flag-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 24px;
+  }
+
+  .language-name {
+    font-size: 14px;
+  }
+
+  .language-check {
+    font-size: 18px;
+  }
+
+  /* Footer buttons */
+  .popup-footer {
+    padding: 16px 20px 20px;
+    gap: 10px;
+  }
+
+  .popup-btn {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+  
+  .popup-btn.tertiary {
+    order: -1; /* Move booking button to top on mobile */
+  }
+
+  .popup-btn .material-icons {
+    font-size: 18px;
+  }
+
+  /* Compact gift badge on mobile */
+  .free-gift-badge {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .gift-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .gift-icon .material-icons {
+    font-size: 20px;
+  }
+
+  .gift-text h4 {
+    font-size: 14px;
+  }
+
+  .gift-text p {
+    font-size: 14px;
+  }
+
+  /* GPS hint on mobile */
+  .gps-hint {
+    font-size: 14px;
+    padding: 6px 10px;
+    gap: 4px;
+  }
+
+  .gps-hint .material-icons {
+    font-size: 16px;
+  }
+
+  .gps-btn {
+    font-size: 14px;
+  }
+}
+
+/* Small Mobile (< 375px) */
+@media (max-width: 374px) {
+  .popup-header h2 {
+    font-size: 18px;
+  }
+
+  .popup-subtitle {
+    font-size: 14px;
+  }
+
+  .location-info h4 {
+    font-size: 14px;
+  }
+
+  .location-info h4 {
+    font-size: 14px;
+  }
+
+  .location-info p {
+    font-size: 14px;
+  }
+
+  .language-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .language-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 14px 16px;
+  }
+
+  .flag-icon {
+    font-size: 32px;
+  }
+}
+
+/* Tablet optimization */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .welcome-popup {
+    max-width: 600px;
+  }
+
+  .location-grid {
+    gap: 12px;
+  }
+
+  .language-grid {
+    gap: 12px;
+  }
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  let selectedLocation = null;
+  let selectedLanguage = null;
+  let locationsData = [];
+  let userPosition = null;
+
+  // Check if user has already set preferences
+  function checkPreferences() {
+    const hasSeenWelcome = localStorage.getItem('ivyWelcomeComplete');
+    const savedLocation = localStorage.getItem('ivySelectedLocation');
+    const savedLanguage = localStorage.getItem('ivy_language'); // Use i18n.js key
+
+    if (hasSeenWelcome) {
+      console.log('[Welcome Popup] User has already set preferences');
+      return;
+    }
+
+    // Set defaults from localStorage if available
+    if (savedLocation) {
+      selectedLocation = savedLocation;
+    }
+    if (savedLanguage) {
+      selectedLanguage = savedLanguage;
+    } else {
+      // Auto-detect browser language if not saved
+      const browserLang = navigator.language || navigator.userLanguage;
+      const langCode = browserLang.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+      selectedLanguage = langCode;
+      console.log('[Welcome Popup] Auto-detected browser language:', browserLang, '→', langCode);
+    }
+
+    // Load locations data first, then show popup
+    loadLocationsData().then(() => {
+      setTimeout(() => {
+        showWelcomePopup();
+      }, 500);
+    });
+  }
+
+  // Load locations from JSON
+  async function loadLocationsData() {
+    try {
+      const response = await fetch('/assets/data/locations.json');
+      const data = await response.json();
+      locationsData = data.locations;
+      console.log('[Welcome Popup] Loaded locations:', locationsData);
+      return true;
+    } catch (error) {
+      console.error('[Welcome Popup] Failed to load locations:', error);
+      // Fallback to hardcoded data
+      locationsData = [
+        {
+          id: 'mississauga',
+          name: { vi: 'Mississauga', en: 'Mississauga' },
+          address: { street: '800 Dundas Street E., Unit 101' },
+          googleMaps: { coordinates: { lat: 43.5966, lng: -79.5968 } },
+          isPrimary: true
+        }
+      ];
+      return false;
+    }
+  }
+
+  // Show popup
+  function showWelcomePopup() {
+    const popup = document.getElementById('welcomePopup');
+    if (popup) {
+      popup.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+
+      // Render locations
+      renderLocations();
+
+      // Pre-select saved language in dropdown
+      if (selectedLanguage) {
+        const languageSelect = document.getElementById('language-select');
+        if (languageSelect) {
+          languageSelect.value = selectedLanguage;
+          languageSelect.style.borderColor = 'var(--spa-primary, #0ABAB5)';
+          languageSelect.style.background = 'rgba(10, 186, 181, 0.05)';
+        }
+      }
+      
+      // Auto-trigger GPS location finder if no location selected
+      if (!selectedLocation) {
+        console.log('[Welcome Popup] Auto-triggering GPS location finder...');
+        setTimeout(() => {
+          window.findNearestLocation();
+        }, 500); // Small delay to let UI render first
+      }
+    }
+  }
+
+  // Render locations from JSON data into dropdown
+  function renderLocations() {
+    const locationSelect = document.getElementById('location-select');
+    if (!locationSelect || !locationsData.length) return;
+
+    const currentLang = getCurrentLanguage();
+    
+    // Create options
+    const optionsHTML = locationsData.map(location => {
+      const locationName = location.name[currentLang] || location.name.vi;
+      const address = location.address.street;
+      
+      return `<option value="${location.id}">${locationName} - ${address}</option>`;
+    }).join('');
+
+    // Keep the placeholder and add options
+    locationSelect.innerHTML = `
+      <option value="" disabled selected>Chọn chi nhánh của bạn...</option>
+      ${optionsHTML}
+    `;
+    
+    // Set saved location if exists
+    if (selectedLocation) {
+      locationSelect.value = selectedLocation;
+    }
+  }
+  
+  // Select location from dropdown
+  window.selectLocationFromDropdown = function(locationId) {
+    if (!locationId) return;
+    
+    selectedLocation = locationId;
+    console.log('[Welcome Popup] Location selected from dropdown:', locationId);
+    
+    // Visual feedback - add selected class to select
+    const select = document.getElementById('location-select');
+    if (select) {
+      select.style.borderColor = 'var(--spa-primary, #0ABAB5)';
+      select.style.background = 'rgba(10, 186, 181, 0.05)';
+    }
+  };
+
+  // Get current language
+  function getCurrentLanguage() {
+    return window.i18n ? window.i18n.getLanguage() : (selectedLanguage || 'vi');
+  }
+
+  // Find nearest location using GPS
+  window.findNearestLocation = function() {
+    const statusDiv = document.getElementById('gps-status');
+    
+    if (!navigator.geolocation) {
+      showGPSStatus('Trình duyệt không hỗ trợ định vị GPS', 'error');
+      return;
+    }
+
+    showGPSStatus('Đang tìm vị trí của bạn...', 'loading');
+    statusDiv.style.display = 'block';
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        userPosition = {
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        };
+
+        console.log('[Welcome Popup] User position:', userPosition);
+
+        // Calculate distances and find nearest
+        const locationsWithDistance = locationsData.map(location => {
+          const distance = calculateDistance(
+            userPosition.lat,
+            userPosition.lng,
+            location.googleMaps.coordinates.lat,
+            location.googleMaps.coordinates.lng
+          );
+          return { ...location, distance };
+        });
+
+        // Sort by distance
+        locationsWithDistance.sort((a, b) => a.distance - b.distance);
+        const nearest = locationsWithDistance[0];
+
+        console.log('[Welcome Popup] Nearest location:', nearest);
+
+        // Auto-select nearest location in dropdown
+        selectedLocation = nearest.id;
+        const locationSelect = document.getElementById('location-select');
+        if (locationSelect) {
+          locationSelect.value = nearest.id;
+          locationSelect.style.borderColor = 'var(--spa-primary, #0ABAB5)';
+          locationSelect.style.background = 'rgba(10, 186, 181, 0.05)';
+        }
+
+        const currentLang = getCurrentLanguage();
+        const locationName = nearest.name[currentLang] || nearest.name.vi;
+        showGPSStatus(
+          `Chi nhánh gần nhất: ${locationName} (${nearest.distance.toFixed(1)} km)`,
+          'success'
+        );
+
+        // Hide status after 3 seconds
+        setTimeout(() => {
+          statusDiv.style.display = 'none';
+        }, 3000);
+      },
+      (error) => {
+        console.error('[Welcome Popup] GPS error:', error);
+        let errorMsg = 'Không thể xác định vị trí của bạn';
+        
+        switch(error.code) {
+          case error.PERMISSION_DENIED:
+            errorMsg = 'Vui lòng cho phép truy cập vị trí';
+            break;
+          case error.POSITION_UNAVAILABLE:
+            errorMsg = 'Thông tin vị trí không khả dụng';
+            break;
+          case error.TIMEOUT:
+            errorMsg = 'Hết thời gian chờ định vị';
+            break;
+        }
+        
+        showGPSStatus(errorMsg, 'error');
+        
+        // Hide status after 3 seconds
+        setTimeout(() => {
+          statusDiv.style.display = 'none';
+        }, 3000);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 30000,  // 30 seconds timeout for GPS
+        maximumAge: 0
+      }
+    );
+  };
+
+  // Calculate distance between two coordinates (Haversine formula)
+  function calculateDistance(lat1, lng1, lat2, lng2) {
+    const R = 6371; // Earth radius in km
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a = 
+      Math.sin(dLat/2) * Math.sin(dLat/2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+      Math.sin(dLng/2) * Math.sin(dLng/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c;
+  }
+
+  function toRad(degrees) {
+    return degrees * Math.PI / 180;
+  }
+
+  // Show GPS status message
+  function showGPSStatus(message, type) {
+    const statusDiv = document.getElementById('gps-status');
+    const hintDiv = document.querySelector('.gps-hint');
+    
+    if (statusDiv) {
+      statusDiv.textContent = message;
+      statusDiv.className = `gps-status ${type}`;
+      statusDiv.style.display = 'block';
+    }
+    
+    // Hide GPS hint when status appears
+    if (hintDiv) {
+      hintDiv.style.display = 'none';
+    }
+  }
+
+  // Close popup
+  window.closeWelcomePopup = function() {
+    const popup = document.getElementById('welcomePopup');
+    if (popup) {
+      popup.style.display = 'none';
+      document.body.style.overflow = '';
+      localStorage.setItem('ivyWelcomeComplete', 'true');
+    }
+  };
+  
+  // Close popup when clicking on overlay (outside popup content)
+  window.closeWelcomePopupOnOverlay = function(event) {
+    // Only close if clicking directly on overlay, not on popup content
+    if (event.target.id === 'welcomePopup' || event.target.classList.contains('welcome-popup-overlay')) {
+      closeWelcomePopup();
+    }
+  };
+  
+  // Close popup when clicking on overlay (outside popup content)
+  window.closeWelcomePopupOnOverlay = function(event) {
+    // Only close if clicking directly on overlay, not on popup content
+    if (event.target.id === 'welcomePopup' || event.target.classList.contains('welcome-popup-overlay')) {
+      closeWelcomePopup();
+    }
+  };
+
+  // Select location (deprecated - now using dropdown)
+  // Kept for backward compatibility
+  window.selectWelcomeLocation = function(locationId) {
+    selectedLocation = locationId.toString();
+    
+    // Update dropdown if exists
+    const locationSelect = document.getElementById('location-select');
+    if (locationSelect) {
+      locationSelect.value = locationId;
+      locationSelect.style.borderColor = 'var(--spa-primary, #0ABAB5)';
+      locationSelect.style.background = 'rgba(10, 186, 181, 0.05)';
+    }
+  };
+
+  // Select language from dropdown
+  window.selectLanguageFromDropdown = function(lang) {
+    if (!lang) return;
+    
+    selectedLanguage = lang;
+    console.log('[Welcome Popup] Language selected from dropdown:', lang);
+    
+    // Visual feedback - add selected class to select
+    const select = document.getElementById('language-select');
+    if (select) {
+      select.style.borderColor = 'var(--spa-primary, #0ABAB5)';
+      select.style.background = 'rgba(10, 186, 181, 0.05)';
+    }
+  };
+
+  // Select language (deprecated - now using dropdown)
+  // Kept for backward compatibility
+  window.selectLanguage = function(lang) {
+    selectedLanguage = lang;
+    
+    // Update dropdown if exists
+    const languageSelect = document.getElementById('language-select');
+    if (languageSelect) {
+      languageSelect.value = lang;
+      languageSelect.style.borderColor = 'var(--spa-primary, #0ABAB5)';
+      languageSelect.style.background = 'rgba(10, 186, 181, 0.05)';
+    }
+  };
+
+  // Save preferences
+  window.savePreferences = async function() {
+    if (!selectedLocation || !selectedLanguage) {
+      alert('Vui lòng chọn chi nhánh và ngôn ngữ / Please select a location and language');
+      return;
+    }
+
+    // Save location to localStorage
+    localStorage.setItem('ivySelectedLocation', selectedLocation);
+    localStorage.setItem('ivyWelcomeComplete', 'true');
+
+    console.log('[Welcome Popup] Saved preferences:', {
+      location: selectedLocation,
+      language: selectedLanguage
+    });
+
+    // Apply language using i18n.js if available
+    if (window.i18n && typeof window.i18n.changeLanguage === 'function') {
+      try {
+        await window.i18n.changeLanguage(selectedLanguage);
+        console.log('[Welcome Popup] Language changed via i18n.js');
+      } catch (error) {
+        console.error('[Welcome Popup] Failed to change language:', error);
+        // Fallback: save to localStorage directly
+        localStorage.setItem('ivy_language', selectedLanguage);
+      }
+    } else {
+      // Fallback: save to localStorage directly
+      localStorage.setItem('ivy_language', selectedLanguage);
+      console.log('[Welcome Popup] i18n.js not available, saved to localStorage');
+    }
+
+    // Dispatch event for other components to listen
+    window.dispatchEvent(new CustomEvent('ivyPreferencesChanged', {
+      detail: {
+        location: selectedLocation,
+        language: selectedLanguage
+      }
+    }));
+
+    // Close popup
+    closeWelcomePopup();
+
+    // Reload page to apply language
+    setTimeout(() => {
+      window.location.reload();
+    }, 300);
+  };
+
+  // Open booking modal from popup (DEPRECATED - booking button removed)
+  // Kept for backward compatibility if called from elsewhere
+  window.openBookingFromPopup = function() {
+    console.warn('[Welcome Popup] openBookingFromPopup is deprecated');
+    
+    // Just save preferences and close
+    savePreferences();
+  };
+
+  // Initialize on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkPreferences);
+  } else {
+    checkPreferences();
+  }
+})();
+</script>
+

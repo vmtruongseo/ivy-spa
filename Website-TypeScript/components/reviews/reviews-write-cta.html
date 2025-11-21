@@ -1,0 +1,533 @@
+﻿<!-- Write Review CTA -->
+<section class="write-review-cta">
+  <div class="cta-container">
+    <div class="cta-content">
+      <span class="cta-badge">
+        <span class="material-symbols-outlined">rate_review</span>
+        <span>Chia Sẻ Trải Nghiệm</span>
+      </span>
+      
+      <h2 class="font-playfair">
+        Bạn Đã Trải Nghiệm <br>Dịch Vụ Tại <span class="highlight">IVY?</span>
+      </h2>
+      
+      <p class="cta-description">
+        Chia sẻ trải nghiệm của bạn để giúp những người khác đưa ra quyết định tốt hơn và giúp IVY Beauty Spa cải thiện chất lượng dịch vụ.
+      </p>
+
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <span class="material-symbols-outlined">diversity_3</span>
+          </div>
+          <div class="benefit-text">
+            <strong>Giúp Người Khác</strong>
+            <p>Chia sẻ giúp khách hàng tiềm năng đưa ra lựa chọn phù hợp</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <span class="material-symbols-outlined">card_giftcard</span>
+          </div>
+          <div class="benefit-text">
+            <strong>Nhận Ưu Đãi</strong>
+            <p>Tặng voucher giảm giá 10% cho đánh giá chi tiết kèm ảnh</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <span class="material-symbols-outlined">trending_up</span>
+          </div>
+          <div class="benefit-text">
+            <strong>Cải Thiện Dịch Vụ</strong>
+            <p>Góp ý giúp IVY nâng cao chất lượng phục vụ</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="cta-button" onclick="openWriteReview()">
+        <span>Viết Đánh Giá Ngay</span>
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+
+      <p class="cta-note">
+        <span class="material-symbols-outlined">info</span>
+        Cần đặt lịch và sử dụng dịch vụ để viết đánh giá
+      </p>
+    </div>
+
+    <div class="cta-visual">
+      <div class="visual-card">
+        <div class="stars-display">
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <h3 class="font-playfair">4.9/5</h3>
+        <p>2,458+ Đánh Giá</p>
+        
+        <div class="trust-indicators">
+          <div class="trust-item">
+            <span class="material-symbols-outlined">verified</span>
+            <span>100% Xác Thực</span>
+          </div>
+          <div class="trust-item">
+            <span class="material-symbols-outlined">photo_camera</span>
+            <span>1,240+ Ảnh</span>
+          </div>
+          <div class="trust-item">
+            <span class="material-symbols-outlined">chat_bubble</span>
+            <span>95% Phản Hồi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-emoji emoji-1">⭐</div>
+      <div class="floating-emoji emoji-2">💖</div>
+      <div class="floating-emoji emoji-3">✨</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .write-review-cta {
+    margin-top: 80px;
+    padding: 64px 0;
+    background: linear-gradient(135deg, 
+      color-mix(in srgb, var(--ivy-primary) 8%, var(--ivy-body)) 0%,
+      var(--ivy-body) 50%,
+      color-mix(in srgb, var(--ivy-primary) 5%, var(--ivy-body)) 100%);
+    border-top: 2px solid var(--ivy-border);
+    border-bottom: 2px solid var(--ivy-border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .write-review-cta::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, 
+      color-mix(in srgb, var(--ivy-primary) 15%, transparent) 0%,
+      transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* CTA Content */
+  .cta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: color-mix(in srgb, var(--ivy-primary) 10%, var(--ivy-surface));
+    border: 2px solid var(--ivy-primary);
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-primary);
+    margin-bottom: 24px;
+  }
+
+  .cta-badge .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .cta-content h2 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ivy-ink);
+    margin-bottom: 24px;
+  }
+
+  .highlight {
+    color: var(--ivy-primary);
+  }
+
+  .cta-description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ivy-text-secondary);
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+
+  /* Benefits Grid */
+  .benefits-grid {
+    display: grid;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    background: var(--ivy-surface);
+/*     border: 2px solid var(--ivy-border);
+ */    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .benefit-item:hover {
+    border-color: var(--ivy-primary);
+    transform: translateX(8px);
+  }
+
+  .benefit-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--ivy-primary) 10%, transparent);
+    border-radius: 12px;
+  }
+
+  .benefit-icon .material-symbols-outlined {
+    font-size: 28px;
+    color: var(--ivy-primary);
+  }
+
+  .benefit-text strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink);
+    margin-bottom: 6px;
+  }
+
+  .benefit-text p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ivy-text-secondary);
+  }
+
+  /* CTA Button */
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 36px;
+    background: var(--ivy-primary);
+    border: 2px solid var(--ivy-primary);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--spa-ink); /* #2B2C28 - WCAG AA 7.14:1 contrast */
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .cta-button:hover {
+    background: color-mix(in srgb, var(--ivy-primary) 90%, black);
+    color: var(--spa-ink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.3);
+  }
+
+  .cta-button .material-symbols-outlined {
+    font-size: 24px;
+    transition: transform 0.3s ease;
+  }
+
+  .cta-button:hover .material-symbols-outlined {
+    transform: translateX(4px);
+  }
+
+  .cta-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--ivy-text-tertiary);
+  }
+
+  .cta-note .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  /* CTA Visual */
+  .cta-visual {
+    position: relative;
+  }
+
+  .visual-card {
+    border:none!important;
+    padding: 48px 40px;
+    background: var(--ivy-body);
+    border: 3px solid var(--ivy-primary);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 16px 48px rgba(10, 186, 181, 0.15);
+    
+  }
+
+  .stars-display {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .stars-display .material-symbols-outlined {
+    font-size: 32px;
+    color: #FFB800;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .visual-card h3 {
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--ivy-primary);
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .visual-card > p {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ivy-text-secondary);
+    margin-bottom: 32px;
+  }
+
+  .trust-indicators {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 32px;
+    border-top: 2px solid var(--ivy-border);
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivy-text-secondary);
+  }
+
+  .trust-item .material-symbols-outlined {
+    font-size: 20px;
+    color: var(--ivy-primary);
+  }
+
+  /* Floating Emojis */
+  .floating-emoji {
+    position: absolute;
+    font-size: 48px;
+    opacity: 0.3;
+    animation: float 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .emoji-1 {
+    top: -20px;
+    left: -30px;
+    animation-delay: 0s;
+  }
+
+  .emoji-2 {
+    bottom: 40px;
+    right: -20px;
+    animation-delay: 1s;
+  }
+
+  .emoji-3 {
+    top: 50%;
+    left: -40px;
+    animation-delay: 2s;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(5deg);
+    }
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .reviews-write-cta {
+    background: linear-gradient(135deg,
+      rgba(26, 29, 29, 0.4) 0%,
+      rgba(10, 186, 181, 0.1) 50%,
+      rgba(26, 29, 29, 0.3) 100%);
+  }
+
+  [data-theme="dark"] .cta-content h2 {
+    color: var(--text-primary-dark);
+  }
+
+  [data-theme="dark"] .cta-content p {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .benefits-list li {
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .benefits-list .material-symbols-outlined {
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .cta-button {
+    background: var(--primary-color);
+    color: var(--ivy-ink);
+  }
+
+  [data-theme="dark"] .visual-card {
+    background: rgba(26, 29, 29, 0.6);
+    border-color: rgba(232, 230, 227, 0.1);
+    box-shadow: 0 16px 48px rgba(10, 186, 181, 0.15);
+  }
+
+  [data-theme="dark"] .review-preview {
+    color: rgba(232, 230, 227, 0.6);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .cta-container {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .cta-visual {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .write-review-cta {
+      padding: 48px 0;
+      margin-top: 48px;
+    }
+
+    .cta-content h2 {
+      font-size: 36px;
+    }
+
+    .benefits-grid {
+      gap: 16px;
+    }
+
+    .benefit-item {
+      padding: 16px;
+    }
+
+    .benefit-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .benefit-icon .material-symbols-outlined {
+      font-size: 24px;
+    }
+
+    .benefit-text strong {
+      font-size: 14px;
+    }
+
+    .benefit-text p {
+      font-size: 14px;
+    }
+
+    .visual-card {
+      padding: 36px 28px;
+    }
+
+    .visual-card h3 {
+      font-size: 52px;
+    }
+
+    .floating-emoji {
+      font-size: 36px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cta-content h2 {
+      font-size: 28px;
+    }
+
+    .cta-description {
+      font-size: 14px;
+    }
+
+    .cta-button {
+      width: 100%;
+      justify-content: center;
+      padding: 16px 28px;
+      font-size: 15px;
+    }
+
+    .benefit-item {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .visual-card {
+      padding: 28px 20px;
+    }
+
+    .stars-display .material-symbols-outlined {
+      font-size: 28px;
+    }
+
+    .visual-card h3 {
+      font-size: 44px;
+    }
+  }
+</style>
+
+<script>
+  function openWriteReview() {
+    // Open review form modal directly
+    // In production, you might want to check if user has booking first
+    if (typeof window.openReviewForm === 'function') {
+      window.openReviewForm();
+    } else {
+      console.error('Review form not loaded yet');
+      // Fallback: Try to find and display the modal directly
+      const modal = document.getElementById('reviewFormModal');
+      if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+  }
+  
+  // Make function globally accessible
+  window.openWriteReview = openWriteReview;
+</script>

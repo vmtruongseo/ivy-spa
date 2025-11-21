@@ -1,0 +1,236 @@
+﻿<!-- Article Actions -->
+<div class="article-actions">
+  <div class="action-group">
+    <button class="action-btn like-btn" data-liked="false">
+      <span class="material-symbols-outlined">favorite</span>
+      <span class="count">124</span>
+    </button>
+
+    <button class="action-btn share-btn">
+      <span class="material-symbols-outlined">share</span>
+      <span>Chia sẻ</span>
+    </button>
+
+    <button class="action-btn bookmark-btn" data-bookmarked="false">
+      <span class="material-symbols-outlined">bookmark</span>
+      <span>Lưu</span>
+    </button>
+  </div>
+
+  <div class="social-share" style="display: none;">
+    <a href="#" class="social-link facebook" title="Chia sẻ lên Facebook">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a href="#" class="social-link twitter" title="Chia sẻ lên Twitter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+    </a>
+    <a href="#" class="social-link linkedin" title="Chia sẻ lên LinkedIn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <button class="social-link copy-link" title="Sao chép link">
+      <span class="material-symbols-outlined">link</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .article-actions {
+    margin: 32px 0 48px;
+  }
+
+  .action-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .action-btn .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .action-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+  }
+
+  .like-btn[data-liked="true"] {
+    background: color-mix(in srgb, #E91E63 10%, var(--background-secondary));
+    border-color: #E91E63;
+    color: #E91E63;
+  }
+
+  .like-btn[data-liked="true"] .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .bookmark-btn[data-bookmarked="true"] {
+    background: color-mix(in srgb, var(--gold-color) 10%, var(--background-secondary));
+    border-color: var(--gold-color);
+    color: var(--gold-color);
+  }
+
+  .bookmark-btn[data-bookmarked="true"] .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .social-share {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--background-secondary);
+    border-radius: 10px;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .social-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .social-link.facebook:hover {
+    background: #1877F2;
+    border-color: #1877F2;
+    color: white;
+  }
+
+  .social-link.twitter:hover {
+    background: #1DA1F2;
+    border-color: #1DA1F2;
+    color: white;
+  }
+
+  .social-link.linkedin:hover {
+    background: #0A66C2;
+    border-color: #0A66C2;
+    color: white;
+  }
+
+  .social-link.copy-link:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .action-btn {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .action-btn:hover {
+    border-color: var(--primary-color);
+    background: rgba(26, 29, 29, 0.7);
+  }
+
+  [data-theme="dark"] .like-btn[data-liked="true"] {
+    background: rgba(233, 30, 99, 0.15);
+    border-color: #E91E63;
+  }
+
+  [data-theme="dark"] .bookmark-btn[data-bookmarked="true"] {
+    background: rgba(255, 193, 7, 0.15);
+    border-color: #FFC107;
+  }
+
+  [data-theme="dark"] .social-share {
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .social-link {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  @media (max-width: 768px) {
+    .action-group {
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: calc(50% - 6px);
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const likeBtn = document.querySelector('.like-btn');
+    const shareBtn = document.querySelector('.share-btn');
+    const bookmarkBtn = document.querySelector('.bookmark-btn');
+    const socialShare = document.querySelector('.social-share');
+    const copyLink = document.querySelector('.copy-link');
+
+    // Like button
+    if (likeBtn) {
+      likeBtn.addEventListener('click', function() {
+        const isLiked = this.dataset.liked === 'true';
+        this.dataset.liked = !isLiked;
+        const count = this.querySelector('.count');
+        count.textContent = isLiked ? '124' : '125';
+      });
+    }
+
+    // Share button
+    if (shareBtn && socialShare) {
+      shareBtn.addEventListener('click', function() {
+        socialShare.style.display = socialShare.style.display === 'none' ? 'flex' : 'none';
+      });
+    }
+
+    // Bookmark button
+    if (bookmarkBtn) {
+      bookmarkBtn.addEventListener('click', function() {
+        const isBookmarked = this.dataset.bookmarked === 'true';
+        this.dataset.bookmarked = !isBookmarked;
+        this.querySelector('span:last-child').textContent = isBookmarked ? 'Lưu' : 'Đã lưu';
+      });
+    }
+
+    // Copy link
+    if (copyLink) {
+      copyLink.addEventListener('click', function() {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          const icon = this.querySelector('.material-symbols-outlined');
+          icon.textContent = 'check';
+          setTimeout(() => {
+            icon.textContent = 'link';
+          }, 2000);
+        });
+      });
+    }
+  })();
+</script>

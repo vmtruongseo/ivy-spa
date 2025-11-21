@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="600" height="400" fill="#FFFAFB"/>
+  
+  <!-- Decorative border -->
+  <rect x="40" y="40" width="520" height="320" 
+        fill="none" stroke="#0ABAB5" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Inner accent line -->
+  <rect x="50" y="50" width="500" height="300" 
+        fill="none" stroke="#0ABAB5" stroke-width="1" opacity="0.2"/>
+  
+  <!-- Center icon -->
+  <g transform="translate(300, 140)">
+    <path d="M -25,-10 L 0,20 L 25,-10 L 15,-10 L 15,-25 L -15,-25 L -15,-10 Z" fill="none" stroke="#0ABAB5" stroke-width="1.5" opacity="0.4"/>
+  </g>
+  
+  <!-- Title text -->
+  <text x="300" y="220" 
+        font-family="'Playfair', Georgia, serif" 
+        font-size="24" 
+        font-weight="700"
+        fill="#2B2C28" 
+        text-anchor="middle"
+        letter-spacing="2">REVIEW</text>
+  
+  <!-- Subtitle text -->
+  <text x="300" y="245" 
+        font-family="'Futura', 'Montserrat', sans-serif" 
+        font-size="12" 
+        font-weight="300"
+        fill="#2B2C28" 
+        text-anchor="middle"
+        opacity="0.6"
+        letter-spacing="3">Photo Coming Soon</text>
+  
+  <!-- Bottom accent -->
+  <line x1="240" y1="265" 
+        x2="360" y2="265" 
+        stroke="#0ABAB5" stroke-width="1" opacity="0.4"/>
+</svg>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chi tiết sản phẩm - IVY Beauty & Spa">
+  <title data-i18n="productDetail.title">Chi Tiết Sản Phẩm | IVY Beauty & Spa</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+  
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+  <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+  <link rel="stylesheet" href="assets/css/layout-fix.css">
+  <link rel="stylesheet" href="assets/css/mobile-optimization.css">
+  <link rel="stylesheet" href="assets/css/services-listing-views.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Prevent icon selection */
+    .material-icons {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .product-detail-page {
+      min-height: 100vh;
+      background: var(--background-color);
+      padding-top: 80px;
+    }
+
+    .product-detail-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    /* Image Gallery */
+    .product-gallery {
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+
+    .product-main-image {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #F8F7F5;
+    }
+
+    .product-main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .product-main-image img:hover {
+      transform: scale(1.05);
+    }
+
+    .product-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .product-thumbnail {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .product-thumbnail:hover,
+    .product-thumbnail.active {
+      border-color: var(--primary-color);
+    }
+
+    .product-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Product Info */
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .product-breadcrumb {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .product-breadcrumb a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .product-breadcrumb a:hover {
+      color: var(--primary-color);
+    }
+
+    .product-brand {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .product-title {
+      font-family: 'Playfair', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .product-stars {
+      display: flex;
+      gap: 4px;
+      color: #FFC107;
+    }
+
+    .product-rating-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .product-price-section {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 20px 0;
+      border-top: 1px solid #E8E6E3;
+      border-bottom: 1px solid #E8E6E3;
+    }
+
+    .product-price-current {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .product-price-original {
+      font-size: 20px;
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+    }
+
+    .product-discount-badge {
+      background: #E74C3C;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .product-stock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .product-stock.in-stock {
+      color: #27AE60;
+    }
+
+    .product-stock.out-of-stock {
+      color: #E74C3C;
+    }
+
+    .product-description {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    /* Quantity Controls */
+    .product-quantity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .quantity-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #F8F7F5;
+      border-radius: 8px;
+      padding: 8px 16px;
+    }
+
+    .quantity-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 1px solid #E8E6E3;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .quantity-btn:hover {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+
+    .quantity-display {
+      min-width: 40px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    /* Action Buttons */
+    .product-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-add-to-cart {
+      flex: 1;
+      background: var(--primary-color);
+      color: #2B2C28;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-add-to-cart:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 186, 181, 0.3);
+    }
+
+    .btn-wishlist {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 2px solid #E8E6E3;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-wishlist:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    /* Product Tabs */
+    .product-tabs {
+      margin-top: 60px;
+    }
+
+    .tabs-header {
+      display: flex;
+      gap: 32px;
+      border-bottom: 2px solid #E8E6E3;
+    }
+
+    .tab-btn {
+      padding: 16px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: -2px;
+    }
+
+    .tab-btn.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+
+    .tabs-content {
+      padding: 32px 0;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .tab-panel h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .tab-panel ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tab-panel ul li {
+      padding: 8px 0;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .tab-panel ul li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    /* Related Products */
+    .related-products {
+      margin-top: 60px;
+    }
+
+    .related-products h2 {
+      font-family: 'Playfair', serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .related-products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .product-gallery {
+        position: relative;
+        top: 0;
+      }
+
+      .related-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .product-detail-page {
+        padding-top: 70px;
+      }
+
+      .product-detail-container {
+        padding: 24px 16px;
+      }
+
+      .product-title {
+        font-size: 28px;
+      }
+
+      .product-price-current {
+        font-size: 24px;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+
+      .btn-wishlist {
+        width: 100%;
+      }
+
+      .tabs-header {
+        overflow-x: auto;
+        gap: 16px;
+      }
+
+      .related-products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="product-detail-page" data-theme="light">
+  
+  <!-- Skip to content -->
+  <div id="skipToContent"></div>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen"></div>
+
+  <!-- Global Header -->
+  <div id="globalHeader"></div>
+
+  <!-- Global Search Panel -->
+  <div id="globalSearchPanel"></div>
+
+  <!-- Breadcrumb -->
+  <div id="breadcrumb"></div>
+
+  <main id="main-content">
+    <div class="product-detail-container">
+      
+      <!-- Breadcrumb (inline) -->
+      <nav class="product-breadcrumb" aria-label="breadcrumb">
+        <a href="index.html" data-i18n="header.home">Trang Chủ</a> / 
+        <a href="products.html" data-i18n="products.title">Sản Phẩm</a> / 
+        <span id="productBreadcrumbCategory">...</span>
+      </nav>
+
+      <!-- Product Detail Grid -->
+      <div class="product-detail-grid">
+        
+        <!-- Image Gallery -->
+        <div class="product-gallery">
+          <div class="product-main-image" id="productMainImage">
+            <!-- Main image loaded by JS -->
+          </div>
+          <div class="product-thumbnails" id="productThumbnails">
+            <!-- Thumbnails loaded by JS -->
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+          <div class="product-brand" id="productBrand">...</div>
+          <h1 class="product-title" id="productTitle">...</h1>
+          
+          <div class="product-rating" id="productRating">
+            <!-- Rating loaded by JS -->
+          </div>
+
+          <div class="product-price-section" id="productPriceSection">
+            <!-- Price loaded by JS -->
+          </div>
+
+          <div class="product-stock" id="productStock">
+            <!-- Stock status loaded by JS -->
+          </div>
+
+          <div class="product-description" id="productShortDescription">
+            <!-- Short description loaded by JS -->
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="product-quantity">
+            <span class="quantity-label" data-i18n="productDetail.quantity">Số Lượng:</span>
+            <div class="quantity-controls">
+              <button class="quantity-btn" id="quantityDecrease" aria-label="Decrease quantity">
+                <i class="material-icons">remove</i>
+              </button>
+              <span class="quantity-display" id="quantityDisplay">1</span>
+              <button class="quantity-btn" id="quantityIncrease" aria-label="Increase quantity">
+                <i class="material-icons">add</i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="product-actions">
+            <button class="btn-add-to-cart" id="btnAddToCart">
+              <i class="material-icons">shopping_cart</i>
+              <span data-i18n="productDetail.addToCart">Thêm Vào Giỏ</span>
+            </button>
+            <button class="btn-wishlist" id="btnWishlist" aria-label="Add to wishlist">
+              <i class="material-icons">favorite_border</i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Product Tabs -->
+      <div class="product-tabs">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="description" data-i18n="productDetail.tab.description">Mô Tả</button>
+          <button class="tab-btn" data-tab="benefits" data-i18n="productDetail.tab.benefits">Lợi Ích</button>
+          <button class="tab-btn" data-tab="ingredients" data-i18n="productDetail.tab.ingredients">Thành Phần</button>
+          <button class="tab-btn" data-tab="howToUse" data-i18n="productDetail.tab.howToUse">Cách Sử Dụng</button>
+        </div>
+
+        <div class="tabs-content">
+          <div class="tab-panel active" id="tabDescription">
+            <!-- Description content loaded by JS -->
+          </div>
+          <div class="tab-panel" id="tabBenefits">
+            <!-- Benefits content loaded by JS -->
+          </div>
+          <div class="tab-panel" id="tabIngredients">
+            <!-- Ingredients content loaded by JS -->
+          </div>
+          <div class="tab-panel" id="tabHowToUse">
+            <!-- How to use content loaded by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div class="related-products">
+        <h2 data-i18n="productDetail.relatedProducts">Sản Phẩm Liên Quan</h2>
+        <div class="related-products-grid" id="relatedProductsGrid">
+          <!-- Related products loaded by JS -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Prefooter CTA -->
+  <div id="prefooterCta"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Quick Contact Dock -->
+  <div id="quickContactDock"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar"></div>
+
+  <!-- Go To Top -->
+  <div id="goToTop"></div>
+
+  <!-- Component Loader Script -->
+  <script>
+    (async function() {
+      'use strict';
+      
+      // Wait for DOM
+      if (document.readyState === 'loading') {
+        await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve));
+      }
+      
+      console.log('[Product Detail] Loading components...');
+      
+      const components = [
+        { id: 'skipToContent', path: 'components/skip-to-content.html' },
+        { id: 'loadingScreen', path: 'components/loading-screen.html' },
+        { id: 'globalHeader', path: 'components/global-header-center.html' },
+        { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+        { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+        { id: 'prefooterCta', path: 'components/prefooter-cta.html' },
+        { id: 'footer', path: 'components/footer.html' },
+        { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+        { id: 'bookingModal', path: 'components/booking-modal.html' },
+        { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
+        { id: 'goToTop', path: 'components/go-to-top.html' }
+      ];
+
+      async function loadComponent(component) {
+        try {
+          const response = await fetch(component.path);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const html = await response.text();
+          const element = document.getElementById(component.id);
+          if (element) {
+            element.innerHTML = html;
+            
+            // CRITICAL: Execute scripts in the loaded HTML
+            const scripts = element.querySelectorAll('script');
+            scripts.forEach(script => {
+              const newScript = document.createElement('script');
+              if (script.type) {
+                newScript.type = script.type;
+              } else if (script.src && script.src.includes('/dist/')) {
+                newScript.type = 'module';
+              }
+              if (script.src) {
+                newScript.src = script.src;
+              } else {
+                newScript.textContent = script.textContent;
+              }
+              document.body.appendChild(newScript);
+            });
+            
+            console.log(`[Product Detail] ✅ Loaded ${component.id}`);
+          }
+        } catch (error) {
+          console.error(`[Product Detail] ❌ Failed to load ${component.path}:`, error);
+        }
+      }
+
+      // Load i18n FIRST
+      console.log('[Product Detail] Loading i18n first...');
+      await new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'assets/js/dist/utils/i18n.js?v=2025-11-20';
+        script.onload = () => {
+          console.log('[Product Detail] ✅ i18n loaded');
+          resolve();
+        };
+        document.body.appendChild(script);
+      });
+
+      // Wait for i18n ready
+      await new Promise((resolve) => {
+        if (window.i18n) {
+          resolve();
+        } else {
+          window.addEventListener('i18nReady', resolve, { once: true });
+          setTimeout(resolve, 2000);
+        }
+      });
+      console.log('[Product Detail] i18n ready');
+
+      // Load all components
+      await Promise.all(components.map(loadComponent));
+      console.log('[Product Detail] All components loaded');
+
+      // Initialize breadcrumb
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        
+        const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
+        const breadcrumb = new BreadcrumbRenderer({
+          items: [
+            { label: 'header.home', href: 'index.html' },
+            { label: 'Sản Phẩm', href: 'products.html' },
+            { label: productId || 'Chi Tiết', href: '#', current: true }
+          ]
+        });
+        breadcrumb.render();
+        window.addEventListener('languagechange', () => breadcrumb.render());
+      } catch (error) {
+        console.error('[Product Detail] Breadcrumb init error:', error);
+      }
+
+      // Load external scripts
+      const scripts = [
+        'assets/js/dist/pages/global-header.js?v=2025-11-20',
+        'assets/js/dist/components/global-search.js?v=2025-11-20',
+        'assets/js/dist/utils/global-hotkeys.js?v=2025-11-20',
+        'assets/js/dist/components/quick-contact-dock.js?v=2025-11-20',
+        'assets/js/dist/components/booking-modal.js?v=2025-11-20',
+        'assets/js/dist/components/cart-sidebar.js?v=2025-11-20'
+      ];
+
+      await Promise.all(scripts.map(src => {
+        return new Promise((resolve) => {
+          const script = document.createElement('script');
+          script.type = 'module';
+          script.src = src;
+          script.onload = () => {
+            console.log(`[Product Detail] ✅ ${src.split('/').pop()}`);
+            resolve();
+          };
+          script.onerror = () => {
+            console.error(`[Product Detail] ❌ ${src}`);
+            resolve();
+          };
+          document.body.appendChild(script);
+        });
+      }));
+
+      console.log('[Product Detail] All scripts loaded');
+
+      // Small delay for script initialization
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Re-initialize components
+      if (typeof window.reinitGlobalHeader === 'function') {
+        window.reinitGlobalHeader();
+      }
+
+      if (typeof window.reinitGlobalSearch === 'function') {
+        window.reinitGlobalSearch();
+      }
+
+      if (typeof initBookingModal === 'function') {
+        initBookingModal();
+      }
+
+      // Load product-detail.js (TypeScript compiled)
+      const productDetailScript = document.createElement('script');
+      productDetailScript.type = 'module';
+      productDetailScript.src = 'assets/js/dist/pages/product-detail.js?v=2025-11-20';
+      document.body.appendChild(productDetailScript);
+
+      // Hide loading screen
+      setTimeout(() => {
+        const loadingScreen = document.getElementById('loadingScreen');
+        if (loadingScreen) {
+          loadingScreen.style.opacity = '0';
+          setTimeout(() => loadingScreen.remove(), 300);
+        }
+      }, 500);
+
+      console.log('[Product Detail] ✅ Initialization complete');
+    })();
+  </script>
+
+  <!-- Theme Toggle -->
+  <script>
+    const currentTheme = localStorage.getItem('ivy-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+  </script>
+</body>
+</html>

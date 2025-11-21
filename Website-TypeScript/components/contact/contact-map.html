@@ -1,0 +1,310 @@
+﻿<!-- Contact Map -->
+<div class="contact-map-section">
+  <h2 class="map-title font-playfair text-2xl sm:text-3xl md:text-3xl lg:text-4xl">Bản Đồ Chi Nhánh</h2>
+  
+  <div class="map-container">
+    <iframe 
+      src="https://www.google.com/maps/d/u/0/embed?mid=1GVHCW8XWYB582ph6k_Wq1ttb-AKMr5I&ehbc=2E312F"
+      width="100%" 
+      height="450" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade"
+      title="IVY Beauty Spa Locations Map - All Branches"
+      class="map-iframe"
+    ></iframe>
+    
+    <div class="map-overlay">
+      <div class="branch-tabs">
+        <button class="branch-tab active" onclick="switchBranch('all')">
+          <span class="material-symbols-outlined">map</span>
+          <span class="branch-name">Tất cả</span>
+        </button>
+        <button class="branch-tab" onclick="switchBranch('mississauga')">
+          <span class="material-symbols-outlined">location_on</span>
+          <span class="branch-name">Mississauga</span>
+        </button>
+        <button class="branch-tab" onclick="switchBranch('northyork')">
+          <span class="material-symbols-outlined">location_on</span>
+          <span class="branch-name">North York</span>
+        </button>
+        <button class="branch-tab" onclick="switchBranch('scarborough')">
+          <span class="material-symbols-outlined">location_on</span>
+          <span class="branch-name">Scarborough</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .contact-map-section {
+    margin-top: 60px; /* Increased from 48px */
+  }
+  
+  @media (min-width: 768px) {
+    .contact-map-section {
+      margin-top: 80px; /* Increased from 64px */
+    }
+  }
+  
+  /* Dark Mode - Map Section */
+  [data-theme="dark"] .contact-map-section {
+    background: transparent;
+  }
+  
+  [data-theme="dark"] .map-title {
+    color: var(--text-primary-dark, #e8e6e3) !important;
+  }
+  
+  @media (min-width: 1024px) {
+    .contact-map-section {
+      margin-top: 100px; /* Increased from 80px */
+    }
+  }
+
+  .map-title {
+    font-weight: 700;
+    color: var(--text-color);
+    text-align: center;
+    margin: 0 0 32px 0; /* Increased from 24px */
+  }
+  
+  @media (min-width: 768px) {
+    .map-title {
+      margin: 0 0 40px 0; /* Increased from 32px */
+    }
+  }
+
+  .map-container {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  .map-container iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+  }
+  
+  @media (min-width: 640px) {
+    .map-container iframe {
+      height: 350px;
+    }
+  }
+  
+  @media (min-width: 768px) {
+    .map-container iframe {
+      height: 400px;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .map-container iframe {
+      height: 450px;
+    }
+  }
+
+  .map-overlay {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--background-secondary);
+    border: 1px solid var(--border-color); /* Changed to 1px */
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+  
+  @media (min-width: 768px) {
+    .map-overlay {
+      top: 20px;
+      right: 20px;
+      padding: 12px;
+    }
+  }
+
+  .branch-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  @media (min-width: 768px) {
+    .branch-tabs {
+      gap: 8px;
+    }
+  }
+
+  .branch-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: white;
+    border: 1px solid #e5e7eb; /* Changed to 1px */
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  @media (min-width: 768px) {
+    .branch-tab {
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+  }
+  
+  .branch-tab .branch-name {
+    display: none;
+  }
+  
+  @media (min-width: 400px) {
+    .branch-tab .branch-name {
+      display: inline;
+    }
+  }
+
+  .branch-tab:hover {
+    background: color-mix(in srgb, var(--primary-color) 8%, white);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(10, 186, 181, 0.15);
+  }
+
+  .branch-tab.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #2B2C28; /* Changed from white for WCAG compliance */
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+  }
+
+  .branch-tab .material-symbols-outlined {
+    font-size: 16px;
+  }
+  
+  @media (min-width: 768px) {
+    .branch-tab .material-symbols-outlined {
+      font-size: 18px;
+    }
+  }
+
+  [data-theme="dark"] .map-container {
+    background: rgba(26, 29, 29, 0.5);
+  }
+
+  [data-theme="dark"] .map-overlay {
+    background: rgba(26, 29, 29, 0.95);
+    border-color: rgba(232, 230, 227, 0.15);
+  }
+
+  [data-theme="dark"] .branch-tabs {
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .branch-tab {
+    color: rgba(232, 230, 227, 0.6);
+    border-bottom-color: transparent;
+  }
+
+  [data-theme="dark"] .branch-tab.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .branch-tab:hover:not(.active) {
+    color: rgba(232, 230, 227, 0.9);
+  }
+
+  [data-theme="dark"] .branch-info h3 {
+    color: var(--text-primary-dark);
+  }
+
+  [data-theme="dark"] .branch-info p {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .map-container iframe {
+    filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  }
+
+  /* Mobile-specific adjustments */
+  @media (max-width: 640px) {
+    .map-overlay {
+      position: static;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .branch-tabs {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    .branch-tab {
+      flex: 1;
+      justify-content: center;
+      padding: 10px 8px;
+    }
+  }
+</style>
+
+<script>
+  let locationsData = null;
+  
+  // Load locations data
+  async function loadLocations() {
+    try {
+      const response = await fetch('assets/data/locations.json');
+      locationsData = await response.json();
+      console.log('✅ Locations loaded:', locationsData);
+    } catch (error) {
+      console.error('❌ Error loading locations:', error);
+    }
+  }
+  
+  // Initialize map on page load
+  loadLocations();
+  
+  function switchBranch(branch) {
+    // Remove active class from all tabs
+    document.querySelectorAll('.branch-tab').forEach(tab => {
+      tab.classList.remove('active');
+    });
+    
+    // Add active class to clicked tab
+    event.target.closest('.branch-tab').classList.add('active');
+    
+    // Update map iframe src based on branch
+    const iframe = document.querySelector('.map-container iframe');
+    
+    if (branch === 'all') {
+      // Show all locations using custom Google My Maps embed
+      if (iframe) {
+        iframe.src = 'https://www.google.com/maps/d/u/0/embed?mid=1GVHCW8XWYB582ph6k_Wq1ttb-AKMr5I&ehbc=2E312F';
+      }
+    } else {
+      // Single branch view
+      const mapUrls = {
+        'mississauga': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2889.4797007767447!2d-79.59678389999999!3d43.596552700000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b471c27aadd37%3A0x38b5df84e8de4f74!2sIVY%20Beauty%20%26%20Spa!5e0!3m2!1svi!2s!4v1762679324287!5m2!1svi!2s',
+        'northyork': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2883.549742521709!2d-79.45702779999999!3d43.719905399999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b333236acafcb%3A0x66ee83b32d40b4ff!2sIVY%20Beauty%20%26%20Spa!5e0!3m2!1svi!2s!4v1762672859423!5m2!1svi!2s',
+        'scarborough': 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d47244078.98147567!2d-151.1757778!3d43.7199054!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d17004c42ea5%3A0x26049cbbf2c05f94!2sIVY%20Beauty%20%26%20Spa%20Scarborough!5e0!3m2!1svi!2s!4v1762672945313!5m2!1svi!2s'
+      };
+      
+      if (iframe && mapUrls[branch]) {
+        iframe.src = mapUrls[branch];
+      }
+    }
+  }
+</script>

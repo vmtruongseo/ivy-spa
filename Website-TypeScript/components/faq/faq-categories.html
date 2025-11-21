@@ -1,0 +1,183 @@
+﻿<!-- FAQ Categories -->
+<div class="faq-categories">
+  <button class="category-tab active" data-category="all">
+    <span class="material-symbols-outlined">grid_view</span>
+    <span>Tất Cả</span>
+    <span class="count">28</span>
+  </button>
+  
+  <button class="category-tab" data-category="permanent-makeup">
+    <span class="material-symbols-outlined">style</span>
+    <span>Phun Xăm</span>
+    <span class="count">8</span>
+  </button>
+  
+  <button class="category-tab" data-category="lash-extensions">
+    <span class="material-symbols-outlined">visibility</span>
+    <span>Nối Mi</span>
+    <span class="count">6</span>
+  </button>
+  
+  <button class="category-tab" data-category="facial-care">
+    <span class="material-symbols-outlined">face_retouching_natural</span>
+    <span>Chăm Sóc Da</span>
+    <span class="count">7</span>
+  </button>
+  
+  <button class="category-tab" data-category="booking">
+    <span class="material-symbols-outlined">event</span>
+    <span>Đặt Lịch</span>
+    <span class="count">4</span>
+  </button>
+  
+  <button class="category-tab" data-category="payment">
+    <span class="material-symbols-outlined">payments</span>
+    <span>Thanh Toán</span>
+    <span class="count">3</span>
+  </button>
+</div>
+
+<style>
+  .faq-categories {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border-color);
+    overflow-x: auto;
+  }
+
+  .category-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .category-tab:hover {
+    border-color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 5%, var(--background-color));
+    color: var(--primary-color);
+  }
+
+  .category-tab.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--spa-ink);
+  }
+
+  .category-tab .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .category-tab .count {
+    padding: 2px 8px;
+    background: color-mix(in srgb, white 20%, transparent);
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .category-tab.active .count {
+    background: color-mix(in srgb, white 25%, transparent);
+  }
+
+  /* ==================== DARK MODE ==================== */
+  [data-theme="dark"] .faq-categories {
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .category-tab {
+    background: rgba(26, 29, 29, 0.6);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .category-tab:hover {
+    background: rgba(10, 186, 181, 0.15);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .category-tab.active {
+    background: var(--primary-color);
+    color: #2B2C28;
+  }
+
+  [data-theme="dark"] .category-tab .count {
+    background: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.9);
+  }
+
+  @media (max-width: 768px) {
+    .faq-categories {
+      gap: 8px;
+    }
+
+    .category-tab {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  function initFAQFilter() {
+    const categoryTabs = document.querySelectorAll('.category-tab');
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    if (!categoryTabs.length) {
+      console.warn('FAQ category tabs not found, retrying...');
+      setTimeout(initFAQFilter, 100);
+      return;
+    }
+    
+    if (!faqItems.length) {
+      console.warn('FAQ items not found, retrying...');
+      setTimeout(initFAQFilter, 100);
+      return;
+    }
+    
+    function filterFAQs(category) {
+      // Update active tab
+      categoryTabs.forEach(btn => btn.classList.remove('active'));
+      const clickedBtn = document.querySelector(`.category-tab[data-category="${category}"]`);
+      if (clickedBtn) {
+        clickedBtn.classList.add('active');
+      }
+      
+      // Filter FAQ items
+      faqItems.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+    
+    // Add click event listeners
+    categoryTabs.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const category = this.getAttribute('data-category');
+        filterFAQs(category);
+      });
+    });
+    
+    console.log('FAQ filter initialized successfully');
+  }
+  
+  // Execute immediately when script loads
+  initFAQFilter();
+})();
+</script>

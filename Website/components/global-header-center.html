@@ -1,0 +1,1179 @@
+<!-- 
+    IVY SPA - STICKY CENTER HEADER COMPONENT
+    
+    Usage: Content pages (non-hero sections)
+    Layout: Center-aligned compact navigation
+    Style: White/solid background, sticky positioning
+    
+    Features:
+    - Compact single-row layout
+    - Sticky header that hides on scroll down, shows on scroll up
+    - Logo hidden when sticky
+    - Minimal height for better content visibility
+    - Smart show/hide on scroll direction
+    - All megamenus preserved
+-->
+
+<!-- Skip to Content Link (WCAG 2.1 AA) -->
+<a href="#main-content" class="skip-to-content">
+    <span data-i18n="skip_to_content">Bỏ qua menu, đến nội dung chính</span>
+</a>
+
+<style>
+    /* Skip to Content Link */
+    .skip-to-content {
+        position: absolute;
+        top: -48px;
+        left: 0;
+        background: #0ABAB5;
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        z-index: 10000;
+        transition: top 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        border-radius: 0 0 8px 0;
+        box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+    }
+    
+    .skip-to-content:focus {
+        top: 0;
+        outline: 3px solid #BF9850;
+        outline-offset: 2px;
+    }
+    
+    /* Focus Visible Indicators (WCAG 2.1 AA) */
+    .nav-item a:focus-visible,
+    .nav-link:focus-visible,
+    .megamenu a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid #0ABAB5;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+    
+    /* Remove outline for mouse users */
+    .nav-item a:focus:not(:focus-visible),
+    .nav-link:focus:not(:focus-visible),
+    .megamenu a:focus:not(:focus-visible),
+    button:focus:not(:focus-visible) {
+        outline: none;
+    }
+    
+    /* Enhance focus state for better visibility */
+    .nav-item a:focus-visible {
+        background: rgba(10, 186, 181, 0.1);
+    }
+
+    /* Sticky Center Header Styles */
+    .header-center {
+        --header-bg: rgba(255, 250, 251, 0.98);
+        --megamenu-bg: var(--ivy-body-bg, #FFFAFB);
+        
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: var(--header-bg);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        transform: translateY(0);
+    }
+    
+    /* Hide header when scrolling down */
+    .header-center.hidden {
+        transform: translateY(-100%);
+        box-shadow: none;
+    }
+    
+    /* Show enhanced shadow when menu is hovered */
+    .header-center:has(.nav-item:hover) {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    
+    /* Container */
+    .header-center .container {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 32px; /* 2rem = 32px */
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 12px 32px; /* Reduced vertical padding to 12px for tighter spacing */
+        min-height: 80px;
+        transition: min-height 0.3s ease, padding 0.3s ease;
+    }
+    
+    /* Compact header when logo hidden */
+    .header-center.logo-hidden .container {
+        min-height: 60px;
+        padding: 8px 32px; /* 0.5rem 2rem = 8px 32px */
+    }
+    
+    /* Left Controls Section */
+    .header-center .left-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px; /* 0.75rem = 12px */
+    }
+    
+    /* Center Section - Logo + Navigation */
+    .header-center .center-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px; /* 0.75rem = 12px */
+        transition: gap 0.3s ease;
+    }
+    
+    /* Compact spacing when logo hidden */
+    .header-center.logo-hidden .center-section {
+        gap: 0;
+    }
+    
+    /* Logo */
+    .header-center .logo-container {
+        transition: opacity 0.3s ease, max-height 0.3s ease, margin 0.3s ease;
+        max-height: 60px;
+        margin-bottom: 12px; /* 0.75rem = 12px */
+    }
+    
+    /* Hide logo when scrolling - Desktop only */
+    @media (min-width: 1024px) {
+        .header-center.logo-hidden .logo-container {
+            opacity: 0 !important;
+            max-height: 0 !important;
+            margin-bottom: 0 !important;
+            overflow: hidden;
+        }
+    }
+    
+    /* Mobile - always show logo */
+    @media (max-width: 1023px) {
+        .header-center .logo-container {
+            opacity: 1 !important;
+            max-height: 60px !important;
+        }
+    }
+    
+    .header-center .logo-link {
+        display: block;
+        height: 50px;
+        transition: all 0.3s ease;
+    }
+    
+    .header-center .logo-link:hover {
+        transform: translateY(-2px);
+    }
+    
+    .header-center .logo-link img {
+        min-height:42px;
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+        filter: brightness(0) saturate(100%) invert(67%) sepia(30%) saturate(1085%) hue-rotate(358deg) brightness(92%) contrast(87%);
+    }
+    
+    /* Navigation */
+    .header-center .nav-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+    
+    .header-center nav {
+        display: flex;
+        align-items: center;
+        gap: 0;
+    }
+    
+    /* Nav Items */
+    .header-center .nav-item {
+        position: relative;
+    }
+    
+    /* Safe zone for nav items - invisible padding above and below */
+    .header-center .nav-item::after {
+        content: '';
+        position: absolute;
+        top: -20px;
+        left: -10px;
+        right: -10px;
+        bottom: -40px; /* Reduced from -60px */
+        background: transparent;
+        pointer-events: none; /* Disabled by default */
+        z-index: 1;
+    }
+    
+    /* Enable safe zone only when hovering */
+    .header-center .nav-item:hover::after {
+        pointer-events: auto;
+    }
+    
+    /* Active indicator - aligns with header bottom border */
+    .header-center .nav-item::before {
+        content: '';
+        position: absolute;
+        bottom: calc(-12px - 1px); /* Container padding-bottom (12px) + border offset */
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 3px;
+        background-color: #0ABAB5;
+        opacity: 0;
+        transform: scaleX(0);
+        transition: opacity 0.35s cubic-bezier(0.25, 1, 0.5, 1), 
+                    transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        transform-origin: center;
+        z-index: 52; /* Above border line */
+    }
+    
+    .header-center .nav-item:hover::before,
+    .header-center .nav-item.active::before {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    
+    /* Remove gap between nav items - seamless indicators */
+    .header-center .nav-item + .nav-item {
+        margin-left: 0;
+    }
+    
+    .header-center .nav-link {
+        position: relative;
+        font-family: var(--ivy-font-ui);
+        font-weight: 600;
+        font-size: 14px; /* 0.8125rem = 13px - precise */
+        color: var(--ivy-text-secondary);
+        padding: 10px 16px; /* Reduced vertical padding from 14px to 10px */
+        margin: 0;
+        transition: color 0.3s ease, font-weight 0.3s ease;
+        display: block;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        z-index: 2; /* Above safe zone */
+    }
+    
+    .header-center .nav-link:hover {
+        color: var(--ivy-text-primary);
+        font-weight: 600;
+    }
+    
+    /* Active state styling */
+    .header-center .nav-link.active {
+        color: #0ABAB5; /* Tiffany Blue for active */
+        font-weight: 600;
+    }
+    
+    /* Right Controls Section */
+    .header-center .right-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px; /* 0.75rem = 12px */
+    }
+    
+    /* Action Buttons */
+    .header-center .action-btn {
+        background: #0ABAB5;
+        border: none;
+        color: #2B2C28;
+        transition: all 0.3s ease;
+        padding: 8px 16px; /* 0.5rem 1rem = 8px 16px */
+        font-size: 14px; /* 0.875rem = 14px */
+        font-weight: 500;
+        border-radius: 9999px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px; /* 0.5rem = 8px */
+    }
+    
+    .header-center .action-btn .material-icons {
+        font-size: 18px; /* 1.125rem = 18px - icon size */
+    }
+    
+    .header-center .action-btn:hover {
+        background: #099995;
+        border-color: #099995;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+    }
+    
+    /* Search Button */
+    #search-toggle-center {
+        background: transparent;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    #search-toggle-center .material-icons {
+        color: var(--ivy-ink, #2B2C28);
+        font-size: 18px;
+    }
+    
+    #search-toggle-center:hover {
+        background: rgba(10, 186, 181, 0.1);
+        border-color: var(--ivy-primary);
+    }
+    
+    /* Cart Icon Button */
+    .cart-icon-btn {
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 2px solid rgba(43, 44, 40, 0.1);
+        border-radius: 50%;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .cart-icon-btn .material-icons {
+        font-size: 20px;
+        color: var(--ivy-text-primary, #2B2C28);
+    }
+
+    .cart-icon-btn:hover {
+        background: rgba(10, 186, 181, 0.1);
+        border-color: var(--ivy-primary);
+    }
+
+    .cart-badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 4px;
+        background: var(--ivy-primary, #0ABAB5);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 10px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Montserrat', sans-serif;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Language Switcher Dropdown */
+    #lang-toggle-btn-center {
+        background: transparent;
+        border: none;
+        padding: 8px 12px; /* 0.5rem 0.75rem = 8px 12px */
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px; /* 0.5rem = 8px */
+        transition: all 0.3s ease;
+        height: 36px;
+    }
+    
+    #lang-toggle-btn-center .material-icons {
+        color: var(--ivy-ink, #2B2C28);
+        font-size: 18px;
+    }
+    
+    #lang-toggle-btn-center #current-lang-center {
+        color: var(--ivy-ink, #2B2C28);
+        font-size: 14px;
+        line-height: 1;
+    }
+    
+    #lang-toggle-btn-center:hover {
+        background: rgba(10, 186, 181, 0.1);
+        border-color: var(--ivy-primary);
+    }
+    
+    /* Theme Toggle */
+    .header-center .theme-toggle {
+        background: transparent;
+        border: none;
+        color: var(--ivy-ink);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    .header-center .theme-toggle:hover {
+        background: rgba(43, 44, 40, 0.1);
+    }
+    
+    /* Megamenu - Same styling */
+    .header-center .megamenu {
+        position: fixed;
+        top: 100%;
+        left: 0;
+        width: 100vw;
+        max-height: 0; /* Use max-height instead of height for smooth transition */
+        background: var(--megamenu-bg);
+        border-top: 1px solid rgba(43, 44, 40, 0.1);
+        overflow: hidden;
+        transition: max-height 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    overflow 0s 1.15s; /* Delay overflow: 0.15s (delay) + 1s (transition) = 1.15s */
+        pointer-events: none;
+        z-index: 30;
+        transition-delay: 0.15s, 0s; /* 0.15s delay for max-height, 0s for overflow (handled above) */
+    }
+    
+    .header-center .megamenu-inner {
+        padding: 3rem 0;
+        max-width: 1400px;
+        margin: 0 auto;
+        opacity: 0;
+        transition: opacity 1s ease;
+        transition-delay: 0.15s; /* Start fading when container starts collapsing */
+    }
+    
+    .header-center .nav-item:hover .megamenu,
+    .header-center .megamenu:hover {
+        max-height: 80vh; /* Expand to max height */
+        overflow-y: auto; /* Scroll if content exceeds max-height */
+        pointer-events: auto;
+        transition: max-height 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    overflow 0s 0s; /* No delay when opening */
+        transition-delay: 0s, 0s; /* No delay when opening */
+    }
+    
+    .header-center .nav-item:hover .megamenu .megamenu-inner,
+    .header-center .megamenu:hover .megamenu-inner {
+        opacity: 1;
+        transition-delay: 0.25s; /* Fade in after container starts expanding */
+    }
+    
+    /* Safe zone - invisible padding for easier mouse movement */
+    .header-center .megamenu::before {
+        content: '';
+        position: absolute;
+        top: -50px; /* Reduced from -80px */
+        left: 0;
+        right: 0;
+        height: 50px;
+        background: transparent;
+        pointer-events: auto;
+    }
+    
+    /* Additional safe zone on sides */
+    .header-center .megamenu::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -20px;
+        right: -20px;
+        bottom: 0;
+        background: transparent;
+        pointer-events: none; /* Disabled - let content handle clicks */
+        z-index: -1;
+    }
+    
+    .header-center .megamenu-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 3.5rem;
+        padding: 0 2rem;
+    }
+    
+    .header-center .megamenu-column-title {
+        font-family: var(--ivy-font-ui);
+        font-size: 0.6875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--ivy-text-muted);
+        margin-bottom: 2rem;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    
+    .header-center .nav-item:hover .megamenu-column-title,
+    .header-center .megamenu:hover .megamenu-column-title {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .header-center .megamenu-column-title:not(:first-child) {
+        margin-top: 2.5rem;
+    }
+    
+    .header-center .megamenu-link {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.75rem 1rem;
+        margin: 0 -1rem;
+        font-family: var(--ivy-font-body);
+        font-size: 0.9375rem;
+        font-weight: 400;
+        color: var(--ivy-text-primary);
+        border-radius: 0.5rem;
+        transition: color 0.3s ease, transform 0.3s ease, background-color 0.3s ease, opacity 0.4s ease;
+        transform-origin: left center;
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    
+    .header-center .nav-item:hover .megamenu-link,
+    .header-center .megamenu:hover .megamenu-link {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    /* Staggered animation for menu items */
+    .header-center .megamenu-link:nth-child(1) { transition-delay: 0.05s; }
+    .header-center .megamenu-link:nth-child(2) { transition-delay: 0.08s; }
+    .header-center .megamenu-link:nth-child(3) { transition-delay: 0.11s; }
+    .header-center .megamenu-link:nth-child(4) { transition-delay: 0.14s; }
+    .header-center .megamenu-link:nth-child(5) { transition-delay: 0.17s; }
+    .header-center .megamenu-link:nth-child(6) { transition-delay: 0.20s; }
+    .header-center .megamenu-link:nth-child(7) { transition-delay: 0.23s; }
+    .header-center .megamenu-link:nth-child(8) { transition-delay: 0.26s; }
+    .header-center .megamenu-link:nth-child(9) { transition-delay: 0.29s; }
+    .header-center .megamenu-link:nth-child(10) { transition-delay: 0.32s; }
+    
+    .header-center .megamenu-link:hover {
+        color: var(--ivy-primary);
+        background-color: rgba(10, 186, 181, 0.05);
+        transform: translateX(8px) !important;
+    }
+    
+    .header-center .megamenu-link .material-icons {
+        font-size: 1.35rem;
+        color: currentColor;
+        opacity: 0.5;
+    }
+    
+    .header-center .megamenu-link:hover .material-icons {
+        opacity: 0.8;
+    }
+    
+    /* ============================================
+       RESPONSIVE DESIGN
+    ============================================ */
+    
+    /* Tablet Vertical (768px - 1023px) - Use mobile menu */
+    @media (max-width: 1023px) and (min-width: 768px) {
+        .header-center .container {
+            padding: 12px 24px;
+            min-height: 72px;
+            gap: 24px;
+        }
+        
+        .header-center.logo-hidden .container {
+            min-height: 56px;
+            padding: 8px 24px;
+        }
+        
+        .header-center .logo-link {
+            height: 44px;
+        }
+        
+        /* Hide navigation on tablet - use mobile menu */
+        .header-center .nav-section {
+            display: none;
+        }
+        
+        .header-center .nav-link {
+            font-size: 14px;
+            padding: 12px 12px;
+        }
+        
+        /* Keep booking button on tablet */
+        .header-center .right-controls .action-btn {
+            display: inline-flex;
+            padding: 6px 14px;
+            font-size: 14px;
+            height: 32px;
+        }
+        
+        .header-center .right-controls .action-btn .material-icons {
+            font-size: 16px;
+        }
+        
+        /* Compact megamenu on tablet */
+        .header-center .megamenu-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            padding: 0 16px;
+        }
+        
+        .header-center .megamenu-inner {
+            padding: 24px 0;
+        }
+        
+        .header-center .megamenu-link {
+            font-size: 14px;
+            padding: 8px 12px;
+        }
+        
+        /* Show mobile menu button on tablet */
+        .header-center .mobile-menu-btn {
+            display: flex;
+        }
+    }
+    
+    /* Mobile (< 768px) */
+    @media (max-width: 767px) {
+        .header-center .container {
+            grid-template-columns: auto 1fr auto;
+            gap: 12px;
+            padding: 12px 16px;
+            min-height: 60px;
+        }
+        
+        .header-center.logo-hidden .container {
+            min-height: 56px;
+            padding: 8px 16px;
+        }
+        
+        .header-center .center-section {
+            gap: 6px;
+        }
+        
+        .header-center .logo-link {
+            height: 36px;
+        }
+        
+        .header-center .nav-section {
+            display: none;
+        }
+        
+        .header-center .left-controls,
+        .header-center .right-controls {
+            gap: 8px;
+        }
+         c
+        /* Compact icons on mobile */
+        #search-toggle-center,
+        .header-center .theme-toggle {
+            width: 36px;
+            height: 36px;
+        }
+        
+        #search-toggle-center .material-icons,
+        .header-center .theme-toggle .material-icons {
+            font-size: 20px;
+        }
+        
+        /* Language Switcher - Icon Only on Mobile */
+        #lang-toggle-btn-center {
+            padding: 0.5rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            gap: 0;
+        }
+        
+        #lang-toggle-btn-center #current-lang-center,
+        #lang-toggle-btn-center #lang-dropdown-icon-center {
+            display: none;
+        }
+        
+        #lang-toggle-btn-center .material-icons {
+            font-size: 20px;
+        }
+        
+        /* Hide booking button on mobile */
+        .header-center .right-controls .action-btn {
+            display: none;
+        }
+        
+        /* Show mobile menu button */
+        .header-center .mobile-menu-btn {
+            display: flex;
+        }
+    }
+    
+    /* Small Mobile (< 375px) */
+    @media (max-width: 374px) {
+        .header-center .container {
+            padding: 10px 12px;
+            gap: 8px;
+        }
+        
+        .header-center .logo-link {
+            height: 32px;
+        }
+        
+        /* Extra compact controls */
+        #search-toggle-center,
+        #lang-toggle-btn-center,
+        .header-center .theme-toggle,
+        .header-center .mobile-menu-btn {
+            width: 32px;
+            height: 32px;
+        }
+        
+        #lang-toggle-btn-center {
+            padding: 6px;
+        }
+        
+        #search-toggle-center .material-icons,
+        #lang-toggle-btn-center .material-icons,
+        .header-center .theme-toggle .material-icons {
+            font-size: 18px;
+        }
+        
+        .header-center .mobile-menu-btn .material-icons {
+            font-size: 18px;
+        }
+    }
+    
+    /* Mobile Menu Button Base Styles */
+    .header-center .mobile-menu-btn {
+        display: flex; /* Show by default (mobile-first) */
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: transparent;
+        border: none;
+        color: var(--ivy-text-primary);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    .header-center .mobile-menu-btn:hover {
+        background: rgba(43, 44, 40, 0.05);
+    }
+    
+    /* Hide booking button on mobile and tablet (< 1280px) */
+    @media (max-width: 1279px) {
+        .header-center [data-booking-modal-open].action-btn {
+            display: none !important;
+        }
+    }
+    
+    /* Hide on desktop (lg breakpoint) */
+    @media (min-width: 1024px) {
+        .header-center .mobile-menu-btn {
+            display: none !important;
+        }
+    }
+    
+    /* ============================================
+       DARK MODE SUPPORT
+    ============================================ */
+    
+    [data-theme="dark"] .header-center {
+        --header-bg: rgba(38, 41, 41, 0.98);
+        --megamenu-bg: var(--ivy-surface, #262929);
+        
+        border-bottom: 1px solid rgba(232, 230, 227, 0.1);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    [data-theme="dark"] .header-center:has(.nav-item:hover) {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* Dark Mode - Navigation */
+    [data-theme="dark"] .header-center .nav-link {
+        color: rgba(232, 230, 227, 0.7);
+    }
+    
+    [data-theme="dark"] .header-center .nav-link:hover,
+    [data-theme="dark"] .header-center .nav-link.active {
+        color: rgba(232, 230, 227, 1);
+    }
+    
+    /* Dark Mode - Buttons & Icons */
+    [data-theme="dark"] .header-center #search-toggle-center,
+    [data-theme="dark"] .header-center #lang-toggle-btn-center,
+    [data-theme="dark"] .header-center .theme-toggle {
+        border: none;
+    }
+    
+    [data-theme="dark"] .header-center #search-toggle-center .material-icons,
+    [data-theme="dark"] .header-center #lang-toggle-btn-center .material-icons,
+    [data-theme="dark"] .header-center #lang-toggle-btn-center #current-lang-center,
+    [data-theme="dark"] .header-center .theme-toggle {
+        color: rgba(232, 230, 227, 0.9);
+    }
+    
+    [data-theme="dark"] .header-center #search-toggle-center:hover,
+    [data-theme="dark"] .header-center #lang-toggle-btn-center:hover,
+    [data-theme="dark"] .header-center .theme-toggle:hover {
+        background: rgba(16, 200, 194, 0.1);
+        border-color: var(--ivy-primary);
+    }
+    
+    /* Dark Mode - Megamenu */
+    [data-theme="dark"] .header-center .megamenu {
+        background: var(--megamenu-bg);
+        border-top: 1px solid rgba(232, 230, 227, 0.1);
+    }
+    
+    [data-theme="dark"] .header-center .megamenu-link {
+        color: rgba(232, 230, 227, 0.9);
+    }
+    
+    [data-theme="dark"] .header-center .megamenu-link:hover {
+        color: var(--ivy-primary);
+        background-color: rgba(16, 200, 194, 0.05);
+    }
+    
+    /* Dark Mode - Logo */
+    [data-theme="dark"] .header-center .logo-link img {
+        filter: brightness(0) saturate(100%) invert(62%) sepia(44%) saturate(533%) hue-rotate(358deg) brightness(92%) contrast(86%);
+    }
+</style>
+
+<!-- Sticky Center Header -->
+<header id="header-center" class="header-center" role="banner">
+    <div class="container">
+        <!-- Left: Language & Dark Mode -->
+        <div class="left-controls">
+            <!-- Language Switcher Dropdown -->
+            <div class="relative" id="lang-switcher-center">
+                <button id="lang-toggle-btn-center" class="inline-flex items-center gap-2 transition-colors" aria-label="Change Language" aria-haspopup="true" aria-expanded="false">
+                    <i class="material-icons text-lg">language</i>
+                    <span id="current-lang-center" class="font-montserrat font-semibold text-xs">VI</span>
+                    <i class="material-icons text-sm transition-transform duration-200" id="lang-dropdown-icon-center">expand_more</i>
+                </button>
+                
+                <div id="lang-dropdown-menu-center" class="absolute left-0 mt-2 w-32 bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden opacity-0 invisible translate-y-[-10px] transition-all duration-200 z-50">
+                    <button class="lang-option-center w-full px-4 py-2.5 text-left hover:bg-spa-highlight transition-colors flex items-center gap-2 active" data-lang="vi">
+                        <span class="font-montserrat font-medium text-sm text-spa-ink">Tiếng Việt</span>
+                        <i class="material-icons text-spa-primary text-sm ml-auto lang-check-center">check</i>
+                    </button>
+                    <div class="w-full h-px bg-gray-100"></div>
+                    <button class="lang-option-center w-full px-4 py-2.5 text-left hover:bg-spa-highlight transition-colors flex items-center gap-2" data-lang="en">
+                        <span class="font-montserrat font-medium text-sm text-spa-ink">English</span>
+                        <i class="material-icons text-spa-primary text-sm ml-auto lang-check-center opacity-0">check</i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle-center" class="theme-toggle" aria-label="Toggle Dark Mode">
+                <i id="theme-toggle-icon-center" class="material-icons" style="font-size: 18px;">brightness_4</i>
+            </button>
+        </div>
+        
+        <!-- Center: Logo + Navigation -->
+        <div class="center-section">
+            <!-- Logo -->
+            <div class="logo-container">
+                <a href="/" class="logo-link">
+                    <img src="/assets/images/SVG/logo-ivy-beauty-spa-2025.svg" alt="IVY Beauty & Spa" onerror="this.src='/assets/images/logo.png'">
+                </a>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="nav-section">
+                <nav class="flex items-center" data-menu-container role="navigation" aria-label="Main Navigation">
+                    <div class="flex items-center gap-2 text-gray-400">
+                        <i class="material-icons animate-spin">refresh</i>
+                        <span class="text-sm">Đang tải menu...</span>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- Right: Search & Booking -->
+        <div class="right-controls">
+            <!-- Search Icon -->
+            <button id="search-toggle-center" aria-label="Search">
+                <i class="material-icons">search</i>
+            </button>
+
+            <!-- Cart Icon with Badge -->
+            <button onclick="if(typeof window.openCartSidebar === 'function') window.openCartSidebar()" 
+                    id="cart-toggle-center"
+                    class="cart-icon-btn" 
+                    aria-label="Open shopping cart">
+                <i class="material-icons">shopping_cart</i>
+                <span id="header-cart-badge" class="cart-badge">0</span>
+            </button>
+
+            <!-- Booking Button -->
+            <button data-booking-modal-open class="action-btn hidden lg:inline-flex items-center gap-2 ivy-btn ivy-btn-primary">
+                <i class="material-icons text-lg">calendar_month</i>
+                <span data-i18n-key="nav.bookNow">Đặt Lịch Ngay</span>
+            </button>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn-center" class="mobile-menu-btn lg:hidden" aria-label="Open Menu">
+                <i class="material-icons">menu</i>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<!-- Welcome Popup Container - Loaded dynamically -->
+<div id="welcomePopupContainer"></div>
+
+<script>
+    // Sticky Header with Smart Show/Hide
+    (function() {
+        'use strict';
+        
+        const header = document.getElementById('header-center');
+        if (!header) return;
+        
+        let lastScrollY = window.scrollY;
+        let ticking = false;
+        
+        function updateHeader() {
+            const currentScrollY = window.scrollY;
+            
+            // Logo logic:
+            // - Show ONLY when at top (scrollY < 10)
+            // - Hide logo (not header) when scrolled down (scrollY >= 10)
+            if (currentScrollY < 10) {
+                header.classList.remove('logo-hidden');
+            } else {
+                header.classList.add('logo-hidden');
+            }
+            
+            lastScrollY = currentScrollY;
+            ticking = false;
+        }
+        
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', requestTick, { passive: true });
+        
+        // Language switcher dropdown - HANDLED BY global-header.js
+        // Theme toggle - HANDLED BY global-header.js
+        // Search toggle - HANDLED BY global-header.js
+    })();
+</script>
+
+<!-- Load Menu Renderer -->
+<script>
+// Dynamically load menu renderer with proper base URL (only if not already loaded)
+(function() {
+    if (window.MenuRenderer) {
+        console.log('✅ MenuRenderer already loaded');
+        initializeMenu();
+        return;
+    }
+    
+    const baseUrl = window.BASE_URL || '';
+    const script = document.createElement('script');
+    script.type = 'module'; // ES6 module for TypeScript
+    script.src = baseUrl + '/assets/js/dist/infrastructure/menu-renderer.js';
+    script.onload = function() {
+        console.log('✅ MenuRenderer loaded');
+        initializeMenu();
+    };
+    script.onerror = function() {
+        console.error('❌ Failed to load MenuRenderer');
+    };
+    document.head.appendChild(script);
+})();
+
+// Initialize menu from JSON data
+async function initializeMenu() {
+    // Wait for menu container to exist
+    let retries = 0;
+    const maxRetries = 20;
+    
+    console.log('[Menu Init] Waiting for menu container...');
+    
+    while (retries < maxRetries) {
+        const menuContainer = document.querySelector('[data-menu-container]');
+        if (menuContainer) {
+            console.log('[Menu Init] ✅ Menu container found after', retries * 100, 'ms');
+            break;
+        }
+        await new Promise(resolve => setTimeout(resolve, 100));
+        retries++;
+    }
+    
+    const menuContainer = document.querySelector('[data-menu-container]');
+    if (!menuContainer) {
+        console.error('[Menu Init] ❌ Menu container not found after', maxRetries * 100, 'ms');
+        return;
+    }
+    
+    if (typeof MenuRenderer === 'undefined') {
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    
+    if (typeof MenuRenderer !== 'undefined') {
+        // Wait for i18n to be ready and initialized
+        let currentLang = 'vi'; // default fallback
+        
+        // PRIORITY 1: Check localStorage first (most reliable)
+        const storedLang = localStorage.getItem('ivy_language');
+        if (storedLang) {
+            currentLang = storedLang;
+            console.log('[Menu Init] Using language from localStorage:', currentLang);
+        } 
+        // PRIORITY 2: Try i18n as fallback
+        else if (window.i18n) {
+            try {
+                currentLang = window.i18n.getLanguage();
+                console.log('[Menu Init] Using language from i18n:', currentLang);
+            } catch (e) {
+                console.warn('[Menu Init] i18n not ready, using default:', currentLang);
+            }
+        }
+        
+        console.log('[Menu Init] Initializing MenuRenderer with language:', currentLang);
+        const baseUrl = window.BASE_URL || '';
+        console.log('[Menu Init] Using BASE_URL:', baseUrl);
+        window.menuRenderer = new MenuRenderer({ language: currentLang, baseUrl: baseUrl });
+        await window.menuRenderer.init('[data-menu-container]');
+        
+        // Set flag to indicate menu is ready
+        window.menuRendererReady = true;
+        
+        console.log('✅ Menu initialized with language:', currentLang);
+        
+        // Trigger custom event to notify other scripts
+        window.dispatchEvent(new CustomEvent('menuRendererReady', { detail: { language: currentLang } }));
+        
+        // Set active menu item based on current page
+        setActiveMenuItem();
+    } else {
+        console.error('MenuRenderer not loaded');
+    }
+}
+
+// Set active menu item based on current page
+function setActiveMenuItem() {
+    const currentPath = window.location.pathname;
+    const navItems = document.querySelectorAll('.header-center .nav-item');
+    
+    navItems.forEach(item => {
+        const link = item.querySelector('.nav-link');
+        if (!link) return;
+        
+        const href = link.getAttribute('href');
+        if (!href) return;
+        
+        // Normalize paths for comparison
+        const normalizedHref = href.replace(/^\.?\//, '').replace(/\/$/, '');
+        const normalizedPath = currentPath.replace(/^\.?\//, '').replace(/\/$/, '');
+        
+        // Check for exact match or if current path starts with href (for subpages)
+        const isActive = normalizedPath === normalizedHref || 
+                        normalizedPath === normalizedHref + '.html' ||
+                        normalizedHref === normalizedPath.replace('.html', '') ||
+                        (normalizedHref && normalizedPath.startsWith(normalizedHref + '/'));
+        
+        if (isActive) {
+            item.classList.add('active');
+            link.classList.add('active');
+            console.log('[Menu] Active menu item set:', href);
+        } else {
+            item.classList.remove('active');
+            link.classList.remove('active');
+        }
+    });
+}
+
+// Load Welcome Popup Component with 10s delay
+(function() {
+    'use strict';
+    
+    // Check if popup should be loaded
+    const hasSeenWelcome = localStorage.getItem('ivyWelcomeComplete');
+    
+    if (!hasSeenWelcome) {
+        // Wait 10 seconds after page load before showing popup
+        setTimeout(() => {
+            const container = document.getElementById('welcomePopupContainer');
+            if (container) {
+                const baseUrl = window.BASE_URL || '';
+                fetch(baseUrl + '/components/welcome-popup.html')
+                    .then(response => response.text())
+                    .then(html => {
+                        container.innerHTML = html;
+                        
+                        // Execute scripts in the loaded HTML
+                        const scripts = container.querySelectorAll('script');
+                        scripts.forEach(oldScript => {
+                            const newScript = document.createElement('script');
+                            if (oldScript.src) {
+                                newScript.src = oldScript.src;
+                            } else {
+                                newScript.textContent = oldScript.textContent;
+                            }
+                            oldScript.parentNode.replaceChild(newScript, oldScript);
+                        });
+                        
+                        console.log('✅ Welcome popup loaded (after 10s delay)');
+                    })
+                    .catch(error => {
+                        console.error('Failed to load welcome popup:', error);
+                    });
+            }
+        }, 10000); // 10 second delay
+    } else {
+        console.log('⏭️ Welcome popup skipped (user already visited)');
+    }
+})();
+
+/**
+ * Update cart count badge in header
+ */
+window.updateCartCount = function() {
+    try {
+        const stored = localStorage.getItem('ivySpaCart');
+        const cart = stored ? JSON.parse(stored) : [];
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+        
+        const badge = document.getElementById('header-cart-badge');
+        if (badge) {
+            badge.textContent = totalItems.toString();
+            badge.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+        
+        console.log(`[Header] Cart count updated: ${totalItems} items`);
+    } catch (error) {
+        console.error('[Header] Failed to update cart count:', error);
+    }
+};
+
+// Update cart count on page load
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.updateCartCount);
+} else {
+    window.updateCartCount();
+}
+
+// Update on storage change (cross-tab sync)
+window.addEventListener('storage', function(e) {
+    if (e.key === 'ivySpaCart') {
+        console.log('[Header] Cart changed in another tab, updating badge...');
+        window.updateCartCount();
+    }
+});
+
+// Update on cartUpdated event
+window.addEventListener('cartUpdated', function() {
+    console.log('[Header] Cart updated event received, updating badge...');
+    window.updateCartCount();
+});
+</script>

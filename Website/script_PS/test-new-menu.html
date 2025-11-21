@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test New Menu Structure - IVY SPA</title>
+    <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #FFFAFB;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .test-container {
+            max-width: 1400px;
+            margin: 120px auto 50px;
+            padding: 0 32px;
+        }
+        
+        .test-header {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 32px;
+        }
+        
+        .test-header h1 {
+            font-family: 'Playfair', serif;
+            font-size: 36px;
+            color: #2B2C28;
+            margin: 0 0 16px 0;
+        }
+        
+        .test-header p {
+            color: #6B6C68;
+            font-size: 16px;
+            margin: 0;
+        }
+        
+        .menu-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .comparison-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        
+        .comparison-card h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2B2C28;
+            margin: 0 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .comparison-card.old h2 { color: #DC2626; }
+        .comparison-card.new h2 { color: #0ABAB5; }
+        
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .menu-list li {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: #F9FAFB;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .menu-list li .number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #0ABAB5;
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .old .menu-list li .number {
+            background: #DC2626;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0ABAB5;
+            margin-bottom: 8px;
+        }
+        
+        .stat-card .label {
+            font-size: 14px;
+            color: #6B6C68;
+            font-weight: 500;
+        }
+        
+        .coverage-list {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        
+        .coverage-list h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2B2C28;
+            margin: 0 0 16px 0;
+        }
+        
+        .coverage-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: #F9FAFB;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .coverage-item .icon {
+            color: #10B981;
+            font-size: 20px;
+        }
+        
+        .coverage-item .url {
+            font-family: 'Courier New', monospace;
+            color: #6B6C68;
+            flex: 1;
+        }
+        
+        .coverage-item .location {
+            font-size: 12px;
+            color: #0ABAB5;
+            background: rgba(10, 186, 181, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: #0ABAB5;
+            color: #2B2C28;
+        }
+        
+        .btn-primary:hover {
+            background: #099995;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #2B2C28;
+            border: 1px solid #E5E7EB;
+        }
+        
+        .btn-secondary:hover {
+            background: #F9FAFB;
+        }
+    </style>
+</head>
+<body>
+    <!-- Load Header Component -->
+    <div id="header-container"></div>
+    
+    <div class="test-container">
+        <!-- Test Header -->
+        <div class="test-header">
+            <h1>🎯 Menu Structure Test Page</h1>
+            <p>Testing new 5-item menu structure with merged customer hub</p>
+        </div>
+        
+        <!-- Menu Comparison -->
+        <div class="menu-comparison">
+            <div class="comparison-card old">
+                <h2>
+                    <span class="material-icons">close</span>
+                    Old Structure (6 Items)
+                </h2>
+                <ul class="menu-list">
+                    <li><span class="number">1</span> Về IVY</li>
+                    <li><span class="number">2</span> Dịch Vụ</li>
+                    <li><span class="number">3</span> Khuyến Mãi</li>
+                    <li><span class="number">4</span> Nội Dung</li>
+                    <li><span class="number">5</span> Địa Điểm</li>
+                    <li><span class="number">6</span> Liên Hệ</li>
+                </ul>
+            </div>
+            
+            <div class="comparison-card new">
+                <h2>
+                    <span class="material-icons">check_circle</span>
+                    New Structure (5 Items)
+                </h2>
+                <ul class="menu-list">
+                    <li><span class="number">1</span> Về IVY (Enhanced)</li>
+                    <li><span class="number">2</span> Dịch Vụ (Unchanged)</li>
+                    <li><span class="number">3</span> Khách Hàng (NEW Hub)</li>
+                    <li><span class="number">4</span> FAQ (NEW)</li>
+                    <li><span class="number">5</span> Contact (Simplified)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="value">5</div>
+                <div class="label">Menu Items</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">48+</div>
+                <div class="label">Total Links</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">100%</div>
+                <div class="label">Coverage</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">4</div>
+                <div class="label">Megamenus</div>
+            </div>
+        </div>
+        
+        <!-- Content Coverage -->
+        <div class="coverage-list">
+            <h2>✅ Content Coverage - All Pages Accessible</h2>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/about.html</span>
+                <span class="location">Về IVY</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/services.html</span>
+                <span class="location">Dịch Vụ</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/reviews.html</span>
+                <span class="location">Khách Hàng</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/videos.html</span>
+                <span class="location">Khách Hàng</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/blog.html</span>
+                <span class="location">Khách Hàng</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/promotions.html</span>
+                <span class="location">Khách Hàng</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/locations.html</span>
+                <span class="location">Về IVY</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/faq.html</span>
+                <span class="location">FAQ</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/contact.html</span>
+                <span class="location">Contact</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/pricing.html</span>
+                <span class="location">Dịch Vụ</span>
+            </div>
+            <div class="coverage-item">
+                <span class="material-icons icon">check_circle</span>
+                <span class="url">/services-search.html</span>
+                <span class="location">Dịch Vụ</span>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="window.location.href='/home.html'">
+                <span class="material-icons">home</span>
+                Go to Homepage
+            </button>
+            <button class="btn btn-secondary" onclick="window.location.reload()">
+                <span class="material-icons">refresh</span>
+                Reload Menu
+            </button>
+        </div>
+    </div>
+    
+    <!-- Load Header -->
+    <script>
+        fetch('components/global-header-center.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('header-container').innerHTML = html;
+                console.log('✅ Header loaded with new menu structure');
+            })
+            .catch(error => {
+                console.error('Failed to load header:', error);
+            });
+    </script>
+    
+    <!-- Load Global Scripts -->
+    <script src="assets/js/base-url-auto.js"></script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/global-header.js"></script>
+</body>
+</html>

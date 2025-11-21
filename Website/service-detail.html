@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chi tiết dịch vụ tại IVY Beauty & Spa - Thẩm mỹ Y khoa cao cấp">
+    <title>Chi tiết dịch vụ | IVY Beauty & Spa</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link rel="stylesheet" href="assets/css/material-icons-local.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- FUTURA Font -->
+    <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css">
+    
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/layout-fix.css">
+    <link rel="stylesheet" href="assets/css/mobile-optimization.css">
+    <link rel="stylesheet" href="assets/css/service-detail-overflow-fix.css">
+    <link rel="stylesheet" href="assets/css/dark-mode-text-fix.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spa-primary': '#0ABAB5',
+                        'spa-gold': '#BF9850',
+                        'spa-ink': '#2B2C28',
+                        'spa-body': '#FFFAFB'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'futura': ['Futura', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="page-service-detail">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Global Header -->
+    <div id="globalHeader"></div>
+
+    <!-- Global Search Panel -->
+    <div id="globalSearchPanel"></div>
+
+    <!-- Breadcrumb -->
+    <div id="breadcrumb"></div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Error State -->
+        <div id="serviceError" style="display: none; padding: 120px 0; text-align: center;">
+            <div class="container">
+                <span class="material-icons" style="font-size: 80px; color: rgba(43, 44, 40, 0.2); margin-bottom: 24px;">error_outline</span>
+                <h2 style="font-family: 'Playfair', serif; font-size: 32px; font-weight: 700; margin-bottom: 16px;">Không tìm thấy dịch vụ</h2>
+                <p style="font-family: 'Futura', sans-serif; font-size: 16px; color: rgba(43, 44, 40, 0.6); margin-bottom: 32px;">
+                    Dịch vụ bạn tìm kiếm không tồn tại hoặc đã bị xóa.
+                </p>
+                <a href="services.html" class="btn btn-primary">
+                    <span class="material-icons">arrow_back</span>
+                    <span>Quay lại danh sách dịch vụ</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Service Detail Components (Hidden until data loaded) -->
+        <div id="serviceContent" style="display: none;">
+            <!-- Hero Section -->
+            <div id="serviceHero"></div>
+            
+            <!-- Overview & Quick Info -->
+            <div id="serviceOverview"></div>
+            
+            <!-- Tabbed Content Section -->
+            <section class="service-details-tabs" style="padding: 80px 0; background: var(--ivy-body, #FFFAFB);">
+                <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 24px;">
+                    <!-- Tab Navigation -->
+                    <div class="details-tab-nav">
+                        <button class="details-tab active" data-tab="service-info" onclick="switchDetailsTab('service-info')">
+                            <span class="material-icons">info</span>
+                            <span class="tab-label-full" data-i18n="tabs.serviceInfo">Chi Tiết Dịch Vụ</span>
+                            <span class="tab-label-short">Chi Tiết</span>
+                        </button>
+                        <button class="details-tab" data-tab="results-pricing" onclick="switchDetailsTab('results-pricing')">
+                            <span class="material-icons">photo_camera</span>
+                            <span class="tab-label-full" data-i18n="tabs.resultsPricing">Kết Quả & Giá</span>
+                            <span class="tab-label-short">Kết Quả</span>
+                        </button>
+                        <button class="details-tab" data-tab="reviews" onclick="switchDetailsTab('reviews')">
+                            <span class="material-icons">star</span>
+                            <span class="tab-label-full" data-i18n="tabs.reviews">Đánh Giá</span>
+                            <span class="tab-label-short">Đánh Giá</span>
+                        </button>
+                        <button class="details-tab" data-tab="aftercare" onclick="switchDetailsTab('aftercare')">
+                            <span class="material-icons">health_and_safety</span>
+                            <span class="tab-label-full" data-i18n="tabs.aftercare">Chăm Sóc Sau Liệu Trình</span>
+                            <span class="tab-label-short">Chăm Sóc</span>
+                        </button>
+                        <button class="details-tab" data-tab="faq" onclick="switchDetailsTab('faq')">
+                            <span class="material-icons">help_outline</span>
+                            <span class="tab-label-full" data-i18n="tabs.faq">FAQ</span>
+                            <span class="tab-label-short">FAQ</span>
+                        </button>
+                    </div>
+
+                    <!-- All Sections in Flat Layout (No Tab Wrappers) -->
+                    <div class="service-details-content">
+                        <!-- Service Info Sections -->
+                        <div id="serviceBenefits"></div>
+                        <div id="serviceProcess"></div>
+                        <div id="serviceTechnology"></div>
+                        
+                        <!-- Results & Pricing Sections -->
+                        <div id="beforeAfter"></div>
+                        <div id="servicePricing"></div>
+                        
+                        <!-- Reviews Section -->
+                        <div id="serviceReviews"></div>
+                        
+                        <!-- Aftercare Section -->
+                        <div id="serviceAftercare"></div>
+                        
+                        <!-- FAQ Section -->
+                        <div id="serviceFaq"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Related Services -->
+            <div id="relatedServices"></div>
+            
+            <!-- Final Booking CTA -->
+            <div id="bookingCta"></div>
+        </div>
+
+        <style>
+        /* Service Details Tabs */
+        .service-details-tabs {
+            background: var(--ivy-body, #FFFAFB);
+            position: relative;
+        }
+
+        [data-theme="dark"] .service-details-tabs {
+            background: #0f1010;
+        }
+
+        /* Container styling */
+        .service-details-tabs .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .details-tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid rgba(10, 186, 181, 0.15);
+            padding: 24px 0 0 0;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 70px;
+            background: var(--ivy-body, #FFFAFB);
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        [data-theme="dark"] .details-tab-nav {
+            background: #0f1010;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .details-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 32px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(43, 44, 40, 0.6);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            margin-bottom: -2px;
+            will-change: color, border-color, background;
+        }
+
+        [data-theme="dark"] .details-tab {
+            color: rgba(232, 230, 227, 0.6);
+        }
+
+        .details-tab:hover {
+            color: var(--ivy-primary, #0ABAB5);
+            background: rgba(10, 186, 181, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .details-tab.active {
+            color: var(--ivy-primary, #0ABAB5);
+            border-bottom-color: var(--ivy-primary, #0ABAB5);
+            background: rgba(10, 186, 181, 0.08);
+        }
+
+        .details-tab .material-icons {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+        
+        .details-tab:hover .material-icons,
+        .details-tab.active .material-icons {
+            transform: scale(1.1);
+        }
+
+        /* Service details content - flat layout */
+        .service-details-content {
+            width: 100%;
+            scroll-margin-top: 150px; /* Account for sticky nav */
+        }
+        
+        .service-details-content > div {
+            margin-bottom: 0;
+            scroll-margin-top: 150px; /* Snap offset for sticky header + nav */
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Optional: Gentle scroll snap (not forced) */
+        @media (min-width: 768px) {
+            .service-details-content {
+                scroll-snap-type: y proximity; /* Proximity = gentle snap */
+            }
+            
+            .service-details-content > div[id] {
+                scroll-snap-align: start;
+                scroll-snap-stop: normal;
+            }
+        }
+
+        /* Tab label visibility control */
+        .tab-label-short {
+            display: none;
+        }
+        
+        .tab-label-full {
+            display: inline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            /* Hide full labels, show short labels on mobile */
+            .tab-label-full {
+                display: none;
+            }
+            
+            .tab-label-short {
+                display: inline;
+            }
+            
+            .details-tab-nav {
+                flex-direction: row;
+                gap: 6px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 8px 4px 0;
+                justify-content: flex-start;
+                flex-wrap: nowrap; /* Force single line */
+            }
+            
+            .details-tab-nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .details-tab {
+                min-width: auto; /* Auto width based on content */
+                flex-shrink: 0;
+                padding: 8px 4px;
+                font-size: 12px;
+                gap: 4px;
+            }
+            
+            .details-tab .material-icons {
+                font-size: 18px;
+            }
+            
+            .details-tab span {
+                white-space: nowrap;
+            }
+        }
+        </style>
+
+        <script>
+        // Auto-switch tabs based on scroll position - Variables MUST be declared first
+        let tabScrollObserver = null;
+        let isUserScrolling = true;
+        let visibleSections = new Set();
+        
+        // Scroll to section when tab clicked
+        window.switchDetailsTab = function(tabId, preventScroll = false) {
+            // Map tab IDs to first section in that group
+            const tabToSection = {
+                'service-info': 'serviceBenefits',
+                'results-pricing': 'beforeAfter',
+                'reviews': 'serviceReviews',
+                'aftercare': 'serviceAftercare',
+                'faq': 'serviceFaq'
+            };
+            
+            const sectionId = tabToSection[tabId];
+            if (!sectionId) return;
+            
+            const section = document.getElementById(sectionId);
+            if (!section) {
+                console.error(`❌ Section not found: ${sectionId}`);
+                return;
+            }
+            
+            // Disable auto-update temporarily
+            isUserScrolling = false;
+            
+            // Update active tab button
+            document.querySelectorAll('.details-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const targetBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            if (targetBtn) targetBtn.classList.add('active');
+            
+            // Scroll to section
+            if (!preventScroll) {
+                const tabNav = document.querySelector('.details-tab-nav');
+                const offset = tabNav ? tabNav.offsetHeight + 80 : 150;
+                const top = section.getBoundingClientRect().top + window.pageYOffset - offset;
+                
+                window.scrollTo({
+                    top: top,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // Re-enable auto-update after scroll
+            setTimeout(() => {
+                isUserScrolling = true;
+            }, 1000);
+        };
+
+        // Auto-update active tab based on scroll position
+        function initTabScrollObserver() {
+            let checkAttempts = 0;
+            const maxAttempts = 15;
+            
+            const checkAndInit = () => {
+                checkAttempts++;
+                
+                // Map sections to their tabs
+                const sectionToTab = {
+                    'serviceBenefits': 'service-info',
+                    'serviceProcess': 'service-info',
+                    'serviceTechnology': 'service-info',
+                    'beforeAfter': 'results-pricing',
+                    'servicePricing': 'results-pricing',
+                    'serviceReviews': 'reviews',
+                    'serviceAftercare': 'aftercare',
+                    'serviceFaq': 'faq'
+                };
+
+                const sections = Object.keys(sectionToTab)
+                    .map(id => document.getElementById(id))
+                    .filter(el => el !== null);
+
+                if (sections.length === 0) {
+                    if (checkAttempts < maxAttempts) {
+                        console.log(`⏳ Waiting for sections... (${checkAttempts}/${maxAttempts})`);
+                        setTimeout(checkAndInit, 500);
+                        return;
+                    } else {
+                        console.warn('❌ Sections not found');
+                        return;
+                    }
+                }
+                
+                console.log(`✅ Found ${sections.length} sections, initializing scroll tracker`);
+
+                let currentActiveTab = 'service-info';
+                let scrollTimer;
+                let lastScrollTime = 0;
+                
+                // Scroll handler - optimized for performance
+                function handleScroll() {
+                    if (!isUserScrolling) return;
+                    
+                    const now = Date.now();
+                    
+                    // Throttle: Execute max once per 50ms
+                    if (now - lastScrollTime < 50) return;
+                    lastScrollTime = now;
+                    
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                    const viewportMiddle = scrollTop + 200; // 200px from top
+                    
+                    // Find which section we're in
+                    let targetTab = null;
+                    
+                    for (const section of sections) {
+                        const rect = section.getBoundingClientRect();
+                        const sectionTop = rect.top + scrollTop;
+                        const sectionBottom = sectionTop + rect.height;
+                        
+                        if (viewportMiddle >= sectionTop && viewportMiddle < sectionBottom) {
+                            targetTab = sectionToTab[section.id];
+                            break;
+                        }
+                    }
+                    
+                    // Update active tab if changed
+                    if (targetTab && targetTab !== currentActiveTab) {
+                        currentActiveTab = targetTab;
+                        
+                        // Use requestAnimationFrame for smooth DOM update
+                        requestAnimationFrame(() => {
+                            document.querySelectorAll('.details-tab').forEach(btn => {
+                                btn.classList.remove('active');
+                            });
+                            const targetBtn = document.querySelector(`[data-tab="${targetTab}"]`);
+                            if (targetBtn) {
+                                targetBtn.classList.add('active');
+                                console.log(`🔄 Active tab: ${targetTab}`);
+                            }
+                        });
+                    }
+                }
+                
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                console.log('🎯 Scroll tracker active');
+            };
+            
+            checkAndInit();
+        }
+
+        // Initialize when page loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initTabScrollObserver);
+        } else {
+            initTabScrollObserver();
+        }
+        </script>
+    </main>
+
+    <!-- Footer Components -->
+    <div id="prefooterCta"></div>
+    <div id="footer"></div>
+    <div id="quickContactDock"></div>
+    <div id="cartSidebar"></div>
+    <div id="bookingModal"></div>
+    <div id="journeyDetailModal"></div>
+    <div id="goToTop"></div>
+
+    <!-- Early Load Scripts -->
+    <script src="assets/js/i18n.js"></script>
+    <script>
+        // Initialize i18n system
+        function initializeI18n() {
+            if (typeof I18n !== 'undefined') {
+                const i18n = new I18n();
+                i18n.loadTranslations(i18n.currentLanguage, 'common').then(() => {
+                    i18n.translatePage();
+                    window.dispatchEvent(new Event('i18nReady'));
+                });
+                
+                window.addEventListener('languagechange', (e) => {
+                    i18n.loadTranslations(e.detail.language, 'common').then(() => {
+                        i18n.translatePage();
+                    });
+                });
+            }
+        }
+    </script>
+
+    <!-- Component Loader Script -->
+    <script>
+        (function() {
+            'use strict';
+            
+            const components = [
+                // Global components
+                { id: 'globalHeader', path: 'components/global-header-center.html' },
+                { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+                { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+                
+                // Service detail components (Optimized order)
+                { id: 'serviceHero', path: 'components/services/detail-hero.html' },
+                { id: 'serviceOverview', path: 'components/services/detail-overview.html' },
+                { id: 'serviceBenefits', path: 'components/services/detail-benefits.html' },
+                { id: 'serviceProcess', path: 'components/services/service-process.html' },
+                { id: 'serviceTechnology', path: 'components/services/detail-technology.html' },
+                { id: 'beforeAfter', path: 'components/services/detail-before-after.html' },
+                { id: 'servicePricing', path: 'components/services/detail-pricing.html' },
+                { id: 'serviceReviews', path: 'components/services/detail-reviews-enhanced.html' },
+                { id: 'serviceAftercare', path: 'components/services/detail-aftercare.html' },
+                { id: 'serviceFaq', path: 'components/services/detail-faq.html' },
+                { id: 'relatedServices', path: 'components/services/related-services.html' },
+                { id: 'bookingCta', path: 'components/services/booking-cta.html' },
+                
+                // Footer components
+                { id: 'prefooterCta', path: 'components/prefooter-cta.html' },
+                { id: 'footer', path: 'components/footer.html' },
+                { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+                { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
+                { id: 'bookingModal', path: 'components/booking-modal.html' },
+                { id: 'journeyDetailModal', path: 'components/reviews/beauty-journey-detail-modal.html' },
+                { id: 'goToTop', path: 'components/go-to-top.html' }
+            ];
+            
+            const scripts = [
+                'assets/js/global-header.js',
+                'assets/js/global-search.js',
+                'assets/js/keyboard-navigation.js',
+                'assets/js/service-detail.js',
+                'assets/js/aftercare-renderer.js',
+                'assets/js/quick-contact-dock.js',
+                'assets/js/dist/components/cart-sidebar.js?v=2025-11-20',
+                'assets/js/booking-modal.js'
+            ];
+            
+            async function loadComponent(component) {
+                try {
+                    const response = await fetch(component.path);
+                    if (!response.ok) {
+                        console.warn(`Failed to load ${component.path}: ${response.status}`);
+                        return;
+                    }
+                    const html = await response.text();
+                    const container = document.getElementById(component.id);
+                    if (container) {
+                        container.innerHTML = html;
+                        // Execute inline scripts
+                        const scripts = container.querySelectorAll('script');
+                        scripts.forEach(script => {
+                            const newScript = document.createElement('script');
+                            if (script.src) {
+                                newScript.src = script.src;
+                            } else {
+                                newScript.textContent = script.textContent;
+                            }
+                            document.body.appendChild(newScript);
+                        });
+                    }
+                } catch (error) {
+                    console.error(`Error loading ${component.id}:`, error);
+                }
+            }
+            
+            // Initialize breadcrumb with dynamic service
+            async function initBreadcrumb() {
+                try {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const serviceId = urlParams.get('id');
+                    
+                    // Get service data if available
+                    const serviceName = window.serviceData?.name || 
+                                        { vi: 'Dịch Vụ', en: 'Service' };
+                    const categoryName = window.serviceData?.category?.name || 
+                                         { vi: 'Danh Mục', en: 'Category' };
+                    
+                    const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+                    const breadcrumb = new BreadcrumbRenderer({
+                        containerId: 'breadcrumb',
+                        items: [
+                            { label: 'nav.home', href: 'home.html', icon: 'home' },
+                            { label: 'nav.services', href: 'services.html' },
+                            { label: categoryName, href: `category.html?id=${window.serviceData?.category_id || ''}` },
+                            { label: serviceName }
+                        ]
+                    });
+                    breadcrumb.render();
+                    
+                    // Re-render when i18n ready or language changes
+                    window.addEventListener('i18nReady', () => breadcrumb.render());
+                    window.addEventListener('languagechange', () => breadcrumb.render());
+                } catch (error) {
+                    console.error('Error initializing breadcrumb:', error);
+                }
+            }
+            
+            async function initPage() {
+                console.log('[Service Detail] Loading components...');
+                
+                // Load all components in parallel
+                await Promise.all(components.map(loadComponent));
+                
+                // Initialize i18n system
+                initializeI18n();
+                
+                console.log('[Service Detail] Loading scripts...');
+                
+                // Load scripts sequentially with new method
+                for (const src of scripts) {
+                    await new Promise((resolve) => {
+                        const script = document.createElement('script');
+                        script.src = src;
+                        script.async = false;
+                        script.onload = () => resolve();
+                        script.onerror = () => {
+                            console.error(`Failed to load ${src}`);
+                            resolve();
+                        };
+                        document.body.appendChild(script);
+                    });
+                }
+                
+                // Small delay for scripts to initialize
+                await new Promise(resolve => setTimeout(resolve, 200));
+                
+                // Initialize breadcrumb with dynamic service
+                await initBreadcrumb();
+                
+                // Wait for header to initialize
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                // Re-initialize header
+                if (typeof window.reinitGlobalHeader === 'function') {
+                    window.reinitGlobalHeader();
+                }
+                
+                // Initialize keyboard navigation
+                if (typeof window.KeyboardNavigation === 'function') {
+                    new window.KeyboardNavigation().init();
+                }
+                
+                console.log('[Service Detail] Page initialization complete');
+                
+                // Hide loading screen
+                setTimeout(() => {
+                    const loader = document.getElementById('loadingScreen');
+                    if (loader) {
+                        loader.classList.add('hidden');
+                        setTimeout(() => loader.remove(), 500);
+                    }
+                }, 300);
+            }
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPage);
+            } else {
+                initPage();
+            }
+        })();
+    </script>
+</body>
+</html>

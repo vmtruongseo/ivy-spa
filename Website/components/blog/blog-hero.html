@@ -1,0 +1,208 @@
+﻿<!-- Blog Hero -->
+<section class="blog-hero">
+  <div class="hero-container">
+    <span class="hero-badge">
+      <span class="material-symbols-outlined">auto_stories</span>
+      <span>Blog Làm Đẹp</span>
+    </span>
+
+    <h1 class="font-playfair">
+      Bí Quyết & Kiến Thức <br>
+      <span class="highlight">Làm Đẹp Từ Chuyên Gia</span>
+    </h1>
+
+    <p class="hero-description">
+      Khám phá xu hướng thẩm mỹ mới nhất, bí quyết chăm sóc da và những chia sẻ hữu ích từ đội ngũ chuyên gia IVY Beauty Spa.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <strong>120+</strong>
+        <span>Bài viết</span>
+      </div>
+      <div class="stat-item">
+        <strong>8</strong>
+        <span>Chuyên mục</span>
+      </div>
+      <div class="stat-item">
+        <strong>Mỗi tuần</strong>
+        <span>Cập nhật mới</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blog-hero {
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--primary-color) 3%, var(--background-color)) 0%,
+      var(--background-color) 50%,
+      color-mix(in srgb, var(--primary-color) 5%, var(--background-color)) 100%);
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blog-hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle,
+      color-mix(in srgb, var(--primary-color) 10%, transparent) 0%,
+      transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 48px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: color-mix(in srgb, var(--primary-color) 10%, var(--background-secondary));
+    border: 2px solid var(--primary-color);
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 24px;
+  }
+
+  .hero-badge .material-symbols-outlined {
+    font-size: 20px;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .blog-hero h1 {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-color);
+    margin-bottom: 24px;
+  }
+
+  .highlight {
+    color: var(--primary-color);
+  }
+
+  .hero-description {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stat-item strong {
+    font-family: 'Playfair', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+  }
+
+  .stat-item span {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .blog-hero {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--primary-color) 5%, #1a1d1d) 0%,
+      #1a1d1d 50%,
+      color-mix(in srgb, var(--primary-color) 8%, #1a1d1d) 100%);
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .blog-hero h1 {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .highlight {
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .hero-description {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .hero-badge {
+    background: rgba(10, 186, 181, 0.15);
+    border-color: rgba(10, 186, 181, 0.3);
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .stat-item strong {
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .stat-item span {
+    color: rgba(232, 230, 227, 0.6);
+  }
+
+  @media (max-width: 768px) {
+    .blog-hero {
+      padding: 40px 0 32px;
+    }
+
+    .blog-hero h1 {
+      font-size: 40px;
+    }
+
+    .hero-description {
+      font-size: 16px;
+    }
+
+    .hero-stats {
+      gap: 32px;
+    }
+
+    .stat-item strong {
+      font-size: 28px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .blog-hero h1 {
+      font-size: 32px;
+    }
+
+    .hero-stats {
+      gap: 24px;
+    }
+
+    .stat-item strong {
+      font-size: 24px;
+    }
+
+    .stat-item span {
+      font-size: 14px;
+    }
+  }
+</style>

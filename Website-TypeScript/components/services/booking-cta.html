@@ -1,0 +1,452 @@
+﻿<!-- Booking CTA Section -->
+<section class="booking-cta">
+    <div class="container">
+        <div class="cta-wrapper">
+            <div class="cta-background">
+                <div class="float-circle circle-1"></div>
+                <div class="float-circle circle-2"></div>
+                <div class="float-circle circle-3"></div>
+            </div>
+            
+            <div class="cta-content">
+                <div class="cta-badge">
+                    <span class="material-icons">celebration</span>
+                    <span>Ưu Đãi Đặc Biệt</span>
+                </div>
+                <h2 class="cta-title">
+                    Sẵn Sàng <span class="title-highlight">Biến Đổi</span> Vẻ Đẹp Của Bạn?
+                </h2>
+                <p class="cta-description">
+                    Đặt lịch ngay hôm nay để nhận tư vấn miễn phí từ chuyên gia 
+                    và nhận ưu đãi lên đến 30% cho khách hàng mới.
+                </p>
+                
+                <div class="cta-features">
+                    <div class="feature-item">
+                        <span class="material-icons">check_circle</span>
+                        <span>Tư vấn 24/7 miễn phí</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="material-icons">check_circle</span>
+                        <span>Cam kết hiệu quả</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="material-icons">check_circle</span>
+                        <span>Hoàn tiền 100% nếu không hài lòng</span>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" id="ctaBookingBtn">
+                        <span class="material-icons">event_available</span>
+                        Đặt Lịch Ngay
+                    </button>
+                    <a href="/services-search.html" class="btn btn-outline">
+                        <span class="material-icons">search</span>
+                        Tìm Dịch Vụ
+                    </a>
+                    <a href="tel:02873008989" class="btn btn-secondary">
+                        <span class="material-icons">phone</span>
+                        Gọi Tư Vấn: 028 7300 8989
+                    </a>
+                </div>
+                
+                <div class="cta-trust">
+                    <div class="trust-item">
+                        <div class="trust-icon">
+                            <span class="material-icons">verified</span>
+                        </div>
+                        <div class="trust-text">
+                            <strong>20,000+</strong>
+                            <span>Khách hàng tin tưởng</span>
+                        </div>
+                    </div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item">
+                        <div class="trust-icon">
+                            <span class="material-icons">star</span>
+                        </div>
+                        <div class="trust-text">
+                            <strong>4.9/5</strong>
+                            <span>Đánh giá trung bình</span>
+                        </div>
+                    </div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item">
+                        <div class="trust-icon">
+                            <span class="material-icons">workspace_premium</span>
+                        </div>
+                        <div class="trust-text">
+                            <strong>ISO 9001</strong>
+                            <span>Chứng nhận chất lượng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.booking-cta {
+    padding: 80px 0;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+/* ==================== DARK MODE ==================== */
+[data-theme="dark"] .booking-cta {
+    background: var(--ivy-body, #1a1d1d);
+}
+
+[data-theme="dark"] .cta-wrapper {
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.15) 0%, 
+        rgba(16, 200, 194, 0.2) 50%, 
+        rgba(10, 186, 181, 0.15) 100%);
+}
+
+[data-theme="dark"] .cta-title {
+    color: var(--text-primary-dark, #e8e6e3);
+}
+
+[data-theme="dark"] .title-highlight {
+    color: var(--primary-color);
+}
+
+[data-theme="dark"] .cta-description {
+    color: rgba(232, 230, 227, 0.8);
+}
+
+[data-theme="dark"] .feature-item {
+    color: rgba(232, 230, 227, 0.9);
+}
+
+[data-theme="dark"] .trust-text strong,
+[data-theme="dark"] .trust-text span {
+    color: rgba(232, 230, 227, 0.9);
+}
+
+.cta-wrapper {
+    position: relative;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.08) 0%, 
+        rgba(16, 200, 194, 0.12) 50%, 
+        rgba(10, 186, 181, 0.08) 100%);
+    border: 2px solid rgba(10, 186, 181, 0.2);
+    border-radius: 24px;
+    padding: 80px 60px;
+    overflow: hidden;
+}
+
+.cta-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.float-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(10, 186, 181, 0.08);
+    animation: float 6s ease-in-out infinite;
+}
+
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: -50px;
+    animation-delay: 0s;
+}
+
+.circle-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -80px;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.circle-3 {
+    width: 150px;
+    height: 150px;
+    top: 50%;
+    right: 15%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+.cta-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(10, 186, 181, 0.1);
+    border: 1px solid rgba(10, 186, 181, 0.3);
+    border-radius: 30px;
+    color: var(--ivy-primary, #0ABAB5);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+}
+
+.cta-badge .material-icons {
+    font-size: 18px;
+}
+
+.cta-title {
+    font-family: 'Playfair', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.title-highlight {
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.cta-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--ivy-text-secondary, #6B7280);
+    margin-bottom: 32px;
+}
+
+.cta-features {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ivy-ink, #2B2C28);
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.feature-item .material-icons {
+    font-size: 20px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--ivy-ink, #2B2C28);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1a1b19;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.btn .material-icons {
+    font-size: 20px;
+}
+
+.cta-trust {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.trust-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trust-icon .material-icons {
+    font-size: 24px;
+    color: var(--spa-ink);
+}
+
+.trust-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.trust-text strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--spa-ink);
+    line-height: 1.2;
+}
+
+.trust-text span {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--spa-ink);
+    opacity: 0.8;
+}
+
+.trust-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 1024px) {
+    .cta-wrapper {
+        padding: 60px 40px;
+    }
+    
+    .cta-title {
+        font-size: 40px;
+    }
+    
+    .cta-features {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .booking-cta {
+        padding: 60px 0;
+    }
+    
+    .cta-wrapper {
+        padding: 48px 24px;
+        border-radius: 16px;
+    }
+    
+    .cta-title {
+        font-size: 32px;
+    }
+    
+    .cta-description {
+        font-size: 16px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .cta-trust {
+        flex-direction: column;
+        gap: 24px;
+    }
+    
+    .trust-divider {
+        width: 100%;
+        height: 1px;
+    }
+    
+    .circle-1 {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .circle-2 {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .circle-3 {
+        width: 100px;
+        height: 100px;
+    }
+}
+</style>
+
+<script>
+document.getElementById('ctaBookingBtn')?.addEventListener('click', function() {
+    const modal = document.getElementById('bookingModal');
+    if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+});
+</script>

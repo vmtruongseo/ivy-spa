@@ -1,0 +1,130 @@
+﻿<!-- FAQ Hero -->
+<section class="faq-hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="material-symbols-outlined">help</span>
+        <span>FAQ</span>
+      </div>
+      
+      <h1 class="hero-title font-playfair">
+        Câu Hỏi <strong>Thường Gặp</strong>
+      </h1>
+      
+      <p class="hero-description">
+        Tìm câu trả lời cho mọi thắc mắc về dịch vụ làm đẹp tại IVY Beauty Spa
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-hero {
+    padding: 120px 0 60px;
+    background: linear-gradient(135deg, 
+      color-mix(in srgb, var(--primary-color) 5%, var(--background-color)) 0%,
+      var(--background-color) 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .faq-hero::before {
+    content: '';
+    position: absolute;
+    bottom: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle,
+      color-mix(in srgb, var(--primary-color) 8%, transparent) 0%,
+      transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .faq-hero .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--text-color);
+    margin: 0 0 24px 0;
+  }
+
+  .hero-title strong {
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  .hero-description {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  /* ==================== DARK MODE ==================== */
+  [data-theme="dark"] .faq-hero {
+    background: linear-gradient(135deg, 
+      rgba(10, 186, 181, 0.08) 0%,
+      rgba(26, 29, 29, 0.5) 100%);
+  }
+
+  [data-theme="dark"] .hero-badge {
+    background: rgba(26, 29, 29, 0.8);
+    border-color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .hero-title {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .hero-title strong {
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .hero-description {
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  @media (max-width: 768px) {
+    .faq-hero {
+      padding: 60px 0 30px;
+    }
+
+    .hero-title {
+      font-size: 36px;
+    }
+
+    .hero-description {
+      font-size: 16px;
+    }
+  }
+</style>

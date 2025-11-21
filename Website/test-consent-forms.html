@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consent Forms Test Report</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #0ABAB5;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .test-grid {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .test-card {
+      border: 2px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 20px;
+      transition: all 0.3s;
+    }
+
+    .test-card:hover {
+      border-color: #0ABAB5;
+      box-shadow: 0 2px 8px rgba(10, 186, 181, 0.1);
+    }
+
+    .test-card.pass {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.02);
+    }
+
+    .test-card.fail {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.02);
+    }
+
+    .test-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .form-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2B2C28;
+    }
+
+    .status {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status.pass {
+      background: #10b981;
+      color: white;
+    }
+
+    .status.fail {
+      background: #ef4444;
+      color: white;
+    }
+
+    .test-details {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .test-details ul {
+      margin: 8px 0 0 20px;
+    }
+
+    .summary {
+      background: linear-gradient(135deg, #0ABAB5 0%, #089891 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+    }
+
+    .summary h2 {
+      margin-bottom: 16px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .summary-stat {
+      background: rgba(255,255,255,0.1);
+      padding: 16px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .summary-stat .number {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-stat .label {
+      font-size: 12px;
+      opacity: 0.9;
+      text-transform: uppercase;
+    }
+
+    .spinner {
+      border: 3px solid rgba(10, 186, 181, 0.1);
+      border-radius: 50%;
+      border-top: 3px solid #0ABAB5;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 40px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .legend {
+      margin-top: 32px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .legend h3 {
+      margin-bottom: 12px;
+      color: #2B2C28;
+    }
+
+    .legend-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .legend-item strong {
+      color: #0ABAB5;
+      min-width: 200px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Consent Forms Testing Report</h1>
+    <p class="subtitle">Automated validation of all 9 consent forms with new formal structure</p>
+
+    <div id="summary"></div>
+    <div id="results"></div>
+    <div id="legend"></div>
+  </div>
+
+  <script>
+    async function runTests() {
+      const resultsDiv = document.getElementById('results');
+      const summaryDiv = document.getElementById('summary');
+      const legendDiv = document.getElementById('legend');
+
+      // Show loading
+      resultsDiv.innerHTML = '<div class="spinner"></div>';
+
+      try {
+        // Load consent forms data
+        const response = await fetch('/assets/data/consent-forms.json');
+        const data = await response.json();
+        const forms = data.consentForms;
+
+        // Define expected formal fields for each form type
+        const expectedFields = {
+          'medical-history': ['title', 'description', 'sections'],
+          'dermal-filler': ['title', 'description', 'introText', 'procedureOutcome', 'risks', 'patientAgreement'],
+          'botox': ['title', 'description', 'introText', 'procedureOutcome', 'risks', 'contraindications', 'patientAgreement'],
+          'chemical-peels': ['title', 'description', 'procedures', 'risks', 'contraindications', 'clientResponsibilities'],
+          'photo-consent': ['title', 'description', 'introText', 'mandatoryConsent', 'optionalConsent', 'liabilityRelease'],
+          'facials-technology': ['title', 'description', 'introText', 'procedures', 'risks', 'contraindications', 'clientResponsibilities', 'patientAgreement'],
+          'body-massage': ['title', 'description', 'introText', 'procedures', 'risks', 'contraindications', 'clientResponsibilities'],
+          'eyelash-extensions': ['title', 'description', 'introText', 'procedureDetails', 'risks', 'contraindications', 'clientResponsibilities'],
+          'waxing-services': ['title', 'description', 'introText', 'procedureDetails', 'risks', 'contraindications', 'clientResponsibilities']
+        };
+
+        // Run tests
+        const results = [];
+        let passCount = 0;
+        let failCount = 0;
+
+        for (const [formId, expected] of Object.entries(expectedFields)) {
+          const form = forms[formId];
+          const missing = [];
+          const found = [];
+
+          // Check each expected field
+          expected.forEach(field => {
+            if (form[field]) {
+              found.push(field);
+            } else {
+              missing.push(field);
+            }
+          });
+
+          // Additional checks for nested fields
+          let additionalChecks = [];
+          
+          if (formId === 'dermal-filler' || formId === 'botox') {
+            if (form.risks?.seriousTitle) additionalChecks.push('risks.seriousTitle ✓');
+            if (form.risks?.commonTitle) additionalChecks.push('risks.commonTitle ✓');
+            if (form.patientAgreement?.items) additionalChecks.push(`patientAgreement.items (${form.patientAgreement.items.length}) ✓`);
+          }
+
+          if (formId === 'photo-consent') {
+            if (form.mandatoryConsent?.text) additionalChecks.push('mandatoryConsent.text ✓');
+            if (form.optionalConsent?.options) additionalChecks.push(`optionalConsent.options (${form.optionalConsent.options.length}) ✓`);
+          }
+
+          if (formId === 'eyelash-extensions' || formId === 'waxing-services') {
+            if (form.procedureDetails?.types) additionalChecks.push(`procedureDetails.types (${form.procedureDetails.types.length}) ✓`);
+            if (form.procedureDetails?.areas) additionalChecks.push(`procedureDetails.areas (${form.procedureDetails.areas.length}) ✓`);
+          }
+
+          const status = missing.length === 0 ? 'pass' : 'fail';
+          if (status === 'pass') passCount++;
+          else failCount++;
+
+          results.push({
+            formId,
+            formNumber: form.formNumber,
+            title: form.title.en,
+            status,
+            found,
+            missing,
+            additionalChecks
+          });
+        }
+
+        // Display summary
+        summaryDiv.innerHTML = `
+          <div class="summary">
+            <h2>Test Summary</h2>
+            <div class="summary-grid">
+              <div class="summary-stat">
+                <div class="number">${passCount + failCount}</div>
+                <div class="label">Total Forms</div>
+              </div>
+              <div class="summary-stat">
+                <div class="number">${passCount}</div>
+                <div class="label">Passed ✓</div>
+              </div>
+              <div class="summary-stat">
+                <div class="number">${failCount}</div>
+                <div class="label">Failed ✗</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Display results
+        resultsDiv.innerHTML = `
+          <div class="test-grid">
+            ${results.map(r => `
+              <div class="test-card ${r.status}">
+                <div class="test-header">
+                  <div class="form-name">Form #${r.formNumber}: ${r.title}</div>
+                  <div class="status ${r.status}">${r.status === 'pass' ? 'PASS' : 'FAIL'}</div>
+                </div>
+                <div class="test-details">
+                  <strong>Found fields (${r.found.length}):</strong>
+                  <ul>
+                    ${r.found.map(f => `<li style="color: #10b981;">✓ ${f}</li>`).join('')}
+                  </ul>
+                  ${r.missing.length > 0 ? `
+                    <strong style="color: #ef4444;">Missing fields (${r.missing.length}):</strong>
+                    <ul>
+                      ${r.missing.map(f => `<li style="color: #ef4444;">✗ ${f}</li>`).join('')}
+                    </ul>
+                  ` : ''}
+                  ${r.additionalChecks.length > 0 ? `
+                    <strong style="color: #0ABAB5;">Additional checks:</strong>
+                    <ul>
+                      ${r.additionalChecks.map(c => `<li>${c}</li>`).join('')}
+                    </ul>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        // Display legend
+        legendDiv.innerHTML = `
+          <div class="legend">
+            <h3>Expected Formal Fields by Form Type</h3>
+            <div class="legend-item">
+              <strong>introText:</strong> Formal opening statement ("Tôi, khách hàng/người đại diện hợp pháp...")
+            </div>
+            <div class="legend-item">
+              <strong>procedureOutcome:</strong> Detailed procedure description and expected results
+            </div>
+            <div class="legend-item">
+              <strong>patientAgreement:</strong> Client agreement checkboxes with formal legal language
+            </div>
+            <div class="legend-item">
+              <strong>procedureDetails:</strong> Specific details about treatment types, areas, duration
+            </div>
+            <div class="legend-item">
+              <strong>risks (enhanced):</strong> seriousTitle, seriousIntro, commonTitle, commonIntro
+            </div>
+            <div class="legend-item">
+              <strong>contraindications (enhanced):</strong> title, intro, items array
+            </div>
+            <div class="legend-item">
+              <strong>clientResponsibilities (enhanced):</strong> title, items array
+            </div>
+          </div>
+        `;
+
+      } catch (error) {
+        resultsDiv.innerHTML = `
+          <div style="text-align: center; padding: 40px; color: #ef4444;">
+            <h2>Error Loading Forms</h2>
+            <p>${error.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    // Run tests on load
+    runTests();
+  </script>
+</body>
+</html>

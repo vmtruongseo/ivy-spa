@@ -1,0 +1,34 @@
+{
+    "livePreview.defaultPreviewPath": "/Website/ui-component-inventory.html",
+    "favorites.resources": [
+        {
+            "filePath": "Website\\docs\\PAGES-CHECKLIST.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\SMARTMEAL-ADAPTATION-ANALYSIS-PART1.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\SMARTMEAL-ADAPTATION-ANALYSIS-PART2.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\Root_Docs\\TYPESCRIPT-CONVERSION-PLAN.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\Root_Docs\\NEXTJS-CMS-LIBRARIES-COMPARISON.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\Root_Docs\\MISSING-FEATURES-ANALYSIS.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "IMPLEMENTATION-TODOS-2025-11.md",
+            "group": "Default"
+        }
+    ],
+    "favorites.sortOrder": "DESC"
+}

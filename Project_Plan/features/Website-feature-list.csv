@@ -1,0 +1,99 @@
+﻿ID,Category,Item Name (VI),Item Name (EN),Description,Phase,Notes,New/Bổ sung
+COMP-G-01,Global Component,Header chung,Global Header,"Logo, Menu chính, Nút đặt lịch, Chuyển đổi ngôn ngữ, Icon tìm kiếm. Dính khi cuộn.",1,Xuất hiện trên mọi trang
+COMP-G-02,Global Component,Bảng tìm kiếm chung,Global Search Panel,"Bảng tìm kiếm toàn trang được kích hoạt từ header, tìm kiếm thời gian thực.",4,Trigger: Ctrl+K hoặc icon
+COMP-G-03,Global Component,Thanh liên hệ nhanh,Quick Contact Dock,"Thanh liên hệ cố định bên phải (Hotline, Zalo, Messenger).",1,"Cố định trên màn hình desktop, thanh dưới cùng trên mobile"
+COMP-G-04,Global Component,Quy trình đặt lịch (Modal),Booking Wizard (Modal),Quy trình đặt lịch 5 bước trong một cửa sổ pop-up (modal).,4,Thành phần quan trọng cho chuyển đổi
+COMP-G-05,Global Component,Footer chung,Site Footer,"Chân trang với các liên kết, thông tin công ty, mạng xã hội, đối tác.",1,Xuất hiện trên mọi trang
+COMP-G-06,Global Component,Kêu gọi hành động trước Footer,Pre-footer CTA,Khu vực kêu gọi hành động (CTA) toàn cục trước khi vào footer.,1,,
+COMP-H-01,Homepage Module,Hero Banner,Hero Banner,"Slider tự động xoay với 3 slide chính, chứa các CTA và thông điệp thương hiệu.",2,,
+COMP-H-02,Homepage Module,Thẻ giá trị cốt lõi,Core Value Cards,"3 thẻ bài nêu bật các giá trị: Chuẩn y khoa, Chuyên gia, Công nghệ.",2,,
+COMP-H-03,Homepage Module,Carousel chứng chỉ,Certificates Carousel,Carousel 3D hiển thị 5 chứng chỉ và giải thưởng quan trọng.,2,
+COMP-H-04,Homepage Module,Ma trận dịch vụ,Service Matrix,Lưới hiển thị 6 danh mục dịch vụ chính của spa.,2,
+COMP-H-05,Homepage Module,Câu hỏi thường gặp (FAQ),FAQ Accordion,Accordion hiển thị 6 câu hỏi thường gặp về dịch vụ và quy trình.,2,
+COMP-H-06,Homepage Module,Bằng chứng xã hội (Review),Social Proof Section,"Tích hợp review từ Google & Facebook, hiển thị các chỉ số và review nổi bật.",3,
+COMP-H-07,Homepage Module,Thư viện đa phương tiện,Media Gallery,"Khu vực hiển thị hình ảnh Trước/Sau, video và hình ảnh cơ sở vật chất.",3,
+PAGE-01,Page,Trang chủ,Homepage,"Xây dựng trang chủ, lắp ráp 7 module chính và các component toàn cục.",2,
+PAGE-02,Page,Về IVY BEAUTY AND SPA,About Page,"Trang giới thiệu về thương hiệu, đội ngũ, cơ sở vật chất và giải thưởng.",2,
+PAGE-03,Page,Trang Hub Dịch vụ,Services Hub,Trang liệt kê 6 danh mục dịch vụ chính.,2,
+PAGE-04,Page,Trang Hub Khách hàng thực tế,Customer Reviews Hub,Trang tổng hợp và hiển thị review từ nhiều nguồn.,3,
+PAGE-05,Page,Trang Hub Tin tức & Blog,Blog Hub,"Trang danh sách các bài viết blog, có bộ lọc và tìm kiếm.",3,
+PAGE-06,Page,Trang Hub Video,Video Hub,Trang tổng hợp các video từ YouTube và clip ngắn.,3,
+PAGE-07,Page,Trang Liên hệ / Đặt lịch,Contact Page,"Trang chứa form liên hệ, bản đồ, thông tin giờ làm việc.",2,
+PAGE-08,Page,Trang pháp lý (3 trang),Legal Pages,"Xây dựng template và nội dung cho 3 trang: Chính sách bảo mật, Điều khoản sử dụng, Chăm sóc khách hàng.",2,
+TEMPLATE-01,Template,Template trang danh mục dịch vụ,Service Category Page Template,Template để hiển thị các dịch vụ con trong một danh mục (6 trang sử dụng).,2,
+TEMPLATE-02,Template,Template trang chi tiết dịch vụ,Service Detail Page Template,"Template chi tiết cho một dịch vụ, bao gồm 6 thành phần con (hero, mô tả, công nghệ, giá, gallery, dịch vụ liên quan).",2,28 trang dịch vụ sẽ sử dụng template này
+TEMPLATE-03,Template,Template trang danh sách Blog,Blog Listing Template,Template cho trang /blog/ và các trang lưu trữ danh mục blog.,3,
+TEMPLATE-04,Template,Template trang chi tiết bài viết Blog,Single Post Template,Template cho một bài viết blog chi tiết.,3,
+TEMPLATE-05,Template,Template trang thành viên đội ngũ,Team Member Profile Template,Template để hiển thị thông tin chi tiết của một chuyên gia/bác sĩ.,3,
+DATA-01,Data Entry,Nhập liệu 28 trang dịch vụ,Data Entry for 28 Services,"Nhập nội dung, hình ảnh, giá... cho 28 trang dịch vụ dựa trên template đã tạo.",Ongoing,Công việc có thể thực hiện song song
+CPT-01,CMS - Post Type,Loại nội dung: Dịch vụ,Post Type: Services,"Tạo custom post type cho 'Dịch vụ' với các trường tùy chỉnh (giá, thời gian, ...).",1,
+CPT-02,CMS - Post Type,Loại nội dung: Review,Post Type: Reviews,"Tạo custom post type cho 'Review' với các trường (rating, nguồn, ...).",1,
+CPT-03,CMS - Post Type,Loại nội dung: Video,Post Type: Videos,"Tạo custom post type cho 'Video' với các trường (URL, thời lượng, ...).",1,
+CPT-04,CMS - Post Type,Loại nội dung: Thành viên,Post Type: Team Members,"Tạo custom post type cho 'Thành viên' với các trường (chức vụ, bằng cấp, ...).",1,
+CPT-05,CMS - Post Type,Loại nội dung: Khuyến mãi,Post Type: Promotions,"Tạo custom post type cho 'Khuyến mãi' với các trường (mã, ngày hết hạn, ...).",1,
+FEATURE-01,Feature,Hỗ trợ song ngữ (VI/EN),Bilingual Support (VI/EN),Cài đặt và cấu hình website để hỗ trợ 2 ngôn ngữ cho nội dung và giao diện.,1,
+FEATURE-02,Feature,Chế độ Tối (Dark Mode),Dark Mode,"Phát triển giao diện tối cho toàn bộ website, có thể chuyển đổi thủ công và theo hệ thống.",4,
+FEATURE-03,Feature,Biểu mẫu chấp thuận (Consent Form),Consent & GDPR Forms,Xây dựng biểu mẫu chấp thuận dịch vụ có khả năng thu thập chữ ký số.,4,
+FEATURE-04,Feature,Checklist chăm sóc sau liệu trình,Aftercare Checklist,Tạo chức năng cho phép người dùng xem và in checklist chăm sóc sau khi sử dụng dịch vụ.,4,
+FEATURE-05,Feature,Tối ưu hóa hiệu năng,Performance Optimization,"Tối ưu tốc độ tải trang (hình ảnh, code, caching) để đạt điểm PageSpeed > 90.",6,
+FEATURE-06,Feature,Tối ưu hóa SEO,SEO Optimization,"Cài đặt metadata, schema markup, sitemap cho tất cả các trang.",6,
+INTEGRATION-01,Integration,Tích hợp Facebook/Google Reviews,Facebook/Google Reviews Integration,Kết nối API của Facebook và Google để tự động đồng bộ và hiển thị review.,5,
+INTEGRATION-02,Integration,Tích hợp Google Maps,Google Maps Integration,Nhúng bản đồ Google Maps vào trang liên hệ.,5,
+INTEGRATION-03,Integration,Tích hợp Email Marketing,Email Marketing Integration,Kết nối form trên website với dịch vụ email (ví dụ: Mailchimp).,5,
+INTEGRATION-04,Integration,Tích hợp Google Analytics,Google Analytics 4 Integration,Cài đặt và cấu hình GA4 để theo dõi các sự kiện và chuyển đổi quan trọng.,5,
+PAGE-09,E-Commerce,Trang Danh sách Sản phẩm,Products Listing Page,"Trang hiển thị 40+ sản phẩm skincare với filter theo category, search, sort.",✅ DONE Nov 2025,products.html,🆕 Nov 2025
+PAGE-10,E-Commerce,Trang Danh mục Sản phẩm,Products Category Page,Trang lọc sản phẩm theo category cụ thể (4 categories).,✅ DONE Nov 2025,products-category.html,🆕 Nov 2025
+PAGE-11,E-Commerce,Trang Chi tiết Sản phẩm,Product Detail Page,Template chi tiết cho một sản phẩm (description, price, images, related products).,✅ DONE Nov 2025,product-detail.html,🆕 Nov 2025
+PAGE-12,E-Commerce,Trang Giỏ Hàng,Shopping Cart Page,"Trang giỏ hàng với quantity controls, update, delete items.",✅ DONE Nov 2025,cart.html,🆕 Nov 2025
+PAGE-13,E-Commerce,Trang Thanh Toán,Payment/Checkout Page,"Form checkout với customer info, payment method, order summary, auto-save.",✅ DONE Nov 2025,payment.html,🆕 Nov 2025
+PAGE-14,E-Commerce,Trang Xác Nhận Đơn Hàng,Order Confirmation Page,"Trang xác nhận đơn hàng với print invoice, QR code, Share API (WhatsApp/Email/Facebook).",✅ DONE Nov 2025,thankyou.html,🆕 Nov 2025
+PAGE-15,E-Commerce,Trang Theo Dõi Đơn Hàng,Order Tracking Page,Trang tra cứu trạng thái đơn hàng bằng mã QR hoặc order ID.,⏳ PLANNED,track-order.html,🆕 Nov 2025
+COMP-EC-01,E-Commerce Component,Cart Sidebar,Cart Sidebar Component,"Mini cart component tự động mở khi add to cart, hiển thị tóm tắt giỏ hàng.",✅ DONE Nov 2025,cart-sidebar.html,🆕 Nov 2025
+COMP-EC-02,E-Commerce Component,Product Card,Product Card Component,Component hiển thị product trong grid/carousel (image, name, price, add to cart button).,✅ DONE Nov 2025,product-card.html,🆕 Nov 2025
+COMP-EC-03,E-Commerce Component,Related Products,Related Products Component,Carousel hiển thị sản phẩm liên quan trong product detail page.,✅ DONE Nov 2025,related-products.html,🆕 Nov 2025
+FEATURE-07,E-Commerce,Shopping Cart System,Shopping Cart with LocalStorage,"Cart logic với localStorage persistence, quantity controls, auto-migration.",✅ DONE Nov 2025,cart.ts (TypeScript),🆕 Nov 2025
+FEATURE-08,E-Commerce,Checkout Flow,Multi-step Checkout Process,"Quy trình checkout 3 bước: Cart → Payment → Confirmation với auto-save form.",✅ DONE Nov 2025,payment.ts (TypeScript),🆕 Nov 2025
+FEATURE-09,E-Commerce,Order Confirmation,Order Confirmation Features,"Print invoice (A4 optimized), QR code generation, Share API integration.",✅ DONE Nov 2025,thankyou.ts (TypeScript),🆕 Nov 2025
+FEATURE-10,E-Commerce,Product Filtering,Category Filter & Search,"Filter sản phẩm theo category, search theo keyword, sort theo price/name.",✅ DONE Nov 2025,products-category.ts,🆕 Nov 2025
+DATA-02,E-Commerce Data,Products Data,Product Catalog Data,"Data file chứa 40+ sản phẩm với images, prices, descriptions, categories (bilingual VI/EN).",✅ DONE Nov 2025,products.json,🆕 Nov 2025
+PAGE-16,Legal,Trang Consent Forms Demo,Consent Forms Demo Page,"Trang demo 9 biểu mẫu y tế với e-signature (bilingual VI/EN, GDPR compliant).",✅ DONE Nov 2025,consent-forms-demo.html,🆕 Nov 2025
+COMP-G-07,Global Component,Menu Hệ thống v2.0,Menu System v2.0,"Menu structure 3 cột (Quick Actions, Resources, Account) với menu-structure.json.",✅ DONE Nov 2025,menu-structure.json,🆕 Nov 2025
+COMP-G-08,Global Component,Welcome Popup,Welcome Popup Component,"Popup chào mừng khi vào trang chủ (chỉ hiện 1 lần/session, GDPR compliant).",✅ DONE Nov 2025,welcome-popup.html,🆕 Nov 2025
+COMP-G-09,Global Component,Cookie Consent,Cookie Consent Banner,"Banner GDPR cookie consent với accept/reject, lưu vào localStorage.",✅ DONE Nov 2025,cookie-consent.html,🆕 Nov 2025
+PAGE-17,Utility,Sitemap v2.2,Sitemap Page,"Trang sitemap tổ chức 70 pages theo 12 categories với TOC navigation.",✅ DONE Nov 2025,sitemap.html,🆕 Nov 2025
+PAGE-18,Customer Portal,Trang Đăng Nhập,Login Page,"Form đăng nhập email/password, social login (Google/Facebook), Remember Me.",⏳ PLANNED v2.2,login.html,🆕 Q2 2026
+PAGE-19,Customer Portal,Trang Đăng Ký,Registration Page,"Form đăng ký tài khoản với email verification, password strength meter.",⏳ PLANNED v2.2,register.html,🆕 Q2 2026
+PAGE-20,Customer Portal,Quên Mật Khẩu,Forgot Password Page,Trang gửi email reset password với rate limiting.,⏳ PLANNED v2.2,forgot-password.html,🆕 Q2 2026
+PAGE-21,Customer Portal,Đặt Lại Mật Khẩu,Reset Password Page,"Form đặt lại mật khẩu mới từ email link, token validation.",⏳ PLANNED v2.2,reset-password.html,🆕 Q2 2026
+PAGE-22,Customer Portal,Xác Thực Email,Email Verification Page,Auto-verify email từ link with success/error handling.,⏳ PLANNED v2.2,verify-email.html,🆕 Q2 2026
+PAGE-23,Customer Portal,Tổng Quan Tài Khoản,My Account Dashboard,"Dashboard với stats cards, upcoming appointments, recent orders, quick actions.",⏳ PLANNED v2.2,my-account.html,🆕 Q2 2026
+PAGE-24,Customer Portal,Hồ Sơ Cá Nhân,My Profile Page,"Edit profile: name, email, phone, address, avatar upload, notification preferences.",⏳ PLANNED v2.2,my-profile.html,🆕 Q2 2026
+PAGE-25,Customer Portal,Lịch Hẹn Của Tôi,My Appointments Page,"View/reschedule/cancel appointments với tabs (Upcoming/Past/Cancelled), filters.",⏳ PLANNED v2.2,my-appointments.html,🆕 Q2 2026
+PAGE-26,Customer Portal,Đơn Hàng Của Tôi,My Orders Page,"Order history với tracking, status badges, reorder, download invoices.",⏳ PLANNED v2.2,my-orders.html,🆕 Q2 2026
+PAGE-27,Customer Portal,Điểm Tích Lũy,My Points Page,"Loyalty points balance, transaction history, ways to earn points.",⏳ PLANNED v2.2,my-points.html,🆕 Q2 2026
+PAGE-28,Customer Portal,Phần Thưởng,My Rewards Page,"Rewards catalog với redemption workflow, active/used rewards.",⏳ PLANNED v2.2,my-rewards.html,🆕 Q2 2026
+PAGE-29,Customer Portal,Hạng Thành Viên,Membership Tiers Page,"Tier comparison table (Silver/Gold/Platinum), benefits, progress tracker.",⏳ PLANNED v2.2,membership-tiers.html,🆕 Q2 2026
+PAGE-30,Customer Portal,Gói Dịch Vụ,My Packages Page,"Active packages với usage tracking, book session, auto-renewal toggle.",⏳ PLANNED v2.2,my-packages.html,🆕 Q2 2026
+PAGE-31,Customer Portal,Đánh Giá Của Tôi,My Reviews Page,"Reviews I've written với edit/delete, pending reviews, photo upload.",⏳ PLANNED v2.2,my-reviews.html,🆕 Q2 2026
+PAGE-32,Customer Portal,Giới Thiệu Bạn Bè,My Referrals Page,"Referral code, share buttons, referral status tracker, rewards earned.",⏳ PLANNED v2.2,my-referrals.html,🆕 Q2 2026
+PAGE-33,Customer Portal,Yêu Thích,Favorites Page,"Favorite services, staff, products với quick booking/add to cart.",⏳ PLANNED v2.2,favorites.html,🆕 Q2 2026
+PAGE-34,Customer Portal,Phương Thức Thanh Toán,My Payments Page,"Saved payment methods, add/delete cards, set default, PCI compliant.",⏳ PLANNED v2.2,my-payments.html,🆕 Q2 2026
+PAGE-35,Customer Portal,Hóa Đơn,My Invoices Page,"Invoice history với download PDF, filter by date/status.",⏳ PLANNED v2.2,my-invoices.html,🆕 Q2 2026
+PAGE-36,Customer Portal,Lịch Sử Giao Dịch,Transaction History Page,"Transaction log (appointments/products/packages) với export CSV/PDF.",⏳ PLANNED v2.2,transaction-history.html,🆕 Q2 2026
+PAGE-37,Customer Portal,Cài Đặt Tài Khoản,Account Settings Page,"Change password, 2FA setup, active sessions, delete account.",⏳ PLANNED v2.2,account-settings.html,🆕 Q2 2026
+PAGE-38,Customer Portal,Cài Đặt Thông Báo,Notification Settings Page,"Email/SMS/push notification preferences, marketing opt-in/out.",⏳ PLANNED v2.2,notification-settings.html,🆕 Q2 2026
+PAGE-39,Customer Portal,Quyền Riêng Tư,Privacy Settings Page,"Profile visibility, review privacy, data sharing, GDPR download/delete data.",⏳ PLANNED v2.2,privacy-settings.html,🆕 Q2 2026
+PAGE-40,Customer Portal,Trung Tâm Hỗ Trợ,Help Center Page,"FAQs categorized, search knowledge base, contact support form, live chat.",⏳ PLANNED v2.2,help-center.html,🆕 Q2 2026
+PAGE-41,Customer Portal,Yêu Cầu Hỗ Trợ,My Support Tickets Page,"Support ticket list với status (Open/In Progress/Resolved), view conversation.",⏳ PLANNED v2.2,my-tickets.html,🆕 Q2 2026
+PAGE-42,Customer Portal,Đăng Ký Gói Mới,Subscription Packages Page,"Available service packages (monthly/quarterly/annual) với purchase workflow.",⏳ PLANNED v2.2,subscription-packages.html,🆕 Q2 2026
+COMP-CP-01,Customer Portal Component,Portal Sidebar,Portal Sidebar Navigation,"Side navigation menu cho customer portal với active state, logout.",⏳ PLANNED v2.2,portal-sidebar.html,🆕 Q2 2026
+COMP-CP-02,Customer Portal Component,Profile Card,Profile Summary Card,"Widget hiển thị avatar, name, tier badge, member since.",⏳ PLANNED v2.2,profile-card.html,🆕 Q2 2026
+COMP-CP-03,Customer Portal Component,Appointment Card,Appointment Card Component,"Card component hiển thị appointment details với action buttons.",⏳ PLANNED v2.2,appointment-card.html,🆕 Q2 2026
+COMP-CP-04,Customer Portal Component,Order Card,Order Card Component,"Card component hiển thị order summary với status badge, tracking.",⏳ PLANNED v2.2,order-card.html,🆕 Q2 2026
+COMP-CP-05,Customer Portal Component,Points Widget,Points Balance Widget,"Widget hiển thị loyalty points balance, next tier progress.",⏳ PLANNED v2.2,points-widget.html,🆕 Q2 2026
+COMP-CP-06,Customer Portal Component,Quick Actions,Quick Actions Widget,"Widget với CTA buttons (Book Now, Reorder, View Points, Redeem Rewards).",⏳ PLANNED v2.2,quick-actions.html,🆕 Q2 2026
+FEATURE-11,Customer Portal,Authentication System,Firebase Authentication,"Email/password + social login (Google/Facebook), JWT tokens, session management.",⏳ PLANNED v2.2,auth-service.ts,🆕 Q2 2026
+FEATURE-12,Customer Portal,Customer API,Customer Backend API,"15+ API endpoints cho profile, appointments, orders, points, rewards.",⏳ PLANNED v2.2,customer-api.ts,🆕 Q2 2026
+FEATURE-13,Customer Portal,Loyalty System,Points & Rewards Engine,"Calculate points, tier progression, redemption workflow, referral tracking.",⏳ PLANNED v2.2,loyalty-service.ts,🆕 Q2 2026
+FEATURE-14,Customer Portal,Email Service,Transactional Emails,"Welcome email, password reset, appointment reminders, order confirmations.",⏳ PLANNED v2.2,email-service.ts,🆕 Q2 2026
+FEATURE-15,Customer Portal,GDPR Compliance,Data Privacy Features,"Download my data, delete account, cookie consent, privacy settings.",⏳ PLANNED v2.2,gdpr-service.ts,🆕 Q2 2026

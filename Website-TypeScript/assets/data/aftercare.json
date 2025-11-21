@@ -1,0 +1,1448 @@
+{
+  "aftercareInstructions": {
+    "hydrafacial": {
+      "en": {
+        "title": "Post-Treatment Care",
+        "subtitle": "Follow these steps for optimal results",
+        "instructions": [
+          {
+            "timeline": "First 24 Hours",
+            "icon": "schedule",
+            "dos": [
+              "Keep the treated area clean and dry",
+              "Apply gentle moisturizer every 2-3 hours",
+              "Drink plenty of water (2-3 liters)",
+              "Use cold compress if any redness appears"
+            ],
+            "donts": [
+              "Do not touch or scratch the treated area",
+              "Avoid makeup and heavy skincare products",
+              "No hot showers, saunas, or steam rooms",
+              "Avoid direct sun exposure"
+            ]
+          },
+          {
+            "timeline": "Days 2-7",
+            "icon": "event",
+            "dos": [
+              "Resume gentle skincare routine",
+              "Apply SPF 50+ sunscreen daily",
+              "Use hydrating serum morning and night",
+              "Drink water and eat vitamin-rich foods"
+            ],
+            "donts": [
+              "No harsh exfoliants or acids (AHA/BHA)",
+              "Avoid retinol or strong active ingredients",
+              "No facials or chemical peels",
+              "Limit alcohol and smoking"
+            ]
+          },
+          {
+            "timeline": "Weeks 2-4",
+            "icon": "calendar_month",
+            "dos": [
+              "Continue SPF protection daily",
+              "Maintain regular hydration routine",
+              "Book follow-up appointment if needed",
+              "Take before/after photos to track progress"
+            ],
+            "donts": [
+              "Avoid prolonged sun exposure",
+              "No harsh treatments without consultation",
+              "Don't skip moisturizer or sunscreen"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Stay hydrated - drink at least 8 glasses of water daily",
+          "Avoid direct sunlight - use SPF 50+ sunscreen",
+          "Gentle cleansing - use mild, fragrance-free cleansers",
+          "No picking or scratching - let skin heal naturally",
+          "Sleep well - aim for 7-8 hours per night"
+        ],
+        "warningSigns": [
+          "Excessive redness or swelling after 48 hours",
+          "Signs of infection (pus, severe pain, heat)",
+          "Allergic reaction (rash, hives, difficulty breathing)",
+          "Unusual discoloration or bruising",
+          "Persistent burning or stinging sensation"
+        ],
+        "followUp": {
+          "schedule": "Book a follow-up appointment after 4-6 weeks for best results",
+          "phone": "905-232-7899",
+          "note": "Contact us immediately if you experience any concerning symptoms"
+        }
+      },
+      "vi": {
+        "title": "Chăm Sóc Sau Điều Trị",
+        "subtitle": "Tuân theo hướng dẫn để đạt kết quả tối ưu",
+        "instructions": [
+          {
+            "timeline": "24 Giờ Đầu",
+            "icon": "schedule",
+            "dos": [
+              "Giữ vùng điều trị sạch sẽ và khô ráo",
+              "Thoa kem dưỡng ẩm nhẹ nhàng mỗi 2-3 giờ",
+              "Uống nhiều nước (2-3 lít/ngày)",
+              "Chườm lạnh nếu có bất kỳ dấu hiệu đỏ nào"
+            ],
+            "donts": [
+              "Không chạm hoặc gãi vùng đã điều trị",
+              "Tránh trang điểm và sản phẩm dưỡng da nặng",
+              "Không tắm nước nóng, xông hơi hoặc phòng hơi",
+              "Tránh tiếp xúc trực tiếp với ánh nắng mặt trời"
+            ]
+          },
+          {
+            "timeline": "Ngày 2-7",
+            "icon": "event",
+            "dos": [
+              "Tiếp tục quy trình chăm sóc da nhẹ nhàng",
+              "Thoa kem chống nắng SPF 50+ hàng ngày",
+              "Sử dụng serum dưỡng ẩm sáng và tối",
+              "Uống nước và ăn thực phẩm giàu vitamin"
+            ],
+            "donts": [
+              "Không dùng tẩy tế bào chết mạnh hoặc acid (AHA/BHA)",
+              "Tránh retinol hoặc thành phần hoạt tính mạnh",
+              "Không làm facial hoặc peel hóa học",
+              "Hạn chế rượu và hút thuốc"
+            ]
+          },
+          {
+            "timeline": "Tuần 2-4",
+            "icon": "calendar_month",
+            "dos": [
+              "Tiếp tục bảo vệ da bằng SPF hàng ngày",
+              "Duy trì thói quen cấp ẩm đều đặn",
+              "Đặt lịch tái khám nếu cần thiết",
+              "Chụp ảnh trước/sau để theo dõi tiến triển"
+            ],
+            "donts": [
+              "Tránh phơi nắng lâu",
+              "Không làm các liệu trình mạnh mà chưa tư vấn",
+              "Đừng bỏ qua kem dưỡng ẩm hoặc chống nắng"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Duy trì cấp nước - uống ít nhất 8 cốc nước mỗi ngày",
+          "Tránh ánh nắng trực tiếp - sử dụng kem chống nắng SPF 50+",
+          "Rửa mặt nhẹ nhàng - dùng sữa rửa mặt dịu, không mùi",
+          "Không nặn hoặc gãi - để da tự phục hồi",
+          "Ngủ đủ giấc - mục tiêu 7-8 giờ mỗi đêm"
+        ],
+        "warningSigns": [
+          "Đỏ hoặc sưng quá mức sau 48 giờ",
+          "Dấu hiệu nhiễm trùng (mủ, đau dữ dội, nóng)",
+          "Phản ứng dị ứng (phát ban, nổi mề đay, khó thở)",
+          "Thay đổi màu da bất thường hoặc bầm tím",
+          "Cảm giác nóng rát hoặc châm chích dai dẳng"
+        ],
+        "followUp": {
+          "schedule": "Đặt lịch tái khám sau 4-6 tuần để đạt kết quả tốt nhất",
+          "phone": "905-232-7899",
+          "note": "Liên hệ ngay nếu bạn gặp bất kỳ triệu chứng đáng lo ngại nào"
+        }
+      }
+    },
+    "microblading": {
+      "en": {
+        "title": "Microblading Aftercare",
+        "subtitle": "Critical steps for perfect healing and long-lasting results",
+        "instructions": [
+          {
+            "timeline": "First 24 Hours",
+            "icon": "schedule",
+            "dos": [
+              "Gently blot the area with clean tissue every 30 minutes",
+              "Apply provided healing ointment with clean hands",
+              "Sleep on your back with head elevated",
+              "Keep the area completely dry"
+            ],
+            "donts": [
+              "Absolutely NO water on brows",
+              "Do not touch or scratch the area",
+              "Avoid sweating or exercise",
+              "No makeup near the brow area"
+            ]
+          },
+          {
+            "timeline": "Days 2-10 (Critical Healing)",
+            "icon": "event",
+            "dos": [
+              "Apply healing ointment 3-4 times daily",
+              "Keep brows dry - use gentle wipes for face cleansing",
+              "Let scabs fall off naturally",
+              "Sleep on clean pillowcase"
+            ],
+            "donts": [
+              "DO NOT peel, pick, or scratch scabs",
+              "NO swimming, saunas, or steam rooms",
+              "Avoid direct sun exposure",
+              "No makeup on or near brows",
+              "No facials or chemical peels"
+            ]
+          },
+          {
+            "timeline": "Days 11-30",
+            "icon": "calendar_month",
+            "dos": [
+              "Continue moisturizing if needed",
+              "Use SPF 50+ sunscreen on healed brows",
+              "Book touch-up appointment (4-8 weeks)",
+              "Document healing process with photos"
+            ],
+            "donts": [
+              "Avoid retinol or AHA/BHA near brows",
+              "No brow tinting or threading",
+              "Limit prolonged sun exposure",
+              "Don't use oil-based products on brows"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Color will appear darker initially - this is normal and will fade 30-40%",
+          "Some flaking and itching is normal during days 3-7",
+          "Brows will look patchy during healing - final result visible after 4-6 weeks",
+          "Avoid getting brows wet for first 10 days (no swimming, sweating)",
+          "Touch-up appointment is MANDATORY for best results"
+        ],
+        "warningSigns": [
+          "Severe swelling or redness after 48 hours",
+          "Yellow or green discharge (sign of infection)",
+          "Fever or chills",
+          "Extreme pain or burning",
+          "Allergic reaction (rash beyond treatment area)"
+        ],
+        "followUp": {
+          "schedule": "Touch-up appointment required 4-8 weeks after initial treatment",
+          "phone": "416-397-1999",
+          "note": "Contact us immediately if you notice any signs of infection"
+        }
+      },
+      "vi": {
+        "title": "Chăm Sóc Sau Phun Mày",
+        "subtitle": "Các bước quan trọng để lành hoàn hảo và kết quả bền lâu",
+        "instructions": [
+          {
+            "timeline": "24 Giờ Đầu",
+            "icon": "schedule",
+            "dos": [
+              "Nhẹ nhàng thấm vùng mày bằng khăn giấy sạch mỗi 30 phút",
+              "Thoa thuốc mỡ hỗ trợ lành da bằng tay sạch",
+              "Ngủ ngửa với đầu nâng cao",
+              "Giữ vùng mày hoàn toàn khô ráo"
+            ],
+            "donts": [
+              "TUYỆT ĐỐI KHÔNG để nước vào mày",
+              "Không chạm hoặc gãi vùng điều trị",
+              "Tránh đổ mồ hôi hoặc tập thể dục",
+              "Không trang điểm gần vùng mày"
+            ]
+          },
+          {
+            "timeline": "Ngày 2-10 (Giai Đoạn Lành Quan Trọng)",
+            "icon": "event",
+            "dos": [
+              "Thoa thuốc mỡ hỗ trợ lành 3-4 lần/ngày",
+              "Giữ mày khô - dùng khăn ướt nhẹ để làm sạch mặt",
+              "Để vảy tự bong ra tự nhiên",
+              "Ngủ trên vỏ gối sạch"
+            ],
+            "donts": [
+              "KHÔNG bóc, nặn hoặc gãi vảy",
+              "KHÔNG bơi lội, xông hơi hoặc phòng hơi",
+              "Tránh tiếp xúc trực tiếp với ánh nắng mặt trời",
+              "Không trang điểm trên hoặc gần mày",
+              "Không làm facial hoặc peel hóa học"
+            ]
+          },
+          {
+            "timeline": "Ngày 11-30",
+            "icon": "calendar_month",
+            "dos": [
+              "Tiếp tục dưỡng ẩm nếu cần",
+              "Sử dụng kem chống nắng SPF 50+ trên mày đã lành",
+              "Đặt lịch phun lại (4-8 tuần)",
+              "Ghi lại quá trình lành bằng ảnh"
+            ],
+            "donts": [
+              "Tránh retinol hoặc AHA/BHA gần mày",
+              "Không nhuộm hoặc tỉa mày",
+              "Hạn chế phơi nắng lâu",
+              "Đừng dùng sản phẩm chứa dầu trên mày"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Màu sẽ đậm hơn ban đầu - điều này bình thường và sẽ nhạt đi 30-40%",
+          "Một số bong tróc và ngứa là bình thường trong ngày 3-7",
+          "Mày sẽ có vẻ không đều trong quá trình lành - kết quả cuối cùng nhìn thấy sau 4-6 tuần",
+          "Tránh để mày ướt trong 10 ngày đầu (không bơi, đổ mồ hôi)",
+          "Lịch hẹn phun lại là BẮT BUỘC để đạt kết quả tốt nhất"
+        ],
+        "warningSigns": [
+          "Sưng hoặc đỏ nghiêm trọng sau 48 giờ",
+          "Dịch màu vàng hoặc xanh (dấu hiệu nhiễm trùng)",
+          "Sốt hoặc ớn lạnh",
+          "Đau hoặc nóng rát cực độ",
+          "Phản ứng dị ứng (phát ban ngoài vùng điều trị)"
+        ],
+        "followUp": {
+          "schedule": "Cần hẹn phun lại sau 4-8 tuần kể từ lần điều trị đầu tiên",
+          "phone": "416-397-1999",
+          "note": "Liên hệ ngay nếu bạn nhận thấy bất kỳ dấu hiệu nhiễm trùng nào"
+        }
+      }
+    },
+    "laser-pico": {
+      "en": {
+        "instructions": [
+          {
+            "timeline": "First 24 Hours",
+            "dos": [
+              "Apply ice pack for 10-15 minutes every 2 hours",
+              "Keep treated area clean with gentle cleanser",
+              "Apply prescribed healing ointment",
+              "Stay hydrated and rest"
+            ],
+            "donts": [
+              "No hot showers or baths",
+              "Avoid makeup on treated area",
+              "No sun exposure",
+              "Don't pick at scabs or peeling skin"
+            ]
+          },
+          {
+            "timeline": "Days 2-7",
+            "dos": [
+              "Continue gentle cleansing routine",
+              "Apply SPF 50+ sunscreen daily",
+              "Use gentle moisturizer",
+              "Allow skin to peel naturally"
+            ],
+            "donts": [
+              "No exfoliating or scrubbing",
+              "Avoid retinol or acids (AHA/BHA)",
+              "No swimming or saunas",
+              "Don't use harsh products"
+            ]
+          },
+          {
+            "timeline": "Weeks 2-4",
+            "dos": [
+              "Continue SPF protection daily",
+              "Maintain hydration routine",
+              "Book follow-up session as recommended",
+              "Monitor pigmentation changes"
+            ],
+            "donts": [
+              "Avoid prolonged sun exposure",
+              "No harsh treatments without consultation",
+              "Don't skip sunscreen"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Expect temporary redness and swelling (normal for 24-48 hours)",
+          "Pigmented areas will darken before flaking off (days 3-7)",
+          "Multiple sessions needed for best results (4-6 weeks apart)",
+          "Avoid sun exposure 2 weeks before and after treatment",
+          "Stay hydrated to support skin healing"
+        ],
+        "warningSigns": [
+          "Severe swelling or redness after 48 hours",
+          "Signs of infection or blistering",
+          "Extreme pain or burning",
+          "Unusual scarring or hyperpigmentation",
+          "Allergic reaction"
+        ],
+        "followUp": {
+          "schedule": "Follow-up session recommended after 4-6 weeks",
+          "phone": "905-232-7899",
+          "note": "Most clients need 3-6 sessions for optimal results"
+        }
+      },
+      "vi": {
+        "instructions": [
+          {
+            "timeline": "24 Giờ Đầu",
+            "dos": [
+              "Chườm lạnh 10-15 phút mỗi 2 giờ",
+              "Giữ vùng điều trị sạch sẽ với sữa rửa mặt nhẹ",
+              "Thoa thuốc mỡ hỗ trợ lành da theo chỉ định",
+              "Uống nhiều nước và nghỉ ngơi"
+            ],
+            "donts": [
+              "Không tắm nước nóng",
+              "Tránh trang điểm trên vùng điều trị",
+              "Không tiếp xúc ánh nắng",
+              "Đừng nặn hoặc bóc vảy da"
+            ]
+          },
+          {
+            "timeline": "Ngày 2-7",
+            "dos": [
+              "Tiếp tục rửa mặt nhẹ nhàng",
+              "Thoa kem chống nắng SPF 50+ hàng ngày",
+              "Sử dụng kem dưỡng ẩm nhẹ",
+              "Để da tự bong vảy tự nhiên"
+            ],
+            "donts": [
+              "Không tẩy tế bào chết hoặc chà xát mạnh",
+              "Tránh retinol hoặc acid (AHA/BHA)",
+              "Không bơi lội hoặc xông hơi",
+              "Đừng dùng sản phẩm mạnh"
+            ]
+          },
+          {
+            "timeline": "Tuần 2-4",
+            "dos": [
+              "Tiếp tục bảo vệ da bằng SPF hàng ngày",
+              "Duy trì thói quen cấp ẩm",
+              "Đặt lịch tái khám theo khuyến nghị",
+              "Theo dõi sự thay đổi sắc tố da"
+            ],
+            "donts": [
+              "Tránh phơi nắng lâu",
+              "Không làm các liệu trình mạnh mà chưa tư vấn",
+              "Đừng bỏ qua kem chống nắng"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Đỏ và sưng tạm thời là bình thường (24-48 giờ)",
+          "Vùng sắc tố sẽ sẫm màu trước khi bong vảy (ngày 3-7)",
+          "Cần nhiều lần điều trị để đạt kết quả tốt nhất (cách 4-6 tuần)",
+          "Tránh ánh nắng 2 tuần trước và sau điều trị",
+          "Uống nhiều nước để hỗ trợ da lành"
+        ],
+        "warningSigns": [
+          "Sưng hoặc đỏ nghiêm trọng sau 48 giờ",
+          "Dấu hiệu nhiễm trùng hoặc phồng rộp",
+          "Đau hoặc nóng rát cực độ",
+          "Sẹo bất thường hoặc tăng sắc tố",
+          "Phản ứng dị ứng"
+        ],
+        "followUp": {
+          "schedule": "Khuyến nghị tái khám sau 4-6 tuần",
+          "phone": "905-232-7899",
+          "note": "Hầu hết khách hàng cần 3-6 lần điều trị để đạt kết quả tối ưu"
+        }
+      }
+    },
+    "24k-gold-facial": {
+      "en": {
+        "instructions": [
+          {
+            "timeline": "First 24 Hours",
+            "dos": [
+              "Keep skin clean and avoid touching face",
+              "Apply light moisturizer if skin feels tight",
+              "Drink plenty of water to flush toxins",
+              "Rest and avoid stress"
+            ],
+            "donts": [
+              "No makeup for 12 hours",
+              "Avoid hot water, steam, or sauna",
+              "No alcohol or smoking",
+              "Don't apply harsh products"
+            ]
+          },
+          {
+            "timeline": "Days 2-7",
+            "dos": [
+              "Use gentle, hydrating skincare",
+              "Apply SPF 30+ daily",
+              "Maintain healthy diet with antioxidants",
+              "Get adequate sleep (7-8 hours)"
+            ],
+            "donts": [
+              "No harsh exfoliants or peels",
+              "Avoid retinol for 3-5 days",
+              "No intense exercise causing heavy sweating",
+              "Limit sun exposure"
+            ]
+          },
+          {
+            "timeline": "Week 2+",
+            "dos": [
+              "Continue sun protection daily",
+              "Maintain hydration routine",
+              "Book monthly treatments for best results",
+              "Use anti-aging serums as recommended"
+            ],
+            "donts": [
+              "Don't skip moisturizer",
+              "Avoid prolonged sun without SPF",
+              "No aggressive treatments without consultation"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Skin may glow immediately - this is normal and desirable",
+          "Some mild redness may occur but fades within hours",
+          "Gold particles boost collagen - effects improve over weeks",
+          "Monthly treatments recommended for anti-aging benefits",
+          "Combine with good sleep and nutrition for best results"
+        ],
+        "warningSigns": [
+          "Persistent redness beyond 24 hours",
+          "Unusual swelling or heat",
+          "Allergic reaction (rare but possible)",
+          "Severe irritation or discomfort",
+          "Breakouts in unusual patterns"
+        ],
+        "followUp": {
+          "schedule": "Monthly treatments recommended for optimal anti-aging effects",
+          "phone": "905-232-7899",
+          "note": "Most visible results after 3-4 sessions"
+        }
+      },
+      "vi": {
+        "instructions": [
+          {
+            "timeline": "24 Giờ Đầu",
+            "dos": [
+              "Giữ da sạch và tránh chạm vào mặt",
+              "Thoa kem dưỡng ẩm nhẹ nếu da căng",
+              "Uống nhiều nước để thanh lọc độc tố",
+              "Nghỉ ngơi và tránh căng thẳng"
+            ],
+            "donts": [
+              "Không trang điểm trong 12 giờ",
+              "Tránh nước nóng, xông hơi",
+              "Không uống rượu hoặc hút thuốc",
+              "Đừng dùng sản phẩm mạnh"
+            ]
+          },
+          {
+            "timeline": "Ngày 2-7",
+            "dos": [
+              "Sử dụng sản phẩm dưỡng da nhẹ nhàng, cấp ẩm",
+              "Thoa kem chống nắng SPF 30+ hàng ngày",
+              "Duy trì chế độ ăn giàu chất chống oxy hóa",
+              "Ngủ đủ giấc (7-8 giờ)"
+            ],
+            "donts": [
+              "Không tẩy tế bào chết mạnh hoặc peel",
+              "Tránh retinol trong 3-5 ngày",
+              "Không tập luyện cường độ cao gây đổ mồ hôi nhiều",
+              "Hạn chế phơi nắng"
+            ]
+          },
+          {
+            "timeline": "Tuần 2+",
+            "dos": [
+              "Tiếp tục chống nắng hàng ngày",
+              "Duy trì thói quen cấp ẩm",
+              "Đặt lịch điều trị hàng tháng để đạt kết quả tốt nhất",
+              "Sử dụng serum chống lão hóa theo khuyến nghị"
+            ],
+            "donts": [
+              "Đừng bỏ qua kem dưỡng ẩm",
+              "Tránh phơi nắng lâu mà không có SPF",
+              "Không làm các liệu trình mạnh mà chưa tư vấn"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Da có thể sáng ngay lập tức - điều này bình thường và mong muốn",
+          "Một số đỏ nhẹ có thể xảy ra nhưng sẽ biến mất trong vài giờ",
+          "Hạt vàng thúc đẩy collagen - hiệu quả cải thiện theo tuần",
+          "Khuyến nghị điều trị hàng tháng để chống lão hóa",
+          "Kết hợp với giấc ngủ tốt và dinh dưỡng để đạt kết quả tốt nhất"
+        ],
+        "warningSigns": [
+          "Đỏ dai dẳng quá 24 giờ",
+          "Sưng bất thường hoặc nóng",
+          "Phản ứng dị ứng (hiếm nhưng có thể xảy ra)",
+          "Kích ứng hoặc khó chịu nghiêm trọng",
+          "Mụn nổi theo kiểu bất thường"
+        ],
+        "followUp": {
+          "schedule": "Khuyến nghị điều trị hàng tháng để đạt hiệu quả chống lão hóa tối ưu",
+          "phone": "905-232-7899",
+          "note": "Kết quả rõ nhất sau 3-4 lần điều trị"
+        }
+      }
+    },
+    "acne-scar-treatment": {
+      "en": {
+        "instructions": [
+          {
+            "timeline": "First 48 Hours",
+            "dos": [
+              "Keep treated area clean with gentle cleanser",
+              "Apply prescribed healing gel/cream",
+              "Use ice pack to reduce swelling (10 min every 2 hours)",
+              "Sleep with head elevated"
+            ],
+            "donts": [
+              "No makeup for 24-48 hours",
+              "Avoid touching or picking at skin",
+              "No hot showers, saunas, or steam",
+              "Don't exercise heavily (avoid sweating)"
+            ]
+          },
+          {
+            "timeline": "Days 3-14",
+            "dos": [
+              "Continue gentle cleansing twice daily",
+              "Apply SPF 50+ sunscreen religiously",
+              "Use healing ointment as directed",
+              "Stay hydrated - drink 8+ glasses water daily"
+            ],
+            "donts": [
+              "NO picking, scratching, or peeling scabs",
+              "Avoid all exfoliating products",
+              "No retinol, AHA/BHA, or vitamin C",
+              "No swimming, hot tubs, or saunas",
+              "Avoid direct sun exposure"
+            ]
+          },
+          {
+            "timeline": "Weeks 3-8",
+            "dos": [
+              "Resume gentle skincare routine",
+              "Continue SPF 50+ daily without fail",
+              "Book follow-up sessions (usually 4-6 weeks apart)",
+              "Take progress photos to track improvement"
+            ],
+            "donts": [
+              "No aggressive treatments between sessions",
+              "Avoid prolonged sun exposure",
+              "Don't use new products without consultation",
+              "No laser/IPL treatments elsewhere"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Skin will be red and sensitive for 2-7 days - this is normal",
+          "Tiny scabs may form and will fall off naturally (days 3-10)",
+          "Results improve progressively - full effects visible 3-6 months after final session",
+          "Multiple sessions required (typically 4-6 treatments)",
+          "Patience is key - collagen remodeling takes 6-12 months",
+          "Avoid pregnancy/breastfeeding during treatment course"
+        ],
+        "warningSigns": [
+          "Excessive swelling, pain, or heat after 48 hours",
+          "Signs of infection (pus, yellow discharge, fever)",
+          "Severe blistering or crusting",
+          "Allergic reaction (rash, hives)",
+          "Hyperpigmentation getting worse",
+          "Unusual scarring patterns"
+        ],
+        "followUp": {
+          "schedule": "Follow-up sessions every 4-6 weeks. Typically 4-6 sessions needed for optimal results",
+          "phone": "905-232-7899",
+          "note": "Contact us immediately if you experience severe pain, signs of infection, or unexpected reactions. Free consultation for treatment adjustments."
+        }
+      },
+      "vi": {
+        "instructions": [
+          {
+            "timeline": "48 Giờ Đầu",
+            "dos": [
+              "Giữ vùng điều trị sạch sẽ với sữa rửa mặt nhẹ",
+              "Thoa gel/kem hỗ trợ lành da theo chỉ định",
+              "Chườm lạnh để giảm sưng (10 phút mỗi 2 giờ)",
+              "Ngủ với đầu nâng cao"
+            ],
+            "donts": [
+              "Không trang điểm trong 24-48 giờ",
+              "Tránh chạm hoặc nặn da",
+              "Không tắm nước nóng, xông hơi",
+              "Đừng tập luyện nặng (tránh đổ mồ hôi)"
+            ]
+          },
+          {
+            "timeline": "Ngày 3-14",
+            "dos": [
+              "Tiếp tục rửa mặt nhẹ nhàng 2 lần/ngày",
+              "Thoa kem chống nắng SPF 50+ nghiêm túc",
+              "Sử dụng thuốc mỡ hỗ trợ lành theo chỉ dẫn",
+              "Uống đủ nước - 8+ cốc nước mỗi ngày"
+            ],
+            "donts": [
+              "KHÔNG nặn, gãi hoặc bóc vảy",
+              "Tránh tất cả sản phẩm tẩy tế bào chết",
+              "Không dùng retinol, AHA/BHA hoặc vitamin C",
+              "Không bơi, bồn nước nóng, hoặc xông hơi",
+              "Tránh tiếp xúc trực tiếp với ánh nắng mặt trời"
+            ]
+          },
+          {
+            "timeline": "Tuần 3-8",
+            "dos": [
+              "Tiếp tục quy trình chăm sóc da nhẹ nhàng",
+              "Tiếp tục SPF 50+ hàng ngày không bỏ sót",
+              "Đặt lịch tái khám (thường cách 4-6 tuần)",
+              "Chụp ảnh tiến triển để theo dõi cải thiện"
+            ],
+            "donts": [
+              "Không làm các liệu trình mạnh giữa các lần điều trị",
+              "Tránh phơi nắng lâu",
+              "Đừng dùng sản phẩm mới mà chưa tư vấn",
+              "Không làm laser/IPL ở nơi khác"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Da sẽ đỏ và nhạy cảm trong 2-7 ngày - điều này bình thường",
+          "Vảy nhỏ có thể hình thành và sẽ tự rụng (ngày 3-10)",
+          "Kết quả cải thiện dần dần - hiệu quả đầy đủ nhìn thấy 3-6 tháng sau lần điều trị cuối",
+          "Cần nhiều lần điều trị (thường 4-6 lần)",
+          "Kiên nhẫn là chìa khóa - tái tạo collagen mất 6-12 tháng",
+          "Tránh mang thai/cho con bú trong quá trình điều trị"
+        ],
+        "warningSigns": [
+          "Sưng quá mức, đau hoặc nóng sau 48 giờ",
+          "Dấu hiệu nhiễm trùng (mủ, dịch vàng, sốt)",
+          "Phồng rộp hoặc vảy nghiêm trọng",
+          "Phản ứng dị ứng (phát ban, mề đay)",
+          "Tăng sắc tố ngày càng tệ",
+          "Sẹo theo kiểu bất thường"
+        ],
+        "followUp": {
+          "schedule": "Tái khám mỗi 4-6 tuần. Thường cần 4-6 lần điều trị để đạt kết quả tối ưu",
+          "phone": "905-232-7899",
+          "note": "Liên hệ ngay nếu bạn gặp đau nghiêm trọng, dấu hiệu nhiễm trùng, hoặc phản ứng bất thường. Tư vấn miễn phí để điều chỉnh liệu trình."
+        }
+      }
+    },
+    "pmu-brows-ombre": {
+      "en": {
+        "instructions": [
+          {
+            "timeline": "First 24 Hours",
+            "dos": [
+              "Keep brows dry - NO water contact",
+              "Apply healing balm every 2-3 hours with clean hands/Q-tip",
+              "Sleep on back with clean pillowcase",
+              "Expect brows to appear very dark - this is normal"
+            ],
+            "donts": [
+              "NO makeup on or near brows",
+              "Absolutely NO water, steam, or sweating",
+              "Don't touch brows except when applying balm",
+              "No sleeping on face"
+            ]
+          },
+          {
+            "timeline": "Days 2-14 (Critical Healing Period)",
+            "dos": [
+              "Gently cleanse with provided cleanser (days 2+)",
+              "Continue healing balm 2-3x daily",
+              "Let scabs fall off naturally (days 5-10)",
+              "Sleep on clean pillowcase",
+              "Stay out of sun"
+            ],
+            "donts": [
+              "NEVER pick, peel, or scratch brows",
+              "NO makeup on brows for full 14 days",
+              "No swimming, hot tubs, saunas, steam rooms",
+              "No excessive sweating (heavy exercise)",
+              "Avoid retinol, AHA/BHA near brow area",
+              "No facials or chemical peels",
+              "Don't apply any products not approved by artist"
+            ]
+          },
+          {
+            "timeline": "Weeks 3-8 (Color Return Phase)",
+            "dos": [
+              "Brows will lighten 40-50% - this is normal",
+              "Apply SPF when outdoors (after healed)",
+              "Book touch-up appointment at 6-8 weeks",
+              "Take progress photos weekly"
+            ],
+            "donts": [
+              "Don't panic about color loss",
+              "Avoid harsh brow products",
+              "No microblading or tinting elsewhere",
+              "Don't book touch-up too early (wait 6 weeks minimum)"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Brows appear 40% darker immediately - will fade to desired shade",
+          "Touch-up at 6-8 weeks is ESSENTIAL (50% of pigment)",
+          "Avoid retinol/tretinoin on forehead area (fades pigment faster)",
+          "Sun exposure fades PMU - always use SPF 30+",
+          "Oily skin may require more frequent touch-ups (annual)",
+          "Full healing takes 4-6 weeks, final color visible at 6 weeks"
+        ],
+        "warningSigns": [
+          "Excessive swelling beyond 48 hours",
+          "Pus, yellow discharge, or foul odor",
+          "Severe pain or throbbing",
+          "Fever or flu-like symptoms",
+          "Extreme redness spreading beyond brow area",
+          "Allergic reaction (severe itching, hives)"
+        ],
+        "followUp": {
+          "schedule": "Touch-up appointment REQUIRED at 6-8 weeks. Annual color boost recommended.",
+          "phone": "905-232-7899",
+          "note": "Touch-up is included and critical for optimal results. Color lasts 1-3 years depending on skin type and aftercare."
+        }
+      },
+      "vi": {
+        "instructions": [
+          {
+            "timeline": "24 Giờ Đầu",
+            "dos": [
+              "Giữ lông mày khô - KHÔNG tiếp xúc nước",
+              "Thoa kem dưỡng mỗi 2-3 giờ bằng tay sạch/tăm bông",
+              "Ngủ ngửa với gối sạch",
+              "Dự kiến lông mày rất đậm - điều này bình thường"
+            ],
+            "donts": [
+              "KHÔNG trang điểm trên hoặc gần lông mày",
+              "Tuyệt đối KHÔNG nước, hơi nước, hoặc đổ mồ hôi",
+              "Đừng chạm vào lông mày ngoại trừ khi thoa kem",
+              "Không ngủ úp mặt"
+            ]
+          },
+          {
+            "timeline": "Ngày 2-14 (Giai Đoạn Lành Quan Trọng)",
+            "dos": [
+              "Nhẹ nhàng rửa với sữa rửa mặt được cung cấp (từ ngày 2)",
+              "Tiếp tục kem dưỡng 2-3 lần/ngày",
+              "Để vảy rụng tự nhiên (ngày 5-10)",
+              "Ngủ trên gối sạch",
+              "Tránh xa ánh nắng mặt trời"
+            ],
+            "donts": [
+              "KHÔNG BAO GIỜ nặn, bóc hoặc gãi lông mày",
+              "KHÔNG trang điểm lông mày trong đủ 14 ngày",
+              "Không bơi, bồn nước nóng, xông hơi",
+              "Không đổ mồ hôi quá nhiều (tập luyện nặng)",
+              "Tránh retinol, AHA/BHA gần vùng lông mày",
+              "Không làm facial hoặc peel hóa học",
+              "Đừng thoa bất kỳ sản phẩm nào chưa được phê duyệt"
+            ]
+          },
+          {
+            "timeline": "Tuần 3-8 (Giai Đoạn Màu Trở Lại)",
+            "dos": [
+              "Lông mày sẽ nhạt 40-50% - điều này bình thường",
+              "Thoa kem chống nắng khi ra ngoài (sau khi lành)",
+              "Đặt lịch touch-up ở tuần 6-8",
+              "Chụp ảnh tiến triển hàng tuần"
+            ],
+            "donts": [
+              "Đừng hoảng sợ về màu nhạt đi",
+              "Tránh sản phẩm lông mày mạnh",
+              "Không phun xăm hoặc nhuộm ở nơi khác",
+              "Đừng đặt lịch touch-up quá sớm (đợi tối thiểu 6 tuần)"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Lông mày đậm hơn 40% ngay sau làm - sẽ nhạt đến màu mong muốn",
+          "Touch-up ở tuần 6-8 là THIẾT YẾU (50% pigment)",
+          "Tránh retinol/tretinoin vùng trán (làm mờ pigment nhanh hơn)",
+          "Ánh nắng mặt trời làm mờ PMU - luôn dùng SPF 30+",
+          "Da dầu có thể cần touch-up thường xuyên hơn (hàng năm)",
+          "Lành hoàn toàn mất 4-6 tuần, màu cuối cùng nhìn thấy ở tuần 6"
+        ],
+        "warningSigns": [
+          "Sưng quá mức sau 48 giờ",
+          "Mủ, dịch vàng hoặc mùi hôi",
+          "Đau nghiêm trọng hoặc đập thình thịch",
+          "Sốt hoặc triệu chứng giống cúm",
+          "Đỏ cực độ lan ra ngoài vùng lông mày",
+          "Phản ứng dị ứng (ngứa nghiêm trọng, mề đay)"
+        ],
+        "followUp": {
+          "schedule": "BẮT BUỘC đặt lịch touch-up ở tuần 6-8. Khuyến nghị làm mới màu hàng năm.",
+          "phone": "905-232-7899",
+          "note": "Touch-up được bao gồm và rất quan trọng để đạt kết quả tối ưu. Màu giữ được 1-3 năm tùy loại da và chăm sóc."
+        }
+      }
+    },
+    "lash-extensions-classic": {
+      "en": {
+        "instructions": [
+          {
+            "timeline": "First 24-48 Hours",
+            "dos": [
+              "Keep lashes completely dry for 24-48 hours",
+              "Sleep on back to avoid crushing lashes",
+              "Brush lashes gently with spoolie (after 24h)",
+              "Avoid rubbing eyes"
+            ],
+            "donts": [
+              "NO water, steam, or face wash on lashes",
+              "No makeup on lashes for 24 hours",
+              "Don't use eyelash curler",
+              "No sleeping on stomach/side"
+            ]
+          },
+          {
+            "timeline": "Days 3-14 (Maintenance)",
+            "dos": [
+              "Gently cleanse lashes daily with lash cleanser",
+              "Brush lashes morning and night",
+              "Use oil-free makeup remover only",
+              "Pat dry gently after washing"
+            ],
+            "donts": [
+              "NO oil-based products near eyes",
+              "No mascara (especially waterproof)",
+              "Don't pull or tug on lashes",
+              "Avoid rubbing eyes",
+              "No steam rooms or saunas"
+            ]
+          },
+          {
+            "timeline": "Week 2+ (Long-term Care)",
+            "dos": [
+              "Book fills every 2-3 weeks",
+              "Continue daily cleansing routine",
+              "Use silk/satin pillowcase",
+              "Brush lashes throughout the day"
+            ],
+            "donts": [
+              "Don't let lashes get dirty (causes retention issues)",
+              "Avoid picking or pulling lashes",
+              "No DIY lash removal attempts",
+              "Don't skip fill appointments"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Natural lash shed cycle is 60-90 days - extensions fall with them",
+          "Clean lashes = better retention (lashes last longer)",
+          "Fills needed every 2-3 weeks to maintain fullness",
+          "Oil breaks down lash glue - avoid all oil-based products",
+          "Sleep position matters - side/stomach sleeping crushes lashes",
+          "Never use waterproof mascara on extensions"
+        ],
+        "warningSigns": [
+          "Excessive lash loss within first week",
+          "Eye redness, swelling, or irritation",
+          "Itching or burning sensation",
+          "Allergic reaction to adhesive",
+          "Lashes growing inward or causing discomfort",
+          "Infection symptoms (discharge, pain)"
+        ],
+        "followUp": {
+          "schedule": "Fill appointments every 2-3 weeks. Full set replacement every 6-8 weeks if needed.",
+          "phone": "905-232-7899",
+          "note": "Contact us within 48 hours if experiencing irritation. Complimentary adjustment available within 3 days."
+        }
+      },
+      "vi": {
+        "instructions": [
+          {
+            "timeline": "24-48 Giờ Đầu",
+            "dos": [
+              "Giữ lông mi hoàn toàn khô trong 24-48 giờ",
+              "Ngủ ngửa để tránh ép lông mi",
+              "Chải lông mi nhẹ nhàng bằng chổi (sau 24h)",
+              "Tránh dụi mắt"
+            ],
+            "donts": [
+              "KHÔNG nước, hơi nước hoặc rửa mặt trên lông mi",
+              "Không trang điểm lông mi trong 24 giờ",
+              "Đừng dùng kẹp mi",
+              "Không ngủ úp hoặc nghiêng"
+            ]
+          },
+          {
+            "timeline": "Ngày 3-14 (Bảo Dưỡng)",
+            "dos": [
+              "Nhẹ nhàng rửa lông mi hàng ngày với sữa rửa mi",
+              "Chải lông mi sáng và tối",
+              "Chỉ dùng tẩy trang không dầu",
+              "Vỗ nhẹ để khô sau khi rửa"
+            ],
+            "donts": [
+              "KHÔNG dùng sản phẩm có dầu gần mắt",
+              "Không mascara (đặc biệt là chống nước)",
+              "Đừng kéo hoặc giật lông mi",
+              "Tránh dụi mắt",
+              "Không xông hơi hoặc sauna"
+            ]
+          },
+          {
+            "timeline": "Tuần 2+ (Chăm Sóc Dài Hạn)",
+            "dos": [
+              "Đặt lịch nối mỗi 2-3 tuần",
+              "Tiếp tục quy trình rửa hàng ngày",
+              "Dùng vỏ gối lụa/satin",
+              "Chải lông mi trong ngày"
+            ],
+            "donts": [
+              "Đừng để lông mi bẩn (gây vấn đề giữ mi)",
+              "Tránh nhặt hoặc kéo lông mi",
+              "Không tự ý tháo mi",
+              "Đừng bỏ lịch hẹn nối mi"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Chu kỳ rụng mi tự nhiên là 60-90 ngày - mi nối rụng theo",
+          "Mi sạch = giữ mi tốt hơn (mi bền lâu hơn)",
+          "Cần nối mỗi 2-3 tuần để duy trì độ dày",
+          "Dầu phá hủy keo nối mi - tránh tất cả sản phẩm có dầu",
+          "Tư thế ngủ quan trọng - ngủ nghiêng/úp làm ép mi",
+          "Không bao giờ dùng mascara chống nước trên mi nối"
+        ],
+        "warningSigns": [
+          "Rụng mi quá mức trong tuần đầu",
+          "Mắt đỏ, sưng hoặc kích ứng",
+          "Ngứa hoặc nóng rát",
+          "Phản ứng dị ứng với keo",
+          "Mi mọc ngược hoặc gây khó chịu",
+          "Triệu chứng nhiễm trùng (chảy mủ, đau)"
+        ],
+        "followUp": {
+          "schedule": "Lịch hẹn nối mi mỗi 2-3 tuần. Thay bộ đầy đủ mỗi 6-8 tuần nếu cần.",
+          "phone": "905-232-7899",
+          "note": "Liên hệ trong 48 giờ nếu gặp kích ứng. Điều chỉnh miễn phí trong 3 ngày."
+        }
+      }
+    },
+    "pmu-lips": {
+      "en": {
+        "instructions": [
+          {
+            "timeline": "First 72 Hours (Critical)",
+            "dos": [
+              "Apply healing balm every 1-2 hours (keep lips moist)",
+              "Drink through straw to minimize lip movement",
+              "Eat soft, lukewarm foods only",
+              "Sleep propped up on clean pillowcase"
+            ],
+            "donts": [
+              "NO kissing, smoking, or oral contact",
+              "Absolutely NO lipstick, lip gloss, or lip products",
+              "Don't eat spicy, salty, or acidic foods",
+              "No hot beverages or foods",
+              "Don't pick, peel, or lick lips",
+              "No makeup on or near lips"
+            ]
+          },
+          {
+            "timeline": "Days 4-14 (Healing Phase)",
+            "dos": [
+              "Continue healing balm 3-4x daily",
+              "Gently cleanse lips with water after eating",
+              "Let scabs flake off naturally (days 7-10)",
+              "Use SPF lip balm when going outside"
+            ],
+            "donts": [
+              "NEVER pick or pull flaking skin",
+              "No lipstick for full 14 days",
+              "Avoid smoking and alcohol",
+              "No teeth whitening treatments",
+              "Don't use any lip products not approved",
+              "No facials, peels, or laser treatments"
+            ]
+          },
+          {
+            "timeline": "Weeks 3-8 (Color Development)",
+            "dos": [
+              "Expect color to lighten 30-40% - normal process",
+              "Keep lips moisturized with SPF balm",
+              "Book touch-up at 6-8 weeks",
+              "Avoid prolonged sun exposure"
+            ],
+            "donts": [
+              "Don't panic about color fading",
+              "Avoid harsh lip scrubs",
+              "No permanent makeup elsewhere during healing",
+              "Don't book touch-up before 6 weeks"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Lips will be very swollen first 48-72 hours - this is NORMAL",
+          "Color appears 50% darker initially - fades to desired shade",
+          "Touch-up at 6-8 weeks is MANDATORY (included in price)",
+          "Avoid retinol/tretinoin products near mouth area",
+          "Cold sores history? Take antiviral medication before/after treatment",
+          "Lips fully heal in 4-6 weeks, final color visible at 6 weeks"
+        ],
+        "warningSigns": [
+          "Extreme swelling beyond 72 hours",
+          "Cold sore outbreak (contact us immediately)",
+          "Signs of infection (pus, yellow crust, fever)",
+          "Severe pain or burning",
+          "Allergic reaction (severe swelling, difficulty breathing)",
+          "Uneven healing or scarring"
+        ],
+        "followUp": {
+          "schedule": "Touch-up REQUIRED at 6-8 weeks (included). Color boost annually recommended.",
+          "phone": "905-232-7899",
+          "note": "If you have cold sore history, notify us before treatment. Antiviral prescription required. Color lasts 2-3 years with proper care."
+        }
+      },
+      "vi": {
+        "instructions": [
+          {
+            "timeline": "72 Giờ Đầu (Quan Trọng)",
+            "dos": [
+              "Thoa kem dưỡng mỗi 1-2 giờ (giữ môi ẩm)",
+              "Uống qua ống hút để giảm cử động môi",
+              "Chỉ ăn thức ăn mềm, ấm vừa",
+              "Ngủ với đầu nâng cao trên gối sạch"
+            ],
+            "donts": [
+              "KHÔNG hôn, hút thuốc hoặc tiếp xúc qua miệng",
+              "Tuyệt đối KHÔNG son môi, son bóng hoặc sản phẩm môi",
+              "Đừng ăn đồ cay, mặn hoặc chua",
+              "Không đồ uống hoặc thức ăn nóng",
+              "Đừng nặn, bóc hoặc liếm môi",
+              "Không trang điểm trên hoặc gần môi"
+            ]
+          },
+          {
+            "timeline": "Ngày 4-14 (Giai Đoạn Lành)",
+            "dos": [
+              "Tiếp tục kem dưỡng 3-4 lần/ngày",
+              "Nhẹ nhàng rửa môi bằng nước sau khi ăn",
+              "Để vảy bong tự nhiên (ngày 7-10)",
+              "Dùng son dưỡng có SPF khi ra ngoài"
+            ],
+            "donts": [
+              "KHÔNG BAO GIỜ nặn hoặc kéo da bong",
+              "Không son môi trong đủ 14 ngày",
+              "Tránh hút thuốc và rượu",
+              "Không làm trắng răng",
+              "Đừng dùng bất kỳ sản phẩm môi nào chưa được phê duyệt",
+              "Không facial, peel hoặc laser"
+            ]
+          },
+          {
+            "timeline": "Tuần 3-8 (Phát Triển Màu)",
+            "dos": [
+              "Dự kiến màu nhạt 30-40% - quá trình bình thường",
+              "Giữ môi ẩm bằng son dưỡng có SPF",
+              "Đặt lịch touch-up ở tuần 6-8",
+              "Tránh tiếp xúc ánh nắng lâu"
+            ],
+            "donts": [
+              "Đừng hoảng sợ về màu nhạt đi",
+              "Tránh tẩy môi mạnh",
+              "Không phun xăm nơi khác trong khi lành",
+              "Đừng đặt lịch touch-up trước 6 tuần"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Môi sẽ sưng rất nhiều trong 48-72 giờ đầu - điều này BÌNH THƯỜNG",
+          "Màu đậm hơn 50% ban đầu - sẽ nhạt đến màu mong muốn",
+          "Touch-up ở tuần 6-8 là BẮT BUỘC (đã bao gồm trong giá)",
+          "Tránh retinol/tretinoin gần vùng miệng",
+          "Có tiền sử herpes miệng? Uống thuốc kháng virus trước/sau điều trị",
+          "Môi lành hoàn toàn trong 4-6 tuần, màu cuối cùng nhìn thấy ở tuần 6"
+        ],
+        "warningSigns": [
+          "Sưng cực độ sau 72 giờ",
+          "Herpes miệng bùng phát (liên hệ ngay)",
+          "Dấu hiệu nhiễm trùng (mủ, vảy vàng, sốt)",
+          "Đau hoặc nóng rát nghiêm trọng",
+          "Phản ứng dị ứng (sưng nghiêm trọng, khó thở)",
+          "Lành không đều hoặc sẹo"
+        ],
+        "followUp": {
+          "schedule": "BẮT BUỘC touch-up ở tuần 6-8 (đã bao gồm). Khuyến nghị làm mới màu hàng năm.",
+          "phone": "905-232-7899",
+          "note": "Nếu bạn có tiền sử herpes miệng, thông báo trước khi điều trị. Cần đơn thuốc kháng virus. Màu giữ được 2-3 năm với chăm sóc đúng cách."
+        }
+      }
+    },
+    "pmu-eyeliner-top": {
+      "en": {
+        "instructions": [
+          {
+            "timeline": "First 24 Hours",
+            "dos": [
+              "Keep eyes clean and dry",
+              "Apply healing ointment with clean Q-tip every 2-3 hours",
+              "Sleep with head elevated on clean pillowcase",
+              "Expect some swelling - use cold compress (not ice)"
+            ],
+            "donts": [
+              "NO makeup on or near eyes",
+              "Absolutely NO water on eyeliner area",
+              "Don't rub or touch eyes",
+              "No contact lenses for 24-48 hours",
+              "No sleeping on face"
+            ]
+          },
+          {
+            "timeline": "Days 2-14 (Healing Period)",
+            "dos": [
+              "Gently cleanse around eyes (avoid liner)",
+              "Continue healing ointment 2-3x daily",
+              "Let scabs fall off naturally (days 5-10)",
+              "Use clean pillowcase nightly"
+            ],
+            "donts": [
+              "NEVER pick, scratch, or peel eyeliner",
+              "NO eye makeup for 14 days",
+              "No swimming, hot tubs, saunas",
+              "Avoid heavy sweating (intense exercise)",
+              "No lash extensions during healing",
+              "Don't use retinol/AHA/BHA near eyes",
+              "No facials or chemical peels"
+            ]
+          },
+          {
+            "timeline": "Weeks 3-6 (Color Settling)",
+            "dos": [
+              "Eyeliner will lighten 30-40% - this is normal",
+              "Resume gentle eye makeup after 14 days",
+              "Book touch-up at 6-8 weeks if needed",
+              "Use SPF around eyes when outdoors"
+            ],
+            "donts": [
+              "Don't panic about color fading",
+              "Avoid harsh makeup removers",
+              "No permanent makeup elsewhere during healing",
+              "Don't book touch-up too early"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Some swelling and tenderness normal for 2-3 days",
+          "Eyeliner appears darker initially - fades to natural-looking line",
+          "Touch-up at 6-8 weeks enhances longevity (optional but recommended)",
+          "Avoid oil-based products near eyes (breaks down pigment)",
+          "Sun exposure and retinol fade PMU faster",
+          "Color lasts 2-4 years depending on skin type and care"
+        ],
+        "warningSigns": [
+          "Excessive swelling beyond 48 hours",
+          "Eye infection (pus, discharge, redness)",
+          "Severe pain or vision changes",
+          "Allergic reaction (severe itching, swelling)",
+          "Unusual crusting or blistering",
+          "Pigment migration (spreading beyond liner)"
+        ],
+        "followUp": {
+          "schedule": "Touch-up recommended at 6-8 weeks (optional). Annual color boost for maintenance.",
+          "phone": "905-232-7899",
+          "note": "Contact us immediately if experiencing vision issues or severe reactions. Eyeliner is most delicate PMU procedure - follow aftercare strictly."
+        }
+      },
+      "vi": {
+        "instructions": [
+          {
+            "timeline": "24 Giờ Đầu",
+            "dos": [
+              "Giữ mắt sạch và khô",
+              "Thoa thuốc mỡ dưỡng bằng tăm bông sạch mỗi 2-3 giờ",
+              "Ngủ với đầu nâng cao trên gối sạch",
+              "Dự kiến sưng một chút - chườm lạnh (không phải đá)"
+            ],
+            "donts": [
+              "KHÔNG trang điểm trên hoặc gần mắt",
+              "Tuyệt đối KHÔNG nước trên vùng kẻ mắt",
+              "Đừng dụi hoặc chạm vào mắt",
+              "Không kính áp tròng trong 24-48 giờ",
+              "Không ngủ úp mặt"
+            ]
+          },
+          {
+            "timeline": "Ngày 2-14 (Giai Đoạn Lành)",
+            "dos": [
+              "Nhẹ nhàng rửa xung quanh mắt (tránh đường kẻ)",
+              "Tiếp tục thuốc mỡ dưỡng 2-3 lần/ngày",
+              "Để vảy rụng tự nhiên (ngày 5-10)",
+              "Dùng gối sạch mỗi đêm"
+            ],
+            "donts": [
+              "KHÔNG BAO GIỜ nặn, gãi hoặc bóc kẻ mắt",
+              "KHÔNG trang điểm mắt trong 14 ngày",
+              "Không bơi, bồn nước nóng, xông hơi",
+              "Tránh đổ mồ hôi nhiều (tập luyện cường độ cao)",
+              "Không nối mi trong khi lành",
+              "Đừng dùng retinol/AHA/BHA gần mắt",
+              "Không facial hoặc peel hóa học"
+            ]
+          },
+          {
+            "timeline": "Tuần 3-6 (Màu Ổn Định)",
+            "dos": [
+              "Kẻ mắt sẽ nhạt 30-40% - điều này bình thường",
+              "Tiếp tục trang điểm mắt nhẹ sau 14 ngày",
+              "Đặt lịch touch-up ở tuần 6-8 nếu cần",
+              "Dùng SPF xung quanh mắt khi ra ngoài"
+            ],
+            "donts": [
+              "Đừng hoảng sợ về màu nhạt đi",
+              "Tránh tẩy trang mạnh",
+              "Không phun xăm nơi khác trong khi lành",
+              "Đừng đặt lịch touch-up quá sớm"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Sưng và nhạy cảm một chút là bình thường trong 2-3 ngày",
+          "Kẻ mắt đậm hơn ban đầu - nhạt đến đường kẻ trông tự nhiên",
+          "Touch-up ở tuần 6-8 tăng độ bền (tùy chọn nhưng khuyến nghị)",
+          "Tránh sản phẩm có dầu gần mắt (phá hủy pigment)",
+          "Ánh nắng mặt trời và retinol làm mờ PMU nhanh hơn",
+          "Màu giữ được 2-4 năm tùy loại da và chăm sóc"
+        ],
+        "warningSigns": [
+          "Sưng quá mức sau 48 giờ",
+          "Nhiễm trùng mắt (mủ, chảy dịch, đỏ)",
+          "Đau nghiêm trọng hoặc thay đổi thị lực",
+          "Phản ứng dị ứng (ngứa nghiêm trọng, sưng)",
+          "Vảy hoặc phồng rộp bất thường",
+          "Pigment di chuyển (lan ra ngoài đường kẻ)"
+        ],
+        "followUp": {
+          "schedule": "Khuyến nghị touch-up ở tuần 6-8 (tùy chọn). Làm mới màu hàng năm để bảo trì.",
+          "phone": "905-232-7899",
+          "note": "Liên hệ ngay nếu gặp vấn đề về thị lực hoặc phản ứng nghiêm trọng. Kẻ mắt là thủ thuật PMU tinh tế nhất - tuân thủ chăm sóc nghiêm ngặt."
+        }
+      }
+    },
+    "lift-tone-facial": {
+      "en": {
+        "instructions": [
+          {
+            "timeline": "First 24 Hours",
+            "dos": [
+              "Keep face clean with gentle cleanser",
+              "Apply hydrating serum and moisturizer",
+              "Drink plenty of water to support lymphatic drainage",
+              "Avoid touching face unnecessarily"
+            ],
+            "donts": [
+              "No makeup for 12 hours",
+              "Avoid hot showers, steam, or sauna",
+              "Don't use any electrical devices on face",
+              "No intense exercise causing heavy sweating"
+            ]
+          },
+          {
+            "timeline": "Days 2-7",
+            "dos": [
+              "Continue hydrating skincare routine",
+              "Apply SPF 30+ daily",
+              "Use facial massage techniques we showed you",
+              "Maintain healthy diet with lean protein"
+            ],
+            "donts": [
+              "No harsh exfoliants or peels",
+              "Avoid retinol for 48 hours",
+              "Don't skip moisturizer",
+              "Limit alcohol and sodium (causes puffiness)"
+            ]
+          },
+          {
+            "timeline": "Week 2+",
+            "dos": [
+              "Results peak at 2-4 weeks - enjoy your glow!",
+              "Book monthly treatments for cumulative lifting effects",
+              "Continue at-home facial massage",
+              "Maintain collagen-boosting skincare"
+            ],
+            "donts": [
+              "Don't expect permanent results without maintenance",
+              "Avoid sun damage (breaks down collagen)",
+              "No aggressive treatments without consultation"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Immediate tightening visible - improves over 2-4 weeks",
+          "Microcurrent + RF stimulate collagen production",
+          "Cumulative results - monthly treatments recommended",
+          "Effects last 4-6 weeks, longer with regular sessions",
+          "Pairs well with HydraFacial or LED therapy",
+          "Safe for all skin types, no downtime"
+        ],
+        "warningSigns": [
+          "Unusual redness lasting over 24 hours",
+          "Excessive sensitivity or discomfort",
+          "Swelling that worsens after 24 hours",
+          "Skin irritation or rash",
+          "Breakouts in unusual patterns"
+        ],
+        "followUp": {
+          "schedule": "Monthly treatments recommended for optimal anti-aging and lifting effects",
+          "phone": "905-232-7899",
+          "note": "Best results with series of 6-12 treatments. Maintenance every 4-6 weeks after initial series."
+        }
+      },
+      "vi": {
+        "instructions": [
+          {
+            "timeline": "24 Giờ Đầu",
+            "dos": [
+              "Giữ mặt sạch với sữa rửa mặt nhẹ",
+              "Thoa serum cấp ẩm và kem dưỡng",
+              "Uống nhiều nước để hỗ trợ dẫn lưu bạch huyết",
+              "Tránh chạm vào mặt không cần thiết"
+            ],
+            "donts": [
+              "Không trang điểm trong 12 giờ",
+              "Tránh tắm nước nóng, xông hơi",
+              "Đừng dùng bất kỳ thiết bị điện nào trên mặt",
+              "Không tập luyện cường độ cao gây đổ mồ hôi nhiều"
+            ]
+          },
+          {
+            "timeline": "Ngày 2-7",
+            "dos": [
+              "Tiếp tục quy trình chăm sóc da cấp ẩm",
+              "Thoa kem chống nắng SPF 30+ hàng ngày",
+              "Sử dụng kỹ thuật massage mặt chúng tôi đã hướng dẫn",
+              "Duy trì chế độ ăn lành mạnh với protein nạc"
+            ],
+            "donts": [
+              "Không tẩy tế bào chết mạnh hoặc peel",
+              "Tránh retinol trong 48 giờ",
+              "Đừng bỏ qua kem dưỡng ẩm",
+              "Hạn chế rượu và muối (gây phù nề)"
+            ]
+          },
+          {
+            "timeline": "Tuần 2+",
+            "dos": [
+              "Kết quả đỉnh cao ở tuần 2-4 - tận hưởng làn da sáng!",
+              "Đặt lịch điều trị hàng tháng để có hiệu quả nâng mặt tích lũy",
+              "Tiếp tục massage mặt tại nhà",
+              "Duy trì chăm sóc da thúc đẩy collagen"
+            ],
+            "donts": [
+              "Đừng mong đợi kết quả vĩnh viễn mà không bảo trì",
+              "Tránh tổn thương do ánh nắng (phá hủy collagen)",
+              "Không làm các liệu trình mạnh mà chưa tư vấn"
+            ]
+          }
+        ],
+        "generalTips": [
+          "Săn chắc ngay lập tức - cải thiện trong 2-4 tuần",
+          "Microcurrent + RF kích thích sản xuất collagen",
+          "Kết quả tích lũy - khuyến nghị điều trị hàng tháng",
+          "Hiệu quả kéo dài 4-6 tuần, lâu hơn với các lần điều trị đều đặn",
+          "Kết hợp tốt với HydraFacial hoặc trị liệu LED",
+          "An toàn cho mọi loại da, không thời gian nghỉ dưỡng"
+        ],
+        "warningSigns": [
+          "Đỏ bất thường kéo dài quá 24 giờ",
+          "Nhạy cảm hoặc khó chịu quá mức",
+          "Sưng tệ hơn sau 24 giờ",
+          "Kích ứng da hoặc phát ban",
+          "Mụn nổi theo kiểu bất thường"
+        ],
+        "followUp": {
+          "schedule": "Khuyến nghị điều trị hàng tháng để đạt hiệu quả chống lão hóa và nâng mặt tối ưu",
+          "phone": "905-232-7899",
+          "note": "Kết quả tốt nhất với loạt 6-12 lần điều trị. Bảo trì mỗi 4-6 tuần sau loạt điều trị ban đầu."
+        }
+      }
+    }
+  }
+}

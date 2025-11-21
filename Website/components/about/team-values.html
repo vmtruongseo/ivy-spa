@@ -1,0 +1,238 @@
+<!-- Team Values Section -->
+<section class="team-values-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="team.values.title">Giá Trị Đội Ngũ IVY</h2>
+            <p class="section-subtitle" data-i18n="team.values.subtitle">
+                Những giá trị cốt lõi tạo nên sự khác biệt của IVY Beauty & Spa
+            </p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <span class="material-icons">workspace_premium</span>
+                </div>
+                <h3 data-i18n="team.values.professional.title">Chuyên Nghiệp</h3>
+                <p data-i18n="team.values.professional.description">
+                    Chứng chỉ quốc tế, đào tạo liên tục, cập nhật công nghệ mới nhất
+                </p>
+                <ul class="value-features">
+                    <li data-i18n="team.values.professional.feature1">100+ chứng chỉ quốc tế</li>
+                    <li data-i18n="team.values.professional.feature2">Đào tạo định kỳ hàng quý</li>
+                    <li data-i18n="team.values.professional.feature3">Chuẩn Canada & USA</li>
+                </ul>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <span class="material-icons">favorite</span>
+                </div>
+                <h3 data-i18n="team.values.dedicated.title">Tận Tâm</h3>
+                <p data-i18n="team.values.dedicated.description">
+                    Tư vấn cá nhân hóa, theo dõi sát sao từng khách hàng
+                </p>
+                <ul class="value-features">
+                    <li data-i18n="team.values.dedicated.feature1">Tư vấn 1-1 chi tiết</li>
+                    <li data-i18n="team.values.dedicated.feature2">Theo dõi sau liệu trình</li>
+                    <li data-i18n="team.values.dedicated.feature3">Hỗ trợ 24/7</li>
+                </ul>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <span class="material-icons">stars</span>
+                </div>
+                <h3 data-i18n="team.values.experienced.title">Kinh Nghiệm</h3>
+                <p data-i18n="team.values.experienced.description">
+                    Trung bình 8+ năm kinh nghiệm trong ngành thẩm mỹ
+                </p>
+                <ul class="value-features">
+                    <li data-i18n="team.values.experienced.feature1">Trung bình 8+ năm</li>
+                    <li data-i18n="team.values.experienced.feature2">10,000+ ca thành công</li>
+                    <li data-i18n="team.values.experienced.feature3">Chuyên gia đầu ngành</li>
+                </ul>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <span class="material-icons">verified</span>
+                </div>
+                <h3 data-i18n="team.values.trusted.title">Uy Tín</h3>
+                <p data-i18n="team.values.trusted.description">
+                    19 năm xây dựng thương hiệu tin cậy trong cộng đồng
+                </p>
+                <ul class="value-features">
+                    <li data-i18n="team.values.trusted.feature1">19 năm hoạt động</li>
+                    <li data-i18n="team.values.trusted.feature2">4.9/5 đánh giá</li>
+                    <li data-i18n="team.values.trusted.feature3">Thương hiệu tin cậy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.team-values-section {
+    padding: 80px 0;
+    background: rgba(10, 186, 181, 0.03);
+}
+
+[data-theme="dark"] .team-values-section {
+    background: rgba(10, 186, 181, 0.05);
+}
+
+.team-values-section .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.section-title {
+    font-family: 'Playfair', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 16px;
+}
+
+[data-theme="dark"] .section-title {
+    color: var(--ivy-text-light, #f5f5f5);
+}
+
+.section-subtitle {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.7);
+}
+
+[data-theme="dark"] .section-subtitle {
+    color: rgba(245, 245, 245, 0.7);
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.value-card {
+    background: #FFFFFF;
+    padding: 40px 32px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(43, 44, 40, 0.08);
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .value-card {
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(43, 44, 40, 0.12);
+}
+
+[data-theme="dark"] .value-card:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.value-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(10, 186, 181, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.value-icon .material-icons {
+    font-size: 32px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.value-card h3 {
+    font-family: 'Playfair', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 12px;
+}
+
+[data-theme="dark"] .value-card h3 {
+    color: var(--ivy-text-light, #f5f5f5);
+}
+
+.value-card p {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.7);
+    margin-bottom: 20px;
+}
+
+[data-theme="dark"] .value-card p {
+    color: rgba(245, 245, 245, 0.7);
+}
+
+.value-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.value-features li {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.8);
+    padding-left: 24px;
+    position: relative;
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .value-features li {
+    color: rgba(245, 245, 245, 0.8);
+}
+
+.value-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--ivy-primary, #0ABAB5);
+    font-weight: 700;
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    .team-values-section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .value-card {
+        padding: 32px 24px;
+    }
+}
+</style>

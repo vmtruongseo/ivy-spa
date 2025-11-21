@@ -1,0 +1,246 @@
+﻿<!-- Promo Announcement Banner -->
+<section class="promo-announcement">
+    <div class="container">
+        <div class="promo-content">
+            <span class="promo-badge">
+                <span class="material-icons">celebration</span>
+                Ưu Đãi Đặc Biệt
+            </span>
+            <h2 class="promo-title">Giảm đến 40% cho khách hàng mới</h2>
+            <p class="promo-text">
+                Áp dụng cho tất cả dịch vụ chăm sóc da và phun xăm thẩm mỹ. Khuyến mãi có hạn đến hết tháng 11/2025.
+            </p>
+            <div class="promo-actions">
+                <button class="btn-promo-primary" data-booking-modal-open>
+                    <span class="material-icons">card_giftcard</span>
+                    Nhận Ưu Đãi Ngay
+                </button>
+                <a href="promotions.html" class="btn-promo-secondary">
+                    Xem Tất Cả Khuyến Mãi
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+        <button class="promo-close" aria-label="Đóng thông báo">
+            <span class="material-icons">close</span>
+        </button>
+    </div>
+</section>
+
+<style>
+.promo-announcement {
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.1) 0%, 
+        rgba(191, 152, 80, 0.1) 100%);
+    border-bottom: 2px solid var(--ivy-primary, #0ABAB5);
+    padding: 24px 0;
+    position: relative;
+}
+
+[data-theme="dark"] .promo-announcement {
+    background: linear-gradient(135deg, 
+        rgba(16, 200, 194, 0.1) 0%, 
+        rgba(212, 175, 106, 0.1) 100%);
+}
+
+.promo-announcement .container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.promo-content {
+    flex: 1;
+    text-align: center;
+}
+
+.promo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.promo-badge .material-icons {
+    font-size: 16px;
+}
+
+.promo-title {
+    font-family: 'Playfair', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .promo-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.promo-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    margin-bottom: 16px;
+}
+
+[data-theme="dark"] .promo-text {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.promo-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-promo-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--ivy-gold, #BF9850) 0%, #d4a960 100%);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-promo-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(191, 152, 80, 0.3);
+}
+
+.btn-promo-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 24px;
+    background: transparent;
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-promo-secondary:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.promo-close {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid rgba(43, 44, 40, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .promo-close {
+    border-color: rgba(232, 230, 227, 0.2);
+}
+
+.promo-close:hover {
+    background: rgba(244, 67, 54, 0.1);
+    border-color: #F44336;
+}
+
+.promo-close .material-icons {
+    font-size: 18px;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+.promo-close:hover .material-icons {
+    color: #F44336;
+}
+
+@media (max-width: 768px) {
+    .promo-announcement {
+        padding: 20px 0;
+    }
+    
+    .promo-announcement .container {
+        flex-direction: column;
+    }
+    
+    .promo-title {
+        font-size: 22px;
+    }
+    
+    .promo-text {
+        font-size: 14px;
+    }
+    
+    .promo-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-promo-primary,
+    .btn-promo-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .promo-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        transform: none;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Close promo announcement
+    const promoAnnouncement = document.querySelector('.promo-announcement');
+    const closeBtn = document.querySelector('.promo-close');
+    
+    if (closeBtn && promoAnnouncement) {
+        closeBtn.addEventListener('click', function() {
+            promoAnnouncement.style.display = 'none';
+            localStorage.setItem('ivy-promo-closed', 'true');
+        });
+    }
+    
+    // Check if user previously closed the promo
+    if (localStorage.getItem('ivy-promo-closed') === 'true' && promoAnnouncement) {
+        promoAnnouncement.style.display = 'none';
+    }
+})();
+</script>

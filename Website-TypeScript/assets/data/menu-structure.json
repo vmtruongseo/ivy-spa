@@ -1,0 +1,828 @@
+{
+  "mainNav": [
+    {
+      "id": "about",
+      "label": {
+        "vi": "Về IVY",
+        "en": "About IVY"
+      },
+      "href": "/about.html",
+      "megamenu": {
+        "columns": [
+          {
+            "title": {
+              "vi": "Giới Thiệu",
+              "en": "Introduction"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Thương Hiệu IVY",
+                  "en": "IVY Brand"
+                },
+                "href": "/about.html#brand",
+                "icon": "business"
+              },
+              {
+                "label": {
+                  "vi": "Founder & Chuyên Gia",
+                  "en": "Founder & Experts"
+                },
+                "href": "/about.html#founder",
+                "icon": "person"
+              },
+              {
+                "label": {
+                  "vi": "Cơ Sở Vật Chất",
+                  "en": "Facilities"
+                },
+                "href": "/about.html#facilities",
+                "icon": "apartment"
+              },
+              {
+                "label": {
+                  "vi": "Địa Chỉ Chi Nhánh",
+                  "en": "Branch Locations"
+                },
+                "href": "/locations.html",
+                "icon": "place"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Chứng Nhận & Giải Thưởng",
+              "en": "Certifications & Awards"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Giải Thưởng",
+                  "en": "Awards"
+                },
+                "href": "/about.html#awards",
+                "icon": "emoji_events"
+              },
+              {
+                "label": {
+                  "vi": "Công Nghệ Mới",
+                  "en": "New Technology"
+                },
+                "href": "/about.html#technology",
+                "icon": "biotech"
+              },
+              {
+                "label": {
+                  "vi": "Tiêu Chuẩn Health Canada",
+                  "en": "Health Canada Standards"
+                },
+                "href": "/about.html#certifications",
+                "icon": "verified"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Liên Hệ & Bản Đồ",
+              "en": "Contact & Map"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Liên Hệ",
+                  "en": "Contact Us"
+                },
+                "href": "/contact.html",
+                "icon": "email"
+              },
+              {
+                "label": {
+                  "vi": "Bản Đồ Chi Nhánh",
+                  "en": "Branch Map"
+                },
+                "href": "/locations.html#map",
+                "icon": "map"
+              },
+              {
+                "label": {
+                  "vi": "Giờ Làm Việc",
+                  "en": "Business Hours"
+                },
+                "href": "/locations.html#hours",
+                "icon": "schedule"
+              }
+            ]
+          },
+          {
+            "type": "featured",
+            "className": "bg-spa-highlight rounded-xl p-4",
+            "title": {
+              "vi": "Đến Thăm IVY SPA",
+              "en": "Visit IVY SPA"
+            },
+            "description": {
+              "vi": "Trải nghiệm không gian thư giãn đẳng cấp chuẩn Health Canada.",
+              "en": "Experience luxurious relaxation space with Health Canada standards."
+            },
+            "cta": {
+              "label": {
+                "vi": "Xem Địa Chỉ",
+                "en": "View Locations"
+              },
+              "href": "/locations.html",
+              "className": "btn btn-secondary btn-sm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "services",
+      "label": {
+        "vi": "Dịch Vụ",
+        "en": "Services"
+      },
+      "href": "/services.html",
+      "megamenu": {
+        "gridColumns": 4,
+        "columns": [
+          {
+            "title": {
+              "vi": "Chăm Sóc Da Mặt",
+              "en": "Facial Care"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Chăm Sóc Da Chuyên Sâu",
+                  "en": "Professional Facials"
+                },
+                "href": "/category.html?id=facial",
+                "icon": "spa"
+              },
+              {
+                "label": {
+                  "vi": "Hydrafacial",
+                  "en": "Hydrafacial"
+                },
+                "href": "/service-detail.html?id=hydrafacial",
+                "icon": "water_drop"
+              },
+              {
+                "label": {
+                  "vi": "Oxy LED",
+                  "en": "Oxy LED"
+                },
+                "href": "/service-detail.html?id=oxy-led",
+                "icon": "auto_awesome"
+              },
+              {
+                "label": {
+                  "vi": "RF Căng Da",
+                  "en": "RF Skin Tightening"
+                },
+                "href": "/service-detail.html?id=rf-cang-da",
+                "icon": "face_retouching_natural"
+              }
+            ],
+            "subSections": [
+              {
+                "title": {
+                  "vi": "Điều Trị Da Y Khoa",
+                  "en": "Medical Skin Treatments"
+                },
+                "items": [
+                  {
+                    "label": {
+                      "vi": "Điều Trị Da Y Khoa",
+                      "en": "Medical Skin Treatments"
+                    },
+                    "href": "/category.html?id=medical-treatment",
+                    "icon": "medical_services"
+                  },
+                  {
+                    "label": {
+                      "vi": "Điều Trị Da Nâng Cao",
+                      "en": "Advanced Treatments"
+                    },
+                    "href": "/category.html?id=advanced-treatment",
+                    "icon": "healing"
+                  },
+                  {
+                    "label": {
+                      "vi": "Nâng Cơ & Trẻ Hoá Da",
+                      "en": "Anti-Aging & Lifting"
+                    },
+                    "href": "/category.html?id=anti-aging",
+                    "icon": "face_retouching_natural"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Head Spa & Body",
+              "en": "Head Spa & Body"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Head Spa",
+                  "en": "Head Spa"
+                },
+                "href": "/category.html?id=head-spa",
+                "icon": "self_improvement"
+              },
+              {
+                "label": {
+                  "vi": "Liệu Trình Body",
+                  "en": "Body Treatments"
+                },
+                "href": "/category.html?id=body-treatment",
+                "icon": "accessibility_new"
+              },
+              {
+                "label": {
+                  "vi": "Massage & Thư Giãn",
+                  "en": "Massage & Relaxation"
+                },
+                "href": "/category.html?id=massage",
+                "icon": "hot_tub"
+              }
+            ],
+            "subSections": [
+              {
+                "title": {
+                  "vi": "Triệt Lông",
+                  "en": "Hair Removal"
+                },
+                "items": [
+                  {
+                    "label": {
+                      "vi": "Waxing",
+                      "en": "Waxing"
+                    },
+                    "href": "/category.html?id=waxing",
+                    "icon": "cleaning_services"
+                  },
+                  {
+                    "label": {
+                      "vi": "Triệt Lông Laser",
+                      "en": "Laser Hair Removal"
+                    },
+                    "href": "/category.html?id=laser-hair-removal",
+                    "icon": "flash_on"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Phun Xăm Thẩm Mỹ",
+              "en": "Permanent Makeup"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Phun Xăm Thẩm Mỹ",
+                  "en": "Permanent Makeup"
+                },
+                "href": "/category.html?id=pmu",
+                "icon": "brush"
+              },
+              {
+                "label": {
+                  "vi": "Chân Mày Ombre",
+                  "en": "Ombre Brows"
+                },
+                "href": "/service-detail.html?id=phun-may-ombre",
+                "icon": "gradient"
+              },
+              {
+                "label": {
+                  "vi": "Phun Môi Tự Nhiên",
+                  "en": "Natural Lip Tint"
+                },
+                "href": "/service-detail.html?id=phun-moi-collagen",
+                "icon": "emoji_emotions"
+              }
+            ],
+            "subSections": [
+              {
+                "title": {
+                  "vi": "Nối Mi",
+                  "en": "Eyelash Extensions"
+                },
+                "items": [
+                  {
+                    "label": {
+                      "vi": "Nối Mi Chuyên Nghiệp",
+                      "en": "Eyelash Extensions"
+                    },
+                    "href": "/category.html?id=lashes",
+                    "icon": "visibility"
+                  },
+                  {
+                    "label": {
+                      "vi": "Nối Mi Volume",
+                      "en": "Volume Lashes"
+                    },
+                    "href": "/service-detail.html?id=noi-mi-volume",
+                    "icon": "remove_red_eye"
+                  },
+                  {
+                    "label": {
+                      "vi": "Nối Mi Mega Volume",
+                      "en": "Mega Volume Lashes"
+                    },
+                    "href": "/service-detail.html?id=noi-mi-mega-volume",
+                    "icon": "auto_awesome"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Gói Ưu Đãi",
+              "en": "Value Packages"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Gói Chăm Sóc Ưu Đãi",
+                  "en": "Value Packages"
+                },
+                "href": "/category.html?id=packages",
+                "icon": "card_giftcard"
+              }
+            ],
+            "featured": {
+              "className": "bg-spa-highlight rounded-xl p-4 mt-4",
+              "title": {
+                "vi": "🌟 Nổi Bật",
+                "en": "🌟 Featured"
+              },
+              "subtitle": {
+                "vi": "Phun Mày Ombre Shading",
+                "en": "Ombre Brow Shading"
+              },
+              "description": {
+                "vi": "Công nghệ Hàn Quốc, bảo hành 2 năm",
+                "en": "Korean Technology, 2-year Warranty"
+              },
+              "cta": {
+                "label": {
+                  "vi": "Xem Chi Tiết",
+                  "en": "View Details"
+                },
+                "href": "/service-detail.html?id=permanent-makeup",
+                "className": "btn btn-primary btn-sm mb-3"
+              },
+              "links": [
+                {
+                  "label": {
+                    "vi": "Tìm Kiếm Dịch Vụ",
+                    "en": "Search Services"
+                  },
+                  "href": "/services-search.html",
+                  "icon": "search"
+                },
+                {
+                  "label": {
+                    "vi": "Xem tất cả dịch vụ",
+                    "en": "View All Services"
+                  },
+                  "href": "/services.html",
+                  "icon": "grid_view"
+                },
+                {
+                  "label": {
+                    "vi": "Bảng Giá Dịch Vụ",
+                    "en": "Pricing"
+                  },
+                  "href": "/pricing.html",
+                  "icon": "receipt_long"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "customers",
+      "label": {
+        "vi": "Khách Hàng",
+        "en": "Customers"
+      },
+      "href": "/reviews.html",
+      "megamenu": {
+        "columns": [
+          {
+            "title": {
+              "vi": "Đánh Giá & Review",
+              "en": "Reviews & Testimonials"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Đánh Giá Dịch Vụ",
+                  "en": "Service Reviews"
+                },
+                "href": "/reviews.html",
+                "icon": "rate_review"
+              },
+              {
+                "label": {
+                  "vi": "Hành Trình Làm Đẹp",
+                  "en": "Beauty Journeys"
+                },
+                "href": "/beauty-journeys.html",
+                "icon": "auto_stories"
+              },
+              {
+                "label": {
+                  "vi": "Câu Chuyện Khách Hàng",
+                  "en": "Customer Stories"
+                },
+                "href": "/reviews.html#testimonials",
+                "icon": "star"
+              },
+              {
+                "label": {
+                  "vi": "Thư Viện Before/After",
+                  "en": "Before/After Gallery"
+                },
+                "href": "/reviews.html#gallery",
+                "icon": "collections"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Video & Nội Dung",
+              "en": "Videos & Content"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Thư Viện Video",
+                  "en": "Video Library"
+                },
+                "href": "/videos.html",
+                "icon": "video_library"
+              },
+              {
+                "label": {
+                  "vi": "Shorts/Reels",
+                  "en": "Shorts/Reels"
+                },
+                "href": "/videos.html#shorts",
+                "icon": "play_circle"
+              },
+              {
+                "label": {
+                  "vi": "Tutorial Làm Đẹp",
+                  "en": "Beauty Tutorials"
+                },
+                "href": "/videos.html#tutorial",
+                "icon": "school"
+              }
+            ],
+            "subSections": [
+              {
+                "title": {
+                  "vi": "Blog & Kiến Thức",
+                  "en": "Blog & Knowledge"
+                },
+                "items": [
+                  {
+                    "label": {
+                      "vi": "Tips Chăm Sóc Da",
+                      "en": "Skincare Tips"
+                    },
+                    "href": "/blog.html#tips",
+                    "icon": "menu_book"
+                  },
+                  {
+                    "label": {
+                      "vi": "Xu Hướng Làm Đẹp",
+                      "en": "Beauty Trends"
+                    },
+                    "href": "/blog.html#trends",
+                    "icon": "tips_and_updates"
+                  },
+                  {
+                    "label": {
+                      "vi": "Nghiên Cứu Khoa Học",
+                      "en": "Scientific Research"
+                    },
+                    "href": "/blog.html#science",
+                    "icon": "science"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Khuyến Mãi & Ưu Đãi",
+              "en": "Promotions & Offers"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Combo Tiết Kiệm 30%",
+                  "en": "Save 30% Combo"
+                },
+                "href": "/promotions.html#combo",
+                "icon": "local_offer"
+              },
+              {
+                "label": {
+                  "vi": "Gift Voucher 500K",
+                  "en": "Gift Voucher 500K"
+                },
+                "href": "/promotions.html#voucher",
+                "icon": "card_giftcard"
+              },
+              {
+                "label": {
+                  "vi": "Flash Sale Cuối Tuần",
+                  "en": "Weekend Flash Sale"
+                },
+                "href": "/promotions.html#flash-sale",
+                "icon": "celebration"
+              },
+              {
+                "label": {
+                  "vi": "Khách Hàng Thân Thiết",
+                  "en": "Loyalty Program"
+                },
+                "href": "/promotions.html#loyalty",
+                "icon": "stars"
+              },
+              {
+                "label": {
+                  "vi": "Giới Thiệu Bạn Bè",
+                  "en": "Referral Program"
+                },
+                "href": "/promotions.html#referral",
+                "icon": "group"
+              },
+              {
+                "label": {
+                  "vi": "Quà Tặng Sinh Nhật",
+                  "en": "Birthday Gift"
+                },
+                "href": "/promotions.html#birthday",
+                "icon": "cake"
+              }
+            ]
+          },
+          {
+            "type": "featured",
+            "className": "bg-spa-gold/10 rounded-xl p-4 border-2 border-spa-gold/30",
+            "title": {
+              "vi": "⭐ Hot Deal Tháng Này",
+              "en": "⭐ This Month's Hot Deal"
+            },
+            "titleClassName": "text-spa-gold",
+            "subtitle": {
+              "vi": "Giảm 40% Combo Trẻ Hóa Da",
+              "en": "40% Off Anti-Aging Combo"
+            },
+            "description": {
+              "vi": "Áp dụng cho khách hàng mới. Chỉ còn 15 suất.",
+              "en": "For new customers only. Only 15 slots left."
+            },
+            "cta": {
+              "label": {
+                "vi": "Đặt Ngay",
+                "en": "Book Now"
+              },
+              "href": "/promotions.html",
+              "className": "btn btn-primary btn-sm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tools",
+      "label": {
+        "vi": "Tiện Ích",
+        "en": "Tools"
+      },
+      "href": "#",
+      "megamenu": {
+        "columns": [
+          {
+            "title": {
+              "vi": "Đặt Lịch & Mua Hàng",
+              "en": "Booking & Shopping"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Đặt Lịch Dịch Vụ",
+                  "en": "Book Appointment"
+                },
+                "href": "/booking.html",
+                "icon": "event_available"
+              },
+              {
+                "label": {
+                  "vi": "Mua Sản Phẩm",
+                  "en": "Shop Products"
+                },
+                "href": "/products.html",
+                "icon": "shopping_bag"
+              },
+              {
+                "label": {
+                  "vi": "Theo Dõi Đơn Hàng",
+                  "en": "Track Order"
+                },
+                "href": "/track-order.html",
+                "icon": "local_shipping"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Tài Liệu Y Tế",
+              "en": "Medical Documents"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Phiếu Cam Kết Điều Trị",
+                  "en": "Consent Forms"
+                },
+                "href": "/consent-forms.html",
+                "icon": "assignment"
+              },
+              {
+                "label": {
+                  "vi": "Hồ Sơ Sức Khỏe",
+                  "en": "Health Records"
+                },
+                "href": "/consent-forms.html#health-records",
+                "icon": "folder_shared"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Tài Khoản",
+              "en": "Account"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Lịch Hẹn Của Tôi",
+                  "en": "My Appointments"
+                },
+                "href": "/booking.html#my-bookings",
+                "icon": "calendar_month"
+              },
+              {
+                "label": {
+                  "vi": "Đơn Hàng Của Tôi",
+                  "en": "My Orders"
+                },
+                "href": "/track-order.html",
+                "icon": "receipt_long"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "label": {
+        "vi": "FAQ",
+        "en": "FAQ"
+      },
+      "href": "/faq.html",
+      "megamenu": {
+        "columns": [
+          {
+            "title": {
+              "vi": "Câu Hỏi Thường Gặp",
+              "en": "Frequently Asked"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Câu Hỏi Về Dịch Vụ",
+                  "en": "Service Questions"
+                },
+                "href": "/faq.html#services",
+                "icon": "help_outline"
+              },
+              {
+                "label": {
+                  "vi": "Thanh Toán & Chính Sách",
+                  "en": "Payment & Policy"
+                },
+                "href": "/faq.html#payment",
+                "icon": "payment"
+              },
+              {
+                "label": {
+                  "vi": "Đặt Lịch & Hủy Lịch",
+                  "en": "Booking & Cancellation"
+                },
+                "href": "/faq.html#booking",
+                "icon": "event"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Hướng Dẫn",
+              "en": "Guides"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Hướng Dẫn Đặt Lịch",
+                  "en": "Booking Guide"
+                },
+                "href": "/faq.html#booking-guide",
+                "icon": "description"
+              },
+              {
+                "label": {
+                  "vi": "Quy Trình Điều Trị",
+                  "en": "Treatment Process"
+                },
+                "href": "/faq.html#treatment-process",
+                "icon": "autorenew"
+              },
+              {
+                "label": {
+                  "vi": "Lưu Ý Trước/Sau Liệu Trình",
+                  "en": "Pre/Post Care"
+                },
+                "href": "/faq.html#precautions",
+                "icon": "info"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Chính Sách",
+              "en": "Policies"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Chính Sách Bảo Hành",
+                  "en": "Warranty Policy"
+                },
+                "href": "/faq.html#warranty",
+                "icon": "verified_user"
+              },
+              {
+                "label": {
+                  "vi": "Chính Sách Bảo Mật",
+                  "en": "Privacy Policy"
+                },
+                "href": "/faq.html#privacy",
+                "icon": "lock"
+              },
+              {
+                "label": {
+                  "vi": "Chính Sách Hoàn Tiền",
+                  "en": "Refund Policy"
+                },
+                "href": "/faq.html#refund",
+                "icon": "currency_exchange"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "label": {
+        "vi": "Contact",
+        "en": "Contact"
+      },
+      "href": "/contact.html"
+    }
+  ],
+  "meta": {
+    "version": "2.0.0",
+    "lastUpdated": "2025-11-20",
+    "defaultLanguage": "vi"
+  }
+}

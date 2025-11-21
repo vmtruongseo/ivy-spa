@@ -1,0 +1,253 @@
+﻿<!-- Go to Top Button -->
+<button id="goToTop" class="go-to-top" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 14L12 9L17 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="go-to-top-text">Top</span>
+</button>
+
+<style>
+/* Target both the wrapper div and the button inside */
+#goToTop {
+    position: fixed !important;
+    bottom: 160px !important;
+    right: 20px !important;
+    z-index: 9997 !important;
+}
+
+.go-to-top {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--ivy-primary, #0ABAB5);
+    border: none;
+    border-radius: 50%;
+    color: var(--ivy-ink, #2B2C28);
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+    pointer-events: auto;
+}
+
+.go-to-top.visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(1) !important;
+    pointer-events: auto;
+}
+
+#goToTop.visible .go-to-top {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(1) !important;
+}
+
+.go-to-top.hidden,
+#goToTop.hidden .go-to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.go-to-top:hover {
+    background: var(--ivy-ink, #2B2C28);
+    color: var(--ivy-primary, #0ABAB5);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.4);
+}
+
+.go-to-top:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+.go-to-top svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.go-to-top-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.go-to-top:hover svg {
+    transform: translateY(-2px);
+}
+
+/* ==================== DARK MODE ==================== */
+[data-theme="dark"] .go-to-top {
+    background: rgba(10, 186, 181, 0.9);
+    color: #2B2C28;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.4);
+    border: 1px solid rgba(10, 186, 181, 0.3);
+}
+
+[data-theme="dark"] .go-to-top:hover {
+    background: var(--primary-color);
+    color: #2B2C28;
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.5);
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .go-to-top svg {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+[data-theme="dark"] .go-to-top.visible {
+    opacity: 1;
+}
+
+[data-theme="dark"] .go-to-top:active {
+    background: color-mix(in srgb, var(--primary-color) 90%, black);
+}
+
+/* Mobile - smaller size and stack properly with contact dock */
+@media (max-width: 768px) {
+    #goToTop {
+        bottom: 140px !important;
+        right: 16px !important;
+    }
+    
+    .go-to-top {
+        width: 52px;
+        height: 52px;
+    }
+    
+    .go-to-top svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .go-to-top-text {
+        font-size: 10px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+    #goToTop {
+        bottom: 150px !important;
+        right: 20px !important;
+    }
+    
+    .go-to-top {
+        width: 54px;
+        height: 54px;
+    }
+}
+
+/* Animation for smooth appearance */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.go-to-top.visible {
+    animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+</style>
+
+<script>
+(function() {
+    console.log('[Go to Top] 🚀 Initializing...');
+    
+    // Try to find button inside the wrapper div
+    let goToTopBtn = document.getElementById('goToTop');
+    
+    if (!goToTopBtn) {
+        console.error('[Go to Top] ❌ Wrapper element NOT FOUND!');
+        return;
+    }
+    
+    // If goToTopBtn is the wrapper div, find the actual button inside
+    const actualButton = goToTopBtn.querySelector('.go-to-top') || goToTopBtn.querySelector('button');
+    
+    if (actualButton) {
+        console.log('[Go to Top] ✅ Found actual button inside wrapper');
+    } else {
+        console.log('[Go to Top] ⚠️ Using wrapper div itself');
+    }
+    
+    const targetElement = actualButton || goToTopBtn;
+
+    let scrollThreshold = 0;
+    let ticking = false;
+
+    // Calculate threshold: Show after scrolling past 2x viewport height
+    // This ensures user has scrolled significantly before showing the button
+    function updateScrollThreshold() {
+        scrollThreshold = window.innerHeight * 2;
+        console.log('[Go to Top] 📏 Threshold:', scrollThreshold + 'px (2x viewport)');
+    }
+
+    // Check scroll position and toggle button visibility
+    function checkScrollPosition() {
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (scrollY > scrollThreshold) {
+            goToTopBtn.classList.add('visible');
+            goToTopBtn.classList.remove('hidden');
+            if (actualButton) {
+                actualButton.classList.add('visible');
+                actualButton.classList.remove('hidden');
+            }
+        } else {
+            goToTopBtn.classList.remove('visible');
+            goToTopBtn.classList.add('hidden');
+            if (actualButton) {
+                actualButton.classList.remove('visible');
+                actualButton.classList.add('hidden');
+            }
+        }
+        
+        ticking = false;
+    }
+
+    // Throttle scroll events
+    function onScroll() {
+        if (!ticking) {
+            window.requestAnimationFrame(checkScrollPosition);
+            ticking = true;
+        }
+    }
+
+    // Smooth scroll to top
+    function scrollToTop() {
+        console.log('[Go to Top] 🔝 Scrolling to top...');
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+    // Initialize
+    updateScrollThreshold();
+    checkScrollPosition();
+
+    // Event listeners
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateScrollThreshold, { passive: true });
+    targetElement.addEventListener('click', scrollToTop);
+
+    console.log('[Go to Top] ✅ Initialized successfully');
+})();
+</script>

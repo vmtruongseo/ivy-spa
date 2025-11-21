@@ -1,0 +1,387 @@
+<!-- Service Benefits Component -->
+<section class="service-benefits section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title--medium" data-i18n="service.benefits.title">Lợi Ích Của Dịch Vụ</h2>
+            <p class="section-subtitle" data-i18n="service.benefits.subtitle">
+                Những gì bạn sẽ nhận được từ liệu trình này
+            </p>
+        </div>
+        
+        <div class="benefits-grid" id="benefitsGrid">
+            <!-- Benefits will be populated dynamically -->
+        </div>
+    </div>
+</section>
+
+<style>
+/* Service Benefits Section */
+.service-benefits {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.02) 0%, rgba(191, 152, 80, 0.02) 100%);
+}
+
+[data-theme="dark"] .service-benefits {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 48px auto;
+}
+
+.section-title {
+    font-family: 'Playfair', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 12px 0;
+}
+
+[data-theme="dark"] .section-title {
+    color: #e8e6e3;
+}
+
+.section-subtitle {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    margin: 0;
+}
+
+[data-theme="dark"] .section-subtitle {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Benefits Grid */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+.benefit-card {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.08);
+    border-radius: 12px;
+    padding: 40px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .benefit-card {
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--ivy-primary, #0ABAB5) 0%, var(--ivy-gold, #BF9850) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.15);
+    border-color: rgba(10, 186, 181, 0.3);
+}
+
+[data-theme="dark"] .benefit-card:hover {
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.25);
+}
+
+.benefit-card:hover::before {
+    opacity: 1;
+}
+
+.benefit-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.1) 0%, rgba(191, 152, 80, 0.1) 100%);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.benefit-icon .material-icons {
+    font-size: 32px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.benefit-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 12px 0;
+}
+
+[data-theme="dark"] .benefit-title {
+    color: #e8e6e3;
+}
+
+.benefit-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.75);
+    line-height: 1.6;
+    margin: 0;
+}
+
+[data-theme="dark"] .benefit-description {
+    color: rgba(232, 230, 227, 0.75);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .benefit-card {
+        padding: 32px;
+    }
+    
+    .benefit-icon {
+        width: 56px;
+        height: 56px;
+    }
+    
+    .benefit-icon .material-icons {
+        font-size: 28px;
+    }
+    
+    .benefit-title {
+        font-size: 18px;
+    }
+    
+    .benefit-description {
+        font-size: 14px;
+    }
+}
+
+/* Animation */
+.benefit-card {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.benefit-card:nth-child(1) { animation-delay: 0.1s; }
+.benefit-card:nth-child(2) { animation-delay: 0.2s; }
+.benefit-card:nth-child(3) { animation-delay: 0.3s; }
+.benefit-card:nth-child(4) { animation-delay: 0.4s; }
+.benefit-card:nth-child(5) { animation-delay: 0.5s; }
+.benefit-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Default benefits if not provided in serviceData
+    const DEFAULT_BENEFITS = {
+        'facial': [
+            {
+                icon: 'water_drop',
+                title: { vi: 'Làm Sạch Sâu', en: 'Deep Cleansing' },
+                description: { 
+                    vi: 'Loại bỏ tế bào chết, bụi bẩn và bã nhờn tích tụ sâu trong lỗ chân lông',
+                    en: 'Remove dead cells, dirt and sebum deep within pores'
+                }
+            },
+            {
+                icon: 'auto_awesome',
+                title: { vi: 'Tái Tạo Da', en: 'Skin Renewal' },
+                description: { 
+                    vi: 'Kích thích tái tạo collagen và elastin tự nhiên của da',
+                    en: 'Stimulate natural collagen and elastin production'
+                }
+            },
+            {
+                icon: 'light_mode',
+                title: { vi: 'Da Sáng Khỏe', en: 'Radiant Glow' },
+                description: { 
+                    vi: 'Cải thiện tông màu da, giảm thâm nám, đều màu rõ rệt',
+                    en: 'Improve skin tone, reduce dark spots, even complexion'
+                }
+            }
+        ],
+        'medical-treatment': [
+            {
+                icon: 'science',
+                title: { vi: 'Công Nghệ Y Khoa', en: 'Medical-Grade Tech' },
+                description: { 
+                    vi: 'Sử dụng thiết bị chuẩn y khoa được Health Canada chứng nhận',
+                    en: 'Health Canada certified medical-grade equipment'
+                }
+            },
+            {
+                icon: 'shield',
+                title: { vi: 'An Toàn Tuyệt Đối', en: 'Absolute Safety' },
+                description: { 
+                    vi: 'Quy trình vô trùng nghiêm ngặt, không xâm lấn, không đau',
+                    en: 'Strict sterile protocol, non-invasive, painless'
+                }
+            }
+        ],
+        'body-treatment': [
+            {
+                icon: 'spa',
+                title: { vi: 'Thư Giãn Toàn Diện', en: 'Full Relaxation' },
+                description: { 
+                    vi: 'Giảm căng thẳng, lưu thông tuần hoàn, thải độc cơ thể',
+                    en: 'Reduce stress, improve circulation, body detox'
+                }
+            },
+            {
+                icon: 'favorite',
+                title: { vi: 'Da Mịn Màng', en: 'Smooth Skin' },
+                description: { 
+                    vi: 'Tẩy tế bào chết, dưỡng ẩm, làm sáng da toàn thân',
+                    en: 'Exfoliate, hydrate, brighten full body skin'
+                }
+            }
+        ],
+        'pmu': [
+            {
+                icon: 'brush',
+                title: { vi: 'Tự Nhiên Hoàn Hảo', en: 'Perfect Natural Look' },
+                description: { 
+                    vi: 'Thiết kế theo tỷ lệ vàng, phù hợp với từng khuôn mặt',
+                    en: 'Golden ratio design, customized for each face'
+                }
+            },
+            {
+                icon: 'verified',
+                title: { vi: 'Bền Màu Lâu Dài', en: 'Long-Lasting' },
+                description: { 
+                    vi: 'Màu bền 2-3 năm, không lem, không nhòe, không đổi màu',
+                    en: '2-3 years color retention, no smudging or fading'
+                }
+            },
+            {
+                icon: 'health_and_safety',
+                title: { vi: 'Vô Trùng Y Tế', en: 'Medical Sterile' },
+                description: { 
+                    vi: 'Kim công cụ dùng 1 lần, mực nhập USA đạt chuẩn FDA',
+                    en: 'Single-use needles, FDA-approved USA pigments'
+                }
+            }
+        ],
+        'lashes': [
+            {
+                icon: 'visibility',
+                title: { vi: 'Đôi Mắt Cuốn Hút', en: 'Captivating Eyes' },
+                description: { 
+                    vi: 'Mi dày, dài, cong vút tự nhiên làm tôn lên đôi mắt',
+                    en: 'Thick, long, curled lashes enhance your eyes'
+                }
+            },
+            {
+                icon: 'timer',
+                title: { vi: 'Tiết Kiệm Thời Gian', en: 'Save Time' },
+                description: { 
+                    vi: 'Không cần trang điểm mi mỗi ngày, thức dậy đã đẹp',
+                    en: 'No daily eye makeup, wake up beautiful'
+                }
+            }
+        ]
+    };
+    
+    let benefitsRetryCount = 0;
+    const benefitsMaxRetries = 20;
+    
+    function initBenefits() {
+        if (!window.serviceData) {
+            benefitsRetryCount++;
+            if (benefitsRetryCount < benefitsMaxRetries) {
+                setTimeout(initBenefits, 100);
+                return;
+            } else {
+                console.error('detail-benefits: window.serviceData not available. Component hidden.');
+                const section = document.getElementById('serviceBenefits');
+                if (section) section.style.display = 'none';
+                return;
+            }
+        }
+        
+        const data = window.serviceData;
+        const lang = localStorage.getItem('language') || 'vi';
+        const gridEl = document.getElementById('benefitsGrid');
+        
+        if (!gridEl) return;
+        
+        let benefits = [];
+        
+        // PRIORITY 1: Use service-specific benefits from JSON
+        if (data.benefits && Array.isArray(data.benefits) && data.benefits.length > 0) {
+            benefits = data.benefits;
+            console.log('[Benefits] Using service-specific benefits:', data.benefits.length);
+        } 
+        // PRIORITY 2: Fallback to category defaults ONLY if no service benefits
+        else {
+            const categoryId = data.categoryId || data.category?.id || 'facial';
+            benefits = DEFAULT_BENEFITS[categoryId] || DEFAULT_BENEFITS.facial;
+            console.warn('[Benefits] Using default benefits for category:', categoryId);
+        }
+        
+        // Render benefits
+        gridEl.innerHTML = benefits.map((benefit, index) => {
+            const title = typeof benefit.title === 'object' ? 
+                (benefit.title[lang] || benefit.title.vi || benefit.title.en) : 
+                benefit.title;
+                
+            const description = typeof benefit.description === 'object' ? 
+                (benefit.description[lang] || benefit.description.vi || benefit.description.en) : 
+                benefit.description;
+            
+            return `
+                <div class="benefit-card" style="animation-delay: ${index * 0.1}s">
+                    <div class="benefit-icon">
+                        <span class="material-icons">${benefit.icon || 'check_circle'}</span>
+                    </div>
+                    <h3 class="benefit-title">${title}</h3>
+                    <p class="benefit-description">${description}</p>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    // Initialize
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initBenefits);
+    } else {
+        initBenefits();
+    }
+    
+    // Re-render on language change
+    window.addEventListener('languageChanged', initBenefits);
+})();
+</script>

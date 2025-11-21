@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos - IVY Beauty Spa</title>
+  <meta name="description" content="Xem 48 video hướng dẫn làm đẹp, phun xăm thẩm mỹ và chăm sóc da chuyên nghiệp từ IVY Beauty Spa">
+  <meta name="keywords" content="video làm đẹp, hướng dẫn phun xăm, video chăm sóc da, IVY Beauty Spa">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Videos - IVY Beauty Spa">
+  <meta property="og:description" content="Xem 48 video hướng dẫn làm đẹp và phun xăm thẩm mỹ chuyên nghiệp">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og-videos.jpg">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- Material Icons - LOCAL -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13-fix">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+    <link rel="stylesheet" href="assets/css/layout-fix.css">
+  <link rel="stylesheet" href="assets/css/mobile-optimization.css">
+
+  <!-- Tailwind CSS CDN with IVY Custom Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+
+  </script>
+  
+  <style>
+    /* Loading screen */
+    .page-loader {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+      background: var(--spa-body, #FFFAFB); z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 1; transition: opacity 0.3s ease;
+    }
+    .page-loader.hidden { opacity: 0; pointer-events: none; }
+    .loader-spinner {
+      width: 48px; height: 48px;
+      border: 3px solid rgba(10, 186, 181, 0.2);
+      border-top-color: #0ABAB5; border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); }}
+    
+    /* Prevent icon selection/highlighting */
+    .material-icons {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+  </style>
+  
+  <style>
+    /* Videos Page Layout */
+    .videos-content-section {
+      padding: 48px 0;
+    }
+
+    .videos-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 32px;
+    }
+
+    .videos-main {
+      min-width: 0;
+    }
+
+    .videos-sidebar {
+      position: sticky;
+      top: 120px;
+      height: fit-content;
+    }
+
+    @media (max-width: 1024px) {
+      .videos-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .videos-sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body class="page-videos">
+  <!-- Loading Screen (loaded from component) -->
+  <div id="loadingScreen"></div>
+
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Breadcrumb (loaded from component) -->
+  <div id="breadcrumb"></div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Videos Hero -->
+    <div id="videosHero"></div>
+
+    <!-- Videos Content -->
+    <section class="videos-content-section">
+      <div class="container mx-auto px-6">
+        <div class="videos-layout">
+          <!-- Main Content -->
+          <div class="videos-main">
+            <!-- Categories -->
+            <div id="videosCategories"></div>
+
+            <!-- Featured Video -->
+            <div id="videosFeatured"></div>
+
+            <!-- Videos Grid -->
+            <div id="videosGrid"></div>
+
+            <!-- Load More -->
+            <div id="videosLoadMore"></div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="videos-sidebar">
+            <!-- Playlist -->
+            <div id="videosPlaylist"></div>
+
+            <!-- Subscribe CTA -->
+            <div id="videosCTA"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Video Modal -->
+  <div id="videosModal"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Floating Buttons -->
+  <div id="floatingButtons"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Global Search Panel -->
+  <div id="searchPanel"></div>
+
+  <!-- Breadcrumb -->
+  <div id="breadcrumb"></div>
+
+  <!-- Go To Top -->
+  <div id="goToTop"></div>
+
+  <!-- Scripts -->
+  <script>
+    // Auto-detect base URL (MUST be set before components load)
+    window.BASE_URL = window.BASE_URL || (window.location.pathname.includes('/Website/') ? '/Website' : '');
+    
+    // Initialize theme from localStorage
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    // Enhanced component loader that handles external scripts
+    async function loadComponentWithScripts(component) {
+      try {
+        const response = await fetch(component.path);
+        const html = await response.text();
+        
+        const container = document.getElementById(component.id);
+        if (!container) return;
+        
+        // Create temporary container to parse HTML
+        const temp = document.createElement('div');
+        temp.innerHTML = html;
+        
+        // Extract and load external scripts first
+        const externalScripts = temp.querySelectorAll('script[src]');
+        const scriptPromises = Array.from(externalScripts).map(oldScript => {
+          return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = oldScript.src;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
+        });
+        
+        // Wait for external scripts to load
+        await Promise.all(scriptPromises);
+        
+        // Now inject HTML
+        container.innerHTML = html;
+        
+        // Execute inline scripts after HTML is injected
+        const inlineScripts = container.querySelectorAll('script:not([src])');
+        inlineScripts.forEach(oldScript => {
+          const newScript = document.createElement('script');
+          newScript.textContent = oldScript.textContent;
+          document.body.appendChild(newScript);
+        });
+        
+        return true;
+      } catch (error) {
+        console.error(`Error loading ${component.id}:`, error);
+        return false;
+      }
+    }
+
+    // Component loader
+    const components = [
+      { id: 'loadingScreen', path: 'components/loading-screen.html' },
+      { id: 'header', path: 'components/global-header-center.html' },
+      { id: 'footer', path: 'components/footer.html' },
+      { id: 'floatingButtons', path: 'components/quick-contact-dock.html' },
+      { id: 'bookingModal', path: 'components/booking-modal.html' },
+      { id: 'searchPanel', path: 'components/global-search-panel.html' },
+      { id: 'goToTop', path: 'components/go-to-top.html' },
+      { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+      { id: 'videosHero', path: 'components/videos/videos-hero.html' },
+      { id: 'videosCategories', path: 'components/videos/videos-categories.html' },
+      { id: 'videosFeatured', path: 'components/videos/videos-featured.html' },
+      { id: 'videosGrid', path: 'components/videos/videos-grid.html' },
+      { id: 'videosLoadMore', path: 'components/videos/videos-load-more.html' },
+      { id: 'videosPlaylist', path: 'components/videos/videos-playlist.html' },
+      { id: 'videosCTA', path: 'components/videos/videos-cta.html' },
+      { id: 'videosModal', path: 'components/videos/videos-modal.html' }
+    ];
+
+    Promise.all(components.map(loadComponentWithScripts)).then(() => {
+      // Initialize breadcrumb
+      initBreadcrumb();
+      
+      // Re-initialize global header after components are loaded
+      if (typeof window.reinitGlobalHeader === 'function') {
+        window.reinitGlobalHeader();
+      }
+      
+      // Re-initialize booking modal after components are loaded
+      if (typeof initBookingModal === 'function') {
+        initBookingModal();
+      }
+      
+      // Hide loading screen
+      const loader = document.getElementById('loadingScreen');
+      if (loader) {
+        loader.classList.add('hidden');
+        setTimeout(() => loader.remove(), 300);
+      }
+    });
+    // Initialize breadcrumb
+    // Helper: Wait for i18n to initialize
+    async function waitForI18n(maxWait = 2000) {
+        const startTime = Date.now();
+        while (!window.i18n || typeof window.i18n.t !== 'function' || !window.i18n.isReady()) {
+            if (Date.now() - startTime > maxWait) {
+                console.warn(`i18n not ready after ${maxWait}ms, proceeding anyway`);
+                break;
+            }
+            await new Promise(resolve => setTimeout(resolve, 50));
+        }
+    }
+
+    
+    async function initBreadcrumb() {
+        // Wait for i18n to be ready
+        await waitForI18n();
+        
+        try {
+            const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
+            const breadcrumb = new BreadcrumbRenderer({
+                containerId: 'breadcrumb',
+                items: [
+                    { label: 'nav.home', href: 'home.html', icon: 'home' },
+                    { label: 'nav.videos' }
+                ]
+            });
+            
+            breadcrumb.render();
+            
+            // Re-render when i18n is ready or language changes
+            window.addEventListener('i18nReady', () => {
+                console.log('[Breadcrumb] i18n ready, re-rendering...');
+                breadcrumb.render();
+            });
+            window.addEventListener('languagechange', () => {
+                console.log('[Breadcrumb] Language changed, re-rendering...');
+                breadcrumb.render();
+            });
+        } catch (error) {
+            console.error('Error initializing breadcrumb:', error);
+        }
+    }
+
+  </script>
+  <script type="module" src="assets/js/dist/utils/i18n.js"></script>
+  <script type="module" src="assets/js/dist/pages/global-header.js"></script>
+  <script type="module" src="assets/js/dist/components/global-search.js"></script>
+  <script type="module" src="assets/js/dist/utils/global-hotkeys.js?v=2025-11-18"></script>
+  <script type="module" src="assets/js/dist/components/booking-modal.js"></script>
+  <script type="module" src="assets/js/dist/components/quick-contact-dock.js"></script>
+</body>
+</html>

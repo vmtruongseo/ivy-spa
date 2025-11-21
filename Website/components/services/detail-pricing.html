@@ -1,0 +1,461 @@
+<!-- Service Pricing Component -->
+<section class="service-pricing section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="service.pricing.title">Bảng Giá Dịch Vụ</h2>
+            <p class="section-subtitle" data-i18n="service.pricing.subtitle">
+                Các gói dịch vụ phù hợp với nhu cầu của bạn
+            </p>
+        </div>
+        
+        <div class="pricing-container" id="pricingContainer">
+            <!-- Pricing will be populated dynamically -->
+        </div>
+        
+        <div class="pricing-note">
+            <span class="material-icons">info</span>
+            <p data-i18n="service.pricing.note">
+                * Giá có thể thay đổi tùy thuộc vào tình trạng da và yêu cầu cá nhân. 
+                Liên hệ để được tư vấn chi tiết và báo giá chính xác.
+            </p>
+        </div>
+    </div>
+</section>
+
+<style>
+.service-pricing {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.02) 0%, rgba(191, 152, 80, 0.02) 100%);
+}
+
+[data-theme="dark"] .service-pricing {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+}
+
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+}
+
+.pricing-card {
+    background: white;
+    border: 2px solid rgba(43, 44, 40, 0.08);
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-theme="dark"] .pricing-card {
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.pricing-card.featured {
+    border-color: var(--ivy-primary, #0ABAB5);
+    box-shadow: 0 12px 40px rgba(10, 186, 181, 0.2);
+    transform: scale(1.02);
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+.pricing-card.featured:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.pricing-badge {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--ivy-primary, #0ABAB5) 0%, var(--ivy-gold, #BF9850) 100%);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+}
+
+.pricing-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+}
+
+[data-theme="dark"] .pricing-name {
+    color: #e8e6e3;
+}
+
+.pricing-label {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(43, 44, 40, 0.5);
+    margin: 0 0 16px 0;
+}
+
+[data-theme="dark"] .pricing-label {
+    color: rgba(232, 230, 227, 0.5);
+}
+
+.pricing-value {
+    font-family: 'Playfair', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+    margin: 0;
+    line-height: 1;
+}
+
+.pricing-unit {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+    margin: 8px 0 32px 0;
+}
+
+[data-theme="dark"] .pricing-unit {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+.pricing-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px 0;
+    flex: 1;
+    justify-items: anchor-center;
+}
+
+.pricing-features-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(43, 44, 40, 0.6);
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(10, 186, 181, 0.2);
+}
+
+[data-theme="dark"] .pricing-features-title {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+.pricing-features li {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.8);
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(43, 44, 40, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+[data-theme="dark"] .pricing-features li {
+    color: rgba(232, 230, 227, 0.8);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.pricing-features li:last-child {
+    border-bottom: none;
+}
+
+.pricing-features .material-icons {
+    color: var(--ivy-primary, #0ABAB5);
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.feature-content {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex: 1;
+}
+
+.feature-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(43, 44, 40, 0.7);
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .feature-label {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.feature-value {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.9);
+}
+
+[data-theme="dark"] .feature-value {
+    color: rgba(232, 230, 227, 0.9);
+}
+
+.pricing-note {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 24px 32px;
+    background: rgba(10, 186, 181, 0.05);
+    border-left: 3px solid var(--ivy-primary, #0ABAB5);
+    border-radius: 4px;
+}
+
+.pricing-note .material-icons {
+    color: var(--ivy-primary, #0ABAB5);
+    flex-shrink: 0;
+    font-size: 24px;
+}
+
+.pricing-note p {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.75);
+    margin: 0;
+    line-height: 1.7;
+}
+
+[data-theme="dark"] .pricing-note p {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+@media (max-width: 768px) {
+    .pricing-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .pricing-card {
+        padding: 40px 32px;
+    }
+    
+    .pricing-card.featured {
+        transform: scale(1);
+    }
+    
+    .pricing-card.featured:hover {
+        transform: translateY(-8px) scale(1);
+    }
+    
+    .pricing-value {
+        font-size: 48px;
+    }
+    
+    .pricing-name {
+        font-size: 18px;
+    }
+    
+    .pricing-features li {
+        font-size: 15px;
+        padding: 12px 0;
+    }
+    
+    .pricing-note {
+        padding: 20px 24px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    let pricingRetryCount = 0;
+    const pricingMaxRetries = 20;
+    
+    function initPricing() {
+        if (!window.serviceData) {
+            pricingRetryCount++;
+            if (pricingRetryCount < pricingMaxRetries) {
+                setTimeout(initPricing, 100);
+                return;
+            } else {
+                console.error('detail-pricing: window.serviceData not available. Component hidden.');
+                const section = document.getElementById('servicePricing');
+                if (section) section.style.display = 'none';
+                return;
+            }
+        }
+        
+        const data = window.serviceData;
+        const lang = localStorage.getItem('language') || 'vi';
+        const containerEl = document.getElementById('pricingContainer');
+        
+        if (!containerEl) return;
+        
+        // Simple single price display
+        if (!data.packages || !Array.isArray(data.packages) || data.packages.length === 0) {
+            const price = data.price || {};
+            
+            // Handle different price formats from services.json
+            let priceDisplay = 'Liên hệ';
+            if (typeof price === 'number') {
+                // Simple number: price: 125
+                priceDisplay = `$${price}`;
+            } else if (typeof price === 'object') {
+                // Object format: price: { display: {...}, from: 125, to: 150 }
+                if (price.display) {
+                    priceDisplay = typeof price.display === 'object' ? 
+                        (price.display[lang] || price.display.vi || price.display.en) : 
+                        price.display;
+                } else if (price.from || price.to) {
+                    const fromPrice = price.from ? `$${price.from}` : '';
+                    const toPrice = price.to ? `$${price.to}` : '';
+                    if (fromPrice && toPrice) {
+                        priceDisplay = `${fromPrice} - ${toPrice}`;
+                    } else {
+                        priceDisplay = fromPrice || toPrice || 'Liên hệ';
+                    }
+                }
+            }
+            
+            // Get duration (number in minutes or string)
+            const durationText = typeof data.duration === 'number' ? 
+                `${data.duration} phút` : 
+                (data.duration || '');
+            
+            const sessionsText = typeof data.sessions === 'string' ?
+                data.sessions :
+                (data.sessions ? `${data.sessions} buổi` : '');
+            
+            const warrantyText = typeof data.warranty === 'object' ?
+                (data.warranty[lang] || data.warranty.vi || data.warranty) :
+                (data.warranty && data.warranty !== 'N/A' ? data.warranty : '');
+            
+            // Get translations
+            const labels = {
+                service: lang === 'vi' ? 'Dịch vụ' : 'Service',
+                price: lang === 'vi' ? 'Chi phí' : 'Price',
+                includes: lang === 'vi' ? 'Bao gồm' : 'Includes',
+                duration: lang === 'vi' ? 'Thời gian' : 'Duration',
+                sessions: lang === 'vi' ? 'Liệu trình' : 'Sessions',
+                warranty: lang === 'vi' ? 'Bảo hành' : 'Warranty'
+            };
+            
+            containerEl.innerHTML = `
+                <div class="pricing-card featured">
+                    <div class="pricing-label">${labels.service}</div>
+                    <div class="pricing-name">${data.name?.[lang] || data.name?.vi || data.nameVi || data.name}</div>
+                    <div class="pricing-label" style="margin-top: 24px;">${labels.price}</div>
+                    <div class="pricing-value">${priceDisplay}</div>
+                    <div class="pricing-unit">/ ${data.sessions || 'buổi'}</div>
+                    ${durationText || sessionsText || warrantyText ? `
+                        <div class="pricing-features-title">${labels.includes}</div>
+                        <ul class="pricing-features">
+                            ${durationText ? `
+                                <li>
+                                    <span class="material-icons">schedule</span>
+                                    <div class="feature-content">
+                                        <span class="feature-label">${labels.duration}:</span>
+                                        <span class="feature-value">${durationText}</span>
+                                    </div>
+                                </li>
+                            ` : ''}
+                            ${sessionsText ? `
+                                <li>
+                                    <span class="material-icons">event_repeat</span>
+                                    <div class="feature-content">
+                                        <span class="feature-label">${labels.sessions}:</span>
+                                        <span class="feature-value">${sessionsText}</span>
+                                    </div>
+                                </li>
+                            ` : ''}
+                            ${warrantyText ? `
+                                <li>
+                                    <span class="material-icons">verified_user</span>
+                                    <div class="feature-content">
+                                        <span class="feature-label">${labels.warranty}:</span>
+                                        <span class="feature-value">${warrantyText}</span>
+                                    </div>
+                                </li>
+                            ` : ''}
+                        </ul>
+                    ` : ''}
+                    <button class="btn btn-primary btn-block" onclick="window.openBookingModal && window.openBookingModal('${data.id || data.slug}')">
+                        <span data-i18n="common.bookNow">Đặt lịch ngay</span>
+                    </button>
+                </div>
+            `;
+        } else {
+            // Multiple packages
+            const labels = {
+                service: lang === 'vi' ? 'Dịch vụ' : 'Service',
+                price: lang === 'vi' ? 'Chi phí' : 'Price',
+                includes: lang === 'vi' ? 'Bao gồm' : 'Includes'
+            };
+            
+            containerEl.innerHTML = data.packages.map((pkg, index) => {
+                const isFeatured = pkg.recommended || index === 1;
+                const name = typeof pkg.name === 'object' ? (pkg.name[lang] || pkg.name.vi) : pkg.name;
+                const priceDisplay = typeof pkg.price === 'object' ? 
+                    (pkg.price[lang] || pkg.price.vi) : 
+                    pkg.price;
+                
+                return `
+                    <div class="pricing-card ${isFeatured ? 'featured' : ''}">
+                        ${isFeatured ? '<div class="pricing-badge">Khuyến nghị</div>' : ''}
+                        <div class="pricing-label">${labels.service}</div>
+                        <div class="pricing-name">${name}</div>
+                        <div class="pricing-label" style="margin-top: 24px;">${labels.price}</div>
+                        <div class="pricing-value">${priceDisplay}</div>
+                        <div class="pricing-unit">/ ${pkg.unit || 'buổi'}</div>
+                        ${pkg.features ? `
+                            <div class="pricing-features-title">${labels.includes}</div>
+                            <ul class="pricing-features">
+                                ${pkg.features.map(f => `
+                                    <li>
+                                        <span class="material-icons">check_circle</span>
+                                        ${typeof f === 'object' ? (f[lang] || f.vi) : f}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        ` : ''}
+                        <button class="btn ${isFeatured ? 'btn-primary' : 'btn-secondary'} btn-block" 
+                                onclick="window.openBookingModal && window.openBookingModal('${data.id}')">
+                            <span data-i18n="common.bookNow">Đặt lịch ngay</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPricing);
+    } else {
+        initPricing();
+    }
+    
+    window.addEventListener('languageChanged', initPricing);
+})();
+</script>

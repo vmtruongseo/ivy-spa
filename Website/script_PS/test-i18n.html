@@ -1,0 +1,486 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i18n System Validation Tests</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #2B2C28;
+            border-bottom: 3px solid #0ABAB5;
+            padding-bottom: 16px;
+        }
+
+        .test-suite {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .test-case {
+            padding: 12px;
+            margin: 8px 0;
+            border-left: 4px solid #ccc;
+            background: #f9f9f9;
+        }
+
+        .test-case.pass {
+            border-left-color: #4CAF50;
+            background: #f1f8f4;
+        }
+
+        .test-case.fail {
+            border-left-color: #f44336;
+            background: #fff5f5;
+        }
+
+        .test-case.running {
+            border-left-color: #FF9800;
+            background: #fff8f0;
+        }
+
+        .test-name {
+            font-weight: 600;
+            color: #2B2C28;
+            margin-bottom: 4px;
+        }
+
+        .test-result {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .test-error {
+            color: #f44336;
+            font-weight: 500;
+        }
+
+        .summary {
+            display: flex;
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        .summary-card {
+            flex: 1;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary-card.total {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        .summary-card.pass {
+            background: #E8F5E9;
+            color: #388E3C;
+        }
+
+        .summary-card.fail {
+            background: #FFEBEE;
+            color: #D32F2F;
+        }
+
+        .summary-number {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        button {
+            background: #0ABAB5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #099a95;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        pre {
+            background: #2B2C28;
+            color: #0ABAB5;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-indicator.pass { background: #4CAF50; }
+        .status-indicator.fail { background: #f44336; }
+        .status-indicator.running { background: #FF9800; animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 i18n System Validation Tests</h1>
+
+    <div class="summary">
+        <div class="summary-card total">
+            <div class="summary-number" id="total-tests">0</div>
+            <div class="summary-label">Total Tests</div>
+        </div>
+        <div class="summary-card pass">
+            <div class="summary-number" id="passed-tests">0</div>
+            <div class="summary-label">Passed</div>
+        </div>
+        <div class="summary-card fail">
+            <div class="summary-number" id="failed-tests">0</div>
+            <div class="summary-label">Failed</div>
+        </div>
+    </div>
+
+    <button id="run-tests" onclick="runAllTests()">Run All Tests</button>
+    <button id="clear-storage" onclick="clearStorage()">Clear LocalStorage</button>
+
+    <div id="test-container"></div>
+
+    <script type="module">
+        import I18n from './assets/js/i18n.js';
+
+        let testResults = {
+            total: 0,
+            passed: 0,
+            failed: 0
+        };
+
+        function updateSummary() {
+            document.getElementById('total-tests').textContent = testResults.total;
+            document.getElementById('passed-tests').textContent = testResults.passed;
+            document.getElementById('failed-tests').textContent = testResults.failed;
+        }
+
+        function addTest(suiteName, testName, status, result, error = null) {
+            let suite = document.querySelector(`[data-suite="${suiteName}"]`);
+            if (!suite) {
+                suite = document.createElement('div');
+                suite.className = 'test-suite';
+                suite.setAttribute('data-suite', suiteName);
+                suite.innerHTML = `<h2>${suiteName}</h2>`;
+                document.getElementById('test-container').appendChild(suite);
+            }
+
+            const testCase = document.createElement('div');
+            testCase.className = `test-case ${status}`;
+            testCase.innerHTML = `
+                <div class="test-name">
+                    <span class="status-indicator ${status}"></span>
+                    ${testName}
+                </div>
+                <div class="test-result">
+                    ${error ? `<span class="test-error">❌ ${error}</span>` : `✅ ${result}`}
+                </div>
+            `;
+            suite.appendChild(testCase);
+
+            testResults.total++;
+            if (status === 'pass') testResults.passed++;
+            if (status === 'fail') testResults.failed++;
+            updateSummary();
+        }
+
+        async function test(suiteName, testName, testFn) {
+            try {
+                const result = await testFn();
+                addTest(suiteName, testName, 'pass', result);
+                return true;
+            } catch (error) {
+                addTest(suiteName, testName, 'fail', '', error.message);
+                return false;
+            }
+        }
+
+        window.runAllTests = async function() {
+            // Clear previous results
+            document.getElementById('test-container').innerHTML = '';
+            testResults = { total: 0, passed: 0, failed: 0 };
+            updateSummary();
+
+            const runButton = document.getElementById('run-tests');
+            runButton.disabled = true;
+            runButton.textContent = 'Running Tests...';
+
+            // Create new i18n instance for testing
+            const i18n = new I18n({ debug: false });
+
+            // Test Suite 1: Initialization
+            await test('1. Initialization', 'i18n instance created', async () => {
+                if (!i18n) throw new Error('i18n instance is null');
+                return 'Instance created successfully';
+            });
+
+            await test('1. Initialization', 'Default language is "vi"', async () => {
+                const lang = i18n.getLanguage();
+                if (lang !== 'vi') throw new Error(`Expected "vi", got "${lang}"`);
+                return `Default language: ${lang}`;
+            });
+
+            await test('1. Initialization', 'Supported languages include vi and en', async () => {
+                const langs = i18n.getSupportedLanguages();
+                if (!langs.includes('vi') || !langs.includes('en')) {
+                    throw new Error(`Expected ['vi', 'en'], got ${JSON.stringify(langs)}`);
+                }
+                return `Supported: ${langs.join(', ')}`;
+            });
+
+            // Test Suite 2: Loading Translations
+            await test('2. Loading Translations', 'Load common.json for Vietnamese', async () => {
+                await i18n.loadTranslations('vi', 'common');
+                const hasVi = i18n.translations['vi'] && i18n.translations['vi']['common'];
+                if (!hasVi) throw new Error('Vietnamese translations not loaded');
+                return 'Vietnamese common.json loaded';
+            });
+
+            await test('2. Loading Translations', 'Load common.json for English', async () => {
+                await i18n.loadTranslations('en', 'common');
+                const hasEn = i18n.translations['en'] && i18n.translations['en']['common'];
+                if (!hasEn) throw new Error('English translations not loaded');
+                return 'English common.json loaded';
+            });
+
+            // Test Suite 3: Translation Retrieval
+            await test('3. Translation Retrieval', 't() returns correct Vietnamese translation', async () => {
+                await i18n.changeLanguage('vi');
+                const text = i18n.t('header.home');
+                if (text !== 'Trang Chủ') throw new Error(`Expected "Trang Chủ", got "${text}"`);
+                return `"header.home" → "${text}"`;
+            });
+
+            await test('3. Translation Retrieval', 't() returns correct English translation', async () => {
+                await i18n.changeLanguage('en');
+                const text = i18n.t('header.home');
+                if (text !== 'Home') throw new Error(`Expected "Home", got "${text}"`);
+                return `"header.home" → "${text}"`;
+            });
+
+            await test('3. Translation Retrieval', 't() with nested key (dot notation)', async () => {
+                const text = i18n.t('booking.title');
+                if (!text) throw new Error('Nested key not found');
+                return `"booking.title" → "${text}"`;
+            });
+
+            await test('3. Translation Retrieval', 't() with missing key returns key', async () => {
+                const text = i18n.t('nonexistent.key');
+                if (text !== 'nonexistent.key') throw new Error('Should return key when not found');
+                return `Missing key returns: "${text}"`;
+            });
+
+            // Test Suite 4: Variable Interpolation
+            await test('4. Variable Interpolation', 'Interpolate {{variable}}', async () => {
+                i18n.translations['en'] = i18n.translations['en'] || {};
+                i18n.translations['en']['test'] = { 'greeting': 'Hello {{name}}!' };
+                
+                const text = i18n.t('test.greeting', { name: 'John' });
+                if (text !== 'Hello John!') throw new Error(`Expected "Hello John!", got "${text}"`);
+                return `"Hello {{name}}" → "${text}"`;
+            });
+
+            await test('4. Variable Interpolation', 'Interpolate {variable}', async () => {
+                i18n.translations['en']['test']['greeting2'] = 'Hi {name}!';
+                
+                const text = i18n.t('test.greeting2', { name: 'Jane' });
+                if (text !== 'Hi Jane!') throw new Error(`Expected "Hi Jane!", got "${text}"`);
+                return `"Hi {name}" → "${text}"`;
+            });
+
+            await test('4. Variable Interpolation', 'Interpolate %variable%', async () => {
+                i18n.translations['en']['test']['greeting3'] = 'Hey %name%!';
+                
+                const text = i18n.t('test.greeting3', { name: 'Bob' });
+                if (text !== 'Hey Bob!') throw new Error(`Expected "Hey Bob!", got "${text}"`);
+                return `"Hey %name%" → "${text}"`;
+            });
+
+            // Test Suite 5: Language Switching
+            await test('5. Language Switching', 'changeLanguage() to English', async () => {
+                await i18n.changeLanguage('en');
+                const lang = i18n.getLanguage();
+                if (lang !== 'en') throw new Error(`Expected "en", got "${lang}"`);
+                return `Language changed to: ${lang}`;
+            });
+
+            await test('5. Language Switching', 'changeLanguage() to Vietnamese', async () => {
+                await i18n.changeLanguage('vi');
+                const lang = i18n.getLanguage();
+                if (lang !== 'vi') throw new Error(`Expected "vi", got "${lang}"`);
+                return `Language changed to: ${lang}`;
+            });
+
+            await test('5. Language Switching', 'Translations update after language change', async () => {
+                await i18n.changeLanguage('vi');
+                const vi = i18n.t('common.bookNow');
+                
+                await i18n.changeLanguage('en');
+                const en = i18n.t('common.bookNow');
+                
+                if (vi === en) throw new Error('Translations did not change');
+                return `VI: "${vi}", EN: "${en}"`;
+            });
+
+            // Test Suite 6: Events
+            let eventFired = false;
+            await test('6. Events', 'languagechange event fires', async () => {
+                return new Promise((resolve, reject) => {
+                    const handler = (e) => {
+                        if (e.detail && e.detail.language === 'en') {
+                            window.removeEventListener('languagechange', handler);
+                            resolve('Event fired with language: en');
+                        }
+                    };
+                    
+                    window.addEventListener('languagechange', handler);
+                    
+                    i18n.changeLanguage('en');
+                    
+                    setTimeout(() => {
+                        window.removeEventListener('languagechange', handler);
+                        reject(new Error('Event did not fire within 2 seconds'));
+                    }, 2000);
+                });
+            });
+
+            await test('6. Events', 'subscribe() callback executes', async () => {
+                return new Promise((resolve, reject) => {
+                    const unsubscribe = i18n.subscribe((lang) => {
+                        if (lang === 'vi') {
+                            unsubscribe();
+                            resolve(`Subscriber received: ${lang}`);
+                        }
+                    });
+                    
+                    i18n.changeLanguage('vi');
+                    
+                    setTimeout(() => {
+                        unsubscribe();
+                        reject(new Error('Subscriber did not execute'));
+                    }, 2000);
+                });
+            });
+
+            // Test Suite 7: LocalStorage
+            await test('7. LocalStorage', 'Language saved to localStorage', async () => {
+                await i18n.changeLanguage('en');
+                const stored = localStorage.getItem('ivy_language');
+                if (stored !== 'en') throw new Error(`Expected "en", got "${stored}"`);
+                return `localStorage: ${stored}`;
+            });
+
+            await test('7. LocalStorage', 'Language loaded from localStorage', async () => {
+                localStorage.setItem('ivy_language', 'vi');
+                const newI18n = new I18n({ debug: false });
+                const lang = newI18n.getLanguage();
+                if (lang !== 'vi') throw new Error(`Expected "vi", got "${lang}"`);
+                return `Loaded from storage: ${lang}`;
+            });
+
+            // Test Suite 8: DOM Update
+            await test('8. DOM Update', 'updateDOM() updates data-i18n elements', async () => {
+                const testDiv = document.createElement('div');
+                testDiv.setAttribute('data-i18n', 'header.home');
+                testDiv.textContent = 'Initial';
+                document.body.appendChild(testDiv);
+                
+                await i18n.changeLanguage('en');
+                i18n.updateDOM();
+                
+                const updated = testDiv.textContent === 'Home';
+                document.body.removeChild(testDiv);
+                
+                if (!updated) throw new Error('DOM element not updated');
+                return 'Element updated to: "Home"';
+            });
+
+            // Test Suite 9: Performance
+            await test('9. Performance', 'Translation lookup under 1ms', async () => {
+                const start = performance.now();
+                for (let i = 0; i < 1000; i++) {
+                    i18n.t('header.home');
+                }
+                const end = performance.now();
+                const avgTime = (end - start) / 1000;
+                
+                if (avgTime > 1) throw new Error(`Too slow: ${avgTime.toFixed(3)}ms per lookup`);
+                return `Average: ${avgTime.toFixed(3)}ms per lookup`;
+            });
+
+            await test('9. Performance', 'Memory usage reasonable', async () => {
+                const before = performance.memory ? performance.memory.usedJSHeapSize : 0;
+                
+                // Load multiple translations
+                await i18n.loadTranslations('vi', 'common');
+                await i18n.loadTranslations('en', 'common');
+                
+                const after = performance.memory ? performance.memory.usedJSHeapSize : 0;
+                const diff = (after - before) / 1024; // KB
+                
+                if (performance.memory) {
+                    return `Memory used: ${diff.toFixed(2)} KB`;
+                } else {
+                    return 'Memory API not available (pass)';
+                }
+            });
+
+            // Final Summary
+            runButton.disabled = false;
+            runButton.textContent = 'Run All Tests';
+            
+            const passRate = ((testResults.passed / testResults.total) * 100).toFixed(1);
+            console.log(`✅ Tests Complete: ${testResults.passed}/${testResults.total} passed (${passRate}%)`);
+        };
+
+        window.clearStorage = function() {
+            localStorage.removeItem('ivy_language');
+            console.log('✅ LocalStorage cleared');
+            alert('LocalStorage cleared. Refresh page to test default language.');
+        };
+
+        // Auto-run tests on load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => runAllTests(), 500);
+        });
+    </script>
+</body>
+</html>

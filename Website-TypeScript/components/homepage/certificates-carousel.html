@@ -1,0 +1,678 @@
+﻿<!-- Certificates Carousel Component - 5 Certificates -->
+<section class="certificates-carousel">
+    <div class="certificates-container">
+        <!-- Section Header -->
+        <div class="certificates-header">
+            <span class="section-label">Chứng Nhận & Giải Thưởng</span>
+            <h2 class="section-title">
+                Uy Tín <span class="title-highlight">Hàng Đầu</span>
+            </h2>
+            <p class="section-description">
+                Được công nhận bởi các tổ chức y tế và thẩm mỹ quốc tế uy tín
+            </p>
+        </div>
+
+        <!-- Certificates Slider -->
+        <div class="certificates-slider-wrapper">
+            <div class="certificates-slider">
+                <!-- Certificate 1 -->
+                <div class="certificate-item">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="FDA Certified" loading="lazy">
+                        </div>
+                        <div class="certificate-content">
+                            <span class="certificate-badge">
+                                <span class="material-icons">verified</span>
+                            </span>
+                            <h3 class="certificate-title">FDA Certified</h3>
+                            <p class="certificate-description">
+                                Thiết bị và quy trình được FDA (Mỹ) chứng nhận đạt chuẩn an toàn
+                            </p>
+                            <span class="certificate-year">2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 2 -->
+                <div class="certificate-item">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=600&q=80" alt="Top Spa Award" loading="lazy">
+                        </div>
+                        <div class="certificate-content">
+                            <span class="certificate-badge">
+                                <span class="material-icons">workspace_premium</span>
+                            </span>
+                            <h3 class="certificate-title">ISO 9001:2015</h3>
+                            <p class="certificate-description">
+                                Hệ thống quản lý chất lượng đạt tiêu chuẩn quốc tế ISO
+                            </p>
+                            <span class="certificate-year">2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 3 (Featured) -->
+                <div class="certificate-item certificate-item-featured">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=700&q=80&fit=crop" alt="Top Spa Award" loading="lazy">
+                        </div>
+                        <div class="certificate-content">
+                            <span class="certificate-badge certificate-badge-gold">
+                                <span class="material-icons">emoji_events</span>
+                            </span>
+                            <h3 class="certificate-title">Top 10 Medical Spa</h3>
+                            <p class="certificate-description">
+                                Vinh danh Top 10 Spa Thẩm Mỹ Y Khoa Uy Tín Nhất Việt Nam 2024
+                            </p>
+                            <span class="certificate-year">2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 4 -->
+                <div class="certificate-item">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600&q=80" alt="Bộ Y Tế" loading="lazy">
+                        </div>
+                        <div class="certificate-content">
+                            <span class="certificate-badge">
+                                <span class="material-icons">health_and_safety</span>
+                            </span>
+                            <h3 class="certificate-title">Giấy Phép Bộ Y Tế</h3>
+                            <p class="certificate-description">
+                                Cơ sở đạt chuẩn y tế, được Bộ Y Tế cấp giấy phép hoạt động
+                            </p>
+                            <span class="certificate-year">2022</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 5 -->
+                <div class="certificate-item">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="K-Beauty Partner" loading="lazy">
+                        </div>
+                        <div class="certificate-content">
+                            <span class="certificate-badge">
+                                <span class="material-icons">handshake</span>
+                            </span>
+                            <h3 class="certificate-title">K-Beauty Partner</h3>
+                            <p class="certificate-description">
+                                Đối tác chính thức của các thương hiệu thẩm mỹ hàng đầu Hàn Quốc
+                            </p>
+                            <span class="certificate-year">2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button type="button" class="certificate-nav certificate-prev" aria-label="Chứng nhận trước">
+                <span class="material-icons">chevron_left</span>
+            </button>
+            <button type="button" class="certificate-nav certificate-next" aria-label="Chứng nhận tiếp theo">
+                <span class="material-icons">chevron_right</span>
+            </button>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="certificates-pagination">
+            <button type="button" class="cert-dot cert-dot-active" data-index="0" aria-label="Chứng nhận 1"></button>
+            <button type="button" class="cert-dot" data-index="1" aria-label="Chứng nhận 2"></button>
+            <button type="button" class="cert-dot" data-index="2" aria-label="Chứng nhận 3"></button>
+            <button type="button" class="cert-dot" data-index="3" aria-label="Chứng nhận 4"></button>
+            <button type="button" class="cert-dot" data-index="4" aria-label="Chứng nhận 5"></button>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ===================================
+   CERTIFICATES CAROUSEL STYLES
+   =================================== */
+
+.certificates-carousel {
+    padding: 80px 0;
+    background: linear-gradient(180deg, 
+        rgba(10, 186, 181, 0.02) 0%, 
+        var(--ivy-body-bg, #FFFAFB) 100%
+    );
+    overflow: hidden;
+}
+
+[data-theme="dark"] .certificates-carousel {
+    background: linear-gradient(180deg, 
+        rgba(16, 200, 194, 0.05) 0%, 
+        var(--ivy-body-dark, #1a1d1d) 100%
+    );
+}
+
+.certificates-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Section Header */
+.certificates-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+/* Slider Wrapper */
+.certificates-slider-wrapper {
+    position: relative;
+    padding: 0 60px;
+}
+
+/* Slider */
+.certificates-slider {
+    display: flex;
+    gap: 24px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Certificate Item */
+.certificate-item {
+    flex: 0 0 calc(33.333% - 16px);
+    min-width: 300px;
+}
+
+.certificate-item-featured .certificate-card {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+    border-color: var(--ivy-gold, #BF9850);
+    box-shadow: 0 12px 40px rgba(191, 152, 80, 0.2);
+}
+
+[data-theme="dark"] .certificate-item-featured .certificate-card {
+    background: linear-gradient(135deg, rgba(16, 200, 194, 0.1) 0%, rgba(212, 175, 106, 0.1) 100%);
+    box-shadow: 0 12px 40px rgba(212, 175, 106, 0.3);
+}
+
+/* Certificate Card - Fixed height container */
+.certificate-card {
+    position: relative;
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.08);
+    border-radius: 16px;
+    overflow: hidden; /* Ensures children respect border-radius */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    /* Fix potential gaps */
+    isolation: isolate;
+}
+
+[data-theme="dark"] .certificate-card {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.08);
+}
+
+.certificate-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(10, 186, 181, 0.15);
+    border-color: var(--ivy-primary, #0ABAB5);
+}
+
+[data-theme="dark"] .certificate-card:hover {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* Certificate Image - Full height background */
+.certificate-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.1) 0%, rgba(191, 152, 80, 0.1) 100%);
+    z-index: 1;
+    border-radius: 16px; /* Match parent */
+}
+
+.certificate-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    /* Prevent image overflow */
+    border-radius: 16px;
+}
+
+.certificate-card:hover .certificate-image img {
+    transform: scale(1.08);
+    filter: blur(4px) brightness(0.85);
+}
+
+/* Certificate Content - Glassmorphism overlay like bestseller */
+.certificate-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 250, 251, 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    padding: 20px 24px 16px;
+    box-shadow: 
+        0 -4px 24px rgba(10, 186, 181, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    border-radius: 0 0 16px 16px;
+    
+    /* Default: only show title + year */
+    height: auto;
+    min-height: 110px;
+    max-height: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 2;
+    transition: max-height 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                background 0.5s ease,
+                box-shadow 0.5s ease;
+}
+
+[data-theme="dark"] .certificate-content {
+    background: rgba(43, 44, 40, 0.85);
+}
+
+/* On hover: expand upward to show description */
+.certificate-card:hover .certificate-content {
+    height: 100%;
+    max-height: 100%;
+    background: rgba(255, 250, 251, 0.95);
+    box-shadow: 
+        0 -8px 32px rgba(10, 186, 181, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    padding: 10%;
+}
+.certificate-card:hover .certificate-badge {
+    top: 20px;
+}
+
+[data-theme="dark"] .certificate-card:hover .certificate-content {
+    background: rgba(43, 44, 40, 0.95);
+}
+
+.certificate-badge {
+    position: absolute;
+    top: -20px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ivy-primary, #0ABAB5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.3);
+    z-index: 10;
+}
+
+.certificate-badge .material-icons {
+    font-size: 22px;
+    color: white;
+}
+
+.certificate-badge-gold {
+    background: linear-gradient(135deg, #BF9850 0%, #d4af6a 100%);
+    box-shadow: 0 4px 16px rgba(191, 152, 80, 0.4);
+}
+
+.certificate-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0;
+    line-height: 1.3;
+    /* Always visible - title is key information */
+    opacity: 1;
+}
+
+[data-theme="dark"] .certificate-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.certificate-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.7);
+    margin: 8px 0;
+    
+    /* Hide initially, show on hover */
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s ease 0.2s, max-height 0.5s ease 0.2s;
+}
+
+[data-theme="dark"] .certificate-description {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Show description on hover */
+.certificate-card:hover .certificate-description {
+    opacity: 1;
+    max-height: 200px;
+}
+
+.certificate-year {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    margin-top: auto; /* Push to bottom when expanded */
+    opacity: 1;
+}
+
+[data-theme="dark"] .certificate-year {
+    background: rgba(16, 200, 194, 0.1);
+    color: var(--ivy-primary, #10C8C2);
+}
+
+/* Featured Certificate - Centered, larger */
+.certificate-item-featured {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.certificate-item-featured .certificate-card {
+    border: 2px solid var(--ivy-gold, #BF9850);
+}
+
+/* Navigation Arrows */
+.certificate-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.15);
+    color: var(--ivy-ink, #2B2C28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+[data-theme="dark"] .certificate-nav {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.15);
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+.certificate-nav:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    border-color: var(--ivy-primary, #0ABAB5);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.certificate-prev {
+    left: 0;
+}
+
+.certificate-next {
+    right: 0;
+}
+
+.certificate-nav .material-icons {
+    font-size: 28px;
+}
+
+/* Pagination Dots */
+.certificates-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.cert-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(43, 44, 40, 0.2);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+[data-theme="dark"] .cert-dot {
+    background: rgba(232, 230, 227, 0.2);
+}
+
+.cert-dot:hover {
+    background: rgba(10, 186, 181, 0.5);
+    transform: scale(1.2);
+}
+
+.cert-dot-active {
+    width: 28px;
+    border-radius: 5px;
+    background: var(--ivy-primary, #0ABAB5);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .certificate-item {
+        flex: 0 0 calc(50% - 12px);
+    }
+    
+    .certificate-item-featured .certificate-card {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .certificates-carousel {
+        padding: 48px 0;
+    }
+    
+    .certificates-header {
+        margin-bottom: 40px;
+    }
+    
+    .certificates-slider-wrapper {
+        padding: 0 48px;
+    }
+    
+    .certificate-item {
+        flex: 0 0 100%;
+        min-width: 280px;
+    }
+    
+    .certificate-nav {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .certificate-nav .material-icons {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .certificates-slider-wrapper {
+        padding: 0 40px;
+    }
+    
+    .certificate-image {
+        height: 160px;
+    }
+    
+    .certificate-content {
+        padding: 20px;
+    }
+    
+    .certificate-title {
+        font-size: 18px;
+    }
+}
+</style>
+
+<script>
+(function initCertificatesCarousel() {
+    const attemptInit = () => {
+        const slider = document.querySelector('.certificates-slider');
+        if (!slider) return false;
+        
+        if (slider.dataset.initialized === 'true') return true;
+        
+        const prevBtn = document.querySelector('.cert-nav-prev');
+        const nextBtn = document.querySelector('.cert-nav-next');
+        const dots = document.querySelectorAll('.cert-dot');
+        const items = document.querySelectorAll('.certificate-item');
+        
+        if (!prevBtn || !nextBtn || items.length === 0) {
+            console.warn('Certificates carousel elements missing');
+            return false;
+        }
+        
+        let currentIndex = 0;
+        const totalItems = items.length;
+        let autoplayInterval;
+        
+        function updateCarousel() {
+            const itemWidth = items[0].offsetWidth;
+            const gap = 24; // Gap between items
+            const offset = -(currentIndex * (itemWidth + gap));
+            
+            slider.style.transform = `translateX(${offset}px)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('cert-dot-active', index === currentIndex);
+            });
+        }
+        
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalItems;
+            updateCarousel();
+        }
+        
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+            updateCarousel();
+        }
+        
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+        
+        // Event listeners
+        prevBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            prevSlide();
+            resetAutoplay();
+        });
+        
+        nextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            nextSlide();
+            resetAutoplay();
+        });
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                goToSlide(index);
+                resetAutoplay();
+            });
+        });
+        
+        // Autoplay
+        function startAutoplay() {
+            autoplayInterval = setInterval(nextSlide, 5000);
+        }
+        
+        function stopAutoplay() {
+            clearInterval(autoplayInterval);
+        }
+        
+        function resetAutoplay() {
+            stopAutoplay();
+            startAutoplay();
+        }
+        
+        // Pause on hover
+        const carouselSection = document.querySelector('.certificates-carousel');
+        if (carouselSection) {
+            carouselSection.addEventListener('mouseenter', stopAutoplay);
+            carouselSection.addEventListener('mouseleave', startAutoplay);
+        }
+        
+        // Touch/Swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        slider.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        slider.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+            resetAutoplay();
+        }, { passive: true });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }
+        
+        // Window resize handler
+        window.addEventListener('resize', updateCarousel);
+        
+        // Initial update and start autoplay
+        updateCarousel();
+        startAutoplay();
+        
+        slider.dataset.initialized = 'true';
+        console.log('Certificates carousel initialized with', totalItems, 'items');
+        return true;
+    };
+    
+    // Try initialization with retry mechanism
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attemptInit);
+    } else {
+        attemptInit();
+    }
+    
+    setTimeout(() => {
+        if (!attemptInit()) {
+            setTimeout(attemptInit, 500);
+        }
+    }, 100);
+})();
+</script>

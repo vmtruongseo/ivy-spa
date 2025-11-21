@@ -1,0 +1,426 @@
+{
+  "testDate": "2025-11-12T02:41:51.949Z",
+  "summary": {
+    "total": 69,
+    "existing": 69,
+    "missing": 0,
+    "passRate": "100.0%"
+  },
+  "passed": [
+    {
+      "category": "Main Pages",
+      "name": "Homepage",
+      "path": "index.html",
+      "url": "http://localhost:8001/index.html"
+    },
+    {
+      "category": "Main Pages",
+      "name": "About",
+      "path": "about.html",
+      "url": "http://localhost:8001/about.html"
+    },
+    {
+      "category": "Main Pages",
+      "name": "Services Main",
+      "path": "services.html",
+      "url": "http://localhost:8001/services.html"
+    },
+    {
+      "category": "Main Pages",
+      "name": "Promotions",
+      "path": "promotions.html",
+      "url": "http://localhost:8001/promotions.html"
+    },
+    {
+      "category": "Main Pages",
+      "name": "Reviews",
+      "path": "reviews.html",
+      "url": "http://localhost:8001/reviews.html"
+    },
+    {
+      "category": "Main Pages",
+      "name": "Blog",
+      "path": "blog.html",
+      "url": "http://localhost:8001/blog.html"
+    },
+    {
+      "category": "Main Pages",
+      "name": "FAQ",
+      "path": "faq.html",
+      "url": "http://localhost:8001/faq.html"
+    },
+    {
+      "category": "Main Pages",
+      "name": "Contact",
+      "path": "contact.html",
+      "url": "http://localhost:8001/contact.html"
+    },
+    {
+      "category": "Main Pages",
+      "name": "Videos",
+      "path": "videos.html",
+      "url": "http://localhost:8001/videos.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Facial",
+      "path": "services/facial.html",
+      "url": "http://localhost:8001/services/facial.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Medical Treatment",
+      "path": "services/medical-treatment.html",
+      "url": "http://localhost:8001/services/medical-treatment.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Advanced Treatment",
+      "path": "services/advanced-treatment.html",
+      "url": "http://localhost:8001/services/advanced-treatment.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Anti-Aging",
+      "path": "services/anti-aging.html",
+      "url": "http://localhost:8001/services/anti-aging.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Head Spa",
+      "path": "services/head-spa.html",
+      "url": "http://localhost:8001/services/head-spa.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Body Treatment",
+      "path": "services/body-treatment.html",
+      "url": "http://localhost:8001/services/body-treatment.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Massage",
+      "path": "services/massage.html",
+      "url": "http://localhost:8001/services/massage.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "PMU",
+      "path": "services/pmu.html",
+      "url": "http://localhost:8001/services/pmu.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Lashes",
+      "path": "services/lashes.html",
+      "url": "http://localhost:8001/services/lashes.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Packages",
+      "path": "services/packages.html",
+      "url": "http://localhost:8001/services/packages.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Waxing",
+      "path": "services/waxing.html",
+      "url": "http://localhost:8001/services/waxing.html"
+    },
+    {
+      "category": "Service Category Pages",
+      "name": "Laser Hair Removal",
+      "path": "services/laser-hair-removal.html",
+      "url": "http://localhost:8001/services/laser-hair-removal.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Hydrafacial",
+      "path": "services/hydrafacial.html",
+      "url": "http://localhost:8001/services/hydrafacial.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "RF Căng Da",
+      "path": "services/rf-cang-da.html",
+      "url": "http://localhost:8001/services/rf-cang-da.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Golden Time 24K",
+      "path": "services/golden-time-24k.html",
+      "url": "http://localhost:8001/services/golden-time-24k.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Nano Diamond Silk",
+      "path": "services/nano-diamond-silk.html",
+      "url": "http://localhost:8001/services/nano-diamond-silk.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Salmon PDRN",
+      "path": "services/salmon-pdrn.html",
+      "url": "http://localhost:8001/services/salmon-pdrn.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Whitening Treatment",
+      "path": "services/whitening-treatment.html",
+      "url": "http://localhost:8001/services/whitening-treatment.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Pick Me Up",
+      "path": "services/pick-me-up.html",
+      "url": "http://localhost:8001/services/pick-me-up.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Laser Pico",
+      "path": "services/laser-pico.html",
+      "url": "http://localhost:8001/services/laser-pico.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "IPL Sắc Tố",
+      "path": "services/ipl-sac-to.html",
+      "url": "http://localhost:8001/services/ipl-sac-to.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Oxy LED",
+      "path": "services/oxy-led.html",
+      "url": "http://localhost:8001/services/oxy-led.html"
+    },
+    {
+      "category": "Service Detail Pages - Facial & Medical (11)",
+      "name": "Tắm Trắng",
+      "path": "services/tam-trang.html",
+      "url": "http://localhost:8001/services/tam-trang.html"
+    },
+    {
+      "category": "Service Detail Pages - Body (5)",
+      "name": "Body Whitening Scrub",
+      "path": "services/body-whitening-scrub.html",
+      "url": "http://localhost:8001/services/body-whitening-scrub.html"
+    },
+    {
+      "category": "Service Detail Pages - Body (5)",
+      "name": "Armpit Treatment",
+      "path": "services/armpit-treatment.html",
+      "url": "http://localhost:8001/services/armpit-treatment.html"
+    },
+    {
+      "category": "Service Detail Pages - Body (5)",
+      "name": "Arms Folliculitis",
+      "path": "services/arms-folliculitis.html",
+      "url": "http://localhost:8001/services/arms-folliculitis.html"
+    },
+    {
+      "category": "Service Detail Pages - Body (5)",
+      "name": "Back Acne Treatment",
+      "path": "services/back-acne-treatment.html",
+      "url": "http://localhost:8001/services/back-acne-treatment.html"
+    },
+    {
+      "category": "Service Detail Pages - Body (5)",
+      "name": "Belly Contouring",
+      "path": "services/belly-contouring.html",
+      "url": "http://localhost:8001/services/belly-contouring.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Ombre Brows",
+      "path": "services/ombre-brows.html",
+      "url": "http://localhost:8001/services/ombre-brows.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Laser Brow Removal",
+      "path": "services/laser-brow-removal.html",
+      "url": "http://localhost:8001/services/laser-brow-removal.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Brows Correction",
+      "path": "services/brows-correction.html",
+      "url": "http://localhost:8001/services/brows-correction.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Lip Tattoo",
+      "path": "services/lip-tattoo.html",
+      "url": "http://localhost:8001/services/lip-tattoo.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Eyeliner Top",
+      "path": "services/eyeliner-top.html",
+      "url": "http://localhost:8001/services/eyeliner-top.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Eyeliner Bottom",
+      "path": "services/eyeliner-bottom.html",
+      "url": "http://localhost:8001/services/eyeliner-bottom.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Phun Mày 6D",
+      "path": "services/phun-may-6d.html",
+      "url": "http://localhost:8001/services/phun-may-6d.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Phun Mày Nano",
+      "path": "services/phun-may-nano.html",
+      "url": "http://localhost:8001/services/phun-may-nano.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Phun Mày Ombre",
+      "path": "services/phun-may-ombre.html",
+      "url": "http://localhost:8001/services/phun-may-ombre.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Phun Mí Digital",
+      "path": "services/phun-mi-digital.html",
+      "url": "http://localhost:8001/services/phun-mi-digital.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Phun Môi Collagen",
+      "path": "services/phun-moi-collagen.html",
+      "url": "http://localhost:8001/services/phun-moi-collagen.html"
+    },
+    {
+      "category": "Service Detail Pages - PMU (12)",
+      "name": "Xóa Xăm Cũ",
+      "path": "services/xoa-xam-cu.html",
+      "url": "http://localhost:8001/services/xoa-xam-cu.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Mega Volume Lash",
+      "path": "services/mega-volume-lash.html",
+      "url": "http://localhost:8001/services/mega-volume-lash.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Volume Lash",
+      "path": "services/volume-lash.html",
+      "url": "http://localhost:8001/services/volume-lash.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Classic Lash",
+      "path": "services/classic-lash.html",
+      "url": "http://localhost:8001/services/classic-lash.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Refill Mega Volume",
+      "path": "services/refill-mega-volume.html",
+      "url": "http://localhost:8001/services/refill-mega-volume.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Refill Volume",
+      "path": "services/refill-volume.html",
+      "url": "http://localhost:8001/services/refill-volume.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Refill Classic",
+      "path": "services/refill-classic.html",
+      "url": "http://localhost:8001/services/refill-classic.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Lash Tint",
+      "path": "services/lash-tint.html",
+      "url": "http://localhost:8001/services/lash-tint.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Lash Lift",
+      "path": "services/lash-lift.html",
+      "url": "http://localhost:8001/services/lash-lift.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Lash Extensions",
+      "path": "services/lash-extensions.html",
+      "url": "http://localhost:8001/services/lash-extensions.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Nối Mi 3D",
+      "path": "services/noi-mi-3d.html",
+      "url": "http://localhost:8001/services/noi-mi-3d.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Nối Mi 4D",
+      "path": "services/noi-mi-4d.html",
+      "url": "http://localhost:8001/services/noi-mi-4d.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Nối Mi 5D",
+      "path": "services/noi-mi-5d.html",
+      "url": "http://localhost:8001/services/noi-mi-5d.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Nối Mi Classic",
+      "path": "services/noi-mi-classic.html",
+      "url": "http://localhost:8001/services/noi-mi-classic.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Nối Mi Hybrid",
+      "path": "services/noi-mi-hybrid.html",
+      "url": "http://localhost:8001/services/noi-mi-hybrid.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Nối Mi Volume",
+      "path": "services/noi-mi-volume.html",
+      "url": "http://localhost:8001/services/noi-mi-volume.html"
+    },
+    {
+      "category": "Service Detail Pages - Lashes (16)",
+      "name": "Nhuộm Mi",
+      "path": "services/nhuom-mi.html",
+      "url": "http://localhost:8001/services/nhuom-mi.html"
+    },
+    {
+      "category": "Service Detail Pages - Massage (4)",
+      "name": "Massage Mặt",
+      "path": "services/massage-mat.html",
+      "url": "http://localhost:8001/services/massage-mat.html"
+    },
+    {
+      "category": "Service Detail Pages - Massage (4)",
+      "name": "Massage Body",
+      "path": "services/massage-body.html",
+      "url": "http://localhost:8001/services/massage-body.html"
+    },
+    {
+      "category": "Service Detail Pages - Massage (4)",
+      "name": "Massage Thái",
+      "path": "services/massage-thai.html",
+      "url": "http://localhost:8001/services/massage-thai.html"
+    },
+    {
+      "category": "Service Detail Pages - Massage (4)",
+      "name": "Triệt Lông",
+      "path": "services/triet-long.html",
+      "url": "http://localhost:8001/services/triet-long.html"
+    }
+  ],
+  "failed": []
+}

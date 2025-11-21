@@ -1,0 +1,878 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Phối Màu & Component IVY BEAUTY SPA V3</title>
+    
+    <!-- Tải các font được đề xuất -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400..900;1,400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Tải Material Icons (Google Fonts Icons) -->
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/layout-fix.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Định nghĩa các font family */
+        .font-playfair { font-family: 'Playfair', serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+
+        /* Định nghĩa các lớp màu tùy chỉnh */
+        /* Các màu sắc được định nghĩa trong tailwind.config */
+
+        body {
+            font-family: 'Inter', sans-serif; 
+        }
+
+        .gold-border {
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* --- Before/After Slider Styling --- */
+        .before-after-wrapper {
+            /* Tỉ lệ 16:9 cho wrapper để ảnh không bị co dãn lung tung */
+            padding-top: 56.25%; /* 9/16 * 100% */
+            position: relative;
+        }
+
+        .before-after-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .before-image, .after-image-clip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Đảm bảo ảnh luôn cover container và không bị lệch */
+        .before-image img, .after-image {
+            width: 100%; 
+            height: 100%;
+            object-fit: cover; /* Cắt ảnh để vừa vặn */
+            display: block;
+        }
+
+        .after-image-clip {
+            width: 50%; 
+            overflow: hidden;
+        }
+
+        .after-image {
+            /* Quan trọng: ảnh After phải có chiều rộng BẰNG container */
+            width: 100%; 
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: white;
+            cursor: ew-resize;
+            z-index: 10;
+        }
+
+        .slider-handle::after {
+            content: "compare_arrows"; /* Thay thế '↔' bằng Material Icon */
+            font-family: 'Material Icons';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: #FFD700;
+            color: #1E293B;
+            border-radius: 50%;
+            line-height: 40px;
+            text-align: center;
+            font-size: 24px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* --- Accordion Styling --- */
+        .accordion-item {
+            border-bottom: 1px solid #99D9F2;
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px; /* Adjust as needed for content height */
+            padding-bottom: 1rem;
+        }
+        .accordion-item.active .accordion-header {
+            background-color: #99D9F2; /* Màu chủ đạo cho header khi active */
+            color: #8F60BF; /* Màu tím đậm cho chữ khi active */
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* --- Custom Utility for Mobile Menu --- */
+        .mobile-menu {
+            transition: transform 0.3s ease-out;
+            transform: translateX(100%);
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spa-main': '#99D9F2',
+                        'spa-accent-blue': '#079DD9',
+                        'spa-background': '#ECD8F2',
+                        'spa-background-2': '#CDE9F7',
+                        'spa-secondary-lavender': '#BEB6F2',
+                        'spa-deep-purple': '#8F60BF',
+                        'spa-gold': '#FFD700', 
+                        'text-dark': '#1E293B',
+                    }
+                }
+            }
+        }
+
+        // Khởi tạo trạng thái Booking
+        let bookingStep = 1;
+        const totalSteps = 4;
+        const bookingData = {
+            location: '',
+            service: '',
+            staff: '',
+            date: '',
+            time: '',
+            name: '',
+            phone: ''
+        };
+
+        // Hàm cập nhật bước Booking
+        function updateBookingUI() {
+            const stepContainer = document.getElementById('booking-steps-container');
+            const indicator = document.getElementById('step-indicator');
+            const stepTitle = document.getElementById('step-title');
+            const currentStepDisplay = document.getElementById('current-step');
+            const nextButton = document.getElementById('next-step-btn');
+            const prevButton = document.getElementById('prev-step-btn');
+
+            if (!stepContainer) return;
+
+            // Cập nhật tiêu đề bước
+            let title = '';
+            switch(bookingStep) {
+                case 1: title = 'Bước 1: Chọn Chi Nhánh & Dịch Vụ'; break;
+                case 2: title = 'Bước 2: Chọn Chuyên Viên & Ngày/Giờ'; break;
+                case 3: title = 'Bước 3: Xác Nhận Thông Tin Cá Nhân'; break;
+                case 4: title = 'Bước 4: Hoàn Tất Đặt Lịch (Xác Nhận)'; break;
+            }
+            stepTitle.textContent = title;
+            currentStepDisplay.textContent = bookingStep;
+
+            // Cập nhật thanh tiến trình
+            indicator.style.width = `${((bookingStep - 1) / (totalSteps - 1)) * 100}%`;
+            
+            // Xóa nội dung cũ và thêm nội dung mới
+            stepContainer.innerHTML = '';
+            
+            // Render nội dung theo bước
+            let content = '';
+            if (bookingStep === 1) {
+                content = `
+                    <div class="space-y-4">
+                        <label class="block font-montserrat font-medium text-text-dark">Chi Nhánh:</label>
+                        <select id="select-location" class="w-full p-3 rounded-lg border-2 border-spa-accent-blue/50 focus:border-spa-accent-blue transition-colors bg-white shadow-sm">
+                            <option value="">-- Chọn Chi Nhánh --</option>
+                            <option value="CN1">Chi Nhánh 1: Quận 1, TP. HCM</option>
+                            <option value="CN2">Chi Nhánh 2: Hà Nội</option>
+                            <option value="CN3">Chi Nhánh 3: Đà Nẵng</option>
+                        </select>
+                        <label class="block font-montserrat font-medium text-text-dark pt-2">Dịch Vụ Chính:</label>
+                        <select id="select-service" class="w-full p-3 rounded-lg border-2 border-spa-accent-blue/50 focus:border-spa-accent-blue transition-colors bg-white shadow-sm">
+                            <option value="">-- Chọn Dịch Vụ --</option>
+                            <option value="NangCo">Nâng Cơ Sóng RF</option>
+                            <option value="PhunXam">Phun Xăm Thẩm Mỹ</option>
+                            <option value="24K">Tăng Sinh Collagen 24K</option>
+                        </select>
+                    </div>
+                `;
+            } else if (bookingStep === 2) {
+                content = `
+                    <div class="space-y-4">
+                        <label class="block font-montserrat font-medium text-text-dark">Chuyên Viên (Staff):</label>
+                        <select id="select-staff" class="w-full p-3 rounded-lg border-2 border-spa-accent-blue/50 focus:border-spa-accent-blue transition-colors bg-white shadow-sm">
+                            <option value="">-- Chọn Chuyên Viên --</option>
+                            <option value="Ivy">Chuyên gia Ivy Nguyễn</option>
+                            <option value="Thanh">Chuyên gia Thanh Phan</option>
+                            <option value="Any">Chuyên viên bất kỳ (Recommend)</option>
+                        </select>
+                        <label class="block font-montserrat font-medium text-text-dark pt-2">Ngày Đặt Lịch:</label>
+                        <input type="date" id="select-date" class="w-full p-3 rounded-lg border-2 border-spa-accent-blue/50 focus:border-spa-accent-blue transition-colors bg-white shadow-sm" min="${new Date().toISOString().split('T')[0]}">
+                        <label class="block font-montserrat font-medium text-text-dark pt-2">Khung Giờ:</label>
+                        <select id="select-time" class="w-full p-3 rounded-lg border-2 border-spa-accent-blue/50 focus:border-spa-accent-blue transition-colors bg-white shadow-sm">
+                            <option value="">-- Chọn Giờ --</option>
+                            <option value="9:00">09:00 sáng</option>
+                            <option value="11:00">11:00 sáng</option>
+                            <option value="14:00">14:00 chiều</option>
+                            <option value="16:00">16:00 chiều</option>
+                        </select>
+                    </div>
+                `;
+            } else if (bookingStep === 3) {
+                content = `
+                    <div class="space-y-4">
+                        <label class="block font-montserrat font-medium text-text-dark">Họ Tên:</label>
+                        <input type="text" id="input-name" placeholder="Ví dụ: Trần Thị A" class="w-full p-3 rounded-lg border-2 border-spa-accent-blue/50 focus:border-spa-accent-blue transition-colors bg-white shadow-sm">
+                        
+                        <label class="block font-montserrat font-medium text-text-dark pt-2">Số Điện Thoại:</label>
+                        <input type="tel" id="input-phone" placeholder="Ví dụ: 0901 234 567" class="w-full p-3 rounded-lg border-2 border-spa-accent-blue/50 focus:border-spa-accent-blue transition-colors bg-white shadow-sm">
+
+                        <div class="mt-4 p-4 border border-spa-deep-purple/30 rounded-lg bg-spa-background-2/50 text-sm">
+                            <h4 class="font-montserrat font-semibold text-spa-deep-purple">Thông tin đặt lịch (Tóm tắt):</h4>
+                            <ul id="summary-list" class="mt-2 space-y-1">
+                                <!-- Summary will be populated by JS for real app, mock here for component view -->
+                                <li>**Chi nhánh:** CN1 (Quận 1)</li>
+                                <li>**Dịch vụ:** Nâng Cơ Sóng RF</li>
+                                <li>**Ngày/Giờ:** 20/10/2025 lúc 14:00</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (bookingStep === 4) {
+                content = `
+                    <div class="text-center py-10 bg-white/70 rounded-xl shadow-lg border border-spa-gold">
+                        <span class="material-icons text-7xl text-spa-gold">task_alt</span>
+                        <h3 class="font-playfair text-3xl font-bold text-spa-deep-purple mt-4">Đặt Lịch Thành Công!</h3>
+                        <p class="mt-2 text-lg text-text-dark">IVY SPA sẽ liên hệ xác nhận trong vòng 30 phút.</p>
+                        <p class="text-sm mt-4 text-spa-accent-blue">Mã đặt lịch tạm thời: IVY-SPA-0042</p>
+                    </div>
+                `;
+            }
+
+            stepContainer.innerHTML = content;
+
+            // Cập nhật nút
+            prevButton.classList.toggle('hidden', bookingStep === 1 || bookingStep === 4);
+            nextButton.classList.toggle('hidden', bookingStep === 4);
+            
+            if (bookingStep === 3) {
+                nextButton.textContent = 'XÁC NHẬN ĐẶT LỊCH';
+                nextButton.classList.add('bg-spa-deep-purple', 'hover:bg-spa-accent-blue');
+                nextButton.classList.remove('bg-spa-accent-blue');
+            } else if (bookingStep === 4) {
+                // Do nothing, both hidden
+            } else {
+                nextButton.textContent = 'TIẾP TỤC';
+                nextButton.classList.add('bg-spa-accent-blue', 'hover:bg-spa-deep-purple');
+                nextButton.classList.remove('bg-spa-deep-purple');
+            }
+        }
+
+        function nextStep() {
+            if (bookingStep < totalSteps) {
+                bookingStep++;
+                updateBookingUI();
+            }
+        }
+
+        function prevStep() {
+            if (bookingStep > 1) {
+                bookingStep--;
+                updateBookingUI();
+            }
+        }
+
+        // --- Before After Slider JS ---
+        function initBeforeAfterSlider(containerId) {
+            const container = document.getElementById(containerId);
+            const clip = container.querySelector('.after-image-clip');
+            const handle = container.querySelector('.slider-handle');
+
+            if (!container || !clip || !handle) return;
+
+            let isDragging = false;
+
+            const updateClip = (x) => {
+                const rect = container.getBoundingClientRect();
+                let percentage = (x - rect.left) / rect.width;
+                percentage = Math.max(0, Math.min(1, percentage)); 
+
+                clip.style.width = `${percentage * 100}%`;
+                handle.style.left = `${percentage * 100}%`;
+            };
+
+            const handleMove = (e) => {
+                if (!isDragging) return;
+                let clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+                updateClip(clientX);
+            };
+
+            const handleDown = (e) => {
+                isDragging = true;
+                container.classList.add('cursor-ew-resize');
+                handleMove(e);
+            };
+
+            const handleUp = () => {
+                isDragging = false;
+                container.classList.remove('cursor-ew-resize');
+            };
+
+            // Mouse events
+            handle.addEventListener('mousedown', handleDown);
+            document.addEventListener('mousemove', handleMove);
+            document.addEventListener('mouseup', handleUp);
+
+            // Touch events
+            handle.addEventListener('touchstart', (e) => {
+                handleDown(e);
+                e.preventDefault();
+            });
+            document.addEventListener('touchmove', handleMove);
+            document.addEventListener('touchend', handleUp);
+        }
+
+        // --- Accordion JS ---
+        function initAccordion() {
+            const items = document.querySelectorAll('.accordion-item');
+            items.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    // Close other items
+                    items.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+        }
+        
+        // --- Mobile Menu Toggle JS ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const toggleBtn = document.getElementById('menu-toggle-btn');
+            menu.classList.toggle('active');
+            // Change icon
+            const icon = toggleBtn.querySelector('.material-icons');
+            if (menu.classList.contains('active')) {
+                icon.textContent = 'close';
+            } else {
+                icon.textContent = 'menu';
+            }
+        }
+
+        window.onload = function() {
+            // Khởi tạo Booking Form UI
+            updateBookingUI();
+            document.getElementById('next-step-btn')?.addEventListener('click', nextStep);
+            document.getElementById('prev-step-btn')?.addEventListener('click', prevStep);
+
+            // Khởi tạo Before/After Slider
+            initBeforeAfterSlider('slider-1');
+
+            // Khởi tạo Accordion
+            initAccordion();
+
+            // Khởi tạo Mobile Menu
+            document.getElementById('menu-toggle-btn')?.addEventListener('click', toggleMobileMenu);
+        };
+    </script>
+</head>
+<body class="bg-spa-background text-text-dark font-inter min-h-screen">
+
+    <!-- BLOCK 1: HEADER & NAVIGATION -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-3xl font-playfair font-bold text-spa-deep-purple">IVY<span class="text-spa-accent-blue">.</span>SPA</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 font-montserrat font-medium text-text-dark/80">
+                    <a href="#" class="hover:text-spa-deep-purple transition duration-150">Về IVY</a>
+                    <a href="#" class="hover:text-spa-deep-purple transition duration-150">Dịch Vụ</a>
+                    <a href="#" class="hover:text-spa-deep-purple transition duration-150">Khách Hàng</a>
+                    <a href="#" class="hover:text-spa-deep-purple transition duration-150">Tin Tức</a>
+                    <a href="#" class="hover:text-spa-deep-purple transition duration-150">Liên Hệ</a>
+                </nav>
+                
+                <!-- CTA Button & Menu Toggle -->
+                <div class="flex items-center space-x-4">
+                    <button class="bg-spa-gold text-text-dark font-bold py-2 px-4 rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 hidden md:block">
+                        ĐẶT LỊCH NGAY
+                    </button>
+                    <!-- Language Switcher & Search (Mock) -->
+                    <div class="hidden md:flex items-center space-x-2">
+                        <span class="text-sm font-medium text-text-dark/60">VI | EN</span>
+                        <span class="material-icons text-xl text-text-dark/60 cursor-pointer hover:text-spa-deep-purple">search</span>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="menu-toggle-btn" class="md:hidden text-text-dark/80 hover:text-spa-deep-purple focus:outline-none">
+                        <span class="material-icons text-3xl">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Off-Canvas) -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-2xl p-6 md:hidden z-50">
+            <div class="flex justify-end mb-8">
+                <button onclick="toggleMobileMenu()" class="text-text-dark/80 hover:text-spa-deep-purple focus:outline-none">
+                    <span class="material-icons text-3xl">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-4 font-montserrat font-medium text-text-dark/90">
+                <a href="#" class="text-lg hover:text-spa-deep-purple">Về IVY</a>
+                <a href="#" class="text-lg hover:text-spa-deep-purple">Dịch Vụ</a>
+                <a href="#" class="text-lg hover:text-spa-deep-purple">Khách Hàng</a>
+                <a href="#" class="text-lg hover:text-spa-deep-purple">Tin Tức</a>
+                <a href="#" class="text-lg hover:text-spa-deep-purple">Liên Hệ</a>
+                <button class="w-full mt-4 bg-spa-deep-purple text-white font-bold py-3 rounded-lg shadow-md hover:bg-spa-accent-blue transition duration-300">
+                    ĐẶT LỊCH NGAY
+                </button>
+            </nav>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden transition-opacity duration-300 pointer-events-none opacity-0"></div>
+        <script>
+            // Add overlay toggle logic
+            document.getElementById('menu-toggle-btn')?.addEventListener('click', () => {
+                document.getElementById('mobile-menu-overlay').classList.toggle('opacity-0');
+                document.getElementById('mobile-menu-overlay').classList.toggle('pointer-events-none');
+            });
+            document.getElementById('mobile-menu-overlay')?.addEventListener('click', toggleMobileMenu);
+        </script>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-16">
+
+        <!-- BLOCK 2: HERO BANNER -->
+        <section class="bg-spa-main/70 rounded-3xl shadow-xl overflow-hidden md:flex items-center">
+            <div class="p-8 md:p-16 md:w-1/2">
+                <p class="font-montserrat text-sm font-semibold text-spa-deep-purple uppercase mb-2">IVY BEAUTY & SPA</p>
+                <h1 class="font-playfair text-4xl md:text-6xl font-extrabold text-spa-deep-purple leading-tight">
+                    Trải Nghiệm Dịch Vụ <span class="text-spa-accent-blue">Thẩm Mỹ Y Khoa</span> Chuẩn Canada
+                </h1>
+                <p class="mt-4 text-lg text-text-dark/80">
+                    Nâng niu vẻ đẹp tự nhiên của bạn bằng các công nghệ tiên tiến nhất, dưới sự giám sát của đội ngũ chuyên gia 15 năm kinh nghiệm.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="btn-primary">
+                        KHÁM PHÁ DỊCH VỤ
+                    </button>
+                    <button class="btn-secondary">
+                        XEM KẾT QUẢ THỰC TẾ
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 h-64 md:h-96 relative bg-spa-main">
+                <img src="https://placehold.co/600x400/99D9F2/8F60BF?text=Hero+Image+Placeholder" onerror="this.src='https://placehold.co/600x400/99D9F2/8F60BF?text=Hero+Image+Placeholder'" alt="Hình ảnh Spa sang trọng" class="w-full h-full object-cover opacity-80">
+                <div class="absolute inset-0 bg-gradient-to-l from-spa-main/20 to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- BLOCK 3: SERVICE CARD GRID -->
+        <section>
+            <h2 class="section-title text-center mb-10">Dịch Vụ Nổi Bật Tại IVY SPA</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Facial Care -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                    <div class="h-48 relative">
+                        <img src="https://placehold.co/400x300/CDE9F7/8F60BF?text=Facial+Care" onerror="this.src='https://placehold.co/400x300/CDE9F7/8F60BF?text=Facial+Care'" alt="Chăm sóc da mặt" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-spa-main/30"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-2xl font-bold text-spa-deep-purple mb-2">Chăm Sóc Da Mặt</h3>
+                        <p class="text-text-dark/70 text-sm">Liệu trình tăng sinh collagen, vàng 24K và công nghệ nâng cơ vi dòng điện giúp da căng mịn, rạng rỡ.</p>
+                        <a href="#" class="mt-4 inline-flex items-center text-spa-accent-blue font-semibold hover:text-spa-deep-purple transition duration-150">
+                            Xem chi tiết <span class="material-icons ml-1 text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Aesthetic Tattoo -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                    <div class="h-48 relative">
+                        <img src="https://placehold.co/400x300/BEB6F2/079DD9?text=Aesthetic+Tattoo" onerror="this.src='https://placehold.co/400x300/BEB6F2/079DD9?text=Aesthetic+Tattoo'" alt="Phun xăm thẩm mỹ" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-spa-secondary-lavender/30"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-2xl font-bold text-spa-deep-purple mb-2">Phun Xăm Thẩm Mỹ</h3>
+                        <p class="text-text-dark/70 text-sm">Tạo hình chân mày, phun môi tự nhiên, phun mí với công nghệ tiên tiến, không sưng đau.</p>
+                        <a href="#" class="mt-4 inline-flex items-center text-spa-accent-blue font-semibold hover:text-spa-deep-purple transition duration-150">
+                            Xem chi tiết <span class="material-icons ml-1 text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Body & Wellness -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                    <div class="h-48 relative">
+                        <img src="https://placehold.co/400x300/ECD8F2/FFD700?text=Body+Wellness" onerror="this.src='https://placehold.co/400x300/ECD8F2/FFD700?text=Body+Wellness'" alt="Chăm sóc cơ thể" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-spa-background/30"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-2xl font-bold text-spa-deep-purple mb-2">Body & Thư Giãn</h3>
+                        <p class="text-text-dark/70 text-sm">Massage thảo dược, đá nóng, gội đầu dưỡng sinh và liệu trình giảm mỡ săn cơ vùng bụng.</p>
+                        <a href="#" class="mt-4 inline-flex items-center text-spa-accent-blue font-semibold hover:text-spa-deep-purple transition duration-150">
+                            Xem chi tiết <span class="material-icons ml-1 text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 4: EXPERT/STAFF PROFILE CARD -->
+        <section class="bg-spa-background-2 p-8 md:p-12 rounded-3xl shadow-inner">
+            <h2 class="section-title text-center mb-10">Đội Ngũ Chuyên Gia</h2>
+            <div class="flex flex-wrap md:flex-nowrap justify-center gap-8">
+                <!-- Expert Card 1 -->
+                <div class="w-full max-w-sm bg-white rounded-xl shadow-2xl p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="w-32 h-32 mx-auto rounded-full border-4 border-spa-accent-blue overflow-hidden mb-4">
+                        <img src="https://placehold.co/128x128/079DD9/FFFFFF?text=IVY" onerror="this.src='https://placehold.co/128x128/079DD9/FFFFFF?text=IVY'" alt="Chuyên gia Ivy Nguyễn" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-spa-deep-purple">Ivy Nguyễn</h3>
+                    <p class="text-spa-accent-blue font-medium mb-3">Founder & Chuyên gia Phun Xăm</p>
+                    <p class="text-sm text-text-dark/70">15+ năm kinh nghiệm trong ngành thẩm mỹ, chuyên sâu về tạo hình chân mày và công nghệ trẻ hóa da.</p>
+                    <div class="mt-4">
+                        <button class="text-sm text-spa-gold font-semibold hover:text-spa-accent-blue transition">LIÊN HỆ TRỰC TIẾP</button>
+                    </div>
+                </div>
+                <!-- Expert Card 2 -->
+                <div class="w-full max-w-sm bg-white rounded-xl shadow-2xl p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="w-32 h-32 mx-auto rounded-full border-4 border-spa-gold overflow-hidden mb-4">
+                        <img src="https://placehold.co/128x128/FFD700/8F60BF?text=THANH" onerror="this.src='https://placehold.co/128x128/FFD700/8F60BF?text=THANH'" alt="Chuyên gia Thanh Phan" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-spa-deep-purple">Thanh Phan</h3>
+                    <p class="text-spa-accent-blue font-medium mb-3">Chuyên gia Da Liễu & Thẩm Mỹ Y Khoa</p>
+                    <p class="text-sm text-text-dark/70">Được đào tạo tại Canada, chuyên về các liệu pháp điều trị da chuyên sâu, ứng dụng công nghệ RF.</p>
+                    <div class="mt-4">
+                        <button class="text-sm text-spa-gold font-semibold hover:text-spa-accent-blue transition">LIÊN HỆ TRỰC TIẾP</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 5: TESTIMONIALS/REVIEW CARD -->
+        <section class="py-4">
+            <h2 class="section-title text-center mb-10">Khách Hàng Nói Gì Về IVY</h2>
+            <div class="bg-spa-secondary-lavender/50 p-6 md:p-10 rounded-2xl shadow-xl flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-10">
+                <span class="material-icons text-7xl text-spa-deep-purple">format_quote</span>
+                <div class="flex-1">
+                    <p class="font-playfair text-2xl italic text-text-dark leading-relaxed">
+                        "Da mình được cải thiện rõ rệt sau 2 liệu trình Golden Time 24K. Cảm ơn chuyên gia Ivy và đội ngũ đã tư vấn tận tâm, không gian spa thư giãn tuyệt vời!"
+                    </p>
+                    <div class="mt-4 border-t pt-4 border-spa-deep-purple/30">
+                        <p class="font-montserrat font-bold text-lg text-spa-deep-purple">Nguyễn Mai Phương</p>
+                        <p class="text-sm text-spa-accent-blue">Khách hàng trị liệu da mặt (TP.HCM)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Các components đã có sẵn từ V2 (được giữ nguyên) -->
+        <hr class="border-spa-deep-purple/20">
+
+        <h2 class="section-title">0. BẢNG MÀU & TYPOGRAPHY</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Color Blocks -->
+            <div class="p-4 rounded-xl shadow-md bg-spa-main text-text-dark">spa-main: #99D9F2</div>
+            <div class="p-4 rounded-xl shadow-md bg-spa-accent-blue text-white">spa-accent-blue: #079DD9</div>
+            <div class="p-4 rounded-xl shadow-md bg-spa-deep-purple text-white">spa-deep-purple: #8F60BF</div>
+            <div class="p-4 rounded-xl shadow-md bg-spa-gold text-text-dark">spa-gold: #FFD700</div>
+            <div class="p-4 rounded-xl shadow-md bg-spa-background-2 text-text-dark">spa-bg-2: #CDE9F7</div>
+            <div class="p-4 rounded-xl shadow-md bg-spa-secondary-lavender text-text-dark">spa-lavender: #BEB6F2</div>
+        </div>
+
+        <div class="space-y-4">
+            <h3 class="text-xl font-bold font-playfair text-spa-deep-purple">Playfair (Tiêu đề - Headings)</h3>
+            <h1 class="text-4xl font-playfair font-bold">Tiêu đề cấp 1 - Trang Chủ (Playfair Bold)</h1>
+            <h2 class="text-3xl font-playfair italic text-spa-accent-blue">Tiêu đề cấp 2 - Dịch Vụ (Playfair Italic)</h2>
+            
+            <h3 class="text-xl font-bold font-montserrat text-spa-deep-purple">Montserrat (Phụ đề/Menu - Subheadings)</h3>
+            <p class="text-lg font-montserrat font-medium">Menu Navigation và Sub-Titles (Montserrat Medium)</p>
+            
+            <h3 class="text-xl font-bold font-inter text-spa-deep-purple">Inter (Nội dung - Body Text)</h3>
+            <p class="text-base font-inter">Nội dung chính và các đoạn văn bản chi tiết (Inter Regular)</p>
+        </div>
+
+        <hr class="border-spa-deep-purple/20">
+
+        <h2 class="section-title">1. BUTTONS & FORMS</h2>
+
+        <!-- Button Variants -->
+        <div class="flex flex-wrap gap-4">
+            <button class="btn-primary">Primary CTA (spa-accent-blue)</button>
+            <button class="btn-secondary">Secondary CTA (spa-deep-purple)</button>
+            <button class="btn-gold">Special Accent (spa-gold)</button>
+            <button class="btn-outline">Outline Button</button>
+        </div>
+
+        <!-- Form Elements -->
+        <div class="max-w-md space-y-4 p-6 bg-spa-background-2/50 rounded-xl shadow-inner">
+            <label class="block font-montserrat font-medium text-text-dark">Input Text:</label>
+            <input type="text" placeholder="Nhập tên của bạn" class="input-field">
+            
+            <label class="block font-montserrat font-medium text-text-dark">Dropdown Select:</label>
+            <select class="input-field">
+                <option>Option 1</option>
+                <option>Option 2</option>
+            </select>
+
+            <div class="flex items-center space-x-2">
+                <input type="checkbox" id="check1" class="form-checkbox h-5 w-5 text-spa-accent-blue rounded border-spa-accent-blue focus:ring-spa-accent-blue">
+                <label for="check1" class="text-text-dark">Đồng ý điều khoản</label>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <input type="radio" id="radio1" name="radio-group" class="form-radio h-5 w-5 text-spa-deep-purple border-spa-deep-purple focus:ring-spa-deep-purple">
+                <label for="radio1" class="text-text-dark">Lựa chọn A</label>
+            </div>
+        </div>
+        
+        <hr class="border-spa-deep-purple/20">
+
+        <h2 class="section-title">2. ALERT & MESSAGE BOX</h2>
+        <!-- Success Alert -->
+        <div class="p-4 rounded-lg bg-spa-main border border-spa-accent-blue text-text-dark flex items-center shadow-md max-w-lg">
+            <span class="material-icons text-2xl text-spa-accent-blue mr-3">check_circle</span>
+            <div>
+                <p class="font-bold">Thành công!</p>
+                <p class="text-sm">Bạn đã đăng ký nhận ưu đãi mới nhất thành công.</p>
+            </div>
+        </div>
+        <!-- Warning Alert -->
+        <div class="p-4 rounded-lg bg-spa-secondary-lavender/50 border border-spa-deep-purple text-text-dark flex items-center shadow-md max-w-lg">
+            <span class="material-icons text-2xl text-spa-deep-purple mr-3">info</span>
+            <div>
+                <p class="font-bold">Lưu ý quan trọng!</p>
+                <p class="text-sm">Vui lòng kiểm tra lại thông tin trước khi xác nhận đặt lịch.</p>
+            </div>
+        </div>
+
+        <hr class="border-spa-deep-purple/20">
+
+        <h2 class="section-title">3. BEFORE/AFTER SLIDER (KẾT QUẢ THỰC TẾ)</h2>
+        <div class="max-w-3xl mx-auto rounded-xl overflow-hidden shadow-2xl gold-border">
+            <h3 class="font-playfair text-2xl font-bold text-center bg-spa-accent-blue text-white p-3">Kỹ Thuật Phun Mày Microblading</h3>
+            <div id="slider-1" class="before-after-wrapper bg-gray-200">
+                <div class="before-after-container rounded-b-xl">
+                    <!-- Before Image (Right side) -->
+                    <div class="before-image">
+                        <img src="https://placehold.co/800x450/BEB6F2/8F60BF?text=BEFORE+-+Old+Brows" onerror="this.src='https://placehold.co/800x450/BEB6F2/8F60BF?text=BEFORE+-+Old+Brows'" alt="Trước khi làm" class="opacity-80">
+                        <div class="absolute top-4 left-4 text-white bg-spa-deep-purple/70 p-2 rounded font-bold font-montserrat">BEFORE</div>
+                    </div>
+                    
+                    <!-- After Image Clip (Left side) -->
+                    <div class="after-image-clip">
+                        <img id="after-img" src="https://placehold.co/800x450/99D9F2/079DD9?text=AFTER+-+Perfect+Brows" onerror="this.src='https://placehold.co/800x450/99D9F2/079DD9?text=AFTER+-+Perfect+Brows'" alt="Sau khi làm" class="after-image opacity-90">
+                        <div class="absolute top-4 right-4 text-text-dark bg-spa-gold/90 p-2 rounded font-bold font-montserrat">AFTER</div>
+                    </div>
+                    
+                    <!-- Slider Handle -->
+                    <div class="slider-handle"></div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-spa-deep-purple/20">
+
+        <h2 class="section-title">4. BOOKING FORM (MULTI-STEP WIZARD)</h2>
+        <div class="max-w-2xl mx-auto bg-white p-6 md:p-10 rounded-3xl shadow-2xl border-4 border-spa-main">
+            <div class="text-center mb-6">
+                <h2 class="font-playfair text-3xl font-bold text-spa-deep-purple" id="step-title">Bước 1: Chọn Chi Nhánh & Dịch Vụ</h2>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="flex items-center mb-8">
+                <div class="flex-1 h-2 bg-gray-200 rounded-full mr-4">
+                    <div id="step-indicator" class="h-full bg-spa-accent-blue rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+                <div class="font-montserrat font-semibold text-text-dark">
+                    <span id="current-step">1</span> / <span id="total-steps">4</span>
+                </div>
+            </div>
+
+            <!-- Step Content Container -->
+            <div id="booking-steps-container" class="min-h-48">
+                <!-- Content will be injected by JS -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mt-8">
+                <button id="prev-step-btn" class="btn-outline-small hidden" onclick="prevStep()">
+                    <span class="material-icons mr-1 text-base">arrow_back</span> QUAY LẠI
+                </button>
+                <button id="next-step-btn" class="btn-primary ml-auto" onclick="nextStep()">
+                    TIẾP TỤC <span class="material-icons ml-1 text-base">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <hr class="border-spa-deep-purple/20">
+
+        <h2 class="section-title">5. ACCORDION (CÂU HỎI THƯỜNG GẶP - FAQ)</h2>
+        <div class="max-w-3xl mx-auto bg-white p-6 rounded-2xl shadow-xl">
+            <!-- Accordion Item 1 -->
+            <div class="accordion-item active">
+                <div class="accordion-header flex justify-between items-center p-4 rounded-t-lg bg-spa-main/50 hover:bg-spa-main transition">
+                    <h4 class="font-montserrat font-semibold text-lg">IVY SPA có sử dụng công nghệ mới nhất không?</h4>
+                    <span class="material-icons accordion-icon transition-transform">expand_more</span>
+                </div>
+                <div class="accordion-content p-4 text-text-dark/80">
+                    <p>Có. IVY SPA luôn cập nhật và ứng dụng các công nghệ thẩm mỹ y khoa tiên tiến trên thế giới, đặc biệt là công nghệ trẻ hóa da, nâng cơ (RF, Microcurrent) và phun xăm chuẩn Canada.</p>
+                </div>
+            </div>
+
+            <!-- Accordion Item 2 -->
+            <div class="accordion-item">
+                <div class="accordion-header flex justify-between items-center p-4 hover:bg-spa-main transition">
+                    <h4 class="font-montserrat font-semibold text-lg">Thời gian đặt lịch tối thiểu là bao lâu?</h4>
+                    <span class="material-icons accordion-icon transition-transform">expand_more</span>
+                </div>
+                <div class="accordion-content p-4 text-text-dark/80">
+                    <p>Để đảm bảo chất lượng dịch vụ tốt nhất, bạn nên đặt lịch trước ít nhất 24 giờ. Chúng tôi sẽ ưu tiên chuyên viên giỏi nhất cho khung giờ đã được xác nhận của bạn.</p>
+                </div>
+            </div>
+
+            <!-- Accordion Item 3 -->
+            <div class="accordion-item">
+                <div class="accordion-header flex justify-between items-center p-4 rounded-b-lg hover:bg-spa-main transition">
+                    <h4 class="font-montserrat font-semibold text-lg">Chính sách hoàn tiền và bảo hành dịch vụ như thế nào?</h4>
+                    <span class="material-icons accordion-icon transition-transform">expand_more</span>
+                </div>
+                <div class="accordion-content p-4 text-text-dark/80">
+                    <p>IVY SPA cam kết bảo hành chất lượng dịch vụ trong 3-6 tháng tùy theo liệu trình. Vui lòng liên hệ hotline để được tư vấn chi tiết về chính sách hoàn tiền cho từng trường hợp cụ thể.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- BLOCK 6: SIMPLE CALL TO ACTION (CTA) BAR -->
+    <section class="bg-spa-accent-blue text-white py-10 mt-16 shadow-inner">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="font-playfair text-3xl md:text-4xl font-bold">Sẵn Sàng Cho Vẻ Đẹp Hoàn Hảo?</h3>
+            <p class="mt-3 text-lg opacity-90">Đặt lịch tư vấn miễn phí ngay hôm nay để nhận ưu đãi đặc biệt.</p>
+            <button class="btn-gold mt-6 text-xl px-8 py-3">
+                ĐĂNG KÝ TƯ VẤN NGAY
+            </button>
+        </div>
+    </section>
+
+    <!-- BLOCK 7: FOOTER -->
+    <footer class="bg-spa-deep-purple text-white p-8 md:p-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <!-- Col 1: Logo & Slogan -->
+            <div>
+                <h3 class="text-3xl font-playfair font-bold text-spa-gold mb-3">IVY<span class="text-spa-main">.SPA</span></h3>
+                <p class="text-sm opacity-80">Nâng niu vẻ đẹp Việt.</p>
+                <div class="flex space-x-3 mt-4">
+                    <a href="#" class="text-white hover:text-spa-main transition"><span class="material-icons">facebook</span></a>
+                    <a href="#" class="text-white hover:text-spa-main transition"><span class="material-icons">photo_camera</span></a>
+                    <a href="#" class="text-white hover:text-spa-main transition"><span class="material-icons">local_phone</span></a>
+                </div>
+            </div>
+
+            <!-- Col 2: Dịch Vụ -->
+            <div>
+                <h4 class="font-montserrat text-lg font-semibold mb-4 border-b border-spa-main/50 pb-1">Dịch Vụ</h4>
+                <ul class="space-y-2 text-sm opacity-80">
+                    <li><a href="#" class="hover:text-spa-main transition">Trẻ Hóa Da</a></li>
+                    <li><a href="#" class="hover:text-spa-main transition">Phun Xăm Thẩm Mỹ</a></li>
+                    <li><a href="#" class="hover:text-spa-main transition">Giảm Béo</a></li>
+                    <li><a href="#" class="hover:text-spa-main transition">Gội Đầu Dưỡng Sinh</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Thông Tin -->
+            <div>
+                <h4 class="font-montserrat text-lg font-semibold mb-4 border-b border-spa-main/50 pb-1">Thông Tin Chung</h4>
+                <ul class="space-y-2 text-sm opacity-80">
+                    <li><a href="#" class="hover:text-spa-main transition">Về Chúng Tôi</a></li>
+                    <li><a href="#" class="hover:text-spa-main transition">Tuyển Dụng</a></li>
+                    <li><a href="#" class="hover:text-spa-main transition">Chính Sách Bảo Mật</a></li>
+                    <li><a href="#" class="hover:text-spa-main transition">Câu Hỏi Thường Gặp</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Liên Hệ & Chi Nhánh -->
+            <div>
+                <h4 class="font-montserrat text-lg font-semibold mb-4 border-b border-spa-main/50 pb-1">Liên Hệ</h4>
+                <div class="space-y-2 text-sm opacity-80">
+                    <p><span class="material-icons text-base align-middle mr-2">location_on</span> Chi Nhánh 1: Quận 1, TP. HCM</p>
+                    <p><span class="material-icons text-base align-middle mr-2">location_on</span> Chi Nhánh 2: Hà Nội</p>
+                    <p><span class="material-icons text-base align-middle mr-2">call</span> Hotline: 090-XXX-YYY</p>
+                    <p><span class="material-icons text-base align-middle mr-2">mail</span> Email: info@ivybeautyandspa.ca</p>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-spa-main/20 mt-8 pt-6 text-center text-xs opacity-70">
+            &copy; 2025 IVY BEAUTY & SPA. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Global CSS for Components (Put here to override Tailwind defaults) -->
+    <style>
+        .section-title {
+            font-family: 'Playfair', serif;
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 800; /* font-extrabold */
+            color: #8F60BF; /* spa-deep-purple */
+        }
+        .btn-primary {
+            @apply bg-spa-accent-blue text-white font-montserrat font-bold py-3 px-6 rounded-xl shadow-lg transition duration-300 hover:bg-spa-deep-purple hover:scale-[1.02];
+        }
+        .btn-secondary {
+            @apply bg-spa-deep-purple text-white font-montserrat font-bold py-3 px-6 rounded-xl shadow-lg transition duration-300 hover:bg-spa-accent-blue hover:scale-[1.02];
+        }
+        .btn-gold {
+            @apply bg-spa-gold text-text-dark font-montserrat font-bold py-3 px-6 rounded-xl shadow-lg transition duration-300 hover:bg-opacity-90 hover:scale-[1.02];
+        }
+        .btn-outline {
+            @apply border-2 border-spa-accent-blue text-spa-accent-blue font-montserrat font-bold py-3 px-6 rounded-xl transition duration-300 hover:bg-spa-accent-blue hover:text-white;
+        }
+        .btn-outline-small {
+            @apply flex items-center bg-transparent border-2 border-spa-deep-purple text-spa-deep-purple font-montserrat font-bold py-2 px-4 rounded-lg transition duration-300 hover:bg-spa-deep-purple hover:text-white;
+        }
+        .input-field {
+            @apply w-full p-3 rounded-lg border-2 border-spa-accent-blue/50 focus:border-spa-accent-blue transition-colors bg-white shadow-sm;
+        }
+    </style>
+</body>
+</html>

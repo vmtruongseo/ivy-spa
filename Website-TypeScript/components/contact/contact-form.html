@@ -1,0 +1,290 @@
+﻿<div id="contact-form-section" class="bg-white dark:bg-gray-900 p-6 sm:p-8 md:p-10 lg:p-14 rounded-2xl shadow-lg border border-gray-200/80 dark:border-gray-700/80">
+    <div class="mb-8 sm:mb-10">
+      <h2 class="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-playfair font-bold text-spa-ink dark:text-gray-100 mb-3">Gửi Tin Nhắn</h2>
+      <p class="text-sm sm:text-base text-spa-ink/70 dark:text-gray-300 mt-3 leading-relaxed">
+        Điền thông tin bên dưới và chúng tôi sẽ phản hồi trong vòng 24 giờ
+      </p>
+    </div>
+  
+    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 mb-5 sm:mb-7">
+        <!-- Name -->
+        <div class="form-group">
+          <label for="fullName" class="flex items-center text-xs sm:text-sm font-montserrat font-semibold text-spa-ink dark:text-gray-200 mb-2">
+            <i class="material-icons text-base sm:text-lg mr-2 text-spa-primary">person</i>
+            Họ & Tên <span class="text-red-500 ml-1">*</span>
+          </label>
+          <input type="text" id="fullName" name="fullName" placeholder="Nguyễn Văn A" required
+                 class="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 rounded-lg border border-gray-300 focus:ring-2 focus:ring-spa-primary focus:border-spa-primary dark:focus:ring-spa-primary dark:focus:border-spa-primary transition-all duration-300 dark:placeholder-gray-400">
+        </div>
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone" class="flex items-center text-xs sm:text-sm font-montserrat font-semibold text-spa-ink dark:text-gray-200 mb-2">
+            <i class="material-icons text-base sm:text-lg mr-2 text-spa-primary">phone</i>
+            Số Điện Thoại <span class="text-red-500 ml-1">*</span>
+          </label>
+          <input type="tel" id="phone" name="phone" placeholder="905-232-7899" required
+                 class="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 rounded-lg border border-gray-300 focus:ring-2 focus:ring-spa-primary focus:border-spa-primary dark:focus:ring-spa-primary dark:focus:border-spa-primary transition-all duration-300 dark:placeholder-gray-400">
+        </div>
+      </div>
+  
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 mb-5 sm:mb-7">
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="flex items-center text-xs sm:text-sm font-montserrat font-semibold text-spa-ink dark:text-gray-200 mb-2">
+            <i class="material-icons text-base sm:text-lg mr-2 text-spa-primary">email</i>
+            Email <span class="text-red-500 ml-1">*</span>
+          </label>
+          <input type="email" id="email" name="email" placeholder="IvyBeautyAndSpa@gmail.com" required
+                 class="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 rounded-lg border border-gray-300 focus:ring-2 focus:ring-spa-primary focus:border-spa-primary dark:focus:ring-spa-primary dark:focus:border-spa-primary transition-all duration-300 dark:placeholder-gray-400">
+        </div>
+        <!-- Service (Multiple Selection with Autocomplete) -->
+        <div class="form-group">
+          <label for="service" class="flex items-center text-xs sm:text-sm font-montserrat font-semibold text-spa-ink dark:text-gray-200 mb-2">
+            <i class="material-icons text-base sm:text-lg mr-2 text-spa-primary">spa</i>
+            Dịch Vụ Quan Tâm
+          </label>
+          <select id="service" name="service" multiple
+                  class="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 rounded-lg border border-gray-300 focus:ring-2 focus:ring-spa-primary focus:border-spa-primary dark:focus:ring-spa-primary dark:focus:border-spa-primary transition-all duration-300">
+            <option value="">Chọn dịch vụ</option>
+            <!-- Options will be populated dynamically from services.json -->
+          </select>
+        </div>
+      </div>
+  
+      <!-- Branch -->
+      <div class="form-group mb-5 sm:mb-7">
+        <label for="branch" class="flex items-center text-xs sm:text-sm font-montserrat font-semibold text-spa-ink dark:text-gray-200 mb-2">
+          <i class="material-icons text-base sm:text-lg mr-2 text-spa-primary">place</i>
+          Chi Nhánh Mong Muốn
+        </label>
+        <select id="branch" name="branch"
+                class="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 rounded-lg border border-gray-300 focus:ring-2 focus:ring-spa-primary focus:border-spa-primary dark:focus:ring-spa-primary dark:focus:border-spa-primary transition-all duration-300 appearance-none">
+          <option value="">Chọn chi nhánh</option>
+          <!-- Options will be populated dynamically from locations.json -->
+        </select>
+      </div>
+  
+      <!-- Message -->
+      <div class="form-group mb-6">
+        <label for="message" class="flex items-center text-xs sm:text-sm font-montserrat font-semibold text-spa-ink dark:text-gray-200 mb-2">
+          <i class="material-icons text-base sm:text-lg mr-2 text-spa-primary">message</i>
+          Lời Nhắn
+        </label>
+        <textarea id="message" name="message" rows="4" placeholder="Hãy cho chúng tôi biết thêm về yêu cầu của bạn..."
+                  class="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600 rounded-lg border border-gray-300 focus:ring-2 focus:ring-spa-primary focus:border-spa-primary dark:focus:ring-spa-primary dark:focus:border-spa-primary transition-all duration-300 dark:placeholder-gray-400"></textarea>
+      </div>
+
+      <!-- GDPR Notice -->
+      <div class="mb-8 sm:mb-10 p-4 bg-spa-subtle dark:bg-gray-800 rounded-lg border border-spa-secondary/20 dark:border-gray-700">
+        <div class="flex items-start gap-3">
+          <i class="material-icons text-spa-primary text-lg mt-0.5 flex-shrink-0">info</i>
+          <p class="text-xs sm:text-sm text-spa-ink/80 dark:text-gray-300 font-futura leading-relaxed">
+            <span data-i18n="consent.contactNotice">Thông tin của bạn được bảo mật theo</span>
+            <a href="/privacy-policy.html" target="_blank" class="text-spa-primary hover:underline font-montserrat font-semibold">
+              <span data-i18n="privacy.policyLink">Chính Sách Bảo Mật</span>
+            </a>
+            <span>của chúng tôi.</span>
+          </p>
+        </div>
+      </div>
+  
+      <!-- Submit Button -->
+      <div class="text-left">
+        <button type="submit" class="ivy-btn ivy-btn-primary w-full sm:w-auto sm:min-w-[200px]">
+          Gửi Tin Nhắn
+          <i class="material-icons text-lg sm:text-xl">send</i>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <style>
+    /* Contact Form Styles */
+    #contact-form-section {
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+    }
+  
+    #contact-form-section h2 {
+      @apply text-3xl md:text-4xl font-playfair font-bold text-spa-ink;
+    }
+  
+    #contact-form-section p {
+      @apply text-base text-spa-ink/80 mt-2;
+    }
+  
+    #contactForm {
+      @apply grid grid-cols-1 md:grid-cols-2 gap-6 mb-6;
+    }
+  
+    .form-group {
+      @apply mb-6;
+    }
+  
+    .form-group label {
+      @apply flex items-center text-sm font-montserrat font-semibold text-spa-ink mb-2;
+    }
+  
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      @apply w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-300 focus:ring-2 focus:ring-spa-primary focus:border-spa-primary transition-all duration-300;
+    }
+  
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      @apply outline-none ring-2 ring-spa-primary;
+    }
+  
+    .form-group textarea {
+      @apply resize-none;
+    }
+  
+    .text-red-500 {
+      @apply text-red-500;
+    }
+  
+    .ivy-btn {
+      @apply inline-flex items-center justify-center px-6 py-3 bg-spa-primary text-white rounded-lg font-semibold transition-all duration-300;
+    }
+  
+    .ivy-btn:hover {
+      @apply bg-spa-primary-dark;
+    }
+  
+    .material-icons {
+      @apply text-lg mr-2;
+    }
+  
+    @media (max-width: 768px) {
+      #contact-form-section {
+        padding: 1.5rem;
+      }
+  
+      #contact-form-section h2 {
+        @apply text-3xl;
+      }
+    }
+
+    /* Choices.js Custom Styling */
+    .spa-choices .choices__inner {
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 2px solid rgba(10, 186, 181, 0.2);
+      border-radius: 0.5rem;
+      background-color: #f9fafb;
+    }
+
+    .spa-choices.is-focused .choices__inner {
+      border-color: #0ABAB5;
+    }
+
+    .spa-choice-item {
+      background-color: #0ABAB5;
+      border: 1px solid #088C88;
+      color: white;
+      padding: 4px 10px;
+      margin: 2px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .choices__list--dropdown .choices__item--selectable {
+      padding: 10px 12px;
+    }
+
+    .choices__list--dropdown .choices__item--selectable.is-highlighted {
+      background-color: #E8F8F8;
+    }
+  </style>
+
+  <!-- Choices.js for multiselect with autocomplete -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/styles/choices.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/scripts/choices.min.js"></script>
+
+  <script>
+    // Initialize Choices.js for service multiselect
+    document.addEventListener('DOMContentLoaded', function() {
+      const serviceSelect = document.getElementById('service');
+      
+      if (serviceSelect && typeof Choices !== 'undefined') {
+        const choices = new Choices(serviceSelect, {
+          removeItemButton: true,
+          searchEnabled: true,
+          searchPlaceholderValue: 'Tìm kiếm dịch vụ...',
+          noResultsText: 'Không tìm thấy dịch vụ',
+          itemSelectText: 'Nhấn để chọn',
+          maxItemCount: 5,
+          placeholder: true,
+          placeholderValue: 'Chọn một hoặc nhiều dịch vụ',
+          classNames: {
+            containerOuter: 'choices spa-choices'
+          }
+        });
+        
+        // Load services dynamically
+        loadServicesForChoices(choices);
+      }
+    });
+
+    async function loadServicesForChoices(choicesInstance) {
+      try {
+        const response = await fetch('../assets/data/services.json');
+        const data = await response.json();
+        const lang = localStorage.getItem('ivy_language') || 'vi';
+        
+        if (data.services && data.categories) {
+          // Group services by category
+          const groupedServices = data.categories.map(category => {
+            const categoryServices = data.services
+              .filter(s => s.categoryId === category.id)
+              .map(s => ({
+                value: s.id,
+                label: s.name[lang] || s.name.vi
+              }));
+            
+            return {
+              label: category.name[lang] || category.name.vi,
+              id: category.id,
+              disabled: false,
+              choices: categoryServices
+            };
+          });
+          
+          // Clear and set new choices
+          choicesInstance.clearStore();
+          choicesInstance.setChoices(groupedServices, 'value', 'label', true);
+        }
+      } catch (error) {
+        console.error('Error loading services:', error);
+      }
+    }
+  
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      
+      const form = event.target;
+      const formData = new FormData(form);
+      
+      // Simulate form submission
+      console.log('Contact Form Data:', Object.fromEntries(formData));
+      
+      // Show success message
+      document.getElementById('formSuccess').style.display = 'flex';
+      
+      // Hide form
+      form.style.display = 'none';
+      
+      // Reset form after 3 seconds
+      setTimeout(() => {
+        form.reset();
+        form.style.display = 'block';
+        document.getElementById('formSuccess').style.display = 'none';
+      }, 5000);
+    }
+  </script>

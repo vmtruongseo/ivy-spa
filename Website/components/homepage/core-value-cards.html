@@ -1,0 +1,376 @@
+﻿<!-- Core Value Cards Component - 3 Cards -->
+<section class="core-values">
+    <div class="core-values-container">
+        <!-- Section Header -->
+        <div class="core-values-header">
+            <span class="section-label">Tại Sao Chọn IVY</span>
+            <h2 class="section-title">
+                Cam Kết <span class="title-highlight">Chất Lượng</span>
+            </h2>
+        </div>
+
+        <!-- Value Cards Grid -->
+        <div class="value-cards-grid">
+            <!-- Card 1: Medical Grade -->
+            <div class="value-card">
+                <div class="value-icon">
+                    <span class="material-icons">verified</span>
+                </div>
+                <h3 class="value-title">Chuẩn Y Khoa</h3>
+                <p class="value-description">
+                    Quy trình đạt chuẩn y tế quốc tế, được kiểm định nghiêm ngặt. Đội ngũ bác sĩ & chuyên gia giàu kinh nghiệm với hơn 10 năm trong ngành thẩm mỹ.
+                </p>
+                <ul class="value-features">
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        Bác sĩ chuyên khoa
+                    </li>
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        Quy trình chuẩn y tế
+                    </li>
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        Giấy phép hành nghề
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Expert Team -->
+            <div class="value-card value-card-primary">
+                <div class="value-icon">
+                    <span class="material-icons">group</span>
+                </div>
+                <h3 class="value-title">Đội Ngũ Chuyên Gia</h3>
+                <p class="value-description">
+                    20+ chuyên gia được đào tạo bài bản tại Hàn Quốc, Thái Lan. Tay nghề vững vàng, tận tâm, luôn cập nhật xu hướng làm đẹp mới nhất.
+                </p>
+                <ul class="value-features">
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        Đào tạo quốc tế
+                    </li>
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        Tay nghề cao
+                    </li>
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        Tư vấn tận tâm
+                    </li>
+                </ul>
+                <!-- Featured Badge -->
+                <div class="card-badge">
+                    <span class="material-icons">star</span>
+                    Điểm Mạnh
+                </div>
+            </div>
+
+            <!-- Card 3: Advanced Technology -->
+            <div class="value-card">
+                <div class="value-icon">
+                    <span class="material-icons">biotech</span>
+                </div>
+                <h3 class="value-title">Công Nghệ Tiên Tiến</h3>
+                <p class="value-description">
+                    Máy móc hiện đại nhập khẩu chính hãng từ Mỹ, Hàn Quốc. Pico Laser, HIFU, Thermage đảm bảo hiệu quả tối ưu và an toàn tuyệt đối.
+                </p>
+                <ul class="value-features">
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        Công nghệ mới nhất
+                    </li>
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        Nhập khẩu chính hãng
+                    </li>
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        An toàn tuyệt đối
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ===================================
+   CORE VALUES STYLES
+   =================================== */
+
+.core-values {
+    padding: 80px 0;
+    background: linear-gradient(180deg, 
+        var(--ivy-body-bg, #FFFAFB) 0%, 
+        rgba(10, 186, 181, 0.02) 100%
+    );
+}
+
+[data-theme="dark"] .core-values {
+    background: linear-gradient(180deg, 
+        var(--ivy-body-dark, #1a1d1d) 0%, 
+        rgba(16, 200, 194, 0.05) 100%
+    );
+}
+
+.core-values-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Section Header */
+.core-values-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+/* Value Cards Grid */
+.value-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+/* Value Card */
+.value-card {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.08);
+    border-radius: 20px;
+    padding: 40px 32px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .value-card {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.08);
+}
+
+.value-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ivy-primary, #0ABAB5) 0%, var(--ivy-gold, #BF9850) 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.value-card:hover::before {
+    transform: scaleX(1);
+}
+
+.value-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    border-color: var(--ivy-primary, #0ABAB5);
+}
+
+[data-theme="dark"] .value-card:hover {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Primary Card (Middle) */
+.value-card-primary {
+    background: linear-gradient(135deg, #0ABAB5 0%, #089d99 100%);
+    border-color: transparent;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(10, 186, 181, 0.25);
+}
+
+.value-card-primary:hover {
+    transform: scale(1.08) translateY(-12px);
+    box-shadow: 0 24px 60px rgba(10, 186, 181, 0.35);
+}
+
+.value-card-primary .value-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.value-card-primary .value-icon .material-icons {
+    color: white;
+}
+
+.value-card-primary .value-title,
+.value-card-primary .value-description {
+    color: white;
+}
+
+.value-card-primary .value-features li {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.value-card-primary .value-features .material-icons {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Value Icon */
+.value-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(10, 186, 181, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    transition: all 0.4s ease;
+}
+
+[data-theme="dark"] .value-icon {
+    background: rgba(16, 200, 194, 0.15);
+}
+
+.value-icon .material-icons {
+    font-size: 40px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.value-card:hover .value-icon {
+    transform: scale(1.15) rotate(10deg);
+}
+
+/* Value Title */
+.value-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    text-align: center;
+    margin: 0 0 16px 0;
+}
+
+[data-theme="dark"] .value-title {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+/* Value Description */
+.value-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(43, 44, 40, 0.75);
+    text-align: center;
+    margin: 0 0 24px 0;
+}
+
+[data-theme="dark"] .value-description {
+    color: rgba(232, 230, 227, 0.75);
+}
+
+/* Value Features */
+.value-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.value-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .value-features li {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+.value-features .material-icons {
+    font-size: 18px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+/* Card Badge */
+.card-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: white;
+    letter-spacing: 0.05em;
+}
+
+.card-badge .material-icons {
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .value-cards-grid {
+        gap: 24px;
+    }
+    
+    .value-card {
+        padding: 32px 24px;
+    }
+    
+    .value-card-primary {
+        transform: scale(1);
+    }
+    
+    .value-card-primary:hover {
+        transform: scale(1.02) translateY(-12px);
+    }
+}
+
+@media (max-width: 768px) {
+    .core-values {
+        padding: 48px 0;
+    }
+    
+    .core-values-header {
+        margin-bottom: 40px;
+    }
+    
+    .value-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .value-card {
+        padding: 32px 24px;
+    }
+    
+    .value-icon {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .value-icon .material-icons {
+        font-size: 36px;
+    }
+    
+    .value-title {
+        font-size: 22px;
+    }
+    
+    .value-description {
+        font-size: 14px;
+    }
+}
+</style>

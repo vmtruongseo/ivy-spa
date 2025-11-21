@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu System Demo - IVY SPA</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Import IVY design system styles (simplified for demo) */
+        :root {
+            --ivy-primary: #0ABAB5;
+            --ivy-text-primary: #2B2C28;
+            --ivy-text-secondary: #5F6368;
+            --ivy-text-muted: #9E9E9E;
+            --ivy-body-bg: #FFFAFB;
+            --ivy-font-ui: 'Montserrat', sans-serif;
+            --ivy-font-body: 'Futura', sans-serif;
+            --ivy-transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: var(--ivy-font-body);
+            background: var(--ivy-body-bg);
+            color: var(--ivy-text-primary);
+        }
+
+        /* Header Styles */
+        .header-regular {
+            background: white;
+            border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        /* Navigation Styles */
+        .nav-section {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-family: var(--ivy-font-ui);
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: var(--ivy-text-secondary);
+            padding: 1rem 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+            display: block;
+        }
+
+        .nav-link:hover {
+            color: var(--ivy-text-primary);
+        }
+
+        /* Megamenu Styles */
+        .megamenu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            max-height: 0;
+            overflow: hidden;
+            background: white;
+            border-top: 1px solid rgba(43, 44, 40, 0.1);
+            transition: max-height 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .nav-item:hover .megamenu {
+            max-height: 600px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .megamenu-inner {
+            padding: 3rem 0;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .megamenu-grid {
+            display: grid;
+            gap: 3rem;
+            padding: 0 2rem;
+        }
+
+        .megamenu-column-title {
+            font-family: var(--ivy-font-ui);
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ivy-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .megamenu-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            margin: 0 -1rem;
+            font-size: 0.9375rem;
+            color: var(--ivy-text-primary);
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .megamenu-link:hover {
+            color: var(--ivy-primary);
+            background: rgba(10, 186, 181, 0.05);
+            transform: translateX(8px);
+        }
+
+        .megamenu-link .material-icons {
+            font-size: 1.35rem;
+            opacity: 0.5;
+        }
+
+        .megamenu-link:hover .material-icons {
+            opacity: 0.8;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            border: 1px solid rgba(43, 44, 40, 0.2);
+            border-radius: 999px;
+            padding: 0.25rem;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-family: var(--ivy-font-ui);
+            font-weight: 500;
+            font-size: 0.875rem;
+            background: transparent;
+            color: var(--ivy-text-secondary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .lang-btn.active {
+            background: var(--ivy-primary);
+            color: #2B2C28;
+        }
+
+        /* Demo Controls */
+        .demo-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .demo-controls h3 {
+            font-family: var(--ivy-font-ui);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .demo-btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            background: var(--ivy-primary);
+            color: #2B2C28;
+            border: none;
+            border-radius: 0.5rem;
+            font-family: var(--ivy-font-ui);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(10, 186, 181, 0.1) 0%, rgba(255, 250, 251, 1) 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--ivy-text-primary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--ivy-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Menu -->
+    <header class="header-regular">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Logo Section -->
+            <div class="flex items-center justify-between py-4">
+                <img src="assets/images/logo/SVG/logo-ivy-beauty-spa.svg" alt="IVY SPA" class="h-12">
+                
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="vi">VI</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </div>
+
+            <!-- Navigation Section -->
+            <div class="nav-section">
+                <nav class="flex items-center" data-menu-container>
+                    <!-- Menu items will be rendered here by menu-renderer.js -->
+                    <div class="text-center py-4">
+                        <p class="text-gray-500">Loading menu...</p>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Menu System Demo</h1>
+        <p>Hệ thống menu data-driven với JSON structure. Hover vào menu items để xem megamenu.</p>
+    </section>
+
+    <!-- Demo Controls -->
+    <div class="demo-controls">
+        <h3>Demo Controls</h3>
+        <button class="demo-btn" onclick="switchLanguage('vi')">Tiếng Việt</button>
+        <button class="demo-btn" onclick="switchLanguage('en')">English</button>
+        <button class="demo-btn" onclick="showMenuData()">View Menu Data</button>
+        <button class="demo-btn" onclick="exportForNextJS()">Export for Next.js</button>
+    </div>
+
+    <!-- Menu Renderer -->
+    <script src="assets/js/menu-renderer.js"></script>
+    
+    <script>
+        // Initialize menu
+        let menuRenderer;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('🚀 Initializing Menu System Demo...');
+
+            // Create menu renderer instance
+            menuRenderer = new MenuRenderer({
+                language: 'vi',
+                baseUrl: '' // Auto-detect
+            });
+
+            // Load and render menu
+            await menuRenderer.init('[data-menu-container]');
+
+            console.log('✅ Menu loaded successfully!');
+
+            // Language switcher integration
+            const langButtons = document.querySelectorAll('.lang-btn');
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.dataset.lang;
+                    
+                    // Update active state
+                    langButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Switch menu language
+                    menuRenderer.setLanguage(lang);
+                    
+                    console.log(`🌐 Language switched to: ${lang}`);
+                });
+            });
+        });
+
+        // Demo Functions
+        function switchLanguage(lang) {
+            const btn = document.querySelector(`[data-lang="${lang}"]`);
+            if (btn) {
+                btn.click();
+            }
+        }
+
+        function showMenuData() {
+            if (menuRenderer) {
+                const data = menuRenderer.menuData;
+                console.log('📋 Menu Data:', data);
+                
+                // Show in alert (for demo)
+                const summary = `
+Menu Structure:
+- Total Menu Items: ${data.mainNav.length}
+- Version: ${data.meta.version}
+- Last Updated: ${data.meta.lastUpdated}
+
+Check console for full data.
+                `;
+                alert(summary);
+            }
+        }
+
+        function exportForNextJS() {
+            if (menuRenderer) {
+                const exported = menuRenderer.exportForNextJS();
+                console.log('📦 Next.js Export:', exported);
+                
+                // Copy to clipboard
+                const jsonString = JSON.stringify(exported, null, 2);
+                navigator.clipboard.writeText(jsonString).then(() => {
+                    alert('✅ Menu data exported to clipboard!\n\nYou can now paste it into your Next.js project.');
+                });
+            }
+        }
+
+        // Log instructions
+        console.log(`
+╔═══════════════════════════════════════════╗
+║   IVY SPA - Menu System Demo             ║
+╚═══════════════════════════════════════════╝
+
+📋 Available Functions:
+- switchLanguage('vi' | 'en')  : Change menu language
+- showMenuData()               : View menu structure
+- exportForNextJS()            : Export for Next.js
+
+💡 Try:
+1. Hover over menu items to see megamenus
+2. Click language buttons (VI/EN) to switch language
+3. Use demo controls in bottom-right corner
+
+📚 Documentation:
+- MENU-SYSTEM-GUIDE.md
+- NEXTJS-INTEGRATION-GUIDE.md
+        `);
+    </script>
+</body>
+</html>

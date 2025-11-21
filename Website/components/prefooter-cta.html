@@ -1,0 +1,448 @@
+﻿<!-- Prefooter CTA Component - Conversion Section -->
+<section class="prefooter-cta">
+    <div class="prefooter-container">
+        <!-- Headline -->
+        <div class="prefooter-header">
+            <h2 class="prefooter-title">
+                Trải Nghiệm Dịch Vụ Đẳng Cấp<br>
+                Tại IVY Beauty & Spa
+            </h2>
+            <p class="prefooter-subtitle">
+                Đặt lịch hôm nay để nhận tư vấn miễn phí từ chuyên gia và ưu đãi hấp dẫn
+            </p>
+        </div>
+        
+        <!-- Feature Cards -->
+        <div class="prefooter-features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <span class="material-icons">verified</span>
+                </div>
+                <h3 class="feature-title">Chuẩn Y Khoa</h3>
+                <p class="feature-description">
+                    Đội ngũ chuyên gia giàu kinh nghiệm, quy trình đạt chuẩn y tế quốc tế
+                </p>
+            </div>
+            
+            <div class="feature-card feature-card-primary">
+                <div class="feature-icon">
+                    <span class="material-icons">auto_awesome</span>
+                </div>
+                <h3 class="feature-title">Công Nghệ Tiên Tiến</h3>
+                <p class="feature-description">
+                    Máy móc hiện đại nhập khẩu từ Mỹ, Hàn Quốc, đảm bảo hiệu quả tối ưu
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <span class="material-icons">workspace_premium</span>
+                </div>
+                <h3 class="feature-title">Cam Kết Chất Lượng</h3>
+                <p class="feature-description">
+                    Bảo hành dịch vụ, hỗ trợ chăm sóc sau liệu trình trọn đời
+                </p>
+            </div>
+        </div>
+        
+        <!-- CTA Buttons -->
+        <div class="prefooter-actions">
+            <button type="button" class="cta-button cta-primary" data-booking-modal-open>
+                <span class="material-icons">event_available</span>
+                Đặt Lịch Ngay
+            </button>
+            <a href="tel:0901234567" class="cta-button cta-secondary">
+                <span class="material-icons">phone</span>
+                Gọi: 090 123 4567
+            </a>
+        </div>
+        
+        <!-- Trust Indicators -->
+        <div class="prefooter-trust">
+            <div class="trust-item">
+                <span class="material-icons">group</span>
+                <span class="trust-text">10,000+ Khách Hàng Tin Dùng</span>
+            </div>
+            <div class="trust-item">
+                <span class="material-icons">star</span>
+                <span class="trust-text">4.9/5 Đánh Giá Trên Google</span>
+            </div>
+            <div class="trust-item">
+                <span class="material-icons">assignment_turned_in</span>
+                <span class="trust-text">Chứng Nhận Y Tế Quốc Tế</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ===================================
+   PREFOOTER CTA STYLES
+   =================================== */
+
+.prefooter-cta {
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.05) 0%, 
+        rgba(191, 152, 80, 0.05) 100%
+    );
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background Pattern */
+.prefooter-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(10, 186, 181, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(191, 152, 80, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+[data-theme="dark"] .prefooter-cta {
+    background: linear-gradient(135deg, 
+        rgba(16, 200, 194, 0.1) 0%, 
+        rgba(212, 175, 106, 0.1) 100%
+    );
+}
+
+.prefooter-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.prefooter-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.prefooter-title {
+    font-family: 'Playfair', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    line-height: 1.2;
+    margin: 0 0 16px 0;
+}
+
+[data-theme="dark"] .prefooter-title {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+.prefooter-subtitle {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+[data-theme="dark"] .prefooter-subtitle {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Feature Cards */
+.prefooter-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.08);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] .feature-card {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    border-color: var(--ivy-primary, #0ABAB5);
+}
+
+[data-theme="dark"] .feature-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Primary Feature Card (Middle) */
+.feature-card-primary {
+    background: linear-gradient(135deg, #0ABAB5 0%, #089d99 100%);
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.2);
+}
+
+.feature-card-primary .feature-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.feature-card-primary .feature-icon .material-icons {
+    color: white;
+}
+
+.feature-card-primary .feature-title {
+    color: white;
+}
+
+.feature-card-primary .feature-description {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.feature-card-primary:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(10, 186, 181, 0.3);
+}
+
+/* Feature Icon */
+.feature-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(10, 186, 181, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .feature-icon {
+    background: rgba(16, 200, 194, 0.15);
+}
+
+.feature-icon .material-icons {
+    font-size: 36px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Feature Title */
+.feature-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 12px 0;
+}
+
+[data-theme="dark"] .feature-title {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+/* Feature Description */
+.feature-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.7);
+    margin: 0;
+}
+
+[data-theme="dark"] .feature-description {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* CTA Buttons */
+.prefooter-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-button .material-icons {
+    font-size: 20px;
+}
+
+/* Primary Button */
+.cta-primary {
+    background: linear-gradient(135deg, #BF9850 0%, #a67d3a 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(191, 152, 80, 0.3);
+}
+
+.cta-primary:hover {
+    background: linear-gradient(135deg, #d4af6a 0%, #BF9850 100%);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(191, 152, 80, 0.4);
+}
+
+.cta-primary:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Secondary Button */
+.cta-secondary {
+    background: white;
+    color: var(--ivy-primary, #0ABAB5);
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    box-shadow: none;
+}
+
+[data-theme="dark"] .cta-secondary {
+    background: transparent;
+    color: var(--ivy-primary-dark, #10c8c2);
+    border-color: var(--ivy-primary-dark, #10c8c2);
+}
+
+.cta-secondary:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.3);
+}
+
+[data-theme="dark"] .cta-secondary:hover {
+    background: var(--ivy-primary-dark, #10c8c2);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+/* Trust Indicators */
+.prefooter-trust {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(43, 44, 40, 0.1);
+}
+
+[data-theme="dark"] .prefooter-trust {
+    border-top-color: rgba(232, 230, 227, 0.1);
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trust-item .material-icons {
+    font-size: 32px;
+    color: var(--ivy-gold, #BF9850);
+}
+
+.trust-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+}
+
+[data-theme="dark"] .trust-text {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .prefooter-cta {
+        padding: 64px 0;
+    }
+    
+    .prefooter-features {
+        gap: 16px;
+    }
+    
+    .feature-card {
+        padding: 24px 16px;
+    }
+    
+    .feature-icon {
+        width: 64px;
+        height: 64px;
+    }
+    
+    .feature-icon .material-icons {
+        font-size: 32px;
+    }
+    
+    .feature-title {
+        font-size: 18px;
+    }
+    
+    .feature-description {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .prefooter-cta {
+        padding: 48px 0;
+    }
+    
+    .prefooter-header {
+        margin-bottom: 32px;
+    }
+    
+    .prefooter-features {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+    
+    .feature-card-primary {
+        order: -1; /* Show primary card first on mobile */
+    }
+    
+    .prefooter-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .cta-button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .prefooter-trust {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-button {
+        padding: 14px 24px;
+        font-size: 15px;
+    }
+}
+</style>

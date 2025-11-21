@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title - IVY Beauty & Spa</title>
+    <meta name="description" content="Page description for SEO">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400..900;1,400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Theme Variables -->
+    <link rel="stylesheet" href="/assets/css/ivy-theme-variables.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        /* Futura Font */
+        @font-face {
+            font-family: 'Futura';
+            src: url('/assets/fonts/futura/FuturaPTLight.otf') format('opentype');
+            font-weight: 300;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Futura';
+            src: url('/assets/fonts/futura/FuturaPTBook.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        body {
+            font-family: 'Futura', sans-serif;
+            background: var(--ivy-body-bg);
+            color: var(--ivy-text-primary);
+        }
+        
+        /* Page-specific styles here */
+    </style>
+</head>
+<body>
+    <!-- Sticky Center Header Component -->
+    <div data-component="global-header-center"></div>
+    
+    <!-- Page Content -->
+    <main>
+        <!-- Add your page content here -->
+        <section class="py-20">
+            <div class="container mx-auto px-4">
+                <h1 class="font-playfair text-4xl font-bold text-center mb-8">
+                    Page Title
+                </h1>
+                <p class="text-center text-lg">
+                    Page content goes here
+                </p>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer Component (if needed) -->
+    <div data-component="footer"></div>
+    
+    <!-- Quick Contact Dock Component (if needed) -->
+    <div data-component="quick-contact-dock"></div>
+    
+    <!-- Component Loader & Scripts -->
+    <script src="/assets/js/components-loader.js"></script>
+    <script src="/assets/js/global-header.js"></script>
+    <script src="/assets/js/global-search-panel.js"></script>
+    <script src="/assets/js/global-search.js"></script>
+    <script src="/assets/js/booking-modal.js"></script>
+    
+    <!-- Search Panel Component -->
+    <div data-component="global-search-panel"></div>
+    
+    <!-- Booking Modal Component -->
+    <div data-component="booking-modal"></div>
+    
+    <!-- Mobile Navigation Component -->
+    <div data-component="mobile-nav"></div>
+    
+    <!-- Page-specific Scripts -->
+    <script>
+        // Add page-specific JavaScript here
+    </script>
+</body>
+</html>

@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết hành trình làm đẹp | IVY Beauty & Spa</title>
+    <meta name="description" content="Khám phá hành trình làm đẹp hoàn chỉnh với các giai đoạn chi tiết, kết quả thực tế và đánh giá từ khách hàng.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Futura Font -->
+    <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css">
+    
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+    <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-14">
+    <link rel="stylesheet" href="assets/css/layout-fix.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spa-primary': '#0ABAB5',
+                        'spa-gold': '#BF9850',
+                        'spa-ink': '#2B2C28',
+                        'spa-body': '#FFFAFB',
+                        'spa-highlight': '#EBFBFA',
+                        'spa-accent': '#2B2C28'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'futura': ['Futura', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="">
+    <meta property="og:url" content="">
+</head>
+<body class="page-beauty-journey-detail">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Global Header -->
+    <div id="globalHeader"></div>
+
+    <!-- Global Search Panel -->
+    <div id="globalSearchPanel"></div>
+
+    <!-- Breadcrumb -->
+    <div id="breadcrumb"></div>
+
+    <!-- Journey Detail Hero -->
+    <section class="journey-detail-hero">
+        <div class="container-default">
+
+            <!-- Customer Profile Header -->
+            <div class="journey-hero-header">
+                <div class="customer-profile-large">
+                    <img id="customer-avatar" class="customer-avatar-large" src="" alt="">
+                    <div class="customer-info-large">
+                        <div class="customer-meta-tags">
+                            <span id="membership-tag" class="membership-tag"></span>
+                            <span id="status-tag" class="status-tag"></span>
+                            <span id="featured-badge" class="featured-badge-detail" style="display: none;">
+                                <span class="material-icons">stars</span>
+                                Nổi bật
+                            </span>
+                        </div>
+                        <h1 id="journey-title" class="journey-hero-title font-playfair"></h1>
+                        <p id="customer-name" class="customer-name-large"></p>
+                    </div>
+                </div>
+
+                <!-- Journey Stats Summary -->
+                <div class="journey-stats-summary">
+                    <div class="stat-item">
+                        <span class="material-icons stat-icon">schedule</span>
+                        <div class="stat-content">
+                            <span id="duration-months" class="stat-value">0</span>
+                            <span class="stat-label">Tháng</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="material-icons stat-icon">spa</span>
+                        <div class="stat-content">
+                            <span id="total-treatments" class="stat-value">0</span>
+                            <span class="stat-label">Liệu trình</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="material-icons stat-icon">rate_review</span>
+                        <div class="stat-content">
+                            <span id="total-reviews" class="stat-value">0</span>
+                            <span class="stat-label">Đánh giá</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="material-icons stat-icon">photo_library</span>
+                        <div class="stat-content">
+                            <span id="total-photos" class="stat-value">0</span>
+                            <span class="stat-label">Hình ảnh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Overview -->
+            <div class="journey-overview-section">
+                <div class="overview-content">
+                    <h2 class="section-subtitle font-playfair">Tổng quan hành trình</h2>
+                    <p id="journey-summary" class="journey-summary-text"></p>
+                    
+                    <div class="journey-dates-info">
+                        <span class="material-icons">event</span>
+                        <span id="journey-dates"></span>
+                    </div>
+                </div>
+
+                <!-- Expert Profile -->
+                <div class="expert-profile-card">
+                    <div class="expert-card-label">
+                        <span class="material-icons">verified</span>
+                        <span>Chuyên gia đồng hành</span>
+                    </div>
+                    <div class="expert-profile-content">
+                        <img id="expert-avatar" class="expert-avatar-large" src="" alt="">
+                        <div class="expert-info-large">
+                            <h3 id="expert-name" class="expert-name"></h3>
+                            <p id="expert-title" class="expert-title"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Results -->
+            <div id="key-results-container" class="key-results-showcase">
+                <!-- Dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Visual Slide Section -->
+    <section class="journey-visual-slide-section">
+        <div class="container-default">
+            <div class="visual-slide-header">
+                <h2 class="section-title--large font-playfair">Hành trình trực quan</h2>
+                <p class="section-description">Khám phá chi tiết hành trình qua 3 chế độ hiển thị: So sánh Before/After, Thư viện ảnh/video, và Chuỗi giải pháp</p>
+            </div>
+            <div id="journeyVisualSlide" class="journey-slide-wrapper">
+                <!-- Journey slide component loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="journey-timeline-section">
+        <div class="container-default">
+            <div class="timeline-section-header">
+                <span class="material-icons timeline-icon">timeline</span>
+                <h2 class="section-title--large font-playfair">Hành trình chi tiết từng giai đoạn</h2>
+                <p class="section-description">Theo dõi từng bước tiến triển và kết quả đạt được qua mỗi giai đoạn điều trị</p>
+            </div>
+
+            <!-- Timeline Progress Bar -->
+            <div class="timeline-progress-wrapper">
+                <div class="timeline-progress-bar">
+                    <div class="progress-line">
+                        <div class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-phases" id="progress-phases">
+                        <!-- Progress dots dynamically added -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Phases -->
+            <div class="journey-timeline-wrapper">
+                <div class="journey-timeline" id="journey-timeline">
+                    <!-- Phases dynamically loaded -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Journeys -->
+    <section class="related-journeys-section">
+        <div class="container-default">
+            <h2 class="section-title--large font-playfair">Hành trình tương tự</h2>
+            <div id="related-journeys-grid" class="journeys-grid">
+                <!-- Related journeys cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="journey-cta-section">
+        <div class="container-default">
+            <div class="cta-content-wrapper">
+                <h2 class="cta-title font-playfair">Bắt đầu hành trình làm đẹp của bạn</h2>
+                <p class="cta-description">Đặt lịch tư vấn miễn phí để nhận thiết kế hành trình cá nhân hóa</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary btn-large" onclick="openBookingModal()">
+                        <span class="material-icons btn-icon">event_available</span>
+                        Đặt lịch tư vấn
+                    </button>
+                    <a href="contact.html" class="btn-secondary btn-large">
+                        <span class="material-icons btn-icon">support_agent</span>
+                        Liên hệ tư vấn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <!-- Quick Contact Dock -->
+    <div id="quickContactDock"></div>
+
+    <!-- Go To Top Button -->
+    <div id="goToTop"></div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal"></div>
+    
+    <!-- Photo Lightbox -->
+    <div id="photo-lightbox" class="photo-lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" aria-label="Close">&times;</button>
+            <button class="lightbox-nav prev" aria-label="Previous">
+                <span class="material-icons">chevron_left</span>
+            </button>
+            <img id="lightbox-image" class="lightbox-image" src="" alt="">
+            <button class="lightbox-nav next" aria-label="Next">
+                <span class="material-icons">chevron_right</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Timeline Phase Template -->
+    <template id="timeline-phase-template">
+        <div class="timeline-phase-wrapper" data-phase-number="">
+            <!-- Vertical Progress Indicator -->
+            <div class="phase-vertical-progress">
+                <div class="vertical-dot"></div>
+                <div class="vertical-line"></div>
+            </div>
+
+            <!-- Phase Card -->
+            <div class="timeline-phase-card">
+                <!-- Phase Header (Clickable) -->
+                <div class="phase-card-header">
+                    <div class="phase-header-content">
+                        <div class="phase-icon">
+                            <span class="material-icons">spa</span>
+                        </div>
+                        <div class="phase-header-info">
+                            <span class="phase-number"></span>
+                            <h3 class="phase-title"></h3>
+                            <p class="phase-dates"></p>
+                            <div class="phase-meta-info" style="display: flex; gap: 12px; margin-top: 6px; font-size: 13px; color: rgba(43,44,40,0.65);">
+                                <span class="phase-service-info" style="display: flex; align-items: center; gap: 4px;">
+                                    <span class="material-icons" style="font-size: 16px;">spa</span>
+                                </span>
+                                <span class="phase-treatment-count" style="display: flex; align-items: center; gap: 4px;">
+                                    <span class="material-icons" style="font-size: 16px;">event_repeat</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="phase-expand-btn" aria-label="Expand phase">
+                        <span class="material-icons">expand_more</span>
+                    </button>
+                </div>
+
+                <!-- Phase Content (Expandable) -->
+                <div class="phase-card-content">
+                    <div class="phase-content-inner">
+                        <!-- Description -->
+                        <div class="phase-section">
+                            <p class="phase-description"></p>
+                        </div>
+
+                        <!-- Goals & Results -->
+                        <div class="phase-goals-results">
+                            <div class="goal-section">
+                                <h4 class="section-label">
+                                    <span class="material-icons">flag</span>
+                                    Mục tiêu
+                                </h4>
+                                <p class="goal-text"></p>
+                            </div>
+                            <div class="result-section">
+                                <h4 class="section-label">
+                                    <span class="material-icons">check_circle</span>
+                                    Kết quả đạt được
+                                </h4>
+                                <p class="result-text"></p>
+                            </div>
+                        </div>
+
+                        <!-- Photos -->
+                        <div class="phase-section">
+                            <h4 class="section-label">
+                                <span class="material-icons">photo_library</span>
+                                Hình ảnh thực tế
+                            </h4>
+                            <div class="phase-photos">
+                                <!-- Photos dynamically added -->
+                            </div>
+                        </div>
+
+                        <!-- Reviews -->
+                        <div class="phase-section">
+                            <h4 class="section-label">
+                                <span class="material-icons">rate_review</span>
+                                Đánh giá trong giai đoạn này
+                            </h4>
+                            <div class="phase-reviews">
+                                <!-- Review mini cards -->
+                            </div>
+                        </div>
+
+                        <!-- Testimonials -->
+                        <div class="phase-section">
+                            <h4 class="section-label">
+                                <span class="material-icons">auto_stories</span>
+                                Chia sẻ của khách hàng
+                            </h4>
+                            <div class="phase-testimonials">
+                                <!-- Testimonial mini cards -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Early Load Scripts -->
+    <script src="assets/js/i18n.js?v=2025-11-14"></script>
+
+    <!-- Component Loader Script -->
+    <script>
+        (function() {
+            'use strict';
+            
+            const components = [
+                // Global components
+                { id: 'globalHeader', path: 'components/global-header-center.html' },
+                { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+                { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+                
+                // Footer components
+                { id: 'footer', path: 'components/footer.html' },
+                { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+                { id: 'bookingModal', path: 'components/booking-modal.html' },
+                { id: 'goToTop', path: 'components/go-to-top.html' }
+            ];
+            
+            const scripts = [
+                'assets/js/dist/utils/lazy-load.js',
+                'assets/js/global-header.js?v=2025-11-14',
+                'assets/js/global-search.js?v=2025-11-14',
+                'assets/js/global-search-panel.js?v=2025-11-14',
+                'assets/js/keyboard-navigation.js?v=2025-11-14',
+                'assets/js/quick-contact-dock.js?v=2025-11-14',
+                'assets/js/booking-modal.js?v=2025-11-14'
+            ];
+            
+            async function loadComponent(component) {
+                try {
+                    const response = await fetch(component.path);
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const html = await response.text();
+                    const container = document.getElementById(component.id);
+                    if (container) {
+                        container.innerHTML = html;
+                        
+                        // Execute inline scripts
+                        const scripts = container.querySelectorAll('script');
+                        scripts.forEach(oldScript => {
+                            const newScript = document.createElement('script');
+                            newScript.textContent = oldScript.textContent;
+                            document.body.appendChild(newScript);
+                        });
+                    }
+                } catch (error) {
+                    console.error(`Error loading ${component.id}:`, error);
+                }
+            }
+            
+            async function loadScript(src) {
+                return new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.onload = resolve;
+                    script.onerror = () => {
+                        console.error(`Failed to load script: ${src}`);
+                        resolve(); // Continue even if script fails
+                    };
+                    document.body.appendChild(script);
+                });
+            }
+            
+            // Initialize breadcrumb with dynamic journey
+            async function initBreadcrumb() {
+                try {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const journeyId = urlParams.get('id');
+                    
+                    // Get journey name if available
+                    const journeyName = window.journeyData?.title || 
+                                        { vi: 'Hành Trình', en: 'Journey' };
+                    
+                    const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+                    const breadcrumb = new BreadcrumbRenderer({
+                        containerId: 'breadcrumb',
+                        items: [
+                            { label: 'nav.home', href: 'home.html', icon: 'home' },
+                            { label: { vi: 'Hành Trình Làm Đẹp', en: 'Beauty Journeys' }, href: 'beauty-journeys.html' },
+                            { label: journeyName }
+                        ]
+                    });
+                    breadcrumb.render();
+                    
+                    // Re-render when i18n ready or language changes
+                    window.addEventListener('i18nReady', () => breadcrumb.render());
+                    window.addEventListener('languagechange', () => breadcrumb.render());
+                } catch (error) {
+                    console.error('Error initializing breadcrumb:', error);
+                }
+            }
+            
+            async function initPage() {
+                console.log('[Beauty Journey Detail] Loading components...');
+                
+                // Load all components in parallel
+                await Promise.all(components.map(loadComponent));
+                
+                console.log('[Beauty Journey Detail] Loading scripts...');
+                
+                // Load scripts sequentially
+                for (const src of scripts) {
+                    await loadScript(src);
+                }
+                
+                // Initialize breadcrumb with dynamic journey
+                await initBreadcrumb();
+                
+                // Wait for header to initialize
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                // Re-initialize header
+                if (typeof window.reinitGlobalHeader === 'function') {
+                    window.reinitGlobalHeader();
+                }
+                
+                // Initialize keyboard navigation
+                if (typeof window.KeyboardNavigation === 'function') {
+                    new window.KeyboardNavigation().init();
+                }
+                
+                console.log('[Beauty Journey Detail] Page initialization complete');
+                
+                // Hide loading screen
+                setTimeout(() => {
+                    const loader = document.getElementById('loadingScreen');
+                    if (loader) {
+                        loader.classList.add('hidden');
+                        setTimeout(() => loader.remove(), 500);
+                    }
+                }, 300);
+            }
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPage);
+            } else {
+                initPage();
+            }
+        })();
+    </script>
+    
+    <style>
+        /* ============================================
+           LOADING SCREEN - Now in components/loading-screen.html
+           ============================================ */
+        
+        /* ============================================
+           DARK MODE - GLOBAL
+           ============================================ */
+           JOURNEY DETAIL PAGE STYLES
+           ============================================ */
+
+        /* Utility Classes */
+        .font-playfair {
+            font-family: 'Playfair', serif !important;
+        }
+
+        /* Container */
+        .container-default {
+            max-width:1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Breadcrumb styles now in breadcrumb-renderer.js */
+
+        /* Hero Section */
+        .journey-detail-hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, 
+                rgba(10, 186, 181, 0.03) 0%, 
+                rgba(255, 250, 251, 1) 100%);
+        }
+
+        .journey-hero-header {
+            margin-bottom: 48px;
+        }
+
+        .customer-profile-large {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .customer-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .customer-info-large {
+            flex: 1;
+        }
+
+        .customer-meta-tags {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .membership-tag,
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .membership-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .membership-tag.premium {
+            background: linear-gradient(135deg, #BF9850 0%, #D4AF37 100%);
+            color: white;
+        }
+
+        .membership-tag.vip {
+            background: linear-gradient(135deg, #2B2C28 0%, #4A4B47 100%);
+            color: white;
+        }
+
+        .membership-tag.standard {
+            background: rgba(10, 186, 181, 0.1);
+            color: var(--ivy-primary, #0ABAB5);
+            border: 1.5px solid var(--ivy-primary);
+        }
+
+        .status-tag {
+            background: rgba(10, 186, 181, 0.12);
+            color: var(--ivy-primary);
+            border: 1.5px solid var(--ivy-primary);
+        }
+
+        .featured-badge-detail {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, var(--ivy-gold, #BF9850) 0%, #D4AF37 100%);
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(191, 152, 80, 0.3);
+        }
+
+        .featured-badge-detail .material-icons {
+            font-size: 18px;
+        }
+
+        .journey-hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--ivy-ink);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .customer-name-large {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            color: rgba(43, 44, 40, 0.7);
+        }
+
+        /* Journey Stats Summary */
+        .journey-stats-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            padding: 32px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            font-size: 36px;
+            color: var(--ivy-primary);
+        }
+
+        .stat-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-family: 'Playfair', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--ivy-ink);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            color: rgba(43, 44, 40, 0.6);
+            margin-top: 4px;
+        }
+
+        /* Journey Overview */
+        .journey-overview-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .section-subtitle {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--ivy-ink);
+            margin-bottom: 20px;
+        }
+
+        .journey-summary-text {
+            font-family: 'Futura', sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.8;
+            color: rgba(43, 44, 40, 0.85);
+            margin-bottom: 24px;
+        }
+
+        .journey-dates-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: rgba(10, 186, 181, 0.06);
+            border-left: 4px solid var(--ivy-primary);
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            color: var(--ivy-ink);
+        }
+
+        .journey-dates-info .material-icons {
+            color: var(--ivy-primary);
+            font-size: 24px;
+        }
+
+        /* Expert Profile Card */
+        .expert-profile-card {
+            padding: 32px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            height: fit-content;
+        }
+
+        .expert-card-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ivy-primary);
+            margin-bottom: 20px;
+        }
+
+        .expert-profile-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .expert-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(10, 186, 181, 0.2);
+        }
+
+        .expert-name {
+            font-family: 'Playfair', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--ivy-ink);
+            margin-bottom: 6px;
+        }
+
+        .expert-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: rgba(43, 44, 40, 0.7);
+        }
+
+        /* Key Results Showcase */
+        .key-results-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Key Results Showcase */
+        .key-results-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .result-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(10, 186, 181, 0.08);
+            border: 2px solid rgba(10, 186, 181, 0.2);
+            border-radius: 24px;
+            font-family: 'Futura', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--ivy-ink);
+        }
+
+        .result-badge .material-icons {
+            font-size: 18px;
+            color: var(--ivy-primary);
+        }
+
+        /* Timeline Section */
+        .journey-timeline-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .timeline-section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .timeline-icon {
+            font-size: 48px;
+            color: var(--ivy-primary);
+            margin-bottom: 16px;
+        }
+
+        /* Section title and description now in ivy-utilities.css (.section-title--large) */
+
+        /* Related Journeys */
+        .related-journeys-section {
+            padding: 80px 0;
+            background: rgba(10, 186, 181, 0.02);
+        }
+
+        .related-journeys-section .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .journeys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        /* CTA Section */
+        .journey-cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, 
+                rgba(10, 186, 181, 0.95) 0%, 
+                rgba(8, 150, 145, 1) 100%);
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-description {
+            font-family: 'Futura', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--ivy-primary, #0ABAB5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-icon {
+            font-size: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .journey-hero-title {
+                font-size: 32px;
+            }
+
+            .customer-profile-large {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .journey-stats-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .journey-overview-section {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* ============================================
+           TIMELINE STYLES (Imported from Modal)
+           ============================================ */
+
+        /* Timeline Progress Bar */
+        .timeline-progress-wrapper {
+            max-width: 800px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+
+        .timeline-progress-bar {
+            position: relative;
+        }
+
+        .progress-line {
+            height: 4px;
+            background: rgba(43, 44, 40, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--ivy-primary, #0ABAB5) 0%, rgba(191, 152, 80, 0.8) 100%);
+            border-radius: 4px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-phases {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            position: relative;
+        }
+
+        .progress-phase-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid rgba(43, 44, 40, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-phase-dot.completed {
+            background: var(--ivy-primary, #0ABAB5);
+            border-color: var(--ivy-primary, #0ABAB5);
+        }
+
+        .progress-phase-dot.active {
+            background: #BF9850;
+            border-color: #BF9850;
+            animation: pulse 2s infinite;
+        }
+
+        .progress-phase-dot .phase-number {
+            position: absolute;
+            bottom: -24px;
+            font-size: 11px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            color: rgba(43, 44, 40, 0.7);
+            white-space: nowrap;
+        }
+
+        /* Timeline Wrapper */
+        .journey-timeline-wrapper {
+            position: relative;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .journey-timeline {
+            position: relative;
+            min-height: 500px;
+        }
+
+        /* Timeline Phase Wrapper */
+        .timeline-phase-wrapper {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin-bottom: 32px;
+            padding-left: 60px;
+            /* Smooth position transition synchronized with content expansion */
+            transition: top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: top;
+        }
+
+        .timeline-phase-wrapper:nth-child(1) { top: 100px; z-index: 10; }
+        .timeline-phase-wrapper:nth-child(2) { top: 240px; z-index: 11; }
+        .timeline-phase-wrapper:nth-child(3) { top: 380px; z-index: 12; }
+        .timeline-phase-wrapper:nth-child(4) { top: 520px; z-index: 13; }
+        .timeline-phase-wrapper:nth-child(5) { top: 660px; z-index: 14; }
+        .timeline-phase-wrapper:nth-child(6) { top: 800px; z-index: 15; }
+        .timeline-phase-wrapper:nth-child(n+7) { position: relative; top: auto; z-index: 16; }
+
+        /* Vertical Progress */
+        .phase-vertical-progress {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .vertical-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid rgba(43, 44, 40, 0.2);
+            flex-shrink: 0;
+            transition: all 0.3s;
+            margin-top: 28px;
+        }
+
+        .vertical-dot.expanded {
+            background: var(--ivy-primary, #0ABAB5);
+            border-color: var(--ivy-primary, #0ABAB5);
+            transform: scale(1.3);
+        }
+
+        .vertical-line {
+            flex: 1;
+            width: 2px;
+            background: linear-gradient(to bottom, rgba(43, 44, 40, 0.2), rgba(43, 44, 40, 0.05));
+            margin-top: 8px;
+            min-height: 60px;
+        }
+
+        /* Phase Card */
+        .timeline-phase-card {
+            position: relative;
+            /* Enable GPU acceleration for smoother animations */
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+
+        .phase-card-header {
+            background: white;
+            backdrop-filter: blur(12px) saturate(180%);
+            border: 2px solid rgba(43, 44, 40, 0.08);
+            border-radius: 20px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phase-card-header:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 48px rgba(10, 186, 181, 0.15);
+        }
+
+        .phase-header-content {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .phase-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(10, 186, 181, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phase-icon .material-icons {
+            font-size: 28px;
+            color: var(--ivy-primary, #0ABAB5);
+        }
+
+        .phase-header-info {
+            flex: 1;
+        }
+
+        .phase-number {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ivy-primary, #0ABAB5);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .phase-title {
+            font-family: 'Playfair', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ivy-ink, #2B2C28);
+            margin: 0 0 6px;
+        }
+
+        .phase-dates {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: rgba(43, 44, 40, 0.6);
+        }
+
+        .phase-expand-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid rgba(43, 44, 40, 0.1);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .phase-expand-btn:hover {
+            background: rgba(10, 186, 181, 0.1);
+            border-color: var(--ivy-primary, #0ABAB5);
+        }
+
+        .phase-expand-btn .material-icons {
+            font-size: 24px;
+            color: var(--ivy-primary, #0ABAB5);
+            transition: transform 0.3s;
+        }
+
+        .timeline-phase-wrapper.expanded .phase-expand-btn .material-icons {
+            transform: rotate(180deg);
+        }
+
+        /* Phase Content */
+        .phase-card-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(43, 44, 40, 0.08);
+            border-top: none;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            margin-top: -2px;
+            /* Synchronized transitions: padding instant, max-height expands smoothly */
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+                        padding 0.01s ease 0ms,
+                        opacity 0.3s ease 0.1s;
+            opacity: 0;
+        }
+
+        .timeline-phase-wrapper.expanded .phase-card-content {
+            padding: 24px;
+            max-height: 5000px; /* Large enough for any content */
+            opacity: 1;
+        }
+
+        .journey-timeline {
+            position: relative;
+            min-height: 500px;
+            /* Smooth height expansion synchronized with phase movement */
+            transition: min-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: min-height;
+        }
+
+        .phase-section {
+            margin-bottom: 24px;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ivy-ink, #2B2C28);
+            margin-bottom: 12px;
+        }
+
+        .section-label .material-icons {
+            font-size: 18px;
+            color: var(--ivy-primary, #0ABAB5);
+        }
+
+        .phase-description,
+        .goal-text,
+        .result-text {
+            font-family: 'Futura', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: rgba(43, 44, 40, 0.85);
+        }
+
+        .phase-goals-results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .goal-section,
+        .result-section {
+            padding: 16px;
+            background: rgba(10, 186, 181, 0.04);
+            border-radius: 12px;
+        }
+
+        .phase-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .phase-photo {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .phase-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        /* Reviews & Testimonials */
+        .phase-reviews,
+        .phase-testimonials {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .phase-reviews:empty::after,
+        .phase-testimonials:empty::after {
+            content: attr(data-empty-message);
+            display: block;
+            padding: 20px;
+            text-align: center;
+            color: rgba(43, 44, 40, 0.4);
+            font-family: 'Futura', sans-serif;
+            font-size: 14px;
+            font-style: italic;
+            background: rgba(43, 44, 40, 0.02);
+            border-radius: 8px;
+            border: 1px dashed rgba(43, 44, 40, 0.1);
+        }
+        
+        .review-mini-card,
+        .testimonial-mini-card {
+            padding: 16px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid rgba(43, 44, 40, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .review-mini-card:hover,
+        .testimonial-mini-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .review-info h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ivy-ink);
+            margin: 0 0 4px;
+        }
+        
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .review-rating .material-icons {
+            font-size: 16px;
+            color: #FFB800;
+        }
+        
+        .review-content {
+            font-family: 'Futura', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(43, 44, 40, 0.8);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .testimonial-quote {
+            font-family: 'Playfair', serif;
+            font-size: 15px;
+            font-style: italic;
+            line-height: 1.7;
+            color: rgba(43, 44, 40, 0.85);
+            margin-bottom: 12px;
+            padding-left: 16px;
+            border-left: 3px solid var(--ivy-primary);
+        }
+        
+        /* Lightbox for photo zoom */
+        .photo-lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .photo-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            position: relative;
+        }
+        
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 36px;
+            cursor: pointer;
+            padding: 10px;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            transform: scale(1.2);
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 36px;
+            padding: 20px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .lightbox-nav.prev {
+            left: 20px;
+        }
+        
+        .lightbox-nav.next {
+            right: 20px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(191, 152, 80, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(191, 152, 80, 0); }
+        }
+
+        /* Journey Visual Slide Section */
+        .journey-visual-slide-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #E8F8F8 0%, #FFFAFB 100%);
+        }
+
+        .visual-slide-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 48px;
+        }
+
+        .visual-slide-header .section-title {
+            font-size: 38px;
+            margin-bottom: 16px;
+        }
+
+        .visual-slide-header .section-description {
+            font-family: 'Futura', sans-serif;
+            font-size: 16px;
+            color: rgba(43, 44, 40, 0.7);
+            line-height: 1.6;
+        }
+
+        .journey-slide-wrapper {
+            max-width: 100%; /* Full width by default */
+            margin: 0 auto;
+            padding: 0; /* No padding for full width */
+        }
+
+        /* Override component styles for detail page */
+        .journey-slide-wrapper .journey-slide-component {
+            border-radius: 0; /* No border radius for full width */
+            overflow: hidden;
+            box-shadow: 0 12px 48px rgba(10, 186, 181, 0.12);
+        }
+        
+        /* Component handles its own height - no need to override */
+    </style>
+
+    <script>
+        // Get journey ID from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const journeyId = urlParams.get('id');
+
+        if (!journeyId) {
+            window.location.href = 'beauty-journeys.html';
+        }
+
+        // Load journey data
+        async function loadJourneyDetail() {
+            try {
+                const response = await fetch('assets/data/beauty-journeys.json');
+                const data = await response.json();
+                
+                // Convert journeyId to number for comparison (JSON has numeric IDs)
+                const journey = data.journeys.find(j => j.journey_id == journeyId);
+
+                if (!journey) {
+                    console.error('Journey not found:', journeyId);
+                    window.location.href = 'beauty-journeys.html';
+                    return;
+                }
+
+                populateJourneyData(journey);
+                renderTimeline(journey.timeline, journey.status);
+                loadRelatedJourneys(journey.category_id, journeyId);
+
+                // Update meta tags for SEO
+                document.title = `${journey.title} - ${journey.customer.name} | IVY Beauty & Spa`;
+                document.querySelector('meta[name="description"]').setAttribute('content', journey.summary);
+                document.querySelector('meta[property="og:title"]').setAttribute('content', journey.title);
+                document.querySelector('meta[property="og:description"]').setAttribute('content', journey.summary);
+
+            } catch (error) {
+                console.error('Error loading journey:', error);
+            }
+        }
+
+        function populateJourneyData(journey) {
+            // Update breadcrumb (dynamic)
+            const lang = localStorage.getItem('language') || 'vi';
+            const breadcrumbNav = document.getElementById('breadcrumbNav');
+            const breadcrumbJourney = document.getElementById('breadcrumbJourney');
+            
+            if (breadcrumbNav && breadcrumbJourney) {
+                breadcrumbJourney.textContent = journey.title;
+                breadcrumbNav.style.display = 'block';
+            }
+
+            // Customer Profile
+            const customerAvatar = document.getElementById('customer-avatar');
+            customerAvatar.src = journey.customer.avatar;
+            customerAvatar.alt = journey.customer.name;
+            customerAvatar.onerror = () => {
+                customerAvatar.src = 'assets/images/placeholder-avatar.jpg';
+            };
+
+            document.getElementById('customer-name').textContent = journey.customer.name;
+            document.getElementById('journey-title').textContent = journey.title;
+
+            // Featured Badge
+            const featuredBadge = document.getElementById('featured-badge');
+            if (journey.featured) {
+                featuredBadge.style.display = 'inline-flex';
+            } else {
+                featuredBadge.style.display = 'none';
+            }
+
+            // Tags
+            const membershipTag = document.getElementById('membership-tag');
+            const tier = journey.customer.membership_tier || journey.customer.membership_level || 'Standard';
+            membershipTag.className = `membership-tag ${tier.toLowerCase()}`;
+            membershipTag.innerHTML = `<span class="material-icons" style="font-size: 16px;">workspace_premium</span>${tier}`;
+
+            const statusTag = document.getElementById('status-tag');
+            statusTag.textContent = journey.status;
+
+            // Stats
+            document.getElementById('duration-months').textContent = journey.duration_months;
+            document.getElementById('total-treatments').textContent = journey.total_treatments;
+            
+            const totalReviews = journey.timeline.reduce((sum, phase) => 
+                sum + (phase.review_ids ? phase.review_ids.length : 0), 0);
+            document.getElementById('total-reviews').textContent = totalReviews;
+
+            const totalPhotos = journey.timeline.reduce((sum, phase) => 
+                sum + (phase.photos ? phase.photos.length : 0), 0);
+            document.getElementById('total-photos').textContent = totalPhotos;
+
+            // Overview
+            document.getElementById('journey-summary').textContent = journey.summary;
+            
+            const startDate = formatDate(journey.start_date);
+            const endDate = formatDate(journey.end_date);
+            document.getElementById('journey-dates').textContent = `${startDate} - ${endDate}`;
+
+            // Expert
+            const expertAvatar = document.getElementById('expert-avatar');
+            expertAvatar.src = journey.expert.avatar;
+            expertAvatar.alt = journey.expert.name;
+            expertAvatar.onerror = () => {
+                expertAvatar.src = 'assets/images/placeholder-avatar.jpg';
+            };
+
+            document.getElementById('expert-name').textContent = journey.expert.name;
+            document.getElementById('expert-title').textContent = journey.expert.title;
+
+            // Key Results
+            const resultsContainer = document.getElementById('key-results-container');
+            if (journey.key_results && journey.key_results.length > 0) {
+                resultsContainer.innerHTML = journey.key_results.map(result => `
+                    <span class="result-badge">
+                        <span class="material-icons">check_circle</span>
+                        ${result}
+                    </span>
+                `).join('');
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+        }
+
+        async function loadRelatedJourneys(categoryId, currentJourneyId) {
+            try {
+                const response = await fetch('assets/data/beauty-journeys.json');
+                const data = await response.json();
+                
+                // Filter journeys with same category, exclude current
+                const related = data.journeys
+                    .filter(j => j.category_id === categoryId && j.journey_id !== currentJourneyId)
+                    .slice(0, 3); // Show max 3 related journeys
+
+                const container = document.getElementById('related-journeys-grid');
+                
+                if (related.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: rgba(43,44,40,0.6);">Chưa có hành trình tương tự</p>';
+                    return;
+                }
+
+                container.innerHTML = related.map(journey => `
+                    <div class="journey-card" style="background: white; border-radius: 20px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); cursor: pointer;" onclick="window.location.href='beauty-journey-detail.html?id=${journey.journey_id}'">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                            <img src="${journey.customer.avatar}" alt="${journey.customer.name}" 
+                                style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;"
+                                onerror="this.src='assets/images/placeholder-avatar.jpg'">
+                            <div>
+                                <h4 style="font-family: 'Playfair', serif; font-size: 18px; font-weight: 700; margin: 0 0 4px;">${journey.title}</h4>
+                                <p style="font-family: 'Montserrat', sans-serif; font-size: 13px; color: rgba(43,44,40,0.6); margin: 0;">${journey.customer.name}</p>
+                            </div>
+                        </div>
+                        <p style="font-family: 'Futura', sans-serif; font-size: 14px; line-height: 1.6; color: rgba(43,44,40,0.8); margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${journey.summary}</p>
+                        <div style="display: flex; gap: 16px; font-size: 13px; color: rgba(43,44,40,0.7);">
+                            <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">schedule</span> ${journey.duration_months} tháng</span>
+                            <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">spa</span> ${journey.total_treatments} liệu trình</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading related journeys:', error);
+            }
+        }
+
+        // Load journey slide component
+        async function loadJourneyVisualSlide(journey) {
+            try {
+                const response = await fetch('components/reviews/journey-slide.html');
+                const html = await response.text();
+                
+                const wrapper = document.getElementById('journeyVisualSlide');
+                if (!wrapper) {
+                    console.error('[Detail] Journey slide wrapper not found');
+                    return;
+                }
+
+                // Parse HTML
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = html;
+
+                // Extract and inject component styles into head
+                const styles = tempDiv.querySelectorAll('style');
+                styles.forEach(style => {
+                    // Check if style not already injected
+                    if (!document.querySelector('style[data-component="journey-slide"]')) {
+                        const newStyle = document.createElement('style');
+                        newStyle.setAttribute('data-component', 'journey-slide');
+                        newStyle.textContent = style.textContent;
+                        document.head.appendChild(newStyle);
+                        console.log('[Detail] Journey slide styles injected into head');
+                    }
+                });
+
+                // Extract and insert component HTML (without scripts)
+                const component = tempDiv.querySelector('.journey-slide-component');
+                if (component) {
+                    wrapper.innerHTML = component.outerHTML;
+                    console.log('[Detail] ✅ Component HTML inserted into wrapper');
+                    console.log('[Detail] Wrapper contains journey-slide-component:', !!wrapper.querySelector('.journey-slide-component'));
+                } else {
+                    console.error('[Detail] ❌ journey-slide-component not found in fetched HTML');
+                    return;
+                }
+
+                // Execute component scripts using eval (innerHTML doesn't auto-execute)
+                const scripts = tempDiv.querySelectorAll('script');
+                let scriptsExecuted = 0;
+                scripts.forEach(script => {
+                    if (script.src) {
+                        // External script
+                        const newScript = document.createElement('script');
+                        newScript.src = script.src;
+                        document.body.appendChild(newScript);
+                    } else if (script.textContent.trim()) {
+                        // Inline script - execute via eval
+                        try {
+                            (0, eval)(script.textContent);
+                            scriptsExecuted++;
+                        } catch (e) {
+                            console.error('[Detail] Error executing script:', e);
+                        }
+                    }
+                });
+
+                console.log('[Detail] Component loaded, scripts executed:', scriptsExecuted);
+
+                // Wait for scripts to execute
+                await new Promise(resolve => setTimeout(resolve, 300));
+
+                // Map journey data to slide format
+                const journeyData = mapJourneyDataForSlide(journey);
+                console.log('[Detail] Journey data mapped:', journeyData);
+
+                // Initialize slide
+                console.log('[Detail] Checking initJourneySlide availability:', typeof window.initJourneySlide);
+                console.log('[Detail] Wrapper element:', wrapper);
+                console.log('[Detail] Wrapper has component:', !!wrapper.querySelector('.journey-slide-component'));
+                
+                if (typeof window.initJourneySlide === 'function') {
+                    const result = window.initJourneySlide(wrapper, journeyData, { mode: 'standalone' });
+                    console.log('[Detail] ✅ Journey slide initialization result:', result);
+                } else {
+                    console.error('[Detail] ❌ initJourneySlide function not available after loading component');
+                }
+            } catch (error) {
+                console.error('[Detail] Error loading journey visual slide:', error);
+            }
+        }
+
+        // Map journey data to slide component format
+        function mapJourneyDataForSlide(journey) {
+            const firstPhase = journey.timeline?.[0] || {};
+            const lastPhase = journey.timeline?.[journey.timeline.length - 1] || {};
+            const mediaGallery = journey.media_gallery || {};
+
+            // Get images
+            const beforeImage = mediaGallery.before_photo || journey.cover_photos?.[0] || '';
+            const afterImage = mediaGallery.after_photo || journey.cover_photos?.[journey.cover_photos.length - 1] || beforeImage;
+
+            // Three-section data
+            const problemPhoto = mediaGallery.problem_section?.photo || beforeImage;
+            const solutionPhoto = mediaGallery.solution_section?.photo || journey.cover_photos?.[1] || beforeImage;
+            const resultsPhoto = mediaGallery.results_section?.photo || afterImage;
+
+            const problemDesc = mediaGallery.problem_section?.description || firstPhase.description || 'Tình trạng da ban đầu';
+            const solutionDesc = mediaGallery.solution_section?.description || firstPhase.goals || 'Liệu trình điều trị';
+            const resultsDesc = mediaGallery.results_section?.description || lastPhase.results_achieved || 'Kết quả đạt được';
+
+            // Gallery data
+            const galleryPhotos = mediaGallery.photos || journey.cover_photos?.map((url, idx) => ({
+                url,
+                type: 'photo',
+                caption: `Ảnh ${idx + 1}`,
+                phase: idx === 0 ? 'before' : (idx === journey.cover_photos.length - 1 ? 'after' : 'during')
+            })) || [];
+
+            const galleryVideos = mediaGallery.videos || [];
+
+            return {
+                id: `journey-${journey.journey_id}`,
+                customer: {
+                    name: journey.customer.name,
+                    age: 28,
+                    avatar: journey.customer.avatar,
+                    membership: journey.customer.membership_tier
+                },
+                title: journey.title,
+                serviceName: getCategoryName(journey.category_id),
+                serviceIcon: getCategoryIcon(journey.category_id),
+                images: {
+                    before: beforeImage,
+                    after: afterImage
+                },
+                threeSections: {
+                    problem: { photo: problemPhoto, description: problemDesc },
+                    solution: { photo: solutionPhoto, description: solutionDesc },
+                    results: { photo: resultsPhoto, description: resultsDesc }
+                },
+                gallery: {
+                    photos: galleryPhotos,
+                    videos: galleryVideos
+                },
+                stats: {
+                    rating: journey.stats?.average_rating?.toFixed(1) || '5.0',
+                    duration: `${journey.duration_months} tháng`,
+                    mediaCount: galleryPhotos.length + galleryVideos.length
+                },
+                challenge: firstPhase.description || 'Tình trạng da ban đầu',
+                solution: firstPhase.goals || 'Liệu trình điều trị chuyên sâu',
+                results: journey.key_results || [],
+                testimonial: journey.summary || 'Trải nghiệm tuyệt vời tại IVY!',
+                expert: {
+                    name: journey.expert.name,
+                    title: journey.expert.title,
+                    avatar: journey.expert.avatar
+                },
+                primaryServiceIds: journey.primary_service_ids || []
+            };
+        }
+
+        // Helper: Get category name
+        function getCategoryName(categoryId) {
+            const categories = {
+                'facial': 'Chăm sóc da mặt',
+                'body': 'Chăm sóc body', 
+                'waxing': 'Tẩy lông',
+                'massage': 'Massage thư giãn',
+                'medical-treatment': 'Điều trị y khoa',
+                'beauty': 'Làm đẹp tổng hợp',
+                'anti-aging': 'Chống lão hóa',
+                'whitening': 'Trắng da'
+            };
+            return categories[categoryId] || categoryId;
+        }
+
+        // Helper: Get category icon
+        function getCategoryIcon(categoryId) {
+            const icons = {
+                'facial': 'water_drop',
+                'body': 'self_improvement',
+                'waxing': 'soap',
+                'massage': 'spa',
+                'medical-treatment': 'medical_services',
+                'beauty': 'auto_fix_high',
+                'anti-aging': 'emoji_nature',
+                'whitening': 'brightness_7'
+            };
+            return icons[categoryId] || 'spa';
+        }
+
+        // Load and initialize
+        async function initDetailPage() {
+            await loadJourneyDetail();
+            
+            // Get journey data and load visual slide
+            try {
+                const response = await fetch('assets/data/beauty-journeys.json');
+                const data = await response.json();
+                const journey = data.journeys.find(j => j.journey_id == journeyId);
+                
+                if (journey) {
+                    await loadJourneyVisualSlide(journey);
+                }
+            } catch (error) {
+                console.error('Error initializing detail page:', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initDetailPage);
+    </script>
+
+    <!-- Import timeline rendering logic from modal -->
+    <script src="components/reviews/journey-timeline-renderer.js"></script>
+</body>
+</html>

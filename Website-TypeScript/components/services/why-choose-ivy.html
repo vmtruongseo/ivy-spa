@@ -1,0 +1,217 @@
+﻿<!-- Why Choose IVY Section -->
+<section class="why-choose section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title--large">
+                Tại Sao 20.000+ Khách Hàng Tin Tưởng IVY?
+            </h2>
+            <p class="section-subtitle">
+                Cam kết mang đến dịch vụ chất lượng cao với đội ngũ chuyên nghiệp và công nghệ hiện đại
+            </p>
+        </div>
+
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <div class="reason-icon">
+                    <span class="material-icons">verified_user</span>
+                </div>
+                <h3 class="reason-title">An Toàn Tuyệt Đối</h3>
+                <p class="reason-text">
+                    Chứng nhận ISO 9001:2015, đạt chuẩn an toàn y tế. Quy trình khử khuẩn nghiêm ngặt, 
+                    sản phẩm có nguồn gốc rõ ràng.
+                </p>
+            </div>
+
+            <div class="reason-card">
+                <div class="reason-icon">
+                    <span class="material-icons">psychology</span>
+                </div>
+                <h3 class="reason-title">Công Nghệ Hiện Đại</h3>
+                <p class="reason-text">
+                    Thiết bị nhập khẩu từ Hàn Quốc, Châu Âu: Laser Pico, RF, IPL, AI Skin Analysis. 
+                    Cập nhật công nghệ mới nhất.
+                </p>
+            </div>
+
+            <div class="reason-card">
+                <div class="reason-icon">
+                    <span class="material-icons">groups</span>
+                </div>
+                <h3 class="reason-title">Chuyên Gia Giàu Kinh Nghiệm</h3>
+                <p class="reason-text">
+                    Đội ngũ 35+ chuyên viên được đào tạo bài bản tại Hàn Quốc. 
+                    Chuyên gia hàng đầu với 10+ năm kinh nghiệm.
+                </p>
+            </div>
+
+            <div class="reason-card">
+                <div class="reason-icon">
+                    <span class="material-icons">thumb_up</span>
+                </div>
+                <h3 class="reason-title">Cam Kết Hiệu Quả</h3>
+                <p class="reason-text">
+                    Cam kết hoàn tiền 100% nếu không đạt kết quả. Bảo hành dịch vụ, 
+                    chăm sóc khách hàng tận tâm sau liệu trình.
+                </p>
+            </div>
+
+            <div class="reason-card">
+                <div class="reason-icon">
+                    <span class="material-icons">spa</span>
+                </div>
+                <h3 class="reason-title">Không Gian Đẳng Cấp</h3>
+                <p class="reason-text">
+                    3 cơ sở rộng 800m² thiết kế sang trọng. Phòng điều trị riêng tư, 
+                    trang thiết bị hiện đại, khu thư giãn thoải mái.
+                </p>
+            </div>
+
+            <div class="reason-card">
+                <div class="reason-icon">
+                    <span class="material-icons">local_offer</span>
+                </div>
+                <h3 class="reason-title">Giá Cả Hợp Lý</h3>
+                <p class="reason-text">
+                    Bảng giá minh bạch, không phát sinh chi phí. Nhiều ưu đãi hấp dẫn, 
+                    combo tiết kiệm, tích điểm đổi quà.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.why-choose {
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.03) 0%, 
+        var(--ivy-body, #FFFAFB) 100%);
+}
+
+[data-theme="dark"] .why-choose {
+    background: linear-gradient(135deg, 
+        rgba(16, 200, 194, 0.03) 0%, 
+        var(--ivy-body, #1a1d1d) 100%);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-family: 'Playfair', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 12px 0;
+}
+
+[data-theme="dark"] .section-title {
+    color: #e8e6e3;
+}
+
+.section-subtitle {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+[data-theme="dark"] .section-subtitle {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.reason-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .reason-card {
+    background: var(--ivy-surface, #262929);
+}
+
+.reason-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.reason-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.1) 0%, 
+        rgba(191, 152, 80, 0.1) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.reason-card:hover .reason-icon {
+    transform: scale(1.1);
+}
+
+.reason-icon .material-icons {
+    font-size: 40px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.reason-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 12px;
+}
+
+[data-theme="dark"] .reason-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.reason-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.7);
+}
+
+[data-theme="dark"] .reason-text {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+@media (max-width: 1024px) {
+    .reasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .why-choose {
+        padding: 60px 0;
+    }
+    
+    .why-choose .section-title {
+        font-size: 32px;
+    }
+    
+    .reasons-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+</style>

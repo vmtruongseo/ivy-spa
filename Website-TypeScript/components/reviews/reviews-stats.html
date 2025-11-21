@@ -1,0 +1,416 @@
+﻿<!-- Reviews Stats Overview Section -->
+<section class="reviews-stats">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <h2 class="section-title--large font-playfair">
+        Thống Kê <span class="title-highlight">Đánh Giá</span>
+      </h2>
+      <p class="section-description">
+        Phân tích chi tiết về mức độ hài lòng của khách hàng qua từng mức đánh giá
+      </p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <!-- 5 Stars -->
+      <div class="stat-row">
+        <div class="star-label">
+          <span>5</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 78%; background: linear-gradient(90deg, #FFB800 0%, #FFA000 100%);"></div>
+        </div>
+        <span class="stat-count">1,917 đánh giá</span>
+        <span class="stat-percent">78%</span>
+      </div>
+
+      <!-- 4 Stars -->
+      <div class="stat-row">
+        <div class="star-label">
+          <span>4</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 16%; background: linear-gradient(90deg, #4CAF50 0%, #388E3C 100%);"></div>
+        </div>
+        <span class="stat-count">393 đánh giá</span>
+        <span class="stat-percent">16%</span>
+      </div>
+
+      <!-- 3 Stars -->
+      <div class="stat-row">
+        <div class="star-label">
+          <span>3</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 4%; background: linear-gradient(90deg, #FF9800 0%, #F57C00 100%);"></div>
+        </div>
+        <span class="stat-count">98 đánh giá</span>
+        <span class="stat-percent">4%</span>
+      </div>
+
+      <!-- 2 Stars -->
+      <div class="stat-row">
+        <div class="star-label">
+          <span>2</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 1.5%; background: linear-gradient(90deg, #FF5722 0%, #E64A19 100%);"></div>
+        </div>
+        <span class="stat-count">37 đánh giá</span>
+        <span class="stat-percent">1.5%</span>
+      </div>
+
+      <!-- 1 Star -->
+      <div class="stat-row">
+        <div class="star-label">
+          <span>1</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0.5%; background: linear-gradient(90deg, #F44336 0%, #D32F2F 100%);"></div>
+        </div>
+        <span class="stat-count">13 đánh giá</span>
+        <span class="stat-percent">0.5%</span>
+      </div>
+    </div>
+
+    <!-- Additional Stats -->
+    <div class="additional-stats">
+      <div class="stat-card">
+        <span class="material-symbols-outlined">verified_user</span>
+        <div>
+          <strong>100%</strong>
+          <span>Đánh giá xác thực</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="material-symbols-outlined">photo_camera</span>
+        <div>
+          <strong>1,240+</strong>
+          <span>Ảnh thực tế</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="material-symbols-outlined">rate_review</span>
+        <div>
+          <strong>856</strong>
+          <span>Đánh giá có chi tiết</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="material-symbols-outlined">reply</span>
+        <div>
+          <strong>95%</strong>
+          <span>Phản hồi từ IVY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews-stats {
+    padding: 80px 0;
+    background: var(--background-color);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .reviews-stats .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Section Header */
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-title {
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .title-highlight {
+    color: var(--primary-color);
+  }
+
+  .section-description {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto 60px;
+    padding: 40px;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .star-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  .star-label .material-symbols-outlined {
+    font-size: 20px;
+    color: #FFB800;
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .progress-bar {
+    height: 12px;
+    background: var(--background-secondary);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .stat-count {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .stat-percent {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+    min-width: 45px;
+    text-align: right;
+  }
+
+  /* Additional Stats */
+  .additional-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: linear-gradient(135deg, 
+      color-mix(in srgb, var(--primary-color) 5%, var(--background-color)) 0%, 
+      var(--background-color) 100%
+    );
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.15);
+  }
+
+  .stat-card .material-symbols-outlined {
+    font-size: 40px;
+    color: var(--primary-color);
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .stat-card div {
+    flex: 1;
+  }
+
+  .stat-card strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card span {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .reviews-stats {
+    background: rgba(26, 29, 29, 0.3);
+  }
+
+  [data-theme="dark"] .stats-title {
+    color: var(--text-primary-dark);
+  }
+
+  [data-theme="dark"] .stats-grid {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .stat-card {
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .stat-value {
+    color: var(--text-primary-dark);
+  }
+
+  [data-theme="dark"] .stat-label {
+    color: rgba(232, 230, 227, 0.6);
+  }
+
+  [data-theme="dark"] .progress-container {
+    background: rgba(26, 29, 29, 0.6);
+  }
+
+  [data-theme="dark"] .progress-bar {
+    background: rgba(26, 29, 29, 0.8);
+  }
+
+  [data-theme="dark"] .rating-label {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .additional-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .reviews-stats {
+      padding: 60px 0;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 36px;
+    }
+
+    .stats-grid {
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .stat-row {
+      grid-template-columns: 70px 1fr;
+      gap: 12px;
+    }
+
+    .stat-count,
+    .stat-percent {
+      grid-column: 2;
+      justify-self: start;
+      font-size: 14px;
+    }
+
+    .stat-percent {
+      justify-self: end;
+    }
+
+    .additional-stats {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .stat-card {
+      padding: 20px;
+    }
+
+    .stat-card strong {
+      font-size: 24px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .section-title {
+      font-size: 32px;
+    }
+
+    .stats-grid {
+      padding: 20px;
+    }
+
+    .star-label {
+      font-size: 16px;
+    }
+
+    .star-label .material-symbols-outlined {
+      font-size: 18px;
+    }
+  }
+</style>
+
+<script>
+  // Animate progress bars on scroll
+  const observerOptions = {
+    threshold: 0.5,
+    rootMargin: '0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const progressBars = entry.target.querySelectorAll('.progress-fill');
+        progressBars.forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => {
+            bar.style.width = width;
+          }, 100);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const statsGrid = document.querySelector('.stats-grid');
+    if (statsGrid) {
+      observer.observe(statsGrid);
+    }
+  });
+</script>

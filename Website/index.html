@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IVY Beauty & Spa - Redirecting...</title>
+    <meta http-equiv="refresh" content="0; url=home.html">
+    <link rel="canonical" href="home.html">
+    
+    <!-- Auto Base URL Detection -->
+    <script src="assets/js/base-url-auto.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #FFFAFB;
+        }
+        .loading {
+            text-align: center;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #EBFBFA;
+            border-top-color: #0ABAB5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        h1 {
+            color: #2B2C28;
+            font-size: 18px;
+            font-weight: 500;
+            margin: 0;
+        }
+        p {
+            color: rgba(43, 44, 40, 0.6);
+            font-size: 14px;
+            margin: 10px 0 0;
+        }
+        a {
+            color: #0ABAB5;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading">
+        <div class="spinner"></div>
+        <h1>Đang chuyển hướng...</h1>
+        <p>Nếu không tự động chuyển, <a href="home.html">click vào đây</a></p>
+    </div>
+    
+    <script>
+        // JavaScript redirect as fallback
+        setTimeout(function() {
+            window.location.href = 'home.html';
+        }, 100);
+    </script>
+</body>
+</html>

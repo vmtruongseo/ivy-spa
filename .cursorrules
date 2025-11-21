@@ -1,0 +1,436 @@
+# IVY BEAUTY SPA - AI Agent Design Rules
+
+## 🎯 Project Overview
+IVY Beauty & Spa is a luxury medical aesthetics brand specializing in melasma and acne treatment. The design philosophy follows Tiffany & Co. and TR Spa principles: **Timeless Elegance over Trendy Flashiness**.
+
+---
+
+## 🎨 CRITICAL DESIGN RULES - NEVER VIOLATE
+
+### 1. COLOR USAGE - STRICT COMPLIANCE
+
+#### ✅ APPROVED Color Palette:
+```css
+--ivy-primary: #0ABAB5;      /* Tiffany Blue - ACCENT ONLY */
+--ivy-body-bg: #FFFAFB;       /* White background - DOMINANT */
+--ivy-ink: #2B2C28;           /* Main text */
+--ivy-gold: #BF9850;          /* Premium badges ONLY */
+--ivy-accent: #131515;        /* Dark accents */
+--ivy-highlight: #EBFBFA;     /* Light tint backgrounds */
+--ivy-subtle: #F5FEFD;        /* Subtle hover states */
+```
+
+#### 🚨 MANDATORY Color Distribution Rules:
+- **85% White Space** (`#FFFAFB`) - Background MUST be predominantly white
+- **10% Text** (`#2B2C28`) - Main content
+- **4% Tiffany Blue** (`#0ABAB5`) - Strategic accents ONLY
+- **1% Gold** (`#BF9850`) - Premium indicators ONLY
+
+#### ❌ FORBIDDEN Color Combinations:
+```css
+/* NEVER USE THESE - FAIL WCAG AA */
+.bad-contrast-1 { background: #0ABAB5; color: white; } /* Contrast 2.1:1 ❌ */
+.bad-contrast-2 { background: #BF9850; color: white; } /* Contrast 2.8:1 ❌ */
+.bad-contrast-3 { background: #0ABAB5; color: #BF9850; } /* Hard to read ❌ */
+```
+
+#### ✅ CORRECT Color Combinations:
+```css
+/* ALWAYS USE THESE - PASS WCAG AA */
+.good-contrast-1 { background: #0ABAB5; color: #2B2C28; } /* Contrast >7:1 ✅ */
+.good-contrast-2 { background: #BF9850; color: #2B2C28; } /* Contrast >5:1 ✅ */
+.good-contrast-3 { background: #FFFAFB; color: #2B2C28; } /* Contrast >15:1 ✅ */
+.good-contrast-4 { background: white; color: #0ABAB5; } /* Tiffany Blue text on white ✅ */
+```
+
+#### 🎯 Tiffany Blue Usage Rules:
+- ✅ Text color on white backgrounds
+- ✅ Icons and small accents
+- ✅ Border colors (with low opacity)
+- ✅ Hover states (light tints like #EBFBFA)
+- ❌ NEVER as background for white text
+- ❌ NEVER as large background blocks
+- ❌ NEVER mixed with gold in same element
+
+---
+
+### 2. TYPOGRAPHY - STRICT WEIGHT RULES
+
+#### Font Stack:
+```css
+--ivy-font-display: 'Playfair', serif;   /* Headings ONLY */
+--ivy-font-ui: 'Montserrat', sans-serif;          /* UI, Labels, Buttons, Bold Text */
+--ivy-font-body: 'Futura', sans-serif;            /* Body text, paragraphs */
+```
+
+#### 🚨 CRITICAL: Futura Font Weight Restriction
+**Futura becomes UNREADABLE at high weights (see attached image for evidence)**
+
+```css
+/* ✅ ALLOWED - Futura Weights */
+.futura-light { font-family: 'Futura'; font-weight: 300; }     /* ✅ Elegant, refined */
+.futura-book { font-family: 'Futura'; font-weight: 400; }      /* ✅ Body text (recommended) */
+.futura-regular { font-family: 'Futura'; font-weight: 500; }   /* ✅ UI elements (max) */
+
+/* ❌ FORBIDDEN - Futura Heavy Weights */
+.futura-semibold { font-family: 'Futura'; font-weight: 600; }  /* ❌ HARD TO READ */
+.futura-bold { font-family: 'Futura'; font-weight: 700; }      /* ❌ ILLEGIBLE */
+.futura-extrabold { font-family: 'Futura'; font-weight: 800; } /* ❌ UNUSABLE */
+```
+
+#### ✅ CORRECT Typography Hierarchy:
+```html
+<!-- Headings - Playfair -->
+<h1 class="font-playfair font-bold text-5xl">Hero Heading</h1>
+
+<!-- Page/Section Headings - Montserrat -->
+<h2 class="font-montserrat font-semibold text-3xl">Page Heading</h2>
+<h3 class="font-montserrat font-medium text-xl">Section Heading</h3>
+
+<!-- UI Elements - Montserrat -->
+<button class="font-montserrat font-semibold">Click Me</button>
+<label class="font-montserrat font-medium">Form Label</label>
+<nav class="font-montserrat font-medium">Navigation</nav>
+
+<!-- Body Text - Futura (Light to Regular ONLY) -->
+<p class="font-futura font-normal text-base">Body paragraph text here...</p>
+<span class="font-futura font-light text-sm">Subtle caption text</span>
+
+<!-- ❌ NEVER DO THIS -->
+<p class="font-futura font-bold">WRONG - Hard to read!</p>
+<span class="font-futura font-semibold">WRONG - Use Montserrat instead!</span>
+```
+
+#### 🔧 Font Weight Decision Tree:
+```
+Need bold/emphasis text?
+├─ Heading/Display text → Playfair Bold
+├─ Button/Label/Navigation → Montserrat Semibold/Bold
+├─ Body text emphasis → Montserrat Medium
+└─ Subtle body text → Futura Book/Light
+```
+
+#### 📏 Font Size Rules:
+```css
+/* Minimum Sizes */
+--min-body-text: 15px;        /* Body paragraphs */
+--min-ui-text: 13px;          /* Labels, buttons */
+--min-caption: 11px;          /* Small text */
+
+/* Line Heights */
+--heading-leading: 1.3;       /* Headings */
+--body-leading: 1.6;          /* Body text */
+--ui-leading: 1.4;            /* Buttons, labels */
+```
+
+---
+
+### 3. LAYOUT & WHITE SPACE RULES
+
+#### Space Distribution Formula:
+```
+Total Page Content:
+├─ 40% White Space (breathing room, margins, padding)
+├─ 35% Imagery (high-quality photos)
+├─ 15% Text (minimal, clear)
+└─ 10% Color/Accents (Tiffany Blue, Gold)
+```
+
+#### ✅ Spacing System:
+```css
+--ivy-space-xs: 8px;      /* Tight spacing */
+--ivy-space-sm: 12px;     /* Small spacing */
+--ivy-space-md: 16px;     /* Default spacing */
+--ivy-space-lg: 24px;     /* Section spacing */
+--ivy-space-xl: 32px;     /* Large gaps */
+--ivy-space-2xl: 40px;    /* Hero spacing */
+--ivy-space-3xl: 48px;    /* Between sections */
+```
+
+#### White Space Principles:
+- ✅ Aggressive white space - don't be afraid of empty areas
+- ✅ Padding > 2rem (32px) for hero sections
+- ✅ Section gaps > 3rem (48px)
+- ✅ Card padding ≥ 1.5rem (24px)
+- ❌ NEVER cram multiple elements together
+- ❌ NEVER reduce padding to "fit more content"
+
+---
+
+### 4. COMPONENT DESIGN RULES
+
+#### Buttons:
+```html
+<!-- ✅ PRIMARY CTA -->
+<button class="btn btn-primary">
+  <!-- Tiffany Blue bg + Dark text (NOT white) -->
+  background: #0ABAB5;
+  color: #2B2C28;
+  font: Montserrat Medium;
+  padding: 0.8rem 1.75rem;
+  border-radius: 9999px;
+</button>
+
+<!-- ✅ SECONDARY -->
+<button class="btn btn-secondary">
+  <!-- Transparent bg + Tiffany Blue border + Tiffany Blue text -->
+  background: transparent;
+  color: #0ABAB5;
+  border: 1px solid #0ABAB5;
+</button>
+
+<!-- ❌ NEVER USE -->
+<button style="background: red; color: white;">TOO AGGRESSIVE</button>
+<button style="background: #0ABAB5; color: white;">LOW CONTRAST</button>
+```
+
+#### Cards:
+```html
+<!-- ✅ CORRECT -->
+<div class="ivy-card">
+  background: white;
+  border: 1px solid rgba(43, 44, 40, 0.1);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+</div>
+
+<!-- ❌ WRONG -->
+<div class="bad-card">
+  background: linear-gradient(...); /* Too busy */
+  border: 3px solid #0ABAB5; /* Too heavy */
+  padding: 0.5rem; /* Too cramped */
+</div>
+```
+
+#### Navigation:
+```html
+<!-- ✅ MEGA MENU RULES -->
+<nav>
+  - Maximum 5-6 main items (Tiffany standard)
+  - Font: Montserrat Medium (500)
+  - Active state: Montserrat Semibold (600)
+  - Clear visual hierarchy
+  - Sticky header with backdrop blur
+  - Smooth transitions (0.3s ease)
+</nav>
+
+<!-- Current Structure (APPROVED): -->
+Trang Chủ | Về IVY | Dịch Vụ | Khuyến Mãi | Nội Dung | Liên Hệ
+```
+
+---
+
+### 5. ACCESSIBILITY REQUIREMENTS (WCAG AA)
+
+#### Contrast Ratios:
+```
+REQUIRED (WCAG AA):
+- Normal text (< 18px): ≥ 4.5:1
+- Large text (≥ 18px): ≥ 3:1
+- UI components: ≥ 3:1
+
+RECOMMENDED (WCAG AAA):
+- Normal text: ≥ 7:1
+- Large text: ≥ 4.5:1
+```
+
+#### Touch Targets:
+```css
+/* Minimum sizes for interactive elements */
+button, a, input { min-width: 44px; min-height: 44px; }
+```
+
+#### Focus States:
+```css
+/* Always visible focus indicators */
+*:focus-visible {
+  outline: 2px solid #0ABAB5;
+  outline-offset: 2px;
+}
+```
+
+---
+
+### 6. IMAGERY RULES
+
+#### Quality Standards:
+- ✅ High-resolution (2x retina minimum)
+- ✅ Professional photography (not stock)
+- ✅ Neutral, clean backgrounds
+- ✅ Consistent color grading (cool tones)
+- ❌ NEVER busy/cluttered backgrounds
+- ❌ NEVER low-quality images
+
+#### Usage:
+```
+Before/After Gallery:
+- Side-by-side layout
+- Same lighting conditions
+- Consistent framing
+- Subtle watermark (if needed)
+
+Service Images:
+- Full-width hero (when appropriate)
+- 16:9 aspect ratio preferred
+- Lazy loading required
+- WebP format with fallbacks
+```
+
+---
+
+### 7. ANIMATION & INTERACTION RULES
+
+#### Timing:
+```css
+--ivy-transition-fast: 0.2s ease;    /* Hover states */
+--ivy-transition-base: 0.3s ease;    /* Normal transitions */
+--ivy-transition-slow: 0.5s ease;    /* Large movements */
+--ivy-transition-smooth: 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Smooth curves */
+```
+
+#### Principles:
+- ✅ Subtle, refined transitions
+- ✅ Smooth easing functions
+- ✅ Purpose-driven animations
+- ❌ NEVER: Flashing, bouncing, excessive motion
+- ❌ NEVER: Auto-playing carousels without controls
+- ❌ NEVER: Animations > 1 second
+
+---
+
+### 8. CONTENT RULES
+
+#### Tone of Voice:
+```
+✅ DO:
+- Professional yet approachable
+- Confidence without arrogance
+- Science-backed claims
+- Bilingual (Vietnamese + English)
+- Clear, concise language
+
+❌ DON'T:
+- Overly salesy language
+- Medical jargon without explanation
+- Aggressive urgency tactics
+- Inconsistent brand voice
+```
+
+#### Text Length Guidelines:
+```
+Hero Heading: ≤ 10 words
+Card Title: ≤ 6 words
+Card Description: ≤ 20 words
+Paragraph: ≤ 3 sentences
+CTA Button: ≤ 3 words
+```
+
+---
+
+## 🚨 CODE REVIEW CHECKLIST
+
+Before committing any code, verify:
+
+### Colors:
+- [ ] No white text on Tiffany Blue (#0ABAB5) backgrounds
+- [ ] No white text on Gold (#BF9850) backgrounds
+- [ ] Background is predominantly white/off-white
+- [ ] Tiffany Blue used sparingly (< 15% of design)
+- [ ] All text meets WCAG AA contrast (≥4.5:1)
+
+### Typography:
+- [ ] Futura font-weight ≤ 500 (NEVER 600, 700, 800)
+- [ ] Bold text uses Montserrat, NOT Futura
+- [ ] Headings use Playfair
+- [ ] Navigation uses Montserrat Medium/Semibold
+- [ ] Font sizes meet minimum requirements
+
+### Layout:
+- [ ] Generous white space (40%+ of design)
+- [ ] Padding ≥ 24px on cards
+- [ ] Section gaps ≥ 48px
+- [ ] No cramped layouts
+- [ ] Clean, uncluttered composition
+
+### Components:
+- [ ] Buttons have proper contrast
+- [ ] Interactive elements ≥ 44px touch target
+- [ ] Focus states visible
+- [ ] Hover states smooth (≤ 0.3s)
+- [ ] No aggressive animations
+
+### Accessibility:
+- [ ] All images have alt text
+- [ ] Form labels properly associated
+- [ ] Keyboard navigation works
+- [ ] Screen reader tested
+- [ ] Color not sole information indicator
+
+---
+
+## 📚 REFERENCE FILES
+
+Key documentation to consult:
+1. `design-analysis.html` - Full design principles
+2. `NAVIGATION-CSS-ANALYSIS.md` - Navigation system details
+3. `HEADER-ENHANCEMENTS.md` - Recent UI improvements
+4. `assets/css/ivy-theme-variables.css` - CSS custom properties
+5. `assets/css/ivy-components.css` - Component styles
+
+---
+
+## 🎯 BRAND POSITIONING
+
+**Tagline:**
+- Vietnamese: "Chuẩn y khoa – Hiệu quả thật."
+- English: "Expert Care. Real Confidence."
+
+**Target Audience:**
+- Vietnamese-Canadian community
+- Age 25-55, professional women
+- Value science-backed treatments
+- Appreciate luxury + medical credibility
+
+**Key Differentiators:**
+1. Medical aesthetics expertise (not just spa)
+2. Specialization in melasma & acne
+3. Health Canada compliant
+4. Bilingual service (Vietnamese + English)
+
+---
+
+## 💡 WHEN IN DOUBT
+
+**Ask yourself:**
+1. Would Tiffany & Co. approve this design?
+2. Is there TOO MUCH color/content? (If yes, remove)
+3. Is the text readable at arm's length? (If no, fix contrast)
+4. Does it feel luxurious and calm? (If no, add white space)
+5. Is Futura being used for bold text? (If yes, change to Montserrat)
+
+**Golden Rule:**
+> "Less is more. Clean, sophisticated, and let the quality speak for itself."
+
+---
+
+## 🔄 VERSIONING
+
+- Design System Version: 2.1
+- Last Updated: October 30, 2025
+- Next Review: When adding new components or pages
+
+---
+
+## 📞 ESCALATION
+
+If unsure about design decisions:
+1. Check `design-analysis.html` first
+2. Review Tiffany & Co. website for inspiration
+3. Ensure WCAG AA compliance
+4. Prioritize readability over aesthetics
+5. When in doubt, use MORE white space
+
+---
+
+**Remember: This is a luxury medical aesthetics brand. Every design decision should reinforce trust, professionalism, and timeless elegance.**

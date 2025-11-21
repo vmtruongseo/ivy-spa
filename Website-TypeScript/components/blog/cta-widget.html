@@ -1,0 +1,140 @@
+<!-- CTA Widget -->
+<div class="cta-widget">
+  <div class="cta-icon">
+    <span class="material-symbols-outlined">calendar_month</span>
+  </div>
+  
+  <h3 class="cta-title font-playfair" data-i18n="blog.ctaTitle">Sẵn Sàng Làm Đẹp?</h3>
+  
+  <p class="cta-text font-futura" data-i18n="blog.ctaDescription">
+    Đặt lịch tư vấn miễn phí với chuyên gia IVY ngay hôm nay
+  </p>
+  
+  <button class="cta-button" onclick="if(window.openBookingModal) window.openBookingModal()" data-i18n="blog.ctaButton">
+    Đặt Lịch Ngay
+  </button>
+  
+  <div class="cta-contact">
+    <a href="tel:+16478881234" class="contact-link">
+      <span class="material-symbols-outlined">call</span>
+      <span>+1 (647) 888-1234</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .cta-widget {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--spa-accent, #088C88) 100%);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    color: white;
+    position: sticky;
+    top: 450px;
+  }
+
+  .cta-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .cta-icon .material-symbols-outlined {
+    font-size: 32px;
+    color: white;
+  }
+
+  .cta-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .cta-text {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .cta-button {
+    width: 100%;
+    padding: 14px 24px;
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-montserrat);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+  }
+
+  .cta-button:hover {
+    background: var(--spa-body);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .cta-contact {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-family: var(--font-montserrat);
+    font-size: 15px;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+  }
+
+  .contact-link:hover {
+    opacity: 0.8;
+  }
+
+  .contact-link .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .cta-widget {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 90%, black) 0%, color-mix(in srgb, var(--spa-accent, #088C88) 90%, black) 100%);
+    box-shadow: 0 4px 24px rgba(10, 186, 181, 0.3);
+  }
+
+  [data-theme="dark"] .cta-icon {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  [data-theme="dark"] .cta-button {
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  [data-theme="dark"] .cta-button:hover {
+    background: white;
+  }
+
+  [data-theme="dark"] .cta-contact {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+
+  @media (max-width: 1024px) {
+    .cta-widget {
+      position: static;
+      margin-top: 40px;
+    }
+  }
+</style>

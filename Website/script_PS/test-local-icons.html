@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Icons - Local Font Test</title>
+    
+    <link rel="stylesheet" href="assets/css/material-icons-local.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 48px;
+            background: linear-gradient(135deg, #FFFAFB 0%, #EBFBFA 100%);
+            color: #2B2C28;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #0ABAB5;
+            font-size: 42px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #2B2C28;
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.7;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .icon-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(43, 44, 40, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .icon-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(10, 186, 181, 0.15);
+        }
+        
+        .icon-card .material-icons {
+            font-size: 64px;
+            color: #0ABAB5;
+            margin-bottom: 16px;
+        }
+        
+        .icon-card .icon-name {
+            font-weight: 600;
+            color: #2B2C28;
+            font-size: 16px;
+        }
+        
+        .status-banner {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(43, 44, 40, 0.08);
+            margin-bottom: 40px;
+        }
+        
+        .status-banner h2 {
+            color: #2B2C28;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #FFFAFB;
+            border-radius: 8px;
+            margin: 8px 0;
+        }
+        
+        .status-icon {
+            font-size: 32px !important;
+        }
+        
+        .status-icon.success { color: #0ABAB5; }
+        .status-icon.error { color: #D32F2F; }
+        
+        code {
+            background: #2B2C28;
+            color: #0ABAB5;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .font-path {
+            background: #EBFBFA;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid #0ABAB5;
+            margin-top: 16px;
+        }
+        
+        .size-demo {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 24px;
+            background: white;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        
+        .size-demo .material-icons {
+            color: #0ABAB5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Material Icons - Local Font</h1>
+        <p class="subtitle">Testing self-hosted font from <code>assets/fonts/material-icons/material-icons.woff2</code></p>
+        
+        <div class="status-banner">
+            <h2>Font Status</h2>
+            <div class="status-item" id="font-status">
+                <span class="material-icons status-icon">hourglass_empty</span>
+                <span>Checking font...</span>
+            </div>
+            <div class="font-path">
+                <strong>Font Path:</strong> <code>../fonts/material-icons/material-icons.woff2</code><br>
+                <strong>Font Family:</strong> <code>Material Icons</code><br>
+                <strong>Format:</strong> <code>woff2</code>
+            </div>
+        </div>
+        
+        <h2 style="color: #2B2C28; margin-bottom: 24px;">Size Variants</h2>
+        <div class="size-demo">
+            <span class="material-icons" style="font-size: 18px;">home</span>
+            <span>18px</span>
+            <span class="material-icons" style="font-size: 24px;">home</span>
+            <span>24px</span>
+            <span class="material-icons" style="font-size: 36px;">home</span>
+            <span>36px</span>
+            <span class="material-icons" style="font-size: 48px;">home</span>
+            <span>48px</span>
+            <span class="material-icons" style="font-size: 64px;">home</span>
+            <span>64px</span>
+        </div>
+        
+        <h2 style="color: #2B2C28; margin: 40px 0 24px;">Common Icons</h2>
+        <div class="test-grid">
+            <div class="icon-card">
+                <span class="material-icons">home</span>
+                <div class="icon-name">home</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">chevron_right</span>
+                <div class="icon-name">chevron_right</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons" style="color: #BF9850;">star</span>
+                <div class="icon-name">star</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">check_circle</span>
+                <div class="icon-name">check_circle</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">search</span>
+                <div class="icon-name">search</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">menu</span>
+                <div class="icon-name">menu</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">close</span>
+                <div class="icon-name">close</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">favorite</span>
+                <div class="icon-name">favorite</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">person</span>
+                <div class="icon-name">person</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">location_on</span>
+                <div class="icon-name">location_on</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">phone</span>
+                <div class="icon-name">phone</div>
+            </div>
+            <div class="icon-card">
+                <span class="material-icons">email</span>
+                <div class="icon-name">email</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.fonts.ready.then(() => {
+            const statusDiv = document.getElementById('font-status');
+            const hasMaterialIcons = document.fonts.check('24px "Material Icons"');
+            
+            if (hasMaterialIcons) {
+                statusDiv.innerHTML = `
+                    <span class="material-icons status-icon success">check_circle</span>
+                    <div>
+                        <strong style="color: #0ABAB5;">✅ Font Loaded Successfully!</strong><br>
+                        <small style="color: #2B2C28; opacity: 0.7;">Local font file loaded from assets/fonts/material-icons/</small>
+                    </div>
+                `;
+                console.log('✅ Material Icons loaded from local file!');
+            } else {
+                statusDiv.innerHTML = `
+                    <span class="material-icons status-icon error">error</span>
+                    <div>
+                        <strong style="color: #D32F2F;">❌ Font Not Loaded</strong><br>
+                        <small style="color: #2B2C28; opacity: 0.7;">Check file path and browser console for errors</small>
+                    </div>
+                `;
+                console.error('❌ Material Icons failed to load');
+                console.error('Check: assets/fonts/material-icons/material-icons.woff2');
+            }
+        });
+        
+        // Log all font faces
+        document.fonts.forEach(font => {
+            console.log(`Font: ${font.family} - ${font.status}`);
+        });
+    </script>
+</body>
+</html>

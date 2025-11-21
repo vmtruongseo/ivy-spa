@@ -1,0 +1,517 @@
+/**
+ * IVY Beauty & Spa - Theme CSS Variables
+ * Design System: Tiffany & Co. Luxury Principles
+ * Version: 1.0.0
+ */
+
+/* ============================================
+   CSS Custom Properties (Variables)
+   ============================================ */
+
+:root {
+    /* Primary Colors */
+    --ivy-primary: #0ABAB5;           /* Tiffany Blue - ACCENTS ONLY */
+    --ivy-primary-dark: #099995;      /* Hover state */
+    --ivy-primary-light: #1fc7c2;     /* Light variant */
+    
+    /* Text Colors */
+    --ivy-ink: #2B2C28;               /* Main text color */
+    --ivy-text-secondary: rgba(43, 44, 40, 0.7);
+    --ivy-text-tertiary: rgba(43, 44, 40, 0.5);
+    
+    /* Background Colors */
+    --ivy-body: #FFFAFB;              /* Main background */
+    --ivy-surface: #FFFFFF;           /* Cards, panels */
+    --ivy-surface-hover: #F8F9FA;     /* Hover states */
+    
+    /* Accent Colors */
+    --ivy-gold: #BF9850;              /* Premium accents - 1% usage */
+    --ivy-gold-dark: #a88542;         /* Gold hover */
+    --ivy-gold-light: #d4af6a;        /* Gold light variant */
+    
+    /* Semantic Colors */
+    --ivy-success: #4CAF50;
+    --ivy-warning: #FF9800;
+    --ivy-error: #F44336;
+    --ivy-info: #2196F3;
+    
+    /* Border Colors */
+    --ivy-border: rgba(43, 44, 40, 0.1);
+    --ivy-border-strong: rgba(43, 44, 40, 0.2);
+    --ivy-border-light: rgba(43, 44, 40, 0.05);
+    
+    /* Shadow Colors */
+    --ivy-shadow-sm: 0 2px 8px rgba(43, 44, 40, 0.08);
+    --ivy-shadow-md: 0 4px 16px rgba(43, 44, 40, 0.12);
+    --ivy-shadow-lg: 0 12px 32px rgba(43, 44, 40, 0.16);
+    --ivy-shadow-xl: 0 24px 48px rgba(43, 44, 40, 0.2);
+    
+    /* Primary Shadow (Tiffany Blue) */
+    --ivy-shadow-primary: 0 8px 24px rgba(10, 186, 181, 0.2);
+    --ivy-shadow-gold: 0 8px 24px rgba(191, 152, 80, 0.2);
+    
+    /* Spacing Scale */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --spacing-3xl: 64px;
+    --spacing-4xl: 80px;
+    
+    /* Typography */
+    --font-playfair: 'Playfair', serif;
+    --font-montserrat: 'Montserrat', sans-serif;
+    --font-futura: 'Futura', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    /* Font Sizes */
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+    --text-2xl: 24px;
+    --text-3xl: 28px;
+    --text-4xl: 36px;
+    --text-5xl: 42px;
+    --text-6xl: 48px;
+    
+    /* Line Heights */
+    --leading-tight: 1.2;
+    --leading-snug: 1.4;
+    --leading-normal: 1.6;
+    --leading-relaxed: 1.8;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 300ms ease;
+    --transition-slow: 500ms ease;
+    
+    /* Z-Index Scale */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    --z-notification: 9999;
+}
+
+/* ============================================
+   Global Body Styles
+   ============================================ */
+
+body {
+    background-color: var(--ivy-body);
+    color: var(--ivy-ink);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   Dark Theme
+   ============================================ */
+
+[data-theme="dark"] {
+    /* Primary Colors (Brighter in dark mode) */
+    --ivy-primary: #10c8c2;
+    --ivy-primary-dark: #0db3ae;
+    --ivy-primary-light: #1fd9d3;
+    
+    /* Text Colors */
+    --ivy-ink: #e8e6e3;
+    --ivy-text-secondary: rgba(232, 230, 227, 0.7);
+    --ivy-text-tertiary: rgba(232, 230, 227, 0.5);
+    
+    /* Background Colors */
+    --ivy-body: #1a1d1d;
+    --ivy-surface: #262929;
+    --ivy-surface-hover: #2f3333;
+    
+    /* Accent Colors */
+    --ivy-gold: #d4af6a;
+    --ivy-gold-dark: #c29f58;
+    --ivy-gold-light: #e0c183;
+    
+    /* Border Colors */
+    --ivy-border: rgba(232, 230, 227, 0.1);
+    --ivy-border-strong: rgba(232, 230, 227, 0.2);
+    --ivy-border-light: rgba(232, 230, 227, 0.05);
+    
+    /* Shadow Colors */
+    --ivy-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --ivy-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --ivy-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --ivy-shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.6);
+    
+    --ivy-shadow-primary: 0 8px 24px rgba(16, 200, 194, 0.3);
+    --ivy-shadow-gold: 0 8px 24px rgba(212, 175, 106, 0.3);
+}
+
+/* ============================================
+   Global Utility Classes
+   ============================================ */
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--spacing-lg);
+    padding-right: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: var(--spacing-md);
+        padding-right: var(--spacing-md);
+    }
+}
+
+/* Text Utilities */
+.text-primary {
+    color: var(--ivy-primary);
+}
+a.text-spa-primary{text-transform: uppercase;}
+
+.text-ink {
+    color: var(--ivy-ink);
+}
+
+.text-secondary {
+    color: var(--ivy-text-secondary);
+}
+
+.text-gold {
+    color: var(--ivy-gold);
+}
+
+/* Background Utilities */
+.bg-body {
+    background-color: var(--ivy-body);
+}
+
+.bg-surface {
+    background-color: var(--ivy-surface);
+}
+
+.bg-primary {
+    background-color: var(--ivy-primary);
+}
+
+.bg-gold {
+    background-color: var(--ivy-gold);
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.05) 0%, 
+        rgba(191, 152, 80, 0.05) 100%);
+}
+
+[data-theme="dark"] .bg-gradient-primary {
+    background: linear-gradient(135deg, 
+        rgba(16, 200, 194, 0.05) 0%, 
+        rgba(212, 175, 106, 0.05) 100%);
+}
+
+.bg-gradient-gold {
+    background: linear-gradient(135deg, 
+        var(--ivy-gold) 0%, 
+        var(--ivy-gold-light) 100%);
+}
+
+.bg-gradient-tiffany {
+    background: linear-gradient(135deg, 
+        var(--ivy-primary) 0%, 
+        var(--ivy-primary-light) 100%);
+}
+
+/* Border Utilities */
+.border {
+    border: 1px solid var(--ivy-border);
+}
+
+.border-strong {
+    border: 1px solid var(--ivy-border-strong);
+}
+
+.border-primary {
+    border: 1px solid var(--ivy-primary);
+}
+
+/* Shadow Utilities */
+.shadow-sm {
+    box-shadow: var(--ivy-shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--ivy-shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--ivy-shadow-lg);
+}
+
+.shadow-xl {
+    box-shadow: var(--ivy-shadow-xl);
+}
+
+.shadow-primary {
+    box-shadow: var(--ivy-shadow-primary);
+}
+
+.shadow-gold {
+    box-shadow: var(--ivy-shadow-gold);
+}
+
+/* Spacing Utilities */
+.section-padding {
+    padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 48px 0;
+    }
+}
+
+.p-0 { padding: 0; }
+.p-1 { padding: var(--spacing-xs); }
+.p-2 { padding: var(--spacing-sm); }
+.p-3 { padding: var(--spacing-md); }
+.p-4 { padding: var(--spacing-lg); }
+.p-5 { padding: var(--spacing-xl); }
+.p-6 { padding: var(--spacing-2xl); }
+
+.m-0 { margin: 0; }
+.m-1 { margin: var(--spacing-xs); }
+.m-2 { margin: var(--spacing-sm); }
+.m-3 { margin: var(--spacing-md); }
+.m-4 { margin: var(--spacing-lg); }
+.m-5 { margin: var(--spacing-xl); }
+.m-6 { margin: var(--spacing-2xl); }
+
+/* Material Icons - Local Font */
+@font-face {
+    font-family: 'Material Icons';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/material-icons/material-icons.woff2') format('woff2');
+    font-display: block;
+}
+
+.material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'liga';
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Material Icons Size Variants */
+.material-icons.md-18 { font-size: 18px; }
+.material-icons.md-24 { font-size: 24px; }
+.material-icons.md-36 { font-size: 36px; }
+.material-icons.md-48 { font-size: 48px; }
+
+/* Material Icons Color Variants */
+.material-icons.md-primary { color: #0ABAB5; }
+.material-icons.md-gold { color: #BF9850; }
+.material-icons.md-ink { color: #2B2C28; }
+.material-icons.md-light { opacity: 0.6; }
+.material-icons.md-inactive { opacity: 0.3; }
+
+/* Display Utilities */
+.flex {
+    display: flex;
+}
+
+.inline-flex {
+    display: inline-flex;
+}
+
+.grid {
+    display: grid;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Flexbox Utilities */
+.items-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-1 { gap: var(--spacing-xs); }
+.gap-2 { gap: var(--spacing-sm); }
+.gap-3 { gap: var(--spacing-md); }
+.gap-4 { gap: var(--spacing-lg); }
+.gap-5 { gap: var(--spacing-xl); }
+
+/* Border Radius Utilities */
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-2xl { border-radius: var(--radius-2xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* Transition Utilities */
+.transition {
+    transition: all var(--transition-base);
+}
+
+.transition-fast {
+    transition: all var(--transition-fast);
+}
+
+.transition-slow {
+    transition: all var(--transition-slow);
+}
+
+/* ============================================
+   Accessibility Utilities
+   ============================================ */
+
+/* Focus Visible (Keyboard Navigation) */
+*:focus-visible {
+    outline: 2px solid var(--ivy-primary);
+    outline-offset: 2px;
+}
+
+/* Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    :root {
+        --ivy-border: rgba(43, 44, 40, 0.3);
+        --ivy-border-strong: rgba(43, 44, 40, 0.5);
+    }
+    
+    [data-theme="dark"] {
+        --ivy-border: rgba(232, 230, 227, 0.3);
+        --ivy-border-strong: rgba(232, 230, 227, 0.5);
+    }
+}
+
+/* Print Styles */
+@media print {
+    * {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   Custom Scrollbar Styling
+   ============================================ */
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  padding-top: 20px; /* Adjust as needed for top margin */
+  padding-bottom: 20px; /* Adjust as needed for bottom margin */
+
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ivy-surface, #f1f1f1);
+    border-radius: 4px;
+  /* Apply padding to the top and bottom of the track */
+  padding-top: 20px; /* Adjust as needed for top margin */
+  padding-bottom: 20px; /* Adjust as needed for bottom margin */
+
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(10, 186, 181, 0.3);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(10, 186, 181, 0.5);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: var(--ivy-surface, #262929);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: rgba(16, 200, 194, 0.3);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: rgba(16, 200, 194, 0.5);
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(10, 186, 181, 0.3) var(--ivy-surface, #f1f1f1);
+}
+
+[data-theme="dark"] * {
+    scrollbar-color: rgba(16, 200, 194, 0.3) var(--ivy-surface, #262929);
+}
+
+/* ============================================
+   Modal Scrollbar with Border Radius Margin
+   ============================================ */
+
+/* Apply to all modal containers with rounded corners */
+.modal-container::-webkit-scrollbar-track,
+.modal-dialog::-webkit-scrollbar-track,
+.quickview-modal .modal-container::-webkit-scrollbar-track {
+    margin: 20px 0; /* Top and bottom margin to respect border radius */
+}

@@ -1,0 +1,573 @@
+﻿<!-- Category Hero Section -->
+<section class="category-hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="material-icons">workspace_premium</span>
+                            <!-- Badge -->
+        <span class="inline-block text-[11px] sm:text-xs font-montserrat font-medium tracking-[0.15em] uppercase text-spa-teal-dark mb-3 sm:mb-4" data-i18n="servicesPage.hero.badge">
+          Dịch Vụ Nổi Bật
+        </span>
+                </div>
+                <h1 class="hero-title">Phun Xăm Thẩm Mỹ</h1>
+                <p class="hero-description">
+                    Nghệ thuật tạo nét đẹp tự nhiên, bền lâu với công nghệ phun xăm hiện đại từ Hàn Quốc. 
+                    Chuyên gia giàu kinh nghiệm, quy trình chuẩn y khoa, cam kết hiệu quả lên đến 3-5 năm.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Dịch vụ phun xăm</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Khách hàng hài lòng</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Tỷ lệ giữ màu</span>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="categoryHeroBookingBtn">
+                        <span class="material-icons">event_available</span>
+                        <span data-i18n="servicesPage.hero.bookNow">Đặt Lịch Ngay</span>
+                    </button>
+                    <button class="btn btn-secondary" id="scrollToServicesBtn">
+                        <span class="material-icons">arrow_downward</span>
+                        <span data-i18n="servicesPage.hero.viewServices">Xem Dịch Vụ</span>
+                    </button>
+                </div>
+                
+                <div class="hero-links">
+                    <a href="#beautyJourneysGrid" class="hero-link" onclick="scrollToSection('beautyJourneysGrid', event)">
+                        <span class="material-icons">auto_awesome</span>
+                        <span>Hành Trình Làm Đẹp</span>
+                    </a>
+                    <a href="#reviewsPreview" class="hero-link" onclick="scrollToSection('reviewsPreview', event)">
+                        <span class="material-icons">star</span>
+                        <span>Xem Đánh Giá</span>
+                    </a>
+                    <a href="#testimonials" class="hero-link" onclick="scrollToSection('testimonials', event)">
+                        <span class="material-icons">forum</span>
+                        <span>Câu Chuyện Khách Hàng</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=1200&h=600&q=80&fit=crop" alt="Phun Xăm Thẩm Mỹ IVY">
+                <div class="hero-image-badge">
+                    <span class="material-icons">verified</span>
+                    <div class="badge-text">
+                        <strong>100%</strong>
+                        <span data-i18n="servicesPage.hero.safetyBadge">An toàn</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.category-hero {
+    padding: 120px 0 80px;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+[data-theme="dark"] .category-hero {
+    background: var(--ivy-body, #1a1d1d);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 20px;
+    color: var(--ivy-primary, #0ABAB5);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-badge .material-icons {
+    font-size: 18px;
+}
+
+.hero-title {
+    font-family: 'Playfair', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+[data-theme="dark"] .hero-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.hero-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(43, 44, 40, 0.7);
+    margin-bottom: 32px;
+}
+
+[data-theme="dark"] .hero-description {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 24px 0;
+    margin-bottom: 32px;
+    border-top: 1px solid rgba(43, 44, 40, 0.1);
+    border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+}
+
+[data-theme="dark"] .hero-stats {
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-family: 'Playfair', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+[data-theme="dark"] .stat-label {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.hero-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(43, 44, 40, 0.7);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.hero-link:hover {
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.hero-link .material-icons {
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--ivy-ink, #2B2C28);
+    color: white;
+}
+
+[data-theme="dark"] .btn-primary {
+    background: var(--ivy-ink, #e8e6e3);
+    color: #1a1d1d;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--ivy-primary, #0ABAB5);
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+}
+
+.btn-secondary:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.btn .material-icons {
+    font-size: 20px;
+}
+
+.hero-image {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-image-badge {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .hero-image-badge {
+    background: rgba(232, 230, 227, 0.95);
+}
+
+.hero-image-badge .material-icons {
+    font-size: 32px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.badge-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.badge-text strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    line-height: 1.2;
+}
+
+.badge-text span {
+    font-family: 'Futura', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .hero-title {
+        font-size: 44px;
+    }
+}
+
+@media (max-width: 768px) {
+    .category-hero {
+        padding: 100px 0 60px;
+    }
+    
+    .hero-title {
+        font-size: 36px;
+    }
+    
+    .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .hero-image img {
+        height: 400px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Booking button handler
+    document.getElementById('categoryHeroBookingBtn')?.addEventListener('click', function() {
+        const modal = document.getElementById('bookingModal');
+        if (modal) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+    });
+    
+    // Scroll to services button handler
+    document.getElementById('scrollToServicesBtn')?.addEventListener('click', function() {
+        // Try to find the actual services section inside the component
+        const servicesSection = document.querySelector('.category-services-section') || 
+                                document.querySelector('#categoryServicesGrid') ||
+                                document.getElementById('serviceListing');
+        
+        if (servicesSection) {
+            const offset = 80; // Header height offset
+            const elementPosition = servicesSection.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - offset;
+            
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        } else {
+            console.warn('Service list section not found');
+        }
+    });
+    
+    // Load category data dynamically
+    function loadCategoryData() {
+        const container = document.querySelector('.category-hero');
+        if (!container) return;
+        
+        // Try multiple ways to get category ID
+        let categoryId = null;
+        
+        // 1. First try URL parameter ?id=
+        const urlParams = new URLSearchParams(window.location.search);
+        categoryId = urlParams.get('id');
+        
+        // 2. Fallback to data attributes
+        if (!categoryId) {
+            categoryId = 
+                container.closest('[data-category-id]')?.dataset.categoryId ||
+                document.querySelector('[data-category-id]')?.dataset.categoryId ||
+                container.dataset.categoryId;
+        }
+        
+        // 3. Fallback: detect from URL filename
+        if (!categoryId) {
+            const pathname = window.location.pathname;
+            const filename = pathname.split('/').pop().replace('.html', '');
+            
+            // Map filename to category ID
+            const filenameMap = {
+                'lashes': 'lashes',
+                'pmu': 'pmu',
+                'permanent-makeup': 'pmu',  // Alias for permanent-makeup.html
+                'massage': 'massage',
+                'facial': 'facial',
+                'medical-treatment': 'medical-treatment',
+                'advanced-treatment': 'advanced-treatment',
+                'anti-aging': 'anti-aging',
+                'head-spa': 'head-spa',
+                'body-treatment': 'body-treatment',
+                'waxing': 'waxing',
+                'packages': 'packages'
+            };
+            
+            categoryId = filenameMap[filename];
+        }
+        
+        if (!categoryId) {
+            console.warn('Category ID not found for category-hero');
+            return;
+        }
+        
+        fetch('../assets/data/services.json')
+            .then(res => res.json())
+            .then(data => {
+                const category = data.categories?.find(cat => cat.id === categoryId);
+                const services = data.services?.filter(s => s.categoryId === categoryId) || [];
+                
+                if (category) {
+                    const lang = localStorage.getItem('language') || 'vi';
+                    
+                    // Update badge icon
+                    const badgeIcon = container.querySelector('.hero-badge .material-icons');
+                    if (badgeIcon) badgeIcon.textContent = category.icon || 'workspace_premium';
+                    
+                    // Update title
+                    const title = container.querySelector('.hero-title');
+                    if (title) {
+                        const titleText = typeof category.name === 'object' 
+                            ? (category.name[lang] || category.name.vi || category.name.en)
+                            : category.name;
+                        title.textContent = titleText;
+                    }
+                    
+                    // Update description
+                    const description = container.querySelector('.hero-description');
+                    if (description && category.description) {
+                        const descText = typeof category.description === 'object'
+                            ? (category.description[lang] || category.description.vi || category.description.en)
+                            : category.description;
+                        description.textContent = descText;
+                    }
+                    
+                    // Update hero stats dynamically
+                    const statsContainer = container.querySelector('.hero-stats');
+                    if (statsContainer && services.length > 0) {
+                        // Calculate stats from services
+                        const serviceCount = services.length;
+                        
+                        // Calculate duration range
+                        const durations = services
+                            .map(s => typeof s.duration === 'number' ? s.duration : parseInt(s.duration))
+                            .filter(d => !isNaN(d));
+                        
+                        const durationText = durations.length > 0
+                            ? (Math.min(...durations) === Math.max(...durations)
+                                ? `${Math.min(...durations)} phút`
+                                : `${Math.min(...durations)}-${Math.max(...durations)} phút`)
+                            : 'Liên hệ';
+                        
+                        // Calculate price range
+                        const prices = services
+                            .map(s => typeof s.price === 'number' ? s.price : (s.price?.from || s.price?.to))
+                            .filter(p => p && !isNaN(p));
+                        
+                        const priceText = prices.length > 0
+                            ? `$${Math.min(...prices)} - $${Math.max(...prices)}`
+                            : 'Liên hệ';
+                        
+                        // Update stats HTML
+                        statsContainer.innerHTML = `
+                            <div class="stat-item">
+                                <span class="stat-number">${serviceCount}</span>
+                                <span class="stat-label">${lang === 'vi' ? 'Dịch vụ' : 'Services'}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">${durationText}</span>
+                                <span class="stat-label">${lang === 'vi' ? 'Thời gian' : 'Duration'}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">${priceText}</span>
+                                <span class="stat-label">${lang === 'vi' ? 'Giá từ' : 'Price from'}</span>
+                            </div>
+                        `;
+                    }
+                    
+                    // Update hero image with fallback chain
+                    const heroImage = container.querySelector('.hero-image img');
+                    if (heroImage) {
+                        // Get image with fallback: category.image → icon placeholder → default
+                        let imageUrl = category.image;
+                        
+                        // If no direct image, use ImageFallback utility
+                        if (!imageUrl && window.ImageFallback) {
+                            imageUrl = window.ImageFallback.getCategoryImage(category, 'hero');
+                        }
+                        
+                        // Fallback to default
+                        if (!imageUrl) {
+                            imageUrl = 'https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=1200&h=600&q=80&fit=crop';
+                        }
+                        
+                        heroImage.src = imageUrl;
+                        heroImage.alt = typeof category.name === 'object' 
+                            ? (category.name[lang] || category.name.vi)
+                            : category.name;
+                        
+                        // Add error handler for runtime fallback
+                        heroImage.onerror = function() {
+                            if (!this.dataset.fallbackAttempted) {
+                                this.dataset.fallbackAttempted = 'true';
+                                this.src = 'https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=1200&h=600&q=80&fit=crop';
+                            }
+                        };
+                    }
+                    
+                    console.log(`✅ Category hero loaded for: ${categoryId}`);
+                } else {
+                    console.warn(`Category not found: ${categoryId}`);
+                }
+            })
+            .catch(err => console.error('Failed to load category data:', err));
+    }
+    
+    // Initialize on load
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadCategoryData);
+    } else {
+        loadCategoryData();
+    }
+    
+    // Re-load on language change
+    window.addEventListener('languageChanged', loadCategoryData);
+    
+    // Smooth scroll to section function
+    window.scrollToSection = function(sectionId, event) {
+        if (event) event.preventDefault();
+        
+        const section = document.getElementById(sectionId);
+        if (section) {
+            const offset = 80; // Header height offset
+            const elementPosition = section.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - offset;
+            
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        } else {
+            console.warn(`Section not found: ${sectionId}`);
+        }
+    };
+})();
+</script>
+

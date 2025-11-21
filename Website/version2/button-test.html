@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Test - IVY SPA</title>
+    
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="/demo/ivy-spa/assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="/demo/ivy-spa/assets/css/ivy-components.css">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            padding: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: white;
+            padding: 60px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .test-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2B2C28;
+        }
+        .test-section p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 32px;
+        }
+        .button-grid {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        /* Dark background section */
+        .dark-section {
+            background: linear-gradient(135deg, #1a1d1d 0%, #2B2C28 100%);
+            color: white;
+        }
+        .dark-section h2 {
+            color: white;
+        }
+        .dark-section p {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* Info box */
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0ABAB5;
+            padding: 20px;
+            margin-top: 32px;
+            border-radius: 8px;
+        }
+        .info-box h4 {
+            margin: 0 0 8px 0;
+            color: #0ABAB5;
+            font-weight: 600;
+        }
+        .info-box ul {
+            margin: 8px 0 0 20px;
+            color: #333;
+        }
+        .info-box ul li {
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center; color: white; font-size: 48px; font-weight: 700; margin-bottom: 48px;">
+            🎨 Button Hover Effect Test
+        </h1>
+        
+        <!-- Light Buttons -->
+        <div class="test-section">
+            <h2>☀️ Light Buttons</h2>
+            <p>White background with dark text. Hover to see Tiffany Blue fill from bottom to top.</p>
+            
+            <div class="button-grid">
+                <button class="ivy-btn ivy-btn-light">Đặt lịch ngay</button>
+                <button class="ivy-btn ivy-btn-light">Book Appointment</button>
+                <button class="ivy-btn ivy-btn-light ivy-btn-lg">Large Button</button>
+                <button class="ivy-btn ivy-btn-light ivy-btn-sm">Small Button</button>
+            </div>
+            
+            <div class="info-box">
+                <h4>Expected Behavior:</h4>
+                <ul>
+                    <li>Default: White background, dark text (#2B2C28)</li>
+                    <li>On Hover: Tiffany Blue (#0ABAB5) fills from bottom (0%) to top (100%)</li>
+                    <li>Transition: 0.5s smooth cubic-bezier</li>
+                    <li>Text color stays dark for contrast</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Dark Buttons -->
+        <div class="test-section dark-section">
+            <h2>🌙 Dark Buttons</h2>
+            <p>Dark background with light text. Hover to see Tiffany Blue fill from bottom to top.</p>
+            
+            <div class="button-grid">
+                <button class="ivy-btn ivy-btn-dark">Đặt lịch ngay</button>
+                <button class="ivy-btn ivy-btn-dark">Book Appointment</button>
+                <button class="ivy-btn ivy-btn-dark ivy-btn-lg">Large Button</button>
+                <button class="ivy-btn ivy-btn-dark ivy-btn-sm">Small Button</button>
+            </div>
+            
+            <div class="info-box">
+                <h4>Expected Behavior:</h4>
+                <ul>
+                    <li>Default: Dark background (#131515), light text (white)</li>
+                    <li>On Hover: Tiffany Blue (#0ABAB5) fills from bottom (0%) to top (100%)</li>
+                    <li>Transition: 0.5s smooth cubic-bezier</li>
+                    <li>Text color changes to dark for contrast</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Debug Info -->
+        <div class="test-section">
+            <h2>🔍 Debug Information</h2>
+            <p>Check if CSS is loaded correctly:</p>
+            
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; font-family: monospace; font-size: 14px;">
+                <strong>CSS Files:</strong><br>
+                ✓ ivy-theme-variables.css (contains --ivy-primary, --ivy-accent, etc.)<br>
+                ✓ ivy-components.css (contains .ivy-btn-light, .ivy-btn-dark)<br><br>
+                
+                <strong>Button Classes Used:</strong><br>
+                • .ivy-btn (base button styles)<br>
+                • .ivy-btn-light (light variant)<br>
+                • .ivy-btn-dark (dark variant)<br>
+                • .ivy-btn-lg (large size)<br>
+                • .ivy-btn-sm (small size)<br><br>
+                
+                <strong>Hover Effect CSS:</strong><br>
+                • background: linear-gradient(to top, #0ABAB5 0%, #0ABAB5 50%, [base-color] 50%)<br>
+                • background-size: 100% 200%<br>
+                • background-position: 0 100% → 0 0 (on hover)<br>
+                • transition: 0.5s cubic-bezier(0.25, 1, 0.5, 1)
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thanh toán - IVY Beauty & Spa">
+  <title>Thanh Toán | IVY Beauty & Spa</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+  
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+  <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+  <link rel="stylesheet" href="assets/css/layout-fix.css">
+  <link rel="stylesheet" href="assets/css/mobile-optimization.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Prevent icon selection */
+    .material-icons {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    .payment-page {
+      min-height: 100vh;
+      background: var(--background-color);
+      padding-top: 80px;
+    }
+
+    .payment-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .payment-progress {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #E8E6E3;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .progress-step.active .progress-circle {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .progress-step.completed .progress-circle {
+      background: #10B981;
+      color: white;
+    }
+
+    .progress-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .progress-step.active .progress-label {
+      color: var(--primary-color);
+    }
+
+    .progress-arrow {
+      color: #E8E6E3;
+      font-size: 24px;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .payment-form-section {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-section {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid #E8E6E3;
+    }
+
+    .form-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .form-section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-label.required::after {
+      content: ' *';
+      color: #DC2626;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #E8E6E3;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .form-input:invalid {
+      border-color: #DC2626;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .payment-methods {
+      display: grid;
+      gap: 16px;
+    }
+
+    .payment-method {
+      padding: 20px;
+      border: 2px solid #E8E6E3;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .payment-method:hover {
+      border-color: var(--primary-color);
+      background: #F0FFFE;
+    }
+
+    .payment-method.selected {
+      border-color: var(--primary-color);
+      background: #F0FFFE;
+    }
+
+    .payment-method input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .payment-method-info {
+      flex: 1;
+    }
+
+    .payment-method-name {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .payment-method-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .payment-icon {
+      font-size: 32px;
+      color: var(--primary-color);
+    }
+
+    .order-summary {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .order-summary h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #E8E6E3;
+    }
+
+    .summary-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #E8E6E3;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+      margin-bottom: 24px;
+    }
+
+    .summary-item-image {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .summary-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+    }
+
+    .summary-item-image img[loading="lazy"] {
+      opacity: 0;
+    }
+
+    .summary-item-image img[loading="lazy"].loaded {
+      opacity: 1;
+    }
+
+    .summary-item-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-item-brand {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .summary-item-name {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .summary-item-volume {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .summary-item-qty {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: auto;
+    }
+
+    .summary-item-pricing {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .summary-item-original-price {
+      font-size: 12px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .summary-item-discount {
+      background: #E74C3C;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .summary-item-price {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary-color);
+    }
+
+    .summary-item-unit-price {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .summary-row.total {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid #E8E6E3;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .btn-place-order {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-place-order:hover {
+      background: #089993;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+    }
+
+    .btn-place-order:disabled {
+      background: #E8E6E3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .security-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid #E8E6E3;
+    }
+
+    .security-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .security-badge i {
+      color: #10B981;
+      font-size: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .payment-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .order-summary {
+        position: static;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .payment-page {
+        padding-top: 70px;
+      }
+
+      .payment-container {
+        padding: 24px 16px;
+      }
+
+      .payment-progress {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .progress-arrow {
+        transform: rotate(90deg);
+      }
+
+      .payment-form-section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="payment-page" data-theme="light">
+  
+  <!-- Skip to Content Link -->
+  <div id="skipToContent"></div>
+  
+  <!-- Loading Screen -->
+  <div id="loadingScreen"></div>
+  
+  <!-- Header -->
+  <div id="globalHeader"></div>
+  
+  <!-- Global Search Panel -->
+  <div id="globalSearchPanel"></div>
+  
+  <!-- Breadcrumb -->
+  <div id="breadcrumb"></div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <div class="payment-container">
+      
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Thanh Toán</h1>
+      </div>
+
+      <!-- Progress Indicator -->
+      <div class="payment-progress">
+        <div class="progress-step completed">
+          <div class="progress-circle"><i class="material-icons">check</i></div>
+          <span class="progress-label">Giỏ Hàng</span>
+        </div>
+        <i class="material-icons progress-arrow">arrow_forward</i>
+        <div class="progress-step active">
+          <div class="progress-circle">2</div>
+          <span class="progress-label">Thanh Toán</span>
+        </div>
+        <i class="material-icons progress-arrow">arrow_forward</i>
+        <div class="progress-step">
+          <div class="progress-circle">3</div>
+          <span class="progress-label">Hoàn Tất</span>
+        </div>
+      </div>
+
+      <!-- Payment Grid -->
+      <div class="payment-grid">
+        
+        <!-- Payment Form -->
+        <div class="payment-form-section">
+          <form id="paymentForm">
+            
+            <!-- Customer Information -->
+            <div class="form-section">
+              <h3><i class="material-icons">person</i> Thông Tin Khách Hàng</h3>
+              
+              <div class="form-group">
+                <label class="form-label required">Họ và Tên</label>
+                <input type="text" class="form-input" id="customerName" required placeholder="Nguyễn Văn A">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label required">Email</label>
+                  <input type="email" class="form-input" id="customerEmail" required placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Số Điện Thoại</label>
+                  <input type="tel" class="form-input" id="customerPhone" required placeholder="905-123-4567">
+                </div>
+              </div>
+            </div>
+
+            <!-- Shipping Address -->
+            <div class="form-section">
+              <h3><i class="material-icons">local_shipping</i> Địa Chỉ Giao Hàng</h3>
+              
+              <div class="form-group">
+                <label class="form-label required">Địa chỉ</label>
+                <input type="text" class="form-input" id="shippingAddress" required placeholder="123 Main Street">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label required">Thành phố</label>
+                  <input type="text" class="form-input" id="shippingCity" required placeholder="Toronto">
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Tỉnh/Bang</label>
+                  <select class="form-input" id="shippingProvince" required>
+                    <option value="">Chọn tỉnh/bang</option>
+                    <option value="ON">Ontario</option>
+                    <option value="QC">Quebec</option>
+                    <option value="BC">British Columbia</option>
+                    <option value="AB">Alberta</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label required">Mã bưu điện</label>
+                  <input type="text" class="form-input" id="shippingPostalCode" 
+                         pattern="[A-Za-z0-9 \-]{3,10}" 
+                         title="Nhập mã bưu điện (3-10 ký tự, chấp nhận chữ, số, khoảng trắng, dấu gạch ngang)" 
+                         placeholder="M5V 3A8 hoặc 70000">
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Quốc gia</label>
+                  <input type="text" class="form-input" id="shippingCountry" value="Canada" readonly>
+                </div>
+              </div>
+
+              <div class="checkbox-group">
+                <input type="checkbox" id="sameAsBilling" checked>
+                <label for="sameAsBilling">Địa chỉ thanh toán giống địa chỉ giao hàng</label>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-section">
+              <h3><i class="material-icons">payment</i> Phương Thức Thanh Toán</h3>
+              
+              <div class="payment-methods">
+                <label class="payment-method selected">
+                  <input type="radio" name="paymentMethod" value="card" checked>
+                  <div class="payment-method-info">
+                    <div class="payment-method-name">Thẻ Tín Dụng / Ghi Nợ</div>
+                    <div class="payment-method-desc">Visa, Mastercard, American Express</div>
+                  </div>
+                  <i class="material-icons payment-icon">credit_card</i>
+                </label>
+
+                <label class="payment-method">
+                  <input type="radio" name="paymentMethod" value="etransfer">
+                  <div class="payment-method-info">
+                    <div class="payment-method-name">Interac E-Transfer</div>
+                    <div class="payment-method-desc">Chuyển khoản trực tiếp qua email</div>
+                  </div>
+                  <i class="material-icons payment-icon">account_balance</i>
+                </label>
+
+                <label class="payment-method">
+                  <input type="radio" name="paymentMethod" value="store">
+                  <div class="payment-method-info">
+                    <div class="payment-method-name">Thanh Toán Tại Cửa Hàng</div>
+                    <div class="payment-method-desc">Thanh toán khi nhận hàng tại spa</div>
+                  </div>
+                  <i class="material-icons payment-icon">store</i>
+                </label>
+              </div>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="checkbox-group">
+              <input type="checkbox" id="agreeTerms" required>
+              <label for="agreeTerms">Tôi đồng ý với <a href="#" style="color: var(--primary-color); text-decoration: underline;">Điều khoản và Điều kiện</a></label>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary" id="orderSummary">
+          <!-- Will be populated by payment.js (TypeScript) -->
+          <!-- Expected structure:
+            <h2>Order Summary</h2>
+            <div>Items list</div>
+            <div>Totals</div>
+            <button>Place Order</button>
+          -->
+        </div>
+
+        <!-- OLD STATIC CONTENT (REPLACED BY TYPESCRIPT) -->
+        <div id="orderSummaryOld" style="display: none;">
+          <h3>Đơn Hàng Của Bạn</h3>
+          <div id="orderItems"></div>
+          <div style="margin-top: 24px; padding-top: 24px; border-top: 2px solid #E8E6E3;">
+            <div class="summary-row">
+              <span>Tạm tính:</span>
+              <span id="subtotalAmount">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Phí vận chuyển:</span>
+              <span id="shippingAmount">$15.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Thuế (HST 13%):</span>
+              <span id="taxAmount">$0.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Tổng cộng:</span>
+              <span id="totalAmount">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Place Order Button -->
+          <button type="button" class="btn-place-order" id="placeOrderBtn">
+            <i class="material-icons">lock</i>
+            <span>Đặt Hàng</span>
+          </button>
+
+          <!-- Security Badges -->
+          <div class="security-badges">
+            <div class="security-badge">
+              <i class="material-icons">verified_user</i>
+              <span>Bảo mật SSL</span>
+            </div>
+            <div class="security-badge">
+              <i class="material-icons">privacy_tip</i>
+              <span>Thanh toán an toàn</span>
+            </div>
+          </div>
+        </div>
+        <!-- END OLD STATIC CONTENT -->
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Pre-Footer CTA -->
+  <div id="prefooterCta"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Quick Contact Dock -->
+  <div id="quickContactDock"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar"></div>
+
+  <!-- Go to Top Button -->
+  <div id="goToTop"></div>
+
+  <!-- Component Loading & Initialization -->
+  <script>
+    (async function() {
+      try {
+        console.log('[Payment] 1️⃣ Loading i18n system...');
+        
+        // 1. Load i18n system FIRST
+        const i18nScript = document.createElement('script');
+        i18nScript.src = 'assets/js/dist/utils/i18n.js?v=2025-11-13';
+        i18nScript.type = 'module';
+        document.body.appendChild(i18nScript);
+
+        // 2. Wait for i18n to be FULLY INITIALIZED (i18nReady event)
+        await new Promise((resolve) => {
+          window.addEventListener('i18nReady', () => {
+            console.log('[Payment] ✅ i18n system ready');
+            resolve();
+          }, { once: true });
+          
+          // Fallback: Check after 2 seconds
+          setTimeout(() => {
+            if (window.i18nSystem && typeof window.t === 'function') {
+              console.log('[Payment] ✅ i18n ready (fallback)');
+              resolve();
+            }
+          }, 2000);
+        });
+
+        // 3. Define components to load (WITH script execution)
+        const components = [
+          { id: 'skipToContent', path: 'components/skip-to-content.html' },
+          { id: 'loadingScreen', path: 'components/loading-screen.html' },
+          { id: 'globalHeader', path: 'components/global-header-center.html' },
+          { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+          { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+          { id: 'prefooterCta', path: 'components/prefooter-cta.html' },
+          { id: 'footer', path: 'components/footer.html' },
+          { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+          { id: 'bookingModal', path: 'components/booking-modal.html' },
+          { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
+          { id: 'goToTop', path: 'components/go-to-top.html' }
+        ];
+
+        // 4. Load component HTML + EXECUTE embedded scripts
+        async function loadComponent(component) {
+          try {
+            const response = await fetch(component.path);
+            const html = await response.text();
+            const container = document.getElementById(component.id);
+            if (container) {
+              container.innerHTML = html;
+
+              // Execute scripts embedded in component
+              const scripts = container.querySelectorAll('script');
+              scripts.forEach(oldScript => {
+                const newScript = document.createElement('script');
+                if (oldScript.src) {
+                  newScript.src = oldScript.src;
+                } else {
+                  newScript.textContent = oldScript.textContent;
+                }
+                if (oldScript.type) newScript.type = oldScript.type;
+                document.body.appendChild(newScript);
+                oldScript.remove();
+              });
+            }
+          } catch (error) {
+            console.warn(`Failed to load component ${component.id}:`, error);
+          }
+        }
+
+        // 5. Load all components in parallel (i18n is ready now)
+        console.log('[Payment] 2️⃣ Loading components...');
+        await Promise.all(components.map(loadComponent));
+        console.log('[Payment] ✅ All components loaded');
+        
+        // 5.5. Wait for component scripts to execute (CRITICAL: menu-renderer.js, footer scripts)
+        await new Promise(resolve => setTimeout(resolve, 500));
+        console.log('[Payment] Component scripts executed');
+
+        // 6. Initialize breadcrumb for payment page
+        if (typeof window.updateBreadcrumb === 'function') {
+          window.updateBreadcrumb([
+            { name: { vi: 'Trang chủ', en: 'Home' }, url: 'index.html' },
+            { name: { vi: 'Giỏ hàng', en: 'Cart' }, url: 'cart.html' },
+            { name: { vi: 'Thanh toán', en: 'Checkout' }, url: '' }
+          ]);
+        }
+
+        // 7. Load external scripts (COMPILED TypeScript)
+        console.log('[Payment] 3️⃣ Loading external scripts...');
+        const externalScripts = [
+          'assets/js/dist/utils/lazy-load.js?v=2025-11-20',  // CRITICAL: Load first for image lazy loading
+          'assets/js/dist/pages/global-header.js?v=2025-11-20',
+          'assets/js/dist/components/global-search.js?v=2025-11-20',
+          'assets/js/dist/utils/global-hotkeys.js?v=2025-11-20',
+          'assets/js/dist/components/quick-contact-dock.js?v=2025-11-20',
+          'assets/js/dist/components/booking-modal.js?v=2025-11-20',
+          'assets/js/dist/components/cart-sidebar.js?v=2025-11-20'
+        ];
+
+        await Promise.all(externalScripts.map(src => {
+          return new Promise((resolve) => {
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = src;
+            script.onload = () => {
+              console.log(`[Payment] ✅ ${src.split('/').pop()}`);
+              resolve();
+            };
+            script.onerror = () => {
+              console.warn(`[Payment] Failed to load: ${src}`);
+              resolve();
+            };
+            document.body.appendChild(script);
+          });
+        }));
+
+        // 8. Small delay for DOM readiness
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        // 8.5. Wait for global functions to be defined (module scripts are async)
+        let retries = 0;
+        while (retries < 20 && typeof window.reinitGlobalHeader !== 'function') {
+          await new Promise(resolve => setTimeout(resolve, 100));
+          retries++;
+        }
+        console.log(`[Payment] Global functions ready after ${retries * 100}ms`);
+
+        // 9. Re-initialize components that need DOM (CRITICAL for header/footer to work)
+        if (typeof window.reinitGlobalHeader === 'function') {
+          window.reinitGlobalHeader();
+          console.log('[Payment] ✅ reinitGlobalHeader() called');
+        } else {
+          console.warn('[Payment] ⚠️ window.reinitGlobalHeader not found');
+        }
+        if (typeof window.reinitGlobalSearch === 'function') {
+          window.reinitGlobalSearch();
+          console.log('[Payment] ✅ reinitGlobalSearch() called');
+        }
+        if (typeof initBookingModal === 'function') {
+          initBookingModal();
+          console.log('[Payment] ✅ initBookingModal() called');
+        }
+
+        // 10. Finally load payment.js (TypeScript compiled)
+        const paymentScript = document.createElement('script');
+        paymentScript.type = 'module';
+        paymentScript.src = 'assets/js/dist/pages/payment.js?v=2025-11-20';
+        paymentScript.onload = () => {
+          console.log('[Payment] ✅ payment.js loaded');
+          
+          // CRITICAL: Update DOM translations after content rendered
+          setTimeout(() => {
+            if (window.i18n && typeof window.i18n.updateDOM === 'function') {
+              window.i18n.updateDOM();
+              console.log('[Payment] ✅ i18n.updateDOM() called after payment render');
+            }
+          }, 200);
+          
+          // Hide loading screen after payment script loaded
+          setTimeout(() => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+              loadingScreen.style.opacity = '0';
+              setTimeout(() => loadingScreen.remove(), 300);
+              console.log('[Payment] ✅ Loading screen hidden');
+            }
+          }, 500);
+        };
+        document.body.appendChild(paymentScript);
+
+        console.log('✅ Payment page initialized with all components');
+
+      } catch (error) {
+        console.error('Error loading payment page components:', error);
+      }
+    })();
+  </script>
+
+</body>
+</html>

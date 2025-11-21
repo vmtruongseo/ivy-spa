@@ -1,0 +1,392 @@
+# IVY Beauty & Spa - Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [Unreleased]
+
+### Planned
+- WebApp v0.1.0 - Staff management system
+- WebApp v0.2.0 - Unified POS (booking + products)
+- Complete track-order.html page
+- Upload remaining service images
+- Implement actual booking backend API
+- Add Google Analytics tracking
+
+---
+
+## [1.6.0] - 2025-11-20
+
+### Added
+- **Menu Structure v2.0.0** - Enhanced navigation with Tools section
+  - Added "Tools" mega menu with 3 columns:
+    - Quick Actions (Booking, Products, Track Order, Consent Forms)
+    - Resources (Blog, Videos, Beauty Journeys, Certificates)
+    - Account Management (Profile, Appointments, Purchase History, Loyalty Points)
+  - Updated data structure to support multi-level nesting
+  - File: `menu-structure.json`
+
+- **Sitemap v2.2** - Updated information architecture
+  - 70 total pages (46 main + 24 support/legal/tools)
+  - Added Booking section (booking.html, consent-forms.html)
+  - Added E-commerce section (products.html, cart.html, checkout.html, thankyou.html, track-order.html)
+  - Added Account section (profile.html, appointments.html, purchase-history.html, loyalty.html)
+  - File: `sitemap.md`
+
+- **Thank You Page Enhancements** 🆕
+  - Track Order button as primary CTA (Material Icon "local_shipping")
+  - Auto-generated QR code for order tracking (200x200px, Tiffany Blue)
+  - Native Share API integration (WhatsApp, Email, Facebook, etc.)
+  - Download QR Code button (PNG export: `ivyspa-order-{number}-qr.png`)
+  - Enhanced print layout:
+    - Optimized margins (6mm 8mm)
+    - Smaller fonts (9-16px range)
+    - Fits 1-5 products on single A4 page
+    - Footer with contact info
+  - Files: `thankyou.html`, `common.json` (i18n)
+
+- **Consent Forms System** - Medical consent forms with e-signature
+  - 9 professional consent forms (PMU, Dermal Filler, Botox, Laser, Photo, Facials, Massage, Eyelash, Waxing)
+  - Formal legal content with detailed procedures, risks, agreements
+  - HTML5 Canvas e-signature (mouse + touch support)
+  - Bilingual support (vi/en)
+  - Print-optimized A4 layout (single page)
+  - Files: `consent-forms-demo.html`, `consent-forms.json` (520 lines)
+
+- **Welcome Popup Component** - GDPR-compliant first-visit popup
+  - Cookie consent banner integration
+  - localStorage-based visit tracking
+  - Tiffany Blue accents, WCAG AA compliant
+  - Files: `welcome-popup.html`, `cookie-consent-banner.html`
+
+- **WebApp POS Documentation** - Unified management system design
+  - Section VII in PROJECT-STRUCTURE-ANALYSIS.md (~300 lines)
+  - Unified POS screen for booking + products (not separate)
+  - Database schema: unified `orders` table with `order_items`
+  - API design: Single POST /api/orders endpoint
+  - UI mockup: ASCII detailed cart showing mixed services + products
+  - Benefits analysis: Staff workflow, business reporting, customer UX
+  - Implementation priority: 3 phases (v0.2.0 UI → v0.3.0 history → v0.4.0 analytics)
+  - Files: `PROJECT-STRUCTURE-ANALYSIS.md`, `ROADMAP.md`
+
+- **Project Documentation Reorganization**
+  - Created `/Project_Plan/archive/` folder structure:
+    - `/archive/updates/` - Session updates (Nov 17-18)
+    - `/archive/analysis/` - SMARTMEAL adaptation analysis
+  - Archived 7 files (README-MASTER, PROJECT-ROADMAP, 3 PROJECT-UPDATE, 2 SMARTMEAL)
+  - Created REORGANIZATION-PLAN-2025-11-20.md (5-phase plan)
+  - Created REORGANIZATION-SUMMARY-2025-11-20.md (execution summary)
+  - Files: `archive/README.md` with 12-month retention policy
+
+- **Component Documentation Enhancement**
+  - COMPONENTS.md v1.0.0 → v2.0.0 (complete rewrite)
+  - Added 70+ missing components:
+    - Global components: 6 → 9 (added welcome-popup, cookie-consent, legal components)
+    - Service components: 30+ detailed (main pages, category pages, detail pages)
+    - Page-specific components: 60+ documented
+  - Added statistics table:
+    - 120+ total components tracked
+    - TypeScript conversion status (45/120 files)
+  - Files: `COMPONENTS.md`
+
+### Changed
+- **README.md Navigation** - Enhanced with Quick Navigation section
+  - Added 📚 QUICK NAVIGATION with 4 subsections
+  - Updated version 1.5.0 → 1.6.0
+  - Updated completion 85% → 99%
+  - File: `README.md`
+
+- **INDEX.md** - Complete rewrite v1.0 → v2.0.0
+  - 8 major sections (Quick Start, Status, Architecture, Guides, Data, Archive, Quick Actions, Folder Structure)
+  - Project Metrics summary (70 pages, 124 components, 99% complete, 52 TypeScript files)
+  - Related Documentation links
+  - File: `INDEX.md`
+
+- **i18n Common Translations** - Added missing footer labels
+  - Vietnamese: "Liên Hệ", "Giờ Mở Cửa", "Sơ Đồ Trang"
+  - English: "Contact", "Business Hours", "Sitemap"
+  - File: `common.json`
+
+### Fixed
+- **MenuRenderer Duplicate Declaration** - Guard wrapper to prevent redeclaration errors
+  - Added `if (!window.MenuRenderer)` wrapper
+  - Prevents console errors when script loaded multiple times
+  - File: `menu-renderer.js`
+
+- **Aftercare Tab Visibility** - Fixed `display: none` and ID mismatch issues
+  - Corrected tab panel IDs to match button controls
+  - Removed inline `display: none` styles
+  - File: `service-detail.html`, `detail-aftercare.html`
+
+- **Material Icons Missing** - Added local font icon link to videos.html
+  - Added Google Fonts Material Icons CDN
+  - Ensures icons display correctly
+  - File: `videos.html`
+
+### Documentation
+- Created WELCOME-POPUP-COOKIE-CONSENT.md (450+ lines) - Technical specs, GDPR compliance
+- Created THANKYOU-ENHANCEMENTS-SUMMARY.md (172 lines) - Print polish, QR code, Share API
+- Created CONSENT-FORMS-SUMMARY.md (128 lines) - Consent forms implementation summary
+- Updated AI-AGENT-DOCUMENTATION-GUIDE.md - Documentation organization rules
+- Updated FEATURE-GAP-ANALYSIS.md - Feature completion tracking
+
+---
+
+## [1.5.0] - 2025-11-17
+
+### Added
+- **Mobile Accordion Megamenu** - Full navigation structure on mobile/tablet
+  - Dynamic loading from `menu-structure.json`
+  - Expandable categories with smooth animations
+  - Auto-collapse other accordions for cleaner UX
+  - Supports nested `subSections` structure
+  - Icon fallback mapping for all menu items
+  - File: `global-header.js` (refactored)
+
+- **Pricing Page Sorting** - User can sort services by multiple criteria
+  - Sort dropdown with 4 options: Name A-Z, Price Low→High, High→Low, Popular
+  - localStorage persistence for user preference
+  - Integration with existing category filter
+  - Files: `pricing-list.html`, `pricing-list.js`
+
+- **Project Documentation System**
+  - Created `PROJECT-MANAGEMENT.md` - Comprehensive management rules
+  - Created `PROJECT-STATUS-2025-11.md` - Current status report (46 pages, 124 components)
+  - Created `CHANGELOG.md` - This file
+
+### Changed
+- **Menu Data Migration** - Centralized navigation structure
+  - Migrated from `menu.json` to `menu-structure.json`
+  - Added support for megamenu columns with icons
+  - Added featured content sections
+  - i18n labels (vi/en) for all menu items
+  - Files: `menu-structure.json` (new), `global-header.js`, `menu-renderer.js`
+
+- **Breadcrumb i18n Enhancement** - Language switching now updates breadcrumb
+  - Added event listener for `languagechange` event
+  - Auto re-render when user switches language
+  - Updated margin-top: 80px → 140px (correct header height)
+  - Files: All 18 main pages (home.html, services.html, etc.)
+
+- **i18n Event System** - Backward compatibility for language change events
+  - Dual event dispatch: `languagechange` + `languageChanged`
+  - Ensures all components listen to correct event
+  - File: `i18n.js`
+
+### Fixed
+- **404 Menu Error** - Menu data file not found
+  - Changed path from `/assets/data/menu.json` → `menu-structure.json`
+  - File: `global-header.js`
+
+- **service-matrix.js Duplicate Declaration** - Script loaded multiple times
+  - Wrapped entire file in IIFE module pattern
+  - Added `window.serviceMatrixLoaded` singleton flag
+  - Prevents global scope pollution
+  - File: `service-matrix.js`
+
+- **IIFE Syntax Error** - Missing parenthesis in function expression
+  - Changed `function() {` → `(function() {`
+  - File: `service-matrix.js`
+
+- **Service Filter Image Fallback** - 404 images show blank space
+  - Added `onerror` handler to show category icon as fallback
+  - Gradient background + Material Icon
+  - File: `service-filter.js`
+
+- **Breadcrumb Dark Mode** - Not respecting theme toggle
+  - Changed from `@media (prefers-color-scheme: dark)` to `[data-theme="dark"]`
+  - Now syncs with explicit theme toggle, not OS preference
+  - File: `breadcrumb.html`
+
+---
+
+## [1.4.0] - 2025-11-10
+
+### Added
+- **Breadcrumb Component System** - Centralized breadcrumb rendering
+  - Created `breadcrumb-renderer.js` for dynamic generation
+  - Created `breadcrumb-auto-loader.js` for initialization
+  - Supports i18n key format: `{ label: 'nav.home' }`
+  - Supports object format: `{ label: { vi: 'Tên', en: 'Name' } }`
+  - Schema.org structured data markup
+  - Files: `breadcrumb-renderer.js`, `breadcrumb-auto-loader.js`, `breadcrumb.html`
+
+- **Breadcrumb Migration** - Applied to 17 main pages
+  - Migrated from inline breadcrumb to component-based system
+  - Standardized URL structure across all pages
+  - Files: home.html, about.html, services.html, category.html, etc.
+
+### Changed
+- **Header Height** - Consistent spacing for sticky header
+  - Updated all pages to use `mt-[140px]` for breadcrumb offset
+  - Ensures breadcrumb always visible below sticky header
+
+---
+
+## [1.3.0] - 2025-11-03
+
+### Added
+- **i18n System** - Full internationalization support
+  - Vietnamese (vi) and English (en) languages
+  - Translation files: `assets/i18n/vi.json`, `en.json`
+  - Auto-detection from URL parameter: `?lang=en`
+  - localStorage persistence: `ivy_language`
+  - Event-based language switching
+  - Files: `i18n.js`, language JSON files
+
+- **Dark Mode Support** - Theme toggle across all components
+  - CSS custom properties for light/dark themes
+  - localStorage persistence: `ivy_theme`
+  - System preference detection
+  - Files: `ivy-theme-variables.css`, theme toggle scripts
+
+### Changed
+- **Global Header** - Enhanced navigation system
+  - Added language switcher UI
+  - Added theme toggle button
+  - Improved mobile menu button
+  - File: `global-header-center.html`, `global-header.js`
+
+---
+
+## [1.2.0] - 2025-10-25
+
+### Added
+- **Service Search & Filter** - Advanced service discovery
+  - Category filter with multi-select
+  - Price range slider
+  - Search with Vietnamese accent removal
+  - Sort by: Name, Price, Popular
+  - View modes: Grid, List, Card
+  - Pagination (12 items/page)
+  - File: `services-search.html`, `service-filter.js`
+
+- **Service Matrix** - Category grid with expand/collapse
+  - Loads from `services.json`
+  - Lazy rendering (8 categories initial, load more on demand)
+  - Category card with service count
+  - Files: `service-matrix.html`, `service-matrix.js`
+
+- **Best Seller Carousel** - Featured services slider
+  - Swiper.js integration
+  - Auto-play with pause on hover
+  - Responsive breakpoints
+  - Files: `best-seller-carousel.html`, `best-seller-carousel.js`
+
+### Changed
+- **Services Data Structure** - Centralized service catalog
+  - Created `services.json` with all service data
+  - Schema: id, name (vi/en), category, price, duration, image, description
+  - File: `assets/data/services.json`
+
+---
+
+## [1.1.0] - 2025-10-15
+
+### Added
+- **Booking Modal System** - Multi-step booking flow
+  - Step 1: Select service(s)
+  - Step 2: Choose staff
+  - Step 3: Pick date/time
+  - Step 4: Confirm details
+  - Service pre-selection: `openBookingModalWithService(serviceId)`
+  - Category filter: `openBookingModalWithCategory(categoryId)`
+  - Location pre-select: `openBookingModal(locationId)`
+  - Form validation
+  - Files: `booking-modal.html`, `booking-modal.js`
+
+- **Quick View Modal** - Service preview without page reload
+  - Lazy-load service details
+  - Quick info display
+  - CTA to full service-detail.html
+  - Files: `service-quick-view-modal.html`, `quick-view-modal.js`
+
+### Fixed
+- **Component Loading Order** - Modal initialization failures
+  - Changed loading sequence: Components → Scripts → Re-init
+  - Added delays for DOM readiness
+  - Pattern documented in `home.html` lines 930-965
+  - Affected files: All pages with booking modal
+
+---
+
+## [1.0.0] - 2025-10-01
+
+### Added
+- **Core Pages** (18 Production Pages)
+  - Homepage with hero, services, testimonials
+  - About page with founder, facilities, awards
+  - Services overview with categories, pricing tabs
+  - Service detail pages (dynamic)
+  - Category pages (dynamic)
+  - Pricing page with price list
+  - Contact page with form, maps
+  - Locations page with branch info
+  - Reviews page with testimonials
+  - Beauty Journeys page with case studies
+  - Beauty Journey Detail page
+  - Videos page with library
+  - Blog listing and detail pages
+  - FAQ page with accordion
+  - Promotions page
+  - Relaxation page
+
+- **Global Components**
+  - Header (center logo variant + transparent variant)
+  - Footer with multi-column layout
+  - Quick Contact Dock (floating buttons)
+  - Go to Top button
+  - Welcome Popup
+  - Global Search Panel
+
+- **Design System**
+  - IVY Theme with Tiffany Blue (#0ABAB5) primary color
+  - Gold (#BF9850) premium accent
+  - Typography: Playfair, Montserrat, Futura
+  - WCAG AA compliant contrast ratios
+  - CSS custom properties for theming
+  - Files: `ivy-theme-variables.css`, `ivy-components.css`, `theme.css`
+
+- **Responsive Design**
+  - Mobile-first approach
+  - Breakpoints: Mobile (<768px), Tablet (768-1023px), Desktop (≥1024px)
+  - Touch-optimized interactions
+  - Files: `mobile-optimization.css`, `layout-fix.css`
+
+---
+
+## Version History Summary
+
+- **v1.5.0** (2025-11-17) - Mobile accordion menu, pricing sorting, documentation
+- **v1.4.0** (2025-11-10) - Breadcrumb component system migration
+- **v1.3.0** (2025-11-03) - i18n system, dark mode support
+- **v1.2.0** (2025-10-25) - Service search, filter, matrix, carousel
+- **v1.1.0** (2025-10-15) - Booking modal, quick view modal
+- **v1.0.0** (2025-10-01) - Initial release with 18 core pages, design system
+
+---
+
+**Maintenance Notes:**
+
+- Update this file EVERY TIME you add features, fix bugs, or change architecture
+- Use semantic versioning: MAJOR.MINOR.PATCH
+  - MAJOR: Breaking changes (e.g., API changes)
+  - MINOR: New features (backward compatible)
+  - PATCH: Bug fixes (backward compatible)
+- Follow commit message convention: `feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `perf:`, `test:`, `chore:`
+- Link to related issues/PRs when applicable
+
+---
+
+**Next Version Preview (v1.6.0):**
+
+### Planned for v1.6.0
+- Complete dark mode CSS for footer, videos page
+- Upload remaining service images (50+ missing)
+- Staff selection integration with real data
+- Google Analytics implementation
+- SEO meta tags for all pages

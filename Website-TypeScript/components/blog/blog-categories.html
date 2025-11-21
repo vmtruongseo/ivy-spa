@@ -1,0 +1,208 @@
+﻿<!-- Blog Categories Widget -->
+<div class="sidebar-widget categories-widget">
+  <div class="widget-header" onclick="toggleWidget(this)">
+    <h3 class="widget-title font-playfair">Chuyên Mục</h3>
+    <button class="widget-toggle" aria-label="Toggle categories">
+      <span class="material-symbols-outlined">expand_less</span>
+    </button>
+  </div>
+  
+  <ul class="category-list widget-content">
+    <li class="category-item">
+      <a href="#" class="category-link active" onclick="event.preventDefault(); if(window.filterByCategory) filterByCategory('all');">
+        <span class="category-icon material-symbols-outlined">grid_view</span>
+        <span class="category-name">Tất Cả Bài Viết</span>
+        <span class="category-count" data-category="all">-</span>
+      </a>
+    </li>
+
+    <li class="category-item">
+      <a href="#" class="category-link" onclick="event.preventDefault(); if(window.filterByCategory) filterByCategory('skincare-tips');" data-category="skincare-tips">
+        <span class="category-icon material-symbols-outlined">spa</span>
+        <span class="category-name">Bí Quyết Chăm Sóc Da</span>
+        <span class="category-count" data-category="skincare-tips">-</span>
+      </a>
+    </li>
+
+    <li class="category-item">
+      <a href="#" class="category-link" onclick="event.preventDefault(); if(window.filterByCategory) filterByCategory('treatment-guides');" data-category="treatment-guides">
+        <span class="category-icon material-symbols-outlined">health_and_safety</span>
+        <span class="category-name">Hướng Dẫn Điều Trị</span>
+        <span class="category-count" data-category="treatment-guides">-</span>
+      </a>
+    </li>
+
+    <li class="category-item">
+      <a href="#" class="category-link" onclick="event.preventDefault(); if(window.filterByCategory) filterByCategory('beauty-trends');" data-category="beauty-trends">
+        <span class="category-icon material-symbols-outlined">trending_up</span>
+        <span class="category-name">Xu Hướng Làm Đẹp</span>
+        <span class="category-count" data-category="beauty-trends">-</span>
+      </a>
+    </li>
+
+    <li class="category-item">
+      <a href="#" class="category-link" onclick="event.preventDefault(); if(window.filterByCategory) filterByCategory('spa-wellness');" data-category="spa-wellness">
+        <span class="category-icon material-symbols-outlined">self_improvement</span>
+        <span class="category-name">Spa &amp; Wellness</span>
+        <span class="category-count" data-category="spa-wellness">-</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<script>
+  function toggleWidget(header) {
+    const widget = header.parentElement;
+    const content = widget.querySelector('.widget-content');
+    const toggle = widget.querySelector('.widget-toggle .material-symbols-outlined');
+    const isCollapsed = widget.classList.contains('collapsed');
+    
+    if (isCollapsed) {
+      widget.classList.remove('collapsed');
+      toggle.textContent = 'expand_less';
+      content.style.maxHeight = content.scrollHeight + 'px';
+    } else {
+      widget.classList.add('collapsed');
+      toggle.textContent = 'expand_more';
+      content.style.maxHeight = '0';
+    }
+  }
+</script>
+
+<style>
+  .widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 0;
+    margin-bottom: 16px;
+  }
+
+  .widget-toggle {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .widget-toggle:hover {
+    background: var(--background-secondary);
+    color: var(--primary-color);
+  }
+
+  .widget-toggle .material-symbols-outlined {
+    font-size: 24px;
+  }
+
+  .widget-content {
+    max-height: 2000px;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .sidebar-widget.collapsed .widget-content {
+    max-height: 0 !important;
+  }
+
+  .category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .category-item {
+    margin-bottom: 2px;
+  }
+
+  .category-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--background-secondary);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .category-link:hover {
+    background: color-mix(in srgb, var(--primary-color) 8%, var(--background-secondary));
+    border-color: var(--primary-color);
+    transform: translateX(4px);
+  }
+
+  .category-icon {
+    font-size: 20px;
+    color: var(--primary-color);
+    flex-shrink: 0;
+  }
+
+  .category-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+  }
+
+  .category-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 24px;
+    padding: 0 8px;
+    background: color-mix(in srgb, var(--primary-color) 15%, transparent);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  .category-link.active .category-count {
+    background: var(--primary-color);
+    color: white;
+  }
+
+  /* Active state */
+  .category-link.active {
+    background: color-mix(in srgb, var(--primary-color) 10%, var(--background-secondary));
+    border-color: var(--primary-color);
+  }
+
+  .category-link.active .category-icon {
+    color: var(--primary-color);
+  }
+
+  .category-link.active .category-name {
+    font-weight: 600;
+    color: var(--primary-color);
+  }
+
+  .category-link.active .category-count {
+    background: var(--primary-color);
+    color: white;
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .category-link {
+    background: var(--background-color);
+  }
+
+  [data-theme="dark"] .category-link:hover {
+    background: color-mix(in srgb, var(--primary-color) 15%, var(--background-color));
+  }
+
+  [data-theme="dark"] .category-link.active {
+    background: color-mix(in srgb, var(--primary-color) 15%, var(--background-color));
+  }
+</style>

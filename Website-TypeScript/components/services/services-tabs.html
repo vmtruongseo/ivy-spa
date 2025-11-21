@@ -1,0 +1,724 @@
+<!-- Services Tabs Navigation Component -->
+<section class="services-tabs-section">
+    <div class="services-tabs-container">
+        <!-- Tabs Navigation -->
+        <div class="services-tabs-nav" role="tablist" aria-label="Services Navigation">
+            <button class="services-tab active" 
+                    role="tab" 
+                    aria-selected="true" 
+                    aria-controls="tab-categories" 
+                    data-tab="categories">
+                <span class="material-icons">category</span>
+                <span class="tab-text" data-i18n="services.tabs.categories">Danh Mục Dịch Vụ</span>
+            </button>
+            
+            <button class="services-tab" 
+                    role="tab" 
+                    aria-selected="false" 
+                    aria-controls="tab-search" 
+                    data-tab="search">
+                <span class="material-icons">search</span>
+                <span class="tab-text" data-i18n="services.tabs.search">Tìm Kiếm & Lọc</span>
+            </button>
+            
+            <button class="services-tab" 
+                    role="tab" 
+                    aria-selected="false" 
+                    aria-controls="tab-pricing" 
+                    data-tab="pricing">
+                <span class="material-icons">payments</span>
+                <span class="tab-text" data-i18n="services.tabs.pricing">Bảng Giá</span>
+            </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="services-tabs-content">
+            <!-- Categories Tab -->
+            <div class="services-tab-panel active" 
+                 id="tab-categories" 
+                 role="tabpanel" 
+                 aria-labelledby="tab-categories">
+                <div id="serviceCategoriesGrid">
+                    <!-- Service Matrix Component (same as home page) -->
+                    <div class="service-grid">
+                        <!-- Categories will be loaded from services.json by service-matrix.js -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Filter Tab -->
+            <div class="services-tab-panel" 
+                 id="tab-search" 
+                 role="tabpanel" 
+                 aria-labelledby="tab-search">
+                <div id="serviceSearchFilter"></div>
+            </div>
+
+            <!-- Pricing Tab -->
+            <div class="services-tab-panel" 
+                 id="tab-pricing" 
+                 role="tabpanel" 
+                 aria-labelledby="tab-pricing">
+                <div id="servicePricing"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Services Tabs Section */
+.services-tabs-section {
+    padding: 60px 0;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+.services-tabs-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Import Service Matrix Styles */
+/* Service Grid */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 32px;
+    margin-bottom: 48px;
+    transition: all 0.3s ease;
+}
+
+/* Service Category Card - Same as homepage */
+/* Scoped to .service-grid to avoid conflicts with modal category tags */
+.service-grid .service-category {
+    position: relative;
+    min-height: 480px;
+    padding: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.08);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.category-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-grid .service-category:hover .category-bg-image {
+    transform: scale(1.08);
+    filter: blur(4px) brightness(0.85);
+}
+
+.category-content-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    padding: 24px;
+    background: rgba(255, 250, 251, 0.75);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 -4px 24px rgba(10, 186, 181, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+}
+
+.service-grid .service-category:hover .category-content-wrapper {
+    height: 100%;
+    background: rgba(255, 250, 251, 0.95);
+    overflow-y: auto;
+}
+
+.service-list,
+.category-view-all {
+    opacity: 0;
+    max-height: 0;
+    margin: 0;
+    transition: opacity 0.5s ease 0.2s, max-height 0.5s ease 0.2s;
+}
+
+.service-grid .service-category:hover .service-list,
+.service-grid .service-category:hover .category-view-all {
+    opacity: 1;
+    max-height: 1000px;
+    margin: 20px 0 0 0;
+}
+
+.service-grid .service-category-header {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(10, 186, 181, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.category-icon .material-icons {
+    font-size: 24px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.category-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0;
+    flex: 1;
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.service-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.service-link:hover {
+    background: rgba(10, 186, 181, 0.05);
+    transform: translateX(4px);
+}
+
+.service-name {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.category-view-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 20px;
+    border: 1px solid rgba(10, 186, 181, 0.3);
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivy-primary, #0ABAB5);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+/* View More Button */
+.service-view-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+    margin-bottom: 48px;
+}
+
+.service-view-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: white;
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.service-category-hidden {
+    display: none !important;
+}
+
+.service-category-hidden.service-category-visible {
+    display: flex !important;
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tabs Navigation */
+.services-tabs-nav {
+    position: sticky;
+    top: 80px; /* Below header (80px) */
+    z-index: 90; /* Below header (100), above other sticky elements */
+    display: flex;
+    gap: 8px;
+    margin-bottom: 48px;
+    padding: 8px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    transition: box-shadow 0.3s ease, padding 0.3s ease;
+}
+
+/* Sticky state enhancement */
+.services-tabs-nav.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 6px 8px;
+}
+
+.services-tabs-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.services-tab {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(43, 44, 40, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.services-tab .material-icons {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.services-tab:hover {
+    background: rgba(10, 186, 181, 0.05);
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.services-tab:hover .material-icons {
+    transform: scale(1.1);
+}
+
+.services-tab.active {
+    background: linear-gradient(135deg, #0ABAB5 0%, #088C88 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.25);
+}
+
+.services-tab.active .material-icons {
+    transform: scale(1.05);
+}
+
+/* Tab indicator underline */
+.services-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 60%;
+    height: 3px;
+    background: var(--ivy-primary, #0ABAB5);
+    border-radius: 3px 3px 0 0;
+    transition: transform 0.3s ease;
+}
+
+.services-tab.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* Tab Panels */
+.services-tabs-content {
+    position: relative;
+    min-height: 400px;
+}
+
+.services-tab-panel {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.services-tab-panel.active {
+    display: block;
+}
+
+/* Remove double padding from components inside tabs */
+.services-tab-panel .service-search-filter {
+    padding: 0; /* Component has padding: 60px 0 - remove it in tabs */
+}
+
+.services-tab-panel .filter-container {
+    padding: 0; /* Component has padding: 0 24px - remove it in tabs */
+    max-width: none; /* Use full width of tab container */
+}
+
+.services-tab-panel #serviceCategoriesGrid {
+    margin: 0; /* Ensure no extra margin */
+}
+
+.services-tab-panel .service-grid {
+    margin-bottom: 32px; /* Keep consistent spacing */
+}
+
+/* Remove double padding from components inside tabs */
+.services-tab-panel .service-search-filter {
+    padding: 0; /* Remove component's own padding */
+}
+
+.services-tab-panel .filter-container {
+    padding: 0; /* Remove component's own container padding */
+    max-width: none; /* Use full width of tab container */
+}
+
+.services-tab-panel #serviceCategoriesGrid {
+    /* Service matrix already has no padding, just ensure no margin */
+    margin: 0;
+}
+
+.services-tab-panel .service-grid {
+    margin-bottom: 24px; /* Reduce from 48px to save space */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .services-tabs-nav {
+        top: 70px; /* Adjusted for smaller header */
+    }
+    
+    .services-tab {
+        min-width: 140px;
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+    
+    .services-tab .material-icons {
+        font-size: 20px;
+    }
+    
+    .services-tabs-container {
+        padding: 0 16px; /* Reduce from 24px */
+    }
+}
+
+@media (max-width: 640px) {
+    .services-tabs-section {
+        padding: 24px 0; /* Reduce padding on mobile */
+    }
+    
+    .services-tabs-container {
+        padding: 0 12px; /* Tighter horizontal padding */
+    }
+    
+    .services-tabs-nav {
+        top: 60px; /* Further adjusted for mobile header */
+        gap: 6px;
+        padding: 6px;
+        border-radius: 12px;
+    }
+    
+    .services-tabs-nav.scrolled {
+        padding: 4px 6px;
+    }
+    
+    .services-tab {
+        min-width: 120px;
+        padding: 8px 8px;
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .tab-text {
+        font-size: 10px;
+        text-align: center;
+        line-height: 1.2;
+    }
+    
+    .services-tab .material-icons {
+        font-size: 24px;
+    }
+    
+    /* Reduce grid spacing on mobile */
+    .service-grid {
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+}
+
+/* Dark Theme */
+[data-theme="dark"] .services-tabs-section {
+    background: var(--ivy-body, #1a1a1a);
+}
+
+[data-theme="dark"] .services-tabs-nav {
+    background: rgba(232, 230, 227, 0.05);
+}
+
+[data-theme="dark"] .services-tab {
+    color: rgba(232, 230, 227, 0.6);
+}
+
+[data-theme="dark"] .services-tab:hover {
+    background: rgba(16, 200, 194, 0.1);
+    color: var(--ivy-primary, #10C8C2);
+}
+
+[data-theme="dark"] .services-tab.active {
+    background: linear-gradient(135deg, #10C8C2 0%, #0E9A96 100%);
+    color: #1a1a1a;
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Tab component paths
+    const TAB_COMPONENTS = {
+        categories: { 
+            container: 'serviceCategoriesGrid',
+            script: 'assets/js/dist/pages/service-matrix.js', // Use service-matrix.js instead
+            loaded: false
+        },
+        search: { 
+            container: 'serviceSearchFilter',
+            path: 'components/services/service-search-filter.html',
+            loaded: false
+        },
+        pricing: { 
+            container: 'servicePricing',
+            path: 'components/services/pricing-table.html',
+            loaded: false
+        }
+    };
+    
+    /**
+     * Load component into tab
+     */
+    async function loadTabComponent(tabName) {
+        const config = TAB_COMPONENTS[tabName];
+        if (!config || config.loaded) return;
+        
+        const container = document.getElementById(config.container);
+        if (!container) return;
+        
+        try {
+            // Special handling for categories tab (uses script instead of HTML)
+            if (tabName === 'categories' && config.script) {
+                // Load service-matrix.js script
+                const script = document.createElement('script');
+                // Add type="module" for ES6 modules (TypeScript compiled files)
+                if (config.script && config.script.includes('/dist/')) {
+                    script.type = 'module';
+                }
+                script.src = config.script;
+                script.onload = () => {
+                    console.log(`Loaded service-matrix.js for categories tab`);
+                    config.loaded = true;
+                };
+                script.onerror = () => {
+                    console.error(`Failed to load ${config.script}`);
+                };
+                document.body.appendChild(script);
+                return;
+            }
+            
+            // Standard component loading for other tabs
+            const response = await fetch(config.path);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const html = await response.text();
+            container.innerHTML = html;
+            
+            // Execute scripts in loaded HTML
+            const scripts = container.querySelectorAll('script');
+            scripts.forEach(script => {
+                const newScript = document.createElement('script');
+                // Preserve type="module" attribute for ES6 modules
+                if (script.type) {
+                    newScript.type = script.type;
+                } else if (script.src && script.src.includes('/dist/')) {
+                    newScript.type = 'module';
+                }
+                if (script.src) {
+                    newScript.src = script.src;
+                } else {
+                    newScript.textContent = script.textContent;
+                }
+                document.body.appendChild(newScript);
+            });
+            
+            config.loaded = true;
+            console.log(`Loaded tab component: ${tabName}`);
+        } catch (error) {
+            console.error(`Error loading tab component ${tabName}:`, error);
+        }
+    }
+    
+    /**
+     * Initialize tabs
+     */
+    function initServicesTabs() {
+        const tabs = document.querySelectorAll('.services-tab');
+        const panels = document.querySelectorAll('.services-tab-panel');
+        const tabsNav = document.querySelector('.services-tabs-nav');
+        
+        // Sticky scroll enhancement
+        let ticking = false;
+        function handleScroll() {
+            if (!ticking && tabsNav) {
+                window.requestAnimationFrame(() => {
+                    const rect = tabsNav.getBoundingClientRect();
+                    if (rect.top <= 80) {
+                        tabsNav.classList.add('scrolled');
+                    } else {
+                        tabsNav.classList.remove('scrolled');
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', async function() {
+                const targetTab = this.dataset.tab;
+                
+                // Update tabs
+                tabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                this.classList.add('active');
+                this.setAttribute('aria-selected', 'true');
+                
+                // Update panels
+                panels.forEach(panel => {
+                    panel.classList.remove('active');
+                });
+                
+                const targetPanel = document.getElementById(`tab-${targetTab}`);
+                if (targetPanel) {
+                    targetPanel.classList.add('active');
+                    
+                    // Lazy load component if not loaded
+                    await loadTabComponent(targetTab);
+                    
+                    // Trigger custom event for component initialization
+                    window.dispatchEvent(new CustomEvent('serviceTabChanged', {
+                        detail: { tab: targetTab }
+                    }));
+                }
+                
+                // Update URL hash
+                window.history.replaceState(null, '', `#${targetTab}`);
+            });
+        });
+        
+        // Handle deep linking with hash
+        const handleHash = async () => {
+            const hash = window.location.hash.slice(1); // Remove #
+            if (hash && TAB_COMPONENTS[hash]) {
+                const tab = document.querySelector(`[data-tab="${hash}"]`);
+                if (tab) {
+                    tab.click();
+                }
+            } else {
+                // Load categories tab by default
+                await loadTabComponent('categories');
+            }
+        };
+        
+        // Check hash on load
+        handleHash();
+        
+        // Listen for hash changes
+        window.addEventListener('hashchange', handleHash);
+    }
+    
+    // Auto-initialize
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initServicesTabs);
+    } else {
+        initServicesTabs();
+    }
+    
+    // Listen for language changes to update tab labels
+    window.addEventListener('languageChanged', () => {
+        if (window.i18n && window.i18n.t) {
+            const tabs = document.querySelectorAll('.services-tab');
+            tabs.forEach(tab => {
+                const key = tab.dataset.i18n;
+                if (key) {
+                    const textEl = tab.querySelector('.tab-text');
+                    if (textEl) {
+                        textEl.textContent = window.i18n.t(key);
+                    }
+                }
+            });
+        }
+    });
+})();
+</script>

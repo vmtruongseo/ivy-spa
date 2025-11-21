@@ -1,0 +1,869 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IVY BEAUTY SPA · Design System</title>
+    
+    <!-- Fonts -->
+    <link rel="stylesheet" href="../assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="../assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="../assets/css/ivy-components.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'spa-primary': '#0ABAB5',
+                        'spa-secondary': '#0ABAB5',
+                        'spa-ink': '#2B2C28',
+                        'spa-gold': '#BF9850',
+                        'spa-body': '#FFFAFB',
+                        'spa-highlight': '#EBFBFA',
+                        'spa-subtle': '#F5FEFD',
+                        'spa-accent': '#131515',
+                        // Dark mode colors
+                        'spa-primary-dark': '#10c8c2',
+                        'spa-ink-dark': '#e8e6e3',
+                        'spa-body-dark': '#1a1d1d',
+                        'spa-gold-dark': '#d4af6a',
+                        'spa-accent-dark': '#f0f0f0',
+                    },
+                    fontFamily: {
+                        'playfair': ['"Playfair"', 'serif'],
+                        'montserrat': ['"Montserrat"', 'sans-serif'],
+                        'futura': ['"Futura"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { 
+            scroll-behavior: smooth; 
+            scroll-padding-top: 100px;
+        }
+        body {
+            font-family: 'Futura', sans-serif;
+            font-weight: 400; /* Light file mapped to 400 - elegant & readable */
+            background-color: var(--ivy-color-body);
+            color: var(--ivy-color-ink);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .font-playfair { font-family: var(--ivy-font-display); }
+        .font-montserrat { font-family: var(--ivy-font-ui); }
+        .font-futura { font-family: var(--ivy-font-body); }
+
+        .color-swatch {
+            width: 100%;
+            height: 100px;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .contrast-check {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .contrast-pass { background-color: #dcfce7; color: #166534; }
+        .contrast-fail { background-color: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body class="min-h-screen bg-spa-body text-spa-ink">
+
+    <header class="bg-spa-body/80 backdrop-blur-lg sticky top-0 z-40 border-b border-gray-200/80">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <img src="../assets/images/SVG/ivy-logo.svg" alt="IVY SPA Logo" class="h-10">
+                        <span class="font-playfair font-bold text-xl text-spa-ink">Design System</span>
+                    </a>
+                    
+                    <!-- Dark Mode Toggle - Moved to left -->
+                    <div class="flex items-center border-l border-gray-200 pl-4">
+                        <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-spa-surface-hover transition-colors" aria-label="Toggle Dark Mode">
+                            <i id="theme-toggle-icon" class="material-icons text-spa-ink">brightness_4</i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Documentation Navigation -->
+                <nav class="hidden lg:flex items-center gap-2 font-montserrat text-sm">
+                    <a href="design-analysis.html" class="px-4 py-2 rounded-full hover:bg-spa-surface-hover text-spa-ink transition-colors">
+                        Design Analysis
+                    </a>
+                    <a href="design-system.html" class="px-4 py-2 rounded-full bg-spa-primary/10 text-spa-primary font-semibold">
+                        Design System
+                    </a>
+
+                    <a href="ui-component-inventory.html" class="px-4 py-2 rounded-full hover:bg-spa-surface-hover text-spa-ink transition-colors">
+                        UI Components
+                    </a>
+                </nav>
+                
+                <div class="w-32"></div> <!-- Spacer for balance -->
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        
+        <!-- Hero -->
+        <div class="text-center mb-16">
+            <h1 class="text-6xl font-playfair font-bold text-spa-ink mb-4">IVY SPA Design System</h1>
+            <p class="text-xl text-gray-600 font-montserrat max-w-3xl mx-auto">A guide to the visual language of IVY Beauty & Spa, built on principles of timeless elegance and clarity.</p>
+        </div>
+
+        <!-- Color Palette Comparison -->
+        <div id="color-comparison" class="mb-16 scroll-mt-24">
+            <h2 class="text-4xl font-playfair font-bold text-spa-ink mb-8 border-b pb-4">Color Palette</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse bg-white rounded-xl shadow-lg overflow-hidden">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-spa-primary/10 to-spa-gold/10">
+                            <th class="px-6 py-4 text-left font-montserrat font-bold text-spa-ink">Color</th>
+                            <th class="px-6 py-4 text-left font-montserrat font-bold text-spa-ink">Light Mode (Default)</th>
+                            <th class="px-6 py-4 text-left font-montserrat font-bold text-spa-ink">Dark Mode</th>
+                            <th class="px-6 py-4 text-left font-montserrat font-bold text-spa-ink">Usage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Primary<br/><span class="text-xs text-gray-500">(Tiffany Blue)</span></td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg" style="background: #0ABAB5;"></div>
+                                    <span class="font-mono text-sm">#0ABAB5</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg" style="background: #10c8c2;"></div>
+                                    <span class="font-mono text-sm">#10c8c2</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">CTA buttons, links, icons, accents (4% of design)</td>
+                        </tr>
+                        <tr class="border-t bg-gray-50">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Secondary<br/><span class="text-xs text-gray-500">(Supporting Tiffany)</span></td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg" style="background: #81d8d0;"></div>
+                                    <span class="font-mono text-sm">#81d8d0</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg" style="background: #94e2d9;"></div>
+                                    <span class="font-mono text-sm">#94e2d9</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Supporting color for Primary - Gradients, hover states, subtle backgrounds</td>
+                        </tr>
+                        <tr class="border-t bg-gray-50">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Ink<br/><span class="text-xs text-gray-500">(Text)</span></td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg border border-gray-200" style="background: #2B2C28;"></div>
+                                    <span class="font-mono text-sm">#2B2C28</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg border border-gray-200" style="background: #e8e6e3;"></div>
+                                    <span class="font-mono text-sm">#e8e6e3</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Headings, body text, UI labels (10% of design)</td>
+                        </tr>
+                        <tr class="border-t">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Gold<br/><span class="text-xs text-gray-500">(Premium)</span></td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg" style="background: #BF9850;"></div>
+                                    <span class="font-mono text-sm">#BF9850</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg" style="background: #d4af6a;"></div>
+                                    <span class="font-mono text-sm">#d4af6a</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Premium badges, special offers (1% of design)</td>
+                        </tr>
+                        <tr class="border-t bg-gray-50">
+                            <td class="px-6 py-4 font-montserrat font-semibold">Body<br/><span class="text-xs text-gray-500">(Background)</span></td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg border border-gray-200" style="background: #FFFAFB;"></div>
+                                    <span class="font-mono text-sm">#FFFAFB</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-16 h-16 rounded-lg border border-gray-200" style="background: #1a1d1d;"></div>
+                                    <span class="font-mono text-sm">#1a1d1d</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Page background, main surface (85% of design)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Critical Rules -->
+        <div id="rules" class="mb-16 scroll-mt-24">
+            <h2 class="text-4xl font-playfair font-bold text-spa-ink mb-8 border-b pb-4">Critical Rules</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Rule: Color Contrast -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="material-icons text-4xl text-red-500">error</i>
+                        <h3 class="text-2xl font-playfair font-bold">Color Contrast</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">NEVER use white text on primary/gold backgrounds. It fails WCAG AA accessibility standards and is hard to read.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div style="background: #0ABAB5; color: white;" class="px-4 py-2 rounded-lg font-montserrat font-bold text-sm">FAIL (2.1:1)</div>
+                            <div class="contrast-fail"><i class="material-icons text-base">cancel</i>Forbidden</div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div style="background: #0ABAB5; color: #2B2C28;" class="px-4 py-2 rounded-lg font-montserrat font-bold text-sm">PASS (7.1:1)</div>
+                            <div class="contrast-pass"><i class="material-icons text-base">check_circle</i>Correct</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Rule: Futura Weight -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="material-icons text-4xl text-amber-500">warning</i>
+                        <h3 class="text-2xl font-playfair font-bold">Futura Weight</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">Futura becomes ILLEGIBLE at high weights. Use it ONLY for body text at weights ≤ 500.</p>
+                    <div class="space-y-3">
+                        <div class="border p-3 rounded-lg bg-gray-50">
+                            <p class="font-futura font-bold text-lg">Forbidden: Futura Bold (600+)</p>
+                            <p class="text-xs text-gray-500 font-montserrat">Almost unreadable, especially at small sizes.</p>
+                        </div>
+                        <div class="border p-3 rounded-lg bg-gray-50">
+                            <p class="font-futura font-medium text-lg">Allowed: Futura Medium (500)</p>
+                            <p class="text-xs text-gray-500 font-montserrat">The maximum acceptable weight for body copy.</p>
+                        </div>
+                        <p class="text-gray-700 font-montserrat font-semibold">Solution: Use <span class="text-spa-primary">Montserrat</span> for bold text.</p>
+                    </div>
+                </div>
+                <!-- Rule: Color Distribution -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="material-icons text-4xl text-blue-500">palette</i>
+                        <h3 class="text-2xl font-playfair font-bold">Color Distribution</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">Prioritize white space. Use brand colors as strategic accents, not large fills.</p>
+                    <div class="w-full h-8 rounded-full flex overflow-hidden border">
+                        <div class="bg-spa-body" style="width: 85%" title="85% Body"></div>
+                        <div class="bg-spa-ink" style="width: 10%" title="10% Ink"></div>
+                        <div class="bg-spa-primary" style="width: 4%" title="4% Primary"></div>
+                        <div class="bg-spa-gold" style="width: 1%" title="1% Gold"></div>
+                    </div>
+                    <ul class="mt-3 font-montserrat text-sm space-y-1 text-gray-600">
+                        <li><b>85%</b> White/Body (#FFFAFB)</li>
+                        <li><b>10%</b> Ink/Text (#2B2C28)</li>
+                        <li><b>4%</b> Tiffany Blue (#0ABAB5)</li>
+                        <li><b>1%</b> Gold (#BF9850)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typography -->
+        <div id="typography" class="mb-16 scroll-mt-24">
+            <h2 class="text-4xl font-playfair font-bold text-spa-ink mb-8 border-b pb-4">Typography</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Playfair -->
+                <div class="border-l-4 border-spa-primary pl-6">
+                    <p class="font-montserrat font-semibold text-spa-primary tracking-widest uppercase">Headings</p>
+                    <h3 class="text-3xl font-playfair font-bold mt-2">Playfair</h3>
+                    <p class="mt-2 text-gray-600">Elegant and classic. Used exclusively for main headings (h1, h2, h3) to create a strong visual hierarchy.</p>
+                    <div class="mt-4 bg-white p-4 rounded-lg border">
+                        <p class="font-playfair text-4xl font-bold">Heading 1</p>
+                        <p class="font-playfair text-3xl font-bold">Heading 2</p>
+                        <p class="font-playfair text-2xl font-bold">Heading 3</p>
+                    </div>
+                </div>
+                <!-- Montserrat -->
+                <div class="border-l-4 border-spa-gold pl-6">
+                    <p class="font-montserrat font-semibold text-spa-gold tracking-widest uppercase">UI & BOLD TEXT</p>
+                    <h3 class="text-3xl font-montserrat font-bold mt-2">Montserrat</h3>
+                    <p class="mt-2 text-gray-600">Clean and modern. Used for UI elements like buttons, labels, navigation, and any text that requires a bold weight.</p>
+                    <div class="mt-4 bg-white p-4 rounded-lg border space-y-3">
+                        <button class="btn btn-primary font-montserrat">Book Appointment</button>
+                        <p class="font-montserrat text-lg"><strong>This is bold text.</strong></p>
+                        <p class="font-montserrat text-sm uppercase tracking-wider">Navigation Link</p>
+                    </div>
+                </div>
+                <!-- Futura -->
+                <div class="border-l-4 border-gray-400 pl-6">
+                    <p class="font-montserrat font-semibold text-gray-500 tracking-widest uppercase">Body Text</p>
+                    <h3 class="text-3xl font-futura font-medium mt-2">Futura</h3>
+                    <p class="mt-2 text-gray-600">Geometric and readable. Used for paragraphs and general content. <strong class="font-montserrat text-red-600">NEVER use above 500 weight.</strong></p>
+                    <div class="mt-4 bg-white p-4 rounded-lg border">
+                        <p class="font-futura text-base">
+                            This is a paragraph of body text set in Futura. It's designed for maximum readability in longer-form content. Its clean, geometric shapes provide a comfortable reading experience.
+                        </p>
+                        <p class="font-futura text-base font-light mt-2">
+                            Lighter weights can be used for secondary information.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CSS Variables Reference -->
+        <div id="css-vars" class="mb-16 scroll-mt-24">
+            <h2 class="text-4xl font-playfair font-bold text-spa-ink mb-8 border-b pb-4">CSS Variables Reference</h2>
+            <p class="text-gray-600 mb-6 font-montserrat">Import <code class="bg-gray-100 px-2 py-1 rounded text-sm font-mono">ivy-theme-variables.css</code> to use these CSS custom properties:</p>
+            
+            <div class="bg-gray-900 text-gray-100 p-6 rounded-xl font-mono text-sm overflow-x-auto">
+<pre>/* Light Mode (Default) */
+:root {
+    --ivy-primary: #0ABAB5;
+    --ivy-ink: #2B2C28;
+    --ivy-body-bg: #FFFAFB;
+    --ivy-gold: #BF9850;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+    --ivy-primary: #10c8c2;
+    --ivy-ink: #e8e6e3;
+    --ivy-body-bg: #1a1d1d;
+    --ivy-gold: #d4af6a;
+}
+
+/* Usage Example */
+.my-button {
+    background: var(--ivy-primary);
+    color: var(--ivy-ink);
+    padding: var(--ivy-space-md);
+    border-radius: var(--ivy-radius-full);
+    font-family: var(--ivy-font-ui);
+    transition: var(--ivy-transition-smooth);
+}</pre>
+            </div>
+            
+            <div class="mt-6 bg-blue-50 border-l-4 border-blue-400 p-4 rounded">
+                <p class="font-montserrat text-blue-900">
+                    <strong>💡 Tip:</strong> CSS variables automatically switch when <code class="bg-blue-100 px-2 py-1 rounded text-sm">data-theme="dark"</code> is applied to the <code class="bg-blue-100 px-2 py-1 rounded text-sm">&lt;html&gt;</code> element.
+                </p>
+            </div>
+        </div>
+
+        <!-- Header Components -->
+        <div id="header-components" class="mb-16 scroll-mt-24">
+            <h2 class="text-4xl font-playfair font-bold text-spa-ink mb-8 border-b pb-4">Header Components</h2>
+            <p class="text-gray-600 mb-8 font-montserrat">Two header styles for different page contexts: Standard sticky header and Transparent center overlay.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Standard Header -->
+                <div class="bg-spa-subtle p-6 rounded-xl border-2 border-spa-primary/20">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="px-3 py-1 bg-spa-primary text-spa-ink rounded-full text-xs font-montserrat font-semibold uppercase">Original</span>
+                        <h3 class="text-xl font-playfair font-semibold">Standard Header</h3>
+                    </div>
+                    
+                    <!-- Visual Preview -->
+                    <div class="bg-white rounded-lg overflow-hidden mb-4 border border-gray-200">
+                        <div class="bg-spa-body p-4 border-b border-gray-200">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="font-bold">LOGO</div>
+                                <div class="flex gap-4 text-gray-500">
+                                    <span>Home</span>
+                                    <span>Services</span>
+                                    <span>Contact</span>
+                                </div>
+                                <div class="px-3 py-1 bg-spa-primary text-spa-ink rounded-full font-semibold">Book</div>
+                            </div>
+                        </div>
+                        <div class="h-32 bg-gradient-to-b from-gray-50 to-white"></div>
+                    </div>
+                    
+                    <h4 class="font-montserrat font-semibold text-sm mb-2">Best For:</h4>
+                    <ul class="space-y-1 text-sm text-gray-600 mb-4">
+                        <li class="flex items-start gap-2">
+                            <i class="material-icons text-spa-primary text-base mt-0.5">check_circle</i>
+                            <span>Service pages with white background</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="material-icons text-spa-primary text-base mt-0.5">check_circle</i>
+                            <span>Content pages (blog, articles)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="material-icons text-spa-primary text-base mt-0.5">check_circle</i>
+                            <span>Maximum navigation visibility</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="flex gap-2">
+                        <a href="index.html" class="text-spa-primary hover:underline text-sm font-medium flex items-center gap-1">
+                            <i class="material-icons text-base">visibility</i>
+                            View Demo
+                        </a>
+                        <span class="text-gray-300">|</span>
+                        <a href="/components/global-header.html" class="text-gray-500 hover:text-spa-primary text-sm flex items-center gap-1">
+                            <i class="material-icons text-base">code</i>
+                            Component
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Transparent Center Header -->
+                <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl border-2 border-spa-gold/50 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-spa-gold/10 rounded-full blur-3xl"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="px-3 py-1 bg-spa-gold text-spa-ink rounded-full text-xs font-montserrat font-semibold uppercase">New ⭐</span>
+                            <h3 class="text-xl font-playfair font-semibold text-white">Transparent Center</h3>
+                        </div>
+                        
+                        <!-- Visual Preview -->
+                        <div class="bg-gray-700/30 backdrop-blur-sm rounded-lg overflow-hidden mb-4 border border-white/20">
+                            <div class="p-4 text-center">
+                                <div class="font-bold text-white text-sm mb-2">LOGO</div>
+                                <div class="flex gap-4 text-white/80 text-xs justify-center">
+                                    <span>HOME</span>
+                                    <span>SERVICES</span>
+                                    <span>CONTACT</span>
+                                </div>
+                            </div>
+                            <div class="h-32 bg-gradient-to-b from-gray-600/50 to-transparent"></div>
+                        </div>
+                        
+                        <h4 class="font-montserrat font-semibold text-sm mb-2 text-white">Best For:</h4>
+                        <ul class="space-y-1 text-sm text-gray-300 mb-4">
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-spa-gold text-base mt-0.5">star</i>
+                                <span>Hero with dark background images</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-spa-gold text-base mt-0.5">star</i>
+                                <span>Homepage with video background</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="material-icons text-spa-gold text-base mt-0.5">star</i>
+                                <span>Luxury brand presentation</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="flex gap-2">
+                            <a href="header-comparison.html" class="text-spa-gold hover:underline text-sm font-medium flex items-center gap-1">
+                                <i class="material-icons text-base">visibility</i>
+                                View Demo
+                            </a>
+                            <span class="text-gray-600">|</span>
+                            <a href="/components/global-header-transparent-center.html" class="text-gray-400 hover:text-spa-gold text-sm flex items-center gap-1">
+                                <i class="material-icons text-base">code</i>
+                                Component
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature Comparison Table -->
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                <div class="bg-spa-subtle px-6 py-4 border-b border-gray-200">
+                    <h4 class="font-montserrat font-semibold text-spa-ink">Feature Comparison</h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-montserrat font-semibold text-gray-600 uppercase tracking-wider">Feature</th>
+                                <th class="px-6 py-3 text-center text-xs font-montserrat font-semibold text-gray-600 uppercase tracking-wider">Standard</th>
+                                <th class="px-6 py-3 text-center text-xs font-montserrat font-semibold text-gray-600 uppercase tracking-wider">Transparent Center</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">Layout</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Horizontal (logo + nav)</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Vertical (stacked)</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">Alignment</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Left-aligned</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Center-aligned</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">Initial State</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Solid with blur</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Transparent overlay</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">Text Color</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Dark (for light bg)</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">White (for dark bg)</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">Height</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">~80px</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">~140px</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">Scroll Behavior</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Sticky from start</td>
+                                <td class="px-6 py-4 text-sm text-center text-gray-600">Absolute → Fixed</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">Luxury Feel</td>
+                                <td class="px-6 py-4 text-sm text-center">
+                                    <div class="flex justify-center gap-0.5">
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-center">
+                                    <div class="flex justify-center gap-0.5">
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                        <i class="material-icons text-spa-gold text-base">star</i>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">Versatility</td>
+                                <td class="px-6 py-4 text-sm text-center">
+                                    <div class="flex justify-center gap-0.5">
+                                        <i class="material-icons text-spa-primary text-base">check_circle</i>
+                                        <i class="material-icons text-spa-primary text-base">check_circle</i>
+                                        <i class="material-icons text-spa-primary text-base">check_circle</i>
+                                        <i class="material-icons text-spa-primary text-base">check_circle</i>
+                                        <i class="material-icons text-spa-primary text-base">check_circle</i>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-center">
+                                    <div class="flex justify-center gap-0.5">
+                                        <i class="material-icons text-spa-primary text-base">check_circle</i>
+                                        <i class="material-icons text-spa-primary text-base">check_circle</i>
+                                        <i class="material-icons text-spa-primary text-base">check_circle</i>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Implementation Note -->
+            <div class="mt-6 bg-spa-highlight border-l-4 border-spa-primary p-6 rounded-r-lg">
+                <div class="flex items-start gap-3">
+                    <i class="material-icons text-spa-primary">info</i>
+                    <div>
+                        <h4 class="font-montserrat font-semibold text-spa-ink mb-2">Implementation Guide</h4>
+                        <p class="text-sm text-gray-700 mb-3">
+                            Use <strong>Standard Header</strong> for most pages. Switch to <strong>Transparent Center</strong> only when you have:
+                        </p>
+                        <ul class="text-sm text-gray-700 space-y-1 ml-4">
+                            <li>• Full-screen hero section with dark background</li>
+                            <li>• Background image/video that needs to show through</li>
+                            <li>• Luxury presentation requiring centered elegance</li>
+                        </ul>
+                        <div class="mt-4 flex gap-3">
+                            <a href="header-comparison.html" class="ivy-btn ivy-btn-sm ivy-btn-primary">
+                                <i class="material-icons">compare</i>
+                                Compare Live
+                            </a>
+                            <a href="../TRANSPARENT-HEADER-GUIDE.md" class="ivy-btn ivy-btn-sm ivy-btn-outline">
+                                <i class="material-icons">menu_book</i>
+                                Full Documentation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Button Variants with Hover Effects -->
+        <div id="button-variants" class="mb-16 scroll-mt-24">
+            <h2 class="text-4xl font-playfair font-bold text-spa-ink mb-8 border-b pb-4">Button Variants</h2>
+            <p class="text-gray-600 mb-8 font-montserrat">Complete button style collection with multiple variants for different use cases.</p>
+            
+            <!-- Standard Buttons (No Fill Effect) -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-playfair font-semibold text-spa-ink mb-6">Standard Buttons (Tiffany Blue)</h3>
+                <p class="text-gray-600 mb-6 font-montserrat text-sm">Classic button styles with Tiffany Blue color scheme - No fill animation.</p>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Primary Button -->
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-montserrat font-semibold mb-3 flex items-center gap-2">
+                            <i class="material-icons text-spa-primary">star</i>
+                            Primary
+                        </h4>
+                        <div class="space-y-3 mb-4">
+                            <button class="ivy-btn ivy-btn-primary">Đặt lịch ngay</button>
+                            <button class="ivy-btn ivy-btn-primary ivy-btn-lg">Book Now</button>
+                        </div>
+                        <code class="text-xs bg-gray-50 p-2 rounded block">ivy-btn-primary</code>
+                    </div>
+                    
+                    <!-- Secondary Button -->
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-montserrat font-semibold mb-3 flex items-center gap-2">
+                            <i class="material-icons text-spa-primary">radio_button_checked</i>
+                            Secondary
+                        </h4>
+                        <div class="space-y-3 mb-4">
+                            <button class="ivy-btn ivy-btn-secondary">Tìm hiểu thêm</button>
+                            <button class="ivy-btn ivy-btn-secondary ivy-btn-lg">Learn More</button>
+                        </div>
+                        <code class="text-xs bg-gray-50 p-2 rounded block">ivy-btn-secondary</code>
+                    </div>
+                    
+                    <!-- Outline Button -->
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-montserrat font-semibold mb-3 flex items-center gap-2">
+                            <i class="material-icons text-spa-primary">panorama_fish_eye</i>
+                            Outline
+                        </h4>
+                        <div class="space-y-3 mb-4">
+                            <button class="ivy-btn ivy-btn-outline">Xem chi tiết</button>
+                            <button class="ivy-btn ivy-btn-outline ivy-btn-lg">View Details</button>
+                        </div>
+                        <code class="text-xs bg-gray-50 p-2 rounded block">ivy-btn-outline</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simple Light/Dark Buttons (No Fill) -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-playfair font-semibold text-spa-ink mb-6">Simple Light & Dark Buttons</h3>
+                <p class="text-gray-600 mb-6 font-montserrat text-sm">Clean white/black buttons without fill animation - For minimal designs.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Light Button (Simple) -->
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-8 rounded-xl border border-gray-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="material-icons text-3xl text-gray-700">light_mode</i>
+                            <h4 class="text-xl font-playfair font-bold">Light Button (Simple)</h4>
+                        </div>
+                        <p class="text-gray-700 mb-6">White background with subtle hover effect - No fill animation.</p>
+                        
+                        <div class="space-y-4 mb-6">
+                            <button class="ivy-btn ivy-btn-light">Đặt lịch ngay</button>
+                            <button class="ivy-btn ivy-btn-light ivy-btn-lg">Book Appointment</button>
+                        </div>
+                        
+                        <div class="bg-white p-3 rounded-lg font-mono text-xs">
+                            <code>&lt;button class="ivy-btn ivy-btn-light"&gt;Text&lt;/button&gt;</code>
+                        </div>
+                        
+                        <div class="mt-4 text-sm text-gray-600 bg-white p-3 rounded-lg">
+                            <p><strong>Default:</strong> White background</p>
+                            <p><strong>Hover:</strong> Light gray background</p>
+                            <p><strong>Use case:</strong> Clean minimal design</p>
+                        </div>
+                    </div>
+
+                    <!-- Dark Button (Simple) -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl border border-gray-700 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="material-icons text-3xl text-gray-300">dark_mode</i>
+                            <h4 class="text-xl font-playfair font-bold text-white">Dark Button (Simple)</h4>
+                        </div>
+                        <p class="text-gray-300 mb-6">Dark background with subtle hover effect - No fill animation.</p>
+                        
+                        <div class="space-y-4 mb-6">
+                            <button class="ivy-btn ivy-btn-dark">Đặt lịch ngay</button>
+                            <button class="ivy-btn ivy-btn-dark ivy-btn-lg">Book Appointment</button>
+                        </div>
+                        
+                        <div class="bg-gray-950 p-3 rounded-lg font-mono text-xs text-gray-300">
+                            <code>&lt;button class="ivy-btn ivy-btn-dark"&gt;Text&lt;/button&gt;</code>
+                        </div>
+                        
+                        <div class="mt-4 text-sm text-gray-300 bg-gray-950 p-3 rounded-lg">
+                            <p><strong>Default:</strong> Dark background (#131515)</p>
+                            <p><strong>Hover:</strong> Lighter dark shade</p>
+                            <p><strong>Use case:</strong> Dark mode interfaces</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fill Effect Buttons -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-playfair font-semibold text-spa-ink mb-6">Light & Dark Buttons with Fill Effect ✨</h3>
+                <p class="text-gray-600 mb-6 font-montserrat text-sm">Premium buttons with smooth Tiffany Blue fill animation from bottom to top.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Light Button Fill -->
+                    <div class="bg-white p-8 rounded-xl border-2 border-spa-primary/30 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="material-icons text-3xl text-spa-primary">wb_sunny</i>
+                            <h4 class="text-xl font-playfair font-bold">Light Button (Fill)</h4>
+                        </div>
+                        <p class="text-gray-700 mb-6">White background with Tiffany Blue fill from bottom to top on hover.</p>
+                        
+                        <div class="space-y-4 mb-6">
+                            <button class="ivy-btn ivy-btn-light-fill">Đặt lịch ngay</button>
+                            <button class="ivy-btn ivy-btn-light-fill ivy-btn-lg">Book Appointment</button>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-3 rounded-lg font-mono text-xs">
+                            <code>&lt;button class="ivy-btn ivy-btn-light-fill"&gt;Text&lt;/button&gt;</code>
+                        </div>
+                        
+                        <div class="mt-4 text-sm text-gray-600 bg-spa-highlight p-3 rounded-lg border-l-4 border-spa-primary">
+                            <p><strong>Default:</strong> White background, dark text</p>
+                            <p><strong>Hover:</strong> Tiffany Blue fills bottom→top (0→100%)</p>
+                            <p><strong>Transition:</strong> 0.5s smooth cubic-bezier</p>
+                            <p><strong>Use case:</strong> Premium CTAs, hero sections</p>
+                        </div>
+                    </div>
+
+                    <!-- Dark Button Fill -->
+                    <div class="bg-gray-900 p-8 rounded-xl border-2 border-spa-primary shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="material-icons text-3xl text-spa-primary">nightlight</i>
+                            <h4 class="text-xl font-playfair font-bold text-white">Dark Button (Fill)</h4>
+                        </div>
+                        <p class="text-gray-300 mb-6">Dark background with Tiffany Blue fill from bottom to top on hover.</p>
+                        
+                        <div class="space-y-4 mb-6">
+                            <button class="ivy-btn ivy-btn-dark-fill">Đặt lịch ngay</button>
+                            <button class="ivy-btn ivy-btn-dark-fill ivy-btn-lg">Book Appointment</button>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-3 rounded-lg font-mono text-xs text-gray-300">
+                            <code>&lt;button class="ivy-btn ivy-btn-dark-fill"&gt;Text&lt;/button&gt;</code>
+                        </div>
+                        
+                        <div class="mt-4 text-sm text-gray-300 bg-spa-primary/10 p-3 rounded-lg border-l-4 border-spa-primary">
+                            <p><strong>Default:</strong> Dark background (#131515), light text</p>
+                            <p><strong>Hover:</strong> Tiffany Blue fills bottom→top (0→100%)</p>
+                            <p><strong>Transition:</strong> 0.5s smooth cubic-bezier</p>
+                            <p><strong>Use case:</strong> Dark hero sections, overlays</p>
+                        </div>
+                    </div>
+
+                    <!-- Outline Fill Button -->
+                    <div class="bg-white rounded-xl p-6 border-2 border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-lg font-montserrat font-bold text-spa-ink">Outline Fill ✨</h4>
+                            <span class="text-xs font-montserrat font-semibold px-3 py-1 rounded-full bg-spa-primary/10 text-spa-primary border border-spa-primary/30">
+                                NEW
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6">Tiffany Blue border with transparent background. Fills with Tiffany Blue from bottom to top on hover.</p>
+                        
+                        <div class="space-y-4 mb-6">
+                            <button class="ivy-btn ivy-btn-outline-fill">Xem thêm</button>
+                            <button class="ivy-btn ivy-btn-outline-fill ivy-btn-lg">Learn More</button>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-3 rounded-lg font-mono text-xs text-gray-300">
+                            <code>&lt;button class="ivy-btn ivy-btn-outline-fill"&gt;Text&lt;/button&gt;</code>
+                        </div>
+                        
+                        <div class="mt-4 text-sm text-gray-600 bg-spa-primary/10 p-3 rounded-lg border-l-4 border-spa-primary">
+                            <p><strong>Default:</strong> Transparent background, Tiffany Blue border & text</p>
+                            <p><strong>Hover:</strong> Tiffany Blue fills bottom→top, text turns white</p>
+                            <p><strong>Transition:</strong> 0.5s smooth cubic-bezier</p>
+                            <p><strong>Use case:</strong> Secondary CTAs, ghost buttons with premium feel</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Explanation -->
+            <div class="bg-gradient-to-br from-spa-highlight to-spa-subtle p-8 rounded-xl border border-spa-primary/20">
+                <div class="flex items-start gap-4">
+                    <i class="material-icons text-4xl text-spa-primary">auto_awesome</i>
+                    <div>
+                        <h4 class="text-xl font-montserrat font-bold text-spa-ink mb-3">Fill Effect Technical Details</h4>
+                        <p class="text-gray-700 mb-4">
+                            The <code class="bg-white px-2 py-1 rounded text-sm font-mono">-fill</code> variants use a vertical gradient with 
+                            <code class="bg-white px-2 py-1 rounded text-sm font-mono">background-size: 100% 200%</code> 
+                            and animate the <code class="bg-white px-2 py-1 rounded text-sm font-mono">background-position</code> 
+                            on hover, creating a smooth fill effect from bottom to top.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white p-4 rounded-lg">
+                                <p class="font-montserrat font-semibold mb-2">Animation Properties:</p>
+                                <ul class="space-y-1 text-gray-600">
+                                    <li>• <strong>Transition:</strong> 0.5s cubic-bezier(0.25, 1, 0.5, 1)</li>
+                                    <li>• <strong>Direction:</strong> Bottom to top (0→100%)</li>
+                                    <li>• <strong>Fill color:</strong> Tiffany Blue (#0ABAB5)</li>
+                                    <li>• <strong>Text color:</strong> Adjusts for contrast</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <p class="font-montserrat font-semibold mb-2">When to Use:</p>
+                                <ul class="space-y-1 text-gray-600">
+                                    <li>✅ <strong>-fill:</strong> Premium CTAs, hero sections</li>
+                                    <li>✅ <strong>Standard:</strong> Forms, navigation, general UI</li>
+                                    <li>✅ <strong>Simple:</strong> Minimal designs, secondary actions</li>
+                                    <li>✅ <strong>-outline-fill:</strong> Ghost buttons with premium animation</li>
+                                    <li>💡 Mix and match based on page context</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleIcon = document.getElementById('theme-toggle-icon');
+        const docElement = document.documentElement;
+
+        // Set initial theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        docElement.setAttribute('data-theme', savedTheme);
+        if (themeToggleIcon) {
+            themeToggleIcon.textContent = savedTheme === 'dark' ? 'brightness_7' : 'brightness_4';
+        }
+
+        // Listener for toggle button
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = docElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                docElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                if (themeToggleIcon) {
+                    themeToggleIcon.textContent = newTheme === 'dark' ? 'brightness_7' : 'brightness_4';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

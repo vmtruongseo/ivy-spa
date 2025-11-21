@@ -1,0 +1,179 @@
+﻿<!-- Reviews Sort Controls -->
+<div class="reviews-sort">
+  <div class="sort-info">
+    <span class="result-count font-montserrat">Hiển thị <strong>2,458</strong> đánh giá</span>
+  </div>
+
+  <div class="sort-control">
+    <label for="sortSelect" class="sort-label font-montserrat">Sắp xếp:</label>
+    <select id="sortSelect" class="sort-select" onchange="handleSortChange(this.value)">
+      <option value="newest">Mới nhất</option>
+      <option value="highest">Đánh giá cao nhất</option>
+      <option value="lowest">Đánh giá thấp nhất</option>
+      <option value="most-helpful">Hữu ích nhất</option>
+      <option value="with-photos">Có ảnh trước</option>
+    </select>
+  </div>
+</div>
+
+<style>
+  .reviews-sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+
+  .sort-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .result-count {
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  .result-count strong {
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  .sort-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sort-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .sort-select {
+    padding: 10px 16px;
+    background: var(--background-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232B2C28' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+
+  [data-theme="dark"] .sort-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23e8e6e3' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  }
+
+  .sort-select:hover {
+    border-color: var(--primary-color);
+  }
+
+  .sort-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+  }
+
+  /* ==================== DARK MODE ==================== */
+  [data-theme="dark"] .reviews-sort {
+    background: rgba(26, 29, 29, 0.7);
+    border-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .result-count {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .result-count strong {
+    color: var(--primary-color);
+  }
+
+  [data-theme="dark"] .sort-label {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .sort-select {
+    background-color: rgba(26, 29, 29, 0.6);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .sort-select:hover {
+    border-color: var(--primary-color);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .reviews-sort {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    .sort-info,
+    .sort-control {
+      justify-content: space-between;
+    }
+
+    .sort-control {
+      width: 100%;
+    }
+
+    .sort-select {
+      flex: 1;
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .result-count {
+      font-size: 14px;
+    }
+
+    .sort-label {
+      font-size: 14px;
+    }
+
+    .sort-select {
+      font-size: 14px;
+      padding: 8px 14px;
+      padding-right: 32px;
+    }
+  }
+</style>
+
+<script>
+  function handleSortChange(sortValue) {
+    console.log('Sort changed to:', sortValue);
+
+    // Trigger custom event for reviews grid to listen
+    window.dispatchEvent(new CustomEvent('sortChanged', {
+      detail: { sortBy: sortValue }
+    }));
+
+    // Update result count with animation
+    const resultCount = document.querySelector('.result-count strong');
+    if (resultCount) {
+      resultCount.style.opacity = '0';
+      setTimeout(() => {
+        // In real app, this would update based on actual filtered results
+        resultCount.style.opacity = '1';
+      }, 150);
+    }
+  }
+</script>

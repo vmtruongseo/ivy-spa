@@ -1,0 +1,312 @@
+﻿<!-- Awards & Achievements Showcase Section - Simplified -->
+<section class="awards-showcase">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Thành Tựu & Chứng Nhận</span>
+            <h2 class="section-title">
+                Được Tin Tưởng <span class="title-highlight">& Chứng Nhận</span>
+            </h2>
+            <p class="section-description">
+                IVY tự hào phục vụ cộng đồng Greater Toronto Area với tiêu chuẩn chất lượng cao 
+                và cam kết mang đến trải nghiệm làm đẹp tốt nhất.
+            </p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <span class="material-icons">emoji_events</span>
+                </div>
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <span class="material-icons">verified</span>
+                </div>
+                <div class="stat-number">3</div>
+                <div class="stat-label">Locations</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <span class="material-icons">local_fire_department</span>
+                </div>
+                <div class="stat-number">20K+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <span class="material-icons">star_rate</span>
+                </div>
+                <div class="stat-number">4.9/5</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+
+        <!-- Certifications & Badges - Simple Grid -->
+        <div class="certifications-grid">
+            <div class="cert-badge">
+                <div class="cert-icon">
+                    <span class="material-icons">workspace_premium</span>
+                </div>
+                <h3 class="cert-title">Licensed Professional</h3>
+                <p class="cert-desc">Certified beauty specialists</p>
+            </div>
+
+            <div class="cert-badge">
+                <div class="cert-icon">
+                    <span class="material-icons">health_and_safety</span>
+                </div>
+                <h3 class="cert-title">Health & Safety</h3>
+                <p class="cert-desc">Strict sanitation protocols</p>
+            </div>
+
+            <div class="cert-badge">
+                <div class="cert-icon">
+                    <span class="material-icons">handshake</span>
+                </div>
+                <h3 class="cert-title">K-Beauty Partner</h3>
+                <p class="cert-desc">Korean technology certified</p>
+            </div>
+
+            <div class="cert-badge">
+                <div class="cert-icon">
+                    <span class="material-icons">support_agent</span>
+                </div>
+                <h3 class="cert-title">Excellence Service</h3>
+                <p class="cert-desc">98% customer satisfaction</p>
+            </div>
+
+            <div class="cert-badge">
+                <div class="cert-icon">
+                    <span class="material-icons">eco</span>
+                </div>
+                <h3 class="cert-title">Eco-Friendly</h3>
+                <p class="cert-desc">Green business practices</p>
+            </div>
+
+            <div class="cert-badge">
+                <div class="cert-icon">
+                    <span class="material-icons">verified_user</span>
+                </div>
+                <h3 class="cert-title">Quality Assured</h3>
+                <p class="cert-desc">ISO standard compliant</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.awards-showcase {
+    padding: 80px 0;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+[data-theme="dark"] .awards-showcase {
+    background: var(--ivy-body, #1a1d1d);
+}
+
+.awards-showcase .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.awards-showcase .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+    margin-bottom: 80px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 40px 24px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .stat-card {
+    background: var(--ivy-surface, #262929);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.15);
+}
+
+.stat-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.1) 0%, 
+        rgba(191, 152, 80, 0.1) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon .material-icons {
+    font-size: 32px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.stat-number {
+    font-family: 'Playfair', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+[data-theme="dark"] .stat-number {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(43, 44, 40, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .stat-label {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Certifications Grid */
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.cert-badge {
+    text-align: center;
+    padding: 32px 24px;
+    background: white;
+    border: 2px solid rgba(10, 186, 181, 0.1);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .cert-badge {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+.cert-badge:hover {
+    border-color: var(--ivy-primary, #0ABAB5);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.15);
+}
+
+.cert-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cert-icon .material-icons {
+    font-size: 28px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.cert-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .cert-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.cert-desc {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.7);
+    margin: 0;
+}
+
+[data-theme="dark"] .cert-desc {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-bottom: 60px;
+    }
+    
+    .certifications-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .awards-showcase {
+        padding: 60px 0;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 48px;
+    }
+    
+    .stat-card {
+        padding: 24px 16px;
+    }
+    
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 16px;
+    }
+    
+    .stat-icon .material-icons {
+        font-size: 24px;
+    }
+    
+    .stat-number {
+        font-size: 32px;
+    }
+    
+    .stat-label {
+        font-size: 14px;
+    }
+    
+    .certifications-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .cert-badge {
+        padding: 24px 20px;
+    }
+}
+</style>

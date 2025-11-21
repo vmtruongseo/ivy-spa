@@ -1,0 +1,258 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Icons Test - All Solutions</title>
+    
+    <!-- Solution 1: Google Fonts CDN (Original) -->
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    
+    <!-- Solution 2: Material Symbols (Alternative) -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 40px;
+            background: #FFFAFB;
+            color: #2B2C28;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 24px;
+            margin-bottom: 24px;
+            border-radius: 8px;
+            border: 1px solid #EBFBFA;
+        }
+        
+        h2 {
+            color: #0ABAB5;
+            margin-bottom: 16px;
+        }
+        
+        .icon-row {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: #FFFAFB;
+            border-radius: 4px;
+        }
+        
+        /* Original Material Icons */
+        .material-icons {
+            font-family: 'Material Icons';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            font-feature-settings: 'liga';
+        }
+        
+        /* Material Symbols (Alternative) */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Unicode Fallback */
+        .icon-unicode {
+            font-size: 24px;
+            display: inline-block;
+        }
+        
+        .status {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .status.working {
+            background: #EBFBFA;
+            color: #0ABAB5;
+        }
+        
+        .status.broken {
+            background: #FFE6E6;
+            color: #D32F2F;
+        }
+        
+        code {
+            background: #2B2C28;
+            color: #0ABAB5;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Material Icons Diagnostic Test</h1>
+    
+    <div class="test-section">
+        <h2>Solution 1: Material Icons (Original)</h2>
+        <div class="icon-row">
+            <span class="material-icons">home</span>
+            <code>class="material-icons"</code>
+            <span>home</span>
+            <span class="status" id="status1">Testing...</span>
+        </div>
+        <div class="icon-row">
+            <span class="material-icons">chevron_right</span>
+            <code>chevron_right</code>
+            <span class="status" id="status2">Testing...</span>
+        </div>
+        <div class="icon-row">
+            <span class="material-icons">star</span>
+            <code>star</code>
+            <span class="status" id="status3">Testing...</span>
+        </div>
+        <div class="icon-row">
+            <span class="material-icons">check_circle</span>
+            <code>check_circle</code>
+            <span class="status" id="status4">Testing...</span>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Solution 2: Material Symbols Outlined (Alternative)</h2>
+        <div class="icon-row">
+            <span class="material-symbols-outlined">home</span>
+            <code>class="material-symbols-outlined"</code>
+            <span>home</span>
+            <span class="status" id="status5">Testing...</span>
+        </div>
+        <div class="icon-row">
+            <span class="material-symbols-outlined">chevron_right</span>
+            <code>chevron_right</code>
+            <span class="status" id="status6">Testing...</span>
+        </div>
+        <div class="icon-row">
+            <span class="material-symbols-outlined">star</span>
+            <code>star</code>
+            <span class="status" id="status7">Testing...</span>
+        </div>
+        <div class="icon-row">
+            <span class="material-symbols-outlined">check_circle</span>
+            <code>check_circle</code>
+            <span class="status" id="status8">Testing...</span>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Solution 3: Unicode Fallback (No External Font)</h2>
+        <div class="icon-row">
+            <span class="icon-unicode">🏠</span>
+            <code>Unicode Emoji</code>
+            <span>home (🏠)</span>
+            <span class="status working">Always Works</span>
+        </div>
+        <div class="icon-row">
+            <span class="icon-unicode">›</span>
+            <code>›</code>
+            <span>chevron_right (›)</span>
+            <span class="status working">Always Works</span>
+        </div>
+        <div class="icon-row">
+            <span class="icon-unicode">★</span>
+            <code>★</code>
+            <span>star (★)</span>
+            <span class="status working">Always Works</span>
+        </div>
+        <div class="icon-row">
+            <span class="icon-unicode">✓</span>
+            <code>✓</code>
+            <span>check (✓)</span>
+            <span class="status working">Always Works</span>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Diagnostic Information</h2>
+        <div id="diagnostics">
+            <p>Checking font loading status...</p>
+        </div>
+    </div>
+    
+    <script>
+        // Check if Material Icons font is loaded
+        document.fonts.ready.then(() => {
+            const diagnostics = [];
+            
+            // Check Material Icons
+            const hasMaterialIcons = document.fonts.check('24px "Material Icons"');
+            diagnostics.push(`Material Icons: ${hasMaterialIcons ? '✅ Loaded' : '❌ Not Loaded'}`);
+            
+            // Check Material Symbols
+            const hasMaterialSymbols = document.fonts.check('24px "Material Symbols Outlined"');
+            diagnostics.push(`Material Symbols: ${hasMaterialSymbols ? '✅ Loaded' : '❌ Not Loaded'}`);
+            
+            // Update status indicators
+            const icons1 = document.querySelectorAll('.material-icons');
+            icons1.forEach((icon, i) => {
+                const status = document.getElementById(`status${i + 1}`);
+                if (hasMaterialIcons) {
+                    status.textContent = '✅ Working';
+                    status.className = 'status working';
+                } else {
+                    status.textContent = '❌ Broken';
+                    status.className = 'status broken';
+                }
+            });
+            
+            const icons2 = document.querySelectorAll('.material-symbols-outlined');
+            icons2.forEach((icon, i) => {
+                const status = document.getElementById(`status${i + 5}`);
+                if (hasMaterialSymbols) {
+                    status.textContent = '✅ Working';
+                    status.className = 'status working';
+                } else {
+                    status.textContent = '❌ Broken';
+                    status.className = 'status broken';
+                }
+            });
+            
+            // Show diagnostics
+            document.getElementById('diagnostics').innerHTML = `
+                <p><strong>Font Loading Status:</strong></p>
+                <ul>
+                    ${diagnostics.map(d => `<li>${d}</li>`).join('')}
+                </ul>
+                <p><strong>Recommendation:</strong></p>
+                ${hasMaterialIcons ? 
+                    '<p style="color: #0ABAB5;">✅ Material Icons are working! Use <code>class="material-icons"</code></p>' :
+                    hasMaterialSymbols ?
+                    '<p style="color: #BF9850;">⚠️ Use Material Symbols instead: <code>class="material-symbols-outlined"</code></p>' :
+                    '<p style="color: #D32F2F;">❌ Use Unicode fallback or check network/CSP settings</p>'
+                }
+            `;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1713 @@
+<!-- 
+  ✍️ Review Submission Form Component
+  Interactive form for customers to submit reviews
+  
+  Features:
+  - Star rating input
+  - Service selection
+  - Photo upload (multiple)
+  - Form validation
+  - i18n support
+-->
+
+<div class="review-form-modal" id="reviewFormModal" style="display: none;">
+  <div class="modal-overlay" onclick="closeReviewForm()"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title font-playfair" data-i18n="reviews.writeReview">Viết Đánh Giá</h3>
+      <button class="modal-close" onclick="closeReviewForm()" aria-label="Close">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <form id="reviewSubmissionForm" class="review-form" onsubmit="submitReview(event)">
+      <!-- Customer Info -->
+      <div class="form-section">
+        <h4 class="section-title--medium font-montserrat" data-i18n="reviews.yourInfo">Thông tin của bạn</h4>
+        
+        <div class="form-group">
+          <label for="reviewerName" data-i18n="reviews.fullName">Họ và tên <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="reviewerName" 
+            name="reviewerName" 
+            class="form-input" 
+            required 
+            data-i18n-placeholder="reviews.fullNamePlaceholder"
+            placeholder="Nguyễn Văn A"
+          >
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reviewerPhone" data-i18n="reviews.phone">Số điện thoại <span class="required">*</span></label>
+            <input 
+              type="tel" 
+              id="reviewerPhone" 
+              name="reviewerPhone" 
+              class="form-input" 
+              required 
+              pattern="[0-9]{10,11}"
+              data-i18n-placeholder="reviews.phonePlaceholder"
+              placeholder="0987654321"
+            >
+          </div>
+          <div class="form-group">
+            <label for="reviewerEmail" data-i18n="reviews.email">Email</label>
+            <input 
+              type="email" 
+              id="reviewerEmail" 
+              name="reviewerEmail" 
+              class="form-input"
+              data-i18n-placeholder="reviews.emailPlaceholder" 
+              placeholder="email@example.com"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Selection with Search & Autocomplete -->
+      <div class="form-section">
+        <h4 class="section-title--medium font-montserrat" data-i18n="reviews.serviceUsed">Dịch vụ đã sử dụng</h4>
+        
+        <div class="form-group">
+          <label for="serviceSearch" data-i18n="reviews.selectService">Chọn dịch vụ <span class="required">*</span></label>
+          
+          <!-- Search Input with Autocomplete -->
+          <div class="service-search-wrapper">
+            <div class="search-input-container">
+              <span class="material-icons search-icon">search</span>
+              <input 
+                type="text" 
+                id="serviceSearch" 
+                class="form-input service-search-input" 
+                data-i18n-placeholder="reviews.searchServicePlaceholder"
+                placeholder="Tìm kiếm dịch vụ..."
+                autocomplete="off"
+                onkeyup="filterServices(this.value)"
+                onfocus="showServiceDropdown()"
+              >
+              <button type="button" class="clear-search" onclick="clearServiceSearch()" style="display: none;">
+                <span class="material-icons">close</span>
+              </button>
+            </div>
+            
+            <!-- Hidden input for form submission -->
+            <input type="hidden" id="serviceSelect" name="serviceId" required>
+            
+            <!-- Autocomplete Dropdown -->
+            <div class="service-dropdown" id="serviceDropdown" style="display: none;">
+              <div class="service-dropdown-header">
+                <span data-i18n="reviews.allServices">Tất cả dịch vụ</span>
+                <span class="service-count" id="serviceCount"></span>
+              </div>
+              
+              <div class="service-list" id="serviceList">
+                <!-- Services loaded dynamically from services.json -->
+              </div>
+              
+              <div class="no-results" id="noServiceResults" style="display: none;">
+                <span class="material-icons">search_off</span>
+                <p data-i18n="reviews.noServicesFound">Không tìm thấy dịch vụ</p>
+                <small data-i18n="reviews.tryDifferentKeyword">Thử từ khóa khác</small>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Selected Services Display (Multi-select) -->
+          <div class="selected-services-container" id="selectedServicesContainer" style="display: none;">
+            <!-- Selected services will be rendered here -->
+          </div>
+          
+          <!-- DEPRECATED: Single service display - kept for backwards compatibility -->
+          <div class="selected-service" id="selectedService" style="display: none;">
+            <div class="selected-service-content">
+              <span class="material-icons">check_circle</span>
+              <div class="selected-service-info">
+                <strong id="selectedServiceName"></strong>
+                <small id="selectedServiceCategory"></small>
+              </div>
+            </div>
+            <button type="button" class="change-service" onclick="changeService()" data-i18n="reviews.changeService">
+              Đổi dịch vụ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rating -->
+      <div class="form-section">
+        <h4 class="section-title--medium font-montserrat" data-i18n="reviews.yourRating">Đánh giá của bạn</h4>
+        
+        <div class="form-group">
+          <label data-i18n="reviews.ratingLabel">Xếp hạng <span class="required">*</span></label>
+          <div class="rating-input" id="ratingInput">
+            <input type="hidden" id="ratingValue" name="rating" value="0" required>
+            <div class="stars-input">
+              <button type="button" class="star-btn" data-rating="1" onclick="setRating(1)">
+                <span class="material-icons">star_outline</span>
+              </button>
+              <button type="button" class="star-btn" data-rating="2" onclick="setRating(2)">
+                <span class="material-icons">star_outline</span>
+              </button>
+              <button type="button" class="star-btn" data-rating="3" onclick="setRating(3)">
+                <span class="material-icons">star_outline</span>
+              </button>
+              <button type="button" class="star-btn" data-rating="4" onclick="setRating(4)">
+                <span class="material-icons">star_outline</span>
+              </button>
+              <button type="button" class="star-btn" data-rating="5" onclick="setRating(5)">
+                <span class="material-icons">star_outline</span>
+              </button>
+            </div>
+            <span class="rating-text" id="ratingText" data-i18n="reviews.selectRating">Chọn số sao</span>
+          </div>
+          <p class="form-hint" data-i18n="reviews.ratingHint">
+            1 = Rất không hài lòng, 5 = Rất hài lòng
+          </p>
+        </div>
+      </div>
+
+      <!-- Review Content -->
+      <div class="form-section">
+        <h4 class="section-title--medium font-montserrat" data-i18n="reviews.yourReview">Nội dung đánh giá</h4>
+        
+        <div class="form-group">
+          <label for="reviewTitle" data-i18n="reviews.reviewTitle">Tiêu đề <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="reviewTitle" 
+            name="title" 
+            class="form-input" 
+            required
+            maxlength="100"
+            data-i18n-placeholder="reviews.reviewTitlePlaceholder"
+            placeholder="Tóm tắt trải nghiệm của bạn"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="reviewContent" data-i18n="reviews.reviewContent">Chi tiết đánh giá <span class="required">*</span></label>
+          <textarea 
+            id="reviewContent" 
+            name="content" 
+            class="form-textarea" 
+            rows="6" 
+            required
+            minlength="50"
+            maxlength="1000"
+            data-i18n-placeholder="reviews.reviewContentPlaceholder"
+            placeholder="Chia sẻ chi tiết về trải nghiệm của bạn: chất lượng dịch vụ, nhân viên, không gian, kết quả..."
+          ></textarea>
+          <div class="char-count">
+            <span id="charCount">0</span> / 1000 <span data-i18n="reviews.characters">ký tự</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Upload -->
+      <div class="form-section">
+        <h4 class="section-title--medium font-montserrat" data-i18n="reviews.photos">Hình ảnh (tùy chọn)</h4>
+        
+        <div class="form-group">
+          <label class="photo-upload-label">
+            <input 
+              type="file" 
+              id="reviewPhotos" 
+              name="photos" 
+              accept="image/*" 
+              multiple 
+              class="photo-input"
+              onchange="handlePhotoUpload(event)"
+            >
+            <div class="upload-area">
+              <span class="material-icons">add_photo_alternate</span>
+              <span data-i18n="reviews.uploadPhotos">Thêm ảnh (tối đa 5 ảnh)</span>
+            </div>
+          </label>
+          
+          <div id="photoPreview" class="photo-preview"></div>
+          
+          <p class="form-hint" data-i18n="reviews.photoHint">
+            Ảnh thực tế giúp đánh giá của bạn hữu ích hơn
+          </p>
+        </div>
+      </div>
+
+      <!-- Terms -->
+      <div class="form-section">
+        <label class="checkbox-label">
+          <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+          <span data-i18n="reviews.agreeTerms">
+            Tôi xác nhận thông tin trên là trung thực và đồng ý cho IVY Beauty Spa sử dụng đánh giá này trên website và các kênh marketing
+          </span>
+        </label>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" onclick="closeReviewForm()" data-i18n="common.cancel">
+          Hủy
+        </button>
+        <button type="submit" class="btn-primary" data-i18n="reviews.submitReview">
+          <span class="material-icons">send</span>
+          <span>Gửi Đánh Giá</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Success Message -->
+<div class="toast-notification" id="reviewToast" style="display: none;">
+  <div class="toast-content">
+    <span class="material-icons toast-icon">check_circle</span>
+    <div class="toast-message">
+      <strong data-i18n="reviews.thankYou">Cảm ơn bạn!</strong>
+      <p data-i18n="reviews.reviewReceived">Đánh giá của bạn đã được gửi thành công</p>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Review Form Modal */
+.review-form-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+  background: white;
+  z-index: 10;
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--spa-ink);
+  margin: 0;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #F3F4F6;
+  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  background: var(--spa-primary);
+  color: white;
+}
+
+.review-form {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.form-section {
+  margin-bottom: 24px;
+}
+
+.form-section .section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--spa-ink);
+  margin-bottom: 12px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--spa-ink);
+  margin-bottom: 6px;
+}
+
+.required {
+  color: #EF4444;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-family: 'Futura', sans-serif;
+  font-size: 14px;
+  color: var(--spa-ink);
+  transition: all 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--spa-primary);
+  box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-hint {
+  font-size: 13px;
+  color: #6B7280;
+  margin-top: 6px;
+}
+
+/* Rating Input */
+.rating-input {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stars-input {
+  display: flex;
+  gap: 8px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  transition: all 0.2s;
+}
+
+.star-btn .material-icons {
+  font-size: 36px;
+  color: #D1D5DB;
+  transition: all 0.2s;
+}
+
+.star-btn:hover .material-icons,
+.star-btn.active .material-icons {
+  color: var(--spa-gold);
+  transform: scale(1.1);
+}
+
+.rating-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: #6B7280;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 13px;
+  color: #9CA3AF;
+  margin-top: 6px;
+}
+
+/* Service Search & Autocomplete */
+.service-search-wrapper {
+  position: relative;
+}
+
+.search-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: #9CA3AF;
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.service-search-input {
+  width: 100%;
+  padding: 12px 44px 12px 44px !important;
+  font-size: 15px;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-family: 'Futura', sans-serif;
+  transition: all 0.2s;
+}
+
+.service-search-input:focus {
+  border-color: var(--spa-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+}
+
+.clear-search {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9CA3AF;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.clear-search:hover {
+  background: #F3F4F6;
+  color: var(--spa-ink);
+}
+
+/* Autocomplete Dropdown */
+.service-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #E5E7EB;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 100;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #E5E7EB;
+  background: #F9FAFB;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6B7280;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.service-count {
+  color: var(--spa-primary);
+}
+
+.service-list {
+  padding: 8px;
+}
+
+.service-category {
+  margin-bottom: 12px;
+}
+
+.service-category:last-child {
+  margin-bottom: 0;
+}
+
+.category-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--spa-ink);
+  background: #F9FAFB;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.category-label .material-icons {
+  font-size: 18px;
+  color: var(--spa-primary);
+}
+
+.category-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: #9CA3AF;
+}
+
+.category-services {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* .service-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+} */
+
+/* .service-item:hover {
+  background: var(--spa-highlight);
+  border-color: var(--spa-primary);
+}
+
+.service-item.selected {
+  background: var(--spa-highlight);
+  border-color: var(--spa-primary);
+}
+ 
+.service-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.service-icon {
+  font-size: 24px;
+  color: var(--spa-primary);
+}
+
+.service-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.service-name {
+  font-family: 'Futura', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--spa-ink);
+}
+
+.service-category-tag {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.service-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--spa-primary);
+  white-space: nowrap;
+}
+
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: #9CA3AF;
+}
+
+.no-results .material-icons {
+  font-size: 64px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.no-results p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #6B7280;
+  margin: 0 0 4px 0;
+}
+
+.no-results small {
+  font-size: 13px;
+  color: #9CA3AF;
+}
+
+/* Selected Service Display */
+/* .selected-service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--spa-highlight);
+  border: 2px solid var(--spa-primary);
+  border-radius: 12px;
+  margin-top: 12px;
+} */
+
+/* Multi-Select Services Container */
+.selected-services-container {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--spa-highlight);
+  border: 2px solid var(--spa-primary);
+  border-radius: 12px;
+}
+
+.selected-services-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.selected-service-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--spa-primary);
+  color: white;
+  border-radius: 20px;
+  font-family: 'Futura', sans-serif;
+  font-size: 14px;
+}
+
+.service-tag-name {
+  font-weight: 500;
+}
+
+.service-tag-category {
+  font-size: 12px;
+  opacity: 0.9;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.remove-service-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.remove-service-tag:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.remove-service-tag .material-icons {
+  font-size: 16px;
+  color: white;
+}
+
+.btn-change-services {
+  width: 100%;
+  padding: 10px 16px;
+  background: white;
+  border: 1px solid var(--spa-primary);
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--spa-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-change-services:hover {
+  background: var(--spa-primary);
+  color: white;
+}
+
+/* Multi-select UI - checkmarks */
+.service-check {
+  color: var(--spa-primary);
+  font-size: 24px;
+}
+
+.service-item.selected {
+  background: var(--spa-highlight);
+  border-color: var(--spa-primary);
+}
+
+.service-item.selected .service-icon {
+  display: none;
+}
+
+.selected-service-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selected-service-content .material-icons {
+  font-size: 28px;
+  color: var(--spa-primary);
+}
+
+.selected-service-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.selected-service-info strong {
+  font-family: 'Futura', sans-serif;
+  font-size: 16px;
+  color: var(--spa-ink);
+}
+
+.selected-service-info small {
+  font-size: 13px;
+  color: #6B7280;
+}
+
+.change-service {
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid var(--spa-primary);
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--spa-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.change-service:hover {
+  background: var(--spa-primary);
+  color: white;
+}
+
+/* Photo Upload */
+.photo-upload-label {
+  display: block;
+  cursor: pointer;
+}
+
+.photo-input {
+  display: none;
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px;
+  border: 2px dashed #D1D5DB;
+  border-radius: 12px;
+  background: #F9FAFB;
+  transition: all 0.2s;
+}
+
+.upload-area:hover {
+  border-color: var(--spa-primary);
+  background: var(--spa-highlight);
+}
+
+.upload-area .material-icons {
+  font-size: 48px;
+  color: var(--spa-primary);
+}
+
+.photo-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.preview-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #E5E7EB;
+}
+
+.preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.preview-item:hover .preview-remove {
+  opacity: 1;
+}
+
+/* Checkbox */
+.checkbox-label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4B5563;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 24px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--spa-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--spa-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+}
+
+.btn-secondary {
+  background: #F3F4F6;
+  color: var(--spa-ink);
+}
+
+.btn-secondary:hover {
+  background: #E5E7EB;
+}
+
+/* Toast Notification */
+.toast-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  background: white;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  animation: slideInRight 0.3s ease;
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toast-icon {
+  font-size: 32px;
+  color: #10B981;
+}
+
+.toast-message strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--spa-ink);
+  margin-bottom: 4px;
+}
+
+.toast-message p {
+  font-size: 14px;
+  color: #6B7280;
+  margin: 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Dark Mode */
+[data-theme="dark"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="dark"] .modal-content {
+  background: rgba(26, 29, 29, 0.95);
+  border-color: rgba(232, 230, 227, 0.1);
+}
+
+[data-theme="dark"] .modal-title {
+  color: var(--text-primary-dark, #e8e6e3);
+}
+
+[data-theme="dark"] .section-title {
+  color: var(--text-primary-dark, #e8e6e3);
+  border-bottom-color: rgba(232, 230, 227, 0.1);
+}
+
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .form-textarea,
+[data-theme="dark"] .form-select {
+  background: rgba(26, 29, 29, 0.7);
+  border-color: rgba(232, 230, 227, 0.1);
+  color: var(--text-primary-dark, #e8e6e3);
+}
+
+[data-theme="dark"] .form-input:focus,
+[data-theme="dark"] .form-textarea:focus,
+[data-theme="dark"] .form-select:focus {
+  border-color: var(--primary-color);
+  background: rgba(26, 29, 29, 0.9);
+}
+
+[data-theme="dark"] label {
+  color: rgba(232, 230, 227, 0.9);
+}
+
+[data-theme="dark"] .upload-area {
+  background: rgba(26, 29, 29, 0.5);
+  border-color: rgba(232, 230, 227, 0.2);
+}
+
+[data-theme="dark"] .upload-icon {
+  color: var(--primary-color);
+}
+
+[data-theme="dark"] .upload-text {
+  color: rgba(232, 230, 227, 0.7);
+}
+
+[data-theme="dark"] .submit-btn {
+  background: var(--primary-color);
+  color: #2B2C28;
+}
+
+[data-theme="dark"] .submit-btn:hover {
+  background: color-mix(in srgb, var(--primary-color) 90%, black);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .toast-notification {
+    left: 16px;
+    right: 16px;
+  }
+}
+</style>
+
+<script>
+// Open review form
+function openReviewForm() {
+  const modal = document.getElementById('reviewFormModal');
+  if (modal) {
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    
+    // Load services if not already loaded
+    if (reviewFormServicesData.services.length === 0) {
+      console.log('[Review Form] Loading services...');
+      loadServices();
+    }
+  }
+}
+
+// Close review form
+function closeReviewForm() {
+  const modal = document.getElementById('reviewFormModal');
+  if (modal) {
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+    document.getElementById('reviewSubmissionForm').reset();
+    resetRating();
+    document.getElementById('photoPreview').innerHTML = '';
+  }
+}
+
+// Set rating
+function setRating(rating) {
+  document.getElementById('ratingValue').value = rating;
+  
+  const stars = document.querySelectorAll('.star-btn');
+  stars.forEach((star, index) => {
+    const icon = star.querySelector('.material-icons');
+    if (index < rating) {
+      star.classList.add('active');
+      icon.textContent = 'star';
+    } else {
+      star.classList.remove('active');
+      icon.textContent = 'star_outline';
+    }
+  });
+  
+  const ratingText = document.getElementById('ratingText');
+  const ratingLabels = {
+    1: window.i18n ? window.i18n.t('reviews.rating1') : 'Rất không hài lòng',
+    2: window.i18n ? window.i18n.t('reviews.rating2') : 'Không hài lòng',
+    3: window.i18n ? window.i18n.t('reviews.rating3') : 'Bình thường',
+    4: window.i18n ? window.i18n.t('reviews.rating4') : 'Hài lòng',
+    5: window.i18n ? window.i18n.t('reviews.rating5') : 'Rất hài lòng'
+  };
+  ratingText.textContent = ratingLabels[rating];
+}
+
+// Reset rating
+function resetRating() {
+  document.getElementById('ratingValue').value = 0;
+  document.querySelectorAll('.star-btn').forEach(star => {
+    star.classList.remove('active');
+    star.querySelector('.material-icons').textContent = 'star_outline';
+  });
+  document.getElementById('ratingText').textContent = window.i18n ? window.i18n.t('reviews.selectRating') : 'Chọn số sao';
+}
+
+// Character counter
+document.addEventListener('DOMContentLoaded', function() {
+  const textarea = document.getElementById('reviewContent');
+  const charCount = document.getElementById('charCount');
+  
+  if (textarea && charCount) {
+    textarea.addEventListener('input', function() {
+      charCount.textContent = this.value.length;
+    });
+  }
+});
+
+// Handle photo upload
+let uploadedPhotos = [];
+
+function handlePhotoUpload(event) {
+  const files = Array.from(event.target.files);
+  const preview = document.getElementById('photoPreview');
+  
+  if (uploadedPhotos.length + files.length > 5) {
+    alert(window.i18n ? window.i18n.t('reviews.maxPhotos') : 'Chỉ được tải lên tối đa 5 ảnh');
+    return;
+  }
+  
+  files.forEach((file, index) => {
+    if (uploadedPhotos.length >= 5) return;
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      uploadedPhotos.push(file);
+      
+      const previewItem = document.createElement('div');
+      previewItem.className = 'preview-item';
+      previewItem.innerHTML = `
+        <img src="${e.target.result}" alt="Preview">
+        <button type="button" class="preview-remove" onclick="removePhoto(${uploadedPhotos.length - 1})">
+          <span class="material-icons" style="font-size: 16px;">close</span>
+        </button>
+      `;
+      
+      preview.appendChild(previewItem);
+    };
+    reader.readAsDataURL(file);
+  });
+  
+  event.target.value = '';
+}
+
+function removePhoto(index) {
+  uploadedPhotos.splice(index, 1);
+  
+  const preview = document.getElementById('photoPreview');
+  const items = preview.querySelectorAll('.preview-item');
+  items[index].remove();
+}
+
+// Submit review
+async function submitReview(event) {
+  event.preventDefault();
+  
+  const form = event.target;
+  const formData = new FormData(form);
+  
+  // Validate rating
+  if (formData.get('rating') === '0') {
+    alert(window.i18n ? window.i18n.t('reviews.pleaseRate') : 'Vui lòng chọn số sao đánh giá');
+    return;
+  }
+  
+  // Add photos to formData
+  uploadedPhotos.forEach((photo, index) => {
+    formData.append(`photo${index}`, photo);
+  });
+  
+  // Show loading
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalText = submitBtn.innerHTML;
+  submitBtn.innerHTML = '<span class="material-icons rotating">refresh</span> <span>Đang gửi...</span>';
+  submitBtn.disabled = true;
+  
+  try {
+    // TODO: Replace with actual API endpoint
+    // const response = await fetch('/api/reviews/submit', {
+    //   method: 'POST',
+    //   body: formData
+    // });
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    // Show success toast
+    showToast();
+    
+    // Close modal
+    setTimeout(() => {
+      closeReviewForm();
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+    }, 1500);
+    
+  } catch (error) {
+    console.error('Error submitting review:', error);
+    alert(window.i18n ? window.i18n.t('reviews.submitError') : 'Có lỗi xảy ra. Vui lòng thử lại sau.');
+    submitBtn.innerHTML = originalText;
+    submitBtn.disabled = false;
+  }
+}
+
+function showToast() {
+  const toast = document.getElementById('reviewToast');
+  if (toast) {
+    toast.style.display = 'block';
+    setTimeout(() => {
+      toast.style.display = 'none';
+    }, 5000);
+  }
+}
+
+// Service Autocomplete System (scoped to avoid conflicts)
+let reviewFormServicesData = { services: [], categories: [] };
+let reviewFormFilteredServices = [];
+let reviewFormSelectedIndex = -1;
+let reviewFormSelectedServices = []; // ✅ Multi-select support
+
+// Load services from JSON
+async function loadServices() {
+  try {
+    const response = await fetch('assets/data/services.json');
+    reviewFormServicesData = await response.json();
+    reviewFormFilteredServices = reviewFormServicesData.services;
+    renderServiceList();
+  } catch (error) {
+    console.error('Error loading services:', error);
+  }
+}
+
+// Filter services by search query
+function filterServices(query) {
+  const lang = window.i18n?.getLanguage() || 'vi';
+  const searchQuery = query.trim().toLowerCase();
+  
+  if (!searchQuery) {
+    reviewFormFilteredServices = reviewFormServicesData.services;
+  } else {
+    reviewFormFilteredServices = reviewFormServicesData.services.filter(service => {
+      const serviceName = service.name[lang].toLowerCase();
+      const category = reviewFormServicesData.categories.find(c => c.id === service.categoryId);
+      const categoryName = category?.name[lang].toLowerCase() || '';
+      
+      return serviceName.includes(searchQuery) || categoryName.includes(searchQuery);
+    });
+  }
+  
+  reviewFormSelectedIndex = -1;
+  renderServiceList();
+  showServiceDropdown();
+  
+  // Show/hide clear button
+  const clearBtn = document.querySelector('.clear-search');
+  if (clearBtn) {
+    clearBtn.style.display = query ? 'flex' : 'none';
+  }
+}
+
+// Render service list with categories
+function renderServiceList() {
+  const lang = window.i18n?.getLanguage() || 'vi';
+  const serviceList = document.getElementById('serviceList');
+  const noResults = document.getElementById('noServiceResults');
+  const countEl = document.getElementById('serviceCount');
+  
+  if (!serviceList) return;
+  
+  // Update count
+  if (countEl) {
+    countEl.textContent = `(${reviewFormFilteredServices.length})`;
+  }
+  
+  if (reviewFormFilteredServices.length === 0) {
+    serviceList.innerHTML = '';
+    if (noResults) noResults.style.display = 'flex';
+    return;
+  }
+  
+  if (noResults) noResults.style.display = 'none';
+  
+  // Group by category
+  const grouped = {};
+  reviewFormFilteredServices.forEach(service => {
+    const catId = service.categoryId;
+    if (!grouped[catId]) {
+      const category = reviewFormServicesData.categories.find(c => c.id === catId);
+      
+      // Skip if category not found (silently handle missing categories)
+      if (!category) {
+        return;
+      }
+      
+      grouped[catId] = {
+        category: category,
+        services: []
+      };
+    }
+    grouped[catId].services.push(service);
+  });
+  
+  // Render grouped services
+  let html = '';
+  Object.keys(grouped).forEach(catId => {
+    const { category, services } = grouped[catId];
+    
+    html += `
+      <div class="service-category">
+        <div class="category-label">
+          <span class="material-icons">folder_open</span>
+          <span>${category.name[lang]}</span>
+          <span class="category-count">(${services.length})</span>
+        </div>
+        <div class="category-services">
+    `;
+    
+    services.forEach((service, idx) => {
+      const isSelected = reviewFormSelectedServices.some(s => s.id === service.id);
+      const isKeyboardSelected = reviewFormFilteredServices.indexOf(service) === reviewFormSelectedIndex;
+      html += `
+        <div class="service-item ${isSelected ? 'selected' : ''} ${isKeyboardSelected ? 'keyboard-selected' : ''}" 
+             data-service-id="${service.id}"
+             data-service-slug="${service.slug}"
+             data-category-name="${category.name[lang]}"
+             onclick="toggleServiceSelection('${service.id}')">
+          <div class="service-item-content">
+            ${isSelected ? '<span class="material-icons service-check">check_circle</span>' : '<span class="material-icons service-icon">spa</span>'}
+            <div class="service-info">
+              <div class="service-name">${service.name[lang]}</div>
+              <div class="service-category-tag">${category.name[lang]}</div>
+            </div>
+          </div>
+          ${service.price ? `<div class="service-price">${formatPrice(service.price[lang])}</div>` : ''}
+        </div>
+      `;
+    });
+    
+    html += `
+        </div>
+      </div>
+    `;
+  });
+  
+  serviceList.innerHTML = html;
+}
+
+// Format price
+function formatPrice(price) {
+  if (!price) return '';
+  return typeof price === 'string' ? price : price.toLocaleString('vi-VN') + 'đ';
+}
+
+// Show dropdown
+function showServiceDropdown() {
+  const dropdown = document.getElementById('serviceDropdown');
+  if (dropdown) {
+    dropdown.style.display = 'block';
+  }
+}
+
+// Hide dropdown
+function hideServiceDropdown() {
+  setTimeout(() => {
+    const dropdown = document.getElementById('serviceDropdown');
+    if (dropdown) {
+      dropdown.style.display = 'none';
+    }
+  }, 200);
+}
+
+// Toggle service selection (multi-select)
+function toggleServiceSelection(serviceId) {
+  const lang = window.i18n?.getLanguage() || 'vi';
+  const service = reviewFormServicesData.services.find(s => s.id === serviceId);
+  
+  if (!service) return;
+  
+  // Check if already selected
+  const existingIndex = reviewFormSelectedServices.findIndex(s => s.id === serviceId);
+  
+  if (existingIndex >= 0) {
+    // Deselect - remove from array
+    reviewFormSelectedServices.splice(existingIndex, 1);
+  } else {
+    // Select - add to array
+    reviewFormSelectedServices.push(service);
+  }
+  
+  // Update hidden input with comma-separated slugs
+  const hiddenInput = document.getElementById('serviceSelect');
+  if (hiddenInput) {
+    const slugs = reviewFormSelectedServices.map(s => s.slug || s.id).join(',');
+    hiddenInput.value = slugs;
+  }
+  
+  // Update selected services display
+  updateSelectedServicesDisplay();
+  
+  // Re-render list to update checkmarks
+  renderServiceList();
+}
+
+// Update selected services display
+function updateSelectedServicesDisplay() {
+  const lang = window.i18n?.getLanguage() || 'vi';
+  const container = document.getElementById('selectedServicesContainer');
+  const searchWrapper = document.querySelector('.service-search-wrapper .search-input-container').parentElement;
+  
+  if (!container) return;
+  
+  if (reviewFormSelectedServices.length === 0) {
+    container.style.display = 'none';
+    if (searchWrapper) searchWrapper.style.display = 'block';
+    return;
+  }
+  
+  // Hide search, show selected
+  if (searchWrapper) searchWrapper.style.display = 'none';
+  container.style.display = 'block';
+  
+  // Render selected services
+  let html = '<div class="selected-services-list">';
+  reviewFormSelectedServices.forEach(service => {
+    const category = reviewFormServicesData.categories.find(c => c.id === service.categoryId);
+    html += `
+      <div class="selected-service-tag">
+        <span class="service-tag-name">${service.name[lang]}</span>
+        <span class="service-tag-category">${category?.name[lang] || ''}</span>
+        <button type="button" class="remove-service-tag" onclick="toggleServiceSelection('${service.id}')" aria-label="Remove">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+    `;
+  });
+  html += '</div>';
+  html += `<button type="button" class="btn-change-services" onclick="showServiceSearch()">+ Thêm dịch vụ</button>`;
+  
+  container.innerHTML = html;
+}
+
+// Show service search again
+function showServiceSearch() {
+  const searchWrapper = document.querySelector('.service-search-wrapper .search-input-container').parentElement;
+  const dropdown = document.getElementById('serviceDropdown');
+  
+  if (searchWrapper) searchWrapper.style.display = 'block';
+  if (dropdown) dropdown.style.display = 'block';
+  
+  // Focus search input
+  const searchInput = document.getElementById('serviceSearch');
+  if (searchInput) searchInput.focus();
+}
+
+// Legacy function for backwards compatibility (now redirects to toggle)
+function selectService(serviceId) {
+  toggleServiceSelection(serviceId);
+}
+
+// Change service (reopen search) - DEPRECATED, now shows "Add Service" button
+function changeService() {
+  // Clear all selections
+  reviewFormSelectedServices = [];
+  
+  const container = document.getElementById('selectedServicesContainer');
+  const searchWrapper = document.querySelector('.service-search-wrapper .search-input-container').parentElement;
+  const searchInput = document.getElementById('serviceSearch');
+  
+  if (container) {
+    container.style.display = 'none';
+  }
+  
+  if (searchWrapper) {
+    searchWrapper.style.display = 'block';
+  }
+  
+  if (searchInput) {
+    searchInput.value = '';
+    searchInput.focus();
+  }
+  
+  filterServices('');
+}
+
+// Clear search
+function clearServiceSearch() {
+  const searchInput = document.getElementById('serviceSearch');
+  if (searchInput) {
+    searchInput.value = '';
+    searchInput.focus();
+  }
+  
+  filterServices('');
+}
+
+// Keyboard navigation
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('serviceSearch');
+  
+  if (searchInput) {
+    searchInput.addEventListener('keydown', function(e) {
+      const dropdown = document.getElementById('serviceDropdown');
+      if (!dropdown || dropdown.style.display === 'none') return;
+      
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        reviewFormSelectedIndex = Math.min(reviewFormSelectedIndex + 1, reviewFormFilteredServices.length - 1);
+        renderServiceList();
+        scrollToSelected();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        reviewFormSelectedIndex = Math.max(reviewFormSelectedIndex - 1, -1);
+        renderServiceList();
+        scrollToSelected();
+      } else if (e.key === 'Enter' && reviewFormSelectedIndex >= 0) {
+        e.preventDefault();
+        const service = reviewFormFilteredServices[reviewFormSelectedIndex];
+        if (service) toggleServiceSelection(service.id);
+      } else if (e.key === 'Escape') {
+        hideServiceDropdown();
+      }
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.service-search-wrapper')) {
+        hideServiceDropdown();
+      }
+    });
+    
+    // Load services on page load or immediately if DOM already loaded
+    if (document.readyState === 'loading') {
+      // DOM hasn't loaded yet - wait for it
+      document.addEventListener('DOMContentLoaded', loadServices);
+    } else {
+      // DOM already loaded - load services immediately
+      console.log('[Review Form] DOM already loaded, loading services immediately');
+      loadServices();
+    }
+  } else {
+    // If script runs before DOM is ready, use DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function() {
+      // ... all the keyboard/click handlers above ...
+      loadServices();
+    });
+  }
+  
+  // Update service name when language changes
+  if (window.i18n) {
+    window.i18n.subscribe(() => {
+      if (selectedServiceData) {
+        const lang = window.i18n.getLanguage();
+        const searchInput = document.getElementById('serviceSearch');
+        const selectedName = document.getElementById('selectedServiceName');
+        const selectedCat = document.getElementById('selectedServiceCategory');
+        const category = servicesData.categories.find(c => c.id === selectedServiceData.categoryId);
+        
+        if (searchInput && searchInput.value) {
+          searchInput.value = selectedServiceData.name[lang];
+        }
+        
+        if (selectedName) {
+          selectedName.textContent = selectedServiceData.name[lang];
+        }
+        
+        if (selectedCat && category) {
+          selectedCat.textContent = category.name[lang];
+        }
+      }
+      
+      // Re-render list with new language
+      renderServiceList();
+    });
+    
+    // Update placeholders when i18n is ready
+    window.addEventListener('i18nReady', () => {
+      console.log('[Review Form] i18n ready, updating placeholders');
+      if (window.i18n && typeof window.i18n.updateDOM === 'function') {
+        window.i18n.updateDOM();
+      }
+    });
+  }
+});
+
+// Scroll to selected item
+function scrollToSelected() {
+  const selectedItem = document.querySelector('.service-item.selected');
+  if (selectedItem) {
+    selectedItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+
+// Make functions global
+window.openReviewForm = openReviewForm;
+window.closeReviewForm = closeReviewForm;
+window.setRating = setRating;
+window.handlePhotoUpload = handlePhotoUpload;
+window.removePhoto = removePhoto;
+window.submitReview = submitReview;
+window.filterServices = filterServices;
+window.selectService = selectService;
+window.changeService = changeService;
+window.clearServiceSearch = clearServiceSearch;
+window.showServiceDropdown = showServiceDropdown;
+</script>

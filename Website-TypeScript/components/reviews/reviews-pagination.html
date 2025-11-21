@@ -1,0 +1,320 @@
+﻿<!-- Reviews Pagination -->
+<div class="reviews-pagination">
+  <button class="pagination-btn prev-btn" onclick="changePage('prev')" disabled>
+    <span class="material-symbols-outlined">chevron_left</span>
+    <span>Trước</span>
+  </button>
+
+  <div class="pagination-pages">
+    <button class="page-btn active" onclick="changePage(1)">1</button>
+    <button class="page-btn" onclick="changePage(2)">2</button>
+    <button class="page-btn" onclick="changePage(3)">3</button>
+    <button class="page-btn" onclick="changePage(4)">4</button>
+    <button class="page-btn" onclick="changePage(5)">5</button>
+    <span class="pagination-dots">...</span>
+    <button class="page-btn" onclick="changePage(123)">123</button>
+  </div>
+
+  <button class="pagination-btn next-btn" onclick="changePage('next')">
+    <span>Tiếp</span>
+    <span class="material-symbols-outlined">chevron_right</span>
+  </button>
+</div>
+
+<div class="pagination-info">
+  <p>Hiển thị <strong>1-20</strong> trong tổng số <strong>2,458</strong> đánh giá</p>
+</div>
+
+<style>
+  .reviews-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 48px;
+    padding: 24px 0;
+  }
+
+  .pagination-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .pagination-btn:hover:not(:disabled) {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--spa-ink); /* #2B2C28 - WCAG AA compliant */
+    transform: translateY(-2px);
+  }
+
+  .pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .pagination-btn .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .pagination-pages {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .page-btn {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 12px;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .page-btn:hover {
+    background: color-mix(in srgb, var(--primary-color) 10%, var(--background-secondary));
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  .page-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+  }
+
+  .pagination-dots {
+    padding: 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+  }
+
+  .pagination-info {
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .pagination-info p {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .pagination-info strong {
+    font-weight: 600;
+    color: var(--primary-color);
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .pagination-btn {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .pagination-btn:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: #2B2C28;
+  }
+
+  [data-theme="dark"] .page-btn {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.1);
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .page-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #2B2C28;
+  }
+
+  [data-theme="dark"] .page-btn:hover:not(.active) {
+    border-color: var(--primary-color);
+    background: rgba(26, 29, 29, 0.7);
+  }
+
+  [data-theme="dark"] .pagination-info p {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .reviews-pagination {
+      gap: 8px;
+      padding: 16px 0;
+    }
+
+    .pagination-btn {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .pagination-btn span:not(.material-symbols-outlined) {
+      display: none;
+    }
+
+    .pagination-pages {
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 40px;
+      height: 40px;
+      font-size: 14px;
+    }
+
+    /* Hide middle pages on mobile, show only first, current, and last */
+    .page-btn:nth-child(n+3):nth-last-child(n+3) {
+      display: none;
+    }
+
+    .page-btn:nth-child(2):not(.active),
+    .page-btn:nth-last-child(2):not(.active) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .pagination-btn {
+      min-width: 40px;
+      padding: 10px;
+    }
+
+    .pagination-pages {
+      gap: 4px;
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  let currentPage = 1;
+  const totalPages = 123;
+  const itemsPerPage = 20;
+  const totalItems = 2458;
+
+  function changePage(page) {
+    if (page === 'prev') {
+      if (currentPage > 1) {
+        currentPage--;
+      }
+    } else if (page === 'next') {
+      if (currentPage < totalPages) {
+        currentPage++;
+      }
+    } else {
+      currentPage = parseInt(page);
+    }
+
+    updatePagination();
+    scrollToTop();
+    
+    // Dispatch event for other components to listen
+    window.dispatchEvent(new CustomEvent('pageChanged', {
+      detail: { page: currentPage }
+    }));
+  }
+
+  function updatePagination() {
+    // Update prev/next buttons
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = currentPage === totalPages;
+
+    // Update page buttons
+    const paginationPages = document.querySelector('.pagination-pages');
+    paginationPages.innerHTML = generatePageButtons();
+
+    // Update pagination info
+    const startItem = (currentPage - 1) * itemsPerPage + 1;
+    const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+    
+    document.querySelector('.pagination-info p').innerHTML = 
+      `Hiển thị <strong>${startItem}-${endItem}</strong> trong tổng số <strong>${totalItems.toLocaleString('vi-VN')}</strong> đánh giá`;
+  }
+
+  function generatePageButtons() {
+    let buttons = '';
+    const maxVisible = 7;
+
+    if (totalPages <= maxVisible) {
+      // Show all pages
+      for (let i = 1; i <= totalPages; i++) {
+        buttons += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+      }
+    } else {
+      // Show smart pagination
+      if (currentPage <= 4) {
+        // Near start: 1 2 3 4 5 ... 123
+        for (let i = 1; i <= 5; i++) {
+          buttons += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+        }
+        buttons += '<span class="pagination-dots">...</span>';
+        buttons += `<button class="page-btn" onclick="changePage(${totalPages})">${totalPages}</button>`;
+      } else if (currentPage >= totalPages - 3) {
+        // Near end: 1 ... 119 120 121 122 123
+        buttons += '<button class="page-btn" onclick="changePage(1)">1</button>';
+        buttons += '<span class="pagination-dots">...</span>';
+        for (let i = totalPages - 4; i <= totalPages; i++) {
+          buttons += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+        }
+      } else {
+        // Middle: 1 ... 5 6 [7] 8 9 ... 123
+        buttons += '<button class="page-btn" onclick="changePage(1)">1</button>';
+        buttons += '<span class="pagination-dots">...</span>';
+        for (let i = currentPage - 2; i <= currentPage + 2; i++) {
+          buttons += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+        }
+        buttons += '<span class="pagination-dots">...</span>';
+        buttons += `<button class="page-btn" onclick="changePage(${totalPages})">${totalPages}</button>`;
+      }
+    }
+
+    return buttons;
+  }
+
+  function scrollToTop() {
+    const reviewsSection = document.querySelector('.reviews-container');
+    if (reviewsSection) {
+      reviewsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  // Listen for filter/sort changes to reset to page 1
+  window.addEventListener('filtersChanged', () => {
+    currentPage = 1;
+    updatePagination();
+  });
+
+  window.addEventListener('sortChanged', () => {
+    currentPage = 1;
+    updatePagination();
+  });
+</script>

@@ -1,0 +1,160 @@
+﻿<!-- Category Booking CTA -->
+<section class="category-booking-cta">
+    <div class="container">
+        <div class="cta-wrapper">
+            <div class="cta-content">
+                <h2 class="cta-title">Đặt Lịch Ngay Để Nhận Ưu Đãi</h2>
+                <p class="cta-description">
+                    Giảm 20% cho khách hàng đầu tiên + Tặng serum dưỡng sau phun xăm trị giá 500.000đ
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" id="categoryCtaBookingBtn">
+                        <span class="material-icons">event_available</span>
+                        Đặt Lịch Tư Vấn Miễn Phí
+                    </button>
+                    <a href="tel:02873008989" class="btn btn-secondary">
+                        <span class="material-icons">phone</span>
+                        Gọi Ngay: 028 7300 8989
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.category-booking-cta {
+    padding: 80px 0;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+/* ==================== DARK MODE ==================== */
+[data-theme="dark"] .category-booking-cta {
+    background: var(--ivy-body, #1a1d1d);
+}
+
+[data-theme="dark"] .cta-wrapper {
+    background: linear-gradient(135deg, 
+        color-mix(in srgb, #0ABAB5 90%, black) 0%, 
+        color-mix(in srgb, #10C8C2 85%, black) 100%);
+}
+
+[data-theme="dark"] .cta-title {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="dark"] .cta-description {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .btn-primary {
+    background: rgba(43, 44, 40, 0.95);
+}
+
+[data-theme="dark"] .btn-secondary {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.cta-wrapper {
+    background: linear-gradient(135deg, #0ABAB5 0%, #10C8C2 100%);
+    border-radius: 24px;
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.cta-title {
+    font-family: 'Playfair', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--spa-ink);
+    margin-bottom: 16px;
+}
+
+.cta-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--spa-ink);
+    opacity: 0.9;
+    margin-bottom: 32px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--ivy-ink, #2B2C28);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+.btn .material-icons {
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    .category-booking-cta {
+        padding: 60px 0;
+    }
+    
+    .cta-wrapper {
+        padding: 48px 24px;
+    }
+    
+    .cta-title {
+        font-size: 32px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+document.getElementById('categoryCtaBookingBtn')?.addEventListener('click', function() {
+    const modal = document.getElementById('bookingModal');
+    if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+});
+</script>

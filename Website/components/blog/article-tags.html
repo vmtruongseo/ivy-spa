@@ -1,0 +1,89 @@
+﻿<!-- Article Tags -->
+<div class="article-tags-section">
+  <h3 class="tags-title">Tags:</h3>
+  <div class="tags-list">
+    <a href="blog.html?tag=phun-may" class="tag-link">Phun Mày</a>
+    <a href="blog.html?tag=xu-huong-2024" class="tag-link">Xu Hướng 2024</a>
+    <a href="blog.html?tag=phun-may-ombre" class="tag-link">Phun Mày Ombre</a>
+    <a href="blog.html?tag=phun-may-nano" class="tag-link">Phun Mày Nano</a>
+    <a href="blog.html?tag=lam-dep" class="tag-link">Làm Đẹp</a>
+    <a href="blog.html?tag=tham-my" class="tag-link">Thẩm Mỹ</a>
+  </div>
+</div>
+
+<style>
+  .article-tags-section {
+    padding: 32px 0;
+    border-top: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+    margin: 48px 0;
+  }
+
+  .tags-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tag-link {
+    padding: 10px 18px;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .tag-link:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* Dark Mode */
+  [data-theme="dark"] .article-tags-section {
+    border-top-color: rgba(232, 230, 227, 0.1);
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .tags-title {
+    color: rgba(232, 230, 227, 0.6);
+  }
+
+  [data-theme="dark"] .tag-link {
+    background: rgba(26, 29, 29, 0.5);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .tag-link:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #2B2C28;
+  }
+
+  @media (max-width: 768px) {
+    .tags-list {
+      gap: 8px;
+    }
+
+    .tag-link {
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+  }
+</style>

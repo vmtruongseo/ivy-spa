@@ -1,0 +1,999 @@
+﻿<!-- Service Matrix Component - 12 Categories Grid -->
+<section class="service-matrix">
+    <div class="service-matrix-container">
+        <!-- Section Header -->
+        <div class="service-matrix-header">
+            <span class="section-label">Dịch Vụ Của Chúng Tôi</span>
+            <h2 class="section-title">
+                Giải Pháp Thẩm Mỹ<br>
+                <span class="title-highlight">Toàn Diện</span>
+            </h2>
+            <p class="section-description">
+                60+ dịch vụ chuyên sâu trong 12 danh mục, đáp ứng mọi nhu cầu làm đẹp của bạn
+            </p>
+            
+            <!-- Tab Navigation -->
+            <div class="service-tabs">
+                <button class="tab-button active" data-tab="services">
+                    <span class="material-icons">category</span>
+                    Dịch Vụ
+                </button>
+                <button class="tab-button" data-tab="pricing">
+                    <span class="material-icons">receipt_long</span>
+                    Bảng Giá
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Content: Services -->
+        <div class="tab-content active" id="services-tab">
+            <!-- Service Categories Grid - Loaded Dynamically -->
+            <div class="service-grid">
+                <!-- Categories will be loaded from services.json by service-matrix.js -->
+            </div>
+        </div>
+        <!-- End Tab Content: Services -->
+
+        <!-- Tab Content: Pricing -->
+        <div class="tab-content" id="pricing-tab">
+            <div class="pricing-quick-view">
+                <!-- Pricing Categories - Loaded Dynamically -->
+                <div class="pricing-categories">
+                    <!-- Pricing will be loaded from services.json by service-matrix.js -->
+                </div>
+
+                <!-- View Full Pricing CTA -->
+                <div class="pricing-cta">
+                    <a href="pricing.html" class="btn-primary">
+                        <span>Xem Bảng Giá Đầy Đủ</span>
+                        <span class="material-icons">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- End Tab Content: Pricing -->
+
+        <!-- CTA Section -->
+        <div class="service-matrix-cta">
+            <p class="cta-text">Không tìm thấy dịch vụ phù hợp?</p>
+            <button type="button" class="cta-button" data-booking-modal-open>
+                <span class="material-icons">support_agent</span>
+                Tư Vấn Miễn Phí
+            </button>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ===================================
+   SERVICE MATRIX STYLES
+   =================================== */
+
+.service-matrix {
+    padding: 80px 0;
+    background: var(--ivy-body-bg, #FFFAFB);
+}
+
+[data-theme="dark"] .service-matrix {
+    background: var(--ivy-body-dark, #1a1d1d);
+}
+
+.service-matrix-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Section Header */
+.service-matrix-header {
+    text-align: center;
+    margin-bottom: 64px;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-label {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--ivy-primary, #0ABAB5);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+
+[data-theme="dark"] .section-label {
+    background: rgba(16, 200, 194, 0.15);
+    color: var(--ivy-primary-dark, #10c8c2);
+}
+
+.section-title {
+    font-family: 'Playfair', serif;
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 16px 0;
+}
+
+[data-theme="dark"] .section-title {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+.title-highlight {
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.section-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(43, 44, 40, 0.7);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+[data-theme="dark"] .section-description {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+/* Tab Navigation */
+.service-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+    margin-bottom: 48px;
+}
+
+.tab-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 32px;
+    background: transparent;
+    border: 2px solid rgba(10, 186, 181, 0.2);
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(43, 44, 40, 0.7);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-button .material-icons {
+    font-size: 20px;
+}
+
+.tab-button:hover {
+    border-color: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-primary, #0ABAB5);
+    background: rgba(10, 186, 181, 0.05);
+}
+
+.tab-button.active {
+    background: var(--ivy-primary, #0ABAB5);
+    border-color: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .tab-button {
+    color: rgba(232, 230, 227, 0.7);
+    border-color: rgba(16, 200, 194, 0.2);
+}
+
+[data-theme="dark"] .tab-button.active {
+    background: var(--ivy-primary, #10C8C2);
+    color: var(--ivy-body, #1a1d1d);
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Service Grid */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 32px;
+    margin-bottom: 48px;
+    transition: all 0.3s ease;
+}
+
+/* Hidden categories (initially hidden after 8th) */
+.service-category.service-category-hidden {
+    display: none !important;
+}
+
+.service-category.service-category-hidden.service-category-visible {
+    display: flex !important;
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* View More Button Container */
+.service-view-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+    margin-bottom: 48px;
+}
+
+.service-view-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: white;
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+[data-theme="dark"] .service-view-more-btn {
+    background: var(--ivy-surface, #262929);
+    border-color: var(--ivy-primary-dark, #10C8C2);
+    color: var(--ivy-primary-dark, #10C8C2);
+}
+
+.service-view-more-btn:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.3);
+}
+
+[data-theme="dark"] .service-view-more-btn:hover {
+    background: var(--ivy-primary-dark, #10C8C2);
+    color: var(--ivy-body-dark, #1a1d1d);
+}
+
+.service-view-more-btn.expanded {
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+}
+
+[data-theme="dark"] .service-view-more-btn.expanded {
+    background: var(--ivy-primary-dark, #10C8C2);
+    color: var(--ivy-body-dark, #1a1d1d);
+}
+
+.service-view-more-btn .material-icons {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.service-view-more-btn:hover .material-icons {
+    transform: translateY(2px);
+}
+
+.service-view-more-btn.expanded .material-icons {
+    transform: rotate(180deg);
+}
+
+/* Service Category Card - Card View (Default on Homepage) */
+/* Scoped to .service-matrix to avoid conflicts with modal category tags */
+.service-matrix .service-category {
+    position: relative;
+    min-height: 480px;
+    padding: 0;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.08);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Category Background Image */
+.category-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-matrix .service-category:hover .category-bg-image {
+    transform: scale(1.08);
+    filter: blur(4px) brightness(0.85);
+}
+
+/* Category Content Wrapper */
+.category-content-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    padding: 24px;
+    background: rgba(255, 250, 251, 0.75);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 -4px 24px rgba(10, 186, 181, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+}
+
+[data-theme="dark"] .category-content-wrapper {
+    background: rgba(26, 29, 29, 0.75);
+    border-top-color: rgba(232, 230, 227, 0.3);
+}
+
+.service-matrix .service-category:hover .category-content-wrapper {
+    height: 100%;
+    background: rgba(255, 250, 251, 0.95);
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.service-matrix .service-category:hover .category-content-wrapper::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+[data-theme="dark"] .service-matrix .service-category:hover .category-content-wrapper {
+    background: rgba(26, 29, 29, 0.95);
+}
+
+/* Hide service list in collapsed state */
+.service-list,
+.category-view-all {
+    opacity: 0;
+    max-height: 0;
+    margin: 0;
+    transition: opacity 0.5s ease 0.2s, max-height 0.5s ease 0.2s;
+}
+
+.service-matrix .service-category:hover .service-list,
+.service-matrix .service-category:hover .category-view-all {
+    opacity: 1;
+    max-height: 1000px;
+    margin: 20px 0 0 0;
+}
+
+.service-matrix .service-category:hover .category-view-all {
+    margin-top: auto;
+}
+
+[data-theme="dark"] .service-matrix .service-category {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.08);
+}
+
+.service-matrix .service-category:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+    border-color: var(--ivy-primary, #0ABAB5);
+}
+
+[data-theme="dark"] .service-matrix .service-category:hover {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+/* Featured Category */
+.service-category-featured {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.03) 0%, rgba(191, 152, 80, 0.03) 100%);
+    border-color: var(--ivy-primary, #0ABAB5);
+}
+
+[data-theme="dark"] .service-category-featured {
+    background: linear-gradient(135deg, rgba(16, 200, 194, 0.08) 0%, rgba(212, 175, 106, 0.08) 100%);
+}
+
+/* Category Header */
+.service-category-header {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(10, 186, 181, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .category-icon {
+    background: rgba(16, 200, 194, 0.15);
+}
+
+.category-icon .material-icons {
+    font-size: 24px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.service-matrix .service-category:hover .category-icon {
+    transform: scale(1.1) rotate(5deg);
+    background: var(--ivy-primary, #0ABAB5);
+}
+
+.service-matrix .service-category:hover .category-icon .material-icons {
+    color: white;
+}
+
+.category-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0;
+    flex: 1;
+}
+
+[data-theme="dark"] .category-title {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+.category-count {
+    display: none;
+}
+
+[data-theme="dark"] .category-count {
+    color: rgba(232, 230, 227, 0.5);
+}
+
+.category-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 4px 12px;
+    background: var(--ivy-gold, #BF9850);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 12px;
+    letter-spacing: 0.05em;
+}
+
+/* Service List */
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.service-item {
+    margin: 0;
+}
+
+.service-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.service-link:hover {
+    background: rgba(10, 186, 181, 0.05);
+    transform: translateX(4px);
+}
+
+[data-theme="dark"] .service-link:hover {
+    background: rgba(16, 200, 194, 0.1);
+}
+
+.service-name {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .service-name {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+.service-link .material-icons {
+    font-size: 18px;
+    color: var(--ivy-primary, #0ABAB5);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.service-link:hover .material-icons {
+    opacity: 1;
+}
+
+/* View All Link */
+.category-view-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 20px;
+    border: 1px solid rgba(10, 186, 181, 0.3);
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivy-primary, #0ABAB5);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.category-view-all:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+    border-color: var(--ivy-primary, #0ABAB5);
+}
+
+.category-view-all .material-icons {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.category-view-all:hover .material-icons {
+    transform: translateX(4px);
+}
+
+/* CTA Section */
+.service-matrix-cta {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+    border-radius: 16px;
+}
+
+[data-theme="dark"] .service-matrix-cta {
+    background: linear-gradient(135deg, rgba(16, 200, 194, 0.1) 0%, rgba(212, 175, 106, 0.1) 100%);
+}
+
+.cta-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 20px 0;
+}
+
+[data-theme="dark"] .cta-text {
+    color: var(--ivy-ink-dark, #e8e6e3);
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #089d99;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.3);
+}
+
+/* Pricing Tab Styles */
+.pricing-quick-view {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pricing-categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.pricing-category {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.pricing-category:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-4px);
+}
+
+.pricing-category.featured {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+}
+
+[data-theme="dark"] .pricing-category {
+    background: var(--ivy-surface, #262929);
+}
+
+[data-theme="dark"] .pricing-category.featured {
+    background: linear-gradient(135deg, rgba(16, 200, 194, 0.1) 0%, rgba(212, 175, 106, 0.1) 100%);
+}
+
+.pricing-category-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Playfair', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(10, 186, 181, 0.2);
+}
+
+[data-theme="dark"] .pricing-category-title {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.pricing-category-title .material-icons {
+    color: var(--ivy-primary, #0ABAB5);
+    font-size: 24px;
+}
+
+.pricing-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pricing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+}
+
+.pricing-item:last-child {
+    border-bottom: none;
+}
+
+[data-theme="dark"] .pricing-item {
+    border-bottom-color: rgba(232, 230, 227, 0.1);
+}
+
+.pricing-item-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.pricing-item .service-name {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .pricing-item .service-name {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.pricing-item .service-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    white-space: nowrap;
+}
+
+.pricing-item .service-price .save {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ivy-gold, #BF9850);
+    margin-top: 2px;
+}
+
+/* Pricing Item Actions */
+.pricing-item-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-pricing-quick-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--color-primary, #0ABAB5);
+    border-radius: 8px;
+    color: var(--color-primary, #0ABAB5);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-pricing-quick-view:hover {
+    background: var(--color-primary, #0ABAB5);
+    color: var(--color-ink, #2B2C28);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.2);
+}
+
+.btn-pricing-quick-view .material-icons {
+    font-size: 18px;
+}
+
+.btn-pricing-book {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    background: var(--color-ink, #2B2C28);
+    border: 1px solid var(--color-ink, #2B2C28);
+    border-radius: 8px;
+    color: white;
+    font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    letter-spacing: 0.3px;
+}
+
+.btn-pricing-book:hover {
+    background: var(--color-primary, #0ABAB5);
+    border-color: var(--color-primary, #0ABAB5);
+    color: var(--color-ink, #2B2C28);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.25);
+}
+
+.btn-pricing-book .material-icons {
+    font-size: 16px;
+}
+
+.pricing-cta {
+    text-align: center;
+    padding: 32px;
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+    border-radius: 12px;
+}
+
+[data-theme="dark"] .pricing-cta {
+    background: linear-gradient(135deg, rgba(16, 200, 194, 0.1) 0%, rgba(212, 175, 106, 0.1) 100%);
+}
+
+.pricing-cta .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.pricing-cta .btn-primary:hover {
+    background: var(--ivy-accent, #088C88);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(10, 186, 181, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .service-matrix {
+        padding: 48px 0;
+    }
+    
+    .service-matrix-header {
+        margin-bottom: 40px;
+    }
+    
+    .service-grid,
+    .service-grid.view-grid,
+    .service-grid.view-card {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
+    }
+    
+    .service-matrix .service-category {
+        padding: 0;
+        min-height: 420px;
+    }
+    
+    .category-content-wrapper {
+        height: 100px;
+    }
+    
+    .category-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .category-icon .material-icons {
+        font-size: 20px;
+    }
+    
+    .category-title {
+        font-size: 16px;
+    }
+    
+    .service-matrix-cta {
+        padding: 32px 24px;
+    }
+    
+    .service-tabs {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    /* Pricing mobile optimization */
+    .pricing-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 0;
+    }
+    
+    .pricing-item-info {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    
+    .pricing-item-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .btn-pricing-book {
+        flex: 1;
+        justify-content: center;
+    }
+}
+    .tab-button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .pricing-categories {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    /* View More Button on Mobile */
+    .service-view-more-container {
+        margin-top: 24px;
+        margin-bottom: 32px;
+    }
+    
+    .service-view-more-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .pricing-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+
+<script>
+// Tab switching functionality
+(function() {
+    function initServiceTabs() {
+        const tabButtons = document.querySelectorAll('.service-matrix .tab-button');
+        const tabContents = document.querySelectorAll('.service-matrix .tab-content');
+        
+        if (!tabButtons.length || !tabContents.length) {
+            console.warn('Service tabs not found, retrying...');
+            setTimeout(initServiceTabs, 100);
+            return;
+        }
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show corresponding tab content
+                const targetContent = document.getElementById(targetTab + '-tab');
+                if (targetContent) {
+                    targetContent.classList.add('active');
+                }
+            });
+        });
+        
+        console.log('Service tabs initialized successfully');
+    }
+    
+    // Execute immediately when script loads (component is already in DOM)
+    initServiceTabs();
+})();
+</script>
+
+<!-- Dynamic Data Loader -->
+<script type="module" src="../assets/js/dist/pages/service-matrix.js"></script>

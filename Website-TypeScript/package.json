@@ -1,0 +1,42 @@
+{
+  "name": "ivyspa-website-typescript",
+  "version": "2.0.0",
+  "description": "IVY Beauty & Spa Website - TypeScript Migration",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsc --watch",
+    "serve": "npx http-server . -p 8080 -o",
+    "dev:serve": "npm run build && npm run serve",
+    "build": "tsc",
+    "build:prod": "tsc && npm run minify",
+    "minify": "esbuild assets/js/dist/**/*.js --minify --outdir=assets/js/dist --allow-overwrite",
+    "type-check": "tsc --noEmit",
+    "clean": "rimraf assets/js/dist",
+    "prebuild": "npm run clean",
+    "lint": "eslint assets/js/src --ext .ts",
+    "lint:fix": "eslint assets/js/src --ext .ts --fix"
+  },
+  "keywords": [
+    "typescript",
+    "spa",
+    "medical-aesthetics",
+    "ivy-spa"
+  ],
+  "author": "IVY Beauty & Spa",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/web": "^0.0.138",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "esbuild": "^0.19.8",
+    "eslint": "^8.55.0",
+    "http-server": "^14.1.1",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

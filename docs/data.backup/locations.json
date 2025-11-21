@@ -1,0 +1,275 @@
+{
+  "locations": [
+    {
+      "id": "mississauga",
+      "name": {
+        "en": "Mississauga",
+        "vi": "Mississauga"
+      },
+      "isPrimary": true,
+      "address": {
+        "street": "800 Dundas Street E., Unit 101",
+        "city": "Mississauga",
+        "province": "ON",
+        "postalCode": "L4Y 2B6",
+        "country": "Canada",
+        "full": {
+          "en": "800 Dundas Street E., Mississauga ON, L4Y 2B6, Canada",
+          "vi": "800 Dundas Street E., Mississauga ON, L4Y 2B6, Canada"
+        }
+      },
+      "phone": "905-232-7899",
+      "email": "IvyBeautyAndSpa@gmail.com",
+      "hours": {
+        "monday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": {
+            "en": "10:00 AM – 7:30 PM",
+            "vi": "10:00 AM – 7:30 PM"
+          }
+        },
+        "tuesday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": {
+            "en": "10:00 AM – 7:30 PM",
+            "vi": "10:00 AM – 7:30 PM"
+          }
+        },
+        "wednesday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": {
+            "en": "10:00 AM – 7:30 PM",
+            "vi": "10:00 AM – 7:30 PM"
+          }
+        },
+        "thursday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": {
+            "en": "10:00 AM – 7:30 PM",
+            "vi": "10:00 AM – 7:30 PM"
+          }
+        },
+        "friday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": {
+            "en": "10:00 AM – 7:30 PM",
+            "vi": "10:00 AM – 7:30 PM"
+          }
+        },
+        "saturday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "sunday": {
+          "open": "11:00",
+          "close": "18:00",
+          "display": {
+            "en": "11:00 AM – 6:00 PM",
+            "vi": "11:00 AM – 6:00 PM"
+          }
+        }
+      },
+      "googleMaps": {
+        "url": "https://share.google/P80XnOBnzqinbWUqz",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2889.4797007767447!2d-79.59678389999999!3d43.596552700000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b471c27aadd37%3A0x38b5df84e8de4f74!2sIVY%20Beauty%20%26%20Spa!5e0!3m2!1svi!2s!4v1762679324287!5m2!1svi!2s",
+        "coordinates": {
+          "lat": 43.596552700000004,
+          "lng": -79.59678389999999
+        }
+      }
+    },
+    {
+      "id": "north-york",
+      "name": {
+        "en": "North York",
+        "vi": "North York"
+      },
+      "isPrimary": false,
+      "address": {
+        "street": "3240 Dufferin Street, Unit 7",
+        "city": "North York",
+        "province": "ON",
+        "postalCode": "M6A 2T3",
+        "country": "Canada",
+        "full": {
+          "en": "3240 Dufferin Street, Unit 7, North York, ON, M6A 2T3, Canada",
+          "vi": "3240 Dufferin Street, Unit 7, North York, ON, M6A 2T3, Canada"
+        }
+      },
+      "phone": "416-789-9999",
+      "email": "IvyBeautyAndSpa@gmail.com",
+      "hours": {
+        "monday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "tuesday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "wednesday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "thursday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "friday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "saturday": {
+          "open": "10:30",
+          "close": "19:00",
+          "display": {
+            "en": "10:30 AM – 7:00 PM",
+            "vi": "10:30 AM – 7:00 PM"
+          }
+        },
+        "sunday": {
+          "open": "11:00",
+          "close": "18:00",
+          "display": {
+            "en": "11:00 AM – 6:00 PM",
+            "vi": "11:00 AM – 6:00 PM"
+          }
+        }
+      },
+      "googleMaps": {
+        "url": "https://share.google/4ySUoSVTDwd9Q1BjT",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2883.549742521709!2d-79.45702779999999!3d43.719905399999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b333236acafcb%3A0x66ee83b32d40b4ff!2sIVY%20Beauty%20%26%20Spa!5e0!3m2!1svi!2s!4v1762672859423!5m2!1svi!2s",
+        "coordinates": {
+          "lat": 43.719905399999995,
+          "lng": -79.45702779999999
+        }
+      }
+    },
+    {
+      "id": "scarborough",
+      "name": {
+        "en": "Scarborough",
+        "vi": "Scarborough"
+      },
+      "isPrimary": false,
+      "address": {
+        "street": "3280 Midland Ave, Unit 19 & 20",
+        "city": "Scarborough",
+        "province": "ON",
+        "postalCode": "M1V 5E7",
+        "country": "Canada",
+        "full": {
+          "en": "3280 Midland Ave, Unit 19 & 20, Scarborough, ON, M1V 5E7, Canada",
+          "vi": "3280 Midland Ave, Unit 19 & 20, Scarborough, ON, M1V 5E7, Canada"
+        }
+      },
+      "phone": "416-397-1999",
+      "email": "IvyBeautyAndSpa@gmail.com",
+      "hours": {
+        "monday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "tuesday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "wednesday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "thursday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "friday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "saturday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": {
+            "en": "10:00 AM – 7:00 PM",
+            "vi": "10:00 AM – 7:00 PM"
+          }
+        },
+        "sunday": {
+          "open": "11:00",
+          "close": "18:00",
+          "display": {
+            "en": "11:00 AM – 6:00 PM",
+            "vi": "11:00 AM – 6:00 PM"
+          }
+        }
+      },
+      "googleMaps": {
+        "url": "https://share.google/lWqFzST6ERBwjGepX",
+        "embedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d47244078.98147567!2d-151.1757778!3d43.7199054!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d17004c42ea5%3A0x26049cbbf2c05f94!2sIVY%20Beauty%20%26%20Spa%20Scarborough!5e0!3m2!1svi!2s!4v1762672945313!5m2!1svi!2s",
+        "coordinates": {
+          "lat": 43.7199054,
+          "lng": -79.2941234
+        }
+      }
+    }
+  ],
+  "contactInfo": {
+    "website": "ivybeautyandspa.ca",
+    "emailPrimary": "IvyBeautyAndSpa@gmail.com",
+    "emailSecondary": "hi@ivybeautyandspa.ca",
+    "social": {
+      "facebook": "https://www.facebook.com/ivybeautyspainc",
+      "instagram": "https://www.instagram.com/ivybeautyspainc/",
+      "tiktok": ""
+    }
+  }
+}

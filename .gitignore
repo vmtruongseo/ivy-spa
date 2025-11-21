@@ -1,0 +1,48 @@
+# Sensitive Directories (Hợp đồng, Tài liệu nội bộ)
+hop_dong/
+ideas/
+transformed_doc/
+
+# Specific Sensitive Documents in Root
+HDDV-Founda-IVYSPA-20251029001.docx
+IVY SPA - BRIEF WEBSITE (2).xlsx
+IVY SPA - BRIEF WEBSITE - Google Trang tính.pdf
+WebAPP-SPA.pdf
+WebAPP-SPA.xls
+(final) ACTION PLAN - IVY BEAUTY (1).pptx
+
+# Archives & Backups (File nén, Backup)
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.bak
+smartmeal-source-*/
+
+# OS System Files
+desktop.ini
+.DS_Store
+Thumbs.db
+
+# Node.js & Environment
+node_modules/
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build Outputs
+dist/
+build/
+.next/
+out/
+.vercel/
+coverage/
+
+# IDEs
+.idea/
+*.swp
+*.swo

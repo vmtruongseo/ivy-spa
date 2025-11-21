@@ -1,0 +1,1585 @@
+{
+  "vi": {
+    "common": {
+      "language": "Ngôn ngữ",
+      "search": "Tìm kiếm",
+      "book": "Đặt lịch",
+      "bookNow": "Đặt Lịch Ngay",
+      "viewAll": "Xem Tất Cả",
+      "readMore": "Xem Thêm",
+      "close": "Đóng",
+      "cancel": "Hủy",
+      "confirm": "Xác Nhận",
+      "send": "Gửi",
+      "loading": "Đang tải...",
+      "phoneNumber": "Số điện thoại",
+      "email": "Email",
+      "address": "Địa chỉ",
+      "free": "Miễn phí",
+      "from": "Từ",
+      "to": "Đến",
+      "min": "phút",
+      "hour": "giờ",
+      "day": "ngày",
+      "category": "Danh mục",
+      "price": "Giá"
+    },
+    "header": {
+      "home": "Trang Chủ",
+      "about": "Về IVY",
+      "services": "Dịch Vụ",
+      "promotions": "Khuyến Mãi",
+      "blog": "Nội Dung",
+      "contact": "Liên Hệ",
+      "bookAppointment": "Đặt Lịch Hẹn"
+    },
+    "nav": {
+      "home": "Trang Chủ",
+      "about": "Về IVY",
+      "services": "Dịch Vụ",
+      "promotions": "Khuyến Mãi",
+      "blog": "Blog",
+      "videos": "Videos",
+      "reviews": "Đánh Giá",
+      "faq": "FAQ",
+      "contact": "Liên Hệ",
+      "bookNow": "Đặt Lịch Ngay"
+    },
+    "menu": {
+      "facialCare": "Chăm Sóc Da Mặt",
+      "bodyCare": "Chăm Sóc Toàn Thân",
+      "lashExtensions": "Nối Mi",
+      "permanentMakeup": "Phun Xăm Thẩm Mỹ",
+      "relaxation": "Thư Giãn & Massage",
+      "allServices": "Tất Cả Dịch Vụ"
+    },
+    "bestSeller": {
+      "badge": "Dịch Vụ Nổi Bật",
+      "title": "Best Seller Services",
+      "subtitle": "Những dịch vụ được yêu thích nhất tại IVY Beauty & Spa",
+      "ribbon": "Best Seller",
+      "bookNow": "Đặt Lịch",
+      "viewDetails": "Chi Tiết"
+    },
+    "serviceMatrix": {
+      "servicesTab": "Dịch Vụ",
+      "pricingTab": "Bảng Giá",
+      "servicesCount": "Dịch Vụ",
+      "viewOther": "Xem {{count}} Dịch Vụ Khác",
+      "viewAll": "Xem Tất Cả",
+      "save": "Tiết Kiệm",
+      "savingsPercent": "Tiết Kiệm 30%",
+      "free": "Miễn Phí"
+    },
+    "serviceFilter": {
+      "searchPlaceholder": "Tìm kiếm dịch vụ...",
+      "allCategories": "Tất cả danh mục",
+      "allPrices": "Tất cả mức giá",
+      "under200": "Dưới $200",
+      "range200to500": "$200 - $500",
+      "range500to1000": "$500 - $1,000",
+      "over1000": "Trên $1,000",
+      "sortBy": "Sắp xếp",
+      "sortName": "Tên A-Z",
+      "sortPriceLow": "Giá thấp đến cao",
+      "sortPriceHigh": "Giá cao đến thấp",
+      "sortPopular": "Phổ biến",
+      "resultsCount": "{{count}} dịch vụ",
+      "noResults": "Không tìm thấy dịch vụ",
+      "noResultsHint": "Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm",
+      "resetFilters": "Đặt lại bộ lọc",
+      "minutes": "phút",
+      "loading": "Đang tải dịch vụ...",
+      "category": "Danh mục",
+      "price": "Giá",
+      "viewDetails": "Xem Chi Tiết",
+      "bookNow": "Đặt Lịch"
+    },
+    "skip_to_content": "Bỏ qua đến nội dung",
+    "cart": {
+      "title": "Giỏ Hàng",
+      "emptyCart": "Giỏ Hàng Trống",
+      "emptyMessage": "Bạn chưa có sản phẩm nào trong giỏ hàng.",
+      "shopNow": "Mua Sắm Ngay",
+      "itemCount_one": "{{count}} sản phẩm",
+      "itemCount_other": "{{count}} sản phẩm",
+      "subtotal": "Tạm tính",
+      "shipping": "Phí vận chuyển",
+      "tax": "Thuế (HST 13%)",
+      "total": "Tổng cộng",
+      "checkout": "Thanh Toán",
+      "continueShopping": "Tiếp tục mua sắm",
+      "quantity": "Số lượng",
+      "remove": "Xóa",
+      "update": "Cập nhật",
+      "summary": "Tóm Tắt Đơn Hàng",
+      "shipping_note": "Phí vận chuyển được tính khi thanh toán",
+      "view_cart": "Xem Giỏ Hàng"
+    },
+    "payment": {
+      "title": "Thanh Toán",
+      "progress": {
+        "cart": "Giỏ Hàng",
+        "payment": "Thanh Toán",
+        "complete": "Hoàn Tất"
+      },
+      "customerInfo": "Thông Tin Khách Hàng",
+      "shippingAddress": "Địa Chỉ Giao Hàng",
+      "paymentMethod": "Phương Thức Thanh Toán",
+      "orderSummary": "Đơn Hàng Của Bạn",
+      "placeOrder": "Đặt Hàng",
+      "processing": "Đang xử lý...",
+      "fullName": "Họ và Tên",
+      "email": "Email",
+      "phone": "Số Điện Thoại",
+      "address": "Địa chỉ",
+      "city": "Thành phố",
+      "province": "Tỉnh/Bang",
+      "postalCode": "Mã bưu điện",
+      "country": "Quốc gia",
+      "sameAsBilling": "Địa chỉ thanh toán giống địa chỉ giao hàng",
+      "paymentMethods": {
+        "card": "Thẻ Tín Dụng / Ghi Nợ",
+        "cardDesc": "Visa, Mastercard, American Express",
+        "etransfer": "Interac E-Transfer",
+        "etransferDesc": "Chuyển khoản trực tiếp qua email",
+        "store": "Thanh Toán Tại Cửa Hàng",
+        "storeDesc": "Thanh toán khi nhận hàng tại spa"
+      },
+      "agreeTerms": "Tôi đồng ý với",
+      "termsAndConditions": "Điều khoản và Điều kiện",
+      "securePayment": "Thanh toán an toàn",
+      "sslSecure": "Bảo mật SSL",
+      "itemCount_one": "{{count}} sản phẩm",
+      "itemCount_other": "{{count}} sản phẩm",
+      "items": "Sản phẩm",
+      "each": "mỗi sản phẩm",
+      "quantity_short": "SL",
+      "brand": "Thương hiệu",
+      "volume": "Dung tích",
+      "required": "Bắt buộc",
+      "optional": "Tùy chọn",
+      "selectProvince": "Chọn tỉnh/bang",
+      "provinces": {
+        "ON": "Ontario",
+        "QC": "Quebec",
+        "BC": "British Columbia",
+        "AB": "Alberta",
+        "MB": "Manitoba",
+        "SK": "Saskatchewan",
+        "NS": "Nova Scotia",
+        "NB": "New Brunswick",
+        "NL": "Newfoundland and Labrador",
+        "PE": "Prince Edward Island"
+      },
+      "validation": {
+        "required": "Trường này là bắt buộc",
+        "invalidEmail": "Email không hợp lệ",
+        "invalidPhone": "Số điện thoại không hợp lệ",
+        "invalidPostalCode": "Mã bưu điện không hợp lệ"
+      }
+    },
+    "thankyou": {
+      "title": "Cảm Ơn Bạn Đã Đặt Hàng!",
+      "subtitle": "Đơn hàng của bạn đã được xác nhận. Chúng tôi đã gửi email xác nhận đến địa chỉ email của bạn.",
+      "orderNumber": "Đơn hàng",
+      "orderDate": "Ngày đặt",
+      "shippingInfo": "Địa Chỉ Giao Hàng",
+      "paymentInfo": "Phương Thức Thanh Toán",
+      "orderedItems": "Sản Phẩm Đã Đặt",
+      "printInvoice": "In Hóa Đơn",
+      "downloadQR": "Tải QR Code",
+      "shareOrder": "Chia Sẻ",
+      "qrCodeTitle": "Mã QR Đơn Hàng",
+      "qrCodeDescription": "Quét mã QR để theo dõi đơn hàng của bạn",
+      "nextSteps": "Tiếp Theo Là Gì?",
+      "steps": {
+        "email": "Kiểm tra email của bạn để xem chi tiết đơn hàng và mã theo dõi vận chuyển",
+        "processing": "Đơn hàng sẽ được xử lý trong vòng 1-2 ngày làm việc",
+        "delivery": "Thời gian giao hàng dự kiến: 3-5 ngày làm việc",
+        "pickup": "Bạn có thể nhận hàng trực tiếp tại spa để tiết kiệm phí vận chuyển"
+      },
+      "continueShopping": "Tiếp Tục Mua Sắm",
+      "backToHome": "Về Trang Chủ",
+      "needHelp": "Cần Hỗ Trợ?",
+      "contactMessage": "Nếu bạn có bất kỳ câu hỏi nào về đơn hàng, vui lòng liên hệ với chúng tôi:"
+    },
+    "trackOrder": {
+      "title": "Theo Dõi Đơn Hàng",
+      "subtitle": "Kiểm tra trạng thái đơn hàng của bạn",
+      "orderStatus": "Trạng Thái Đơn Hàng",
+      "orderNotFound": "Không Tìm Thấy Đơn Hàng",
+      "orderNotFoundMessage": "Không tìm thấy đơn hàng với mã này. Vui lòng kiểm tra lại mã đơn hàng hoặc liên hệ với chúng tôi để được hỗ trợ.",
+      "missingOrderNumber": "Thiếu Mã Đơn Hàng",
+      "missingOrderNumberMessage": "Vui lòng cung cấp mã đơn hàng để theo dõi.",
+      "viewOrderDetails": "Xem Chi Tiết Đơn Hàng",
+      "contactSupport": "Liên Hệ Hỗ Trợ",
+      "status": {
+        "pending": "Chờ Xử Lý",
+        "processing": "Đang Xử Lý",
+        "shipped": "Đang Giao",
+        "delivered": "Đã Giao",
+        "cancelled": "Đã Hủy"
+      },
+      "timeline": {
+        "orderPlaced": "Đơn Hàng Đã Đặt",
+        "orderPlacedDesc": "Đơn hàng của bạn đã được tiếp nhận",
+        "processing": "Đang Xử Lý",
+        "processingDesc": "Đơn hàng đang được chuẩn bị",
+        "shipped": "Đang Giao Hàng",
+        "shippedDesc": "Đơn hàng đang trên đường giao đến bạn",
+        "delivered": "Đã Giao Hàng",
+        "deliveredDesc": "Đơn hàng đã được giao thành công"
+      },
+      "shippingAddress": "Địa Chỉ Giao Hàng",
+      "paymentInfo": "Thông Tin Thanh Toán",
+      "total": "Tổng cộng",
+      "paymentMethod": "Phương thức"
+    },
+    "product": {
+      "detail": "Chi Tiết Sản Phẩm",
+      "addToCart": "Thêm Vào Giỏ Hàng",
+      "buyNow": "Mua Ngay",
+      "inStock": "Còn hàng",
+      "outOfStock": "Hết hàng",
+      "sku": "SKU",
+      "category": "Danh mục",
+      "volume": "Dung tích",
+      "brand": "Thương hiệu",
+      "quantity": "Số lượng",
+      "description": "Mô Tả",
+      "benefits": "Công Dụng",
+      "ingredients": "Thành Phần",
+      "howToUse": "Hướng Dẫn Sử Dụng",
+      "relatedProducts": "Sản Phẩm Liên Quan",
+      "reviews": "Đánh giá"
+    },
+    "tabs": {
+      "serviceInfo": "Chi Tiết Dịch Vụ",
+      "resultsPricing": "Kết Quả & Giá",
+      "reviews": "Đánh Giá",
+      "aftercare": "Chăm Sóc Sau Liệu Trình",
+      "faq": "FAQ"
+    },
+    "team": {
+      "title": "Đội Ngũ Chuyên Gia",
+      "subtitle": "Gặp gỡ đội ngũ chuyên gia giàu kinh nghiệm của chúng tôi",
+      "stats": {
+        "experts": "Chuyên Gia",
+        "locations": "Chi Nhánh",
+        "clients": "Khách Hàng",
+        "certifications": "Chứng Chỉ"
+      },
+      "filters": {
+        "all": "Tất Cả",
+        "leadership": "Ban Lãnh Đạo",
+        "aesthetician": "Chuyên Viên Thẩm Mỹ",
+        "pmu": "Chuyên Viên PMU",
+        "lashes": "Chuyên Viên Nối Mi"
+      },
+      "modal": {
+        "biography": "Tiểu Sử",
+        "specialties": "Chuyên Môn",
+        "certifications": "Chứng Chỉ",
+        "achievements": "Thành Tựu",
+        "availableAt": "Làm Việc Tại",
+        "bookWith": "Đặt Lịch Với",
+        "close": "Đóng"
+      },
+      "values": {
+        "title": "Giá Trị Cốt Lõi",
+        "subtitle": "Những giá trị chúng tôi cam kết mang đến",
+        "professional": {
+          "title": "Chuyên Nghiệp",
+          "description": "Đội ngũ được đào tạo bài bản với chứng chỉ quốc tế",
+          "features": [
+            "Chứng chỉ quốc tế",
+            "Đào tạo liên tục",
+            "Quy trình chuẩn hóa"
+          ]
+        },
+        "dedicated": {
+          "title": "Tận Tâm",
+          "description": "Luôn lắng nghe và đặt khách hàng lên hàng đầu",
+          "features": [
+            "Tư vấn tận tình",
+            "Theo dõi sau liệu trình",
+            "Hỗ trợ 24/7"
+          ]
+        },
+        "experienced": {
+          "title": "Kinh Nghiệm",
+          "description": "Hơn 10 năm kinh nghiệm trong ngành làm đẹp",
+          "features": [
+            "10+ năm kinh nghiệm",
+            "10,000+ khách hàng",
+            "Chuyên gia hàng đầu"
+          ]
+        },
+        "trusted": {
+          "title": "Uy Tín",
+          "description": "Được hàng ngàn khách hàng tin tưởng lựa chọn",
+          "features": [
+            "Đánh giá 5 sao",
+            "Khách hàng trung thành",
+            "Cam kết chất lượng"
+          ]
+        }
+      },
+      "joinTeam": {
+        "title": "Tham Gia Đội Ngũ IVY",
+        "subtitle": "Chúng tôi luôn tìm kiếm những tài năng đam mê ngành làm đẹp",
+        "benefits": [
+          "Môi trường làm việc chuyên nghiệp",
+          "Cơ hội đào tạo và phát triển",
+          "Thu nhập hấp dẫn và phúc lợi tốt",
+          "Làm việc với công nghệ tiên tiến"
+        ],
+        "apply": "Ứng Tuyển Ngay",
+        "viewPositions": "Xem Vị Trí Tuyển Dụng"
+      },
+      "loading": "Đang tải thông tin đội ngũ...",
+      "noMembers": "Không tìm thấy thành viên phù hợp"
+    },
+    "aftercare": {
+      "title": "Chăm Sóc Sau Liệu Trình",
+      "subtitle": "Hướng dẫn chi tiết để đạt kết quả tốt nhất",
+      "dos": "NÊN LÀM",
+      "donts": "KHÔNG NÊN",
+      "generalTips": "Lưu Ý Chung",
+      "warningSigns": "Dấu Hiệu Cần Chú Ý",
+      "warningNote": "Nếu bạn gặp bất kỳ triệu chứng nào sau đây, vui lòng liên hệ ngay với IVY Beauty & Spa:",
+      "followupTitle": "Lịch Tái Khám",
+      "bookFollowup": "Đặt Lịch Tái Khám",
+      "callNow": "Gọi Ngay",
+      "notAvailable": "Chưa Có Hướng Dẫn Chăm Sóc",
+      "notAvailableMessage": "Hướng dẫn chăm sóc sau liệu trình cho dịch vụ này đang được cập nhật. Vui lòng liên hệ với chúng tôi để biết thêm chi tiết.",
+      "contactUs": "Liên Hệ Tư Vấn"
+    },
+    "service": {
+      "overview": {
+        "subtitle": "Thông tin dịch vụ đầy đủ"
+      },
+      "benefits": {
+        "title": "Lợi Ích Nổi Bật",
+        "subtitle": "Ưu điểm vượt trội của dịch vụ"
+      },
+      "process": {
+        "title": "Quy Trình Thực Hiện",
+        "subtitle": "Hướng dẫn từng bước chi tiết"
+      },
+      "technology": {
+        "title": "Công Nghệ & Thiết Bị",
+        "subtitle": "Công nghệ tiên tiến cho kết quả tối ưu"
+      },
+      "beforeAfter": {
+        "title": "Hình Ảnh Trước & Sau",
+        "subtitle": "Kết quả thực tế từ khách hàng"
+      },
+      "faq": {
+        "title": "Câu Hỏi Thường Gặp",
+        "subtitle": "Các câu hỏi phổ biến về dịch vụ"
+      },
+      "related": {
+        "title": "Dịch Vụ Liên Quan",
+        "subtitle": "Bạn có thể quan tâm"
+      }
+    },
+    "feedback": {
+      "title": "Trải Nghiệm Khách Hàng",
+      "subtitle": "Chia sẻ thực tế từ khách hàng",
+      "tabs": {
+        "reviews": "Đánh Giá",
+        "journeys": "Hành Trình Làm Đẹp"
+      }
+    },
+    "reviews": {
+      "avgRating": "Đánh Giá Trung Bình",
+      "total": "Tổng Đánh Giá",
+      "satisfaction": "Độ Hài Lòng",
+      "viewMore": "Xem Thêm"
+    },
+    "journeys": {
+      "viewMore": "Xem Thêm"
+    },
+    "beautyJourneys": {
+      "badge": "Câu Chuyện Thật",
+      "title": "Hành Trình Làm Đẹp Của Khách Hàng",
+      "subtitle": "Khám phá những câu chuyện thay đổi đầy cảm hứng từ khách hàng của IVY. Mỗi hành trình là minh chứng cho sự tận tâm và chuyên nghiệp của chúng tôi."
+    },
+    "beforeAfterGallery": {
+      "title": "Thư Viện Before/After",
+      "subtitle": "Hơn 24 kết quả thực tế từ khách hàng đã trải nghiệm dịch vụ tại IVY Beauty & Spa"
+    },
+    "footer": {
+      "contact": "Liên Hệ",
+      "hours": "Giờ Mở Cửa",
+      "privacyPolicy": "Chính Sách Bảo Mật",
+      "termsOfService": "Điều Khoản Sử Dụng",
+      "cookieSettings": "Cài Đặt Cookie",
+      "sitemap": "Sơ Đồ Trang"
+    },
+    "blog": {
+      "tableOfContents": "Nội Dung Bài Viết",
+      "shareArticle": "Chia Sẻ Bài Viết",
+      "copyLink": "Sao Chép Link",
+      "copied": "Đã sao chép!",
+      "ctaTitle": "Sẵn Sàng Làm Đẹp?",
+      "ctaDescription": "Đặt lịch tư vấn miễn phí với chuyên gia IVY ngay hôm nay",
+      "ctaButton": "Đặt Lịch Ngay",
+      "authorBio": "Về Tác Giả",
+      "relatedPosts": "Bài Viết Liên Quan",
+      "readMore": "Đọc Thêm"
+    },
+    "quickView": {
+      "loading": "Đang tải thông tin dịch vụ...",
+      "price": "Giá",
+      "duration": "Thời gian",
+      "highlights": "Đặc điểm nổi bật",
+      "viewDetails": "Xem Chi Tiết Đầy Đủ",
+      "bookNow": "Đặt Lịch Ngay",
+      "quickViewBtn": "Xem Nhanh"
+    },
+    "search": {
+      "placeholder": "Tìm kiếm dịch vụ, bài viết...",
+      "noResults": "Không tìm thấy kết quả",
+      "searching": "Đang tìm kiếm...",
+      "results": "kết quả",
+      "services": "Dịch Vụ",
+      "articles": "Bài Viết",
+      "viewService": "Xem Dịch Vụ",
+      "readArticle": "Đọc Bài Viết",
+      "recentSearches": "Tìm Kiếm Gần Đây",
+      "popularServices": "Dịch Vụ Phổ Biến",
+      "clearRecent": "Xóa lịch sử",
+      "emptyTitle": "Không tìm thấy kết quả",
+      "emptyHint": "Thử tìm kiếm với từ khóa khác",
+      "foundResultsFor": "Tìm thấy <strong>{{count}}</strong> kết quả cho \"<strong>{{query}}</strong>\"",
+      "enterToSelect": "Enter để chọn",
+      "arrowsToNavigate": "↑↓ để di chuyển",
+      "escToClose": "ESC để đóng",
+      "typeToSearch": "Nhập từ khóa để tìm kiếm..."
+    },
+    "reviews": {
+      "writeReview": "Viết Đánh Giá",
+      "yourInfo": "Thông tin của bạn",
+      "fullName": "Họ và tên",
+      "fullNamePlaceholder": "Nguyễn Văn A",
+      "phone": "Số điện thoại",
+      "phonePlaceholder": "0987654321",
+      "email": "Email",
+      "emailPlaceholder": "email@example.com",
+      "serviceUsed": "Dịch vụ đã sử dụng",
+      "selectService": "Chọn dịch vụ",
+      "searchServicePlaceholder": "Tìm kiếm dịch vụ...",
+      "allServices": "Tất cả dịch vụ",
+      "noServicesFound": "Không tìm thấy dịch vụ",
+      "tryDifferentKeyword": "Thử từ khóa khác",
+      "changeService": "Đổi dịch vụ",
+      "yourRating": "Đánh giá của bạn",
+      "ratingLabel": "Xếp hạng",
+      "selectRating": "Chọn số sao",
+      "ratingHint": "Nhấp vào ngôi sao để đánh giá",
+      "rating1": "Rất không hài lòng",
+      "rating2": "Không hài lòng",
+      "rating3": "Bình thường",
+      "rating4": "Hài lòng",
+      "rating5": "Rất hài lòng",
+      "yourReview": "Nội dung đánh giá",
+      "reviewTitle": "Tiêu đề",
+      "reviewTitlePlaceholder": "Tóm tắt trải nghiệm của bạn",
+      "reviewContent": "Chi tiết đánh giá",
+      "reviewContentPlaceholder": "Chia sẻ chi tiết về trải nghiệm của bạn...",
+      "characters": "ký tự",
+      "photos": "Hình ảnh (tùy chọn)",
+      "uploadPhotos": "Thêm ảnh (tối đa 5 ảnh)",
+      "photoHint": "Ảnh thực tế giúp đánh giá của bạn hữu ích hơn",
+      "agreeTerms": "Tôi xác nhận thông tin trên là trung thực",
+      "submitReview": "Gửi Đánh Giá",
+      "thankYou": "Cảm ơn bạn!",
+      "reviewReceived": "Đánh giá của bạn đã được gửi thành công",
+      "maxPhotos": "Chỉ được tải lên tối đa 5 ảnh",
+      "pleaseRate": "Vui lòng chọn số sao đánh giá",
+      "submitError": "Có lỗi xảy ra. Vui lòng thử lại sau.",
+      "verified": "Đã xác thực",
+      "helpful": "Hữu ích",
+      "reply": "Phản hồi từ IVY",
+      "viewDetail": "Xem chi tiết",
+      "performedBy": "Thực hiện bởi",
+      "replyFrom": "Phản hồi từ",
+      "allExperts": "Tất cả chuyên gia",
+      "filterByStaff": "Lọc theo chuyên gia"
+    },
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau",
+      "page": "Trang",
+      "of": "của"
+    },
+    "booking": {
+      "title": "Đặt Lịch Hẹn",
+      "selectService": "Chọn Dịch Vụ",
+      "selectLocation": "Chọn Địa Điểm",
+      "selectDateTime": "Chọn Ngày & Giờ",
+      "yourInfo": "Thông Tin Của Bạn",
+      "fullName": "Họ và Tên",
+      "phone": "Số Điện Thoại",
+      "email": "Email",
+      "notes": "Ghi Chú",
+      "confirm": "Xác Nhận Đặt Lịch",
+      "success": "Đặt lịch thành công!",
+      "error": "Có lỗi xảy ra. Vui lòng thử lại.",
+      "searchServices": "Tìm Kiếm Dịch Vụ",
+      "filterByCategory": "Lọc Theo Nhóm Dịch Vụ",
+      "found": "Tìm thấy",
+      "allServices": "Tất Cả Dịch Vụ",
+      "selected": "đã chọn",
+      "selectedServices": "Dịch Vụ Đã Chọn",
+      "clearAll": "Xóa tất cả",
+      "selectOneOrMore": "Có thể chọn nhiều dịch vụ",
+      "noServicesFound": "Không tìm thấy dịch vụ nào",
+      "searchPlaceholder": "Nhập tên dịch vụ...",
+      "unsavedChanges": "Bạn có thông tin chưa hoàn tất. Bạn có chắc muốn đóng?",
+      "confirmation": "Xác Nhận Thông Tin Đặt Lịch",
+      "freeSkinAnalysis": "Bạn sẽ nhận được Phân Tích Da Miễn Phí!",
+      "location": "Chi Nhánh:",
+      "services": "Dịch Vụ:",
+      "totalDuration": "Tổng Thời Gian:",
+      "totalPrice": "Tổng Giá:",
+      "findNearestLocation": "Chọn địa điểm gần tôi nhất",
+      "findingLocation": "Đang xác định vị trí của bạn...",
+      "nearestLocationFound": "Đã chọn chi nhánh gần nhất: {{name}} ({{distance}}km)",
+      "locationError": "Không thể xác định vị trí. Vui lòng chọn chi nhánh thủ công.",
+      "browserNoGPS": "Trình duyệt không hỗ trợ định vị",
+      "locationPermissionInfo": "Cho phép trình duyệt truy cập vị trí của bạn để tìm chi nhánh gần nhất",
+      "orSelectManually": "hoặc chọn chi nhánh thủ công bên dưới",
+      "foundResults": "Tìm thấy {{count}} dịch vụ",
+      "selectedCount": "Dịch Vụ Đã Chọn: {{count}}",
+      "freeBadge": "MIỄN PHÍ",
+      "step1Title": "Bước 1: Chọn Chi Nhánh",
+      "step2Title": "Bước 2: Chọn Dịch Vụ",
+      "step3Title": "Bước 3: Chọn Chuyên Viên & Lịch Hẹn",
+      "step4Title": "Bước 4: Thông Tin Cá Nhân",
+      "step5Title": "Bước 5: Xác Nhận Đặt Lịch",
+      "next": "Tiếp Theo",
+      "previous": "Quay Lại",
+      "booking": "Đặt Lịch",
+      "newCustomerPromo": "Ưu Đãi Khách Hàng Mới!",
+      "freeSkinAnalysisOffer": "Tặng <strong class=\"text-spa-primary\">Phân Tích Da Miễn Phí</strong> cho lần đầu trải nghiệm dịch vụ tại IVY Spa",
+      "firstTimeCheckbox": "Đây là lần đầu tiên tôi đến IVY Spa",
+      "chooseBranchLabel": "Chọn Chi Nhánh Gần Bạn"
+    },
+    "contact": {
+      "title": "Liên Hệ Với Chúng Tôi",
+      "name": "Họ Tên",
+      "subject": "Tiêu Đề",
+      "message": "Nội Dung",
+      "sendMessage": "Gửi Tin Nhắn",
+      "ourLocations": "Hệ Thống Chi Nhánh",
+      "followUs": "Theo Dõi Chúng Tôi",
+      "selectLocation": "Chọn chi nhánh",
+      "selectService": "Chọn dịch vụ",
+      "main": "Chính",
+      "successMessage": "✅ Cảm ơn bạn! Chúng tôi sẽ liên hệ trong vòng 24 giờ."
+    },
+      "servicesPage": {
+      "hero": {
+        "label": "Dịch Vụ Chuyên Sâu",
+        "title": "Giải Pháp Làm Đẹp",
+        "titleHighlight": "Toàn Diện",
+        "description": "IVY Beauty & Spa cung cấp đa dạng dịch vụ chăm sóc sắc đẹp với công nghệ hiện đại từ Hàn Quốc, đội ngũ chuyên gia giàu kinh nghiệm và cam kết mang đến hiệu quả tối ưu, an toàn tuyệt đối.",
+        "stats": {
+          "services": "Dịch Vụ",
+          "categories": "Danh Mục", 
+          "clients": "Khách Hàng"
+        },
+        "bookNow": "Đặt Lịch Ngay",
+        "viewServices": "Xem Dịch Vụ",
+        "qualityBadge": "Chất Lượng Đảm Bảo",
+        "badge": "Dịch Vụ Nổi Bật",
+        "safetyBadge": "An toàn",
+        "servicesCount": "dịch vụ",
+        "satisfiedCustomers": "Khách hàng hài lòng"
+      },
+      "categories": {
+        "label": "Khám Phá Dịch Vụ",
+        "title": "Danh Mục",
+        "titleHighlight": "Dịch Vụ",
+        "description": "12 danh mục dịch vụ làm đẹp toàn diện với 60+ dịch vụ chuyên sâu, đáp ứng mọi nhu cầu chăm sóc sắc đẹp của bạn.",
+        "viewPricing": "Xem Bảng Giá Đầy Đủ",
+        "services": "Dịch Vụ",
+        "viewDetails": "Xem Chi Tiết",
+        "allCategories": "Tất Cả Danh Mục",
+        "viewCategory": "Xem Danh Mục",
+        "servicesAvailable": "dịch vụ khả dụng"
+      }
+    },
+    "service": {
+      "overview": {
+        "title": "Tổng Quan Dịch Vụ",
+        "quickInfo": "Thông Tin Nhanh",
+        "duration": "Thời gian",
+        "sessions": "Số buổi",
+        "warranty": "Bảo hành",
+        "price": "Giá Dịch Vụ"
+      },
+      "benefits": {
+        "title": "Lợi Ích Của Dịch Vụ",
+        "subtitle": "Những gì bạn sẽ nhận được từ liệu trình này"
+      },
+      "pricing": {
+        "title": "Bảng Giá Dịch Vụ",
+        "subtitle": "Các gói dịch vụ phù hợp với nhu cầu của bạn",
+        "note": "* Giá có thể thay đổi tùy theo tình trạng da và yêu cầu cá nhân. Liên hệ để được tư vấn chi tiết và báo giá chính xác.",
+        "perSession": "/ buổi",
+        "contact": "Liên Hệ",
+        "free": "Miễn Phí"
+      },
+      "reviews": {
+        "title": "Đánh Giá Của Khách Hàng",
+        "subtitle": "Trải nghiệm thực tế từ khách hàng",
+        "averageRating": "Đánh giá trung bình",
+        "totalReviews": "Tổng số đánh giá",
+        "satisfaction": "Hài lòng",
+        "viewMore": "Xem Thêm Đánh Giá",
+        "serviceUsed": "Dịch vụ đã sử dụng",
+        "selectService": "Chọn dịch vụ",
+        "searchServicePlaceholder": "Tìm kiếm dịch vụ...",
+        "allServices": "Tất cả dịch vụ",
+        "noServicesFound": "Không tìm thấy dịch vụ",
+        "tryDifferentKeyword": "Thử từ khóa khác",
+        "changeService": "Đổi dịch vụ",
+        "rating1": "Rất không hài lòng",
+        "rating2": "Không hài lòng",
+        "rating3": "Bình thường",
+        "rating4": "Hài lòng",
+        "rating5": "Rất hài lòng",
+        "selectRating": "Chọn số sao",
+        "maxPhotos": "Chỉ được tải lên tối đa 5 ảnh",
+        "pleaseRate": "Vui lòng chọn số sao đánh giá",
+        "thankYou": "Cảm ơn bạn!",
+        "reviewReceived": "Đánh giá của bạn đã được gửi thành công",
+        "submitError": "Có lỗi xảy ra. Vui lòng thử lại sau."
+      },
+      "related": {
+        "title": "Dịch Vụ Liên Quan",
+        "subtitle": "Các dịch vụ khác bạn có thể quan tâm",
+        "noServices": "Không có dịch vụ liên quan"
+      }
+    },
+    "services": {
+      "tabs": {
+        "categories": "Danh Mục Dịch Vụ",
+        "search": "Tìm Kiếm & Lọc",
+        "pricing": "Bảng Giá"
+      },
+      "detail": {
+        "overview": "Tổng Quan",
+        "benefits": "Lợi Ích",
+        "process": "Quy Trình",
+        "beforeAfter": "Trước & Sau",
+        "technology": "Công Nghệ",
+        "faq": {
+          "title": "Câu Hỏi Thường Gặp",
+          "subtitle": "Giải đáp thắc mắc phổ biến về dịch vụ"
+        },
+        "pricing": "Bảng Giá",
+        "reviews": "Đánh Giá",
+        "relatedServices": "Dịch Vụ Liên Quan",
+        "bookThisService": "Đặt Lịch Dịch Vụ Này",
+        "duration": "Thời Gian",
+        "sessions": "Số Buổi",
+        "warranty": "Bảo Hành",
+        "suitable": "Phù Hợp Với",
+        "notSuitable": "Không Phù Hợp",
+        "viewDetails": "Chi Tiết",
+        "readMore": "Xem Thêm",
+        "readLess": "Thu Gọn",
+        "fromPrice": "Từ",
+        "contactForPrice": "Liên Hệ",
+        "package": "Gói",
+        "session": "Buổi",
+        "includes": "Bao Gồm",
+        "bestSeller": "Best Seller",
+        "new": "Mới",
+        "popular": "Phổ Biến"
+      }
+    },
+    "footer": {
+      "aboutUs": "Về IVY SPA",
+      "quickLinks": "Liên Kết Nhanh",
+      "services": "Dịch Vụ",
+      "branches": "Hệ Thống Chi Nhánh",
+      "followUs": "Theo Dõi",
+      "allRightsReserved": "Bản quyền thuộc về",
+      "privacyPolicy": "Chính Sách Bảo Mật",
+      "termsOfService": "Điều Khoản Dịch Vụ",
+      "cookieSettings": "Cài Đặt Cookie",
+      "sitemap": "Sitemap",
+      "contact": "Contact",
+      "hours": "Business Hours"
+    },
+    "errors": {
+      "required": "Trường này là bắt buộc",
+      "invalidEmail": "Email không hợp lệ",
+      "invalidPhone": "Số điện thoại không hợp lệ",
+      "networkError": "Lỗi kết nối. Vui lòng kiểm tra internet.",
+      "serverError": "Lỗi server. Vui lòng thử lại sau."
+    },
+    "cookies": {
+      "banner": {
+        "title": "Chúng Tôi Sử Dụng Cookies",
+        "description": "Để cải thiện trải nghiệm của bạn trên website. Chúng tôi sử dụng cookies để phân tích lưu lượng truy cập và cá nhân hóa nội dung. Bạn có thể chọn chấp nhận hoặc tùy chỉnh cài đặt.",
+        "acceptAll": "Chấp Nhận Tất Cả",
+        "rejectAll": "Từ Chối Tất Cả",
+        "customize": "Tùy Chỉnh"
+      },
+      "categories": {
+        "essential": {
+          "title": "Cookies Thiết Yếu",
+          "description": "Cookies cần thiết để website hoạt động. Bao gồm đăng nhập, giỏ hàng, và các chức năng bảo mật cơ bản. Không thể tắt."
+        },
+        "analytics": {
+          "title": "Cookies Phân Tích",
+          "description": "Giúp chúng tôi hiểu cách khách hàng sử dụng website để cải thiện trải nghiệm. Bao gồm Google Analytics và các công cụ phân tích khác."
+        },
+        "marketing": {
+          "title": "Cookies Tiếp Thị",
+          "description": "Theo dõi hoạt động trên nhiều website để hiển thị quảng cáo phù hợp. Bao gồm Facebook Pixel, Google Ads remarketing."
+        },
+        "functional": {
+          "title": "Cookies Chức Năng",
+          "description": "Lưu trữ tùy chọn của bạn như ngôn ngữ, giao diện tối/sáng, và các cài đặt cá nhân hóa khác."
+        },
+        "required": "Bắt Buộc",
+        "examples": "Ví dụ:"
+      }
+    },
+    "privacy": {
+      "title": "Cài Đặt Quyền Riêng Tư",
+      "description": "Chúng tôi sử dụng cookies để cải thiện trải nghiệm của bạn. Vui lòng chọn loại cookies bạn muốn cho phép.",
+      "savePreferences": "Lưu Cài Đặt",
+      "policyLink": "Chính Sách Bảo Mật"
+    },
+    "consent": {
+      "bookingAgree": "Tôi đồng ý cho IVY lưu trữ thông tin cá nhân để xử lý đặt lịch và liên hệ xác nhận.",
+      "bookingPrivacy": "Xem",
+      "required": "Bạn cần đồng ý với chính sách bảo mật để tiếp tục.",
+      "reviewAgree": "Tôi đồng ý cho IVY công khai đánh giá này trên website và các kênh truyền thông.",
+      "contactNotice": "Thông tin của bạn được bảo mật theo"
+    }
+  },
+  "en": {
+    "common": {
+      "language": "Language",
+      "search": "Search",
+      "book": "Book",
+      "bookNow": "Book Now",
+      "viewAll": "View All",
+      "readMore": "Read More",
+      "close": "Close",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "send": "Send",
+      "loading": "Loading...",
+      "phoneNumber": "Phone Number",
+      "email": "Email",
+      "address": "Address",
+      "free": "Free",
+      "from": "From",
+      "to": "To",
+      "min": "min",
+      "hour": "hour",
+      "day": "day",
+      "category": "Category",
+      "price": "Price"
+    },
+    "header": {
+      "home": "Home",
+      "about": "About IVY",
+      "services": "Services",
+      "promotions": "Promotions",
+      "blog": "Content",
+      "contact": "Contact",
+      "bookAppointment": "Book Appointment"
+    },
+    "nav": {
+      "home": "Home",
+      "about": "About IVY",
+      "services": "Services",
+      "promotions": "Promotions",
+      "blog": "Blog",
+      "videos": "Videos",
+      "reviews": "Reviews",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "bookNow": "Book Now"
+    },
+    "menu": {
+      "facialCare": "Facial Care",
+      "bodyCare": "Body Care",
+      "lashExtensions": "Lash Extensions",
+      "permanentMakeup": "Permanent Makeup",
+      "relaxation": "Relaxation & Massage",
+      "allServices": "All Services"
+    },
+    "bestSeller": {
+      "badge": "Featured Services",
+      "title": "Best Seller Services",
+      "subtitle": "Most loved services at IVY Beauty & Spa",
+      "ribbon": "Best Seller",
+      "bookNow": "Book Now",
+      "viewDetails": "View Details"
+    },
+    "serviceMatrix": {
+      "servicesTab": "Services",
+      "pricingTab": "Pricing",
+      "servicesCount": "Services",
+      "viewOther": "View {{count}} More Services",
+      "viewAll": "View All",
+      "save": "Save",
+      "savingsPercent": "Save 30%",
+      "free": "Free"
+    },
+    "serviceFilter": {
+      "searchPlaceholder": "Search services...",
+      "allCategories": "All Categories",
+      "allPrices": "All Prices",
+      "under200": "Under $200",
+      "range200to500": "$200 - $500",
+      "range500to1000": "$500 - $1,000",
+      "over1000": "Over $1,000",
+      "sortBy": "Sort By",
+      "sortName": "Name A-Z",
+      "sortPriceLow": "Price Low to High",
+      "sortPriceHigh": "Price High to Low",
+      "sortPopular": "Popular",
+      "resultsCount": "{{count}} services",
+      "noResults": "No services found",
+      "noResultsHint": "Try changing your filters or search query",
+      "resetFilters": "Reset Filters",
+      "minutes": "mins",
+      "loading": "Loading services...",
+      "category": "Category",
+      "price": "Price",
+      "viewDetails": "View Details",
+      "bookNow": "Book Now"
+    },
+    "quickView": {
+      "loading": "Loading service information...",
+      "price": "Price",
+      "duration": "Duration",
+      "highlights": "Key Highlights",
+      "viewDetails": "View Full Details",
+      "bookNow": "Book Now",
+      "quickViewBtn": "Quick View"
+    },
+    "search": {
+      "placeholder": "Search services, articles...",
+      "noResults": "No results found",
+      "searching": "Searching...",
+      "results": "results",
+      "services": "Services",
+      "articles": "Articles",
+      "viewService": "View Service",
+      "readArticle": "Read Article",
+      "recentSearches": "Recent Searches",
+      "popularServices": "Popular Services",
+      "clearRecent": "Clear history",
+      "emptyTitle": "No results found",
+      "emptyHint": "Try searching with different keywords",
+      "foundResultsFor": "Found <strong>{{count}}</strong> results for \"<strong>{{query}}</strong>\"",
+      "enterToSelect": "Enter to select",
+      "arrowsToNavigate": "↑↓ to navigate",
+      "escToClose": "ESC to close",
+      "typeToSearch": "Type to search..."
+    },
+    "reviews": {
+      "writeReview": "Write Review",
+      "yourInfo": "Your Information",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "John Doe",
+      "phone": "Phone Number",
+      "phonePlaceholder": "0987654321",
+      "email": "Email",
+      "emailPlaceholder": "email@example.com",
+      "serviceUsed": "Service Used",
+      "selectService": "Select service",
+      "searchServicePlaceholder": "Search services...",
+      "allServices": "All services",
+      "noServicesFound": "No services found",
+      "tryDifferentKeyword": "Try a different keyword",
+      "changeService": "Change Service",
+      "yourRating": "Your Rating",
+      "ratingLabel": "Rating",
+      "selectRating": "Select rating",
+      "ratingHint": "Click on stars to rate",
+      "rating1": "Very Unsatisfied",
+      "rating2": "Unsatisfied",
+      "rating3": "Neutral",
+      "rating4": "Satisfied",
+      "rating5": "Very Satisfied",
+      "yourReview": "Your Review",
+      "reviewTitle": "Title",
+      "reviewTitlePlaceholder": "Summarize your experience",
+      "reviewContent": "Detailed Review",
+      "reviewContentPlaceholder": "Share details about your experience...",
+      "characters": "characters",
+      "photos": "Photos (optional)",
+      "uploadPhotos": "Add photos (max 5)",
+      "photoHint": "Real photos make your review more helpful",
+      "agreeTerms": "I confirm the above information is truthful",
+      "submitReview": "Submit Review",
+      "thankYou": "Thank you!",
+      "reviewReceived": "Your review has been submitted successfully",
+      "maxPhotos": "Maximum 5 photos allowed",
+      "pleaseRate": "Please select a rating",
+      "submitError": "An error occurred. Please try again later.",
+      "verified": "Verified",
+      "helpful": "Helpful",
+      "reply": "Reply from IVY",
+      "viewDetail": "View Details",
+      "performedBy": "Performed by",
+      "replyFrom": "Reply from",
+      "allExperts": "All Experts",
+      "filterByStaff": "Filter by Expert"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page",
+      "of": "of"
+    },
+    "booking": {
+      "title": "Book Appointment",
+      "selectService": "Select Service",
+      "selectLocation": "Select Location",
+      "selectDateTime": "Select Date & Time",
+      "yourInfo": "Your Information",
+      "fullName": "Full Name",
+      "phone": "Phone Number",
+      "email": "Email",
+      "notes": "Notes",
+      "confirm": "Confirm Booking",
+      "success": "Booking successful!",
+      "error": "An error occurred. Please try again.",
+      "searchServices": "Search Services",
+      "filterByCategory": "Filter by Category",
+      "found": "Found",
+      "allServices": "All Services",
+      "selected": "selected",
+      "selectedServices": "Selected Services",
+      "clearAll": "Clear all",
+      "selectOneOrMore": "Select one or more",
+      "noServicesFound": "No services found",
+      "searchPlaceholder": "Type to search services...",
+      "unsavedChanges": "You have unsaved changes. Are you sure you want to close?",
+      "confirmation": "Booking Confirmation",
+      "freeSkinAnalysis": "You will receive a FREE Skin Analysis!",
+      "location": "Location:",
+      "services": "Services:",
+      "totalDuration": "Total Duration:",
+      "totalPrice": "Total Price:",
+      "findNearestLocation": "Find Nearest Location",
+      "findingLocation": "Finding your location...",
+      "nearestLocationFound": "Nearest location selected: {{name}} ({{distance}}km)",
+      "locationError": "Unable to determine location. Please select manually.",
+      "browserNoGPS": "Browser does not support location services",
+      "locationPermissionInfo": "Allow your browser to access your location to find the nearest location",
+      "orSelectManually": "or select a location manually below",
+      "foundResults": "Found {{count}} services",
+      "selectedCount": "Selected Services: {{count}}",
+      "freeBadge": "FREE",
+      "step1Title": "Step 1: Choose Branch",
+      "step2Title": "Step 2: Choose Services",
+      "step3Title": "Step 3: Choose Specialist & Schedule",
+      "step4Title": "Step 4: Personal Information",
+      "step5Title": "Step 5: Confirm Booking",
+      "next": "Next",
+      "previous": "Back",
+      "booking": "Book Now",
+      "newCustomerPromo": "🎉 New Customer Promotion!",
+      "freeSkinAnalysisOffer": "Receive a <strong class=\"text-spa-primary\">FREE Skin Analysis</strong> on your first visit to IVY Spa",
+      "firstTimeCheckbox": "This is my first time at IVY Spa",
+      "chooseBranchLabel": "Choose Your Branch"
+    },
+    "servicesPage": {
+      "hero": {
+        "label": "Professional Services",
+        "title": "Complete Beauty",
+        "titleHighlight": "Solutions",
+        "description": "IVY Beauty & Spa offers a wide range of beauty care services with advanced Korean technology, experienced specialists, and commitment to delivering optimal results with absolute safety.",
+        "stats": {
+          "services": "Services",
+          "categories": "Categories",
+          "clients": "Clients"
+        },
+        "bookNow": "Book Now",
+        "viewServices": "View Services",
+        "qualityBadge": "Quality Guaranteed",
+        "badge": "Featured Services",
+        "safetyBadge": "Safe",
+        "servicesCount": "services",
+        "satisfiedCustomers": "Satisfied Customers"
+      },
+      "categories": {
+        "label": "Explore Services",
+        "title": "Service",
+        "titleHighlight": "Categories",
+        "description": "12 comprehensive beauty service categories with 60+ specialized services, meeting all your beauty care needs.",
+        "viewPricing": "View Full Pricing",
+        "services": "Services",
+        "viewDetails": "View Details",
+        "allCategories": "All Categories",
+        "viewCategory": "View Category",
+        "servicesAvailable": "services available"
+      }
+    },
+    "service": {
+      "overview": {
+        "title": "Service Overview",
+        "quickInfo": "Quick Information",
+        "duration": "Duration",
+        "sessions": "Sessions",
+        "warranty": "Warranty",
+        "price": "Service Price"
+      },
+      "benefits": {
+        "title": "Service Benefits",
+        "subtitle": "What you'll get from this treatment"
+      },
+      "process": {
+        "title": "Service Process",
+        "subtitle": "Step-by-step guidance"
+      },
+      "technology": {
+        "title": "Technology & Equipment",
+        "subtitle": "Advanced technology for optimal results"
+      },
+      "beforeAfter": {
+        "title": "Before & After Gallery",
+        "subtitle": "Real results from our clients"
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Common questions about this service"
+      },
+      "pricing": {
+        "title": "Service Pricing",
+        "subtitle": "Packages tailored to your needs",
+        "note": "* Prices may vary based on skin condition and individual requirements. Contact us for detailed consultation and accurate pricing.",
+        "perSession": "/ session",
+        "contact": "Contact",
+        "free": "Free"
+      },
+      "reviews": {
+        "title": "Customer Reviews",
+        "subtitle": "Real experiences from our clients",
+        "averageRating": "Average Rating",
+        "totalReviews": "Total Reviews",
+        "satisfaction": "Satisfaction",
+        "viewMore": "View More Reviews"
+      },
+      "related": {
+        "title": "Related Services",
+        "subtitle": "Other services you might be interested in",
+        "noServices": "No related services"
+      }
+    },
+    "services": {
+      "tabs": {
+        "categories": "Service Categories",
+        "search": "Search & Filter",
+        "pricing": "Pricing"
+      },
+      "detail": {
+        "overview": "Overview",
+        "benefits": "Benefits",
+        "process": "Process",
+        "beforeAfter": "Before & After",
+        "technology": "Technology",
+        "faq": {
+          "title": "Frequently Asked Questions",
+          "subtitle": "Common questions about this service"
+        },
+        "pricing": "Pricing",
+        "reviews": "Reviews",
+        "relatedServices": "Related Services",
+        "bookThisService": "Book This Service",
+        "duration": "Duration",
+        "sessions": "Sessions",
+        "warranty": "Warranty",
+        "suitable": "Suitable For",
+        "notSuitable": "Not Suitable For",
+        "viewDetails": "View Details",
+        "readMore": "Read More",
+        "readLess": "Read Less",
+        "fromPrice": "From",
+        "contactForPrice": "Contact",
+        "package": "Package",
+        "session": "Session",
+        "includes": "Includes",
+        "bestSeller": "Best Seller",
+        "new": "New",
+        "popular": "Popular"
+      },
+      "overview": {
+        "title": "Service Overview",
+        "quickInfo": "Quick Information",
+        "price": "Service Price"
+      },
+      "benefits": {
+        "title": "Service Benefits",
+        "subtitle": "What you'll get from this treatment"
+      },
+      "pricing": {
+        "title": "Service Pricing",
+        "subtitle": "Packages tailored to your needs",
+        "note": "* Prices may vary based on skin condition and individual requirements. Contact us for detailed consultation and accurate pricing.",
+        "perSession": "/ session",
+        "contact": "Contact",
+        "free": "Free"
+      },
+      "reviews": {
+        "title": "Customer Reviews",
+        "subtitle": "Real experiences from our clients",
+        "averageRating": "Average Rating",
+        "totalReviews": "Total Reviews",
+        "satisfaction": "Satisfaction",
+        "viewMore": "View More Reviews",
+        "serviceUsed": "Service Used",
+        "selectService": "Select service",
+        "searchServicePlaceholder": "Search services...",
+        "allServices": "All services",
+        "noServicesFound": "No services found",
+        "tryDifferentKeyword": "Try a different keyword",
+        "changeService": "Change Service",
+        "rating1": "Very Unsatisfied",
+        "rating2": "Unsatisfied",
+        "rating3": "Neutral",
+        "rating4": "Satisfied",
+        "rating5": "Very Satisfied",
+        "selectRating": "Select rating",
+        "maxPhotos": "Maximum 5 photos allowed",
+        "pleaseRate": "Please select a rating",
+        "thankYou": "Thank you!",
+        "reviewReceived": "Your review has been submitted successfully",
+        "submitError": "An error occurred. Please try again later."
+      },
+      "related": {
+        "title": "Related Services",
+        "subtitle": "Other services you might be interested in",
+        "noServices": "No related services"
+      }
+    },
+    "contact": {
+      "title": "Contact Us",
+      "name": "Name",
+      "subject": "Subject",
+      "message": "Message",
+      "sendMessage": "Send Message",
+      "ourLocations": "Our Locations",
+      "followUs": "Follow Us",
+      "selectLocation": "Select location",
+      "selectService": "Select service",
+      "main": "Main",
+      "successMessage": "✅ Thank you! We will contact you within 24 hours."
+    },
+    "footer": {
+      "aboutUs": "About IVY SPA",
+      "quickLinks": "Quick Links",
+      "services": "Services",
+      "branches": "Our Branches",
+      "followUs": "Follow Us",
+      "allRightsReserved": "All rights reserved",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfService": "Terms of Service",
+      "cookieSettings": "Cookie Settings",
+      "contact": "Contact",
+      "hours": "Opening Hours"
+    },
+    "blog": {
+      "tableOfContents": "Table of Contents",
+      "shareArticle": "Share Article",
+      "copyLink": "Copy Link",
+      "copied": "Copied!",
+      "ctaTitle": "Ready to Transform?",
+      "ctaDescription": "Book a free consultation with IVY experts today",
+      "ctaButton": "Book Now",
+      "authorBio": "About Author",
+      "relatedPosts": "Related Posts",
+      "readMore": "Read More"
+    },
+    "errors": {
+      "required": "This field is required",
+      "invalidEmail": "Invalid email address",
+      "invalidPhone": "Invalid phone number",
+      "networkError": "Network error. Please check your internet connection.",
+      "serverError": "Server error. Please try again later."
+    },
+    "cookies": {
+      "banner": {
+        "title": "We Use Cookies",
+        "description": "To improve your experience on our website. We use cookies to analyze traffic and personalize content. You can choose to accept or customize settings.",
+        "acceptAll": "Accept All",
+        "rejectAll": "Reject All",
+        "customize": "Customize"
+      },
+      "categories": {
+        "essential": {
+          "title": "Essential Cookies",
+          "description": "Necessary cookies for the website to function. Includes login, shopping cart, and basic security features. Cannot be disabled."
+        },
+        "analytics": {
+          "title": "Analytics Cookies",
+          "description": "Help us understand how customers use the website to improve experience. Includes Google Analytics and other analytics tools."
+        },
+        "marketing": {
+          "title": "Marketing Cookies",
+          "description": "Track activity across websites to display relevant ads. Includes Facebook Pixel, Google Ads remarketing."
+        },
+        "functional": {
+          "title": "Functional Cookies",
+          "description": "Store your preferences like language, dark/light theme, and other personalization settings."
+        },
+        "required": "Required",
+        "examples": "Examples:"
+      }
+    },
+    "privacy": {
+      "title": "Privacy Settings",
+      "description": "We use cookies to improve your experience. Please select which types of cookies you want to allow.",
+      "savePreferences": "Save Preferences",
+      "policyLink": "Privacy Policy"
+    },
+    "consent": {
+      "bookingAgree": "I agree to allow IVY to store my personal information for booking processing and confirmation contact.",
+      "bookingPrivacy": "View",
+      "required": "You must agree to the privacy policy to continue.",
+      "reviewAgree": "I agree to allow IVY to publish this review on the website and media channels.",
+      "contactNotice": "Your information is protected under our"
+    },
+    "skip_to_content": "Skip to content",
+    "cart": {
+      "title": "Shopping Cart",
+      "emptyCart": "Cart is Empty",
+      "emptyMessage": "You don't have any products in your cart yet.",
+      "shopNow": "Shop Now",
+      "itemCount_one": "{{count}} item",
+      "itemCount_other": "{{count}} items",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax (HST 13%)",
+      "total": "Total",
+      "checkout": "Checkout",
+      "continueShopping": "Continue Shopping",
+      "quantity": "Quantity",
+      "remove": "Remove",
+      "update": "Update",
+      "summary": "Order Summary",
+      "shipping_note": "Shipping calculated at checkout",
+      "view_cart": "View Cart"
+    },
+    "payment": {
+      "title": "Checkout",
+      "progress": {
+        "cart": "Cart",
+        "payment": "Payment",
+        "complete": "Complete"
+      },
+      "customerInfo": "Customer Information",
+      "shippingAddress": "Shipping Address",
+      "paymentMethod": "Payment Method",
+      "orderSummary": "Your Order",
+      "placeOrder": "Place Order",
+      "processing": "Processing...",
+      "fullName": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "address": "Address",
+      "city": "City",
+      "province": "Province",
+      "postalCode": "Postal Code",
+      "country": "Country",
+      "sameAsBilling": "Billing address same as shipping address",
+      "paymentMethods": {
+        "card": "Credit / Debit Card",
+        "cardDesc": "Visa, Mastercard, American Express",
+        "etransfer": "Interac E-Transfer",
+        "etransferDesc": "Direct transfer via email",
+        "store": "Pay at Store",
+        "storeDesc": "Pay when picking up at spa"
+      },
+      "agreeTerms": "I agree to the",
+      "termsAndConditions": "Terms and Conditions",
+      "securePayment": "Secure Payment",
+      "sslSecure": "SSL Secure",
+      "itemCount_one": "{{count}} product",
+      "itemCount_other": "{{count}} products",
+      "items": "Products",
+      "each": "each",
+      "quantity_short": "QTY",
+      "brand": "Brand",
+      "volume": "Volume",
+      "required": "Required",
+      "optional": "Optional",
+      "selectProvince": "Select province",
+      "provinces": {
+        "ON": "Ontario",
+        "QC": "Quebec",
+        "BC": "British Columbia",
+        "AB": "Alberta",
+        "MB": "Manitoba",
+        "SK": "Saskatchewan",
+        "NS": "Nova Scotia",
+        "NB": "New Brunswick",
+        "NL": "Newfoundland and Labrador",
+        "PE": "Prince Edward Island"
+      },
+      "validation": {
+        "required": "This field is required",
+        "invalidEmail": "Invalid email address",
+        "invalidPhone": "Invalid phone number",
+        "invalidPostalCode": "Invalid postal code"
+      }
+    },
+    "thankyou": {
+      "title": "Thank You For Your Order!",
+      "subtitle": "Your order has been confirmed. We've sent a confirmation email to your email address.",
+      "orderNumber": "Order",
+      "orderDate": "Order Date",
+      "shippingInfo": "Shipping Address",
+      "paymentInfo": "Payment Method",
+      "orderedItems": "Ordered Items",
+      "printInvoice": "Print Invoice",
+      "downloadQR": "Download QR Code",
+      "shareOrder": "Share Order",
+      "qrCodeTitle": "Order QR Code",
+      "qrCodeDescription": "Scan QR code to track your order",
+      "nextSteps": "What's Next?",
+      "steps": {
+        "email": "Check your email for order details and shipping tracking code",
+        "processing": "Your order will be processed within 1-2 business days",
+        "delivery": "Estimated delivery time: 3-5 business days",
+        "pickup": "You can pick up at spa to save shipping costs"
+      },
+      "continueShopping": "Continue Shopping",
+      "backToHome": "Back to Home",
+      "needHelp": "Need Help?",
+      "contactMessage": "If you have any questions about your order, please contact us:"
+    },
+    "trackOrder": {
+      "title": "Track Your Order",
+      "subtitle": "Check your order status",
+      "orderStatus": "Order Status",
+      "orderNotFound": "Order Not Found",
+      "orderNotFoundMessage": "Order not found. Please check your order number or contact us for support.",
+      "missingOrderNumber": "Missing Order Number",
+      "missingOrderNumberMessage": "Please provide an order number to track.",
+      "viewOrderDetails": "View Order Details",
+      "contactSupport": "Contact Support",
+      "status": {
+        "pending": "Pending",
+        "processing": "Processing",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "timeline": {
+        "orderPlaced": "Order Placed",
+        "orderPlacedDesc": "Your order has been received",
+        "processing": "Processing",
+        "processingDesc": "Your order is being prepared",
+        "shipped": "In Transit",
+        "shippedDesc": "Your order is on the way",
+        "delivered": "Delivered",
+        "deliveredDesc": "Your order has been delivered"
+      },
+      "shippingAddress": "Shipping Address",
+      "paymentInfo": "Payment Info",
+      "total": "Total",
+      "paymentMethod": "Method"
+    },
+    "product": {
+      "detail": "Product Detail",
+      "addToCart": "Add to Cart",
+      "buyNow": "Buy Now",
+      "inStock": "In Stock",
+      "outOfStock": "Out of Stock",
+      "sku": "SKU",
+      "category": "Category",
+      "volume": "Volume",
+      "brand": "Brand",
+      "quantity": "Quantity",
+      "description": "Description",
+      "benefits": "Benefits",
+      "ingredients": "Ingredients",
+      "howToUse": "How to Use",
+      "relatedProducts": "Related Products",
+      "reviews": "Reviews"
+    },
+    "tabs": {
+      "serviceInfo": "Service Details",
+      "resultsPricing": "Results & Pricing",
+      "reviews": "Reviews",
+      "aftercare": "Aftercare Instructions",
+      "faq": "FAQ"
+    },
+    "team": {
+      "title": "Our Expert Team",
+      "subtitle": "Meet our experienced team of professionals",
+      "stats": {
+        "experts": "Experts",
+        "locations": "Locations",
+        "clients": "Clients",
+        "certifications": "Certifications"
+      },
+      "filters": {
+        "all": "All",
+        "leadership": "Leadership",
+        "aesthetician": "Aesthetician",
+        "pmu": "PMU Specialist",
+        "lashes": "Lash Specialist"
+      },
+      "modal": {
+        "biography": "Biography",
+        "specialties": "Specialties",
+        "certifications": "Certifications",
+        "achievements": "Achievements",
+        "availableAt": "Available At",
+        "bookWith": "Book Appointment",
+        "close": "Close"
+      },
+      "values": {
+        "title": "Core Values",
+        "subtitle": "The values we commit to deliver",
+        "professional": {
+          "title": "Professional",
+          "description": "Professionally trained team with international certifications",
+          "features": [
+            "International certifications",
+            "Continuous training",
+            "Standardized procedures"
+          ]
+        },
+        "dedicated": {
+          "title": "Dedicated",
+          "description": "Always listening and putting customers first",
+          "features": [
+            "Attentive consultation",
+            "Post-treatment follow-up",
+            "24/7 support"
+          ]
+        },
+        "experienced": {
+          "title": "Experienced",
+          "description": "Over 10 years of experience in the beauty industry",
+          "features": [
+            "10+ years experience",
+            "10,000+ customers",
+            "Top experts"
+          ]
+        },
+        "trusted": {
+          "title": "Trusted",
+          "description": "Trusted by thousands of satisfied customers",
+          "features": [
+            "5-star ratings",
+            "Loyal customers",
+            "Quality commitment"
+          ]
+        }
+      },
+      "joinTeam": {
+        "title": "Join IVY Team",
+        "subtitle": "We're always looking for talented individuals passionate about beauty",
+        "benefits": [
+          "Professional work environment",
+          "Training and development opportunities",
+          "Attractive salary and benefits",
+          "Work with advanced technology"
+        ],
+        "apply": "Apply Now",
+        "viewPositions": "View Open Positions"
+      },
+      "loading": "Loading team information...",
+      "noMembers": "No team members found"
+    },
+    "aftercare": {
+      "title": "Post-Treatment Care",
+      "subtitle": "Detailed guidelines for best results",
+      "dos": "DO",
+      "donts": "DON'T",
+      "generalTips": "General Tips",
+      "warningSigns": "Warning Signs",
+      "warningNote": "If you experience any of the following symptoms, please contact IVY Beauty & Spa immediately:",
+      "followupTitle": "Follow-up Schedule",
+      "bookFollowup": "Book Follow-up",
+      "callNow": "Call Now",
+      "notAvailable": "Aftercare Instructions Not Available",
+      "notAvailableMessage": "Aftercare instructions for this service are being updated. Please contact us for more details.",
+      "contactUs": "Contact Us"
+    },
+    "service": {
+      "overview": {
+        "title": "Service Overview",
+        "subtitle": "Complete service information",
+        "quickInfo": "Quick Information",
+        "duration": "Duration",
+        "sessions": "Sessions",
+        "warranty": "Warranty",
+        "price": "Service Price"
+      },
+      "benefits": {
+        "title": "Key Benefits",
+        "subtitle": "Outstanding advantages of this service"
+      },
+      "process": {
+        "title": "Treatment Process",
+        "subtitle": "Step-by-step guidance"
+      },
+      "technology": {
+        "title": "Technology & Equipment",
+        "subtitle": "Advanced technology for optimal results"
+      },
+      "beforeAfter": {
+        "title": "Before & After Gallery",
+        "subtitle": "Real results from our customers"
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Common questions about this service"
+      },
+      "related": {
+        "title": "Related Services",
+        "subtitle": "You might also be interested in"
+      }
+    },
+    "feedback": {
+      "title": "Customer Feedback",
+      "subtitle": "Real experiences from our customers",
+      "tabs": {
+        "reviews": "Reviews",
+        "journeys": "Beauty Journeys"
+      }
+    },
+    "reviews": {
+      "avgRating": "Average Rating",
+      "total": "Total Reviews",
+      "satisfaction": "Satisfaction",
+      "viewMore": "View More"
+    },
+    "journeys": {
+      "viewMore": "View More"
+    },
+    "beautyJourneys": {
+      "badge": "Real Stories",
+      "title": "Customer Beauty Journeys",
+      "subtitle": "Discover inspiring transformation stories from our customers. Each journey is a testament to our dedication and professionalism."
+    },
+    "beforeAfterGallery": {
+      "title": "Before/After Gallery",
+      "subtitle": "Over 24 real results from customers who experienced services at IVY Beauty & Spa"
+    }
+  }
+}

@@ -1,0 +1,481 @@
+<!-- Product Category Grid Component -->
+<section class="products-category-grid-section">
+  <div class="products-container max-w-7xl mx-auto px-6 py-16">
+    
+    <!-- Filter & Sort Controls -->
+    <div class="controls-wrapper mb-8">
+      
+      <!-- Search Bar -->
+      <div class="search-wrapper mb-6">
+        <i class="material-icons">search</i>
+        <input 
+          type="text" 
+          id="categoryProductsSearch" 
+          placeholder="Tìm kiếm trong danh mục..." 
+          autocomplete="off"
+          class="search-input"
+        >
+      </div>
+
+      <!-- Sort & View Controls -->
+      <div class="sort-view-controls flex justify-between items-center gap-4">
+        
+        <!-- Sort Dropdown -->
+        <select id="categoryProductsSort" class="sort-select">
+          <option value="default">Sắp xếp</option>
+          <option value="price-low">Giá: Thấp → Cao</option>
+          <option value="price-high">Giá: Cao → Thấp</option>
+          <option value="rating">Đánh giá cao nhất</option>
+          <option value="bestseller">Bán chạy nhất</option>
+          <option value="new">Mới nhất</option>
+        </select>
+
+        <!-- View Toggle -->
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="grid" title="Grid View">
+            <i class="material-icons">grid_view</i>
+          </button>
+          <button class="view-btn" data-view="list" title="List View">
+            <i class="material-icons">view_list</i>
+          </button>
+          <button class="view-btn" data-view="card" title="Card View">
+            <i class="material-icons">view_module</i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="categoryProductsGrid" class="products-grid">
+      <!-- Products loaded by JS -->
+      <div class="loading-state">
+        <i class="material-icons animate-spin">refresh</i>
+        <p>Đang tải sản phẩm...</p>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state hidden">
+      <i class="material-icons">inventory_2</i>
+      <h3>Không tìm thấy sản phẩm</h3>
+      <p>Không có sản phẩm nào trong danh mục này.</p>
+      <a href="products.html" class="btn-primary">Xem Tất Cả Sản Phẩm</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .products-category-grid-section {
+    min-height: 500px;
+  }
+
+  /* Search Input */
+  .search-wrapper {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .search-wrapper .material-icons {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0ABAB5;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 14px 16px 14px 52px;
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    border: 2px solid rgba(10, 186, 181, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: #0ABAB5;
+    box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+  }
+
+  /* Sort & View Controls */
+  .sort-view-controls {
+    flex-wrap: wrap;
+  }
+
+  .sort-select {
+    padding: 12px 40px 12px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border: 2px solid rgba(10, 186, 181, 0.2);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .sort-select:hover {
+    border-color: #0ABAB5;
+  }
+
+  .sort-select:focus {
+    outline: none;
+    border-color: #0ABAB5;
+    box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+  }
+
+  /* View Toggle */
+  .view-toggle {
+    display: flex;
+    gap: 4px;
+    background: rgba(10, 186, 181, 0.05);
+    padding: 4px;
+    border-radius: 8px;
+  }
+
+  .view-btn {
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #2B2C28;
+  }
+
+  .view-btn:hover {
+    background: rgba(10, 186, 181, 0.1);
+  }
+
+  .view-btn.active {
+    background: #0ABAB5;
+    color: white;
+  }
+
+  .view-btn .material-icons {
+    font-size: 20px;
+  }
+
+  /* Products Grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    min-height: 400px;
+  }
+
+  .products-grid.view-list {
+    grid-template-columns: 1fr;
+  }
+
+  .products-grid.view-card {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+
+  /* Loading State */
+  .loading-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    color: #0ABAB5;
+  }
+
+  .loading-state .material-icons {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  /* Empty State */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+  }
+
+  .empty-state.hidden {
+    display: none;
+  }
+
+  .empty-state .material-icons {
+    font-size: 80px;
+    color: rgba(10, 186, 181, 0.3);
+    margin-bottom: 24px;
+  }
+
+  .empty-state h3 {
+    font-family: 'Playfair', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2B2C28;
+    margin-bottom: 12px;
+  }
+
+  .empty-state p {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    color: rgba(43, 44, 40, 0.6);
+    margin-bottom: 32px;
+  }
+
+  .empty-state .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #0ABAB5;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .empty-state .btn-primary:hover {
+    background: #088C88;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+  }
+
+  /* Product Cards */
+  .product-card {
+    background: white;
+    border: 2px solid rgba(10, 186, 181, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .product-card:hover {
+    border-color: #0ABAB5;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.15);
+  }
+
+  /* Product Image */
+  .product-image-wrapper {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f8f8f8;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    background: #BF9850;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  /* Product Info */
+  .product-info {
+    padding: 20px;
+  }
+
+  .product-brand {
+    font-family: 'Futura', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0ABAB5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .product-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2B2C28;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    min-height: 44px;
+  }
+
+  .product-name a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .product-name a:hover {
+    color: #0ABAB5;
+  }
+
+  /* Rating */
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .stars .material-icons {
+    font-size: 16px;
+  }
+
+  .star-filled {
+    color: #BF9850;
+  }
+
+  .star-half {
+    color: #BF9850;
+  }
+
+  .star-empty {
+    color: #ddd;
+  }
+
+  .review-count {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    color: rgba(43, 44, 40, 0.5);
+  }
+
+  /* Price */
+  .product-price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .current-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0ABAB5;
+  }
+
+  .old-price {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    color: rgba(43, 44, 40, 0.4);
+    text-decoration: line-through;
+  }
+
+  /* Add to Cart Button */
+  .btn-add-to-cart {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #0ABAB5;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-add-to-cart:hover {
+    background: #088C88;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+  }
+
+  .btn-add-to-cart.added {
+    background: #4CAF50;
+  }
+
+  .btn-add-to-cart .material-icons {
+    font-size: 20px;
+  }
+
+  /* List View */
+  .products-grid.view-list .product-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+  }
+
+  .products-grid.view-list .product-image-wrapper {
+    aspect-ratio: 1 / 1;
+  }
+
+  .products-grid.view-list .product-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .products-grid.view-list .btn-add-to-cart {
+    width: auto;
+    max-width: 200px;
+  }
+
+  @media (max-width: 768px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sort-view-controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .sort-select {
+      width: 100%;
+    }
+
+    .view-toggle {
+      justify-content: center;
+    }
+
+    .products-grid.view-list .product-card {
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      min-height: auto;
+    }
+
+    .current-price {
+      font-size: 18px;
+    }
+  }
+</style>

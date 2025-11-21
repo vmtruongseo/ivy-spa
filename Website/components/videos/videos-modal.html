@@ -1,0 +1,427 @@
+﻿<!-- Video Modal -->
+<div class="video-modal" id="videoModal" style="display: none;">
+  <div class="modal-overlay" onclick="closeVideoModal()"></div>
+  
+  <div class="modal-container">
+    <button class="modal-close-btn" onclick="closeVideoModal()">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <div class="modal-content">
+      <!-- Video Player -->
+      <div class="video-player-wrapper">
+        <div id="videoPlayerContainer" class="video-player"></div>
+      </div>
+
+      <!-- Video Info -->
+      <div class="modal-video-info">
+        <h2 class="modal-video-title font-playfair" id="modalVideoTitle">
+          Loading...
+        </h2>
+        
+        <div class="modal-video-meta">
+          <span class="meta-item">
+            <span class="material-symbols-outlined">visibility</span>
+            <span id="modalVideoViews">0</span>
+          </span>
+          <span class="meta-item">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span id="modalVideoDate">-</span>
+          </span>
+          <span class="meta-item">
+            <span class="material-symbols-outlined">schedule</span>
+            <span id="modalVideoDuration">-</span>
+          </span>
+        </div>
+
+        <p class="modal-video-description" id="modalVideoDescription">
+          Loading description...
+        </p>
+
+        <div class="modal-actions">
+          <button class="modal-action-btn" onclick="toggleModalLike()">
+            <span class="material-symbols-outlined">thumb_up</span>
+            <span id="modalLikeCount">0</span>
+          </button>
+          <button class="modal-action-btn" onclick="shareVideo()">
+            <span class="material-symbols-outlined">share</span>
+            <span>Chia sẻ</span>
+          </button>
+          <a href="booking.html" class="book-now-btn">
+            <span class="material-symbols-outlined">event</span>
+            <span>Đặt Lịch Ngay</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    max-height: 90vh;
+    background: var(--background-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+  }
+
+  .modal-close-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: rotate(90deg);
+  }
+
+  .modal-close-btn .material-symbols-outlined {
+    font-size: 24px;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .video-player-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    background: #000;
+  }
+
+  .video-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .modal-video-info {
+    padding: 32px;
+  }
+
+  .modal-video-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-color);
+    margin: 0 0 16px 0;
+  }
+
+  .modal-video-meta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--text-tertiary);
+  }
+
+  .meta-item .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .modal-video-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0 0 24px 0;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .modal-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .modal-action-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 5%, var(--background-secondary));
+  }
+
+  .modal-action-btn.liked {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  .modal-action-btn.liked .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1;
+  }
+
+  .modal-action-btn .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .book-now-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    margin-left: auto;
+    transition: all 0.3s ease;
+  }
+
+  .book-now-btn:hover {
+    background: color-mix(in srgb, var(--primary-color) 90%, black);
+    transform: translateX(4px);
+  }
+
+  .book-now-btn .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  /* ==================== DARK MODE ==================== */
+  [data-theme="dark"] .modal-overlay {
+    background: rgba(0, 0, 0, 0.92);
+  }
+
+  [data-theme="dark"] .modal-container {
+    background: rgba(26, 29, 29, 0.95);
+    border: 1px solid rgba(232, 230, 227, 0.1);
+  }
+
+  [data-theme="dark"] .modal-video-title {
+    color: var(--text-primary-dark, #e8e6e3);
+  }
+
+  [data-theme="dark"] .modal-video-description {
+    color: rgba(232, 230, 227, 0.8);
+  }
+
+  [data-theme="dark"] .modal-video-meta .meta-item {
+    color: rgba(232, 230, 227, 0.7);
+  }
+
+  [data-theme="dark"] .modal-action-btn {
+    background: rgba(26, 29, 29, 0.7);
+    border-color: rgba(232, 230, 227, 0.2);
+    color: rgba(232, 230, 227, 0.9);
+  }
+
+  [data-theme="dark"] .modal-action-btn:hover {
+    background: rgba(10, 186, 181, 0.15);
+    border-color: var(--primary-color);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .video-modal {
+      padding: 0;
+    }
+
+    .modal-container {
+      max-height: 100vh;
+      border-radius: 0;
+    }
+
+    .modal-video-info {
+      padding: 24px 20px;
+    }
+
+    .modal-video-title {
+      font-size: 22px;
+    }
+
+    .modal-video-meta {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-actions {
+      flex-direction: column;
+    }
+
+    .book-now-btn {
+      width: 100%;
+      justify-content: center;
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  // Video data (placeholder - would come from API)
+  const videoData = {
+    'dQw4w9WgXcQ': {
+      title: 'Quy Trình Phun Mày Nano 6D Hoàn Chỉnh - Từ Tư Vấn Đến Hoàn Thiện',
+      views: '12,345',
+      date: '15 Tháng 12, 2023',
+      duration: '12:34',
+      description: 'Khám phá quy trình phun mày Nano 6D chi tiết tại IVY Beauty Spa. Video hướng dẫn đầy đủ từ khâu tư vấn, thiết kế dáng mày phù hợp khuôn mặt, kỹ thuật phun chuẩn Hàn Quốc đến chăm sóc sau phun để có đôi mày đẹp tự nhiên, sắc nét và bền màu.',
+      likes: 1234,
+      embedUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+    }
+  };
+
+  function openVideoModal(videoId) {
+    const modal = document.getElementById('videoModal');
+    if (!modal) return;
+
+    // Get video data
+    const video = videoData[videoId] || {
+      title: 'Video IVY Beauty Spa',
+      views: '0',
+      date: 'N/A',
+      duration: '0:00',
+      description: 'Đang tải nội dung video...',
+      likes: 0,
+      embedUrl: `https://www.youtube.com/embed/${videoId}`
+    };
+
+    // Update modal content
+    document.getElementById('modalVideoTitle').textContent = video.title;
+    document.getElementById('modalVideoViews').textContent = video.views + ' lượt xem';
+    document.getElementById('modalVideoDate').textContent = video.date;
+    document.getElementById('modalVideoDuration').textContent = video.duration;
+    document.getElementById('modalVideoDescription').textContent = video.description;
+    document.getElementById('modalLikeCount').textContent = video.likes;
+
+    // Load video player (YouTube embed or custom player)
+    const playerContainer = document.getElementById('videoPlayerContainer');
+    playerContainer.innerHTML = `
+      <iframe 
+        width="100%" 
+        height="100%" 
+        src="${video.embedUrl}?autoplay=1" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen
+        style="border: none;"
+      ></iframe>
+    `;
+
+    // Show modal
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+
+    // Dispatch event
+    const event = new CustomEvent('videoModalOpened', { detail: { videoId } });
+    document.dispatchEvent(event);
+  }
+
+  function closeVideoModal() {
+    const modal = document.getElementById('videoModal');
+    if (!modal) return;
+
+    // Clear video player
+    const playerContainer = document.getElementById('videoPlayerContainer');
+    playerContainer.innerHTML = '';
+
+    // Hide modal
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+
+    // Dispatch event
+    const event = new CustomEvent('videoModalClosed');
+    document.dispatchEvent(event);
+  }
+
+  function toggleModalLike() {
+    const btn = event.target.closest('.modal-action-btn');
+    const countSpan = document.getElementById('modalLikeCount');
+    
+    btn.classList.toggle('liked');
+    const currentCount = parseInt(countSpan.textContent);
+    countSpan.textContent = btn.classList.contains('liked') 
+      ? currentCount + 1 
+      : currentCount - 1;
+
+    // TODO: Send like to server
+    console.log('Video like toggled:', btn.classList.contains('liked'));
+  }
+
+  function shareVideo() {
+    const title = document.getElementById('modalVideoTitle').textContent;
+    const url = window.location.href;
+
+    if (navigator.share) {
+      navigator.share({
+        title: title,
+        text: 'Xem video này từ IVY Beauty Spa',
+        url: url
+      }).catch(err => console.log('Share failed:', err));
+    } else {
+      // Fallback: Copy to clipboard
+      navigator.clipboard.writeText(url).then(() => {
+        alert('Đã sao chép link video!');
+      });
+    }
+  }
+
+  // Close modal on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeVideoModal();
+    }
+  });
+</script>

@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Theo dõi đơn hàng - IVY Beauty & Spa">
+  <title data-i18n="trackOrder.title">Theo Dõi Đơn Hàng | IVY Beauty & Spa</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+  
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+  <link rel="stylesheet" href="assets/css/ivy-utilities.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+  <link rel="stylesheet" href="assets/css/layout-fix.css">
+  <link rel="stylesheet" href="assets/css/mobile-optimization.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* CRITICAL: Tiffany & Co Design Guidelines */
+    .track-order-page {
+      min-height: 100vh;
+      background: var(--spa-body, #FFFAFB); /* Tiffany white */
+      padding-top: 80px;
+    }
+
+    .track-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 40px; /* More white space */
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 64px; /* Generous spacing */
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair', serif; /* CRITICAL: Playfair for headings */
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--spa-ink, #2B2C28);
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      font-family: 'Futura', sans-serif; /* Futura for body */
+      font-size: 18px;
+      font-weight: 400; /* CRITICAL: Light weight only */
+      color: var(--spa-ink, #2B2C28);
+      opacity: 0.7;
+    }
+
+    .order-info-card {
+      background: white;
+      border-radius: 2px; /* CRITICAL: Minimal rounded corners */
+      padding: 48px; /* More generous padding */
+      box-shadow: 0 1px 3px rgba(43, 44, 40, 0.06); /* Subtle shadow */
+      margin-bottom: 32px;
+      border: 1px solid rgba(10, 186, 181, 0.1); /* Subtle Tiffany blue border */
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(10, 186, 181, 0.15); /* Tiffany blue divider */
+      margin-bottom: 40px;
+    }
+
+    .order-number {
+      font-family: 'Montserrat', sans-serif; /* CRITICAL: Montserrat for UI */
+      font-size: 28px;
+      font-weight: 600; /* Semibold - never use Futura for bold */
+      color: var(--spa-primary, #0ABAB5);
+      letter-spacing: 0.5px;
+    }
+
+    .order-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 2px; /* Minimal rounding */
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .status-pending {
+      background: rgba(191, 152, 80, 0.1); /* Gold tint */
+      color: var(--spa-gold, #BF9850);
+      border: 1px solid var(--spa-gold, #BF9850);
+    }
+
+    .status-processing {
+      background: rgba(10, 186, 181, 0.1); /* Tiffany blue tint */
+      color: var(--spa-primary, #0ABAB5);
+      border: 1px solid var(--spa-primary, #0ABAB5);
+    }
+
+    .status-shipped {
+      background: rgba(10, 186, 181, 0.15);
+      color: var(--spa-accent, #088C88);
+      border: 1px solid var(--spa-accent, #088C88);
+    }
+
+    .status-delivered {
+      background: rgba(10, 186, 181, 0.1);
+      color: var(--spa-primary, #0ABAB5);
+      border: 1px solid var(--spa-primary, #0ABAB5);
+    }
+
+    .status-cancelled {
+      background: rgba(43, 44, 40, 0.05);
+      color: var(--spa-ink, #2B2C28);
+      border: 1px solid rgba(43, 44, 40, 0.2);
+    }
+
+    /* Timeline Styles - Elegant & Minimal */
+    .timeline {
+      position: relative;
+      padding-left: 48px;
+      margin-bottom: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 0;
+      bottom: 0;
+      width: 1px; /* Thin line */
+      background: rgba(10, 186, 181, 0.2); /* Subtle Tiffany blue */
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 40px; /* More spacing */
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -48px;
+      top: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 2px solid rgba(10, 186, 181, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item.active .timeline-dot {
+      background: var(--spa-primary, #0ABAB5);
+      border-color: var(--spa-primary, #0ABAB5);
+      box-shadow: 0 0 0 4px rgba(10, 186, 181, 0.1); /* Glow effect */
+    }
+
+    .timeline-item.completed .timeline-dot {
+      background: var(--spa-primary, #0ABAB5);
+      border-color: var(--spa-primary, #0ABAB5);
+    }
+
+    .timeline-dot i {
+      font-size: 16px;
+      color: rgba(43, 44, 40, 0.3);
+    }
+
+    .timeline-item.active .timeline-dot i,
+    .timeline-item.completed .timeline-dot i {
+      color: white;
+    }
+
+    .timeline-content {
+      background: rgba(10, 186, 181, 0.03); /* Very subtle tint */
+      padding: 20px;
+      border-radius: 2px;
+      border-left: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item.active .timeline-content {
+      background: rgba(10, 186, 181, 0.05);
+      border-left-color: var(--spa-primary, #0ABAB5);
+    }
+
+    .timeline-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--spa-ink, #2B2C28);
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .timeline-date {
+      font-family: 'Futura', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--spa-ink, #2B2C28);
+      opacity: 0.6;
+      margin-bottom: 8px;
+    }
+
+    .timeline-description {
+      font-family: 'Futura', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--spa-ink, #2B2C28);
+      opacity: 0.7;
+      line-height: 1.6;
+    }
+
+    .order-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px; /* More spacing */
+      margin-bottom: 40px;
+    }
+
+    .detail-section h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--spa-ink, #2B2C28);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .detail-section p {
+      font-family: 'Futura', sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      color: var(--spa-ink, #2B2C28);
+      opacity: 0.8;
+      line-height: 1.8;
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .btn-action {
+      padding: 12px 24px; /* SMALLER: Reduced padding */
+      border-radius: 2px; /* CRITICAL: Minimal rounding */
+      font-family: 'Montserrat', sans-serif; /* CRITICAL: Montserrat for buttons */
+      font-weight: 600;
+      font-size: 14px; /* SMALLER: Reduced font size */
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary {
+      background: var(--spa-ink, #2B2C28); /* CRITICAL: Dark text on Tiffany blue fails WCAG */
+      color: white; /* Use white text instead */
+      border: 2px solid var(--spa-ink, #2B2C28);
+    }
+
+    .btn-primary:hover {
+      background: var(--spa-primary, #0ABAB5);
+      border-color: var(--spa-primary, #0ABAB5);
+      color: var(--spa-ink, #2B2C28);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(10, 186, 181, 0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--spa-ink, #2B2C28);
+      border: 2px solid var(--spa-ink, #2B2C28);
+    }
+
+    .btn-secondary:hover {
+      background: var(--spa-ink, #2B2C28);
+      color: white;
+    }
+
+    .error-message {
+      background: rgba(43, 44, 40, 0.03); /* Very subtle */
+      border: 1px solid rgba(43, 44, 40, 0.1);
+      border-radius: 2px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .error-message i {
+      font-size: 64px;
+      color: var(--spa-ink, #2B2C28);
+      opacity: 0.3;
+      margin-bottom: 24px;
+    }
+
+    .error-message h3 {
+      font-family: 'Playfair', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--spa-ink, #2B2C28);
+      margin-bottom: 12px;
+    }
+
+    .error-message p {
+      font-family: 'Futura', sans-serif;
+      font-weight: 400;
+      color: var(--spa-ink, #2B2C28);
+      opacity: 0.7;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .track-order-page {
+        padding-top: 70px;
+      }
+
+      .track-container {
+        padding: 40px 16px;
+      }
+
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .order-info-card {
+        padding: 24px;
+      }
+
+      .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .order-details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        padding-left: 32px;
+      }
+
+      .timeline::before {
+        left: 11px;
+      }
+
+      .timeline-dot {
+        left: -32px;
+        width: 24px;
+        height: 24px;
+      }
+
+      .timeline-dot i {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body class="track-order-page" data-theme="light">
+  
+  <!-- Skip to Content Link -->
+  <div id="skipToContent"></div>
+  
+  <!-- Loading Screen -->
+  <div id="loadingScreen"></div>
+  
+  <!-- Header -->
+  <div id="globalHeader"></div>
+  
+  <!-- Global Search Panel -->
+  <div id="globalSearchPanel"></div>
+  
+  <!-- Breadcrumb -->
+  <div id="breadcrumb"></div>
+
+  <main id="main-content">
+    <div class="track-container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 data-i18n="trackOrder.title">Theo Dõi Đơn Hàng</h1>
+        <p data-i18n="trackOrder.subtitle">Kiểm tra trạng thái và lịch sử đơn hàng của bạn</p>
+      </div>
+
+      <!-- Order Tracking Content (will be populated by JavaScript) -->
+      <div id="trackingContent">
+        <div style="text-align: center; padding: 60px;">
+          <div class="spinner" style="width: 50px; height: 50px; border: 4px solid #E8E6E3; border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+          <p style="margin-top: 20px; color: var(--text-secondary);" data-i18n="common.loading">Đang tải...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pre-Footer CTA -->
+  <div id="prefooterCta"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Quick Contact Dock -->
+  <div id="quickContactDock"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar"></div>
+
+  <!-- Go to Top Button -->
+  <div id="goToTop"></div>
+
+  <!-- Component Loading & Initialization -->
+  <script>
+    (async function() {
+      try {
+        console.log('[TrackOrder] 1️⃣ Loading i18n system...');
+        
+        const i18nScript = document.createElement('script');
+        i18nScript.src = 'assets/js/dist/utils/i18n.js?v=2025-11-20';
+        i18nScript.type = 'module';
+        document.body.appendChild(i18nScript);
+
+        // Wait for i18n to be FULLY INITIALIZED (i18nReady event)
+        await new Promise((resolve) => {
+          window.addEventListener('i18nReady', () => {
+            console.log('[TrackOrder] ✅ i18n system ready');
+            resolve();
+          }, { once: true });
+          
+          // Fallback: Check after 2 seconds
+          setTimeout(() => {
+            if (window.i18nSystem && typeof window.t === 'function') {
+              console.log('[TrackOrder] ✅ i18n ready (fallback)');
+              resolve();
+            }
+          }, 2000);
+        });
+
+        const components = [
+          { id: 'skipToContent', path: 'components/skip-to-content.html' },
+          { id: 'loadingScreen', path: 'components/loading-screen.html' },
+          { id: 'globalHeader', path: 'components/global-header-center.html' },
+          { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+          { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+          { id: 'prefooterCta', path: 'components/prefooter-cta.html' },
+          { id: 'footer', path: 'components/footer.html' },
+          { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+          { id: 'bookingModal', path: 'components/booking-modal.html' },
+          { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
+          { id: 'goToTop', path: 'components/go-to-top.html' }
+        ];
+
+        async function loadComponent(component) {
+          try {
+            const response = await fetch(component.path);
+            const html = await response.text();
+            const container = document.getElementById(component.id);
+            if (container) {
+              container.innerHTML = html;
+              // Execute inline scripts from component (CRITICAL for menu-renderer.js, footer scripts)
+              const scripts = container.querySelectorAll('script');
+              scripts.forEach(oldScript => {
+                const newScript = document.createElement('script');
+                if (oldScript.src) newScript.src = oldScript.src;
+                else newScript.textContent = oldScript.textContent;
+                if (oldScript.type) newScript.type = oldScript.type;
+                document.body.appendChild(newScript);
+                oldScript.remove();
+              });
+            }
+          } catch (error) {
+            console.warn(`Failed to load component ${component.id}:`, error);
+          }
+        }
+
+        console.log('[TrackOrder] 2️⃣ Loading components...');
+        await Promise.all(components.map(loadComponent));
+        console.log('[TrackOrder] ✅ All components loaded');
+        
+        // Wait for component scripts to execute (CRITICAL: menu-renderer.js, footer scripts)
+        await new Promise(resolve => setTimeout(resolve, 500));
+        console.log('[TrackOrder] Component scripts executed');
+
+        // Initialize breadcrumb with BreadcrumbRenderer
+        try {
+          const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
+          const breadcrumb = new BreadcrumbRenderer({
+            containerId: 'breadcrumb',
+            items: [
+              { label: 'nav.home', href: 'home.html', icon: 'home' },
+              { label: { vi: 'Theo Dõi Đơn Hàng', en: 'Track Order' } }
+            ]
+          });
+          breadcrumb.render();
+          
+          // Re-render when language changes
+          window.addEventListener('i18nReady', () => breadcrumb.render());
+          window.addEventListener('languagechange', () => breadcrumb.render());
+          console.log('[TrackOrder] ✅ Breadcrumb initialized');
+        } catch (error) {
+          console.error('[TrackOrder] Breadcrumb init error:', error);
+        }
+
+        console.log('[TrackOrder] 3️⃣ Loading external scripts...');
+        const externalScripts = [
+          'assets/js/dist/utils/lazy-load.js?v=2025-11-20',  // CRITICAL: Load first for image lazy loading
+          'assets/js/dist/pages/global-header.js?v=2025-11-20',
+          'assets/js/dist/components/global-search.js?v=2025-11-20',
+          'assets/js/dist/utils/global-hotkeys.js?v=2025-11-20',
+          'assets/js/dist/components/quick-contact-dock.js?v=2025-11-20',
+          'assets/js/dist/components/booking-modal.js?v=2025-11-20',
+          'assets/js/dist/components/cart-sidebar.js?v=2025-11-20'
+        ];
+
+        await Promise.all(externalScripts.map(src => {
+          return new Promise((resolve) => {
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = src;
+            script.onload = () => {
+              console.log(`✅ ${src.split('/').pop()}`);
+              resolve();
+            };
+            script.onerror = () => { console.warn(`Failed to load: ${src}`); resolve(); };
+            document.body.appendChild(script);
+          });
+        }));
+
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        // Wait for global functions to be defined (module scripts are async)
+        let retries = 0;
+        while (retries < 20 && typeof window.reinitGlobalHeader !== 'function') {
+          await new Promise(resolve => setTimeout(resolve, 100));
+          retries++;
+        }
+        console.log(`[TrackOrder] Global functions ready after ${retries * 100}ms`);
+
+        // Re-initialize components (CRITICAL for header/footer to work)
+        if (typeof window.reinitGlobalHeader === 'function') { 
+          window.reinitGlobalHeader();
+          console.log('[TrackOrder] ✅ reinitGlobalHeader() called');
+        }
+        if (typeof window.reinitGlobalSearch === 'function') { 
+          window.reinitGlobalSearch();
+          console.log('[TrackOrder] ✅ reinitGlobalSearch() called');
+        }
+        if (typeof initBookingModal === 'function') {
+          initBookingModal();
+          console.log('[TrackOrder] ✅ initBookingModal() called');
+        }
+
+        // Load track order functionality
+        loadTrackingData();
+
+        // CRITICAL: Update DOM translations after content rendered
+        setTimeout(() => {
+          if (window.i18n && typeof window.i18n.updateDOM === 'function') {
+            window.i18n.updateDOM();
+            console.log('[TrackOrder] ✅ i18n.updateDOM() called after render');
+          }
+        }, 200);
+
+        // Hide loading screen
+        setTimeout(() => {
+          const loadingScreen = document.getElementById('loadingScreen');
+          if (loadingScreen) {
+            loadingScreen.style.opacity = '0';
+            setTimeout(() => loadingScreen.remove(), 300);
+            console.log('[TrackOrder] ✅ Loading screen hidden');
+          }
+        }, 1000);
+
+        console.log('✅ Track order page initialized');
+
+      } catch (error) {
+        console.error('Error loading track order page:', error);
+      }
+    })();
+  </script>
+
+  <!-- Track Order Functionality -->
+  <script>
+    function getOrderNumberFromURL() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('order');
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const options = { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      };
+      return date.toLocaleString('vi-VN', options);
+    }
+
+    function getStatusInfo(status) {
+      const statusMap = {
+        'pending': {
+          label: { vi: 'Chờ Xử Lý', en: 'Pending' },
+          class: 'status-pending',
+          icon: 'schedule'
+        },
+        'processing': {
+          label: { vi: 'Đang Xử Lý', en: 'Processing' },
+          class: 'status-processing',
+          icon: 'autorenew'
+        },
+        'shipped': {
+          label: { vi: 'Đang Giao', en: 'Shipped' },
+          class: 'status-shipped',
+          icon: 'local_shipping'
+        },
+        'delivered': {
+          label: { vi: 'Đã Giao', en: 'Delivered' },
+          class: 'status-delivered',
+          icon: 'check_circle'
+        },
+        'cancelled': {
+          label: { vi: 'Đã Hủy', en: 'Cancelled' },
+          class: 'status-cancelled',
+          icon: 'cancel'
+        }
+      };
+      return statusMap[status] || statusMap['pending'];
+    }
+
+    function getTimelineSteps(order) {
+      const currentLang = localStorage.getItem('ivyspa_language') || 'vi';
+      const status = order.status || 'pending';
+      
+      const steps = [
+        {
+          status: 'pending',
+          title: { vi: 'Đơn Hàng Đã Đặt', en: 'Order Placed' },
+          description: { vi: 'Đơn hàng của bạn đã được tiếp nhận', en: 'Your order has been received' },
+          date: order.orderDate,
+          icon: 'receipt'
+        },
+        {
+          status: 'processing',
+          title: { vi: 'Đang Xử Lý', en: 'Processing' },
+          description: { vi: 'Đơn hàng đang được chuẩn bị', en: 'Your order is being prepared' },
+          date: null,
+          icon: 'inventory_2'
+        },
+        {
+          status: 'shipped',
+          title: { vi: 'Đang Giao Hàng', en: 'In Transit' },
+          description: { vi: 'Đơn hàng đang trên đường giao đến bạn', en: 'Your order is on the way' },
+          date: null,
+          icon: 'local_shipping'
+        },
+        {
+          status: 'delivered',
+          title: { vi: 'Đã Giao Hàng', en: 'Delivered' },
+          description: { vi: 'Đơn hàng đã được giao thành công', en: 'Your order has been delivered' },
+          date: null,
+          icon: 'check_circle'
+        }
+      ];
+
+      // Mark steps as completed or active
+      const statusOrder = ['pending', 'processing', 'shipped', 'delivered'];
+      const currentIndex = statusOrder.indexOf(status);
+      
+      return steps.map((step, index) => {
+        const stepIndex = statusOrder.indexOf(step.status);
+        if (stepIndex < currentIndex) {
+          return { ...step, state: 'completed' };
+        } else if (stepIndex === currentIndex) {
+          return { ...step, state: 'active' };
+        } else {
+          return { ...step, state: 'pending' };
+        }
+      });
+    }
+
+    function renderTimeline(order) {
+      const currentLang = localStorage.getItem('ivyspa_language') || 'vi';
+      const steps = getTimelineSteps(order);
+      
+      return `
+        <div class="timeline">
+          ${steps.map(step => `
+            <div class="timeline-item ${step.state}">
+              <div class="timeline-dot">
+                <i class="material-icons">${step.icon}</i>
+              </div>
+              <div class="timeline-content">
+                <div class="timeline-title">${step.title[currentLang]}</div>
+                ${step.date ? `<div class="timeline-date">${formatDate(step.date)}</div>` : ''}
+                <div class="timeline-description">${step.description[currentLang]}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderOrderDetails(order) {
+      const currentLang = localStorage.getItem('ivyspa_language') || 'vi';
+      const statusInfo = getStatusInfo(order.status);
+      
+      return `
+        <div class="order-info-card">
+          <div class="order-header">
+            <div>
+              <div class="order-number">#${order.orderNumber}</div>
+              <div class="order-date" style="margin-top: 8px; color: var(--text-secondary);">
+                ${formatDate(order.orderDate)}
+              </div>
+            </div>
+            <div class="order-status ${statusInfo.class}">
+              <i class="material-icons" style="font-size: 18px;">${statusInfo.icon}</i>
+              <span>${statusInfo.label[currentLang]}</span>
+            </div>
+          </div>
+
+          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);" data-i18n="trackOrder.orderStatus">
+            ${currentLang === 'vi' ? 'Trạng Thái Đơn Hàng' : 'Order Status'}
+          </h3>
+
+          ${renderTimeline(order)}
+
+          <div class="order-details-grid">
+            <div class="detail-section">
+              <h4>
+                <i class="material-icons" style="font-size: 20px; color: var(--primary-color);">local_shipping</i>
+                <span data-i18n="trackOrder.shippingAddress">${currentLang === 'vi' ? 'Địa Chỉ Giao Hàng' : 'Shipping Address'}</span>
+              </h4>
+              <p>
+                ${order.customer.name}<br>
+                ${order.shipping.address}<br>
+                ${order.shipping.city}, ${order.shipping.province}<br>
+                ${order.shipping.postalCode}<br>
+                ${order.shipping.country}
+              </p>
+            </div>
+
+            <div class="detail-section">
+              <h4>
+                <i class="material-icons" style="font-size: 20px; color: var(--primary-color);">payment</i>
+                <span data-i18n="trackOrder.paymentInfo">${currentLang === 'vi' ? 'Thông Tin Thanh Toán' : 'Payment Info'}</span>
+              </h4>
+              <p>
+                <strong data-i18n="trackOrder.total">${currentLang === 'vi' ? 'Tổng cộng:' : 'Total:'}</strong> $${order.totals.total.toFixed(2)}<br>
+                <strong data-i18n="trackOrder.paymentMethod">${currentLang === 'vi' ? 'Phương thức:' : 'Method:'}</strong> ${order.payment.method === 'store' ? (currentLang === 'vi' ? 'Thanh toán tại spa' : 'Pay at store') : order.payment.method}
+              </p>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <a href="thankyou.html" class="btn-action btn-primary">
+              <i class="material-icons">receipt</i>
+              <span data-i18n="trackOrder.viewDetails">${currentLang === 'vi' ? 'Xem Chi Tiết' : 'View Details'}</span>
+            </a>
+            <a href="contact.html" class="btn-action btn-secondary">
+              <i class="material-icons">support_agent</i>
+              <span data-i18n="trackOrder.contactSupport">${currentLang === 'vi' ? 'Liên Hệ' : 'Contact'}</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderError(orderNumber) {
+      const currentLang = localStorage.getItem('ivyspa_language') || 'vi';
+      
+      return `
+        <div class="error-message">
+          <i class="material-icons">error_outline</i>
+          <h3 data-i18n="trackOrder.notFound">${currentLang === 'vi' ? 'Không Tìm Thấy Đơn Hàng' : 'Order Not Found'}</h3>
+          <p data-i18n="trackOrder.notFoundMessage" data-i18n-options='{"orderNumber":"${orderNumber}"}'>${currentLang === 'vi' 
+            ? `Không tìm thấy đơn hàng với mã #${orderNumber}. Vui lòng kiểm tra lại mã đơn hàng hoặc liên hệ với chúng tôi để được hỗ trợ.`
+            : `Order #${orderNumber} not found. Please check your order number or contact us for support.`
+          }</p>
+          <div class="action-buttons">
+            <a href="products.html" class="btn-action btn-primary">
+              <i class="material-icons">shopping_bag</i>
+              <span data-i18n="trackOrder.continueShopping">${currentLang === 'vi' ? 'Tiếp Tục Mua Sắm' : 'Continue Shopping'}</span>
+            </a>
+            <a href="contact.html" class="btn-action btn-secondary">
+              <i class="material-icons">support_agent</i>
+              <span data-i18n="trackOrder.contactSupport">${currentLang === 'vi' ? 'Liên Hệ Hỗ Trợ' : 'Contact Support'}</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadTrackingData() {
+      const orderNumber = getOrderNumberFromURL();
+      const container = document.getElementById('trackingContent');
+      
+      if (!orderNumber) {
+        const currentLang = localStorage.getItem('ivyspa_language') || 'vi';
+        container.innerHTML = `
+          <div class="error-message">
+            <i class="material-icons">search_off</i>
+            <h3 data-i18n="trackOrder.missingOrderNumber">${currentLang === 'vi' ? 'Thiếu Mã Đơn Hàng' : 'Missing Order Number'}</h3>
+            <p data-i18n="trackOrder.missingOrderNumberMessage">${currentLang === 'vi' 
+              ? 'Vui lòng cung cấp mã đơn hàng để theo dõi.'
+              : 'Please provide an order number to track.'
+            }</p>
+            <div class="action-buttons">
+              <a href="products.html" class="btn-action btn-primary">
+                <i class="material-icons">shopping_bag</i>
+                <span data-i18n="trackOrder.continueShopping">${currentLang === 'vi' ? 'Tiếp Tục Mua Sắm' : 'Continue Shopping'}</span>
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      console.log('[TrackOrder] Looking for order:', orderNumber);
+
+      // Try to get order from sessionStorage (if user just came from thankyou page)
+      const completedOrderStr = sessionStorage.getItem('completedOrder');
+      if (completedOrderStr) {
+        try {
+          const order = JSON.parse(completedOrderStr);
+          if (order.orderNumber === orderNumber) {
+            console.log('[TrackOrder] ✅ Found order in sessionStorage');
+            container.innerHTML = renderOrderDetails(order);
+            
+            // Update translations if i18n is ready
+            if (window.i18n && typeof window.i18n.updateDOM === 'function') {
+              setTimeout(() => window.i18n.updateDOM(), 100);
+            }
+            return;
+          }
+        } catch (e) {
+          console.warn('[TrackOrder] Failed to parse completedOrder:', e);
+        }
+      }
+
+      // If not found, show error (in production, would fetch from backend API)
+      console.log('[TrackOrder] Order not found in sessionStorage');
+      container.innerHTML = renderError(orderNumber);
+      
+      // Update translations
+      if (window.i18n && typeof window.i18n.updateDOM === 'function') {
+        setTimeout(() => window.i18n.updateDOM(), 100);
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

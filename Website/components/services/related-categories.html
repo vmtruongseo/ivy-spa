@@ -1,0 +1,240 @@
+﻿<style>
+    .related-categories {
+        background: linear-gradient(to bottom, #FFFAFB 0%, rgba(10, 186, 181, 0.02) 100%);
+        padding: 80px 0;
+    }
+    
+    .related-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+    
+    .related-header {
+        text-align: center;
+        margin-bottom: 48px;
+    }
+    
+    .related-categories h2 {
+        font-family: var(--font-playfair, 'Playfair', serif);
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--color-ink, #2B2C28);
+        margin: 0 0 16px;
+    }
+    
+    .related-subtitle {
+        font-family: var(--font-futura, 'Futura', sans-serif);
+        font-size: 18px;
+        font-weight: 400;
+        color: rgba(43, 44, 40, 0.7);
+    }
+    
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+    }
+    
+    .related-category {
+        display: flex;
+        flex-direction: column;
+        padding: 32px;
+        background: white;
+        border: 1px solid rgba(10, 186, 181, 0.1);
+        border-radius: 12px;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .related-category::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(10, 186, 181, 0.04) 0%, transparent 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .related-category:hover {
+        border-color: var(--color-primary, #0ABAB5);
+        transform: translateY(-6px);
+        box-shadow: 0 12px 32px rgba(10, 186, 181, 0.15);
+    }
+    
+    .related-category:hover::before {
+        opacity: 1;
+    }
+    
+    .related-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 24px;
+        background: rgba(10, 186, 181, 0.08);
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .related-icon .material-icons {
+        font-size: 32px;
+        color: var(--color-primary, #0ABAB5);
+        transition: transform 0.3s ease;
+    }
+    
+    .related-category:hover .related-icon {
+        background: var(--color-primary, #0ABAB5);
+        transform: scale(1.1);
+    }
+    
+    .related-category:hover .related-icon .material-icons {
+        color: white;
+        transform: rotate(10deg);
+    }
+    
+    .related-category h3 {
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--color-ink, #2B2C28);
+        margin: 0 0 12px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .related-count {
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(43, 44, 40, 0.6);
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .related-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-montserrat, 'Montserrat', sans-serif);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-primary, #0ABAB5);
+        margin-top: auto;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .related-link .material-icons {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+    }
+    
+    .related-category:hover .related-link .material-icons {
+        transform: translateX(4px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .related-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .related-categories {
+            padding: 60px 0;
+        }
+        
+        .related-categories h2 {
+            font-size: 32px;
+        }
+        
+        .related-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+    }
+    
+    /* Dark Theme */
+    [data-theme="dark"] .related-categories {
+        background: linear-gradient(to bottom, #2B2C28 0%, rgba(10, 186, 181, 0.05) 100%);
+    }
+    
+    [data-theme="dark"] .related-categories h2 {
+        color: var(--color-body, #FFFAFB);
+    }
+    
+    [data-theme="dark"] .related-category {
+        background: rgba(255, 250, 251, 0.05);
+        border-color: rgba(10, 186, 181, 0.2);
+    }
+    
+    [data-theme="dark"] .related-category h3 {
+        color: var(--color-body, #FFFAFB);
+    }
+</style>
+
+<section class="related-categories">
+    <div class="related-container">
+        <div class="related-header">
+            <h2>Khám Phá Thêm</h2>
+            <p class="related-subtitle">Các dịch vụ khác có thể bạn quan tâm</p>
+        </div>
+        
+        <div class="related-grid" id="relatedGrid">
+            <!-- Related categories will be loaded dynamically -->
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    'use strict';
+    
+    const container = document.getElementById('relatedGrid');
+    if (!container) return;
+    
+    const excludeId = document.querySelector('[data-exclude-id]')?.dataset.excludeId;
+    
+    fetch('../assets/data/services.json')
+        .then(res => res.json())
+        .then(data => {
+            const categories = data.categories || [];
+            const services = data.services || [];
+            
+            // Filter out current category and get random 3
+            const related = categories
+                .filter(cat => cat.id !== excludeId)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+            
+            container.innerHTML = related.map(cat => {
+                const categoryServices = services.filter(s => s.categoryId === cat.id);
+                const categoryName = cat.name?.vi || cat.name?.en || cat.name;
+                
+                return `
+                <a href="../category.html?id=${cat.id}" class="related-category">
+                    <div class="related-icon">
+                        <span class="material-icons">${cat.icon}</span>
+                    </div>
+                    <h3>${categoryName}</h3>
+                    <p class="related-count">${categoryServices.length} dịch vụ</p>
+                    <span class="related-link">
+                        <span>Xem Thêm</span>
+                        <span class="material-icons">arrow_forward</span>
+                    </span>
+                </a>
+                `;
+            }).join('');
+        })
+        .catch(err => console.error('Failed to load related categories:', err));
+})();
+</script>

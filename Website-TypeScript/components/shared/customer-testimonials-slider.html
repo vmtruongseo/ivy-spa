@@ -1,0 +1,710 @@
+<!-- Customer Testimonials Slider - Shared Component -->
+<section class="customer-testimonials-slider">
+    <div class="testimonials-container">
+        <div class="testimonials-header">
+            <span class="section-label">Khách Hàng Nói Gì</span>
+            <h3 class="testimonials-title">Câu Chuyện Từ <span class="title-highlight">Khách Hàng</span></h3>
+            <p class="testimonials-description">
+                Hơn 2,450+ khách hàng đã tin tưởng và chia sẻ trải nghiệm tuyệt vời của họ tại IVY Beauty & Spa
+            </p>
+        </div>
+        
+        <div class="testimonials-slider">
+            <div class="testimonials-track">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "Tôi đã trải nghiệm nhiều spa nhưng IVY thực sự khác biệt. 
+                        Từ cách tư vấn, liệu trình điều trị đến kết quả - tất cả đều vượt 
+                        mong đợi. Da tôi đã cải thiện rõ rệt sau 3 tháng."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Chị Minh Anh</h4>
+                            <p class="author-detail">Khách hàng thân thiết 3 năm</p>
+                        </div>
+                    </div>
+                    <button class="testimonial-view-full" onclick="openTestimonialDetailFromCard(this)" data-service="HydraFacial" data-icon="spa">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                        <span>Xem câu chuyện đầy đủ</span>
+                    </button>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "Đội ngũ IVY rất chuyên nghiệp và tận tâm. Họ không chỉ làm đẹp 
+                        cho làn da mà còn tư vấn cách chăm sóc hàng ngày. Giá cả hợp lý, 
+                        chất lượng tuyệt vời!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Chị Thu Hà</h4>
+                            <p class="author-detail">Khách hàng VIP</p>
+                        </div>
+                    </div>
+                    <button class="testimonial-view-full" onclick="openTestimonialDetailFromCard(this)" data-service="Phun Mày Ombre" data-icon="brush">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                        <span>Xem câu chuyện đầy đủ</span>
+                    </button>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "Không gian spa sang trọng, sạch sẽ. Công nghệ hiện đại kết hợp 
+                        với bàn tay vàng của chuyên viên. Sau mỗi lần đến IVY, tôi cảm 
+                        thấy tự tin và tràn đầy năng lượng."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Chị Phương Linh</h4>
+                            <p class="author-detail">Khách hàng 5 năm</p>
+                        </div>
+                    </div>
+                    <button class="testimonial-view-full" onclick="openTestimonialDetailFromCard(this)" data-service="Massage Thảo Dược" data-icon="self_improvement">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                        <span>Xem câu chuyện đầy đủ</span>
+                    </button>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "IVY là nơi tôi tin tưởng gửi gắm làn da của mình. Các chị em 
+                        ở đây không chỉ chuyên môn giỏi mà còn rất tử tế, luôn lắng nghe 
+                        và thấu hiểu nhu cầu khách hàng."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Chị Hương Giang</h4>
+                            <p class="author-detail">Khách hàng thân thiết</p>
+                        </div>
+                    </div>
+                    <button class="testimonial-view-full" onclick="openTestimonialDetailFromCard(this)" data-service="Nối Mi 5D" data-icon="visibility">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                        <span>Xem câu chuyện đầy đủ</span>
+                    </button>
+                </div>
+                
+                <!-- Testimonial 5 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "Từ dịch vụ chăm sóc da đến phun xăm thẩm mỹ, IVY luôn cho 
+                        kết quả hoàn hảo. Tôi rất hài lòng và sẽ giới thiệu cho bạn bè."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Chị Mai Linh</h4>
+                            <p class="author-detail">Khách hàng 2 năm</p>
+                        </div>
+                    </div>
+                    <button class="testimonial-view-full" onclick="openTestimonialDetailFromCard(this)" data-service="Laser Pico" data-icon="flare">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                        <span>Xem câu chuyện đầy đủ</span>
+                    </button>
+                </div>
+                
+                <!-- Testimonial 6 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "Dịch vụ tuyệt vời, không gian thư giãn, và đặc biệt là đội ngũ 
+                        chuyên nghiệp. IVY xứng đáng là thẩm mỹ viện chuẩn y khoa hàng đầu!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Chị Thanh Hương</h4>
+                            <p class="author-detail">Khách hàng VIP 4 năm</p>
+                        </div>
+                    </div>
+                    <button class="testimonial-view-full" onclick="openTestimonialDetailFromCard(this)" data-service="Phun Môi Collagen" data-icon="favorite">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                        <span>Xem câu chuyện đầy đủ</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Slider Controls -->
+            <button class="slider-btn slider-prev" aria-label="Previous testimonial">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button class="slider-btn slider-next" aria-label="Next testimonial">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+            
+            <!-- Slider Dots -->
+            <div class="slider-dots">
+                <button class="dot active" data-slide="0" aria-label="Testimonial 1"></button>
+                <button class="dot" data-slide="1" aria-label="Testimonial 2"></button>
+                <button class="dot" data-slide="2" aria-label="Testimonial 3"></button>
+                <button class="dot" data-slide="3" aria-label="Testimonial 4"></button>
+                <button class="dot" data-slide="4" aria-label="Testimonial 5"></button>
+                <button class="dot" data-slide="5" aria-label="Testimonial 6"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Customer Testimonials Slider - Shared Styles */
+.customer-testimonials-slider {
+    padding: 80px 0;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+[data-theme="dark"] .customer-testimonials-slider {
+    background: var(--ivy-surface, #1a1d1d);
+}
+
+.testimonials-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.testimonials-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.testimonials-header .section-label {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--ivy-primary, #0ABAB5);
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.customer-testimonials-slider .testimonials-title {
+    font-family: 'Playfair', serif !important;
+    font-size: 48px !important;
+    font-weight: 700 !important;
+    color: var(--ivy-ink, #2B2C28) !important;
+    margin: 12px 0 20px !important;
+    line-height: 1.2 !important;
+}
+
+[data-theme="dark"] .customer-testimonials-slider .testimonials-title {
+    color: var(--ivy-ink, #e8e6e3) !important;
+}
+
+.title-highlight {
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.customer-testimonials-slider .testimonials-description {
+    font-family: 'Futura', sans-serif !important;
+    font-size: 18px !important;
+    color: rgba(43, 44, 40, 0.7) !important;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6 !important;
+}
+
+[data-theme="dark"] .customer-testimonials-slider .testimonials-description {
+    color: rgba(232, 230, 227, 0.7) !important;
+}
+
+.testimonials-slider {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 0 60px;
+}
+
+.testimonials-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    gap: 0;
+}
+
+.testimonial-card {
+    position: relative;
+    width: 100%;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    border: 2px solid rgba(10, 186, 181, 0.1);
+    flex-shrink: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Decorative Quote Icon */
+.testimonial-card::before {
+    content: '\201C';
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-family: 'Playfair', serif;
+    font-size: 140px;
+    font-weight: 700;
+    color: rgba(191, 152, 80, 0.08);
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.testimonial-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+[data-theme="dark"] .testimonial-card {
+    background: var(--ivy-surface, #262929);
+    border-color: rgba(232, 230, 227, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .testimonial-card::before {
+    color: rgba(232, 230, 227, 0.06);
+}
+
+.testimonial-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    justify-content: center;
+}
+
+.testimonial-stars .material-symbols-outlined {
+    font-size: 24px;
+    color: var(--ivy-gold, #BF9850);
+}
+
+.testimonial-text {
+    font-family: 'Playfair', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--ivy-ink, #2B2C28);
+    text-align: center;
+    margin-bottom: 32px;
+    min-height: 140px;
+}
+
+[data-theme="dark"] .testimonial-text {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.author-info {
+    text-align: center;
+}
+
+.author-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 4px;
+}
+
+[data-theme="dark"] .author-name {
+    color: var(--ivy-ink, #e8e6e3);
+}
+
+.author-detail {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: var(--ivy-primary, #0ABAB5);
+    margin: 0;
+}
+
+/* View Full Story Button */
+.testimonial-view-full {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    background: rgba(10, 186, 181, 0.1);
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testimonial-view-full:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+}
+
+.testimonial-view-full .material-symbols-outlined {
+    font-size: 18px;
+}
+
+/* Slider Controls */
+.testimonials-slider .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 10;
+}
+
+[data-theme="dark"] .testimonials-slider .slider-btn {
+    background: rgba(232, 230, 227, 0.1);
+    border: 1px solid rgba(232, 230, 227, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.testimonials-slider .slider-btn:hover {
+    background: rgba(10, 186, 181, 0.1);
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.testimonials-slider .slider-btn .material-symbols-outlined {
+    font-size: 28px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.testimonials-slider .slider-btn:hover .material-symbols-outlined {
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.testimonials-slider .slider-prev {
+    left: 0;
+}
+
+.testimonials-slider .slider-next {
+    right: 0;
+}
+
+/* Slider Dots */
+.testimonials-slider .slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.testimonials-slider .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--ivy-primary, #0ABAB5);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    padding: 0;
+}
+
+.testimonials-slider .dot:hover {
+    background: rgba(10, 186, 181, 0.3);
+    transform: scale(1.2);
+}
+
+.testimonials-slider .dot.active {
+    background: var(--ivy-primary, #0ABAB5);
+    width: 32px;
+    border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .customer-testimonials-slider {
+        padding: 60px 0;
+    }
+    
+    .testimonials-title {
+        font-size: 28px;
+    }
+    
+    .testimonials-description {
+        font-size: 14px;
+    }
+    
+    .testimonials-slider {
+        padding: 0 48px;
+    }
+    
+    .testimonial-card {
+        padding: 28px 20px;
+    }
+    
+    .testimonial-text {
+        font-size: 16px;
+        min-height: auto;
+    }
+    
+    .testimonials-slider .slider-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .testimonials-slider .slider-btn .material-symbols-outlined {
+        font-size: 24px;
+    }
+}
+</style>
+
+<script>
+// Customer Testimonials Slider - Initialization
+(function initCustomerTestimonialsSlider() {
+    const attemptInit = () => {
+        const slider = document.querySelector('.customer-testimonials-slider .testimonials-slider');
+        if (!slider) {
+            return false;
+        }
+        
+        // Prevent double initialization
+        if (slider.dataset.initialized === 'true') {
+            return true;
+        }
+        
+        const track = slider.querySelector('.testimonials-track');
+        const prevBtn = slider.querySelector('.slider-prev');
+        const nextBtn = slider.querySelector('.slider-next');
+        const dots = slider.querySelectorAll('.dot');
+        const cards = slider.querySelectorAll('.testimonial-card');
+        
+        if (!track || !prevBtn || !nextBtn || cards.length === 0) {
+            return false;
+        }
+        
+        let currentSlide = 0;
+        const totalSlides = cards.length;
+        
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+        
+        // Event listeners
+        prevBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            prevSlide();
+        });
+        
+        nextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            nextSlide();
+        });
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                goToSlide(index);
+            });
+        });
+        
+        // Auto-play
+        let autoplayInterval = setInterval(nextSlide, 5000);
+        
+        slider.addEventListener('mouseenter', () => {
+            clearInterval(autoplayInterval);
+        });
+        
+        slider.addEventListener('mouseleave', () => {
+            clearInterval(autoplayInterval);
+            autoplayInterval = setInterval(nextSlide, 5000);
+        });
+        
+        // Touch support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        slider.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        slider.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }, { passive: true });
+        
+        updateSlider();
+        slider.dataset.initialized = 'true';
+        console.log('[Customer Testimonials] Slider initialized with', totalSlides, 'slides');
+        return true;
+    };
+    
+    // Try multiple times for dynamic loading
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attemptInit);
+    } else {
+        attemptInit();
+    }
+    
+    setTimeout(() => {
+        if (!attemptInit()) {
+            setTimeout(attemptInit, 500);
+        }
+    }, 100);
+})();
+
+// Open Testimonial Detail Modal from Card
+function openTestimonialDetailFromCard(button) {
+    // Support both slider cards (.testimonial-card) and grid cards (.testimonial-card-item)
+    const card = button.closest('.testimonial-card') || button.closest('.testimonial-card-item');
+    
+    if (!card) {
+        console.error('Card not found');
+        return;
+    }
+    
+    // Extract data from card - support both slider and grid selectors
+    const authorName = card.querySelector('.author-name')?.textContent || 
+                       card.querySelector('.customer-name')?.textContent || '';
+    const authorDetail = card.querySelector('.author-detail')?.textContent || 
+                        card.querySelector('.customer-tier')?.textContent || '';
+    const testimonialText = (card.querySelector('.testimonial-text')?.textContent || 
+                            card.querySelector('.testimonial-story')?.textContent || '')
+                            .replace(/"/g, '');
+    const serviceName = button.dataset.service || '';
+    const serviceIcon = button.dataset.icon || 'spa';
+    
+    // Get rating - support both slider and grid selectors
+    const starsContainer = card.querySelector('.testimonial-stars') || card.querySelector('.testimonial-rating');
+    const stars = starsContainer?.querySelectorAll('.material-symbols-outlined') || [];
+    let rating = 0;
+    stars.forEach(star => {
+        if (star.textContent === 'star') rating++;
+    });
+    
+    // Build testimonial data object with extended information
+    const testimonialData = {
+        name: authorName,
+        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(authorName)}&size=80&background=0ABAB5&color=fff`,
+        service: serviceName,
+        icon: serviceIcon,
+        date: '15/10/2024', // Default date
+        text: testimonialText,
+        
+        // Optional video (could be added via data attributes)
+        videoUrl: button.dataset.video || null,
+        videoPoster: button.dataset.videoPoster || null,
+        
+        // Before/After photos (sample data - could be extracted from data attributes)
+        photos: [
+            { url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80', label: 'Trước' },
+            { url: 'https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=600&q=80', label: 'Sau 1 tháng' }
+        ],
+        
+        // Treatment details
+        treatment: {
+            date: '15/10/2024',
+            duration: '90 phút',
+            expert: 'Chị Lan - 8 năm kinh nghiệm',
+            location: 'IVY Spa Quận 1'
+        },
+        
+        // Satisfaction ratings
+        ratings: {
+            result: rating,
+            service: rating,
+            expert: rating,
+            ambiance: rating
+        },
+        
+        // Social stats
+        likes: Math.floor(Math.random() * 200) + 50,
+        shares: Math.floor(Math.random() * 50) + 10
+    };
+    
+    // Open modal with extracted data
+    if (window.openTestimonialModal) {
+        window.openTestimonialModal(testimonialData);
+    } else {
+        console.error('Testimonial modal not loaded yet');
+    }
+}
+</script>

@@ -1,0 +1,916 @@
+<!-- Beauty Journey Quick View Modal (Lightweight Preview) -->
+<div id="journey-quickview-modal" class="modal-overlay quickview-modal" style="display: none;">
+    <div class="modal-container quickview-modal-container">
+        <!-- Close Button -->
+        <button class="modal-close" onclick="closeQuickViewModal()" aria-label="Close">
+            <span class="material-icons">close</span>
+        </button>
+
+        <!-- Quick View Content -->
+        <div class="quickview-content">
+            <!-- Customer Header -->
+            <div class="quickview-header">
+                <img id="qv-customer-avatar" class="qv-customer-avatar" src="" alt="">
+                <div class="qv-customer-info">
+                    <div class="qv-meta-tags">
+                        <span id="qv-membership-tag" class="qv-tag membership"></span>
+                        <span id="qv-status-tag" class="qv-tag status"></span>
+                        <span id="qv-featured-badge" class="qv-featured-badge" style="display: none;">
+                            <span class="material-icons">stars</span>
+                            Nổi bật
+                        </span>
+                    </div>
+                    <h2 id="qv-journey-title" class="qv-title font-playfair"></h2>
+                    <p id="qv-customer-name" class="qv-customer-name"></p>
+                </div>
+            </div>
+
+            <!-- Journey Summary -->
+            <div class="qv-summary-section">
+                <p id="qv-summary" class="qv-summary-text"></p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="qv-stats-grid">
+                <div class="qv-stat">
+                    <span class="material-icons qv-stat-icon">schedule</span>
+                    <div class="qv-stat-info">
+                        <span id="qv-duration" class="qv-stat-value">0</span>
+                        <span class="qv-stat-label">Tháng</span>
+                    </div>
+                </div>
+                <div class="qv-stat">
+                    <span class="material-icons qv-stat-icon">spa</span>
+                    <div class="qv-stat-info">
+                        <span id="qv-treatments" class="qv-stat-value">0</span>
+                        <span class="qv-stat-label">Liệu trình</span>
+                    </div>
+                </div>
+                <div class="qv-stat">
+                    <span class="material-icons qv-stat-icon">rate_review</span>
+                    <div class="qv-stat-info">
+                        <span id="qv-reviews" class="qv-stat-value">0</span>
+                        <span class="qv-stat-label">Đánh giá</span>
+                    </div>
+                </div>
+                <div class="qv-stat">
+                    <span class="material-icons qv-stat-icon">timeline</span>
+                    <div class="qv-stat-info">
+                        <span id="qv-phases" class="qv-stat-value">0</span>
+                        <span class="qv-stat-label">Giai đoạn</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cover Photos Gallery -->
+            <div class="qv-photos-section">
+                <h3 class="qv-section-title section-title--small">
+                    <span class="material-icons">photo_library</span>
+                    Hình ảnh nổi bật
+                </h3>
+                <div id="qv-cover-photos" class="qv-photos-grid">
+                    <!-- Dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- Key Results Preview -->
+            <div class="qv-results-section">
+                <h3 class="qv-section-title section-title--small">
+                    <span class="material-icons">check_circle</span>
+                    Kết quả nổi bật
+                </h3>
+                <div id="qv-key-results" class="qv-results-list">
+                    <!-- Dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- Expert Info -->
+            <div class="qv-expert-section">
+                <span class="qv-expert-label">Chuyên gia đồng hành</span>
+                <div class="qv-expert-profile">
+                    <img id="qv-expert-avatar" class="qv-expert-avatar" src="" alt="">
+                    <div class="qv-expert-info">
+                        <span id="qv-expert-name" class="qv-expert-name"></span>
+                        <span id="qv-expert-title" class="qv-expert-title"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Preview (Compact) -->
+            <div class="qv-timeline-preview">
+                <h3 class="qv-section-title section-title--small">
+                    <span class="material-icons">timeline</span>
+                    Tổng quan các giai đoạn
+                </h3>
+                <div id="qv-timeline-list" class="qv-timeline-list">
+                    <!-- Phase pills dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="qv-actions">
+                <button id="view-detail-btn" class="btn-primary btn-large qv-btn-detail">
+                    <span class="material-icons btn-icon">arrow_forward</span>
+                    Xem chi tiết đầy đủ
+                </button>
+                <button class="btn-secondary btn-large qv-btn-book" onclick="openBookingModal()">
+                    <span class="material-icons btn-icon">event_available</span>
+                    Đặt lịch tư vấn
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* ============================================
+   QUICK VIEW MODAL STYLES
+   ============================================ */
+
+/* Modal Overlay - Base Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(43, 44, 40, 0.75);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Modal Container - Base Styles */
+.modal-container {
+    position: relative;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Close Button */
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(43, 44, 40, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    background: rgba(43, 44, 40, 0.2);
+    transform: rotate(90deg);
+}
+
+.modal-close .material-icons {
+    font-size: 24px;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Quick View Specific Styles */
+.quickview-modal .modal-container {
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    
+    /* Scrollbar margin for border radius */
+    scrollbar-gutter: stable;
+    padding-right: 32px; /* Account for scrollbar */
+}
+
+/* Scrollbar styling for modal */
+.quickview-modal .modal-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.quickview-modal .modal-container::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 20px 0; /* Top and bottom margin for border radius */
+}
+
+.quickview-modal .modal-container::-webkit-scrollbar-thumb {
+    background: rgba(10, 186, 181, 0.3);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.quickview-modal .modal-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(10, 186, 181, 0.5);
+}
+
+.quickview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Header */
+.quickview-header {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.qv-customer-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.qv-customer-info {
+    flex: 1;
+}
+
+.qv-meta-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.qv-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.qv-tag.membership {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.qv-tag.membership.premium {
+    background: linear-gradient(135deg, #BF9850 0%, #D4AF37 100%);
+    color: white;
+}
+
+.qv-tag.membership.vip {
+    background: linear-gradient(135deg, #2B2C28 0%, #4A4B47 100%);
+    color: white;
+}
+
+.qv-tag.membership.standard {
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--ivy-primary, #0ABAB5);
+    border: 1.5px solid var(--ivy-primary);
+}
+
+.qv-featured-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, var(--ivy-gold, #BF9850) 0%, #D4AF37 100%);
+    border-radius: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(191, 152, 80, 0.3);
+}
+
+.qv-featured-badge .material-icons {
+    font-size: 14px;
+}
+
+.qv-tag.status {
+    background: rgba(10, 186, 181, 0.12);
+    color: var(--ivy-primary);
+    border: 1.5px solid var(--ivy-primary);
+}
+
+.qv-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ivy-ink);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.qv-customer-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    color: rgba(43, 44, 40, 0.7);
+}
+
+/* Summary */
+.qv-summary-section {
+    padding: 20px;
+    background: rgba(10, 186, 181, 0.04);
+    border-left: 4px solid var(--ivy-primary);
+    border-radius: 8px;
+}
+
+.qv-summary-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(43, 44, 40, 0.85);
+    margin: 0;
+}
+
+/* Stats Grid */
+.qv-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.qv-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    background: white;
+    border: 2px solid rgba(43, 44, 40, 0.08);
+    border-radius: 16px;
+    transition: all 0.3s;
+}
+
+.qv-stat:hover {
+    border-color: var(--ivy-primary);
+    transform: translateY(-2px);
+}
+
+.qv-stat-icon {
+    font-size: 32px;
+    color: var(--ivy-primary);
+    margin-bottom: 8px;
+}
+
+.qv-stat-value {
+    font-family: 'Playfair', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ivy-ink);
+}
+
+.qv-stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: rgba(43, 44, 40, 0.6);
+    margin-top: 4px;
+}
+
+/* Cover Photos Gallery */
+.qv-photos-section {
+    padding: 0;
+}
+
+.qv-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.qv-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(43, 44, 40, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.qv-photo:hover {
+    transform: scale(1.05);
+    border-color: var(--ivy-primary);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.2);
+    z-index: 1;
+}
+
+/* Section Titles */
+.qv-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink);
+    margin-bottom: 16px;
+}
+
+.qv-section-title .material-icons {
+    color: var(--ivy-primary);
+    font-size: 20px;
+}
+
+/* Results */
+.qv-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qv-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: white;
+    border: 1.5px solid rgba(10, 186, 181, 0.2);
+    border-radius: 12px;
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ivy-ink);
+}
+
+.qv-result-item .material-icons {
+    color: var(--ivy-primary);
+    font-size: 20px;
+}
+
+/* Expert Section */
+.qv-expert-section {
+    padding: 20px;
+    background: linear-gradient(135deg, 
+        rgba(10, 186, 181, 0.05) 0%, 
+        rgba(191, 152, 80, 0.03) 100%);
+    border-radius: 16px;
+}
+
+.qv-expert-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ivy-primary);
+    margin-bottom: 12px;
+}
+
+.qv-expert-label::before {
+    content: 'verified';
+    font-family: 'Material Icons';
+    font-size: 16px;
+}
+
+.qv-expert-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.qv-expert-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(10, 186, 181, 0.3);
+}
+
+.qv-expert-name {
+    display: block;
+    font-family: 'Playfair', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ivy-ink);
+    margin-bottom: 4px;
+}
+
+.qv-expert-title {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: rgba(43, 44, 40, 0.7);
+}
+
+/* Timeline Preview */
+.qv-timeline-preview {
+    background: rgba(10, 186, 181, 0.03);
+    border: 1.5px solid rgba(10, 186, 181, 0.15);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.qv-section-title {
+    font-family: 'Playfair', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qv-section-title .material-icons {
+    font-size: 24px;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.qv-timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qv-phase-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: white;
+    border: 1.5px solid rgba(10, 186, 181, 0.15);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.qv-phase-pill:hover {
+    border-color: var(--ivy-primary);
+    background: rgba(10, 186, 181, 0.03);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.12);
+    transform: translateX(4px);
+}
+
+.qv-phase-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.qv-phase-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 186, 181, 0.1);
+    border-radius: 50%;
+}
+
+.qv-phase-icon .material-icons {
+    color: var(--ivy-primary);
+    font-size: 20px;
+}
+
+.qv-phase-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ivy-ink);
+    line-height: 1.4;
+}
+
+.qv-phase-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ivy-primary);
+    padding: 4px 12px;
+    background: rgba(10, 186, 181, 0.08);
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+/* CTA Actions */
+.qv-actions {
+    display: flex;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 2px solid rgba(43, 44, 40, 0.08);
+}
+
+.qv-actions .btn-large {
+    flex: 1;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .quickview-modal .modal-container {
+    background: var(--ivy-surface);
+}
+
+[data-theme="dark"] .qv-summary-section {
+    background: rgba(10, 186, 181, 0.1);
+}
+
+[data-theme="dark"] .qv-stat {
+    background: rgba(232, 230, 227, 0.05);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+[data-theme="dark"] .qv-result-item,
+[data-theme="dark"] .qv-phase-pill {
+    background: rgba(232, 230, 227, 0.05);
+    border-color: rgba(232, 230, 227, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .quickview-modal .modal-container {
+        padding: 24px;
+        max-height: 95vh;
+    }
+
+    .quickview-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .qv-customer-avatar {
+        margin: 0 auto;
+    }
+
+    .qv-meta-tags {
+        justify-content: center;
+    }
+
+    .qv-title {
+        font-size: 24px;
+    }
+
+    .qv-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .qv-actions {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+/**
+ * Open Quick View Modal
+ */
+function openQuickViewModal(journeyId) {
+    console.log('🔵 [Quick View] Opening modal for journey ID:', journeyId);
+    
+    fetch('assets/data/beauty-journeys.json')
+        .then(response => {
+            console.log('🔵 [Quick View] Fetch response status:', response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log('🔵 [Quick View] Data loaded, searching for journey:', journeyId);
+            
+            // Use == to compare string journeyId with numeric journey_id
+            const journey = data.journeys.find(j => j.journey_id == journeyId);
+            
+            if (!journey) {
+                console.error('❌ [Quick View] Journey not found:', journeyId);
+                console.log('Available journey IDs:', data.journeys.map(j => j.journey_id));
+                return;
+            }
+
+            console.log('✅ [Quick View] Journey found:', journey.title);
+            console.log('🔵 [Quick View] Populating modal data...');
+            
+            populateQuickView(journey);
+            
+            console.log('🔵 [Quick View] Looking for modal element...');
+            const modal = document.getElementById('journey-quickview-modal');
+            
+            if (!modal) {
+                console.error('❌ [Quick View] Modal element NOT FOUND in DOM!');
+                return;
+            }
+            
+            console.log('✅ [Quick View] Modal element found');
+            console.log('🔵 [Quick View] Current modal display:', modal.style.display);
+            console.log('🔵 [Quick View] Setting display to flex...');
+            
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            console.log('✅ [Quick View] Modal should be visible now');
+            console.log('🔵 [Quick View] Final modal display:', modal.style.display);
+            
+            // Check computed styles
+            const computedStyle = window.getComputedStyle(modal);
+            console.log('🔍 [Quick View] Computed display:', computedStyle.display);
+            console.log('🔍 [Quick View] Computed visibility:', computedStyle.visibility);
+            console.log('🔍 [Quick View] Computed opacity:', computedStyle.opacity);
+            console.log('🔍 [Quick View] Computed z-index:', computedStyle.zIndex);
+        })
+        .catch(error => {
+            console.error('❌ [Quick View] Error loading journey:', error);
+        });
+}
+
+/**
+ * Close Quick View Modal
+ */
+function closeQuickViewModal() {
+    document.getElementById('journey-quickview-modal').style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+/**
+ * Populate Quick View Data
+ */
+function populateQuickView(journey) {
+    console.log('🔵 [Populate] Starting to populate Quick View with:', journey.title);
+    
+    // Customer Header
+    const avatar = document.getElementById('qv-customer-avatar');
+    if (!avatar) {
+        console.error('❌ [Populate] Avatar element not found!');
+        return;
+    }
+    
+    avatar.src = journey.customer.avatar;
+    avatar.alt = journey.customer.name;
+    avatar.dataset.fallbackAttempted = 'false';
+    avatar.onerror = function() {
+        if (this.dataset.fallbackAttempted === 'false') {
+            this.dataset.fallbackAttempted = 'true';
+            this.src = 'assets/images/placeholder-avatar.svg';
+        }
+    };
+
+    document.getElementById('qv-customer-name').textContent = journey.customer.name;
+    document.getElementById('qv-journey-title').textContent = journey.title;
+
+    // Featured Badge
+    const featuredBadge = document.getElementById('qv-featured-badge');
+    if (journey.featured) {
+        featuredBadge.style.display = 'inline-flex';
+    } else {
+        featuredBadge.style.display = 'none';
+    }
+
+    // Tags
+    const membershipTag = document.getElementById('qv-membership-tag');
+    const tier = journey.customer.membership_tier || journey.customer.membership_level || 'Standard';
+    membershipTag.className = `qv-tag membership ${tier.toLowerCase()}`;
+    membershipTag.innerHTML = `<span class="material-icons" style="font-size: 14px;">workspace_premium</span>${tier}`;
+
+    const statusTag = document.getElementById('qv-status-tag');
+    statusTag.textContent = journey.status;
+
+    // Summary
+    document.getElementById('qv-summary').textContent = journey.summary;
+
+    // Stats
+    document.getElementById('qv-duration').textContent = journey.duration_months;
+    document.getElementById('qv-treatments').textContent = journey.total_treatments;
+    
+    const totalReviews = journey.timeline.reduce((sum, phase) => 
+        sum + (phase.review_ids ? phase.review_ids.length : 0), 0);
+    document.getElementById('qv-reviews').textContent = totalReviews;
+    document.getElementById('qv-phases').textContent = journey.timeline.length;
+
+    // Cover Photos
+    const photosContainer = document.getElementById('qv-cover-photos');
+    if (journey.cover_photos && journey.cover_photos.length > 0) {
+        photosContainer.innerHTML = journey.cover_photos.slice(0, 3).map((photoUrl, index) => {
+            return `<img class="qv-photo" src="${photoUrl}" alt="${journey.title} - Ảnh ${index + 1}" loading="lazy">`;
+        }).join('');
+        
+        // Add fallback to all photos
+        setTimeout(() => {
+            photosContainer.querySelectorAll('.qv-photo').forEach(img => {
+                img.dataset.fallbackAttempted = 'false';
+                img.onerror = function() {
+                    if (this.dataset.fallbackAttempted === 'false') {
+                        this.dataset.fallbackAttempted = 'true';
+                        this.src = 'assets/images/placeholder-treatment.svg';
+                    }
+                };
+            });
+        }, 0);
+    } else {
+        photosContainer.innerHTML = '<p style="text-align: center; color: rgba(43,44,40,0.5); font-size: 14px;">Chưa có hình ảnh</p>';
+    }
+
+    // Key Results
+    const resultsContainer = document.getElementById('qv-key-results');
+    if (journey.key_results && journey.key_results.length > 0) {
+        resultsContainer.innerHTML = journey.key_results.map(result => `
+            <div class="qv-result-item">
+                <span class="material-icons">check_circle</span>
+                <span>${result}</span>
+            </div>
+        `).join('');
+    }
+
+    // Expert
+    const expertAvatar = document.getElementById('qv-expert-avatar');
+    expertAvatar.src = journey.expert.avatar;
+    expertAvatar.alt = journey.expert.name;
+    expertAvatar.dataset.fallbackAttempted = 'false';
+    expertAvatar.onerror = function() {
+        if (this.dataset.fallbackAttempted === 'false') {
+            this.dataset.fallbackAttempted = 'true';
+            this.src = 'assets/images/placeholder-avatar.svg';
+        }
+    };
+
+    document.getElementById('qv-expert-name').textContent = journey.expert.name;
+    document.getElementById('qv-expert-title').textContent = journey.expert.title;
+
+    // Timeline Preview (Pills)
+    const timelineList = document.getElementById('qv-timeline-list');
+    timelineList.innerHTML = journey.timeline.map((phase, index) => `
+        <div class="qv-phase-pill">
+            <div class="qv-phase-info">
+                <div class="qv-phase-icon">
+                    <span class="material-icons">${phase.phase_icon || 'spa'}</span>
+                </div>
+                <span class="qv-phase-title">${phase.phase_title}</span>
+            </div>
+            <span class="qv-phase-number">Phase ${index + 1}</span>
+        </div>
+    `).join('');
+
+    // View Detail Button
+    const viewDetailBtn = document.getElementById('view-detail-btn');
+    viewDetailBtn.onclick = () => {
+        window.location.href = `beauty-journey-detail.html?id=${journey.journey_id}`;
+    };
+}
+
+// Close on overlay click
+document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('journey-quickview-modal');
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeQuickViewModal();
+            }
+        });
+    }
+});
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        const modal = document.getElementById('journey-quickview-modal');
+        if (modal && modal.style.display === 'flex') {
+            closeQuickViewModal();
+        }
+    }
+});
+
+// Listen for custom event from journey grid
+window.addEventListener('openQuickView', (e) => {
+    console.log('🔵 [Event Listener] openQuickView event received:', e.detail);
+    if (e.detail && e.detail.journeyId) {
+        console.log('🔵 [Event Listener] Calling openQuickViewModal with ID:', e.detail.journeyId);
+        openQuickViewModal(e.detail.journeyId);
+    } else {
+        console.error('❌ [Event Listener] No journeyId in event detail');
+    }
+});
+
+// Export functions to window for use in other components
+if (typeof window !== 'undefined') {
+    window.openQuickViewModal = openQuickViewModal;
+    window.closeQuickViewModal = closeQuickViewModal;
+    console.log('✅ [Quick View Modal] Functions exported to window');
+    console.log('🔍 [Quick View Modal] Modal element exists:', !!document.getElementById('journey-quickview-modal'));
+}
+</script>

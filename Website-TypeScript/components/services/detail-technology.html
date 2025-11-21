@@ -1,0 +1,192 @@
+<!-- Service Technology Component (Optional - only shown if data exists) -->
+<section class="service-technology section-padding" id="technologySection" style="display: none;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title--medium" data-i18n="service.technology.title">Công Nghệ & Thiết Bị</h2>
+            <p class="section-subtitle" data-i18n="service.technology.subtitle">
+                Công nghệ hiện đại được sử dụng trong liệu trình
+            </p>
+        </div>
+        
+        <div class="technology-content" id="technologyContent">
+            <!-- Will be populated if technology data exists -->
+        </div>
+    </div>
+</section>
+
+<style>
+.service-technology {
+    background: var(--spa-body, #FFFAFB);
+}
+
+[data-theme="dark"] .service-technology {
+    background: #0f1010;
+}
+
+.technology-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.technology-main {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.1);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+[data-theme="dark"] .technology-main {
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.technology-name {
+    font-family: 'Playfair', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+    margin: 0 0 16px 0;
+}
+
+.technology-description {
+    font-family: 'Futura', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.8);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+[data-theme="dark"] .technology-description {
+    color: rgba(232, 230, 227, 0.8);
+}
+
+.technology-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.technology-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(10, 186, 181, 0.05);
+    border-radius: 8px;
+}
+
+[data-theme="dark"] .technology-feature {
+    background: rgba(10, 186, 181, 0.1);
+}
+
+.technology-feature .material-icons {
+    color: var(--ivy-primary, #0ABAB5);
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.technology-feature span {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .technology-feature span {
+    color: #e8e6e3;
+}
+
+@media (max-width: 768px) {
+    .technology-main {
+        padding: 24px;
+    }
+    
+    .technology-features {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    let techRetryCount = 0;
+    const techMaxRetries = 20;
+    
+    function initTechnology() {
+        if (!window.serviceData) {
+            techRetryCount++;
+            if (techRetryCount < techMaxRetries) {
+                setTimeout(initTechnology, 100);
+                return;
+            } else {
+                console.error('detail-technology: window.serviceData not available. Component hidden.');
+                const section = document.getElementById('serviceTechnology');
+                if (section) section.style.display = 'none';
+                return;
+            }
+        }
+        
+        const data = window.serviceData;
+        const lang = localStorage.getItem('language') || 'vi';
+        const sectionEl = document.getElementById('technologySection');
+        const contentEl = document.getElementById('technologyContent');
+        
+        if (!sectionEl || !contentEl) return;
+        
+        // Only show if technology data exists
+        if (!data.technology) {
+            sectionEl.style.display = 'none';
+            return;
+        }
+        
+        const tech = data.technology;
+        const name = tech.name?.[lang] || tech.name?.vi || tech.name || '';
+        const description = tech.description?.[lang] || tech.description?.vi || tech.description || '';
+        const features = tech.features || [];
+        
+        let html = `
+            <div class="technology-main">
+                ${name ? `<h3 class="technology-name">${name}</h3>` : ''}
+                ${description ? `<p class="technology-description">${description}</p>` : ''}
+        `;
+        
+        if (features.length > 0) {
+            html += `
+                <ul class="technology-features">
+                    ${features.map(feature => {
+                        const featureText = typeof feature === 'object' ? 
+                            (feature[lang] || feature.vi) : 
+                            feature;
+                        return `
+                            <li class="technology-feature">
+                                <span class="material-icons">verified</span>
+                                <span>${featureText}</span>
+                            </li>
+                        `;
+                    }).join('')}
+                </ul>
+            `;
+        }
+        
+        html += '</div>';
+        
+        contentEl.innerHTML = html;
+        sectionEl.style.display = 'block';
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTechnology);
+    } else {
+        initTechnology();
+    }
+    
+    window.addEventListener('languageChanged', initTechnology);
+})();
+</script>
