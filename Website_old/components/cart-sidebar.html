@@ -1,0 +1,852 @@
+<!-- IVY Spa - Cart Sidebar Component -->
+<!-- Right-side sliding cart panel -->
+
+<div id="cart-sidebar-overlay" class="cart-sidebar-overlay" onclick="closeCartSidebar()"></div>
+
+<div id="cart-sidebar" class="cart-sidebar">
+    <!-- Header -->
+    <div class="cart-sidebar-header">
+        <div class="flex items-center gap-3">
+            <i class="material-icons text-spa-primary text-2xl">shopping_cart</i>
+            <h3 class="cart-sidebar-title">
+                <span data-i18n="cart.title">Giỏ Hàng</span>
+                <span class="cart-sidebar-count">(<span id="cart-sidebar-item-count">0</span>)</span>
+            </h3>
+        </div>
+        <button class="cart-sidebar-close" onclick="closeCartSidebar()" aria-label="Close cart">
+            <i class="material-icons">close</i>
+        </button>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cart-sidebar-items" class="cart-sidebar-items">
+        <!-- Items will be rendered here by JavaScript -->
+    </div>
+
+    <!-- Footer with Totals & Checkout -->
+    <div class="cart-sidebar-footer">
+        <div class="cart-sidebar-totals">
+            <div class="cart-sidebar-subtotal">
+                <span data-i18n="cart.subtotal">Tạm tính:</span>
+                <span id="cart-sidebar-subtotal">$0.00</span>
+            </div>
+            <div class="cart-sidebar-note">
+                <i class="material-icons text-sm">info</i>
+                <span data-i18n="cart.shipping_note">Phí vận chuyển được tính khi thanh toán</span>
+            </div>
+        </div>
+        
+        <div class="cart-sidebar-actions">
+            <button class="cart-sidebar-btn cart-sidebar-btn-view" onclick="viewFullCart()">
+                <i class="material-icons">shopping_cart</i>
+                <span data-i18n="cart.view_cart">Xem Giỏ Hàng</span>
+            </button>
+            <button class="cart-sidebar-btn cart-sidebar-btn-checkout" onclick="proceedToCheckout()">
+                <i class="material-icons">payment</i>
+                <span data-i18n="cart.checkout">Thanh Toán</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* ============================================
+   CART SIDEBAR - Right Sliding Panel
+   ============================================ */
+
+.cart-sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(43, 44, 40, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.cart-sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    background: var(--ivy-body, #FFFAFB);
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cart-sidebar.active {
+    transform: translateX(0);
+}
+
+/* Header */
+.cart-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    background: white;
+    border-bottom: 1px solid rgba(10, 186, 181, 0.1);
+    flex-shrink: 0;
+}
+
+.cart-sidebar-title {
+    font-family: 'Playfair', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0;
+}
+
+.cart-sidebar-count {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.cart-sidebar-close {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.cart-sidebar-close:hover {
+    background: rgba(10, 186, 181, 0.1);
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.cart-sidebar-close .material-icons {
+    font-size: 24px;
+}
+
+/* Items Container */
+.cart-sidebar-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--ivy-body, #FFFAFB);
+}
+
+/* Empty State */
+.cart-sidebar-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.cart-sidebar-empty .material-icons {
+    font-size: 72px;
+    color: rgba(10, 186, 181, 0.3);
+    margin-bottom: 16px;
+}
+
+.cart-sidebar-empty h4 {
+    font-family: 'Playfair', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 8px 0;
+}
+
+.cart-sidebar-empty p {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    color: rgba(43, 44, 40, 0.6);
+    margin: 0 0 24px 0;
+}
+
+.cart-sidebar-empty button {
+    padding: 12px 24px;
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-sidebar-empty button:hover {
+    background: #088C88;
+    transform: translateY(-2px);
+}
+
+/* Cart Item */
+.cart-sidebar-item {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.cart-sidebar-item:hover {
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.15);
+}
+
+.cart-sidebar-item-image {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.cart-sidebar-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-sidebar-item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cart-sidebar-item-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cart-sidebar-item-name {
+    font-family: 'Playfair', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    line-height: 1.3;
+    margin: 0;
+}
+
+.cart-sidebar-item-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+    margin-top: 4px;
+}
+
+.cart-sidebar-item-price.has-original {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-sidebar-item-price-original {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.4);
+    text-decoration: line-through;
+}
+
+.cart-sidebar-item-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.cart-sidebar-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(10, 186, 181, 0.08);
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.cart-sidebar-item-quantity button {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.cart-sidebar-item-quantity button:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+}
+
+.cart-sidebar-item-quantity button .material-icons {
+    font-size: 16px;
+}
+
+.cart-sidebar-item-quantity span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    min-width: 24px;
+    text-align: center;
+}
+
+.cart-sidebar-item-remove {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: rgba(43, 44, 40, 0.4);
+    transition: all 0.3s ease;
+    padding: 4px;
+}
+
+.cart-sidebar-item-remove:hover {
+    color: #D32F2F;
+}
+
+.cart-sidebar-item-remove .material-icons {
+    font-size: 20px;
+}
+
+/* Footer */
+.cart-sidebar-footer {
+    flex-shrink: 0;
+    background: white;
+    border-top: 1px solid rgba(10, 186, 181, 0.1);
+    padding: 20px 24px;
+}
+
+.cart-sidebar-totals {
+    margin-bottom: 16px;
+}
+
+.cart-sidebar-subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.cart-sidebar-subtotal span:first-child {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+.cart-sidebar-subtotal span:last-child {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+}
+
+.cart-sidebar-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Futura', sans-serif;
+    font-size: 12px;
+    color: rgba(43, 44, 40, 0.6);
+}
+
+.cart-sidebar-note .material-icons {
+    font-size: 14px;
+    color: rgba(10, 186, 181, 0.6);
+}
+
+.cart-sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cart-sidebar-btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.cart-sidebar-btn .material-icons {
+    font-size: 18px;
+}
+
+.cart-sidebar-btn-checkout {
+    background: var(--ivy-primary, #0ABAB5);
+    color: white;
+}
+
+.cart-sidebar-btn-checkout:hover {
+    background: #088C88;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 186, 181, 0.3);
+}
+
+.cart-sidebar-btn-view {
+    background: white;
+    color: var(--ivy-primary, #0ABAB5);
+    border: 1.5px solid var(--ivy-primary, #0ABAB5);
+}
+
+.cart-sidebar-btn-view:hover {
+    background: rgba(10, 186, 181, 0.1);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 480px) {
+    .cart-sidebar {
+        max-width: 100%;
+    }
+    
+    .cart-sidebar-item-image {
+        width: 64px;
+        height: 64px;
+    }
+    
+    .cart-sidebar-item-name {
+        font-size: 14px;
+    }
+}
+
+/* ============================================
+   DARK THEME
+   ============================================ */
+
+[data-theme="dark"] .cart-sidebar {
+    background: #1A1A1A;
+}
+
+[data-theme="dark"] .cart-sidebar-header {
+    background: rgba(232, 230, 227, 0.05);
+    border-bottom-color: rgba(16, 200, 194, 0.15);
+}
+
+[data-theme="dark"] .cart-sidebar-title {
+    color: var(--ivy-bone, #E8E6E3);
+}
+
+[data-theme="dark"] .cart-sidebar-items {
+    background: #1A1A1A;
+}
+
+[data-theme="dark"] .cart-sidebar-item {
+    background: rgba(232, 230, 227, 0.05);
+}
+
+[data-theme="dark"] .cart-sidebar-item-name {
+    color: var(--ivy-bone, #E8E6E3);
+}
+
+[data-theme="dark"] .cart-sidebar-footer {
+    background: rgba(232, 230, 227, 0.05);
+    border-top-color: rgba(16, 200, 194, 0.15);
+}
+
+[data-theme="dark"] .cart-sidebar-subtotal span:first-child {
+    color: var(--ivy-bone, #E8E6E3);
+}
+
+[data-theme="dark"] .cart-sidebar-btn-view {
+    background: rgba(16, 200, 194, 0.15);
+    border-color: var(--ivy-primary, #10C8C2);
+    color: var(--ivy-primary, #10C8C2);
+}
+
+[data-theme="dark"] .cart-sidebar-btn-view:hover {
+    background: rgba(16, 200, 194, 0.25);
+}
+
+[data-theme="dark"] .cart-sidebar-btn-checkout {
+    background: var(--ivy-primary, #10C8C2);
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .cart-sidebar-btn-checkout:hover {
+    background: #14E8E0;
+}
+</style>
+
+<script>
+/**
+ * Cart Sidebar Functions
+ */
+
+// Open cart sidebar
+window.openCartSidebar = function() {
+    const sidebar = document.getElementById('cart-sidebar');
+    const overlay = document.getElementById('cart-sidebar-overlay');
+    
+    if (sidebar && overlay) {
+        sidebar.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Render cart items (always refresh when opening)
+        renderCartSidebarItems();
+    }
+};
+
+// Close cart sidebar
+window.closeCartSidebar = function() {
+    const sidebar = document.getElementById('cart-sidebar');
+    const overlay = document.getElementById('cart-sidebar-overlay');
+    
+    if (sidebar && overlay) {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+};
+
+/**
+ * Migrate old cart data (multilingual names) to new format (string names)
+ * Call this once when cart sidebar loads to ensure backward compatibility
+ */
+window.migrateCartData = function() {
+    try {
+        const stored = localStorage.getItem('ivySpaCart');
+        if (!stored) return;
+        
+        const cart = JSON.parse(stored);
+        const currentLang = (localStorage.getItem('ivy_language') || 'vi');
+        let migrated = false;
+        
+        const migratedCart = cart.map(item => {
+            let needsMigration = false;
+            const migratedItem = { ...item };
+            
+            // CRITICAL: Fix undefined/null names
+            if (!item.name || item.name === undefined || item.name === null) {
+                console.warn('[Cart Migration] ⚠️ Found undefined name for item:', item.id);
+                migratedItem.name = `Product ${item.id}`;
+                needsMigration = true;
+                migrated = true;
+            }
+            // Check if name is still an object (old format)
+            else if (typeof item.name === 'object') {
+                migratedItem.name = item.name[currentLang] || item.name.vi || item.name.en || `Product ${item.id}`;
+                needsMigration = true;
+                migrated = true;
+            }
+            
+            // Add brand if missing
+            if (!item.brand) {
+                migratedItem.brand = 'IVY Beauty';
+                needsMigration = true;
+                migrated = true;
+            }
+            
+            // Fix missing/invalid images
+            if (!item.image || item.image.includes('data:image')) {
+                migratedItem.image = 'assets/images/placeholder-product.jpg';
+                needsMigration = true;
+                migrated = true;
+            }
+            
+            if (needsMigration) {
+                console.log('[Cart Migration] Migrated item:', item.id, {
+                    oldName: item.name,
+                    newName: migratedItem.name,
+                    brand: migratedItem.brand
+                });
+            }
+            
+            return migratedItem;
+        });
+        
+        // Save migrated data
+        if (migrated) {
+            localStorage.setItem('ivySpaCart', JSON.stringify(migratedCart));
+            console.log('[Cart Migration] ✅ Migrated', migratedCart.length, 'cart items to new format');
+        } else {
+            console.log('[Cart Migration] ✅ Cart data already in correct format');
+        }
+    } catch (error) {
+        console.error('[Cart Migration] ❌ Migration failed:', error);
+    }
+};
+
+// Render cart items in sidebar
+window.renderCartSidebarItems = function() {
+    const container = document.getElementById('cart-sidebar-items');
+    const countElement = document.getElementById('cart-sidebar-item-count');
+    const subtotalElement = document.getElementById('cart-sidebar-subtotal');
+    
+    if (!container) return;
+    
+    // Migrate old cart data on first render
+    if (window.migrateCartData && typeof window.migrateCartData === 'function') {
+        window.migrateCartData();
+    }
+    
+    // Get cart from localStorage
+    const stored = localStorage.getItem('ivySpaCart');
+    const cartItems = stored ? JSON.parse(stored) : [];
+    
+    // Update count
+    const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    if (countElement) {
+        countElement.textContent = totalItems;
+    }
+    
+    // Empty state
+    if (cartItems.length === 0) {
+        container.innerHTML = `
+            <div class="cart-sidebar-empty">
+                <i class="material-icons">shopping_cart</i>
+                <h4 data-i18n="cart.empty_title">Giỏ hàng trống</h4>
+                <p data-i18n="cart.empty_message">Chưa có sản phẩm nào trong giỏ hàng</p>
+                <button onclick="closeCartSidebar(); window.location.href='products.html'">
+                    <i class="material-icons">shopping_bag</i>
+                    <span data-i18n="cart.shop_now">Mua sắm ngay</span>
+                </button>
+            </div>
+        `;
+        if (subtotalElement) {
+            subtotalElement.textContent = '$0.00';
+        }
+        return;
+    }
+    
+    // Calculate subtotal
+    const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    if (subtotalElement) {
+        subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+    }
+    
+    // Get current language for multilingual support
+    const currentLang = localStorage.getItem('ivy_language') || 'vi';
+    
+    // Render items
+    container.innerHTML = cartItems.map(item => {
+        // Handle multilingual name (backward compatibility with old cart data)
+        // CRITICAL: Defensive null check - item.name might be undefined/null in old data
+        let displayName = 'Product'; // Default fallback
+        
+        if (item.name) {
+            if (typeof item.name === 'object') {
+                // Multilingual object format
+                displayName = item.name[currentLang] || item.name.vi || item.name.en || 'Product';
+            } else if (typeof item.name === 'string') {
+                // String format
+                displayName = item.name;
+            }
+        } else {
+            // Name is undefined/null - log warning
+            console.warn('[Cart Sidebar] ⚠️ Product name is undefined for item:', item.id);
+        }
+        
+        return `
+        <div class="cart-sidebar-item">
+            <div class="cart-sidebar-item-image">
+                <img src="${item.image || 'assets/images/placeholder-product.jpg'}" alt="${displayName}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%230ABAB5%22 width=%22100%22 height=%22100%22/%3E%3C/svg%3E'">
+            </div>
+            <div class="cart-sidebar-item-details">
+                <div class="cart-sidebar-item-brand">${item.brand || 'IVY Beauty'}</div>
+                <h4 class="cart-sidebar-item-name">${displayName}</h4>
+                <div class="cart-sidebar-item-price ${item.originalPrice ? 'has-original' : ''}">
+                    <span>$${(item.price || 0).toFixed(2)}</span>
+                    ${item.originalPrice ? `<span class="cart-sidebar-item-price-original">$${item.originalPrice.toFixed(2)}</span>` : ''}
+                </div>
+                <div class="cart-sidebar-item-controls">
+                    <div class="cart-sidebar-item-quantity">
+                        <button onclick="updateCartItemQuantity('${item.id}', ${item.quantity - 1})" ${item.quantity <= 1 ? 'disabled' : ''}>
+                            <i class="material-icons">remove</i>
+                        </button>
+                        <span>${item.quantity}</span>
+                        <button onclick="updateCartItemQuantity('${item.id}', ${item.quantity + 1})">
+                            <i class="material-icons">add</i>
+                        </button>
+                    </div>
+                    <button class="cart-sidebar-item-remove" onclick="removeCartItemSidebar('${item.id}')" title="Xóa sản phẩm">
+                        <i class="material-icons">delete</i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        `;
+    }).join('');
+};
+
+// Update cart item quantity
+window.updateCartItemQuantity = function(productId, newQuantity) {
+    if (newQuantity < 1) return;
+    
+    const stored = localStorage.getItem('ivySpaCart');
+    let cartItems = stored ? JSON.parse(stored) : [];
+    
+    const item = cartItems.find(item => item.id === productId);
+    if (item) {
+        item.quantity = newQuantity;
+        localStorage.setItem('ivySpaCart', JSON.stringify(cartItems));
+        
+        // Re-render
+        renderCartSidebarItems();
+        
+        // Update header count
+        if (typeof window.updateCartCount === 'function') {
+            window.updateCartCount();
+        }
+    }
+};
+
+// Remove item from cart
+window.removeCartItemSidebar = function(productId) {
+    const stored = localStorage.getItem('ivySpaCart');
+    let cartItems = stored ? JSON.parse(stored) : [];
+    
+    cartItems = cartItems.filter(item => item.id !== productId);
+    localStorage.setItem('ivySpaCart', JSON.stringify(cartItems));
+    
+    // Re-render
+    renderCartSidebarItems();
+    
+    // Update header count
+    if (typeof window.updateCartCount === 'function') {
+        window.updateCartCount();
+    }
+};
+
+// View full cart page
+window.viewFullCart = function() {
+    window.location.href = 'cart.html';
+};
+
+// Proceed to checkout
+if (typeof window.proceedToCheckout === 'undefined') {
+    window.proceedToCheckout = function() {
+        const stored = localStorage.getItem('ivySpaCart');
+        const cartItems = stored ? JSON.parse(stored) : [];
+        
+        if (cartItems.length === 0) {
+            alert('Giỏ hàng trống. Vui lòng thêm sản phẩm trước khi thanh toán.');
+            return;
+        }
+        
+        // Save to sessionStorage
+        sessionStorage.setItem('checkoutCart', JSON.stringify(cartItems));
+        
+        // Redirect to payment
+        window.location.href = 'payment.html';
+    };
+}
+
+// Close sidebar on Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeCartSidebar();
+    }
+});
+
+// CRITICAL: Listen for cart updates from other pages
+window.addEventListener('cartUpdated', function(e) {
+    console.log('[Cart Sidebar] ✅ Cart updated event received', e.detail);
+    
+    // Re-render cart items (to update display if sidebar already open)
+    renderCartSidebarItems();
+    
+    // Update header cart count
+    if (typeof window.updateCartCount === 'function') {
+        window.updateCartCount();
+    }
+    
+    // Note: Don't open sidebar here - let calling code decide
+    // (products-category.js already calls openCartSidebar)
+});
+
+// CRITICAL: Re-render cart when language changes
+window.addEventListener('languageChanged', function(e) {
+    console.log('[Cart Sidebar] Language changed to:', e.detail?.language);
+    
+    // Get new language and migrate cart data
+    const newLang = localStorage.getItem('ivy_language') || 'vi';
+    
+    // Migrate cart names to new language
+    const stored = localStorage.getItem('ivySpaCart');
+    if (stored) {
+        try {
+            const cart = JSON.parse(stored);
+            const migratedCart = cart.map(item => {
+                // If name is object (old format), convert to new language string
+                if (item.name && typeof item.name === 'object') {
+                    return {
+                        ...item,
+                        name: item.name[newLang] || item.name.vi || item.name.en || 'Product'
+                    };
+                }
+                return item;
+            });
+            
+            // Save migrated cart
+            localStorage.setItem('ivySpaCart', JSON.stringify(migratedCart));
+        } catch (error) {
+            console.error('[Cart Sidebar] Language migration error:', error);
+        }
+    }
+    
+    // Re-render sidebar if open
+    const sidebar = document.getElementById('cart-sidebar');
+    if (sidebar && sidebar.classList.contains('active')) {
+        renderCartSidebarItems();
+    }
+});
+
+// CRITICAL: Run migration on component load to fix corrupted cart data
+if (typeof window.migrateCartData === 'function') {
+    console.log('[Cart Sidebar] Running auto-migration on component load...');
+    window.migrateCartData();
+}
+
+console.log('✅ Cart Sidebar component loaded');
+</script>

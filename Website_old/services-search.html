@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tìm kiếm và khám phá các dịch vụ làm đẹp y khoa chuyên sâu tại IVY Beauty & Spa - Công nghệ Hàn Quốc, chuyên gia hàng đầu.">
+    <title>Tìm Kiếm Dịch Vụ | IVY Beauty & Spa</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+        <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13">
+    <!-- FUTURA Font -->
+    <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+    
+    <!-- IVY Theme System -->
+    <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+    <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+    <link rel="stylesheet" href="assets/css/layout-fix.css">
+
+    <!-- Tailwind CSS CDN with IVY Custom Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'spa-primary': '#0ABAB5',
+                        'spa-gold': '#BF9850',
+                        'spa-highlight': '#E8F8F8',
+                        'spa-accent': '#088C88',
+                        'spa-ink': '#2B2C28',
+                        'spa-body': '#FFFAFB'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'futura': ['Futura', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Prevent icon selection/highlighting */
+        .material-icons {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Skip-to-content and loading-screen styles now in components */
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #FFFAFB;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(43, 44, 40, 0.1);
+        }
+        
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .breadcrumb-link {
+            color: #0ABAB5;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb-link:hover {
+            color: #088C88;
+        }
+        
+        .breadcrumb-link .material-icons {
+            font-size: 1.25rem;
+        }
+        
+        .breadcrumb-separator {
+            color: rgba(43, 44, 40, 0.4);
+            font-size: 1rem;
+        }
+        
+        .breadcrumb-current {
+            color: #2B2C28;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        /* Container fix for centered layout */
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        
+        @media (min-width: 1536px) {
+            .container {
+                max-width: 1400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content (component) -->
+    <div id="skipToContent"></div>
+
+    <!-- Loading Screen (component) -->
+    <div id="loadingScreen"></div>
+
+    <!-- Global Header -->
+    <div id="globalHeader"></div>
+
+    <!-- Global Search Panel -->
+    <div id="globalSearchPanel"></div>
+
+    <!-- Breadcrumb -->
+    <div id="breadcrumb"></div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Search & Filter Component -->
+        <div id="serviceSearchFilter"></div>
+    </main>
+    
+    <!-- Prefooter CTA -->
+    <div id="prefooterCta"></div>
+    
+    <!-- Footer -->
+    <div id="footer"></div>
+    
+    <!-- Quick Contact Dock -->
+    <div id="quickContactDock"></div>
+    
+    <!-- Booking Modal -->
+    <div id="bookingModal"></div>
+    
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="modal quick-view-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"></div>
+    
+    <!-- Go to Top -->
+    <div id="goToTop"></div>
+
+    <!-- Component Loader -->
+    <script>
+        async function loadComponent(component) {
+            const element = document.getElementById(component.id);
+            if (!element) return;
+            
+            try {
+                const response = await fetch(component.path);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const html = await response.text();
+                element.innerHTML = html;
+            } catch (error) {
+                console.error(`Error loading ${component.path}:`, error);
+            }
+        }
+
+        // Initialize breadcrumb after component loaded
+        async function initBreadcrumb() {
+            try {
+                const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+                const breadcrumb = new BreadcrumbRenderer({
+                    containerId: 'breadcrumb',
+                    items: [
+                        { label: 'nav.home', href: 'home.html', icon: 'home' },
+                        { label: 'nav.services', href: 'services.html' },
+                        { label: { vi: 'Tìm Kiếm', en: 'Search' } }
+                    ]
+                });
+                breadcrumb.render();
+                
+                // Re-render when i18n ready or language changes
+                window.addEventListener('i18nReady', () => breadcrumb.render());
+                window.addEventListener('languagechange', () => breadcrumb.render());
+            } catch (error) {
+                console.error('Error initializing breadcrumb:', error);
+            }
+        }
+
+        const components = [
+            // Accessibility & Loading (must load first)
+            { id: 'skipToContent', path: 'components/skip-to-content.html' },
+            { id: 'loadingScreen', path: 'components/loading-screen.html' },
+            
+            { id: 'globalHeader', path: 'components/global-header-center.html' },
+            { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+            { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+            { id: 'serviceSearchFilter', path: 'components/services/service-search-filter.html' },
+            { id: 'prefooterCta', path: 'components/prefooter-cta.html' },
+            { id: 'footer', path: 'components/footer.html' },
+            { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+            { id: 'bookingModal', path: 'components/booking-modal.html' },
+            { id: 'quickViewModal', path: 'components/service-quick-view-modal.html' },
+            { id: 'goToTop', path: 'components/go-to-top.html' }
+        ];
+
+        // Load all components
+        Promise.all(
+            components.map(component =>
+                fetch(component.path)
+                    .then(response => {
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                        return response.text();
+                    })
+                    .then(html => {
+                        const container = document.getElementById(component.id);
+                        if (container) {
+                            container.innerHTML = html;
+                            
+                            // Execute scripts in the loaded HTML
+                            const scripts = container.querySelectorAll('script');
+                            scripts.forEach(script => {
+                                const newScript = document.createElement('script');
+                                if (script.src) {
+                                    newScript.src = script.src;
+                                } else {
+                                    newScript.textContent = script.textContent;
+                                }
+                                document.body.appendChild(newScript);
+                            });
+                        }
+                    })
+                    .catch(error => console.error(`Error loading ${component.path}:`, error))
+            )
+        ).then(() => {
+            console.log('[Services Search] All components loaded');
+            
+            // Initialize breadcrumb
+            initBreadcrumb();
+            
+            // Re-initialize components
+            if (typeof window.reinitGlobalHeader === 'function') {
+                console.log('[Services Search] Calling reinitGlobalHeader...');
+                window.reinitGlobalHeader();
+            }
+            
+            if (typeof initBookingModal === 'function') {
+                initBookingModal();
+            }
+            
+            if (typeof initServiceFilter === 'function') {
+                initServiceFilter();
+            }
+            
+            // Hide loading screen
+            const loadingScreen = document.querySelector('.loading-screen');
+            if (loadingScreen) {
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => loadingScreen.remove(), 300);
+            }
+        });
+    </script>
+
+    <!-- Load External Scripts (Blocking - Same as pricing.html) -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/global-header.js"></script>
+    <script src="assets/js/global-search.js"></script>
+    <script src="assets/js/booking-modal.js"></script>
+    <script src="assets/js/quick-contact-dock.js"></script>
+    <script src="assets/js/quick-view-modal.js"></script>
+    <script src="assets/js/service-filter.js"></script>
+
+    <!-- Theme Toggle Initialization -->
+    <script>
+        const currentTheme = localStorage.getItem('ivy-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+    </script>
+</body>
+</html>

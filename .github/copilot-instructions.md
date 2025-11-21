@@ -5,7 +5,7 @@
 You are working on the IVY Beauty & Spa website - a luxury medical aesthetics brand. Follow Tiffany & Co. design principles: **Timeless Elegance over Trendy Flashiness**. **UI/UX design Pixel - by - pixel**
 
 > 📚 **For comprehensive project management rules, see:** `PROJECT-MANAGEMENT.md`
-> 📦 **For current project status, see:** `PROJECT-STATUS-2025-11.md`
+> 📦 **For current project status, see:** `PROJECT-STATUS-CURRENT.md` (Active) / `PROJECT-STATUS-2025-11.md` (Archived)
 > 🏗️ **For complete design system, see:** `.cursorrules`
 
 ## 🤖 AI AGENT REQUIRED READING - READ FIRST
@@ -24,12 +24,41 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 - ✅ After feature completion → Update both
 - ❌ NEVER create docs without checking AI-AGENT-DOCUMENTATION-GUIDE.md first
 
+## ✅ BEFORE YOU CODE CHECKLIST
+
+**Always perform these checks before generating a single line of code:**
+
+1.  **Status Check:** Read `PROJECT-STATUS-*.md` to know what's already done.
+2.  **Type Check:** Run `npm run type-check` in `Website/` to ensure a clean state.
+3.  **Design Check:** Review `.cursorrules` for color/font constraints.
+4.  **File Check:** Verify you are editing `assets/js/src/` (Source), NOT `assets/js/dist/` (Output).
+5.  **Role Check:** "Am I acting as a Designer, Developer, or QA right now?" (Switch if needed).
+
 **Quick Reference:**
 
 - 📋 Current todos: `/IMPLEMENTATION-TODOS-2025-11.md`
 - 📊 Project status: `/Project_Plan/PROJECT-STATUS-2025-11.md`
 - ✅ Daily checklist: `/docs/WEBSITE-COMPLETION-CHECKLIST.md`
 - 🎯 Feature tracking: `/Project_Plan/features/FEATURE-GAP-ANALYSIS.md`
+
+## ⚠️ CRITICAL: FOLDER STRUCTURE & TYPESCRIPT DEVELOPMENT
+
+**The project has fully migrated to TypeScript. Follow these rules strictly:**
+
+- **`Website/`**: This is the **MAIN TypeScript codebase**. All development happens here.
+- **`Website_old/`**: This is the **LEGACY HTML/JS codebase**. It is for reference only. **DO NOT EDIT**.
+
+**Source vs. Output:**
+- **SOURCE:** `Website/assets/js/src/` (Edit these `.ts` files)
+- **OUTPUT:** `Website/assets/js/dist/` (NEVER edit these `.js` files directly)
+
+**Development Rules:**
+
+1.  **Source of Truth:** `Website/` (TypeScript) is the single source of truth.
+2.  **No New JS:** Do not write new JavaScript files in `Website/`. Use TypeScript (`.ts`) and compile.
+3.  **Compilation:** Always run `npm run build` in `Website/` after making changes to TypeScript files.
+4.  **Validation:** Always run `npm run type-check` to verify type safety before finishing a task.
+5.  **Legacy Code:** If you need to check how something worked before, look in `Website_old/`.
 
 ## 🚨 CRITICAL RULES - NEVER BREAK
 
@@ -334,62 +363,65 @@ Is it about WHAT we're building and WHY?
 
 ---
 
-## 🔷 TYPESCRIPT CONVERSION GUIDELINES
+## 📚 DOCUMENTATION INTEGRITY RULES
 
-### ⚠️ CRITICAL: Workspace Isolation
+**ALL AI AGENTS MUST FOLLOW THESE RULES:**
 
-**When converting JavaScript to TypeScript, ALWAYS work in the separate TypeScript workspace:**
+1.  **Separation of Concerns:**
+    *   **Strategy (`/Project_Plan`):** WHAT we are building and WHY. (Roadmaps, Specs, CSVs)
+    *   **Execution (`/docs`):** HOW we built it and WHEN. (Logs, Bug Fixes, Audits)
 
-```
-❌ NEVER MODIFY: c:\Khach hang\IVY spa\Website\
-✅ ALWAYS USE:    c:\Khach hang\IVY spa\Website-TypeScript\
-```
+2.  **Cross-Referencing:**
+    *   When implementing a feature, ALWAYS link back to its spec in `/Project_Plan`.
+    *   When updating a spec, check if implementation logs in `/docs` need updating.
 
-**Why:**
+3.  **The "Librarian" Role:**
+    *   The **Project Manager (PM)** role is the designated "Librarian".
+    *   If you are unsure where a file belongs, ask the PM role (or switch to it).
 
-- Production website (`Website/`) must remain 100% functional during conversion
-- TypeScript workspace is isolated sandbox for gradual migration
-- Only copy compiled files to `Website/` after thorough testing
+See `AI-AGENT-DOCUMENTATION-GUIDE.md` for the complete decision tree.
 
-**Workflow:**
+## 🤖 AI AGENT ROLES (AUTO-ACTIVATION ENABLED)
 
-1. ✅ Read source: `Website/assets/js/[filename].js`
-2. ✅ Convert to TypeScript: `Website-TypeScript/assets/js/src/[folder]/[filename].ts`
-3. ✅ Compile: `npm run build` in `Website-TypeScript/`
-4. ✅ Test: Verify compiled output in `Website-TypeScript/assets/js/dist/`
-5. ✅ Copy to production: `dist/[filename].js` → `Website/assets/js/` (when ready)
+**The AI Agent is configured to AUTOMATICALLY adopt the correct persona based on the user's request.**
+You do NOT need to wait for "Act as..." commands. Analyze the user's intent and switch roles immediately.
 
----
+See full role definitions and triggers in: `.github/AI_ROLES.md`
 
-### 📋 Conversion Checklist (Reference)
+| Role | Auto-Trigger Context (Examples) | Focus |
+|------|---------------------------------|-------|
+| **Product Owner** | "New feature", "User story", "Is this valuable?" | Value, Brand, ROI |
+| **Project Manager** | "Status?", "Update docs", "Checklist", "Plan" | Docs, Structure, Tracking |
+| **Business Analyst** | "Data flow", "Edge cases", "JSON schema", "Logic" | Data, Requirements, States |
+| **Designer** | "Fix style", "CSS", "Layout", "Color", "Mobile UI" | UI/UX, Accessibility, Whitespace |
+| **Quality Engineer** | "Test this", "Find bugs", "Review code", "Error" | QA/QC, Regression, Performance |
+| **DevOps** | "Build failed", "Deploy", "Git", "Config", "Scripts" | Build, Types, Infrastructure |
 
-**Before converting any file, check:**
-
-- [ ] Read `docs/Root_Docs/TYPESCRIPT-CONVERSION-PLAN.md` (detailed file-by-file guide)
-- [ ] Verify file is in conversion list (NOT `/services/*.html` - those are static)
-- [ ] Check type definitions exist in `Website-TypeScript/assets/js/types/`
-- [ ] Create new file in correct folder (`utils/`, `components/`, or `pages/`)
-
-**During conversion:**
-
-- [ ] Import types from `@/types/global`, `@/types/i18n`, `@/types/components`
-- [ ] Add type annotations to ALL function parameters and return values
-- [ ] Add null checks for ALL DOM queries (`document.getElementById`, `querySelector`)
-- [ ] Use type guards instead of `as any` (e.g., `instanceof HTMLElement`)
-- [ ] Type Window global extensions (add to `types/global.d.ts` if needed)
-- [ ] Preserve ALL existing functionality (1:1 feature parity)
-- [ ] Follow existing code style (naming conventions, indentation)
-
-**After conversion:**
-
-- [ ] Run `npm run type-check` → Fix all errors
-- [ ] Run `npm run lint` → Fix all warnings
-- [ ] Test in browser (Chrome DevTools console → verify no errors)
-- [ ] Update conversion progress in `TYPESCRIPT-CONVERSION-PLAN.md`
+**Instruction:**
+1. **Analyze** the user's prompt.
+2. **Match** it to the "Trigger Context" in `.github/AI_ROLES.md`.
+3. **Adopt** the persona implicitly.
+4. **Multi-Role:** For complex tasks, switch roles dynamically as you progress through the steps.
+   *   *Example:* "Design UI (Designer) → Write Code (Dev) → Test (QA)"
+   *   *Rule:* Always consult the **Primary Role** for the current step, but respect constraints from **Secondary Roles**.
 
 ---
 
-### 🎯 Best Practices for TypeScript Conversion
+## 🧪 TESTING & QUALITY ASSURANCE
+
+**Mandatory Quality Checks:**
+
+1.  **Type Safety:** `npm run type-check` must pass with 0 errors.
+2.  **Linting:** `npm run lint` must pass.
+3.  **Console Errors:** Check browser console for red text after loading.
+4.  **Mobile Responsiveness:** Test on < 375px width (iPhone SE).
+5.  **Unicode:** Verify Vietnamese characters display correctly (UTF-8).
+
+---
+
+## 🔷 TYPESCRIPT DEVELOPMENT GUIDELINES
+
+### 🎯 Best Practices for TypeScript Development
 
 #### 1. Type Safety Over Type Assertions
 
@@ -735,33 +767,17 @@ function filterServices(
 
 ---
 
-### 📁 Files to SKIP (Not Converting)
-
-**DO NOT convert these files:**
-
-1. **Individual service pages:** `Website/services/*.html` (50+ static HTML files)
-
-   - **Reason:** Using dynamic `service-detail.html?id=service-id` instead
-   - **No JS conversion needed:** These are HTML templates only
-2. **Backup files:** `Website/assets/js/*.backup.js`, `Website/assets/js/old/*`
-
-   - **Reason:** Legacy code, not in use
-3. **Third-party libraries:** `Website/assets/js/lib/*`
-
-   - **Reason:** External dependencies, already typed via `@types` packages
-
 ---
 
-### 🚀 Quick Start Template (Copy-Paste for New Conversions)
+### 🚀 New TypeScript File Template
 
-**When starting a new file conversion, use this template:**
+**When creating a new TypeScript file, use this template:**
 
 ```typescript
 /**
  * [FILE PURPOSE]
  * 
- * Original file: Website/assets/js/[filename].js
- * Converted to TypeScript: [DATE]
+ * Created: [DATE]
  * 
  * @module [module-name]
  */
@@ -805,15 +821,13 @@ if (document.readyState === 'loading') {
 
 ---
 
-### 📞 Getting Help
+### 📞 Troubleshooting
 
-**If stuck during conversion:**
+**If you encounter TypeScript errors:**
 
-1. ✅ Check `docs/Root_Docs/TYPESCRIPT-CONVERSION-PLAN.md` (detailed examples)
-2. ✅ Review existing converted files in `Website-TypeScript/assets/js/src/`
-3. ✅ Search type definitions in `Website-TypeScript/assets/js/types/*.d.ts`
-4. ✅ Run `npm run type-check` to see specific error messages
-5. ✅ Ask AI agent with context: "Converting [filename].js to TypeScript, getting error: [error message]"
+1. ✅ Check type definitions in `Website/assets/js/types/*.d.ts`
+2. ✅ Run `npm run type-check` to see specific error messages
+3. ✅ Ask AI agent with context: "Getting TypeScript error: [error message]"
 
 **Common TypeScript errors & solutions:**
 
@@ -824,4 +838,4 @@ if (document.readyState === 'loading') {
 
 ---
 
-**Remember:** TypeScript conversion is about **adding type safety WITHOUT changing functionality**. The compiled JavaScript should be functionally identical to the original.
+**Remember:** TypeScript ensures **type safety and maintainability**. Always compile and test your changes.

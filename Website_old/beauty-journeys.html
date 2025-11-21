@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hành Trình Làm Đẹp - Khám phá những câu chuyện thay đổi đầy cảm hứng từ khách hàng IVY Beauty Spa">
+  <meta name="keywords" content="hành trình làm đẹp, beauty transformation, IVY Spa stories, trải nghiệm khách hàng">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hành Trình Làm Đẹp - IVY Beauty Spa">
+  <meta property="og:description" content="Khám phá những câu chuyện thay đổi đầy cảm hứng từ 2,450+ khách hàng đã trải nghiệm tại IVY Beauty Spa">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og-image-journeys.jpg">
+  
+  <title>Hành Trình Làm Đẹp - IVY Beauty Spa</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- Material Icons -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13-fix">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+  <link rel="stylesheet" href="assets/css/layout-fix.css">
+
+  <!-- Tailwind CSS CDN with IVY Custom Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo-icon.png">
+  
+  <style>
+    /* Prevent icon selection/highlighting */
+    .material-icons {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Beauty Journeys Hero */
+    .journeys-hero {
+      position: relative;
+      padding: 120px 0 80px;
+      background: linear-gradient(135deg, #E8F8F8 0%, #FFFAFB 100%);
+      overflow: hidden;
+    }
+    
+    /* Dark Mode */
+    [data-theme="dark"] body {
+      background: var(--ivy-body, #1a1d1d) !important;
+    }
+    
+    [data-theme="dark"] section {
+      background: transparent !important;
+    }
+    
+    [data-theme="dark"] .journeys-hero {
+      background: transparent !important;
+    }
+
+    [data-theme="dark"] .journeys-hero h1 {
+      color: var(--text-primary-dark, #e8e6e3) !important;
+    }
+
+    [data-theme="dark"] .journeys-hero h1 .highlight {
+      color: var(--primary-color) !important;
+    }
+
+    [data-theme="dark"] .journeys-hero .subtitle {
+      color: rgba(232, 230, 227, 0.7) !important;
+    }
+
+    [data-theme="dark"] .stat-number {
+      color: var(--primary-color) !important;
+    }
+
+    [data-theme="dark"] .stat-label {
+      color: rgba(232, 230, 227, 0.6) !important;
+    }
+
+    .journeys-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(10, 186, 181, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(191, 152, 80, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .journeys-hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    /* Beauty Journeys Carousel Container */
+    .journeys-carousel-wrapper {
+      max-width: 100%;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    .journeys-carousel-wrapper .journey-slide-component {
+      border-radius: 0; /* Full width, no border radius */
+      overflow: hidden;
+    }
+
+    /* Ensure carousel slides are full width */
+    .journeys-carousel-wrapper .slide-container {
+      height: 85vh !important;
+      max-height: 800px !important;
+      min-height: 600px !important;
+    }
+
+    .journeys-hero h1 {
+      font-family: 'Playfair', serif;
+      font-size: 52px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 32px;
+      line-height: 1.3;
+    }
+
+    .journeys-hero h1 .highlight {
+      color: var(--primary-color);
+      position: relative;
+    }
+
+    .journeys-hero .subtitle {
+      font-family: 'Futura', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(43, 44, 40, 0.7);
+      line-height: 2;
+      margin-bottom: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .journeys-stats {
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair', serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--primary-color);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-family: 'Futura', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(43, 44, 40, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* Filter Section */
+    .journeys-filters {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      border: 2px solid rgba(43, 44, 40, 0.06);
+      box-shadow: 0 4px 24px rgba(10, 186, 181, 0.04);
+      margin-bottom: 56px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(43, 44, 40, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-right: 8px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(43, 44, 40, 0.7);
+      background: transparent;
+      border: 1px solid rgba(43, 44, 40, 0.15);
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(10, 186, 181, 0.4);
+      color: var(--primary-color);
+      background: rgba(10, 186, 181, 0.03);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--primary-color);
+      color: #2B2C28;
+      border-color: var(--primary-color);
+    }
+
+    .filter-btn .material-symbols-outlined {
+      vertical-align: middle;
+      margin-right: 4px;
+      font-size: 16px;
+    }
+
+    /* Journey Card Transitions (for filter animation) */
+    .journey-card {
+      opacity: 1;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .journey-card[style*="display: none"] {
+      opacity: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .journeys-hero {
+        padding: 80px 0 60px;
+      }
+
+      .journeys-hero h1 {
+        font-size: 34px;
+        line-height: 1.3;
+      }
+
+      .journeys-hero .subtitle {
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .journeys-stats {
+        gap: 40px;
+      }
+
+      .stat-number {
+        font-size: 32px;
+      }
+
+      .journeys-filters {
+        padding: 28px 20px;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="page-beauty-journeys">
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Floating Buttons -->
+  <div id="floatingButtons"></div>
+
+  <!-- Breadcrumb (Dynamic) -->
+  <div id="breadcrumb"></div>
+
+  <!-- Beauty Journeys Hero -->
+  <section class="journeys-hero">
+    <div class="journeys-hero-content">
+      <h1>
+        Hành Trình <span class="highlight">Làm Đẹp</span><br>
+        Của Khách Hàng IVY
+      </h1>
+      <p class="subtitle">
+        Khám phá những câu chuyện thay đổi đầy cảm hứng. Mỗi hành trình là minh chứng 
+        cho sự tận tâm, chuyên nghiệp và hiệu quả vượt trội của IVY Beauty & Spa.
+      </p>
+
+      <!-- Stats -->
+      <div class="journeys-stats">
+        <div class="stat-item">
+          <span class="stat-number">2,450+</span>
+          <span class="stat-label">Hành Trình Thành Công</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4.9★</span>
+          <span class="stat-label">Đánh Giá Trung Bình</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">95%</span>
+          <span class="stat-label">Khách Hàng Hài Lòng</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Năm Kinh Nghiệm</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beauty Journeys Carousel - Full Width Visual Storytelling -->
+  <div id="beautyJourneysCarousel"></div>
+
+  <!-- Beauty Journeys Content -->
+  <section class="journeys-section" style="padding: 80px 0; background: var(--background-color);">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 24px;">
+      
+      <!-- Filters -->
+      <div class="journeys-filters">
+        <div class="filter-group">
+          <span class="filter-label">Lọc theo dịch vụ:</span>
+          <button class="filter-btn active" data-filter="all" title="Hiển thị tất cả hành trình">
+            <span class="material-symbols-outlined filled">grid_view</span>
+            Tất cả
+          </button>
+          <button class="filter-btn" data-filter="facial" title="Điều trị da mặt, trẻ hóa, chống lão hóa">
+            <span class="material-symbols-outlined filled">spa</span>
+            Chăm sóc da mặt
+          </button>
+          <button class="filter-btn" data-filter="body" title="Massage, body treatment, sau sinh">
+            <span class="material-symbols-outlined filled">self_improvement</span>
+            Massage & Body
+          </button>
+          <button class="filter-btn" data-filter="beauty" title="Phun xăm, nối mi, waxing">
+            <span class="material-symbols-outlined filled">brush</span>
+            Thẩm mỹ
+          </button>
+          <button class="filter-btn" data-filter="hair" title="Chăm sóc, điều trị tóc">
+            <span class="material-symbols-outlined filled">content_cut</span>
+            Chăm sóc tóc
+          </button>
+        </div>
+      </div>
+
+      <!-- Intro Text -->
+      <div class="journeys-intro" style="text-align: center; margin-bottom: 48px; max-width: 800px; margin-left: auto; margin-right: auto;">
+        <p style="font-family: 'Futura', sans-serif; font-size: 16px; font-weight: 400; color: var(--text-secondary); line-height: 1.8;">
+          Mỗi khách hàng đến với IVY đều có một câu chuyện riêng. Từ những lo lắng ban đầu đến niềm vui 
+          khi nhìn thấy sự thay đổi tích cực - chúng tôi đồng hành cùng bạn trong từng bước đi.
+        </p>
+      </div>
+
+      <!-- Beauty Journeys Grid Component -->
+      <div id="beautyJourneysGrid"></div>
+
+      <!-- Load More Section -->
+      <div class="load-more-section" style="text-align: center; margin-top: 64px;">
+        <button class="load-more-btn" style="padding: 16px 48px; font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 600; color: white; background: var(--primary-color); border: none; border-radius: 100px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(10, 186, 181, 0.25);">
+          <span class="material-symbols-outlined filled" style="vertical-align: middle; margin-right: 8px;">refresh</span>
+          <span>Xem thêm câu chuyện</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="journeys-cta" style="padding: 80px 0; background: linear-gradient(135deg, #0ABAB5 0%, #088C88 100%); color: white; text-align: center;">
+    <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 24px;">
+      <h2 style="font-family: 'Playfair', serif; font-size: 40px; font-weight: 700; margin-bottom: 24px;">
+        Bắt Đầu Hành Trình Làm Đẹp Của Bạn
+      </h2>
+      <p style="font-family: 'Futura', sans-serif; font-size: 18px; font-weight: 400; line-height: 1.8; margin-bottom: 40px; opacity: 0.95;">
+        Đừng chỉ đọc về sự thay đổi - hãy trải nghiệm nó! Đặt lịch tư vấn miễn phí ngay hôm nay 
+        và để IVY giúp bạn tỏa sáng với vẻ đẹp tự nhiên nhất.
+      </p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <button onclick="openBookingModal()" style="padding: 16px 40px; font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 600; background: white; color: var(--primary-color); border: none; border-radius: 100px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);">
+          <span class="material-symbols-outlined filled" style="vertical-align: middle; margin-right: 8px;">calendar_month</span>
+          Đặt Lịch Ngay
+        </button>
+        <a href="tel:0901234567" style="padding: 16px 40px; font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 600; background: transparent; color: white; border: 2px solid white; border-radius: 100px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-flex; align-items: center;">
+          <span class="material-symbols-outlined filled" style="vertical-align: middle; margin-right: 8px;">call</span>
+          Gọi Tư Vấn: 090 123 4567
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beauty Journey Quick View Modal (Lightweight) -->
+  <div id="quickViewModal"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Component Loader Script -->
+  <script>
+    // Auto-detect base URL (MUST be set before components load)
+    window.BASE_URL = window.BASE_URL || (window.location.pathname.includes('/Website/') ? '/Website' : '');
+    
+    // Component loading configuration
+    const components = [
+      // Global components
+      { id: 'header', path: 'components/global-header-center.html' },
+      { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+      { id: 'footer', path: 'components/footer.html' },
+      { id: 'floatingButtons', path: 'components/quick-contact-dock.html' },
+      { id: 'bookingModal', path: 'components/booking-modal.html' },
+      
+      // Beauty Journeys components
+      { id: 'beautyJourneysCarousel', path: 'components/reviews/beauty-journeys-carousel.html' },
+      { id: 'beautyJourneysGrid', path: 'components/reviews/beauty-journeys-grid.html' },
+      
+      // Modal components
+      { id: 'quickViewModal', path: 'components/reviews/beauty-journey-quickview-modal.html' }
+    ];
+
+    // Load all components
+    Promise.all(
+      components.map(component =>
+        fetch(component.path)
+          .then(response => response.text())
+          .then(html => {
+            const container = document.getElementById(component.id);
+            if (container) {
+              // Set HTML content
+              container.innerHTML = html;
+              
+              // Execute inline scripts manually (innerHTML doesn't auto-execute)
+              const scripts = container.querySelectorAll('script');
+              scripts.forEach(script => {
+                if (script.src) {
+                  // External script - create new script tag
+                  const newScript = document.createElement('script');
+                  newScript.src = script.src;
+                  document.body.appendChild(newScript);
+                } else if (script.textContent.trim()) {
+                  // Inline script - execute via eval in global context
+                  try {
+                    (0, eval)(script.textContent);
+                  } catch (e) {
+                    console.error(`Error executing script in ${component.id}:`, e);
+                  }
+                }
+              });
+              
+              if (component.id === 'beautyJourneysCarousel') {
+                console.log('✅ Carousel component loaded and initialized');
+              }
+            }
+          })
+          .catch(error => console.error(`Error loading ${component.path}:`, error))
+      )
+    ).then(() => {
+      console.log('[Beauty Journeys] All components loaded');
+      
+      // Initialize after all components loaded
+      initializeLoadMore();
+      
+      // Wait for journey cards to be rendered, then initialize filters
+      setTimeout(() => {
+        initializeFilters();
+      }, 1000);
+      
+      // Initialize breadcrumb
+      initBreadcrumb();
+      
+      // Re-initialize global header after components loaded
+      setTimeout(() => {
+        if (typeof window.reinitGlobalHeader === 'function') {
+          console.log('[Beauty Journeys] Calling reinitGlobalHeader...');
+          window.reinitGlobalHeader();
+          console.log('[Beauty Journeys] ✅ Global header reinitialized');
+        } else {
+          console.error('[Beauty Journeys] ❌ reinitGlobalHeader not found');
+        }
+        
+        if (typeof initBookingModal === 'function') {
+          initBookingModal();
+          console.log('[Beauty Journeys] ✅ Booking modal initialized');
+        }
+      }, 500); // Delay to ensure scripts are executed
+      
+      // Hide loading screen
+      const loadingScreen = document.getElementById('loading-screen');
+      if (loadingScreen) {
+        setTimeout(() => {
+          loadingScreen.style.opacity = '0';
+          setTimeout(() => {
+            loadingScreen.style.display = 'none';
+          }, 300);
+        }, 500);
+      }
+    });
+
+    // Initialize breadcrumb
+    async function initBreadcrumb() {
+      try {
+        const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+        const breadcrumb = new BreadcrumbRenderer({
+          containerId: 'breadcrumb',
+          items: [
+            { label: 'nav.home', href: 'home.html', icon: 'home' },
+            { label: { vi: 'Hành Trình Làm Đẹp', en: 'Beauty Journeys' } }
+          ]
+        });
+        breadcrumb.render();
+        
+        // Re-render when i18n ready or language changes
+        window.addEventListener('i18nReady', () => breadcrumb.render());
+        window.addEventListener('languagechange', () => breadcrumb.render());
+      } catch (error) {
+        console.error('Error initializing breadcrumb:', error);
+      }
+    }
+
+    // Initialize filter functionality
+    function initializeFilters() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      
+      // Get all journey cards on initialization
+      const allCards = document.querySelectorAll('.journey-card');
+      
+      // Debug: Log category distribution
+      if (allCards.length > 0) {
+        const categoryCount = {};
+        allCards.forEach(card => {
+          const cat = card.dataset.category || 'unknown';
+          categoryCount[cat] = (categoryCount[cat] || 0) + 1;
+        });
+        console.log('📊 Beauty Journeys Category Distribution:', categoryCount);
+        console.log('📦 Total journeys loaded:', allCards.length);
+      }
+      
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          
+          // Update active state
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          // Get journey cards (query each time to get dynamically loaded cards)
+          const journeyCards = document.querySelectorAll('.journey-card');
+          let visibleCount = 0;
+          
+          // Filter cards with smooth animation
+          journeyCards.forEach(card => {
+            if (filter === 'all') {
+              card.style.display = '';
+              setTimeout(() => card.style.opacity = '1', 10);
+              visibleCount++;
+            } else {
+              const cardCategory = card.dataset.category;
+              const cardCategoryId = card.dataset.categoryId;
+              
+              if (cardCategory === filter) {
+                card.style.display = '';
+                setTimeout(() => card.style.opacity = '1', 10);
+                visibleCount++;
+              } else {
+                card.style.opacity = '0';
+                setTimeout(() => card.style.display = 'none', 300);
+              }
+            }
+          });
+          
+          // Show count in console
+          setTimeout(() => {
+            console.log(`🔍 Filter: "${filter}" - Hiển thị ${visibleCount}/${journeyCards.length} hành trình`);
+          }, 350);
+        });
+      });
+      
+      console.log('✅ Filter system initialized with', filterBtns.length, 'filter buttons');
+    }
+
+    // Initialize load more functionality
+    function initializeLoadMore() {
+      const loadMoreBtn = document.querySelector('.load-more-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          // Show loading state
+          const btnText = loadMoreBtn.querySelector('span:last-child');
+          const originalText = btnText.textContent;
+          btnText.textContent = 'Đang tải...';
+          loadMoreBtn.disabled = true;
+          
+          // Simulate loading more journeys
+          setTimeout(() => {
+            btnText.textContent = originalText;
+            loadMoreBtn.disabled = false;
+            
+            // Show message
+            alert('Tất cả câu chuyện đã được hiển thị. Cảm ơn bạn đã quan tâm!');
+          }, 1000);
+        });
+      }
+    }
+  </script>
+
+  <!-- Load External Scripts -->
+  <script>
+    (async function loadExternalScripts() {
+      const scripts = [
+        'assets/js/i18n.js',
+        'assets/js/global-header.js',
+        'assets/js/global-search.js',
+        'assets/js/booking-modal.js',
+        'assets/js/quick-contact-dock.js'
+      ];
+      
+      console.log('[Beauty Journeys] Loading external scripts...');
+      
+      for (const src of scripts) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = src;
+          script.async = false;
+          script.onload = () => {
+            console.log(`[Beauty Journeys] ✅ Loaded: ${src}`);
+            resolve();
+          };
+          script.onerror = () => {
+            console.error(`[Beauty Journeys] ❌ Failed: ${src}`);
+            resolve(); // Continue even if failed
+          };
+          document.body.appendChild(script);
+        });
+      }
+      
+      console.log('[Beauty Journeys] ✅ All scripts loaded');
+    })();
+  </script>
+</body>
+</html>

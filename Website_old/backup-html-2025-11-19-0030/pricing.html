@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Giá Dịch Vụ - IVY Beauty Spa | Minh Bạch & Cạnh Tranh</title>
+  
+  <!-- Meta Tags -->
+  <meta name="description" content="Bảng giá đầy đủ các dịch vụ tại IVY Beauty Spa. Chăm sóc da, phun xăm, nối mi, massage với giá cả minh bạch, không phát sinh.">
+  <meta name="keywords" content="bảng giá IVY spa, giá dịch vụ spa, giá phun xăm, giá nối mi, giá chăm sóc da">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Bảng Giá Dịch Vụ - IVY Beauty Spa">
+  <meta property="og:description" content="Bảng giá minh bạch, cập nhật mới nhất cho tất cả dịch vụ tại IVY Beauty Spa.">
+  <meta property="og:image" content="assets/images/og-pricing.jpg">
+  <meta property="og:url" content="https://ivybeautyspa.vn/pricing.html">
+  <meta property="og:type" content="website">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+    <link rel="stylesheet" href="assets/css/layout-fix.css">
+  <link rel="stylesheet" href="assets/css/mobile-optimization.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    .page-loader {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+      background: var(--spa-body, #FFFAFB); z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 1; transition: opacity 0.3s ease;
+    }
+    .page-loader.hidden { opacity: 0; pointer-events: none; }
+    .loader-spinner {
+      width: 48px; height: 48px;
+      border: 3px solid rgba(10, 186, 181, 0.2);
+      border-top-color: #0ABAB5; border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); }}
+    
+    .material-icons {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-spa-body font-futura">
+  <!-- Loading Screen -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Global Search Panel -->
+  <div id="searchPanel"></div>
+
+  <!-- Breadcrumb -->
+  <div id="breadcrumb"></div>
+
+  <!-- Main Content -->
+  <main class="pt-20 pb-20">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 py-16 text-center">
+      <h1 class="text-5xl md:text-6xl font-playfair font-bold text-spa-ink mb-6">
+        Bảng Giá Dịch Vụ
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto font-futura">
+        Minh bạch · Cạnh tranh · Không phát sinh
+      </p>
+    </section>
+
+    <!-- Pricing Content -->
+    <div id="pricingContent"></div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Floating Buttons -->
+  <div id="floatingButtons"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="modal quick-view-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"></div>
+
+  <script>
+    // Auto-detect base URL (MUST be set before components load)
+    window.BASE_URL = window.BASE_URL || (window.location.pathname.includes('/Website/') ? '/Website' : '');
+    
+    // Theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    // Load components
+    const components = [
+      { id: 'header', path: 'components/global-header-center.html' },
+      { id: 'searchPanel', path: 'components/global-search-panel.html' },
+      { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+      { id: 'footer', path: 'components/footer.html' },
+      { id: 'floatingButtons', path: 'components/quick-contact-dock.html' },
+      { id: 'bookingModal', path: 'components/booking-modal.html' },
+                { id: 'goToTop', path: 'components/go-to-top.html' },
+      { id: 'quickViewModal', path: 'components/service-quick-view-modal.html' },
+      { id: 'pricingContent', path: 'components/pricing/pricing-list.html' }
+    ];
+
+    Promise.all(
+      components.map(c =>
+        fetch(c.path)
+          .then(r => r.text())
+          .then(html => {
+            const container = document.getElementById(c.id);
+            if (container) {
+              container.innerHTML = html;
+              
+              // Execute scripts in the loaded HTML
+              const scripts = container.querySelectorAll('script');
+              scripts.forEach(script => {
+                const newScript = document.createElement('script');
+                if (script.src) {
+                  newScript.src = script.src;
+                } else {
+                  newScript.textContent = script.textContent;
+                }
+                document.body.appendChild(newScript);
+              });
+            }
+          })
+          .catch(e => console.error(`Error loading ${c.id}:`, e))
+      )
+    ).then(() => {
+      // Initialize breadcrumb
+      initBreadcrumb();
+      
+      // Re-initialize global header after components are loaded
+      if (typeof window.reinitGlobalHeader === 'function') {
+        window.reinitGlobalHeader();
+      }
+      
+      if (typeof initBookingModal === 'function') initBookingModal();
+      if (typeof initPricingList === 'function') initPricingList();
+      
+      // Wait for menu to finish rendering before hiding loader
+      if (window.menuRendererReady) {
+        // Menu already ready
+        setTimeout(() => {
+          document.getElementById('pageLoader').classList.add('hidden');
+        }, 500);
+      } else {
+        // Wait for menu ready event
+        window.addEventListener('menuRendererReady', () => {
+          setTimeout(() => {
+            document.getElementById('pageLoader').classList.add('hidden');
+          }, 500);
+        }, { once: true });
+        
+        // Fallback timeout (hide after 3s even if menu fails)
+        setTimeout(() => {
+          if (!window.menuRendererReady) {
+            console.warn('Menu renderer timeout - hiding loader anyway');
+            document.getElementById('pageLoader').classList.add('hidden');
+          }
+        }, 3000);
+      }
+    });
+
+    // Initialize breadcrumb
+    async function initBreadcrumb() {
+      try {
+        const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+        const breadcrumb = new BreadcrumbRenderer({
+          containerId: 'breadcrumb',
+          items: [
+            { label: 'nav.home', href: 'home.html', icon: 'home' },
+            { label: { vi: 'Bảng Giá', en: 'Pricing' } }
+          ]
+        });
+        breadcrumb.render();
+        
+        // Re-render when i18n ready or language changes
+        window.addEventListener('i18nReady', () => breadcrumb.render());
+        window.addEventListener('languagechange', () => breadcrumb.render());
+      } catch (error) {
+        console.error('Error initializing breadcrumb:', error);
+      }
+    }
+  </script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/global-header.js"></script>
+  <script src="assets/js/global-search.js"></script>
+  <script src="assets/js/booking-modal.js"></script>
+  <script src="assets/js/quick-contact-dock.js"></script>
+  <script src="assets/js/quick-view-modal.js"></script>
+  <script src="assets/js/pricing-list.js"></script>
+    <div id="goToTop"></div>
+</body>
+</html>

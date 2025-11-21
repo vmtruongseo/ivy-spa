@@ -1,0 +1,14 @@
+{
+  "name": "ivy-beauty-spa-dev",
+  "version": "1.0.0",
+  "description": "IVY Beauty & Spa - Development Server",
+  "scripts": {
+    "dev": "npx http-server -p 8000 -c-1 --cors -o home.html",
+    "dev:alt": "npx http-server -p 3000 -c-1 --cors -o home.html",
+    "start": "npm run dev"
+  },
+  "devDependencies": {},
+  "keywords": ["spa", "website", "development"],
+  "author": "IVY Beauty & Spa",
+  "license": "ISC"
+}

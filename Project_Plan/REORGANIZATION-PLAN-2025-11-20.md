@@ -93,7 +93,8 @@
 ## 📚 Quick Navigation
 
 - **[INDEX.md](INDEX.md)** - Complete documentation index
-- **[PROJECT-STATUS-2025-11.md](PROJECT-STATUS-2025-11.md)** - Current state
+- **[PROJECT-STATUS-CURRENT.md](../PROJECT-STATUS-CURRENT.md)** - Active Status
+- **[PROJECT-STATUS-2025-11.md](PROJECT-STATUS-2025-11.md)** - Archived Status
 - **[ROADMAP.md](ROADMAP.md)** - Development timeline
 - **[COMPONENTS.md](COMPONENTS.md)** - Component library
 ```

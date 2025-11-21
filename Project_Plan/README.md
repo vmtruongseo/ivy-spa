@@ -13,7 +13,8 @@
 
 ### 📊 Project Status & Planning
 - **[INDEX.md](INDEX.md)** - 📋 Complete documentation index and table of contents
-- **[PROJECT-STATUS-2025-11.md](PROJECT-STATUS-2025-11.md)** - 📈 Current state (70 pages, 124 components, 99% complete)
+- **[PROJECT-STATUS-CURRENT.md](../PROJECT-STATUS-CURRENT.md)** - 🌟 **(Active)** The Single Source of Truth for project status
+- **[PROJECT-STATUS-2025-11.md](PROJECT-STATUS-2025-11.md)** - 🗄️ **(Archived)** Historical status snapshot (Nov 2025)
 - **[ROADMAP.md](ROADMAP.md)** - 🗓️ Development timeline & milestones (Website + WebApp)
 - **[CHANGELOG.md](CHANGELOG.md)** - 📝 Version history & updates
 
@@ -49,15 +50,19 @@ IVY Beauty & Spa is a **dual-track project** consisting of:
 
 ```
 IVY spa/
-├── Website/                    # Public website (HTML/CSS/JS)
-│   ├── components/             # 124 reusable components
-│   ├── assets/                 # Images, icons, videos
-│   ├── js/                     # 35+ JavaScript files
-│   └── [46 pages]              # HTML pages
+├── Website/                    # 🟢 MAIN TypeScript Codebase (Source of Truth)
+│   ├── assets/                 # Static assets (images, css, js)
+│   ├── components/             # Reusable UI components
+│   ├── pages/                  # Page templates
+│   └── ...
+│
+├── Website_old/                # 🔴 LEGACY HTML/JS Codebase (Reference Only)
+│   └── ...                     # DO NOT EDIT
 │
 ├── Project_Plan/               # 📚 ALL PROJECT DOCUMENTATION
 │   ├── docs/                   # Core documentation
-│   │   ├── PROJECT-STATUS-2025-11.md      # Current state
+│   │   ├── PROJECT-STATUS-CURRENT.md      # 🌟 Active Status
+│   │   ├── PROJECT-STATUS-2025-11.md      # 🗄️ Archived Status
 │   │   ├── ROADMAP.md                     # Development timeline
 │   │   ├── PROJECT-MANAGEMENT.md          # Workflows & conventions
 │   │   └── CHANGELOG.md                   # Version history

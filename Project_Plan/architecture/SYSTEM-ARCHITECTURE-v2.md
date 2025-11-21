@@ -95,9 +95,17 @@ c:\Khach hang\IVY spa\
 │
 ├── Website/                    # 1. PUBLIC WEBSITE (Current TypeScript Source)
 │   ├── assets/
+│   │   ├── js/
+│   │   │   ├── src/            # TypeScript Source
+│   │   │   ├── dist/           # Compiled JS
+│   │   │   └── types/          # Type Definitions
 │   │   ├── css/
 │   │   ├── data/               # Fallback JSON files
 │   │   ├── img/
+│   └── ...
+│
+├── Website_old/                # 🔴 LEGACY HTML/JS Codebase (Reference Only)
+│   └── ...                     # DO NOT EDIT
 │   │   └── js/
 │   │       ├── src/            # TypeScript Source
 │   │       │   ├── components/

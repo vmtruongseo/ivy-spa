@@ -30,65 +30,22 @@ IVY spa/
 ├── .vscode/
 │   └── settings.json                    # Editor config
 ├── docs/                                # Project documentation
-│   ├── PROJECT-STATUS-2025-11.md       # Current status report
+│   ├── PROJECT-STATUS-CURRENT.md       # 🌟 Active Status
+│   ├── PROJECT-STATUS-2025-11.md       # 🗄️ Archived Status
 │   ├── ARCHITECTURE.md                 # System architecture
 │   ├── CHANGELOG.md                    # Version history
 │   └── ROADMAP.md                      # Future plans
-├── Website/
-│   ├── *.html                          # 46 page files
-│   ├── components/                     # 124 reusable components
-│   │   ├── about/
-│   │   ├── blog/
-│   │   ├── booking-modal.html          ⭐ CRITICAL
-│   │   ├── breadcrumb.html             ⭐ CRITICAL
-│   │   ├── contact/
-│   │   ├── faq/
-│   │   ├── footer.html
-│   │   ├── global-header-center.html   ⭐ CRITICAL
-│   │   ├── global-header-transparent-center.html
-│   │   ├── global-search-panel.html
-│   │   ├── go-to-top.html
-│   │   ├── homepage/
-│   │   ├── locations/
-│   │   ├── prefooter-cta.html
-│   │   ├── pricing/
-│   │   ├── promotions/
-│   │   ├── quick-contact-dock.html
-│   │   ├── reviews/
-│   │   ├── services/
-│   │   ├── videos/
-│   │   └── welcome-popup.html
+├── Website/                            # 🟢 MAIN TypeScript Codebase
 │   ├── assets/
-│   │   ├── css/
-│   │   │   ├── ivy-theme-variables.css  ⭐ Design tokens
-│   │   │   ├── ivy-components.css       ⭐ Reusable classes
-│   │   │   ├── theme.css
-│   │   │   ├── layout-fix.css
-│   │   │   └── mobile-optimization.css
 │   │   ├── js/
-│   │   │   ├── i18n.js                  ⭐ CRITICAL
-│   │   │   ├── global-header.js         ⭐ CRITICAL
-│   │   │   ├── menu-renderer.js         ⭐ CRITICAL
-│   │   │   ├── breadcrumb-renderer.js   ⭐ CRITICAL
-│   │   │   ├── booking-modal.js         ⭐ CRITICAL
-│   │   │   ├── service-filter.js
-│   │   │   ├── service-matrix.js
-│   │   │   ├── pricing-list.js
-│   │   │   └── ... (35+ files)
-│   │   ├── data/
-│   │   │   ├── menu-structure.json      ⭐ Navigation data
-│   │   │   └── services.json            ⭐ Service catalog
-│   │   ├── i18n/
-│   │   │   ├── vi.json                  ⭐ Vietnamese translations
-│   │   │   └── en.json                  ⭐ English translations
-│   │   ├── images/
-│   │   ├── icons/
-│   │   └── fonts/
-│   ├── docs/                            # Website-specific docs
-│   │   ├── PAGES-CHECKLIST.md
-│   │   ├── COMPONENTS-INVENTORY.md
-│   │   └── FEATURES.md
-│   └── scripts/                         # Build/deployment scripts
+│   │   │   ├── src/                    # TypeScript source
+│   │   │   ├── dist/                   # Compiled JavaScript
+│   │   │   └── types/                  # Type definitions
+│   │   └── ...
+│   ├── components/                     # Reusable UI components
+│   └── ...
+├── Website_old/                        # 🔴 LEGACY HTML/JS Codebase (Reference Only)
+│   └── ...                             # DO NOT EDIT
 ├── .cursorrules                         # Cursor AI rules
 ├── PROJECT-MANAGEMENT.md                # This file
 ├── DESIGN-SYSTEM-README.md              # Quick design reference

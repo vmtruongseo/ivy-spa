@@ -1,0 +1,888 @@
+<!-- Enhanced Reviews Component - Reviews + Beauty Journeys Combined -->
+<section class="customer-feedback-section section-padding" id="serviceReviews">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="feedback.title">Trải Nghiệm Khách Hàng</h2>
+            <p class="section-subtitle" data-i18n="feedback.subtitle">
+                Những câu chuyện thật và đánh giá chân thực từ khách hàng
+            </p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="feedback-tabs">
+            <button class="feedback-tab active" data-tab="reviews" onclick="switchFeedbackTab('reviews')">
+                <span class="material-icons">star</span>
+                <span data-i18n="feedback.tabs.reviews">Đánh Giá</span>
+                <span class="tab-count" id="reviewsCount">(500+)</span>
+            </button>
+            <button class="feedback-tab" data-tab="journeys" onclick="switchFeedbackTab('journeys')">
+                <span class="material-icons">auto_stories</span>
+                <span data-i18n="feedback.tabs.journeys">Hành Trình Làm Đẹp</span>
+                <span class="tab-count" id="journeysCount">(24)</span>
+            </button>
+        </div>
+
+        <!-- Reviews Tab Content -->
+        <div class="feedback-content" id="reviewsContent">
+            <!-- Stats Overview -->
+            <div class="reviews-stats" id="reviewsStats">
+                <div class="stat-item">
+                    <div class="stat-value" id="avgRating">4.9</div>
+                    <div class="stat-label" data-i18n="reviews.avgRating">Đánh giá trung bình</div>
+                    <div class="stat-stars">★★★★★</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalReviews">500+</div>
+                    <div class="stat-label" data-i18n="reviews.total">Lượt đánh giá</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="satisfaction">98%</div>
+                    <div class="stat-label" data-i18n="reviews.satisfaction">Hài lòng</div>
+                </div>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Reviews loaded dynamically -->
+            </div>
+
+            <div class="reviews-cta">
+                <button class="btn btn-outline" onclick="loadMoreReviews()">
+                    <span class="material-icons">expand_more</span>
+                    <span data-i18n="reviews.viewMore">Xem thêm đánh giá</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Beauty Journeys Tab Content -->
+        <div class="feedback-content" id="journeysContent" style="display: none;">
+            <div class="journeys-grid" id="journeysGrid">
+                <!-- Journeys loaded dynamically -->
+            </div>
+
+            <div class="journeys-cta">
+                <button class="btn btn-outline" onclick="loadMoreJourneys()">
+                    <span class="material-icons">expand_more</span>
+                    <span data-i18n="journeys.viewMore">Xem thêm câu chuyện</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Customer Feedback Section */
+.customer-feedback-section {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.02) 0%, rgba(191, 152, 80, 0.02) 100%);
+}
+
+[data-theme="dark"] .customer-feedback-section {
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.05) 0%, rgba(191, 152, 80, 0.05) 100%);
+}
+
+.customer-feedback-section .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 48px auto;
+}
+
+.customer-feedback-section .section-title {
+    font-family: 'Playfair', serif !important;
+    font-size: 48px !important;
+    font-weight: 700 !important;
+    color: var(--ivy-ink, #2B2C28) !important;
+    margin: 0 0 16px 0 !important;
+    line-height: 1.2 !important;
+}
+
+[data-theme="dark"] .customer-feedback-section .section-title {
+    color: #e8e6e3 !important;
+}
+
+.customer-feedback-section .section-subtitle {
+    font-family: 'Futura', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    color: rgba(43, 44, 40, 0.7) !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
+[data-theme="dark"] .customer-feedback-section .section-subtitle {
+    color: rgba(232, 230, 227, 0.7) !important;
+}
+
+/* Tab Navigation */
+.feedback-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+}
+
+.feedback-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: white;
+    border: 2px solid rgba(10, 186, 181, 0.2);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(43, 44, 40, 0.7);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .feedback-tab {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(10, 186, 181, 0.3);
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.feedback-tab:hover {
+    border-color: var(--ivy-primary, #0ABAB5);
+    background: rgba(10, 186, 181, 0.05);
+    transform: translateY(-2px);
+}
+
+.feedback-tab.active {
+    background: var(--ivy-primary, #0ABAB5);
+    border-color: var(--ivy-primary, #0ABAB5);
+    color: var(--ivy-ink, #2B2C28);
+    box-shadow: 0 4px 16px rgba(10, 186, 181, 0.3);
+}
+
+.feedback-tab .material-icons {
+    font-size: 24px;
+}
+
+.tab-count {
+    font-size: 14px;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+/* Reviews Stats */
+.reviews-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto 48px auto;
+}
+
+.stat-item {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.1);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.stat-item:hover {
+    border-color: var(--ivy-primary, #0ABAB5);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(10, 186, 181, 0.15);
+}
+
+.stat-value {
+    font-family: 'Playfair', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--ivy-primary, #0ABAB5);
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.stat-label {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.7);
+    margin-bottom: 12px;
+}
+
+[data-theme="dark"] .stat-label {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.stat-stars {
+    color: var(--ivy-gold, #BF9850);
+    font-size: 24px;
+    letter-spacing: 4px;
+}
+
+/* Reviews Grid */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.reviews-grid .review-card {
+    display: block;
+}
+
+.reviews-grid .review-card.hidden {
+    display: none;
+}
+
+.review-card {
+    background: white;
+    border: 1px solid rgba(43, 44, 40, 0.1);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .review-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.review-card:hover {
+    border-color: var(--ivy-primary, #0ABAB5);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(10, 186, 181, 0.15);
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ivy-primary, #0ABAB5) 0%, var(--ivy-gold, #BF9850) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.review-info {
+    flex: 1;
+}
+
+.review-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 6px 0;
+}
+
+[data-theme="dark"] .review-name {
+    color: #e8e6e3;
+}
+
+.review-rating {
+    color: var(--ivy-gold, #BF9850);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.review-text {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.8);
+    line-height: 1.7;
+    margin: 0 0 12px 0;
+}
+
+[data-theme="dark"] .review-text {
+    color: rgba(232, 230, 227, 0.8);
+}
+
+.review-date {
+    font-family: 'Futura', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.5);
+}
+
+[data-theme="dark"] .review-date {
+    color: rgba(232, 230, 227, 0.5);
+}
+
+/* Beauty Journeys Grid */
+.journeys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 32px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.journeys-grid .journey-card {
+    display: block;
+}
+
+.journeys-grid .journey-card.hidden {
+    display: none;
+}
+
+.journey-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(10, 186, 181, 0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .journey-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(10, 186, 181, 0.2);
+}
+
+.journey-card:hover {
+    border-color: var(--ivy-primary, #0ABAB5);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(10, 186, 181, 0.2);
+}
+
+.journey-header {
+    position: relative;
+    height: 240px;
+    background: linear-gradient(135deg, rgba(10, 186, 181, 0.1) 0%, rgba(191, 152, 80, 0.1) 100%);
+    overflow: hidden;
+}
+
+.journey-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.journey-card:hover .journey-header img {
+    transform: scale(1.1);
+}
+
+.journey-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.journey-content {
+    padding: 28px;
+}
+
+.journey-title {
+    font-family: 'Playfair', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ivy-ink, #2B2C28);
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+}
+
+[data-theme="dark"] .journey-title {
+    color: #e8e6e3;
+}
+
+.journey-customer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.journey-customer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0ABAB5, #BF9850);
+}
+
+.journey-customer-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ivy-ink, #2B2C28);
+}
+
+[data-theme="dark"] .journey-customer-name {
+    color: #e8e6e3;
+}
+
+.journey-excerpt {
+    font-family: 'Futura', sans-serif;
+    font-size: 15px;
+    color: rgba(43, 44, 40, 0.7);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+[data-theme="dark"] .journey-excerpt {
+    color: rgba(232, 230, 227, 0.7);
+}
+
+.journey-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(43, 44, 40, 0.1);
+}
+
+.journey-duration {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.journey-read-more {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ivy-primary, #0ABAB5);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.3s ease;
+}
+
+.journey-card:hover .journey-read-more {
+    gap: 8px;
+}
+
+/* CTAs */
+.reviews-cta,
+.journeys-cta {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.reviews-cta .btn,
+.journeys-cta .btn {
+    min-width: 280px;
+    position: relative;
+}
+
+.reviews-cta .btn .expand-icon,
+.journeys-cta .btn .expand-icon {
+    transition: transform 0.3s ease;
+}
+
+.reviews-cta .btn.expanded .expand-icon,
+.journeys-cta .btn.expanded .expand-icon {
+    transform: rotate(180deg);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .journeys-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .customer-feedback-section .section-title {
+        font-size: 36px !important;
+    }
+
+    .feedback-tabs {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .feedback-tab {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-value {
+        font-size: 48px;
+    }
+
+    .journeys-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .customer-feedback-section .section-title {
+        font-size: 32px !important;
+    }
+
+    .feedback-tab {
+        padding: 14px 24px;
+        font-size: 15px;
+    }
+
+    .journey-header {
+        height: 200px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+
+    let allReviews = [];
+    let allJourneys = [];
+    let currentReviewsPage = 1;
+    let currentJourneysPage = 1;
+    const reviewsPerPage = 3; // Show 3 reviews per row initially
+    const journeysPerPage = 3; // Show 3 journeys per row initially
+
+    // Switch between tabs
+    window.switchFeedbackTab = function(tab) {
+        // Update tab buttons
+        document.querySelectorAll('.feedback-tab').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+        // Update content visibility
+        document.getElementById('reviewsContent').style.display = tab === 'reviews' ? 'block' : 'none';
+        document.getElementById('journeysContent').style.display = tab === 'journeys' ? 'block' : 'none';
+
+        // Load data if not already loaded
+        if (tab === 'reviews' && allReviews.length === 0) {
+            loadReviews();
+        } else if (tab === 'journeys' && allJourneys.length === 0) {
+            loadJourneys();
+        }
+    };
+
+    // Load reviews data
+    async function loadReviews() {
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentServiceId = urlParams.get('id');
+
+            const response = await fetch('/assets/data/reviews.json');
+            const data = await response.json();
+            
+            allReviews = data.reviews || [];
+
+            // Filter by service ID if present
+            if (currentServiceId) {
+                const filtered = allReviews.filter(r => r.serviceId === currentServiceId);
+                
+                // Fallback: show latest reviews if none for this service
+                if (filtered.length === 0) {
+                    console.log(`[Reviews] No reviews for service ${currentServiceId}, showing latest`);
+                    allReviews = allReviews.slice(0, 12);
+                } else {
+                    allReviews = filtered;
+                }
+            }
+
+            // Calculate stats
+            const stats = calculateStats(allReviews);
+            renderStats(stats);
+
+            // Update count
+            document.getElementById('reviewsCount').textContent = `(${allReviews.length})`;
+
+            // Render initial reviews
+            renderReviews();
+        } catch (error) {
+            console.error('[Reviews] Error loading:', error);
+        }
+    }
+
+    // Calculate review statistics
+    function calculateStats(reviews) {
+        if (reviews.length === 0) {
+            return { averageRating: 0, totalReviews: 0, satisfaction: 0 };
+        }
+
+        const total = reviews.reduce((sum, r) => sum + (r.rating || 5), 0);
+        const avg = total / reviews.length;
+        const fiveStars = reviews.filter(r => (r.rating || 5) === 5).length;
+        const satisfaction = Math.round((fiveStars / reviews.length) * 100);
+
+        return {
+            averageRating: avg.toFixed(1),
+            totalReviews: reviews.length,
+            satisfaction: satisfaction
+        };
+    }
+
+    // Render stats
+    function renderStats(stats) {
+        document.getElementById('avgRating').textContent = stats.averageRating;
+        document.getElementById('totalReviews').textContent = `${stats.totalReviews}+`;
+        document.getElementById('satisfaction').textContent = `${stats.satisfaction}%`;
+    }
+
+    // Render reviews
+    function renderReviews(showAll = false) {
+        const grid = document.getElementById('reviewsGrid');
+        const itemsToShow = showAll ? allReviews.length : (currentReviewsPage * reviewsPerPage);
+
+        grid.innerHTML = '';
+
+        allReviews.forEach((review, index) => {
+            const card = createReviewCard(review);
+            if (index >= itemsToShow) {
+                card.classList.add('hidden');
+            }
+            grid.appendChild(card);
+        });
+
+        // Update button state
+        updateLoadMoreButton('.reviews-cta', itemsToShow, allReviews.length, 'reviews');
+    }
+
+    // Create review card
+    function createReviewCard(review) {
+        const lang = localStorage.getItem('language') || 'vi';
+        const card = document.createElement('div');
+        card.className = 'review-card';
+
+        const name = review.reviewerName?.[lang] || review.reviewerName?.vi || review.reviewerName || 'Anonymous';
+        const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        const stars = '★'.repeat(review.rating || 5) + '☆'.repeat(5 - (review.rating || 5));
+        const content = review.content?.[lang] || review.content?.vi || review.content || '';
+        const date = review.date || '2024-11-14';
+
+        card.innerHTML = `
+            <div class="review-header">
+                <div class="review-avatar">${initials}</div>
+                <div class="review-info">
+                    <div class="review-name">${name}</div>
+                    <div class="review-rating">${stars}</div>
+                </div>
+            </div>
+            <p class="review-text">${content}</p>
+            <div class="review-date">${formatDate(date)}</div>
+        `;
+
+        return card;
+    }
+
+    // Load beauty journeys
+    async function loadJourneys() {
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentServiceId = urlParams.get('id');
+
+            const response = await fetch('/assets/data/beauty-journeys.json');
+            const data = await response.json();
+            
+            allJourneys = data.journeys || [];
+
+            // Filter by service ID if present
+            if (currentServiceId) {
+                const filtered = allJourneys.filter(j => 
+                    j.primary_service_ids && j.primary_service_ids.includes(currentServiceId)
+                );
+                
+                // Fallback: show latest journeys
+                if (filtered.length === 0) {
+                    console.log(`[Journeys] No journeys for service ${currentServiceId}, showing latest`);
+                    allJourneys = allJourneys.slice(0, 6);
+                } else {
+                    allJourneys = filtered;
+                }
+            }
+
+            // Update count
+            document.getElementById('journeysCount').textContent = `(${allJourneys.length})`;
+
+            // Render journeys
+            renderJourneys();
+        } catch (error) {
+            console.error('[Journeys] Error loading:', error);
+        }
+    }
+
+    // Render journeys
+    function renderJourneys(showAll = false) {
+        const grid = document.getElementById('journeysGrid');
+        const itemsToShow = showAll ? allJourneys.length : (currentJourneysPage * journeysPerPage);
+
+        grid.innerHTML = '';
+
+        allJourneys.forEach((journey, index) => {
+            const card = createJourneyCard(journey);
+            if (index >= itemsToShow) {
+                card.classList.add('hidden');
+            }
+            grid.appendChild(card);
+        });
+
+        // Update button state
+        updateLoadMoreButton('.journeys-cta', itemsToShow, allJourneys.length, 'journeys');
+    }
+
+    // Create journey card
+    function createJourneyCard(journey) {
+        const lang = localStorage.getItem('language') || 'vi';
+        const card = document.createElement('div');
+        card.className = 'journey-card';
+
+        const title = journey.title?.[lang] || journey.title?.vi || journey.title || '';
+        const customerName = journey.customer?.name?.[lang] || journey.customer?.name?.vi || 'Customer';
+        const excerpt = journey.excerpt?.[lang] || journey.excerpt?.vi || '';
+        const duration = journey.duration?.[lang] || journey.duration?.vi || '';
+
+        card.innerHTML = `
+            <div class="journey-header">
+                <img src="${journey.featured_image || '/assets/images/default-journey.jpg'}" alt="${title}">
+                ${journey.featured ? '<div class="journey-badge"><span class="material-icons">auto_awesome</span> Featured</div>' : ''}
+            </div>
+            <div class="journey-content">
+                <h3 class="journey-title">${title}</h3>
+                <div class="journey-customer">
+                    <div class="journey-customer-avatar"></div>
+                    <span class="journey-customer-name">${customerName}</span>
+                </div>
+                <p class="journey-excerpt">${excerpt}</p>
+                <div class="journey-meta">
+                    <span class="journey-duration">
+                        <span class="material-icons">schedule</span>
+                        ${duration}
+                    </span>
+                    <span class="journey-read-more">
+                        <span>Xem chi tiết</span>
+                        <span class="material-icons">arrow_forward</span>
+                    </span>
+                </div>
+            </div>
+        `;
+
+        card.onclick = () => {
+            if (window.openJourneyDetailModal) {
+                window.openJourneyDetailModal(journey);
+            }
+        };
+
+        return card;
+    }
+
+    // Update load more button
+    function updateLoadMoreButton(selector, shown, total, type) {
+        const cta = document.querySelector(selector);
+        const btn = cta?.querySelector('.btn');
+        
+        if (!btn) return;
+
+        const lang = localStorage.getItem('language') || 'vi';
+        
+        if (shown >= total) {
+            // All items shown - change to "Thu gọn"
+            btn.innerHTML = `
+                <span class="material-icons expand-icon">expand_less</span>
+                <span>${lang === 'vi' ? 'Thu gọn' : 'Show Less'}</span>
+            `;
+            btn.classList.add('expanded');
+            btn.onclick = () => {
+                if (type === 'reviews') {
+                    currentReviewsPage = 1;
+                    renderReviews(false);
+                    document.getElementById('reviewsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    currentJourneysPage = 1;
+                    renderJourneys(false);
+                    document.getElementById('journeysGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+        } else {
+            // More items available - show "Xem thêm"
+            const remaining = total - shown;
+            btn.innerHTML = `
+                <span class="material-icons expand-icon">expand_more</span>
+                <span>${lang === 'vi' ? `Xem thêm (${remaining})` : `Load More (${remaining})`}</span>
+            `;
+            btn.classList.remove('expanded');
+            btn.onclick = type === 'reviews' ? loadMoreReviews : loadMoreJourneys;
+        }
+    }
+
+    // Load more reviews
+    window.loadMoreReviews = function() {
+        currentReviewsPage++;
+        renderReviews(false);
+    };
+
+    // Load more journeys
+    window.loadMoreJourneys = function() {
+        currentJourneysPage++;
+        renderJourneys(false);
+    };
+
+    // Format date
+    function formatDate(dateStr) {
+        const date = new Date(dateStr);
+        const lang = localStorage.getItem('language') || 'vi';
+        return date.toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    }
+
+    // Initialize
+    function init() {
+        // Load reviews by default
+        loadReviews();
+    }
+
+    // Wait for serviceData
+    if (window.serviceData) {
+        init();
+    } else {
+        window.addEventListener('serviceDataLoaded', init, { once: true });
+        setTimeout(init, 500);
+    }
+
+    // Re-render on language change
+    window.addEventListener('languageChanged', () => {
+        if (allReviews.length > 0) renderReviews();
+        if (allJourneys.length > 0) renderJourneys();
+    });
+})();
+</script>

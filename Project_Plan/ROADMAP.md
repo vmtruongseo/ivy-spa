@@ -83,7 +83,8 @@ This roadmap covers TWO parallel development tracks:
 - [X] Image fallback mechanism
 - [X] Project documentation system
   - [X] PROJECT-MANAGEMENT.md
-  - [X] PROJECT-STATUS-2025-11.md
+  - [X] PROJECT-STATUS-CURRENT.md (Active)
+  - [X] PROJECT-STATUS-2025-11.md (Archived)
   - [X] CHANGELOG.md
   - [X] README.md
   - [X] ROADMAP.md
@@ -982,4 +983,4 @@ Transform customer experience by enabling 24/7 self-service for appointments, or
 ---
 
 **For detailed version history, see `CHANGELOG.md`**
-**For current status, see `PROJECT-STATUS-2025-11.md`**
+**For current status, see `PROJECT-STATUS-CURRENT.md`**

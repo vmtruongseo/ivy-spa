@@ -1,0 +1,40 @@
+<style>
+    /* Skip to Content - Accessibility Component */
+    .skip-to-content {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--ivy-primary, #0ABAB5);
+        color: var(--ivy-ink, #2B2C28);
+        padding: 8px 16px;
+        text-decoration: none;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        z-index: 10000;
+        border-radius: 0 0 4px 0;
+        transition: top 0.2s ease;
+        outline-offset: 2px;
+    }
+
+    .skip-to-content:focus {
+        top: 0;
+        outline: 3px solid var(--ivy-primary, #0ABAB5);
+    }
+
+    .skip-to-content:hover {
+        background: #098f8b;
+    }
+
+    /* Dark mode support */
+    [data-theme="dark"] .skip-to-content {
+        background: var(--ivy-primary, #0ABAB5);
+        color: var(--ivy-ink, #2B2C28);
+    }
+
+    [data-theme="dark"] .skip-to-content:hover {
+        background: #098f8b;
+    }
+</style>
+
+<a href="#main-content" class="skip-to-content">Chuyển đến nội dung chính</a>

@@ -27,7 +27,8 @@
 
 | Document | Description | Last Updated |
 |----------|-------------|--------------|
-| **[PROJECT-STATUS-2025-11.md](PROJECT-STATUS-2025-11.md)** | 📈 Current state: 70 pages, 124 components, 99% complete | Nov 20, 2025 |
+| **[PROJECT-STATUS-CURRENT.md](../PROJECT-STATUS-CURRENT.md)** | 🌟 **(Active)** Single Source of Truth | Current |
+| **[PROJECT-STATUS-2025-11.md](PROJECT-STATUS-2025-11.md)** | 🗄️ **(Archived)** Historical snapshot | Nov 20, 2025 |
 | **[ROADMAP.md](ROADMAP.md)** | 🗓️ Development timeline (Website v1.0-v1.7, WebApp v0.1-v1.0) | Nov 20, 2025 |
 | **[CHANGELOG.md](CHANGELOG.md)** | 📝 Version history & updates (v1.0.0 - v1.6.0) | Nov 20, 2025 |
 | **[UPDATE-LOG.md](UPDATE-LOG.md)** | 📋 Chronological updates & milestones | Oct 30, 2025 |
@@ -128,7 +129,8 @@ Project_Plan/
 ├── README.md                           # Entry point (read first!)
 ├── INDEX.md                            # This file - table of contents
 ├── DEV-QUICK-START.md                  # Developer onboarding
-├── PROJECT-STATUS-2025-11.md           # Current state
+├── PROJECT-STATUS-CURRENT.md           # 🌟 Active Status
+├── PROJECT-STATUS-2025-11.md           # 🗄️ Archived Status
 ├── ROADMAP.md                          # Timeline & milestones
 ├── CHANGELOG.md                        # Version history
 ├── PROJECT-MANAGEMENT.md               # Team workflows
@@ -198,10 +200,11 @@ Project_Plan/
 | **`/.cursorrules`** | Complete design system |
 | **`/Website/assets/data/`** | JSON data files (services.json, menu-structure.json, etc.) |
 | **`/Website/assets/i18n/`** | Translation files (common.json, cart.json, etc.) |
-| **`/Website-TypeScript/`** | TypeScript migration workspace (100% complete) |
+| **`/Website/`** | **MAIN TypeScript Codebase** (Source of Truth) |
+| **`/Website_old/`** | **LEGACY HTML/JS Codebase** (Reference Only) |
 
 ---
 
-**Navigation:** [Back to Top](#-documentation-index---ivy-beauty--spa) | [README.md](README.md) | [Project Status](PROJECT-STATUS-2025-11.md)
+**Navigation:** [Back to Top](#-documentation-index---ivy-beauty--spa) | [README.md](README.md) | [Project Status](PROJECT-STATUS-CURRENT.md)
 
 **Version:** 2.0.0 | **Last Updated:** November 20, 2025

@@ -1,0 +1,1326 @@
+﻿<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đánh giá và nhận xét từ khách hàng về dịch vụ IVY Beauty Spa - 4.9/5 sao từ 2,450+ khách hàng hài lòng">
+  <meta name="keywords" content="đánh giá IVY Spa, review spa, nhận xét khách hàng, feedback spa">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Khách Hàng Đánh Giá - IVY Beauty Spa">
+  <meta property="og:description" content="4.9/5 sao từ 2,450+ khách hàng đã trải nghiệm dịch vụ tại IVY Beauty Spa">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og-image-reviews.jpg">
+  
+  <title>Khách Hàng Đánh Giá - IVY Beauty Spa</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FUTURA Font -->
+  <link rel="stylesheet" href="assets/fonts/FUTURA-VH/futura.css?v=2025-10-30">
+  
+  <!-- Material Icons -->
+  <link rel="stylesheet" href="assets/css/material-icons-local.css?v=2025-11-13-fix">
+  
+  <!-- IVY Theme System -->
+  <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
+  <link rel="stylesheet" href="assets/css/ivy-components.css">
+  <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
+  <link rel="stylesheet" href="assets/css/layout-fix.css">
+
+  <!-- Tailwind CSS CDN with IVY Custom Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'spa-primary': '#0ABAB5',
+            'spa-gold': '#BF9850',
+            'spa-highlight': '#E8F8F8',
+            'spa-accent': '#088C88',
+            'spa-ink': '#2B2C28',
+            'spa-body': '#FFFAFB'
+          },
+          fontFamily: {
+            'playfair': ['Playfair', 'serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'futura': ['Futura', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo-icon.png">
+  
+  <style>
+    /* Prevent icon selection/highlighting */
+    .material-icons {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    
+    /* Dark Mode */
+    [data-theme="dark"] body,
+    [data-theme="dark"] .page-reviews {
+      background: var(--ivy-body, #1a1d1d) !important;
+    }
+    
+    [data-theme="dark"] section {
+      background: transparent !important;
+    }
+  </style>
+</head>
+<body class="page-reviews">
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Floating Buttons -->
+  <div id="floatingButtons"></div>
+
+  <!-- Breadcrumb (Dynamic) -->
+      <div id="breadcrumb"></div>
+
+  <!-- Reviews Hero -->
+  <div id="reviewsHero"></div>
+
+  <!-- Reviews Stats Overview -->
+  <div id="reviewsStats"></div>
+
+  <!-- Reviews Filter & Grid Container -->
+  <section class="reviews-section" style="padding: 80px 0; background: var(--background-color);">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 24px;">
+      
+      <!-- Content Type Tabs -->
+      <div class="content-tabs" style="display: flex; justify-content: center; gap: 12px; margin-bottom: 48px; border-bottom: 1px solid rgba(43, 44, 40, 0.08); padding-bottom: 0;">
+        <button class="tab-button active" data-tab="reviews" onclick="switchTab('reviews')" style="padding: 12px 24px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; color: rgba(43, 44, 40, 0.6); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+          <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 6px; font-size: 18px;">rate_review</span>
+          <span>Đánh Giá & Nhận Xét</span>
+          <span class="tab-count" style="display: inline-block; margin-left: 6px; padding: 2px 8px; background: transparent; border: 1px solid rgba(10, 186, 181, 0.2); border-radius: 10px; font-size: 11px; color: rgba(10, 186, 181, 0.7);">2,847</span>
+        </button>
+        <button class="tab-button" data-tab="gallery" onclick="switchTab('gallery')" style="padding: 12px 24px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; color: rgba(43, 44, 40, 0.6); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+          <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 6px; font-size: 18px;">photo_library</span>
+          <span>Thư Viện Before/After</span>
+          <span class="tab-count" style="display: inline-block; margin-left: 6px; padding: 2px 8px; background: transparent; border: 1px solid rgba(191, 152, 80, 0.3); border-radius: 10px; font-size: 11px; color: rgba(191, 152, 80, 0.8);">24</span>
+        </button>
+        <button class="tab-button" data-tab="stories" onclick="switchTab('stories')" style="padding: 12px 24px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; color: rgba(43, 44, 40, 0.6); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+          <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 6px; font-size: 18px;">timeline</span>
+          <span>Hành Trình Làm Đẹp</span>
+          <span class="tab-count" style="display: inline-block; margin-left: 6px; padding: 2px 8px; background: transparent; border: 1px solid rgba(10, 186, 181, 0.2); border-radius: 10px; font-size: 11px; color: rgba(10, 186, 181, 0.7);">10</span>
+        </button>
+        <button class="tab-button" data-tab="testimonials" onclick="switchTab('testimonials')" style="padding: 12px 24px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; color: rgba(43, 44, 40, 0.6); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+          <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 6px; font-size: 18px;">forum</span>
+          <span>Câu Chuyện Khách Hàng</span>
+          <span class="tab-count" style="display: inline-block; margin-left: 6px; padding: 2px 8px; background: transparent; border: 1px solid rgba(191, 152, 80, 0.3); border-radius: 10px; font-size: 11px; color: rgba(191, 152, 80, 0.8);">156</span>
+        </button>
+      </div>
+
+      <!-- Reviews Tab Content -->
+      <div class="tab-content active" data-content="reviews">
+        <div class="reviews-layout" style="display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start;">
+          
+          <!-- Filters Sidebar -->
+          <div id="reviewsFilter"></div>
+
+          <!-- Reviews Content -->
+          <div class="reviews-content">
+            <!-- Sort Controls -->
+            <div id="reviewsSort"></div>
+
+            <!-- Reviews Grid -->
+            <div id="reviewsGrid"></div>
+
+            <!-- Pagination -->
+            <div id="reviewsPagination"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Beauty Journeys Tab Content (NEW) -->
+      <div class="tab-content" data-content="stories" style="display: none;">
+        <div class="journeys-intro" style="text-align: center; margin-bottom: 48px; max-width: 700px; margin-left: auto; margin-right: auto;">
+          <h2 style="font-family: 'Playfair', serif; font-size: 28px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px;">
+            Hành Trình Làm Đẹp Của Khách Hàng
+          </h2>
+          <p style="font-family: 'Futura', sans-serif; font-size: 15px; font-weight: 400; color: rgba(43, 44, 40, 0.7); line-height: 1.8;">
+            Khám phá những câu chuyện thay đổi đầy cảm hứng từ khách hàng của IVY. 
+            Mỗi hành trình là một minh chứng cho sự tận tâm và chuyên nghiệp của chúng tôi.
+          </p>
+        </div>
+        
+        <!-- Beauty Journeys Grid Component -->
+        <div id="beautyJourneysGrid"></div>
+      </div>
+
+      <!-- Before/After Gallery Tab Content (NEW) -->
+      <div class="tab-content" data-content="gallery" style="display: none;">
+        <div class="gallery-intro" style="text-align: center; margin-bottom: 48px; max-width: 700px; margin-left: auto; margin-right: auto;">
+          <h2 style="font-family: 'Playfair', serif; font-size: 28px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px;">
+            Thư Viện <span style="color: var(--primary-color);">Before/After</span>
+          </h2>
+          <p style="font-family: 'Futura', sans-serif; font-size: 15px; font-weight: 400; color: rgba(43, 44, 40, 0.7); line-height: 1.8;">
+            Hơn 24 kết quả thực tế từ khách hàng đã trải nghiệm dịch vụ tại IVY Beauty & Spa
+          </p>
+        </div>
+        
+        <!-- Before/After Gallery Component -->
+        <div id="beforeAfterGallery"></div>
+      </div>
+
+      <!-- Testimonials Tab Content -->
+      <div class="tab-content" data-content="testimonials" style="display: none;">
+        <div class="testimonials-intro" style="text-align: center; margin-bottom: 48px; max-width: 700px; margin-left: auto; margin-right: auto;">
+          <h2 style="font-family: 'Playfair', serif; font-size: 28px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px;">
+            Câu Chuyện Từ <span style="color: var(--primary-color);">Khách Hàng</span>
+          </h2>
+          <p style="font-family: 'Futura', sans-serif; font-size: 15px; font-weight: 400; color: rgba(43, 44, 40, 0.7); line-height: 1.8;">
+            Hơn 2,450+ khách hàng đã tin tưởng và chia sẻ trải nghiệm tuyệt vời của họ tại IVY Beauty & Spa
+          </p>
+        </div>
+        
+        <!-- Testimonials Grid Component -->
+        <div id="testimonialsGrid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Write Review CTA -->
+  <div id="reviewsWriteCta"></div>
+
+  <!-- Review Submission Form Modal -->
+  <div id="reviewForm"></div>
+
+  <!-- Review Detail Modal -->
+  <div id="reviewDetailModal"></div>
+
+  <!-- Testimonial Detail Modal -->
+  <div id="testimonialDetailModal"></div>
+
+  <!-- Beauty Journey Detail Modal (NEW) -->
+  <div id="journeyDetailModal"></div>
+
+  <!-- Beauty Journey Quick View Modal -->
+  <div id="journeyQuickviewModal"></div>
+
+  <!-- Hidden script containers -->
+  <div id="testimonialSliderScript" style="display: none;"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal"></div>
+
+  <!-- Component Loader Script -->
+  <script>
+    // Auto-detect base URL (MUST be set before components load)
+    window.BASE_URL = window.BASE_URL || (window.location.pathname.includes('/Website/') ? '/Website' : '');
+    
+    // Component loading configuration
+    const components = [
+      // Global components
+      { id: 'header', path: 'components/global-header-center.html' },
+      { id: 'footer', path: 'components/footer.html' },
+      { id: 'floatingButtons', path: 'components/quick-contact-dock.html' },
+      { id: 'bookingModal', path: 'components/booking-modal.html' },
+      { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
+      { id: 'breadcrumb', path: 'components/breadcrumb.html' },
+      
+      // Reviews page components
+      { id: 'reviewsHero', path: 'components/reviews/reviews-hero.html' },
+      { id: 'reviewsStats', path: 'components/reviews/reviews-stats.html' },
+      { id: 'reviewsFilter', path: 'components/reviews/reviews-filter.html' },
+      { id: 'reviewsSort', path: 'components/reviews/reviews-sort.html' },
+      { id: 'reviewsGrid', path: 'components/reviews/reviews-grid.html' },
+      { id: 'reviewsPagination', path: 'components/reviews/reviews-pagination.html' },
+      { id: 'reviewsWriteCta', path: 'components/reviews/reviews-write-cta.html' },
+      { id: 'reviewForm', path: 'components/reviews/review-form.html' },
+      
+      // Beauty Journeys & Testimonials components
+      { id: 'beautyJourneysGrid', path: 'components/reviews/beauty-journeys-grid.html' },
+      { id: 'testimonialsGrid', path: 'components/reviews/testimonials-grid.html' },
+      { id: 'beforeAfterGallery', path: 'components/reviews/before-after-gallery.html' },
+      
+      // Shared components with functions
+      { id: 'testimonialSliderScript', path: 'components/shared/customer-testimonials-slider.html', hidden: true },
+      
+      // Modal components
+      { id: 'reviewDetailModal', path: 'components/reviews/review-detail-modal.html' },
+      { id: 'testimonialDetailModal', path: 'components/reviews/testimonial-detail-modal.html' },
+      { id: 'journeyDetailModal', path: 'components/reviews/beauty-journey-detail-modal.html' },
+      { id: 'journeyQuickviewModal', path: 'components/reviews/beauty-journey-quickview-modal.html' }
+    ];
+
+    // Simple component loader that executes inline scripts
+    function loadComponent(component) {
+      return fetch(component.path)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          return response.text();
+        })
+        .then(html => {
+          const container = document.getElementById(component.id);
+          if (container) {
+            container.innerHTML = html;
+            
+            // Execute scripts in the loaded HTML
+            const scripts = container.querySelectorAll('script');
+            scripts.forEach(script => {
+              const newScript = document.createElement('script');
+              if (script.src) {
+                newScript.src = script.src;
+              } else {
+                newScript.textContent = script.textContent;
+              }
+              document.body.appendChild(newScript);
+            });
+          }
+        })
+        .catch(error => {
+          console.error(`Error loading component ${component.id}:`, error);
+        });
+    }
+    
+    // MAIN INITIALIZATION SEQUENCE
+    async function initPage() {
+      // Step 1: Load i18n FIRST
+      console.log('[Reviews] Loading i18n first...');
+      await new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'assets/js/i18n.js';
+        script.async = false;
+        script.onload = () => {
+          console.log('[Reviews] i18n.js loaded');
+          resolve();
+        };
+        script.onerror = () => {
+          console.error('[Reviews] Failed to load i18n.js');
+          resolve();
+        };
+        document.body.appendChild(script);
+      });
+      
+      // Step 2: Wait for i18n to initialize
+      await waitForI18n();
+      console.log('[Reviews] i18n ready, now loading components...');
+      
+      // Step 3: Load components (scripts will execute via appendChild)
+      await Promise.all(components.map(loadComponent));
+      console.log('[Reviews] Components loaded');
+      
+      // Step 4: Initialize breadcrumb
+      initBreadcrumb();
+      
+      // Step 5: Initialize i18n system
+      initializeI18n();
+      
+      // Step 6: Load external scripts AFTER components
+      const scripts = [
+        'assets/js/global-header.js',
+        'assets/js/global-search.js',
+        'assets/js/booking-modal.js',
+        'assets/js/quick-contact-dock.js',
+        'assets/js/team-member-modal.js',
+        'assets/js/review-renderer.js?v=2025-11-17'
+      ];
+      
+      for (const src of scripts) {
+        await new Promise((resolve) => {
+          const script = document.createElement('script');
+          script.src = src;
+          script.async = false;
+          script.onload = () => resolve();
+          script.onerror = () => {
+            console.error(`Failed to load ${src}`);
+            resolve();
+          };
+          document.body.appendChild(script);
+        });
+      }
+      
+      // Step 7: Small delay for scripts to initialize
+      await new Promise(resolve => setTimeout(resolve, 200));
+      
+      // Step 8: Re-initialize modules
+      if (typeof window.reinitGlobalHeader === 'function') {
+        window.reinitGlobalHeader();
+      }
+      
+      if (typeof initBookingModal === 'function') {
+        initBookingModal();
+      }
+      
+      // Step 9: Wait for DOM to fully settle
+      await new Promise(resolve => setTimeout(resolve, 300));
+      
+      // Step 10: Initialize review system
+      if (typeof window.initReviewSystem === 'function') {
+        console.log('[Reviews] Initializing review system...');
+        await window.initReviewSystem();
+      } else {
+        console.error('[Reviews] initReviewSystem function not found');
+      }
+      
+      // Step 11: Fire componentsReady event AFTER review system initialized
+      window.dispatchEvent(new Event('componentsReady'));
+      console.log('[Reviews] ✅ Page initialization complete');
+      
+      // Step 12: Hide loading screen
+      setTimeout(() => {
+        const loadingScreen = document.getElementById('loading-screen');
+        if (loadingScreen) {
+          loadingScreen.style.display = 'none';
+        }
+      }, 600);
+    }
+    
+    // Start initialization
+    initPage().catch(error => {
+      console.error('[Reviews] Initialization error:', error);
+    });
+
+
+    // Initialize i18n
+    async function initializeI18n() {
+      try {
+        if (!window.i18n) {
+          console.error('i18n not loaded');
+          return;
+        }
+        
+        // Wait for i18n to be ready
+        await waitForI18n();
+        
+        // Process all data-i18n attributes
+        if (typeof window.i18n.updateDOM === 'function') {
+          window.i18n.updateDOM();
+        }
+        
+        console.log('[Reviews] i18n initialized and translations applied');
+      } catch (error) {
+        console.error('Error initializing i18n:', error);
+      }
+    }
+
+    // Helper: Wait for i18n to initialize
+    async function waitForI18n(maxWait = 2000) {
+        const startTime = Date.now();
+        while (!window.i18n || typeof window.i18n.t !== 'function' || !window.i18n.isReady()) {
+            if (Date.now() - startTime > maxWait) {
+                console.warn(`i18n not ready after ${maxWait}ms, proceeding anyway`);
+                break;
+            }
+            await new Promise(resolve => setTimeout(resolve, 50));
+        }
+    }
+
+    // Initialize breadcrumb after component loaded
+    async function initBreadcrumb() {
+      // Wait for i18n to be ready
+      await waitForI18n();
+      
+      try {
+        const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+        const breadcrumb = new BreadcrumbRenderer({
+          containerId: 'breadcrumb',
+          items: [
+            { label: 'nav.home', href: 'home.html', icon: 'home' },
+            { label: 'nav.reviews' }
+          ]
+        });
+        breadcrumb.render();
+        
+        // Re-render when i18n is ready or language changes
+        window.addEventListener('i18nReady', () => {
+            console.log('[Breadcrumb] i18n ready, re-rendering...');
+            breadcrumb.render();
+        });
+        window.addEventListener('languagechange', () => {
+            console.log('[Breadcrumb] i18n ready, re-rendering...');
+            breadcrumb.render();
+        });
+      } catch (error) {
+        console.error('Error initializing breadcrumb:', error);
+      }
+    }
+
+    // Initialize theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+
+  <style>
+    /* Futura Font Face */
+    @font-face {
+      font-family: 'Futura';
+      src: url('assets/fonts/futura-book.woff2') format('woff2'),
+           url('assets/fonts/futura-book.woff') format('woff');
+      font-weight: 300 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Futura', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-color);
+      background: var(--background-color);
+    }
+
+    /* Review Renderer Loading & Empty States */
+    .reviews-loading,
+    .reviews-empty-state,
+    .reviews-error-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .reviews-loading .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(10, 186, 181, 0.1);
+      border-top-color: var(--primary-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 24px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .reviews-loading p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .reviews-empty-state .material-symbols-outlined,
+    .reviews-error-state .material-symbols-outlined {
+      font-size: 80px;
+      color: var(--text-tertiary);
+      margin-bottom: 24px;
+      opacity: 0.5;
+    }
+
+    .reviews-empty-state p,
+    .reviews-error-state p {
+      font-family: 'Futura', sans-serif;
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      max-width: 400px;
+    }
+
+    .reviews-empty-state .btn-secondary {
+      padding: 12px 24px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .reviews-empty-state .btn-secondary:hover {
+      background: #089490;
+      transform: translateY(-2px);
+    }
+
+    /* Pagination Styles */
+    #reviewsPagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 2px solid var(--border-color);
+    }
+
+    .pagination-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: transparent;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background: rgba(10, 186, 181, 0.05);
+    }
+
+    .pagination-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .pagination-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .pagination-numbers {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pagination-number {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .pagination-number:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background: rgba(10, 186, 181, 0.05);
+    }
+
+    .pagination-number.active {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+
+    .pagination-ellipsis {
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      color: var(--text-tertiary);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Photo Lightbox */
+    .photo-lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+    }
+
+    .photo-lightbox img {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    .lightbox-close .material-symbols-outlined {
+      font-size: 24px;
+    }
+
+    .font-playfair {
+      font-family: 'Playfair', serif;
+    }
+
+    .font-montserrat {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Loading Screen */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--background-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid var(--border-color);
+      border-top-color: var(--primary-color);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Review Card Styles */
+    .review-card {
+      background: white;
+      border: 1px solid rgba(43, 44, 40, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+
+    .review-card:hover {
+      box-shadow: 0 8px 24px rgba(10, 186, 181, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .reviewer-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-color);
+      flex-shrink: 0;
+    }
+
+    .reviewer-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .reviewer-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-color);
+      margin: 0 0 4px 0;
+    }
+
+    .review-date {
+      font-size: 14px;
+      color: var(--text-tertiary);
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      background: rgba(10, 186, 181, 0.08);
+      border: 1px solid rgba(10, 186, 181, 0.2);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-color);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .verified-badge .material-symbols-outlined {
+      font-size: 16px;
+      font-variation-settings: 'FILL' 1;
+    }
+
+    .review-rating {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .review-rating .stars {
+      display: flex;
+      gap: 2px;
+    }
+
+    .review-rating .stars .material-symbols-outlined {
+      font-size: 20px;
+      color: #FFC107;
+    }
+
+    .review-rating .stars .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1;
+    }
+
+    .service-tag {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 4px 12px;
+      background: rgba(43, 44, 40, 0.04);
+      border-radius: 12px;
+    }
+
+    .review-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-color);
+      margin: 0 0 12px 0;
+      line-height: 1.4;
+    }
+
+    .review-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .review-staff-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: rgba(10, 186, 181, 0.03);
+      border-radius: 12px;
+      border: 1px solid rgba(10, 186, 181, 0.08);
+    }
+
+    .staff-avatar-small {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-color);
+    }
+
+    .staff-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .staff-link:hover {
+      opacity: 0.8;
+    }
+
+    .staff-label {
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .staff-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .staff-link .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--primary-color);
+    }
+
+    .review-photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .review-photos img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .review-photos img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .review-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(43, 44, 40, 0.06);
+    }
+
+    .helpful-btn,
+    .reply-toggle,
+    .view-detail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid rgba(43, 44, 40, 0.12);
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .helpful-btn:hover,
+    .reply-toggle:hover,
+    .view-detail-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background: rgba(10, 186, 181, 0.05);
+    }
+
+    .helpful-btn.active {
+      border-color: var(--primary-color);
+      background: rgba(10, 186, 181, 0.08);
+      color: var(--primary-color);
+    }
+
+    .helpful-btn .material-symbols-outlined,
+    .reply-toggle .material-symbols-outlined,
+    .view-detail-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .ivy-reply {
+      margin-top: 16px;
+      padding: 16px;
+      background: rgba(10, 186, 181, 0.03);
+      border-left: 3px solid var(--primary-color);
+      border-radius: 8px;
+    }
+
+    .reply-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .reply-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .reply-header strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .reply-header span {
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .reply-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ============================================
+       DARK MODE - REVIEW CARDS
+       ============================================ */
+    [data-theme="dark"] .review-card {
+      background: rgba(26, 29, 29, 0.8) !important;
+      border-color: rgba(232, 230, 227, 0.1) !important;
+    }
+
+    [data-theme="dark"] .review-card:hover {
+      box-shadow: 0 8px 24px rgba(10, 186, 181, 0.2) !important;
+      border-color: rgba(10, 186, 181, 0.3) !important;
+    }
+
+    [data-theme="dark"] .reviewer-avatar {
+      border-color: rgba(232, 230, 227, 0.15) !important;
+    }
+
+    [data-theme="dark"] .reviewer-name {
+      color: var(--text-primary-dark, #e8e6e3) !important;
+    }
+
+    [data-theme="dark"] .review-date {
+      color: rgba(232, 230, 227, 0.5) !important;
+    }
+
+    [data-theme="dark"] .verified-badge {
+      background: rgba(10, 186, 181, 0.15) !important;
+      border-color: rgba(10, 186, 181, 0.3) !important;
+      color: #0ABAB5 !important;
+    }
+
+    [data-theme="dark"] .review-title {
+      color: var(--text-primary-dark, #e8e6e3) !important;
+    }
+
+    [data-theme="dark"] .review-text {
+      color: rgba(232, 230, 227, 0.8) !important;
+    }
+
+    [data-theme="dark"] .service-tag {
+      background: rgba(26, 29, 29, 0.6) !important;
+      border-color: rgba(232, 230, 227, 0.15) !important;
+      color: rgba(232, 230, 227, 0.9) !important;
+    }
+
+    [data-theme="dark"] .staff-mention {
+      background: rgba(10, 186, 181, 0.12) !important;
+      color: #0ABAB5 !important;
+    }
+
+    [data-theme="dark"] .review-photo-item {
+      border-color: rgba(232, 230, 227, 0.1) !important;
+    }
+
+    [data-theme="dark"] .review-photo-item::before {
+      background: rgba(0, 0, 0, 0.6) !important;
+    }
+
+    [data-theme="dark"] .helpful-btn {
+      background: rgba(26, 29, 29, 0.6) !important;
+      border-color: rgba(232, 230, 227, 0.15) !important;
+      color: rgba(232, 230, 227, 0.9) !important;
+    }
+
+    [data-theme="dark"] .helpful-btn:hover {
+      background: rgba(10, 186, 181, 0.15) !important;
+      border-color: rgba(10, 186, 181, 0.3) !important;
+      color: #0ABAB5 !important;
+    }
+
+    [data-theme="dark"] .helpful-btn.helpful-active {
+      background: rgba(10, 186, 181, 0.2) !important;
+      border-color: rgba(10, 186, 181, 0.4) !important;
+      color: #0ABAB5 !important;
+    }
+
+    [data-theme="dark"] .reply-toggle,
+    [data-theme="dark"] .view-detail-btn {
+      background: transparent !important;
+      border-color: rgba(232, 230, 227, 0.15) !important;
+      color: rgba(232, 230, 227, 0.9) !important;
+    }
+
+    [data-theme="dark"] .reply-toggle:hover,
+    [data-theme="dark"] .view-detail-btn:hover {
+      background: rgba(10, 186, 181, 0.1) !important;
+      border-color: rgba(10, 186, 181, 0.3) !important;
+      color: #0ABAB5 !important;
+    }
+
+    [data-theme="dark"] .owner-reply {
+      background: rgba(10, 186, 181, 0.08) !important;
+      border-color: rgba(10, 186, 181, 0.2) !important;
+    }
+
+    [data-theme="dark"] .owner-avatar {
+      border-color: rgba(10, 186, 181, 0.3) !important;
+    }
+
+    [data-theme="dark"] .reply-header strong {
+      color: var(--text-primary-dark, #e8e6e3) !important;
+    }
+
+    [data-theme="dark"] .reply-header span {
+      color: rgba(232, 230, 227, 0.5) !important;
+    }
+
+    [data-theme="dark"] .reply-text {
+      color: rgba(232, 230, 227, 0.8) !important;
+    }
+
+    /* Responsive Layout */
+    @media (max-width: 1024px) {
+      .reviews-layout {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+      }
+      
+      .testimonials-featured-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .reviews-section {
+        padding: 48px 0 !important;
+      }
+      
+      .breadcrumb .container {
+        padding: 0 16px !important;
+      }
+      
+      .content-tabs {
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+      
+      .tab-button {
+        padding: 12px 20px !important;
+        font-size: 14px !important;
+      }
+      
+      .testimonials-featured-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+    }
+
+    /* Tab Styles */
+    .tab-button {
+      position: relative;
+    }
+
+    .tab-button.active {
+      color: var(--primary-color) !important;
+      border-bottom-color: var(--primary-color) !important;
+    }
+
+    .tab-button:hover:not(.active) {
+      color: rgba(43, 44, 40, 0.8);
+      background: transparent;
+    }
+
+    .tab-content {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  
+  <script>
+    // Tab switching functionality with hash routing support
+    window.switchTab = function(tabName) {
+      // Update tab buttons
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      
+      // Update tab content
+      document.querySelectorAll('.tab-content').forEach(content => {
+        if (content.dataset.content === tabName) {
+          content.style.display = 'block';
+          content.classList.add('active');
+        } else {
+          content.style.display = 'none';
+          content.classList.remove('active');
+        }
+      });
+      
+      // Load content dynamically based on tab
+      if (tabName === 'testimonials') {
+        loadTestimonialsFeatured();
+      } else if (tabName === 'stories') {
+        // Beauty Journeys grid loads automatically via component
+        console.log('Beauty Journeys tab activated');
+      } else if (tabName === 'gallery') {
+        // Before/After Gallery loads automatically via component
+        console.log('Gallery tab activated');
+      }
+      
+      // Update URL hash
+      window.location.hash = tabName;
+    };
+    
+    // Hash routing - detect hash on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.substring(1); // Remove # character
+      if (hash && ['reviews', 'gallery', 'stories', 'testimonials'].includes(hash)) {
+        switchTab(hash);
+      } else {
+        // Default to reviews tab
+        switchTab('reviews');
+      }
+    });
+    
+    // Handle hash changes (back/forward navigation)
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.substring(1);
+      if (hash && ['reviews', 'gallery', 'stories', 'testimonials'].includes(hash)) {
+        switchTab(hash);
+      }
+    });
+    
+    // Load featured testimonials
+    window.loadTestimonialsFeatured = function() {
+      const grid = document.querySelector('.testimonials-featured-grid');
+      if (!grid || grid.children.length > 0) return; // Already loaded
+      
+      // Sample featured testimonials (in real app, fetch from API)
+      const testimonials = [
+        {
+          name: 'Nguyễn Thanh Hà',
+          service: 'Phun Mày Ombre',
+          avatar: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100&h=100&fit=crop&q=80',
+          quote: 'Mình đã trải nghiệm dịch vụ phun mày ở IVY và rất hài lòng! Chị phun mày rất tỉ mỉ, tư vấn kỹ càng về hình dáng phù hợp với gương mặt. Công nghệ phun mày mới nên không đau, màu sắc tự nhiên lắm.',
+          photo: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&h=400&q=80&fit=crop',
+          date: '15/11/2024'
+        },
+        {
+          name: 'Trần Minh Anh',
+          service: 'Nối Mi 5D',
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&q=80',
+          quote: 'Dịch vụ nối mi tại IVY xuất sắc! Chị nối mi rất khéo tay, mi cong đều, không đau mắt. Độ bền cũng tốt, đã 3 tuần rồi mi vẫn còn rất đẹp. Không gian spa sang trọng, giá cả hợp lý.',
+          photo: 'https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=400&h=400&q=80&fit=crop',
+          date: '12/11/2024'
+        },
+        {
+          name: 'Phạm Thu Hương',
+          service: 'Hydrafacial',
+          avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&q=80',
+          quote: 'Làm Hydrafacial tại IVY, da mình sáng mịn hẳn lên. Máy móc hiện đại, quy trình chuẩn y khoa. Nhân viên tư vấn nhiệt tình, không ép buộc mua thêm dịch vụ. Giá cả minh bạch, phù hợp.',
+          photo: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=400&q=80&fit=crop',
+          date: '08/11/2024'
+        }
+      ];
+      
+      testimonials.forEach(t => {
+        const card = document.createElement('article');
+        card.className = 'testimonial-featured-card';
+        card.innerHTML = `
+          <div style="position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 20px;">
+            <img src="${t.photo}" alt="${t.service}" style="width: 100%; height: 280px; object-fit: cover;">
+            <div style="position: absolute; bottom: 16px; left: 16px; background: rgba(255, 255, 255, 0.95); padding: 8px 16px; border-radius: 20px; backdrop-filter: blur(10px);">
+              <span style="font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--primary-color);">${t.service}</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <img src="${t.avatar}" alt="${t.name}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+            <div>
+              <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 600; color: var(--text-primary); margin: 0 0 4px 0;">${t.name}</h4>
+              <p style="font-family: 'Futura', sans-serif; font-size: 13px; color: var(--text-tertiary); margin: 0;">${t.date}</p>
+            </div>
+          </div>
+          <p style="font-family: 'Futura', sans-serif; font-size: 15px; line-height: 1.7; color: var(--text-secondary); margin: 0;">"${t.quote}"</p>
+        `;
+        grid.appendChild(card);
+      });
+    };
+    
+    // Check URL hash on load
+    document.addEventListener('DOMContentLoaded', function() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'testimonials') {
+        switchTab('testimonials');
+      }
+    });
+  </script>
+  
+  <!-- All scripts loaded inline above via initPage() -->
+</body>
+</html>

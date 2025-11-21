@@ -1,0 +1,583 @@
+<!-- Service Before/After Gallery Component -->
+<section class="service-before-after section-padding" id="beforeAfterSection" style="display: none;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="service.beforeAfter.title">Hình Ảnh Trước & Sau</h2>
+            <p class="section-subtitle" data-i18n="service.beforeAfter.subtitle">
+                Kết quả thực tế từ khách hàng đã trải nghiệm dịch vụ
+            </p>
+        </div>
+        
+        <div class="before-after-content" id="beforeAfterContent">
+            <!-- Will be populated if before/after images exist -->
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-modal" id="beforeAfterLightbox" style="display: none;">
+    <button class="lightbox-close" id="lightboxClose">
+        <span class="material-icons">close</span>
+    </button>
+    <button class="lightbox-prev" id="lightboxPrev">
+        <span class="material-icons">chevron_left</span>
+    </button>
+    <button class="lightbox-next" id="lightboxNext">
+        <span class="material-icons">chevron_right</span>
+    </button>
+    <div class="lightbox-content" id="lightboxContent">
+        <!-- Image comparison slider will be inserted here -->
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<style>
+.service-before-after {
+    background: var(--spa-body, #FFFAFB);
+}
+
+[data-theme="dark"] .service-before-after {
+    background: #0f1010;
+}
+
+.before-after-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.before-after-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 32px;
+}
+
+.comparison-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .comparison-item {
+    background: #1a1a1a;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.comparison-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.comparison-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+}
+
+.comparison-slider img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.comparison-after {
+    clip-path: inset(0 50% 0 0);
+}
+
+.comparison-handle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: var(--ivy-primary, #0ABAB5);
+    transform: translateX(-50%);
+    cursor: ew-resize;
+    z-index: 10;
+}
+
+.comparison-handle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    background: white;
+    border: 3px solid var(--ivy-primary, #0ABAB5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.comparison-handle::after {
+    content: '⟷';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--ivy-primary, #0ABAB5);
+    font-size: 20px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.comparison-labels {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.comparison-label {
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 4px;
+}
+
+.comparison-label.after {
+    background: var(--ivy-primary, #0ABAB5);
+}
+
+.comparison-caption {
+    padding: 16px;
+    text-align: center;
+}
+
+.comparison-caption p {
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(43, 44, 40, 0.8);
+    margin: 0;
+}
+
+[data-theme="dark"] .comparison-caption p {
+    color: rgba(232, 230, 227, 0.8);
+}
+
+.comparison-expand {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 5;
+}
+
+.comparison-expand:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    transform: scale(1.1);
+}
+
+.comparison-expand .material-icons {
+    font-size: 20px;
+}
+
+/* Lightbox Styles */
+.lightbox-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10001;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: var(--ivy-primary, #0ABAB5);
+    border-color: var(--ivy-primary, #0ABAB5);
+    transform: scale(1.1);
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 20px;
+}
+
+.lightbox-prev {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-next {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-content {
+    max-width: 1200px;
+    max-height: 80vh;
+    width: 100%;
+    position: relative;
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Futura', sans-serif;
+    font-size: 14px;
+    text-align: center;
+    max-width: 600px;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .before-after-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .lightbox-prev,
+    .lightbox-next {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .lightbox-prev {
+        left: 10px;
+    }
+    
+    .lightbox-next {
+        right: 10px;
+    }
+    
+    .lightbox-caption {
+        bottom: 80px;
+        max-width: calc(100% - 40px);
+    }
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // I18N translations
+    const i18n = {
+        vi: {
+            before: 'Trước',
+            after: 'Sau',
+            clickToExpand: 'Click để phóng to',
+            of: 'của'
+        },
+        en: {
+            before: 'Before',
+            after: 'After',
+            clickToExpand: 'Click to expand',
+            of: 'of'
+        }
+    };
+    
+    let currentLightboxIndex = 0;
+    let beforeAfterImages = [];
+    
+    function initComparisonSlider(container, index) {
+        const handle = container.querySelector('.comparison-handle');
+        const afterImg = container.querySelector('.comparison-after');
+        
+        if (!handle || !afterImg) return;
+        
+        let isDragging = false;
+        
+        function updatePosition(e) {
+            const rect = container.getBoundingClientRect();
+            const x = (e.type.includes('touch') ? e.touches[0].clientX : e.clientX) - rect.left;
+            const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            
+            handle.style.left = percentage + '%';
+            afterImg.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+        }
+        
+        function startDrag(e) {
+            isDragging = true;
+            updatePosition(e);
+            e.preventDefault();
+        }
+        
+        function stopDrag() {
+            isDragging = false;
+        }
+        
+        function onMove(e) {
+            if (!isDragging) return;
+            updatePosition(e);
+        }
+        
+        // Mouse events
+        handle.addEventListener('mousedown', startDrag);
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', stopDrag);
+        
+        // Touch events
+        handle.addEventListener('touchstart', startDrag);
+        document.addEventListener('touchmove', onMove);
+        document.addEventListener('touchend', stopDrag);
+        
+        // Click to expand
+        container.addEventListener('click', function(e) {
+            if (e.target === handle || handle.contains(e.target)) return;
+            openLightbox(index);
+        });
+    }
+    
+    function openLightbox(index) {
+        currentLightboxIndex = index;
+        const modal = document.getElementById('beforeAfterLightbox');
+        const content = document.getElementById('lightboxContent');
+        const caption = document.getElementById('lightboxCaption');
+        const counter = document.getElementById('lightboxCounter');
+        const lang = localStorage.getItem('language') || 'vi';
+        const t = i18n[lang];
+        
+        if (!modal || !content) return;
+        
+        const item = beforeAfterImages[index];
+        
+        content.innerHTML = `
+            <div class="comparison-slider" style="max-height: 70vh;">
+                <img src="${item.before}" alt="${t.before}" class="comparison-before">
+                <img src="${item.after}" alt="${t.after}" class="comparison-after">
+                <div class="comparison-handle"></div>
+                <div class="comparison-labels">
+                    <span class="comparison-label before">${t.before}</span>
+                    <span class="comparison-label after">${t.after}</span>
+                </div>
+            </div>
+        `;
+        
+        const captionText = item.caption?.[lang] || item.caption?.vi || '';
+        caption.textContent = captionText;
+        caption.style.display = captionText ? 'block' : 'none';
+        
+        counter.textContent = `${index + 1} ${t.of} ${beforeAfterImages.length}`;
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        // Initialize slider in lightbox
+        const sliderEl = content.querySelector('.comparison-slider');
+        if (sliderEl) {
+            initComparisonSlider(sliderEl, index);
+        }
+    }
+    
+    function closeLightbox() {
+        const modal = document.getElementById('beforeAfterLightbox');
+        if (modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    }
+    
+    function showPrevious() {
+        currentLightboxIndex = (currentLightboxIndex - 1 + beforeAfterImages.length) % beforeAfterImages.length;
+        openLightbox(currentLightboxIndex);
+    }
+    
+    function showNext() {
+        currentLightboxIndex = (currentLightboxIndex + 1) % beforeAfterImages.length;
+        openLightbox(currentLightboxIndex);
+    }
+    
+    let beforeAfterRetryCount = 0;
+    const beforeAfterMaxRetries = 20;
+    
+    async function initBeforeAfter() {
+        if (!window.serviceData) {
+            beforeAfterRetryCount++;
+            if (beforeAfterRetryCount < beforeAfterMaxRetries) {
+                setTimeout(initBeforeAfter, 100);
+                return;
+            } else {
+                console.error('detail-before-after: window.serviceData not available. Component hidden.');
+                const section = document.getElementById('beforeAfterSection');
+                if (section) section.style.display = 'none';
+                return;
+            }
+        }
+        
+        const currentService = window.serviceData;
+        const lang = localStorage.getItem('language') || 'vi';
+        const t = i18n[lang];
+        const sectionEl = document.getElementById('beforeAfterSection');
+        const contentEl = document.getElementById('beforeAfterContent');
+        
+        if (!sectionEl || !contentEl) return;
+        
+        try {
+            // Load gallery from separate JSON file
+            const response = await fetch('../assets/data/before-after-gallery.json');
+            const data = await response.json();
+            
+            // Filter images by serviceId
+            const images = data.gallery.filter(item => 
+                item.serviceId === currentService.id
+            );
+            
+            if (!images || images.length === 0) {
+                console.log('No before/after images found for service:', currentService.id);
+                sectionEl.style.display = 'none';
+                return;
+            }
+            
+            console.log(`Found ${images.length} before/after images for ${currentService.id}`);
+            beforeAfterImages = images;
+            sectionEl.style.display = 'block';
+            
+            let html = '<div class="before-after-grid">';
+            
+            images.forEach((item, index) => {
+                const caption = item.caption?.[lang] || item.caption?.vi || '';
+                const timeline = item.timeline || '';
+                
+                html += `
+                    <div class="comparison-item">
+                        <div class="comparison-slider">
+                            <img src="${item.before}" alt="${t.before}" class="comparison-before" onerror="this.src='assets/images/services/default-before.jpg'">
+                            <img src="${item.after}" alt="${t.after}" class="comparison-after" onerror="this.src='assets/images/services/default-after.jpg'">
+                            <div class="comparison-handle"></div>
+                            <div class="comparison-labels">
+                                <span class="comparison-label before">${t.before}</span>
+                                <span class="comparison-label after">${t.after}</span>
+                            </div>
+                        </div>
+                        ${caption || timeline ? `
+                            <div class="comparison-caption">
+                                ${caption ? `<p>${caption}</p>` : ''}
+                                ${timeline ? `<span class="timeline-badge">${timeline}</span>` : ''}
+                            </div>
+                        ` : ''}
+                        <button class="comparison-expand" aria-label="${t.clickToExpand}">
+                            <span class="material-icons">fullscreen</span>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            
+            contentEl.innerHTML = html;
+            sectionEl.style.display = 'block';
+            
+            // Initialize comparison sliders
+            const sliders = contentEl.querySelectorAll('.comparison-slider');
+            sliders.forEach((slider, index) => {
+                initComparisonSlider(slider, index);
+            });
+            
+        } catch (error) {
+            console.error('Error loading before/after gallery:', error);
+            sectionEl.style.display = 'none';
+        }
+        
+        // Setup lightbox controls
+        const closeBtn = document.getElementById('lightboxClose');
+        const prevBtn = document.getElementById('lightboxPrev');
+        const nextBtn = document.getElementById('lightboxNext');
+        const modal = document.getElementById('beforeAfterLightbox');
+        
+        if (closeBtn) closeBtn.onclick = closeLightbox;
+        if (prevBtn) prevBtn.onclick = showPrevious;
+        if (nextBtn) nextBtn.onclick = showNext;
+        
+        // Close on background click
+        if (modal) {
+            modal.onclick = function(e) {
+                if (e.target === modal) closeLightbox();
+            };
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (modal.style.display !== 'flex') return;
+            
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrevious();
+            if (e.key === 'ArrowRight') showNext();
+        });
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initBeforeAfter);
+    } else {
+        initBeforeAfter();
+    }
+    
+    window.addEventListener('languageChanged', initBeforeAfter);
+})();
+</script>

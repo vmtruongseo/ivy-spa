@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futura Font Weight Test</title>
+    <style>
+        /* Inline Futura @font-face rules */
+        @font-face {
+            font-family: 'Futura';
+            src: url('../assets/fonts/FUTURA-VH/SFUFuturaLight.TTF') format('truetype');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Futura';
+            src: url('../assets/fonts/FUTURA-VH/SFUFuturaLight.TTF') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Futura';
+            src: url('../assets/fonts/FUTURA-VH/SFUFuturaRegular.TTF') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Futura';
+            src: url('../assets/fonts/FUTURA-VH/SFUFuturaBold.TTF') format('truetype');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #FFFAFB;
+            color: #2B2C28;
+        }
+        .test-section {
+            margin-bottom: 40px;
+            padding: 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .test-row {
+            margin: 16px 0;
+            padding: 16px;
+            border-left: 4px solid #0ABAB5;
+            background: #F5FEFD;
+        }
+        .weight-label {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .test-text {
+            font-family: 'Futura', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .computed-weight {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #999;
+            margin-top: 4px;
+        }
+        h1 {
+            font-family: 'Playfair', serif;
+            color: #0ABAB5;
+        }
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            background: #FEF3C7;
+            border-left: 4px solid #F59E0B;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Futura Font Weight Test</h1>
+    
+    <div class="alert">
+        <strong>⚠️ Kiểm tra:</strong> Mở DevTools (F12) → Console để xem computed font-weight thực tế
+    </div>
+
+    <div class="test-section">
+        <h2>Test Font Weights</h2>
+        
+        <div class="test-row">
+            <div class="weight-label">font-weight: 300 (Light)</div>
+            <div class="test-text" style="font-weight: 300;" id="weight-300">
+                The quick brown fox jumps over the lazy dog. Trải nghiệm spa đẳng cấp tại IVY Beauty.
+            </div>
+            <div class="computed-weight" data-weight="300">Computed weight: <span></span></div>
+        </div>
+
+        <div class="test-row">
+            <div class="weight-label">font-weight: 400 (Book) ← DEFAULT BODY TEXT</div>
+            <div class="test-text" style="font-weight: 400;" id="weight-400">
+                The quick brown fox jumps over the lazy dog. Trải nghiệm spa đẳng cấp tại IVY Beauty.
+            </div>
+            <div class="computed-weight" data-weight="400">Computed weight: <span></span></div>
+        </div>
+
+        <div class="test-row">
+            <div class="weight-label">font-weight: 500 (Regular)</div>
+            <div class="test-text" style="font-weight: 500;" id="weight-500">
+                The quick brown fox jumps over the lazy dog. Trải nghiệm spa đẳng cấp tại IVY Beauty.
+            </div>
+            <div class="computed-weight" data-weight="500">Computed weight: <span></span></div>
+        </div>
+
+        <div class="test-row">
+            <div class="weight-label">font-weight: 600 (Bold) ⚠️ KHÔNG DÙNG CHO FUTURA</div>
+            <div class="test-text" style="font-weight: 600;" id="weight-600">
+                The quick brown fox jumps over the lazy dog. Trải nghiệm spa đẳng cấp tại IVY Beauty.
+            </div>
+            <div class="computed-weight" data-weight="600">Computed weight: <span></span></div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Font Loading Status</h2>
+        <div id="font-status"></div>
+    </div>
+
+    <script>
+        // Check computed font weights
+        document.addEventListener('DOMContentLoaded', function() {
+            const weights = [300, 400, 500, 600];
+            weights.forEach(weight => {
+                const element = document.getElementById(`weight-${weight}`);
+                const computedStyle = window.getComputedStyle(element);
+                const actualWeight = computedStyle.fontWeight;
+                const actualFamily = computedStyle.fontFamily;
+                
+                const display = document.querySelector(`[data-weight="${weight}"] span`);
+                display.textContent = `${actualWeight} (Font: ${actualFamily})`;
+                
+                // Highlight if not matching
+                if (parseInt(actualWeight) !== weight) {
+                    display.style.color = '#EF4444';
+                    display.style.fontWeight = 'bold';
+                    display.textContent += ' ❌ NOT MATCHING!';
+                } else {
+                    display.style.color = '#10B981';
+                    display.textContent += ' ✅';
+                }
+            });
+
+            // Check if Futura is loaded
+            document.fonts.ready.then(() => {
+                const fontStatus = document.getElementById('font-status');
+                const futuraFonts = [];
+                
+                document.fonts.forEach(font => {
+                    if (font.family.includes('Futura')) {
+                        futuraFonts.push(`✅ ${font.family} - ${font.weight} - ${font.style} - ${font.status}`);
+                    }
+                });
+
+                if (futuraFonts.length > 0) {
+                    fontStatus.innerHTML = `
+                        <p style="color: #10B981; font-weight: bold;">✅ Futura fonts loaded successfully!</p>
+                        <pre style="background: #f5f5f5; padding: 12px; border-radius: 4px; font-size: 12px;">${futuraFonts.join('\n')}</pre>
+                    `;
+                } else {
+                    fontStatus.innerHTML = '<p style="color: #EF4444; font-weight: bold;">❌ No Futura fonts detected!</p>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

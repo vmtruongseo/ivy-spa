@@ -1,0 +1,22 @@
+{
+  "name": "ivy-beauty-spa",
+  "version": "1.0.0",
+  "description": "IVY Beauty & Spa - Luxury Medical Aesthetics Website",
+  "scripts": {
+    "start": "http-server . -p 8000 -o /home.html",
+    "dev": "http-server . -p 8000 -c-1",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "spa",
+    "beauty",
+    "medical-aesthetics",
+    "website"
+  ],
+  "author": "IVY Beauty & Spa",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
