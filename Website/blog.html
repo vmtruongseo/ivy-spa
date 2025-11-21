@@ -32,7 +32,6 @@
   <link rel="stylesheet" href="assets/css/ivy-utilities.css">
   <link rel="stylesheet" href="assets/css/layout-fix.css">
   <link rel="stylesheet" href="assets/css/mobile-optimization.css">
-  <link rel="stylesheet" href="assets/css/blog-components.css">
 
   <!-- Tailwind CSS CDN with IVY Custom Config -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -160,6 +159,9 @@
     <!-- Breadcrumb (auto-loaded by Script Manager) -->
     <div id="breadcrumb"></div>
 
+    <!-- Cart Sidebar Script -->
+    <script type="module" src="assets/js/dist/components/cart-sidebar.js?v=2025-11-20"></script>
+
     <!-- Blog Hero -->
     <div id="blogHero"></div>
 
@@ -196,11 +198,12 @@
     <!-- Floating Buttons -->
     <div id="floatingButtons"></div>
 
-    <!-- Cart Sidebar -->
-    <div id="cartSidebar"></div>
-
     <!-- Booking Modal -->
-    <div id="bookingModal"></div>
+    
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar"></div>
+
+  <div id="bookingModal"></div>
   </div>
 
   <script>
@@ -289,7 +292,7 @@
       { id: 'footer', path: 'components/footer.html' },
       { id: 'floatingButtons', path: 'components/quick-contact-dock.html' },
       { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
-      { id: 'bookingModal', path: 'components/booking-modal.html' },
+                { id: 'bookingModal', path: 'components/booking-modal.html' },
       { id: 'goToTop', path: 'components/go-to-top.html' },
       { id: 'blogHero', path: 'components/blog/blog-hero.html' },
       { id: 'blogFeatured', path: 'components/blog/blog-featured.html' },

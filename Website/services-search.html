@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -18,6 +18,7 @@
     <!-- IVY Theme System -->
     <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
     <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/ivy-utilities.css">
     <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
     <link rel="stylesheet" href="assets/css/layout-fix.css">
 
@@ -54,80 +55,18 @@
             user-select: none;
         }
         
-        /* Skip-to-content and loading-screen styles now in components */
-        
-        /* Breadcrumb */
-        .breadcrumb {
-            background: #FFFAFB;
-            padding: 1rem 0;
-            border-bottom: 1px solid rgba(43, 44, 40, 0.1);
-        }
-        
-        .breadcrumb-list {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        
-        .breadcrumb-item {
-            display: flex;
-            align-items: center;
-        }
-        
-        .breadcrumb-link {
-            color: #0ABAB5;
-            text-decoration: none;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.875rem;
-            display: flex;
-            align-items: center;
-            transition: color 0.3s ease;
-        }
-        
-        .breadcrumb-link:hover {
-            color: #088C88;
-        }
-        
-        .breadcrumb-link .material-icons {
-            font-size: 1.25rem;
-        }
-        
-        .breadcrumb-separator {
-            color: rgba(43, 44, 40, 0.4);
-            font-size: 1rem;
-        }
-        
-        .breadcrumb-current {
-            color: #2B2C28;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.875rem;
-            font-weight: 500;
-        }
-        
-        /* Container fix for centered layout */
-        .container {
-            max-width: 1280px;
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: 1.5rem;
-            padding-right: 1.5rem;
-        }
-        
-        @media (min-width: 1536px) {
-            .container {
-                max-width: 1400px;
-            }
-        }
+        /* Skip to content - hidden until focused */
+        /* Skip-to-content styles now in components/skip-to-content.html */
+        /* Loading screen styles now in components/loading-screen.html */
+        /* Breadcrumb styles now in breadcrumb-renderer.js */
+        /* Container utility now in ivy-utilities.css */
     </style>
 </head>
 <body>
-    <!-- Skip to content (component) -->
+    <!-- Skip to content for accessibility -->
     <div id="skipToContent"></div>
 
-    <!-- Loading Screen (component) -->
+    <!-- Loading Screen -->
     <div id="loadingScreen"></div>
 
     <!-- Global Header -->
@@ -182,7 +121,7 @@
         // Initialize breadcrumb after component loaded
         async function initBreadcrumb() {
             try {
-                const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+                const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
                 const breadcrumb = new BreadcrumbRenderer({
                     containerId: 'breadcrumb',
                     items: [
@@ -202,10 +141,8 @@
         }
 
         const components = [
-            // Accessibility & Loading (must load first)
-            { id: 'skipToContent', path: 'components/skip-to-content.html' },
             { id: 'loadingScreen', path: 'components/loading-screen.html' },
-            
+            { id: 'skipToContent', path: 'components/skip-to-content.html' },
             { id: 'globalHeader', path: 'components/global-header-center.html' },
             { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
             { id: 'breadcrumb', path: 'components/breadcrumb.html' },
@@ -235,6 +172,12 @@
                             const scripts = container.querySelectorAll('script');
                             scripts.forEach(script => {
                                 const newScript = document.createElement('script');
+                                // Add type="module" for ES6 modules (TypeScript compiled files)
+                                if (script.type) {
+                                    newScript.type = script.type;
+                                } else if (script.src && script.src.includes('/dist/')) {
+                                    newScript.type = 'module';
+                                }
                                 if (script.src) {
                                     newScript.src = script.src;
                                 } else {
@@ -258,6 +201,17 @@
                 window.reinitGlobalHeader();
             }
             
+            // Re-initialize global search (CRITICAL: must be called after globalSearchPanel component loaded)
+            if (typeof window.reinitGlobalSearch === 'function') {
+                console.log('[Services Search] Reinitializing global search...');
+                const searchInitialized = window.reinitGlobalSearch();
+                if (searchInitialized) {
+                    console.log('[Services Search] ✅ Global search initialized');
+                } else {
+                    console.error('[Services Search] ❌ Global search failed to initialize');
+                }
+            }
+            
             if (typeof initBookingModal === 'function') {
                 initBookingModal();
             }
@@ -267,7 +221,7 @@
             }
             
             // Hide loading screen
-            const loadingScreen = document.querySelector('.loading-screen');
+            const loadingScreen = document.getElementById('loadingScreen');
             if (loadingScreen) {
                 loadingScreen.classList.add('hidden');
                 setTimeout(() => loadingScreen.remove(), 300);
@@ -276,13 +230,14 @@
     </script>
 
     <!-- Load External Scripts (Blocking - Same as pricing.html) -->
-    <script src="assets/js/i18n.js"></script>
-    <script src="assets/js/global-header.js"></script>
-    <script src="assets/js/global-search.js"></script>
-    <script src="assets/js/booking-modal.js"></script>
-    <script src="assets/js/quick-contact-dock.js"></script>
-    <script src="assets/js/quick-view-modal.js"></script>
-    <script src="assets/js/service-filter.js"></script>
+    <script type="module" src="assets/js/dist/utils/i18n.js"></script>
+    <script type="module" src="assets/js/dist/pages/global-header.js"></script>
+    <script type="module" src="assets/js/dist/components/global-search.js"></script>
+    <script type="module" src="assets/js/dist/utils/global-hotkeys.js?v=2025-11-18"></script>
+    <script type="module" src="assets/js/dist/components/booking-modal.js"></script>
+    <script type="module" src="assets/js/dist/components/quick-contact-dock.js"></script>
+    <script type="module" src="assets/js/dist/components/quick-view-modal.js"></script>
+    <script type="module" src="assets/js/dist/components/service-filter.js"></script>
 
     <!-- Theme Toggle Initialization -->
     <script>

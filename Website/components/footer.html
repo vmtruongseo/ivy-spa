@@ -1,4 +1,4 @@
-﻿<!-- Global Footer Component -->
+<!-- Global Footer Component -->
 <footer id="global-footer" class="footer">
     <div class="footer-container">
         <!-- Main Footer Content -->
@@ -111,7 +111,7 @@
         <!-- Branches Section (New Separate Section) -->
         <div class="footer-branches-section">
             <h3 class="footer-section-title">Hệ Thống Chi Nhánh</h3>
-            <div class="footer-branches-grid" id="footerBranchesGrid">
+            <div id="branchLinksContainer" class="footer-branches-container">
                 <!-- Loading -->
                 <div class="footer-loading">
                     <span>Đang tải chi nhánh...</span>
@@ -463,6 +463,11 @@
     border-bottom: 1px solid rgba(43, 44, 40, 0.1);
 }
 
+#branchLinksContainer {
+    display: flex;
+    gap: 24px;
+}
+
 [data-theme="dark"] .footer-branches-section {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -773,7 +778,7 @@
     }
     
     function updateFooterBranchesGrid(locations) {
-        const gridEl = document.getElementById('footerBranchesGrid');
+        const gridEl = document.getElementById('branchLinksContainer');
         if (!gridEl) return;
         
         const lang = localStorage.getItem('language') || 'vi';
@@ -932,6 +937,12 @@
         const scripts = placeholder.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
+            // Add type="module" for ES6 modules (TypeScript compiled files)
+            if (oldScript.type) {
+                newScript.type = oldScript.type;
+            } else if (oldScript.src && oldScript.src.includes('/dist/')) {
+                newScript.type = 'module';
+            }
             if (oldScript.src) {
                 newScript.src = oldScript.src;
             } else {

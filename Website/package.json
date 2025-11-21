@@ -1,22 +1,52 @@
 {
-  "name": "ivy-beauty-spa",
-  "version": "1.0.0",
-  "description": "IVY Beauty & Spa - Luxury Medical Aesthetics Website",
+  "name": "ivyspa-website",
+  "version": "2.0.0",
+  "description": "IVY Beauty & Spa Website - Main Codebase",
+  "main": "index.js",
   "scripts": {
-    "start": "http-server . -p 8000 -o /home.html",
-    "dev": "http-server . -p 8000 -c-1",
-    "serve": "python -m http.server 8000"
+    "dev": "tsc --watch",
+    "serve": "npx http-server . -p 8080 -o",
+    "dev:serve": "npm run build && npm run serve",
+    "build": "tsc",
+    "build:prod": "tsc && npm run minify",
+    "minify": "esbuild assets/js/dist/**/*.js --minify --outdir=assets/js/dist --allow-overwrite",
+    "type-check": "tsc --noEmit",
+    "clean": "rimraf assets/js/dist",
+    "prebuild": "npm run clean",
+    "lint": "eslint assets/js/src --ext .ts",
+    "lint:fix": "eslint assets/js/src --ext .ts --fix",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "jest",
+    "test:e2e": "playwright test"
   },
   "keywords": [
+    "typescript",
     "spa",
-    "beauty",
     "medical-aesthetics",
-    "website"
+    "ivy-spa"
   ],
   "author": "IVY Beauty & Spa",
-  "license": "UNLICENSED",
-  "private": true,
+  "license": "MIT",
   "devDependencies": {
-    "http-server": "^14.1.1"
+    "@playwright/test": "^1.56.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.10.0",
+    "@types/web": "^0.0.138",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "esbuild": "^0.19.8",
+    "eslint": "^8.55.0",
+    "http-server": "^14.1.1",
+    "jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "rimraf": "^5.0.5",
+    "ts-jest": "^29.4.5",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
   }
 }

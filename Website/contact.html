@@ -173,10 +173,11 @@
   <!-- Floating Buttons -->
   <div id="floating-buttons-placeholder"></div>
 
+  <!-- Booking Modal -->
+  
   <!-- Cart Sidebar -->
   <div id="cart-sidebar-placeholder"></div>
 
-  <!-- Booking Modal -->
   <div id="booking-modal-placeholder"></div>
 
   <!-- Scripts -->
@@ -277,6 +278,8 @@
         initBookingModal();
       }
       
+      console.log('All contact page components loaded');
+      
       // CRITICAL: Load locations.json and services.json BEFORE loading contact form
       try {
         console.log('⏳ Loading locations and services data...');
@@ -307,7 +310,6 @@
         console.error('❌ Error loading contact form data:', error);
       }
       
-      console.log('All contact page components loaded');
       // Hide loading screen
       const loader = document.getElementById('loadingScreen');
       if (loader) {

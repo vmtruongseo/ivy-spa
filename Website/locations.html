@@ -19,6 +19,7 @@
     <!-- IVY Theme System -->
     <link rel="stylesheet" href="assets/css/ivy-theme-variables.css">
     <link rel="stylesheet" href="assets/css/ivy-components.css">
+    <link rel="stylesheet" href="assets/css/ivy-utilities.css">
     <link rel="stylesheet" href="assets/css/theme.css?v=2025-11-13-inline">
     <link rel="stylesheet" href="assets/css/layout-fix.css">
     
@@ -47,89 +48,7 @@
     </script>
     
     <style>
-    /* Page Hero Section */
-    .page-hero {
-        padding: 140px 0 100px; /* Increased padding for more breathing room */
-        background: linear-gradient(135deg, 
-            rgba(10, 186, 181, 0.05) 0%, 
-            rgba(191, 152, 80, 0.05) 100%);
-    }
-    
-    [data-theme="dark"] .page-hero {
-        background: linear-gradient(135deg, 
-            rgba(10, 186, 181, 0.1) 0%, 
-            rgba(191, 152, 80, 0.1) 100%);
-    }
-    
-    .page-hero .container {
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: 0 24px;
-    }
-    
-    .hero-content {
-        text-align: center;
-        max-width: 800px;
-        margin: 0 auto;
-    }
-    
-    .hero-label {
-        display: inline-block;
-        padding: 6px 16px;
-        background: rgba(10, 186, 181, 0.1);
-        color: var(--ivy-primary, #0ABAB5);
-        border-radius: 20px;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 20px;
-    }
-    
-    .hero-title {
-        font-family: 'Playfair', serif;
-        font-size: 52px;
-        font-weight: 700;
-        color: var(--ivy-ink, #2B2C28);
-        line-height: 1.2;
-        margin-bottom: 24px;
-    }
-    
-    [data-theme="dark"] .hero-title {
-        color: var(--ivy-ink, #e8e6e3);
-    }
-    
-    .hero-title .text-highlight {
-        color: var(--ivy-primary, #0ABAB5);
-    }
-    
-    .hero-description {
-        font-family: 'Futura', sans-serif;
-        font-size: 18px;
-        font-weight: 400; /* Ensure Futura stays at regular weight */
-        color: rgba(43, 44, 40, 0.7);
-        line-height: 1.6;
-        margin: 0;
-    }
-    
-    [data-theme="dark"] .hero-description {
-        color: rgba(232, 230, 227, 0.7);
-    }
-    
-    @media (max-width: 768px) {
-        .page-hero {
-            padding: 100px 0 80px; /* Adjusted mobile padding */
-        }
-        
-        .hero-title {
-            font-size: 36px;
-        }
-        
-        .hero-description {
-            font-size: 16px;
-        }
-    }
+    /* Hero utilities now in ivy-utilities.css */
     </style>
 </head>
 <body>
@@ -173,11 +92,12 @@
     <!-- Footer -->
     <div id="footer-placeholder"></div>
 
-    <!-- Cart Sidebar -->
-    <div id="cart-sidebar-placeholder"></div>
-
     <!-- Booking Modal -->
-    <div id="booking-modal-placeholder"></div>
+    
+  <!-- Cart Sidebar -->
+  <div id="cart-sidebar-placeholder"></div>
+
+  <div id="booking-modal-placeholder"></div>
 
     <!-- Global Search Panel -->
     <div id="search-panel-placeholder"></div>
@@ -201,6 +121,12 @@
         const scripts = tempDiv.querySelectorAll('script');
         scripts.forEach(script => {
           const newScript = document.createElement('script');
+          // Add type="module" for ES6 modules (TypeScript compiled files)
+          if (script.type) {
+            newScript.type = script.type;
+          } else if (script.src && script.src.includes('/dist/')) {
+            newScript.type = 'module';
+          }
           if (script.src) {
             newScript.src = script.src;
           } else {
@@ -246,7 +172,7 @@
     // Initialize breadcrumb
     async function initBreadcrumb() {
       try {
-        const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+        const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
         const breadcrumb = new BreadcrumbRenderer({
           containerId: 'breadcrumb',
           items: [
@@ -266,13 +192,14 @@
     </script>
 
     <!-- Global Header JavaScript -->
-    <script src="assets/js/global-header.js"></script>
+    <script type="module" src="assets/js/dist/pages/global-header.js"></script>
     
     <!-- Global Search -->
-    <script src="assets/js/global-search.js"></script>
+    <script type="module" src="assets/js/dist/components/global-search.js"></script>
+    <script type="module" src="assets/js/dist/utils/global-hotkeys.js?v=2025-11-18"></script>
     
     <!-- Booking Modal -->
-    <script src="assets/js/booking-modal.js"></script>
-    <script src="assets/js/i18n.js"></script>
+    <script type="module" src="assets/js/dist/components/booking-modal.js"></script>
+    <script type="module" src="assets/js/dist/utils/i18n.js"></script>
 </body>
 </html>

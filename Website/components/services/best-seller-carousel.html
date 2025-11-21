@@ -230,6 +230,7 @@
         box-shadow: 
             0 -8px 32px rgba(10, 186, 181, 0.15),
             inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        padding-top: 60px; /* Push content down to keep title in safe viewing area */
     }
     
     /* Remove gradient fade - not needed when filling entire card */
@@ -502,6 +503,8 @@
         .best-seller-card:hover .card-content,
         .best-seller-card.show-description .card-content {
             height: 100%;
+            padding-top: 40px; /* Push content down to keep title in safe viewing area */
+
         }
         
         .card-title {
@@ -542,6 +545,8 @@
         .best-seller-card.show-description .card-content {
             height: 100%;
             background: rgba(255, 250, 251, 0.95);
+            padding-top: 24px; /* Push content down to keep title in safe viewing area */
+
         }
         
         .card-category {
@@ -635,4 +640,4 @@
     </div>
 </section>
 
-<script src="../assets/js/best-seller-carousel.js"></script>
+<script type="module" src="../assets/js/dist/components/best-seller-carousel.js"></script>

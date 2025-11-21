@@ -612,6 +612,98 @@
       }
     },
     {
+      "id": "tools",
+      "label": {
+        "vi": "Tiện Ích",
+        "en": "Tools"
+      },
+      "href": "#",
+      "megamenu": {
+        "columns": [
+          {
+            "title": {
+              "vi": "Đặt Lịch & Mua Hàng",
+              "en": "Booking & Shopping"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Đặt Lịch Dịch Vụ",
+                  "en": "Book Appointment"
+                },
+                "href": "/booking.html",
+                "icon": "event_available"
+              },
+              {
+                "label": {
+                  "vi": "Mua Sản Phẩm",
+                  "en": "Shop Products"
+                },
+                "href": "/products.html",
+                "icon": "shopping_bag"
+              },
+              {
+                "label": {
+                  "vi": "Theo Dõi Đơn Hàng",
+                  "en": "Track Order"
+                },
+                "href": "/track-order.html",
+                "icon": "local_shipping"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Tài Liệu Y Tế",
+              "en": "Medical Documents"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Phiếu Cam Kết Điều Trị",
+                  "en": "Consent Forms"
+                },
+                "href": "/consent-forms.html",
+                "icon": "assignment"
+              },
+              {
+                "label": {
+                  "vi": "Hồ Sơ Sức Khỏe",
+                  "en": "Health Records"
+                },
+                "href": "/consent-forms.html#health-records",
+                "icon": "folder_shared"
+              }
+            ]
+          },
+          {
+            "title": {
+              "vi": "Tài Khoản",
+              "en": "Account"
+            },
+            "items": [
+              {
+                "label": {
+                  "vi": "Lịch Hẹn Của Tôi",
+                  "en": "My Appointments"
+                },
+                "href": "/booking.html#my-bookings",
+                "icon": "calendar_month"
+              },
+              {
+                "label": {
+                  "vi": "Đơn Hàng Của Tôi",
+                  "en": "My Orders"
+                },
+                "href": "/track-order.html",
+                "icon": "receipt_long"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "faq",
       "label": {
         "vi": "FAQ",
@@ -729,8 +821,8 @@
     }
   ],
   "meta": {
-    "version": "1.0.0",
-    "lastUpdated": "2025-11-10",
+    "version": "2.0.0",
+    "lastUpdated": "2025-11-20",
     "defaultLanguage": "vi"
   }
 }

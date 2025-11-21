@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -477,30 +477,36 @@
     <div id="prefooterCta"></div>
     <div id="footer"></div>
     <div id="quickContactDock"></div>
-    <div id="cartSidebar"></div>
-    <div id="bookingModal"></div>
+    
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar"></div>
+
+  <div id="bookingModal"></div>
     <div id="journeyDetailModal"></div>
     <div id="goToTop"></div>
 
     <!-- Early Load Scripts -->
-    <script src="assets/js/i18n.js"></script>
-    <script>
-        // Initialize i18n system
-        function initializeI18n() {
-            if (typeof I18n !== 'undefined') {
-                const i18n = new I18n();
-                i18n.loadTranslations(i18n.currentLanguage, 'common').then(() => {
-                    i18n.translatePage();
+    <script type="module">
+        // Import i18n module (it auto-initializes global instance)
+        import I18n from './assets/js/dist/utils/i18n.js';
+        
+        // The module already creates window.I18n and window.i18n
+        // Just ensure it's initialized
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.i18n && typeof window.i18n.init === 'function') {
+                window.i18n.init('common').then(() => {
+                    window.i18n.enableAutoUpdate();
                     window.dispatchEvent(new Event('i18nReady'));
                 });
-                
-                window.addEventListener('languagechange', (e) => {
-                    i18n.loadTranslations(e.detail.language, 'common').then(() => {
-                        i18n.translatePage();
-                    });
-                });
             }
-        }
+        });
+        
+        // Initialize function for components
+        window.initializeI18n = function() {
+            if (window.i18n && window.i18n.isReady()) {
+                window.i18n.updateDOM();
+            }
+        };
     </script>
 
     <!-- Component Loader Script -->
@@ -538,16 +544,11 @@
                 { id: 'goToTop', path: 'components/go-to-top.html' }
             ];
             
-            const scripts = [
-                'assets/js/global-header.js',
-                'assets/js/global-search.js',
-                'assets/js/keyboard-navigation.js',
-                'assets/js/service-detail.js',
-                'assets/js/aftercare-renderer.js',
-                'assets/js/quick-contact-dock.js',
-                'assets/js/dist/components/cart-sidebar.js?v=2025-11-20',
-                'assets/js/booking-modal.js'
-            ];
+            // Load cart sidebar script
+            const cartScript = document.createElement('script');
+            cartScript.src = 'assets/js/dist/components/cart-sidebar.js?v=2025-11-20';
+            cartScript.type = 'module';
+            document.head.appendChild(cartScript);
             
             async function loadComponent(component) {
                 try {
@@ -589,7 +590,7 @@
                     const categoryName = window.serviceData?.category?.name || 
                                          { vi: 'Danh Mục', en: 'Category' };
                     
-                    const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+                    const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
                     const breadcrumb = new BreadcrumbRenderer({
                         containerId: 'breadcrumb',
                         items: [
@@ -620,19 +621,28 @@
                 
                 console.log('[Service Detail] Loading scripts...');
                 
-                // Load scripts sequentially with new method
-                for (const src of scripts) {
-                    await new Promise((resolve) => {
-                        const script = document.createElement('script');
-                        script.src = src;
-                        script.async = false;
-                        script.onload = () => resolve();
-                        script.onerror = () => {
-                            console.error(`Failed to load ${src}`);
-                            resolve();
-                        };
-                        document.body.appendChild(script);
-                    });
+                // Import and initialize modules
+                try {
+                    // Import modules dynamically
+                    const [
+                        { default: GlobalHeader },
+                        { default: GlobalSearch },
+                        { default: ServiceDetail },
+                        { default: AftercareRenderer },
+                        { default: QuickContactDock },
+                        { default: BookingModal }
+                    ] = await Promise.all([
+                        import('./assets/js/dist/pages/global-header.js'),
+                        import('./assets/js/dist/components/global-search.js'),
+                        import('./assets/js/dist/pages/service-detail.js'),
+                        import('./assets/js/dist/pages/aftercare-renderer.js'),
+                        import('./assets/js/dist/components/quick-contact-dock.js'),
+                        import('./assets/js/dist/components/booking-modal.js')
+                    ]);
+                    
+                    console.log('[Service Detail] Modules loaded successfully');
+                } catch (error) {
+                    console.error('[Service Detail] Error loading modules:', error);
                 }
                 
                 // Small delay for scripts to initialize

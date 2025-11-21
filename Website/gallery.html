@@ -462,14 +462,14 @@
       { id: 'cartSidebar', path: 'components/cart-sidebar.html' }
     ];
 
-    // Scripts to load
+    // TypeScript compiled scripts from dist/ folder
     const scripts = [
-      '/assets/js/i18n.js',
-      '/assets/js/global-header.js',
-      '/assets/js/global-search.js',
-      '/assets/js/breadcrumb-renderer.js',
-      '/assets/js/media-gallery.js',
-      '/assets/js/booking-modal.js',
+      '/assets/js/dist/utils/i18n.js',
+      '/assets/js/dist/pages/global-header.js',
+      '/assets/js/dist/components/global-search.js',
+      '/assets/js/dist/utils/breadcrumb-renderer.js',
+      '/assets/js/dist/components/media-gallery.js',
+      '/assets/js/dist/components/booking-modal.js',
       '/assets/js/dist/components/cart-sidebar.js?v=2025-11-20'
     ];
 
@@ -494,13 +494,13 @@
         console.error('[Gallery] ❌ Components load error:', error);
       }
 
-      // STEP 3: Load scripts THIRD
-      console.log('[Gallery] Loading scripts...');
+      // STEP 3: Load TypeScript compiled scripts THIRD
+      console.log('[Gallery] Loading TypeScript scripts...');
       await Promise.all(scripts.map(src => {
         return new Promise((resolve) => {
           const script = document.createElement('script');
           script.src = src;
-          script.type = 'module';
+          script.type = 'module'; // ES6 module
           script.async = false;
           script.onload = () => {
             console.log(`[Gallery] ✅ Loaded: ${src}`);

@@ -15,7 +15,7 @@
 -->
 
 <!-- Auto Base URL Detection -->
-<script src="assets/js/base-url-auto.js"></script>
+<script type="module" src="assets/js/dist/infrastructure/base-url-auto.js"></script>
 
 <!-- Skip to Content Link (WCAG 2.1 AA) -->
 <a href="#main-content" class="skip-to-content">
@@ -1088,7 +1088,8 @@
     
     const baseUrl = window.BASE_URL || '';
     const script = document.createElement('script');
-    script.src = baseUrl + '/assets/js/menu-renderer.js';
+    script.type = 'module'; // ES6 module for TypeScript
+    script.src = baseUrl + '/assets/js/dist/infrastructure/menu-renderer.js';
     script.onload = function() {
         console.log('✅ MenuRenderer loaded');
         initializeMenu();

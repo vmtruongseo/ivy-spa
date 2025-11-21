@@ -313,9 +313,7 @@
 </head>
 <body class="page-beauty-journeys">
   <!-- Loading Screen -->
-  <div id="loading-screen" class="loading-screen">
-    <div class="loading-spinner"></div>
-  </div>
+  <div id="loadingScreen"></div>
 
   <!-- Header -->
   <div id="header"></div>
@@ -456,6 +454,7 @@
     // Component loading configuration
     const components = [
       // Global components
+      { id: 'loadingScreen', path: 'components/loading-screen.html' },
       { id: 'header', path: 'components/global-header-center.html' },
       { id: 'breadcrumb', path: 'components/breadcrumb.html' },
       { id: 'footer', path: 'components/footer.html' },
@@ -537,7 +536,7 @@
       }, 500); // Delay to ensure scripts are executed
       
       // Hide loading screen
-      const loadingScreen = document.getElementById('loading-screen');
+      const loadingScreen = document.getElementById('loadingScreen');
       if (loadingScreen) {
         setTimeout(() => {
           loadingScreen.style.opacity = '0';
@@ -551,7 +550,7 @@
     // Initialize breadcrumb
     async function initBreadcrumb() {
       try {
-        const { default: BreadcrumbRenderer } = await import('./assets/js/breadcrumb-renderer.js');
+        const { default: BreadcrumbRenderer } = await import('./assets/js/dist/utils/breadcrumb-renderer.js');
         const breadcrumb = new BreadcrumbRenderer({
           containerId: 'breadcrumb',
           items: [
@@ -658,11 +657,12 @@
   <script>
     (async function loadExternalScripts() {
       const scripts = [
-        'assets/js/i18n.js',
-        'assets/js/global-header.js',
-        'assets/js/global-search.js',
-        'assets/js/booking-modal.js',
-        'assets/js/quick-contact-dock.js'
+        'assets/js/dist/utils/i18n.js',
+        'assets/js/dist/pages/global-header.js',
+        'assets/js/dist/components/global-search.js',
+        'assets/js/dist/utils/global-hotkeys.js?v=2025-11-18',
+        'assets/js/dist/components/booking-modal.js',
+        'assets/js/dist/components/quick-contact-dock.js'
       ];
       
       console.log('[Beauty Journeys] Loading external scripts...');
@@ -670,6 +670,10 @@
       for (const src of scripts) {
         await new Promise((resolve, reject) => {
           const script = document.createElement('script');
+          // Add type="module" for ES6 modules (TypeScript compiled files)
+          if (src.includes('/dist/')) {
+            script.type = 'module';
+          }
           script.src = src;
           script.async = false;
           script.onload = () => {

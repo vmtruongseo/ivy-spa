@@ -200,6 +200,7 @@
         "pickup": "Bạn có thể nhận hàng trực tiếp tại spa để tiết kiệm phí vận chuyển"
       },
       "continueShopping": "Tiếp Tục Mua Sắm",
+      "trackOrder": "Theo Dõi Đơn Hàng",
       "backToHome": "Về Trang Chủ",
       "needHelp": "Cần Hỗ Trợ?",
       "contactMessage": "Nếu bạn có bất kỳ câu hỏi nào về đơn hàng, vui lòng liên hệ với chúng tôi:"
@@ -1364,6 +1365,7 @@
         "pickup": "You can pick up at spa to save shipping costs"
       },
       "continueShopping": "Continue Shopping",
+      "trackOrder": "Track Order",
       "backToHome": "Back to Home",
       "needHelp": "Need Help?",
       "contactMessage": "If you have any questions about your order, please contact us:"
