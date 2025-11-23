@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Thank You Page - TypeScript
  * 
  * Displays order confirmation with:
@@ -12,7 +12,7 @@
  * @module pages/thankyou
  */
 
-import type { Order } from '../../types/ecommerce';
+import type { Order } from '../../types/ecommerce.js';
 
 // ========================================
 // STATE

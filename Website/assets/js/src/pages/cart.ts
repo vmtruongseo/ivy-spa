@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Shopping Cart Page - TypeScript
  * 
  * Manages shopping cart functionality with:
@@ -12,7 +12,7 @@
  * @module pages/cart
  */
 
-import type { CartItem, CartState, CartNotification } from '../../types/ecommerce';
+import type { CartItem, CartState, CartNotification } from '../../types/ecommerce.js';
 
 // ========================================
 // CART STATE

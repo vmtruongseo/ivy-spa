@@ -1,0 +1,28 @@
+version: '3'
+
+services:
+  payload:
+    image: node:18-alpine
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - ../Website:/Website
+    working_dir: /app
+    environment:
+      - PAYLOAD_SECRET=YOUR_SECRET_KEY_HERE
+      - MONGODB_URI=mongodb://mongo:27017/ivyspa-cms
+      - PAYLOAD_PUBLIC_SERVER_URL=http://localhost:3000
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

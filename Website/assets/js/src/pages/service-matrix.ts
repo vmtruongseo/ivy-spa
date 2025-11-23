@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Service Matrix - Dynamic Data Loader
  * Loads all categories and services from services.json
  * Renders service grid and pricing tabs with i18n support
@@ -7,7 +7,8 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Service, ServiceCategory, Language } from '@/types/global';
+import type { Service, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPE DEFINITIONS
@@ -133,11 +134,15 @@ function getServicesByCategory(categoryId: string): Service[] {
  */
 async function loadServicesData(): Promise<ServicesData | null> {
     try {
-        const response = await fetch('../assets/data/services.json');
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        servicesData = await response.json();
+        const [categories, services] = await Promise.all([
+            serviceRepository.getAllCategories(),
+            serviceRepository.getAllServices()
+        ]);
+        
+        servicesData = {
+            categories,
+            services
+        };
         return servicesData;
     } catch (error) {
         console.error('Error loading services data:', error);

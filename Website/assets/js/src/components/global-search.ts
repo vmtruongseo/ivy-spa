@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Global Search Panel Component (TypeScript)
  * Handles search panel open/close and search functionality across the site
  * IVY Beauty & Spa
@@ -7,7 +7,8 @@
  * @author IVY Beauty Spa
  */
 
-import type { Service, ServiceCategory, Language } from '@/types/global';
+import type { Service, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPES
@@ -578,7 +579,7 @@ function initRecentSearches(): void {
 // ========================================
 
 /**
- * Load services data from JSON (with caching)
+ * Load services data from Repository (with caching)
  */
 async function loadServicesData(): Promise<ServicesData> {
   if (cachedServicesData) {
@@ -586,17 +587,20 @@ async function loadServicesData(): Promise<ServicesData> {
   }
 
   try {
-    const baseUrl = window.BASE_URL || '';
-    const response = await fetch(`${baseUrl}/assets/data/services.json`);
-    if (!response.ok) {
-      throw new Error(`Failed to load services: ${response.status}`);
-    }
-    const data: ServicesData = await response.json();
+    // Use ServiceRepository to fetch data
+    const services = await serviceRepository.getAllServices();
+    const categories = await serviceRepository.getAllCategories();
+    
+    const data: ServicesData = {
+      services,
+      categories
+    };
+    
     cachedServicesData = data;
     console.log('[Search] Loaded services data:', data.services?.length, 'services');
     return data;
   } catch (error) {
-    console.error('[Search] Error loading services.json:', error);
+    console.error('[Search] Error loading services data:', error);
     return { categories: [], services: [] };
   }
 }

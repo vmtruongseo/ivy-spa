@@ -1,4 +1,4 @@
-/**
+﻿/**
  * IVY Beauty & Spa - Services Listing
  * Handles all services rendering with 3 view modes: grid, list, card
  * 
@@ -6,7 +6,8 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Service, ServiceCategory, Language, LocalizedString } from '@/types/global';
+import type { Service, Language, LocalizedString } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPE DEFINITIONS
@@ -150,34 +151,18 @@ function setupLanguageListener(): void {
 // ========================================
 
 /**
- * Load Services from JSON
+ * Load Services from Repository (CMS or JSON)
  */
 async function loadServices(): Promise<void> {
     try {
         showLoader();
 
-        const response = await fetch('assets/data/services.json');
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
+        // Use ServiceRepository to fetch data
+        // This handles CMS fetching and JSON fallback automatically
+        allServices = await serviceRepository.getServicesWithCategoryInfo();
 
-        const data: { categories: ServiceCategory[] } = await response.json();
-
-        // Flatten all services from all categories
-        allServices = [];
-        if (data.categories) {
-            data.categories.forEach(category => {
-                if (category.services) {
-                    category.services.forEach(service => {
-                        allServices.push({
-                            ...service,
-                            categoryName: category.name,
-                            categorySlug: category.slug,
-                            categoryIcon: category.icon || 'spa'
-                        });
-                    });
-                }
-            });
+        if (allServices.length === 0) {
+            throw new Error('No services found');
         }
 
         hideLoader();

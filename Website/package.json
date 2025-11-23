@@ -1,9 +1,11 @@
 {
   "name": "ivyspa-website",
   "version": "2.0.0",
+  "type": "module",
   "description": "IVY Beauty & Spa Website - Main Codebase",
   "main": "index.js",
   "scripts": {
+    "start": "npm run serve",
     "dev": "tsc --watch",
     "serve": "npx http-server . -p 8080 -o",
     "dev:serve": "npm run build && npm run serve",
@@ -48,5 +50,10 @@
   "engines": {
     "node": ">=18.0.0",
     "npm": ">=9.0.0"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.4.0"
   }
 }

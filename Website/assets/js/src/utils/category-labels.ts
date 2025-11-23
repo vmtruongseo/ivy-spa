@@ -1,4 +1,4 @@
-/**
+﻿/**
  * IVY SPA - Category Label Mapping (TypeScript)
  * Maps category page filenames to their translation keys
  * Used for breadcrumbs and navigation
@@ -7,7 +7,7 @@
  * @author IVY Beauty Spa
  */
 
-import type { Language, LocalizedString } from '@/types/global';
+import type { Language, LocalizedString } from '../../types/global.js';
 
 // ========================================
 // TYPES

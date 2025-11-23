@@ -1,0 +1,74 @@
+import { CollectionConfig } from 'payload/types';
+
+const Staff: CollectionConfig = {
+  slug: 'staff',
+  admin: {
+    useAsTitle: 'name',
+    group: 'Operations',
+    defaultColumns: ['name', 'role', 'email'],
+  },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      localized: true,
+    },
+    {
+      name: 'role',
+      type: 'text',
+      required: true,
+      localized: true,
+    },
+    {
+      name: 'bio',
+      type: 'richText',
+      localized: true,
+    },
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
+      name: 'imageUrl',
+      type: 'text',
+    },
+    {
+      name: 'specialties',
+      type: 'array',
+      fields: [
+        {
+          name: 'specialty',
+          type: 'text',
+          localized: true,
+        },
+      ],
+    },
+    {
+      name: 'email',
+      type: 'email',
+    },
+    {
+      name: 'socialLinks',
+      type: 'group',
+      fields: [
+        { name: 'instagram', type: 'text' },
+        { name: 'facebook', type: 'text' },
+        { name: 'linkedin', type: 'text' },
+      ],
+    },
+    {
+      name: 'order',
+      type: 'number',
+      admin: {
+        description: 'Order of appearance on the Team page',
+      },
+    },
+  ],
+};
+
+export default Staff;

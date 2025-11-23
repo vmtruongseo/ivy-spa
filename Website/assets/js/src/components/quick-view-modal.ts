@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Quick View Modal - Service Preview (TypeScript)
  * IVY Beauty & Spa
  * 
@@ -9,7 +9,8 @@
  * @author IVY Beauty Spa
  */
 
-import type { Service, ServiceCategory, Language, LocalizedString } from '@/types/global';
+import type { Service, ServiceCategory, Language, LocalizedString } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPES
@@ -84,18 +85,19 @@ function initQuickView(): void {
 // ========================================
 
 /**
- * Load services data from JSON
+ * Load services data from Repository
  */
 async function loadServicesData(): Promise<ServicesData | null> {
   try {
-    const baseUrl = window.BASE_URL || '';
-    const response = await fetch(`${baseUrl}/assets/data/services.json`);
+    // Use ServiceRepository to fetch data
+    const services = await serviceRepository.getAllServices();
+    const categories = await serviceRepository.getAllCategories();
     
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-    }
+    const data: ServicesData = {
+      services,
+      categories
+    };
     
-    const data: ServicesData = await response.json();
     servicesData = data;
     console.log('[Quick View] Services data loaded:', data.services.length, 'services');
     

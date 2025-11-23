@@ -1,0 +1,25 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#FFFAFB"/>
+  
+  <!-- Subtle Pattern -->
+  <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#0ABAB5" opacity="0.05"/>
+  </pattern>
+  <rect width="800" height="600" fill="url(#dots)"/>
+  
+  <!-- Center Icon -->
+  <g transform="translate(400, 300)">
+    <!-- Blog Icon (Document hint) -->
+    <circle cx="0" cy="0" r="80" fill="#0ABAB5" opacity="0.1"/>
+    <rect x="-25" y="-35" width="50" height="70" rx="2" fill="#0ABAB5" opacity="0.2"/>
+    <line x1="-15" y1="-15" x2="15" y2="-15" stroke="#0ABAB5" stroke-width="2" opacity="0.5"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke="#0ABAB5" stroke-width="2" opacity="0.5"/>
+    <line x1="-15" y1="15" x2="5" y2="15" stroke="#0ABAB5" stroke-width="2" opacity="0.5"/>
+  </g>
+  
+  <!-- Bottom Text -->
+  <text x="400" y="420" font-family="Futura, sans-serif" font-size="16" fill="#2B2C28" opacity="0.4" text-anchor="middle" letter-spacing="2">
+    IVY BLOG
+  </text>
+</svg>

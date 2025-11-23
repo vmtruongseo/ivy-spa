@@ -282,7 +282,12 @@
         "en": "A non-invasive facial workout. Microcurrent lifts and tones facial muscles, while radiofrequency firms and tightens the skin. Reduces fine lines, boosts collagen, and restores youthful definition.",
         "vi": "\"Gym\" cho làn da - sử dụng dòng điện vi mô nâng cơ, kết hợp sóng RF để làm săn chắc tức thì. Giảm nếp nhăn, tái tạo độ đàn hồi và định hình đường nét gương mặt."
       },
-      "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=800&fit=crop&q=85"
+      "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=800&fit=crop&q=85",
+      "requiredConsentForms": [
+        "medical-history",
+        "facials-technology",
+        "photo-consent"
+      ]
     },
     {
       "id": "detox-co2-facial",
@@ -353,6 +358,11 @@
             "en": "Instant Glow"
           }
         }
+      ],
+      "requiredConsentForms": [
+        "medical-history",
+        "facials-technology",
+        "photo-consent"
       ]
     },
     {
@@ -384,7 +394,12 @@
       "description": {
         "en": "An opulent facial experience using 24K gold to stimulate collagen, firm the skin, and deliver a radiant, \"red carpet\" glow. The ultimate indulgence for aging or tired skin.",
         "vi": "Trải nghiệm đỉnh cao của sự xa xỉ với mặt nạ vàng 24K. Kích thích sản sinh collagen, làm săn chắc da và mang lại làn da căng bóng, toả sáng như trên thảm đỏ."
-      }
+      },
+      "requiredConsentForms": [
+        "medical-history",
+        "facials-technology",
+        "photo-consent"
+      ]
     },
     {
       "id": "eye-collagen",
@@ -734,7 +749,11 @@
         "en": "Warm basalt stones melt away tension, paired with expert strokes to restore balance and deep relaxation throughout the body.",
         "vi": "Đá nóng tự nhiên kết hợp kỹ thuật massage chuyên sâu giúp giải phóng căng thẳng, làm dịu cơ bắp và khơi lại trạng thái cân bằng trọn vẹn."
       },
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85"
+      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+      "requiredConsentForms": [
+        "medical-history",
+        "body-massage"
+      ]
     },
     {
       "id": "hot-stone-massage-90",
@@ -972,7 +991,11 @@
         "en": "One extension per lash for a clean, natural enhancement.",
         "vi": "Nối 1 sợi/mi tự nhiên, phù hợp phong cách nhẹ nhàng, thanh lịch."
       },
-      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85"
+      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
+      "requiredConsentForms": [
+        "medical-history",
+        "eyelash-extensions"
+      ]
     },
     {
       "id": "lash-volume",
@@ -992,7 +1015,11 @@
         "en": "Multiple ultra-light lashes per natural lash to build fullness.",
         "vi": "Nối nhiều sợi siêu mảnh/mi tạo độ dày vừa phải, mềm mại và nổi bật."
       },
-      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85"
+      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
+      "requiredConsentForms": [
+        "medical-history",
+        "eyelash-extensions"
+      ]
     },
     {
       "id": "lash-mega-volume",

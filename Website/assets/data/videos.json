@@ -1,0 +1,96 @@
+{
+  "categories": [
+    {
+      "id": "permanent-makeup",
+      "name": { "vi": "Phun Xăm", "en": "Permanent Makeup" },
+      "icon": "brush",
+      "color": "#0ABAB5"
+    },
+    {
+      "id": "lash-extensions",
+      "name": { "vi": "Nối Mi", "en": "Lash Extensions" },
+      "icon": "visibility",
+      "color": "#BF9850"
+    },
+    {
+      "id": "facial-care",
+      "name": { "vi": "Chăm Sóc Da", "en": "Facial Care" },
+      "icon": "face",
+      "color": "#0ABAB5"
+    },
+    {
+      "id": "tips",
+      "name": { "vi": "Mẹo Làm Đẹp", "en": "Beauty Tips" },
+      "icon": "tips_and_updates",
+      "color": "#BF9850"
+    },
+    {
+      "id": "body-care",
+      "name": { "vi": "Chăm Sóc Cơ Thể", "en": "Body Care" },
+      "icon": "spa",
+      "color": "#0ABAB5"
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid-001",
+      "title": { "vi": "Cách Chọn Dáng Mày Phù Hợp Với Khuôn Mặt", "en": "How to Choose the Right Eyebrow Shape for Your Face" },
+      "category": "permanent-makeup",
+      "thumbnail": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&h=450&q=80&fit=crop",
+      "duration": "8:45",
+      "views": "8.2K",
+      "publishedDate": "2025-11-01",
+      "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      "id": "vid-002",
+      "title": { "vi": "Kỹ Thuật Nối Mi Chuẩn Nhật - Volume Lashes", "en": "Japanese Standard Lash Extension Technique - Volume Lashes" },
+      "category": "lash-extensions",
+      "thumbnail": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&h=450&q=80&fit=crop",
+      "duration": "10:20",
+      "views": "6.7K",
+      "publishedDate": "2025-10-25",
+      "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      "id": "vid-003",
+      "title": { "vi": "Quy Trình Hydrafacial 7 Bước - Da Sáng Khỏe", "en": "7-Step Hydrafacial Process - Glowing Skin" },
+      "category": "facial-care",
+      "thumbnail": "https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=800&h=450&q=80&fit=crop",
+      "duration": "7:15",
+      "views": "9.1K",
+      "publishedDate": "2025-10-15",
+      "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      "id": "vid-004",
+      "title": { "vi": "Phun Môi Collagen - Môi Hồng Tự Nhiên", "en": "Collagen Lip Blush - Natural Pink Lips" },
+      "category": "permanent-makeup",
+      "thumbnail": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&h=450&q=80&fit=crop",
+      "duration": "11:30",
+      "views": "7.5K",
+      "publishedDate": "2025-10-10",
+      "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      "id": "vid-005",
+      "title": { "vi": "7 Lưu Ý Chăm Sóc Sau Phun Xăm", "en": "7 Tips for Aftercare Post-Permanent Makeup" },
+      "category": "tips",
+      "thumbnail": "https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=800&h=450&q=80&fit=crop",
+      "duration": "5:40",
+      "views": "10.3K",
+      "publishedDate": "2025-09-20",
+      "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      "id": "vid-006",
+      "title": { "vi": "Massage Đá Nóng Thư Giãn Toàn Thân", "en": "Hot Stone Massage for Full Body Relaxation" },
+      "category": "body-care",
+      "thumbnail": "https://images.unsplash.com/photo-1522338140262-f46f5913618a?w=800&h=450&q=80&fit=crop",
+      "duration": "9:00",
+      "views": "5.4K",
+      "publishedDate": "2025-09-15",
+      "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    }
+  ]
+}

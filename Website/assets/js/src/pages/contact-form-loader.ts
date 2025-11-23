@@ -1,4 +1,4 @@
-/**
+﻿/**
  * IVY Spa - Contact Form Data Loader
  * Dynamically load locations and services from JSON data
  * 
@@ -6,7 +6,8 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Location, ServiceCategory, Language } from '@/types/global';
+import type { Location, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // STATE
@@ -59,15 +60,15 @@ async function loadContactFormData(): Promise<void> {
             contactFormServices = window.contactFormData.services;
         } else {
             console.log('⏳ Fetching contact form data...');
-            // Load locations
-            const locationsResponse = await fetch('/assets/data/locations.json');
+            // Load locations and categories
+            const [locationsResponse, categories] = await Promise.all([
+                fetch('/assets/data/locations.json'),
+                serviceRepository.getAllCategories()
+            ]);
+
             const locationsData = await locationsResponse.json();
             contactFormLocations = locationsData.locations;
-
-            // Load services
-            const servicesResponse = await fetch('/assets/data/services.json');
-            const servicesData = await servicesResponse.json();
-            contactFormServices = servicesData.categories;
+            contactFormServices = categories;
         }
 
         // Populate form dropdowns

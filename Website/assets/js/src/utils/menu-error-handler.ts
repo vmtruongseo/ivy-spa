@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Menu Error Handler - Robust Menu Loading with Fallback
  * Ensures menu always renders even when JSON fails to load
  * 
@@ -6,7 +6,7 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Language } from '@/types/global';
+import type { Language } from '../../types/global.js';
 
 // ========================================
 // TYPE DEFINITIONS

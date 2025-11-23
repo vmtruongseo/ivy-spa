@@ -1,4 +1,4 @@
-/**
+﻿/**
  * IVY SPA - Global Header Component
  * Handles header scroll effects, mobile menu, language switching, and theme toggle
  * Supports 3 header variants: regular, transparent, center
@@ -7,7 +7,7 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Language } from '@/types/global';
+import type { Language } from '../../types/global.js';
 
 // ========================================
 // TYPE DEFINITIONS

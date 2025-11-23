@@ -1,4 +1,4 @@
-/**
+﻿/**
  * IVY SPA - Service Search & Filter System (TypeScript)
  * Advanced filtering, sorting, and search with Vietnamese accent support
  * 
@@ -6,7 +6,8 @@
  * @author IVY Beauty Spa
  */
 
-import type { Service, ServiceCategory, Language } from '@/types/global';
+import type { Service, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPES
@@ -21,11 +22,6 @@ interface FilterState {
 
 type ViewMode = 'card' | 'grid' | 'list';
 type SortBy = 'name' | 'price-low' | 'price-high' | 'popular';
-
-interface ServicesData {
-  services: Service[];
-  categories: ServiceCategory[];
-}
 
 interface TranslationFallbacks {
   [key: string]: string;
@@ -135,12 +131,9 @@ async function init(): Promise<void> {
   console.log('[Service Filter] Initializing...');
   
   try {
-    // Load services data
-    const response = await fetch('../assets/data/services.json');
-    const data: ServicesData = await response.json();
-    
-    allServices = data.services || [];
-    allCategories = data.categories || [];
+    // Load services data from Repository
+    allServices = await serviceRepository.getAllServices();
+    allCategories = await serviceRepository.getAllCategories();
     
     // Setup UI components
     setupSearchBox();

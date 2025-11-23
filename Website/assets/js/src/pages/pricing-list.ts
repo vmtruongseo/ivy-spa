@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Pricing List with Category Filter and Search
  * Features: Multi-view (grid/list), category filtering, search, sorting, accordion
  * 
@@ -6,7 +6,8 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Service as BaseService, ServiceCategory, Language } from '@/types/global';
+import type { Service as BaseService, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPE DEFINITIONS
@@ -182,29 +183,29 @@ function getCategoryIcon(categoryId: string): string {
  */
 async function loadPricingData(): Promise<boolean> {
     try {
-        const [locationsRes, servicesRes, staffRes] = await Promise.all([
+        const [locationsRes, staffRes, categories, services] = await Promise.all([
             fetch('assets/data/locations.json'),
-            fetch('assets/data/services.json'),
-            fetch('assets/data/staff.json')
+            fetch('assets/data/staff.json'),
+            serviceRepository.getAllCategories(),
+            serviceRepository.getAllServices()
         ]);
 
-        if (!locationsRes.ok || !servicesRes.ok || !staffRes.ok) {
+        if (!locationsRes.ok || !staffRes.ok) {
             throw new Error('Failed to fetch data files');
         }
 
         const locations = await locationsRes.json();
-        const servicesData = await servicesRes.json();
         const staff = await staffRes.json();
 
         // Validate data structure
         pricingData.locations = Array.isArray(locations) ? locations : [];
-        pricingData.services = Array.isArray(servicesData.services) ? servicesData.services : [];
-        pricingData.categories = Array.isArray(servicesData.categories) ? servicesData.categories : [];
+        pricingData.services = services as unknown as Service[];
+        pricingData.categories = categories;
         pricingData.staff = Array.isArray(staff) ? staff : [];
 
         console.log('✅ Pricing data loaded:', {
             services: pricingData.services.length,
-            categories: [...new Set(pricingData.services.map(s => s.categoryId))]
+            categories: pricingData.categories.length
         });
 
         return true;

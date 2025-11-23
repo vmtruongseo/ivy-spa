@@ -1,0 +1,52 @@
+import { CollectionConfig } from 'payload';
+
+const Users: CollectionConfig = {
+  slug: 'users',
+  auth: true,
+  labels: {
+    singular: 'User',
+    plural: 'Users',
+  },
+  admin: {
+    useAsTitle: 'email',
+    group: 'System',
+  },
+  fields: [
+    {
+      name: 'name',
+      type: 'text',
+    },
+    {
+      name: 'roles',
+      type: 'select',
+      hasMany: true,
+      defaultValue: ['customer'],
+      options: [
+        {
+          label: 'Admin',
+          value: 'admin',
+        },
+        {
+          label: 'Customer',
+          value: 'customer',
+        },
+      ],
+    },
+    {
+      name: 'provider',
+      type: 'text',
+      admin: {
+        readOnly: true,
+      },
+    },
+    {
+      name: 'providerId',
+      type: 'text',
+      admin: {
+        readOnly: true,
+      },
+    },
+  ],
+};
+
+export default Users;

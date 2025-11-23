@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Team Grid - Dynamic Team Member Loader
  * Loads team members from staff.json and renders grid with filtering
  * 
@@ -6,7 +6,7 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Language } from '@/types/global';
+import type { Language } from '../../types/global.js';
 
 // ========================================
 // TYPE DEFINITIONS

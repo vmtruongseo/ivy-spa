@@ -1,4 +1,4 @@
-/**
+﻿/**
  * IVY Spa - Booking Modal Component (TypeScript)
  * Multi-step booking form with validation and progressive disclosure
  * Enhanced with smooth transitions, service categories, and GPS location
@@ -7,7 +7,8 @@
  * @author IVY Beauty Spa
  */
 
-import type { Service, ServiceCategory, Language } from '@/types/global';
+import type { Service, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPES
@@ -180,22 +181,22 @@ function getLocationAddress(location: LocationData): string {
  */
 async function loadBookingData(): Promise<boolean> {
   try {
-    const [servicesResponse, locationsResponse, staffResponse] = await Promise.all([
-      fetch('/assets/data/services.json'),
+    const [locationsResponse, staffResponse, categories, services] = await Promise.all([
       fetch('/assets/data/locations.json'),
-      fetch('/assets/data/staff.json')
+      fetch('/assets/data/staff.json'),
+      serviceRepository.getAllCategories(),
+      serviceRepository.getAllServices()
     ]);
     
-    if (!servicesResponse.ok || !locationsResponse.ok || !staffResponse.ok) {
+    if (!locationsResponse.ok || !staffResponse.ok) {
       throw new Error('Failed to load booking data');
     }
     
-    const servicesData = await servicesResponse.json();
     const locationsData = await locationsResponse.json();
     const staffData = await staffResponse.json();
     
-    serviceCategories = servicesData.categories;
-    allServices = servicesData.services;
+    serviceCategories = categories;
+    allServices = services;
     
     allStaff = staffData.filter((staff: StaffMember) => staff.available !== false);
     

@@ -1,0 +1,79 @@
+"use client";
+
+import Link from 'next/link';
+import { Clock, ArrowRight, Calendar } from 'lucide-react';
+import { Service } from '@/types/service';
+import { formatCurrency, cn } from '@/lib/utils';
+import { CATEGORIES } from '@/data/services';
+import { getServiceImage, DEFAULT_IMAGES } from '@/lib/image-fallback';
+import { ImageWithFallback } from '@/components/ui/image-with-fallback';
+import { useBooking } from '@/components/features/booking/BookingContext';
+
+interface ServiceCardProps {
+  service: Service;
+  lang?: 'vi' | 'en';
+}
+
+export function ServiceCard({ service, lang = 'vi' }: ServiceCardProps) {
+  const { openBooking } = useBooking();
+  const category = CATEGORIES.find(c => c.id === service.categoryId);
+  const imageSrc = getServiceImage(service, category);
+
+  return (
+    <div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
+      {/* Image */}
+      <div className="relative h-48 overflow-hidden">
+        <ImageWithFallback
+          src={imageSrc}
+          fallbackSrc={DEFAULT_IMAGES.service}
+          alt={service.name[lang]}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        {service.duration && (
+          <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
+            <Clock className="w-3 h-3" />
+            <span>{service.duration} min</span>
+          </div>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="p-5 flex flex-col flex-grow">
+        <h3 className="font-playfair font-bold text-lg text-gray-900 mb-2 group-hover:text-ivy-primary transition-colors line-clamp-2">
+          {service.name[lang]}
+        </h3>
+        
+        <p className="text-gray-600 text-sm mb-4 line-clamp-2 flex-grow">
+          {service.description?.[lang]}
+        </p>
+
+        <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+          <div className="text-ivy-primary font-semibold">
+            {service.price ? formatCurrency(service.price * 1000) : 'Liên hệ'}
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => openBooking(undefined, service.id)}
+              className="p-2 rounded-full bg-ivy-primary text-white hover:bg-ivy-primary/90 transition-colors shadow-sm"
+              title="Đặt lịch ngay"
+            >
+              <Calendar className="w-4 h-4" />
+            </button>
+            <Link 
+              href={service.slug ? `/services/${service.slug}` : '#'}
+              className={cn(
+                "flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-ivy-primary transition-colors",
+                !service.slug && "pointer-events-none opacity-50"
+              )}
+            >
+              {lang === 'vi' ? 'Chi tiết' : 'Details'}
+              <ArrowRight className="w-3 h-3" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

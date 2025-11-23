@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Booking Page with Calendar
  * Multi-step booking flow: Location → Service → Staff → Date/Time → Confirmation
  * Matches booking modal structure with 5 steps
@@ -7,8 +7,9 @@
  * @version 2.0.0
  */
 
-import type { Service, ServiceCategory, Location, StaffMember, Language } from '@/types/global';
+import type { Service, ServiceCategory, Location, StaffMember, Language } from '../../types/global.js';
 import { formatServicePrice } from '../utils/booking-utils.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPE DEFINITIONS
@@ -114,21 +115,21 @@ let currentLanguage: Language = 'vi';
 
 async function loadBookingData(): Promise<void> {
     try {
-        const [servicesRes, staffRes, locationsRes] = await Promise.all([
-            fetch('assets/data/services.json'),
+        const [staffRes, locationsRes, categories, services] = await Promise.all([
             fetch('assets/data/staff.json'),
-            fetch('assets/data/locations.json')
+            fetch('assets/data/locations.json'),
+            serviceRepository.getAllCategories(),
+            serviceRepository.getAllServices()
         ]);
 
-        const servicesData = await servicesRes.json();
         const staffData = await staffRes.json();
         const locationsData = await locationsRes.json();
 
         bookingData = {
-            services: servicesData.services || [],
+            services: services,
             staff: Array.isArray(staffData) ? staffData : (staffData.staff || []),
             locations: locationsData.locations || [],
-            categories: servicesData.categories || []
+            categories: categories
         };
 
         // Debug logging

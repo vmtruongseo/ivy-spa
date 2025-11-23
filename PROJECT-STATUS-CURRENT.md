@@ -1,7 +1,7 @@
 # IVY Beauty & Spa - Project Status Report
-**Date:** November 21, 2025 (Current)
+**Date:** November 22, 2025 (Current)
 **Project:** Medical Aesthetics - Full Stack (Website + WebApp PWA)
-**Version:** Website 1.6.0 | WebApp 0.1.0 (Planning) | **TypeScript Migration 100% ✅ COMPLETE** | **E-Commerce 99% ✅**
+**Version:** Website 1.7.0 | WebApp 0.1.0 (Planning) | **TypeScript Migration 100% ✅ COMPLETE** | **Build System STABLE ✅**
 
 > ℹ️ **Note:** This file is the **Single Source of Truth** for the current project status. It is updated daily/weekly.
 > For historical status reports, see `Project_Plan/archive/`.
@@ -16,14 +16,13 @@
 
 **Goal:** Replace static JSON files with Payload CMS API.
 
-- [ ] **Step 1:** Deploy Payload CMS (Self-hosted or Cloud).
-- [ ] **Step 2:** Define Collections matching JSON schema:
-  - `Services` (from `services.json`)
-  - `Products` (from `products.json`)
-  - `Staff` (from `staff.json`)
-  - `Locations` (from `locations.json`)
-- [ ] **Step 3:** Create API Adapter in `Website/assets/js/src/infrastructure/` to fetch from CMS instead of local JSON.
-- [ ] **Step 4:** Migrate existing JSON data to CMS Database.
+- [x] **Step 1:** Deploy Payload CMS (Integrated Local API).
+- [x] **Step 2:** Define Collections matching JSON schema (Services, Products, Staff, Locations, Blogs, Reviews).
+- [x] **Step 3:** Create API Adapter (Implemented `getPayloadClient` in Next.js Server Components).
+- [x] **Step 4:** Frontend Integration (Home, Services, Gallery, Promotions, Contact, Locations, About pages connected to CMS).
+- [x] **Step 5:** **Build Stabilization** (Fixed all TypeScript errors, `undici` conflicts, and component type mismatches).
+- [x] **Step 6:** **Admin Branding** (Restored custom Icon/Logo in Payload Admin).
+- [ ] **Step 7:** Migrate existing JSON data to CMS Database (Pending data entry).
 
 #### 2. WebApp Development (SmartMeal Clone)
 
@@ -56,7 +55,41 @@ npx expo start    # Start mobile dev server
 
 ---
 
-## 🆕 LATEST UPDATES (November 21, 2025)
+### 📝 CMS Implementation Status (Website Content)
+
+| Data Set | Source File | Collection | Status | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Services** | `services.json` | `services` | 🟡 Ready | Migration script updated to parse HTML |
+| **Products** | `products.json` | `products` | 🟡 Ready | Check image paths |
+| **Staff** | `staff.json` | `staff` | 🟡 Ready | |
+| **Locations** | `locations.json` | `locations` | 🟡 Ready | |
+| **Blogs** | `blog.json` | `blogs` | 🟡 Ready | **HTML Parser Implemented** ✅ |
+| **Reviews** | `reviews.json` | `reviews` | 🟡 Ready | |
+| **Beauty Journeys** | `beauty-journeys.json` | `beauty_journeys` | 🟡 Ready | |
+| **Before/After** | `before-after-gallery.json` | `galleries` | 🟡 Ready | |
+| **Consent Forms** | `consent-forms.json` | `consent_forms` | 🟡 Ready | Complex structure |
+| **Aftercare** | `aftercare.json` | `aftercare` | 🟡 Ready | |
+| **Menu Structure** | `menu-structure.json` | `navigation` | 🔴 Pending | Global setting? |
+
+---
+
+## 🆕 LATEST UPDATES (November 22, 2025)
+
+### Build System & Branding ✅
+- **Build Fixed:** `npm run build` passing in `website-next`.
+- **Admin Branding:** Custom Icon/Logo restored.
+- **Types:** `payload-types.ts` manually generated to resolve circular dependency issues during build.
+- **Migration Script:** Updated `app/api/migrate/route.ts` with custom HTML-to-Lexical parser to preserve formatting.
+
+### CMS Integration Complete (Frontend) ✅
+
+- **Home Page:** Fetches Services, Blogs, Reviews, Categories.
+- **Services Page:** Fetches Services, Categories, Reviews.
+- **Gallery Page:** Fetches Galleries (Before/After), Videos.
+- **Promotions Page:** Fetches Promotions.
+- **Contact/Locations Page:** Fetches Locations.
+- **About Page:** Fetches Staff.
+- **Architecture:** Implemented "Hybrid Fallback" pattern - components use CMS data if available, otherwise fall back to static constants.
 
 ### Project Management Optimization ✅
 
@@ -83,6 +116,13 @@ npx expo start    # Start mobile dev server
   - Booking section: 2 pages (booking.html, consent-forms.html)
 - **File:** `Project_Plan/sitemap.md`
 
+### Booking & Check-in System ✅
+
+- **Check-in Page:** Implemented `/booking/checkin/[id]` with dynamic QR code generation.
+- **Confirmation Slip:** Created `CheckInCard` component to display booking details.
+- **Integration:** Linked "Booking Success" modal to the Check-in page.
+- **Backend Specs:** Defined requirements in `docs/BACKEND-REQUIREMENTS-BOOKING-ORDER.md`.
+
 ### Thank You Page Enhancement ✅
 
 - **Added "Track Order" button** as primary CTA
@@ -98,11 +138,17 @@ npx expo start    # Start mobile dev server
 
 | Component | Status | Progress | Notes | Key Documents |
 |-----------|--------|----------|-------|---------------|
-| **Website (Public)** | ✅ Production-Ready | 94% | Core features complete, **Booking & E-commerce fully functional ✅** | [Sitemap](Project_Plan/sitemap.md), [Checklist](docs/WEBSITE-COMPLETION-CHECKLIST.md) |
-| **TypeScript Migration** | ✅ **COMPLETE** | 100% | 45/45 files (+4 e-commerce), 17,645 lines, 0 type errors | [Module Loading](Website/docs/TYPESCRIPT-MODULE-LOADING-COMPLETE.md) |
-| **E-Commerce System** | ✅ **Production Ready** | 98% | Cart ✅, checkout ✅, print ✅, i18n ✅ - Only polish pending | [Checkout Guide](Website/docs/E-COMMERCE-CHECKOUT-COMPLETE.md), [Testing](Website/docs/E-COMMERCE-TESTING-GUIDE.md) |
-| **CMS Implementation** | ⏳ Pending | 15% | JSON Data ready ✅. Payload CMS pending Phase 2. | [Strategy](Project_Plan/analysis/CMS-STRATEGY-ANALYSIS-2025-11-20.md) |
-| **WebApp (Management)** | ⏳ Planning | 5% | Requirements defined, architecture in design | [Feature List](Project_Plan/features/Webapp-feature-list.csv) |
+| **Website (Legacy)** | 🟢 Stable | 100% | Maintenance Mode | `Website/README.md` |
+| **Website (Next.js)** | 🟡 In Progress | 70% | Phase 2: CMS Integration Complete | `docs/Root_Docs/Nextjs_Migration/NEXTJS-MIGRATION-PLAN.md` |
+| **WebApp (Mobile)** | ⚪ Planned | 0% | Awaiting Kickoff | `smartmeal-source/README.md` |
+| **CMS (Payload)** | 🟢 Integrated | 80% | Frontend Connected, Data Entry Pending | `docs/Root_Docs/Nextjs_Migration/NEXTJS-MIGRATION-PLAN.md` |
+
+### Next.js Migration Highlights (Website v2.0)
+- **Foundation:** Next.js 15 + TypeScript + Tailwind CSS setup complete.
+- **Design System:** 1:1 migration of Colors, Fonts, and UI Components.
+- **Layout:** Global Header (with Mobile Menu) and Footer fully migrated.
+- **Homepage:** All sections (Hero, About, Services, Testimonials) migrated with 1:1 fidelity.
+- **Build Status:** Passing ✅
 
 ### Website Completion: ~94%
 

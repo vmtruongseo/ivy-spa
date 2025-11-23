@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Blog List with Category Accordion
  * Features: Multi-view (grid/list), category filtering, search, sorting, accordion
  * 
@@ -6,7 +6,7 @@
  * @version 1.0.0 (TypeScript)
  */
 
-import type { Language } from '@/types/global';
+import type { Language } from '../../types/global.js';
 
 // ========================================
 // TYPE DEFINITIONS

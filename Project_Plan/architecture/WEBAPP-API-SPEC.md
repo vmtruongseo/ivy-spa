@@ -1,9 +1,9 @@
-# IVY Beauty & Spa - WebApp API Specification
+# kIVY Beauty & Spa - WebApp API Specification
 
-**Date:** November 17, 2025  
-**Purpose:** RESTful API specification for PWA management system  
-**Base URL:** `https://api.ivybeautyandspa.ca/v1`  
-**Authentication:** JWT Bearer Token  
+**Date:** November 17, 2025
+**Purpose:** RESTful API specification for PWA management system
+**Base URL:** `https://api.ivybeautyandspa.ca/v1`
+**Authentication:** JWT Bearer Token
 **Status:** Planning - Pending implementation
 
 ---
@@ -11,6 +11,7 @@
 ## 📋 API OVERVIEW
 
 **API Design Principles:**
+
 - RESTful architecture with resource-based URLs
 - JSON request/response bodies
 - JWT authentication with refresh tokens
@@ -21,6 +22,7 @@
 - CORS enabled for webapp.ivybeautyandspa.ca
 
 **Base Response Format:**
+
 ```json
 {
     "success": true,
@@ -34,6 +36,7 @@
 ```
 
 **Error Response Format:**
+
 ```json
 {
     "success": false,
@@ -59,9 +62,11 @@
 ## 🔐 AUTHENTICATION ENDPOINTS
 
 ### POST /auth/register
+
 **Description:** Register new staff user (admin only)
 
 **Request:**
+
 ```json
 {
     "email": "staff@ivybeautyandspa.ca",
@@ -74,6 +79,7 @@
 ```
 
 **Response:** `201 Created`
+
 ```json
 {
     "success": true,
@@ -90,9 +96,11 @@
 ---
 
 ### POST /auth/login
+
 **Description:** Authenticate user and receive JWT tokens
 
 **Request:**
+
 ```json
 {
     "email": "staff@ivybeautyandspa.ca",
@@ -101,6 +109,7 @@
 ```
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -122,6 +131,7 @@
 ```
 
 **JWT Payload:**
+
 ```json
 {
     "sub": "user-uuid",
@@ -137,9 +147,11 @@
 ---
 
 ### POST /auth/refresh
+
 **Description:** Refresh access token using refresh token
 
 **Request:**
+
 ```json
 {
     "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -147,6 +159,7 @@
 ```
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -160,9 +173,11 @@
 ---
 
 ### POST /auth/logout
+
 **Description:** Invalidate refresh token
 
 **Headers:**
+
 ```
 Authorization: Bearer {access_token}
 ```
@@ -172,9 +187,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /auth/forgot-password
+
 **Description:** Request password reset email
 
 **Request:**
+
 ```json
 {
     "email": "staff@ivybeautyandspa.ca"
@@ -182,6 +199,7 @@ Authorization: Bearer {access_token}
 ```
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -194,9 +212,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /auth/reset-password
+
 **Description:** Reset password with token from email
 
 **Request:**
+
 ```json
 {
     "token": "reset-token-from-email",
@@ -211,19 +231,23 @@ Authorization: Bearer {access_token}
 ## 🏢 BRANCH ENDPOINTS
 
 ### GET /branches
+
 **Description:** List all branches (super admin) or assigned branch
 
 **Headers:**
+
 ```
 Authorization: Bearer {access_token}
 ```
 
 **Query Parameters:**
+
 - `is_active` (boolean): Filter by active status
 - `page` (int): Page number (default: 1)
 - `per_page` (int): Items per page (default: 20, max: 100)
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -251,9 +275,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### GET /branches/:id
+
 **Description:** Get branch details
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -281,9 +307,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### PUT /branches/:id
+
 **Description:** Update branch details (admin only)
 
 **Request:**
+
 ```json
 {
     "name": "IVY Spa - Hoàn Kiếm Updated",
@@ -301,15 +329,18 @@ Authorization: Bearer {access_token}
 ## 👥 CUSTOMER ENDPOINTS
 
 ### GET /customers
+
 **Description:** List customers with search and filter
 
 **Query Parameters:**
+
 - `search` (string): Search by name, phone, email
 - `membership_level` (string): Filter by membership
 - `branch_id` (uuid): Filter by preferred branch
 - `page` (int), `per_page` (int)
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -332,9 +363,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### GET /customers/:id
+
 **Description:** Get customer profile with full history
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -367,9 +400,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /customers
+
 **Description:** Create new customer
 
 **Request:**
+
 ```json
 {
     "full_name": "Nguyễn Văn C",
@@ -389,9 +424,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### PUT /customers/:id
+
 **Description:** Update customer profile
 
 **Request:** (partial update)
+
 ```json
 {
     "email": "newemail@example.com",
@@ -405,6 +442,7 @@ Authorization: Bearer {access_token}
 ---
 
 ### DELETE /customers/:id
+
 **Description:** Soft delete customer (GDPR)
 
 **Response:** `204 No Content`
@@ -412,9 +450,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /customers/:id/export
+
 **Description:** Export customer data (GDPR right to access)
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -430,9 +470,11 @@ Authorization: Bearer {access_token}
 ## 📅 BOOKING ENDPOINTS
 
 ### GET /bookings
+
 **Description:** List bookings with filters
 
 **Query Parameters:**
+
 - `branch_id` (uuid): Filter by branch
 - `status` (string): Filter by status (`scheduled`, `confirmed`, `completed`, `cancelled`)
 - `date_from` (date): Start date (YYYY-MM-DD)
@@ -442,6 +484,7 @@ Authorization: Bearer {access_token}
 - `page`, `per_page`
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -483,6 +526,7 @@ Authorization: Bearer {access_token}
 ---
 
 ### GET /bookings/:id
+
 **Description:** Get booking details
 
 **Response:** `200 OK`
@@ -490,9 +534,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /bookings
+
 **Description:** Create new booking
 
 **Request:**
+
 ```json
 {
     "branch_id": "uuid",
@@ -515,9 +561,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### PUT /bookings/:id
+
 **Description:** Update booking (reschedule, change services)
 
 **Request:**
+
 ```json
 {
     "booking_date": "2025-11-26",
@@ -531,9 +579,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /bookings/:id/check-in
+
 **Description:** Check-in customer (QR code scan or manual)
 
 **Request:**
+
 ```json
 {
     "qr_code": "customer-qr-code-here"
@@ -541,6 +591,7 @@ Authorization: Bearer {access_token}
 ```
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -555,9 +606,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /bookings/:id/check-out
+
 **Description:** Complete booking and proceed to payment
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -574,9 +627,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /bookings/:id/cancel
+
 **Description:** Cancel booking
 
 **Request:**
+
 ```json
 {
     "cancellation_reason": "Customer requested"
@@ -588,15 +643,18 @@ Authorization: Bearer {access_token}
 ---
 
 ### GET /bookings/availability
+
 **Description:** Check staff availability for booking
 
 **Query Parameters:**
+
 - `branch_id` (uuid): Required
 - `service_ids` (array): Service IDs (comma-separated)
 - `date` (date): Booking date
 - `staff_id` (uuid): Optional - check specific staff
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -627,15 +685,18 @@ Authorization: Bearer {access_token}
 ## 🛒 SERVICE ENDPOINTS
 
 ### GET /services
+
 **Description:** List services with filters
 
 **Query Parameters:**
+
 - `category_id` (uuid): Filter by category
 - `branch_id` (uuid): Get branch-specific pricing
 - `search` (string): Search by name
 - `is_active` (boolean)
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -665,6 +726,7 @@ Authorization: Bearer {access_token}
 ---
 
 ### GET /services/:id
+
 **Description:** Get service details
 
 **Response:** `200 OK`
@@ -672,9 +734,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /services (Admin)
+
 **Description:** Create new service
 
 **Request:**
+
 ```json
 {
     "category_id": "uuid",
@@ -697,15 +761,18 @@ Authorization: Bearer {access_token}
 ## 💳 TRANSACTION ENDPOINTS
 
 ### GET /transactions
+
 **Description:** List transactions (sales records)
 
 **Query Parameters:**
+
 - `branch_id` (uuid)
 - `date_from`, `date_to` (date)
 - `payment_status` (string)
 - `payment_method` (string)
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -730,9 +797,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /transactions
+
 **Description:** Create POS transaction
 
 **Request:**
+
 ```json
 {
     "branch_id": "uuid",
@@ -754,6 +823,7 @@ Authorization: Bearer {access_token}
 ```
 
 **Response:** `201 Created`
+
 ```json
 {
     "success": true,
@@ -770,9 +840,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /transactions/:id/refund
+
 **Description:** Process refund
 
 **Request:**
+
 ```json
 {
     "refund_amount": 500000,
@@ -787,13 +859,16 @@ Authorization: Bearer {access_token}
 ## 📊 REPORTING ENDPOINTS
 
 ### GET /reports/dashboard
+
 **Description:** Get KPI dashboard data
 
 **Query Parameters:**
+
 - `branch_id` (uuid): Optional (super admin can see all)
 - `date_from`, `date_to` (date): Date range
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -844,13 +919,16 @@ Authorization: Bearer {access_token}
 ---
 
 ### GET /reports/revenue
+
 **Description:** Detailed revenue report
 
 **Query Parameters:**
+
 - `branch_id`, `date_from`, `date_to`
 - `group_by` (string): `day`, `week`, `month`, `service`, `staff`, `payment_method`
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -871,9 +949,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### GET /reports/inventory
+
 **Description:** Inventory status report
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -897,9 +977,11 @@ Authorization: Bearer {access_token}
 ## 📝 CONSENT FORM ENDPOINTS
 
 ### GET /consent-forms/templates
+
 **Description:** List consent form templates
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -932,9 +1014,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /consent-forms/sign
+
 **Description:** Submit signed consent form
 
 **Request:**
+
 ```json
 {
     "template_id": "uuid",
@@ -950,6 +1034,7 @@ Authorization: Bearer {access_token}
 ```
 
 **Response:** `201 Created`
+
 ```json
 {
     "success": true,
@@ -966,6 +1051,7 @@ Authorization: Bearer {access_token}
 ## 🔔 NOTIFICATION ENDPOINTS
 
 ### GET /notifications
+
 **Description:** List sent notifications
 
 **Response:** `200 OK`
@@ -973,9 +1059,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /notifications/send
+
 **Description:** Send manual notification
 
 **Request:**
+
 ```json
 {
     "customer_id": "uuid",
@@ -993,9 +1081,11 @@ Authorization: Bearer {access_token}
 ## 📦 INVENTORY ENDPOINTS
 
 ### GET /inventory
+
 **Description:** List inventory items per branch
 
 **Query Parameters:**
+
 - `branch_id` (uuid)
 - `product_id` (uuid)
 - `low_stock_only` (boolean)
@@ -1005,9 +1095,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /inventory/adjust
+
 **Description:** Adjust inventory (restock, usage, audit)
 
 **Request:**
+
 ```json
 {
     "branch_id": "uuid",
@@ -1025,6 +1117,7 @@ Authorization: Bearer {access_token}
 ## 🎁 CAMPAIGN ENDPOINTS
 
 ### GET /campaigns
+
 **Description:** List active campaigns
 
 **Response:** `200 OK`
@@ -1032,9 +1125,11 @@ Authorization: Bearer {access_token}
 ---
 
 ### POST /campaigns/:id/apply
+
 **Description:** Apply coupon code to transaction
 
 **Request:**
+
 ```json
 {
     "code": "SUMMER2025",
@@ -1043,6 +1138,7 @@ Authorization: Bearer {access_token}
 ```
 
 **Response:** `200 OK`
+
 ```json
 {
     "success": true,
@@ -1057,18 +1153,19 @@ Authorization: Bearer {access_token}
 
 ## ❌ ERROR CODES
 
-| Code | HTTP Status | Description |
-|------|-------------|-------------|
-| `VALIDATION_ERROR` | 400 | Invalid request data |
-| `UNAUTHORIZED` | 401 | Missing or invalid token |
-| `FORBIDDEN` | 403 | Insufficient permissions |
-| `NOT_FOUND` | 404 | Resource not found |
-| `CONFLICT` | 409 | Resource already exists |
-| `RATE_LIMIT_EXCEEDED` | 429 | Too many requests |
-| `INTERNAL_SERVER_ERROR` | 500 | Server error |
-| `SERVICE_UNAVAILABLE` | 503 | Maintenance mode |
+| Code                      | HTTP Status | Description              |
+| ------------------------- | ----------- | ------------------------ |
+| `VALIDATION_ERROR`      | 400         | Invalid request data     |
+| `UNAUTHORIZED`          | 401         | Missing or invalid token |
+| `FORBIDDEN`             | 403         | Insufficient permissions |
+| `NOT_FOUND`             | 404         | Resource not found       |
+| `CONFLICT`              | 409         | Resource already exists  |
+| `RATE_LIMIT_EXCEEDED`   | 429         | Too many requests        |
+| `INTERNAL_SERVER_ERROR` | 500         | Server error             |
+| `SERVICE_UNAVAILABLE`   | 503         | Maintenance mode         |
 
 **Example Error Response:**
+
 ```json
 {
     "success": false,
@@ -1090,6 +1187,7 @@ Authorization: Bearer {access_token}
 ## 🔒 RATE LIMITING
 
 **Limits per Role:**
+
 - `super_admin`: 1000 requests/hour
 - `branch_manager`: 500 requests/hour
 - `receptionist`: 300 requests/hour
@@ -1097,6 +1195,7 @@ Authorization: Bearer {access_token}
 - `customer` (public API): 60 requests/hour
 
 **Headers:**
+
 ```
 X-RateLimit-Limit: 300
 X-RateLimit-Remaining: 285
@@ -1114,7 +1213,7 @@ X-RateLimit-Reset: 1700221200
 
 ---
 
-**Last Updated:** November 17, 2025  
-**API Version:** v1.0.0  
-**Status:** Planning - Pending implementation  
+**Last Updated:** November 17, 2025
+**API Version:** v1.0.0
+**Status:** Planning - Pending implementation
 **Next Steps:** API implementation Phase 1 (Authentication + Bookings)

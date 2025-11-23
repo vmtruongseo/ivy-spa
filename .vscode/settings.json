@@ -28,6 +28,42 @@
         {
             "filePath": "IMPLEMENTATION-TODOS-2025-11.md",
             "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\analysis\\PAYLOAD-CMS-DEPLOYMENT-GUIDE.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\analysis\\NEXTJS-CMS-LIBRARIES-COMPARISON.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\analysis\\CMS-MULTI-BRANCH-SPA-ANALYSIS.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\analysis\\CMS-STRATEGY-ANALYSIS-2025-11-20.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\features\\CMS-UI-UX-PLAN.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "PROJECT-STATUS-CURRENT.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\Root_Docs\\Nextjs_Migration\\NEXTJS-MIGRATION-PLAN.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\architecture\\COMPONENT-INVENTORY-MAP.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\BACKEND-REQUIREMENTS-BOOKING-ORDER.md",
+            "group": "Default"
         }
     ],
     "favorites.sortOrder": "DESC"

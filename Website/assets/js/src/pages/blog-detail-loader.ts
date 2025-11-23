@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Blog Detail Loader
  * Dynamically loads blog post content from URL slug
  * 
@@ -6,7 +6,7 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Language } from '@/types/global';
+import type { Language } from '../../types/global.js';
 
 // ========================================
 // TYPE DEFINITIONS

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * IVY SPA - Universal i18n System (TypeScript)
  * 
  * Compatible with:
@@ -21,7 +21,7 @@
  * @author IVY Beauty Spa
  */
 
-import type { Language, TranslationObject } from '@/types/i18n';
+import type { Language, TranslationObject } from '../../types/i18n.js';
 
 // ========================================
 // TYPES

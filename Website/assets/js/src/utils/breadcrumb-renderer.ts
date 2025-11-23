@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Breadcrumb Renderer with i18n Support
  * Dynamically renders breadcrumb navigation with multi-language support
  * 
@@ -26,7 +26,7 @@
  * ```
  */
 
-import type { Language } from '@/types/global';
+import type { Language } from '../../types/global.js';
 
 // ========================================
 // TYPE DEFINITIONS

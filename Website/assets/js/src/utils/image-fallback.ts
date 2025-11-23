@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Image Fallback Utility
  * Provides fallback mechanism for service and category images
  * 
@@ -6,7 +6,7 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Service, ServiceCategory } from '@/types/global';
+import type { Service, ServiceCategory } from '../../types/global.js';
 
 // ========================================
 // TYPE DEFINITIONS

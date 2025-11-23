@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+html {
+  /* Primary Colors */
+  --color-primary-500: #0ABAB5; /* Tiffany Blue */
+  --color-primary-600: #089692; /* Darker shade for hover */
+  --color-primary-100: #E6F7F6; /* Light background tint */
+
+  /* Secondary Colors */
+  --color-secondary-500: #81d8d0; /* Light Tiffany */
+  --color-secondary-600: #6bc2ba;
+  --color-secondary-100: #f2fbfb;
+
+  /* Accent Colors */
+  --color-accent-500: #BF9850; /* Gold */
+  --color-accent-600: #A68240;
+
+  /* Backgrounds */
+  --theme-bg-html: #FFFAFB; /* Main Light BG */
+  --theme-bg-body: #FFFAFB;
+  --theme-bg-card: #FFFFFF;
+
+  /* Text */
+  --theme-text: #2B2C28; /* Main Text Variable for Payload */
+  --theme-text-body: #2B2C28; /* Ink */
+  --theme-text-muted: #686868;
+
+  /* Payload Theme Mapping */
+  --theme-primary-500: var(--color-primary-500);
+  --theme-primary-600: var(--color-primary-600);
+  --theme-primary-100: var(--color-primary-100);
+  
+  /* Typography Mapping */
+  --font-body: 'Montserrat', sans-serif;
+  --font-heading: 'Playfair', serif;
+  --font-mono: 'Montserrat', monospace;
+
+  /* Payload Specific Overrides - Light Mode */
+  /* Commented out to restore default elevations and fix missing UI elements
+  --theme-elevation-0: #FFFAFB;
+  --theme-elevation-50: #FFFFFF;
+  --theme-elevation-100: #FFFFFF;
+  --theme-elevation-150: #FFFFFF;
+  --theme-elevation-200: #FFFFFF;
+  --theme-elevation-250: #FFFFFF;
+  --theme-elevation-300: #FFFFFF;
+  --theme-elevation-350: #FFFFFF;
+  --theme-elevation-400: #FFFFFF;
+  --theme-elevation-450: #FFFFFF;
+  --theme-elevation-500: #FFFFFF;
+  */
+}
+
+/* Custom Dashboard Styles */
+.before-dashboard {
+  padding: 2rem;
+  background-color: var(--theme-bg-body);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--color-primary-100);
+
+  &__card {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  &__title {
+    font-family: var(--font-heading);
+    color: var(--color-primary-500);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  &__description {
+    font-family: var(--font-body);
+    color: var(--theme-text-body);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &--style-primary {
+    background-color: var(--color-primary-500);
+    color: white;
+    border: 1px solid var(--color-primary-500);
+
+    &:hover {
+      background-color: var(--color-primary-600);
+      border-color: var(--color-primary-600);
+    }
+  }
+
+  &--style-secondary {
+    background-color: transparent;
+    color: var(--color-primary-500);
+    border: 1px solid var(--color-primary-500);
+
+    &:hover {
+      background-color: var(--color-primary-100);
+    }
+  }
+
+  &--size-small {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+/* Logo Container */
+.logo-container {
+  max-width: 150px;
+  margin: 0 auto;
+}
+
+.icon-container {
+  max-width: 40px;
+  margin: 0 auto;
+}

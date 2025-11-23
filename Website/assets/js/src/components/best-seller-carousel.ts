@@ -7,7 +7,8 @@
  * @author IVY Beauty Spa
  */
 
-import type { Service, ServiceCategory, Language } from '@/types/global';
+import type { Service, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPES
@@ -113,15 +114,10 @@ async function initBestSellerCarousel(): Promise<void> {
   console.log('[Best Seller Carousel] Initializing...');
   
   try {
-    const baseUrl = window.BASE_URL || '';
-    const response = await fetch(`${baseUrl}/assets/data/services.json`);
-    
-    if (!response.ok) {
-      throw new Error(`Failed to load services: ${response.status}`);
-    }
-    
-    const data = await response.json();
-    const { categories = [], services = [] } = data;
+    const [categories, services] = await Promise.all([
+        serviceRepository.getAllCategories(),
+        serviceRepository.getAllServices()
+    ]);
     
     // Filter best seller services - MUST have name AND image AND price >= 200
     bestSellerServices = services

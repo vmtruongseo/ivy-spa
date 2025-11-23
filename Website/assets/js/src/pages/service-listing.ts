@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Service Listing Page
  * Displays filtered services by category ID
  * 
@@ -6,51 +6,24 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Language } from '@/types/global';
+import type { Language, Service, ServiceCategory } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPE DEFINITIONS
 // ========================================
 
-/**
- * Service structure (from services.json)
- */
-interface Service {
-    id: string;
-    categoryId: string;
-    name: { vi: string; en: string };
-    description: { vi: string; en: string };
-    price: string | number | { display?: string | { vi: string; en: string }; from?: number; to?: number };
-    duration?: number;
-    image?: string;
-    isFree?: boolean;
+interface ExtendedService extends Omit<Service, 'price'> {
+    price: number | string | { display?: any; from?: number; to?: number };
     isFirstTimeOnly?: boolean;
-}
-
-/**
- * Category structure
- */
-interface Category {
-    id: string;
-    name: { vi: string; en: string };
-    icon?: string;
-    color?: string;
-}
-
-/**
- * Services data from JSON
- */
-interface ServicesData {
-    services: Service[];
-    categories: Category[];
 }
 
 // ========================================
 // MODULE STATE
 // ========================================
 
-let cachedServices: Service[] | null = null;
-let cachedCategory: Category | null = null;
+let cachedServices: ExtendedService[] = [];
+let cachedCategory: ServiceCategory | null = null;
 
 // ========================================
 // UTILITY FUNCTIONS
@@ -86,7 +59,7 @@ function getServiceUrl(serviceId: string): string {
 /**
  * Format price with i18n support
  */
-function formatPrice(price: Service['price'], isFree: boolean | undefined, lang: Language): string {
+function formatPrice(price: ExtendedService['price'], isFree: boolean | undefined, lang: Language): string {
     if (isFree) return lang === 'vi' ? 'Miễn Phí' : 'Free';
     if (!price || price === 0) return lang === 'vi' ? 'Liên hệ' : 'Contact';
     
@@ -147,7 +120,7 @@ window.handleImageError = handleImageError;
 /**
  * Render services list
  */
-function renderServices(services: Service[], category: Category): void {
+function renderServices(services: ExtendedService[], category: ServiceCategory): void {
     const container = document.getElementById('serviceGridContainer');
     if (!container) return;
     
@@ -272,14 +245,10 @@ function renderServices(services: Service[], category: Category): void {
  */
 async function loadServices(categoryId: string, container: HTMLElement): Promise<void> {
     try {
-        const response = await fetch('../assets/data/services.json');
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        const data: ServicesData = await response.json();
-        const categories = data.categories || [];
-        const services = data.services || [];
+        const [categories, services] = await Promise.all([
+            serviceRepository.getAllCategories(),
+            serviceRepository.getAllServices()
+        ]);
         
         const category = categories.find(cat => cat.id === categoryId);
         if (!category) {
@@ -297,10 +266,10 @@ async function loadServices(categoryId: string, container: HTMLElement): Promise
         const categoryServices = services.filter(s => s.categoryId === categoryId);
         
         // Cache data for language switching
-        cachedServices = categoryServices;
+        cachedServices = categoryServices as unknown as ExtendedService[];
         cachedCategory = category;
         
-        renderServices(categoryServices, category);
+        renderServices(categoryServices as unknown as ExtendedService[], category);
     } catch (err) {
         console.error('Failed to load services:', err);
         const lang = getCurrentLanguage();

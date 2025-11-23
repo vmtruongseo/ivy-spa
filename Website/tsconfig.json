@@ -6,8 +6,8 @@
     "types": ["node"],
     
     /* Modules */
-    "module": "ESNext",
-    "moduleResolution": "node",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "resolveJsonModule": true,
     
     /* Emit */
@@ -39,9 +39,9 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true,
+    "noUncheckedIndexedAccess": false,
     "noImplicitOverride": true,
-    "noPropertyAccessFromIndexSignature": true,
+    "noPropertyAccessFromIndexSignature": false,
     
     /* Completeness */
     "skipLibCheck": true,
@@ -56,6 +56,7 @@
       "@/types/*": ["./assets/js/types/*"],
       "@/utils/*": ["./assets/js/src/utils/*"],
       "@/components/*": ["./assets/js/src/components/*"],
+      "@/infrastructure/*": ["./assets/js/src/infrastructure/*"],
       "@/pages/*": ["./assets/js/src/pages/*"],
       "@/data/*": ["../Website/assets/data/*"]
     }

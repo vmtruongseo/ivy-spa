@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Blog Featured Post Loader
  * Loads and renders the featured blog post from blog.json
  * 
@@ -6,7 +6,7 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Language } from '@/types/global';
+import type { Language } from '../../types/global.js';
 
 // ========================================
 // TYPE DEFINITIONS

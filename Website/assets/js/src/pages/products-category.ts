@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Products Category Page - Filter products by category
  * 
  * URL: products-category.html?category=skincare
@@ -14,7 +14,7 @@
  * @module products-category
  */
 
-import type { Product } from '@/types/ecommerce';
+import type { Product } from '../../types/ecommerce.js';
 
 // State
 let allProducts: Product[] = [];

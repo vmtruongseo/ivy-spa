@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Category Services Grid - Dynamic Loader
  * Loads services from services.json by category ID from URL
  * 
@@ -6,7 +6,8 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Service, ServiceCategory, Language } from '@/types/global';
+import type { Service, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPE DEFINITIONS
@@ -153,17 +154,21 @@ function formatPrice(price: number, isFree?: boolean): string {
 // ========================================
 
 /**
- * Load services data from JSON
+ * Load services data from Repository
  */
 async function loadServicesData(): Promise<ServicesDataResponse | null> {
     try {
-        const response = await fetch('../assets/data/services.json');
-        if (!response.ok) throw new Error('Failed to load services data');
+        // Use ServiceRepository to fetch data
+        const services = await serviceRepository.getAllServices();
+        const categories = await serviceRepository.getAllCategories();
         
-        const data: ServicesDataResponse = await response.json();
-        servicesData = data.services;
-        categoriesData = data.categories;
-        return data;
+        servicesData = services;
+        categoriesData = categories;
+        
+        return {
+            services: services,
+            categories: categories
+        };
     } catch (error) {
         console.error('Error loading services data:', error);
         return null;

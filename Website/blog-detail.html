@@ -741,6 +741,12 @@
     <!-- Header Component -->
     <div id="header"></div>
 
+    <!-- Global Search Panel -->
+    <div id="globalSearchPanel"></div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar"></div>
+
     <!-- Breadcrumb -->
     <div id="breadcrumb"></div>
 
@@ -837,10 +843,11 @@
     // Component loader
     const components = [
       { id: 'header', path: 'components/global-header-center.html' },
-      { id: 'searchPanel', path: 'components/global-search-panel.html' },
+      { id: 'globalSearchPanel', path: 'components/global-search-panel.html' },
       { id: 'breadcrumb', path: 'components/breadcrumb.html' },
       { id: 'footer', path: 'components/footer.html' },
       { id: 'quickContactDock', path: 'components/quick-contact-dock.html' },
+      { id: 'cartSidebar', path: 'components/cart-sidebar.html' },
       { id: 'bookingModal', path: 'components/booking-modal.html' },
       { id: 'goToTop', path: 'components/go-to-top.html' },
       // Static sidebar widgets only (article content loaded by blog-detail-loader.js)
@@ -917,6 +924,7 @@
           import('./assets/js/dist/pages/global-header.js'),
           import('./assets/js/dist/components/global-search.js'),
           import('./assets/js/dist/components/quick-contact-dock.js'),
+          import('./assets/js/dist/components/cart-sidebar.js?v=2025-11-20'),
           import('./assets/js/dist/components/booking-modal.js'),
           import('./assets/js/dist/components/blog-popular-loader.js'),
           import('./assets/js/dist/pages/blog-detail-loader.js')
@@ -941,6 +949,9 @@
     });
   </script>
   <!-- No additional scripts needed, all loaded inline above -->
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar"></div>
+
     <div id="goToTop"></div>
 </body>
 </html>

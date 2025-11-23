@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Service Detail Page Data Loader
  * Loads service data from services.json using URL parameter (?id=service-slug)
  * Populates window.serviceData and dispatches languageChanged event
@@ -7,7 +7,8 @@
  * @version 2.0.0 (TypeScript)
  */
 
-import type { Service, ServiceCategory, Language } from '@/types/global';
+import type { Service, ServiceCategory, Language } from '../../types/global.js';
+import { serviceRepository } from '../infrastructure/service-repository.js';
 
 // ========================================
 // TYPE DEFINITIONS
@@ -118,7 +119,7 @@ function updatePageMeta(serviceData: ServiceDetailData): void {
 // ========================================
 
 /**
- * Load service data from services.json
+ * Load service data from Repository
  * @returns Service data with category info or null if not found
  */
 async function loadServiceData(): Promise<ServiceDetailData | null> {
@@ -129,37 +130,17 @@ async function loadServiceData(): Promise<ServiceDetailData | null> {
             return null;
         }
         
-        // Determine correct path to services.json
-        const isRootLevel = window.location.pathname.includes('/service-detail.html');
-        const jsonPath = isRootLevel ? 'assets/data/services.json' : '../assets/data/services.json';
-        
-        // Load services.json
-        const response = await fetch(jsonPath);
-        
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        
-        // Validate data structure
-        if (!data.services || !Array.isArray(data.services)) {
-            throw new Error('Invalid services.json structure');
-        }
-        
-        // Find service by slug or id
-        const service = data.services.find((s: Service) => {
-            const slug = s.slug || s.id;
-            return slug === serviceId;
-        });
+        // Use ServiceRepository to fetch data
+        const service = await serviceRepository.getServiceById(serviceId);
         
         if (!service) {
             console.error(`[Service Detail] Service not found for ID: ${serviceId}`);
             return null;
         }
         
-        // Find category info
-        const category = data.categories?.find((c: ServiceCategory) => c.id === service.categoryId);
+        // Get category info
+        const categories = await serviceRepository.getAllCategories();
+        const category = categories.find(c => c.id === service.categoryId);
         
         // Combine service + category info
         return {
@@ -169,7 +150,8 @@ async function loadServiceData(): Promise<ServiceDetailData | null> {
                 name: { vi: '', en: '' },
                 slug: '',
                 description: { vi: '', en: '' },
-                icon: ''
+                icon: '',
+                image: ''
             }
         } as ServiceDetailData;
         

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Payment Page - TypeScript
  * 
  * Handles checkout process with:
@@ -19,7 +19,7 @@ import type {
   ShippingAddress,
   PaymentMethod,
   OrderTotals
-} from '../../types/ecommerce';
+} from '../../types/ecommerce.js';
 
 // ========================================
 // PAYMENT STATE

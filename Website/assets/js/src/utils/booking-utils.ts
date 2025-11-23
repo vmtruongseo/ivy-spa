@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Shared Booking Utilities
  * Common functions used by both booking-modal and booking-page
  * Prevents code duplication and ensures consistency
@@ -7,7 +7,7 @@
  * @version 1.0.0
  */
 
-import type { Service, ServiceCategory, Location, Language } from '@/types/global';
+import type { Service, ServiceCategory, Location, Language } from '../../types/global.js';
 
 // ========================================
 // DISTANCE CALCULATION

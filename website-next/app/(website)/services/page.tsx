@@ -1,0 +1,154 @@
+import React, { Suspense } from 'react';
+import { Metadata } from 'next';
+import { ServicesHero } from '@/components/services/ServicesHero';
+import { ServicesTabs } from '@/components/services/ServicesTabs';
+import { ServiceProcess } from '@/components/services/ServiceProcess';
+import { WhyChooseIvy } from '@/components/services/WhyChooseIvy';
+import { BestSellerCarousel } from '@/components/services/BestSellerCarousel';
+import Testimonials from '@/components/home/Testimonials';
+import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
+import { getPayloadClient } from '@/lib/payload';
+import { Service, ServiceCategory } from '@/types/service';
+import { Review } from '@/types/review';
+import { SERVICES, CATEGORIES } from '@/data/services';
+
+// Helper to extract text from Lexical JSON
+const extractTextFromLexical = (node: any): string => {
+  if (!node) return '';
+  if (typeof node === 'string') return node;
+  if (node.text) return node.text;
+  if (node.children && Array.isArray(node.children)) {
+    return node.children.map(extractTextFromLexical).join('');
+  }
+  if (node.root && node.root.children) {
+     return node.root.children.map(extractTextFromLexical).join('');
+  }
+  return '';
+};
+
+export const metadata: Metadata = {
+  title: 'Dịch Vụ | IVY Beauty & Spa',
+  description: 'Dịch vụ làm đẹp chuyên sâu tại IVY Beauty & Spa - Chăm sóc da, điều trị da, body, phun xăm, nối mi, thư giãn với công nghệ Hàn Quốc.',
+};
+
+export default async function ServicesPage() {
+  let services: Service[] = SERVICES;
+  let categories: ServiceCategory[] = CATEGORIES;
+  let reviews: Review[] = [];
+
+  try {
+    const payload = await getPayloadClient();
+
+    const [serviceDocsResult, categoryDocsResult, reviewDocsResult] = await Promise.all([
+      // Fetch Services
+      payload.find({
+        collection: 'services',
+        depth: 2,
+        limit: 100,
+        locale: 'all',
+      }),
+      // Fetch Categories
+      payload.find({
+        collection: 'categories',
+        depth: 1,
+        limit: 100,
+        locale: 'all',
+      }),
+      // Fetch Reviews
+      payload.find({
+        collection: 'reviews',
+        depth: 1,
+        limit: 10,
+        sort: '-createdAt',
+        where: {
+          status: {
+            equals: 'approved',
+          },
+        },
+      })
+    ]);
+
+    const serviceDocs = serviceDocsResult.docs;
+    const categoryDocs = categoryDocsResult.docs;
+    const reviewDocs = reviewDocsResult.docs;
+
+    if (serviceDocs.length > 0) {
+      services = serviceDocs.map((doc: any) => {
+        const categoryId = typeof doc.category === 'object' ? doc.category?.id : doc.category;
+        const categoryDoc = categoryDocs.find((c: any) => c.id === categoryId);
+        const categoryImage = categoryDoc?.imageUrl || '';
+
+        return {
+          id: doc.id,
+          categoryId,
+          name: doc.name,
+          image: doc.image?.url || doc.imageUrl || categoryImage || '/images/placeholder-service.svg',
+          duration: doc.duration || 60,
+          price: doc.price || 0,
+          description: {
+            vi: extractTextFromLexical(doc.description?.vi) || 'Mô tả dịch vụ đang cập nhật...',
+            en: extractTextFromLexical(doc.description?.en) || 'Service description updating...',
+          },
+          slug: doc.slug,
+          isFree: doc.isFree,
+          isPopular: doc.isPopular,
+          isBestSeller: doc.isBestSeller,
+          isFirstTimeOnly: doc.isFirstTimeOnly,
+          highlights: doc.highlights?.map((h: any) => ({
+            icon: h.icon,
+            text: h.text
+          })),
+          benefits: doc.benefits?.map((b: any) => ({
+            icon: b.icon,
+            title: b.title,
+            description: b.description
+          }))
+        };
+      });
+    }
+
+    if (categoryDocs.length > 0) {
+      categories = categoryDocs.map((doc: any) => ({
+        id: doc.id,
+        name: doc.name,
+        icon: doc.icon || 'spa',
+        image: doc.imageUrl || '',
+        description: doc.description || { vi: '', en: '' },
+      }));
+    }
+
+    if (reviewDocs.length > 0) {
+      reviews = reviewDocs.map((doc: any) => ({
+        id: doc.id,
+        reviewerId: doc.id, // Mock ID
+        reviewerName: { vi: doc.reviewerName, en: doc.reviewerName },
+        reviewerAvatar: doc.reviewerAvatar?.url || '',
+        rating: doc.rating,
+        serviceName: { vi: doc.serviceName || 'Dịch vụ', en: doc.serviceName || 'Service' },
+        title: { vi: 'Đánh giá', en: 'Review' },
+        content: { vi: doc.content, en: doc.content },
+        date: doc.createdAt,
+        platform: doc.platform,
+        verified: true,
+        helpful: 0,
+      }));
+    }
+  } catch (error) {
+    console.error('Failed to fetch data from Payload:', error);
+    // Fallback to static data is already set
+  }
+
+  return (
+    <main className="min-h-screen bg-spa-body">
+      <BestSellerCarousel services={services} />
+      <ServicesHero />
+      <Suspense fallback={<div className="py-12 text-center">Loading services...</div>}>
+        <ServicesTabs services={services} categories={categories} />
+      </Suspense>
+      <WhyChooseIvy />
+      <Testimonials reviews={reviews.length > 0 ? reviews : undefined} />
+      <ServiceProcess />
+      <PreFooterCTA />
+    </main>
+  );
+}

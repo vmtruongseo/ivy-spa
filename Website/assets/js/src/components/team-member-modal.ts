@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Team Member Modal - Display detailed team member profile (TypeScript)
  * IVY Beauty & Spa
  * 
@@ -6,7 +6,7 @@
  * @author IVY Beauty Spa
  */
 
-import type { Language } from '@/types/global';
+import type { Language } from '../../types/global.js';
 
 // ========================================
 // TYPES

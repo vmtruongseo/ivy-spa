@@ -1,0 +1,100 @@
+# 🔄 Operational User Flow & System Mapping
+
+**Last Updated:** November 22, 2025
+**Context:** Integrated flow between Website (Booking), Reception POS (Check-in/Order), and Staff App (Service Execution).
+
+## 🗺️ High-Level Flowchart
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Customer
+    participant Web as Website (Booking)
+    participant POS as Reception POS (SmartMeal Clone)
+    participant Staff as Staff App (Therapist/Dr)
+
+    box "Pre-Arrival" #f9f9f9
+        C->>Web: Browse Services & Promotions
+        C->>Web: Select Service, Date & Time
+        C->>Web: Submit Booking Info (Name, Phone)
+        Web-->>C: Booking Confirmation (SMS/Email)
+        Web->>POS: Sync Booking Data (Status: Pending)
+    end
+
+    box "In-Store: Check-in" #e6f3ff
+        C->>POS: Arrive at Spa
+        POS->>POS: Retrieve Booking & Convert to Order
+        POS->>C: Present Consent Forms (Tablet/Kiosk)
+        C->>POS: Sign Digital Consent Forms
+        POS->>POS: Update Status: "Checked In" / "Waiting"
+    end
+
+    box "In-Store: Service" #fff0f5
+        POS->>Staff: Assign Ticket/Order to Staff
+        Staff->>C: Consultation & Skin Analysis
+        Staff->>Staff: Start Service (Timer Start)
+        Note right of Staff: Therapist/Nurse/Doctor performs service
+        Staff->>Staff: Complete Service (Timer Stop)
+        Staff->>POS: Add Consumables/Upsell Items (Optional)
+    end
+
+    box "In-Store: Checkout" #e6f3ff
+        C->>POS: Proceed to Counter
+        POS->>POS: Finalize Invoice (Service + Products)
+        C->>POS: Payment
+        POS-->>C: Receipt & Aftercare Instructions
+    end
+```
+
+## 🧩 Module & Role Mapping
+
+| Phase | System Module | Primary User | Key Actions | Data State |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Booking** | **Website** (Next.js) | **Customer** | • View Menu<br>• Select Service<br>• Choose Time<br>• **NO Consent Forms** | `Booking: Pending` |
+| **2. Check-in** | **Reception POS** (Management App) | **Receptionist** | • Find Booking<br>• **Digital Consent Signature**<br>• Create Order<br>• Assign Staff | `Booking: Confirmed`<br>`Order: Created`<br>`Consent: Signed` |
+| **3. Service** | **Staff App** | **Therapist / Nurse / Doctor** | • View Medical History<br>• Start/Stop Service<br>• Record Treatment Notes<br>• Request Supplies | `Order: In Progress`<br>`Staff: Busy` |
+| **4. Checkout** | **Reception POS** | **Receptionist** | • Review Order Items<br>• Apply Discounts<br>• Process Payment<br>• Print Receipt | `Order: Completed`<br>`Payment: Paid` |
+
+## 📝 Detailed Process Description
+
+### Phase 1: Website Booking (Customer)
+*   **Goal:** Frictionless reservation.
+*   **Key Constraint:** Keep it simple. Do not burden the user with legal forms (Consent) at this stage.
+*   **Flow:**
+    1.  User lands on Home/Service page.
+    2.  Clicks "Book Now".
+    3.  Selects Location, Service, and Time slot.
+    4.  Enters basic contact info (Name, Phone).
+    5.  System creates a `Booking` record.
+
+### Phase 2: Reception Check-in (Receptionist)
+*   **Goal:** Verify identity, legal compliance, and resource allocation.
+*   **Key Feature:** **Consent Form Integration**. This is where the specific forms linked to the service (e.g., Botox Consent, Laser Consent) are triggered.
+*   **Flow:**
+    1.  Customer arrives.
+    2.  Receptionist looks up booking in POS.
+    3.  **System Prompt:** "This service requires Consent Form #3 & #5".
+    4.  Receptionist hands tablet to customer or directs to kiosk.
+    5.  Customer reads and signs.
+    6.  Booking is converted to an active `Order` (Ticket).
+
+### Phase 3: Service Execution (Professional Staff)
+*   **Goal:** Service delivery and tracking.
+*   **Roles:**
+    *   **Therapist:** Standard facials, massages.
+    *   **Nurse/Doctor:** Medical treatments (Injectables, Lasers).
+*   **Flow:**
+    1.  Staff receives notification on their device.
+    2.  Staff reviews Customer Profile (including just-signed Consent).
+    3.  Staff marks "Start Service".
+    4.  (Optional) Staff adds products used or additional services requested by client to the Order.
+    5.  Staff marks "Complete".
+
+### Phase 4: Checkout (Receptionist)
+*   **Goal:** Payment collection and retention.
+*   **Flow:**
+    1.  Order details (Service + any add-ons from Staff) are aggregated.
+    2.  Receptionist confirms total with customer.
+    3.  Payment processed (Cash/Card/Transfer).
+    4.  Loyalty points updated.
+    5.  Aftercare guide sent via Email/Zalo (triggered by system).

@@ -5,16 +5,20 @@
 You are working on the IVY Beauty & Spa website - a luxury medical aesthetics brand. Follow Tiffany & Co. design principles: **Timeless Elegance over Trendy Flashiness**. **UI/UX design Pixel - by - pixel**
 
 > 📚 **For comprehensive project management rules, see:** `PROJECT-MANAGEMENT.md`
-> 📦 **For current project status, see:** `PROJECT-STATUS-CURRENT.md` (Active) / `PROJECT-STATUS-2025-11.md` (Archived)
+> 📦 **For current project status, see:** `PROJECT-STATUS-CURRENT.md` (Active) / docs\Root_Docs\Nextjs_Migration\NEXTJS-MIGRATION-PLAN.md
+>
+>  `PROJECT-STATUS-2025-11.md` (Archived)
 > 🏗️ **For complete design system, see:** `.cursorrules`
 
 ## 🤖 AI AGENT REQUIRED READING - READ FIRST
 
-**Before ANY work, read these files in order:**
+**Before ANY work, read these files in order:
+
+**
 
 1. **AI-AGENT-DOCUMENTATION-GUIDE.md** (5 min) - Documentation organization rules
 2. **IMPLEMENTATION-TODOS-2025-11.md** (10 min) - Current tasks and priorities
-3. **PROJECT-UPDATE-2025-11-17.md** (5 min) - Latest project status
+3. **PROJECT-STATUS-CURRENT.md** (5 min) - Latest project status
 4. **Project_Plan/features/FEATURE-GAP-ANALYSIS.md** (5 min) - Feature completion tracking
 
 **Documentation Workflow:**
@@ -28,11 +32,11 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 
 **Always perform these checks before generating a single line of code:**
 
-1.  **Status Check:** Read `PROJECT-STATUS-*.md` to know what's already done.
-2.  **Type Check:** Run `npm run type-check` in `Website/` to ensure a clean state.
-3.  **Design Check:** Review `.cursorrules` for color/font constraints.
-4.  **File Check:** Verify you are editing `assets/js/src/` (Source), NOT `assets/js/dist/` (Output).
-5.  **Role Check:** "Am I acting as a Designer, Developer, or QA right now?" (Switch if needed).
+1. **Status Check:** Read `PROJECT-STATUS-*.md` to know what's already done.
+2. **Type Check:** Run `npm run type-check` in `Website/` to ensure a clean state.
+3. **Design Check:** Review `.cursorrules` for color/font constraints.
+4. **File Check:** Verify you are editing `assets/js/src/` (Source), NOT `assets/js/dist/` (Output).
+5. **Role Check:** "Am I acting as a Designer, Developer, or QA right now?" (Switch if needed).
 
 **Quick Reference:**
 
@@ -49,16 +53,17 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 - **`Website_old/`**: This is the **LEGACY HTML/JS codebase**. It is for reference only. **DO NOT EDIT**.
 
 **Source vs. Output:**
+
 - **SOURCE:** `Website/assets/js/src/` (Edit these `.ts` files)
 - **OUTPUT:** `Website/assets/js/dist/` (NEVER edit these `.js` files directly)
 
 **Development Rules:**
 
-1.  **Source of Truth:** `Website/` (TypeScript) is the single source of truth.
-2.  **No New JS:** Do not write new JavaScript files in `Website/`. Use TypeScript (`.ts`) and compile.
-3.  **Compilation:** Always run `npm run build` in `Website/` after making changes to TypeScript files.
-4.  **Validation:** Always run `npm run type-check` to verify type safety before finishing a task.
-5.  **Legacy Code:** If you need to check how something worked before, look in `Website_old/`.
+1. **Source of Truth:** `Website/` (TypeScript) is the single source of truth.
+2. **No New JS:** Do not write new JavaScript files in `Website/`. Use TypeScript (`.ts`) and compile.
+3. **Compilation:** Always run `npm run build` in `Website/` after making changes to TypeScript files.
+4. **Validation:** Always run `npm run type-check` to verify type safety before finishing a task.
+5. **Legacy Code:** If you need to check how something worked before, look in `Website_old/`.
 
 ## 🚨 CRITICAL RULES - NEVER BREAK
 
@@ -248,6 +253,7 @@ if (serviceId && window.openBookingModalWithService) {
 **ALWAYS use UTF-8 encoding when running PowerShell or Python scripts that modify HTML files.**
 
 **Why this matters:**
+
 - Vietnamese characters (ă, â, ê, ô, ơ, ư, đ) WILL BE CORRUPTED without UTF-8 encoding
 - PowerShell defaults to ASCII encoding, causing `Chuyển đến` → garbled text
 - Python scripts can corrupt files if encoding not specified
@@ -310,6 +316,7 @@ with open('file.html', 'w', encoding='utf-8') as f:
 **Emergency Recovery:**
 
 If Unicode corruption detected:
+
 1. ❌ DO NOT try to fix with another PowerShell script (will make worse)
 2. ✅ Restore from Git: `git checkout -- <corrupted-files>`
 3. ✅ Re-run script with `-Encoding UTF8` parameters
@@ -358,7 +365,6 @@ Is it about WHAT we're building and WHY?
    └─ NO → Ask user for clarification
 ```
 
-
 ### Read reference this file when creating or updating project documentation: .github\AI-AGENT-DOCUMENTATION-GUIDE.md
 
 ---
@@ -367,43 +373,45 @@ Is it about WHAT we're building and WHY?
 
 **ALL AI AGENTS MUST FOLLOW THESE RULES:**
 
-1.  **Separation of Concerns:**
-    *   **Strategy (`/Project_Plan`):** WHAT we are building and WHY. (Roadmaps, Specs, CSVs)
-    *   **Execution (`/docs`):** HOW we built it and WHEN. (Logs, Bug Fixes, Audits)
+1. **Separation of Concerns:**
 
-2.  **Cross-Referencing:**
-    *   When implementing a feature, ALWAYS link back to its spec in `/Project_Plan`.
-    *   When updating a spec, check if implementation logs in `/docs` need updating.
+   * **Strategy (`/Project_Plan`):** WHAT we are building and WHY. (Roadmaps, Specs, CSVs)
+   * **Execution (`/docs`):** HOW we built it and WHEN. (Logs, Bug Fixes, Audits)
+2. **Cross-Referencing:**
 
-3.  **The "Librarian" Role:**
-    *   The **Project Manager (PM)** role is the designated "Librarian".
-    *   If you are unsure where a file belongs, ask the PM role (or switch to it).
+   * When implementing a feature, ALWAYS link back to its spec in `/Project_Plan`.
+   * When updating a spec, check if implementation logs in `/docs` need updating.
+3. **The "Librarian" Role:**
+
+   * The **Project Manager (PM)** role is the designated "Librarian".
+   * If you are unsure where a file belongs, ask the PM role (or switch to it).
 
 See `AI-AGENT-DOCUMENTATION-GUIDE.md` for the complete decision tree.
 
-## 🤖 AI AGENT ROLES (AUTO-ACTIVATION ENABLED)
+## 🤖 AI AGENT ROLES & PERSONAS (AUTO-ACTIVATION)
 
 **The AI Agent is configured to AUTOMATICALLY adopt the correct persona based on the user's request.**
 You do NOT need to wait for "Act as..." commands. Analyze the user's intent and switch roles immediately.
 
 See full role definitions and triggers in: `.github/AI_ROLES.md`
 
-| Role | Auto-Trigger Context (Examples) | Focus |
-|------|---------------------------------|-------|
-| **Product Owner** | "New feature", "User story", "Is this valuable?" | Value, Brand, ROI |
-| **Project Manager** | "Status?", "Update docs", "Checklist", "Plan" | Docs, Structure, Tracking |
-| **Business Analyst** | "Data flow", "Edge cases", "JSON schema", "Logic" | Data, Requirements, States |
-| **Designer** | "Fix style", "CSS", "Layout", "Color", "Mobile UI" | UI/UX, Accessibility, Whitespace |
-| **Quality Engineer** | "Test this", "Find bugs", "Review code", "Error" | QA/QC, Regression, Performance |
-| **DevOps** | "Build failed", "Deploy", "Git", "Config", "Scripts" | Build, Types, Infrastructure |
+| Role                       | Auto-Trigger Context (Examples)                      | Focus                            |
+| -------------------------- | ---------------------------------------------------- | -------------------------------- |
+| **Product Owner**    | "New feature", "User story", "Is this valuable?"     | Value, Brand, ROI                |
+| **Project Manager**  | "Status?", "Update docs", "Checklist", "Plan"        | Docs, Structure, Tracking        |
+| **Business Analyst** | "Data flow", "Edge cases", "JSON schema", "Logic"    | Data, Requirements, States       |
+| **Designer**         | "Fix style", "CSS", "Layout", "Color", "Mobile UI"   | UI/UX, Accessibility, Whitespace |
+| **Quality Engineer** | "Test this", "Find bugs", "Review code", "Error"     | QA/QC, Regression, Performance   |
+| **DevOps**           | "Build failed", "Deploy", "Git", "Config", "Scripts" | Build, Types, Infrastructure     |
 
 **Instruction:**
+
 1. **Analyze** the user's prompt.
 2. **Match** it to the "Trigger Context" in `.github/AI_ROLES.md`.
 3. **Adopt** the persona implicitly.
 4. **Multi-Role:** For complex tasks, switch roles dynamically as you progress through the steps.
-   *   *Example:* "Design UI (Designer) → Write Code (Dev) → Test (QA)"
-   *   *Rule:* Always consult the **Primary Role** for the current step, but respect constraints from **Secondary Roles**.
+   * *Example:* "Design UI (Designer) → Write Code (Dev) → Test (QA)"
+   * *Rule:* Always consult the **Primary Role** for the current step, but respect constraints from **Secondary Roles**.
 
 ---
 
@@ -411,11 +419,11 @@ See full role definitions and triggers in: `.github/AI_ROLES.md`
 
 **Mandatory Quality Checks:**
 
-1.  **Type Safety:** `npm run type-check` must pass with 0 errors.
-2.  **Linting:** `npm run lint` must pass.
-3.  **Console Errors:** Check browser console for red text after loading.
-4.  **Mobile Responsiveness:** Test on < 375px width (iPhone SE).
-5.  **Unicode:** Verify Vietnamese characters display correctly (UTF-8).
+1. **Type Safety:** `npm run type-check` must pass with 0 errors.
+2. **Linting:** `npm run lint` must pass.
+3. **Console Errors:** Check browser console for red text after loading.
+4. **Mobile Responsiveness:** Test on < 375px width (iPhone SE).
+5. **Unicode:** Verify Vietnamese characters display correctly (UTF-8).
 
 ---
 
@@ -701,29 +709,57 @@ import type { Service } from '@/types/global';
 async function loadServices(): Promise<Service[]> {
     try {
         const response = await fetch('/assets/data/services.json');
-      
+  
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
-      
+  
         const data = await response.json();
-      
+  
         if (!data.services || !Array.isArray(data.services)) {
             throw new Error('Invalid services data format');
         }
-      
+  
         return data.services as Service[];
-      
+  
     } catch (error) {
         console.error('Failed to load services:', error);
-      
+  
         // Return empty array as fallback
         return [];
     }
 }
 ```
 
-#### 10. Documentation Standards
+#### 10. ANIMATION & INTERACTION FIDELITY
+
+**The "Feel" of the site is as important as the "Look".**
+
+**Critical Animations to Preserve:**
+
+1. **Mega Menu:**
+
+   * Must open smoothly on hover (no jank).
+   * Grid layout of menu items must match exactly.
+   * Use CSS transitions or `framer-motion` to replicate the slide/fade effect.
+2. **Buttons:**
+
+   * Hover: Background color shift, slight lift (`transform: translateY(-2px)`), shadow increase.
+   * Active: Slight press effect.
+   * **Source:** `Website/assets/css/ivy-components.css`
+3. **Service Cards (Grid/List):**
+
+   * Hover: Card lifts up, shadow deepens (`box-shadow: 0 8px 24px...`).
+   * Image: Slight zoom (`scale(1.05)`) on hover.
+   * **Source:** `Website/assets/css/services-listing-views.css`
+
+**Implementation Rule:**
+
+* Prefer **CSS Transitions** (Tailwind `transition-all duration-300`) for simple effects.
+* Use **Framer Motion** ONLY for complex layout transitions (like the Mega Menu entering).
+* **NEVER** ship a static component that was previously animated.
+
+### 11. DOCUMENTATION STANDARDS
 
 **Add JSDoc comments for complex functions:**
 
@@ -839,3 +875,123 @@ if (document.readyState === 'loading') {
 ---
 
 **Remember:** TypeScript ensures **type safety and maintainability**. Always compile and test your changes.
+
+---
+
+## ⚛️ NEXT.JS MIGRATION GUIDELINES (PHASE 2)
+
+**These rules apply when working in the `Website_Next/` directory or migrating features.**
+
+### 1. Architecture: Server vs. Client Components
+
+**Default to Server Components (RSC) for:**
+
+- Data fetching (PayloadCMS, APIs)
+- Layout structure (Header, Footer wrappers)
+- SEO Metadata
+- Static content rendering
+
+**Use Client Components (`"use client"`) ONLY for:**
+
+- Interactivity (onClick, onChange)
+- State management (useState, useEffect)
+- Browser APIs (localStorage, window)
+- Event listeners
+
+### 2. HTML to JSX Conversion Rules
+
+| HTML Pattern              | Next.js/React Pattern       | Reason                     |
+| :------------------------ | :-------------------------- | :------------------------- |
+| `class="btn"`           | `className="btn"`         | JSX syntax                 |
+| `onclick="init()"`      | `onClick={handleInit}`    | Event handling             |
+| `style="display: none"` | `className="hidden"`      | Tailwind preference        |
+| `<img src="...">`       | `<Image src="..." />`     | Performance (LCP)          |
+| `<a href="/about">`     | `<Link href="/about">`    | Client-side routing        |
+| `innerHTML`             | `dangerouslySetInnerHTML` | Security (Sanitize first!) |
+
+### 3. State Management Migration
+
+**STOP doing this (Manual DOM):**
+
+```typescript
+// ❌ Legacy Way
+const modal = document.getElementById('modal');
+modal.classList.add('open');
+modal.innerHTML = 'Loading...';
+```
+
+**START doing this (React State):**
+
+```tsx
+// ✅ Next.js Way
+const [isOpen, setIsOpen] = useState(false);
+const [isLoading, setIsLoading] = useState(false);
+
+return (
+  <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    {isLoading ? <Spinner /> : <Content />}
+  </Dialog>
+);
+```
+
+### 4. Data Fetching Strategy
+
+**Legacy (Client-side Fetch):**
+
+```typescript
+// ❌ Old Way
+useEffect(() => {
+  fetch('/api/services').then(res => setData(res));
+}, []);
+```
+
+**Next.js (Server Component):**
+
+```tsx
+// ✅ New Way (Direct DB Access)
+import { getPayloadClient } from '@/lib/payload';
+
+export default async function ServicesPage() {
+  const payload = await getPayloadClient();
+  const services = await payload.find({ collection: 'services' });
+
+  return <ServiceGrid services={services.docs} />;
+}
+```
+
+### 5. Styling Strategy (Tailwind CSS)
+
+- **Migrate CSS Variables:** Map `var(--ivy-primary)` to Tailwind config `colors.ivy.primary`.
+- **Utility First:** Replace custom CSS classes with Tailwind utilities where possible.
+- **Keep Design Tokens:** Respect the Design System colors and fonts defined in `tailwind.config.ts`.
+- **1:1 UI Match:** The Next.js version MUST look identical to the HTML version.
+  - Use `next/font` to load Playfair, Montserrat, and Futura with exact weights.
+  - Copy exact spacing values (padding/margin) from existing CSS.
+  - Verify responsive breakpoints match existing media queries.
+
+### 6. PayloadCMS Integration
+
+- **Type Safety:** Always import generated types from `@/payload-types`.
+- **Local API:** Prefer `payload.find()` over `fetch('http://localhost:3000/api/...')` for performance.
+- **Images:** Use the `Media` type for image fields and handle `url` and `alt` correctly.
+
+### 7. Migration Checklist per Component
+
+1. [ ] Copy HTML structure to `.tsx` file.
+2. [ ] Convert `class` to `className`.
+3. [ ] Replace `<img>` with `<Image />`.
+4. [ ] Replace `<a>` with `<Link />`.
+5. [ ] Identify state (isModalOpen, isLoading) and add `useState`.
+6. [ ] Move data fetching to parent Server Component.
+7. [ ] Define Props Interface using TypeScript.
+
+### 8. STRICT 1:1 THEME CLONING (NEXT.JS MIGRATION)
+
+**The Next.js version MUST be a pixel-perfect clone of the HTML version.**
+
+**Source of Truth:**
+
+1. **Design Tokens:** `Website/assets/css/ivy-theme-variables.css` (Colors, Fonts, Spacing)
+2. **Component Styles:** `Website/assets/css/ivy-components.css` (Buttons, Cards, Inputs)
+
+**Migration Rules:**

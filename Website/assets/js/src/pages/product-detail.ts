@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Product Detail Page - TypeScript
  * 
  * Handles product detail display with:
@@ -13,8 +13,8 @@
  * @module pages/product-detail
  */
 
-import type { Language } from '@/types/global';
-import type { Product } from '@/types/ecommerce';
+import type { Language } from '../../types/global.js';
+import type { Product } from '../../types/ecommerce.js';
 
 // ========================================
 // TYPE DEFINITIONS

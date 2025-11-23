@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Media Gallery Component (TypeScript)
  * Tab switching, before/after slider, video modal, image lightbox
  * IVY Beauty & Spa
@@ -7,7 +7,7 @@
  * @author IVY Beauty Spa
  */
 
-import type { Language, LocalizedString } from '@/types/global';
+import type { Language, LocalizedString } from '../../types/global.js';
 
 // ========================================
 // TYPES
