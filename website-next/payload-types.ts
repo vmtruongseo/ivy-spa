@@ -81,6 +81,7 @@ export interface Config {
     galleries: Gallery;
     promotions: Promotion;
     'beauty-journeys': BeautyJourney;
+    customers: Customer;
     'treatment-instructions': TreatmentInstruction;
     'consent-forms': ConsentForm;
     faqs: Faq;
@@ -109,6 +110,7 @@ export interface Config {
     galleries: GalleriesSelect<false> | GalleriesSelect<true>;
     promotions: PromotionsSelect<false> | PromotionsSelect<true>;
     'beauty-journeys': BeautyJourneysSelect<false> | BeautyJourneysSelect<true>;
+    customers: CustomersSelect<false> | CustomersSelect<true>;
     'treatment-instructions': TreatmentInstructionsSelect<false> | TreatmentInstructionsSelect<true>;
     'consent-forms': ConsentFormsSelect<false> | ConsentFormsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
@@ -633,7 +635,13 @@ export interface Promotion {
  */
 export interface BeautyJourney {
   id: string;
+  /**
+   * Check this ONLY if customer has signed the Media Consent Form.
+   */
+  isPublic?: boolean | null;
+  consentForm?: (string | null) | ConsentForm;
   title: string;
+  customer?: (string | null) | Customer;
   customerName: string;
   customerAvatar?: (string | null) | Media;
   summary?: string | null;
@@ -658,21 +666,6 @@ export interface BeautyJourney {
         id?: string | null;
       }[]
     | null;
-  outcome?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   featured?: boolean | null;
   meta?: {
     title?: string | null;
@@ -682,43 +675,6 @@ export interface BeautyJourney {
      */
     image?: (string | null) | Media;
   };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "treatment-instructions".
- */
-export interface TreatmentInstruction {
-  id: string;
-  title: string;
-  type: 'pre-treatment' | 'after-care';
-  /**
-   * Select specific services this instruction applies to
-   */
-  service?: (string | Service)[] | null;
-  /**
-   * Select categories this instruction applies to (e.g., All Facials)
-   */
-  category?: (string | Category)[] | null;
-  /**
-   * Description (Text Only)
-   */
-  description_text?: string | null;
-  instructions?:
-    | {
-        /**
-         * e.g., "24 hours before", "Immediately after"
-         */
-        timeline?: string | null;
-        content_text?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Specific contact info for complications
-   */
-  emergencyContact_text?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -775,6 +731,61 @@ export interface ConsentForm {
    */
   validityPeriod?: number | null;
   relatedServices?: (string | Service)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers".
+ */
+export interface Customer {
+  id: string;
+  fullName: string;
+  phone: string;
+  email?: string | null;
+  dob?: string | null;
+  gender?: ('female' | 'male' | 'other') | null;
+  address?: string | null;
+  loyaltyPoints?: number | null;
+  user?: (string | null) | User;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "treatment-instructions".
+ */
+export interface TreatmentInstruction {
+  id: string;
+  title: string;
+  type: 'pre-treatment' | 'after-care';
+  /**
+   * Select specific services this instruction applies to
+   */
+  service?: (string | Service)[] | null;
+  /**
+   * Select categories this instruction applies to (e.g., All Facials)
+   */
+  category?: (string | Category)[] | null;
+  /**
+   * Description (Text Only)
+   */
+  description_text?: string | null;
+  instructions?:
+    | {
+        /**
+         * e.g., "24 hours before", "Immediately after"
+         */
+        timeline?: string | null;
+        content_text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Specific contact info for complications
+   */
+  emergencyContact_text?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1066,6 +1077,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'beauty-journeys';
         value: string | BeautyJourney;
+      } | null)
+    | ({
+        relationTo: 'customers';
+        value: string | Customer;
       } | null)
     | ({
         relationTo: 'treatment-instructions';
@@ -1560,7 +1575,10 @@ export interface PromotionsSelect<T extends boolean = true> {
  * via the `definition` "beauty-journeys_select".
  */
 export interface BeautyJourneysSelect<T extends boolean = true> {
+  isPublic?: T;
+  consentForm?: T;
   title?: T;
+  customer?: T;
   customerName?: T;
   customerAvatar?: T;
   summary?: T;
@@ -1585,7 +1603,6 @@ export interface BeautyJourneysSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
-  outcome?: T;
   featured?: T;
   meta?:
     | T
@@ -1594,6 +1611,23 @@ export interface BeautyJourneysSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers_select".
+ */
+export interface CustomersSelect<T extends boolean = true> {
+  fullName?: T;
+  phone?: T;
+  email?: T;
+  dob?: T;
+  gender?: T;
+  address?: T;
+  loyaltyPoints?: T;
+  user?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

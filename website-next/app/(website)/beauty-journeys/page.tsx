@@ -24,6 +24,11 @@ export default async function BeautyJourneysPage() {
       depth: 2,
       limit: 100,
       locale: 'all',
+      where: {
+        isPublic: {
+          equals: true,
+        },
+      },
     });
 
     if (docs.length > 0) {

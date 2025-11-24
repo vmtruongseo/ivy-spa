@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { sendBookingEmails } from '../hooks/sendBookingEmails';
+import { sendAftercareInstructions } from '../hooks/sendAftercareInstructions';
 
 const Bookings: CollectionConfig = {
   slug: 'bookings',
@@ -19,7 +20,7 @@ const Bookings: CollectionConfig = {
     delete: () => true,
   },
   hooks: {
-    afterChange: [sendBookingEmails],
+    afterChange: [sendBookingEmails, sendAftercareInstructions],
   },
   fields: [
     {

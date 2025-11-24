@@ -19,7 +19,9 @@ import BlogCategories from './collections/BlogCategories'
 import Videos from './collections/Videos'
 import Galleries from './collections/Galleries'
 import Promotions from './collections/Promotions'
-import BeautyJourneys from './collections/BeautyJourneys'
+// import BeautyJourneys from './collections/BeautyJourneys' // Replaced by Modular BeautyJourneys
+import BeautyJourneys from './src/modules/crm/collections/BeautyJourneys'
+import Customers from './src/modules/crm/collections/Customers'
 // import Aftercare from './collections/Aftercare' // Replaced by TreatmentInstructions
 import TreatmentInstructions from './collections/TreatmentInstructions'
 import ConsentForms from './collections/ConsentForms'
@@ -73,6 +75,7 @@ export default buildConfig({
     Galleries,
     Promotions,
     BeautyJourneys,
+    Customers,
     // Aftercare,
     TreatmentInstructions, // Updated 2025-11-24
     ConsentForms,
