@@ -1,5 +1,39 @@
 # 📊 CẬP NHẬT TÀI LIỆU DỰ ÁN - January 2025
 
+## ✅ CẬP NHẬT MỚI NHẤT - Version 6.0 (Next.js Migration) ⭐⭐
+
+### 🎯 **HOÀN THÀNH TÍCH HỢP BOOKING & POS SYSTEM**
+
+**Date:** November 24, 2025
+**Task:** Integrate Booking, POS, and Admin Dashboard into Next.js Platform
+
+**Các thay đổi chính:**
+
+**1. Admin UI Stability Fix:**
+- ✅ **Issue:** `Cannot destructure property 'config'` error in Lexical Editor.
+- ✅ **Fix:** Switched to **Slate Editor** in `payload.config.ts`.
+- ✅ **Fallback:** Implemented `textarea` fields for `TreatmentInstructions` collection to ensure data entry stability.
+
+**2. Booking System (Integrated):**
+- ✅ **Backend:** `POST /api/bookings` and `GET /api/booking/slots` implemented.
+- ✅ **Frontend:** Booking UI connected to real APIs.
+- ✅ **Email:** Automated confirmation emails via Resend/Nodemailer.
+
+**3. POS System (Integrated):**
+- ✅ **Staff UI:** Ported SmartMeal POS logic to IVY Spa theme (Tiffany Blue).
+- ✅ **Checkout:** Full cart management, customer selection, and payment processing.
+- ✅ **Orders:** `Orders` collection created with Service + Product support.
+
+**4. Customer Portal (Integrated):**
+- ✅ **Auth:** Login/Register pages with NextAuth.js.
+- ✅ **Dashboard:** Booking History, Order History, and Profile Management.
+
+**5. Admin Dashboard (Integrated):**
+- ✅ **Calendar:** Visual booking management.
+- ✅ **Reports:** Daily Revenue and Performance metrics.
+
+---
+
 ## ✅ CẬP NHẬT MỚI NHẤT - Version 5.2 ⭐⭐
 
 ### 🎯 **HOÀN THÀNH 15 TRANG COMING SOON - BATCH CONVERSION**

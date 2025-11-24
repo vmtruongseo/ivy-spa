@@ -3,6 +3,19 @@
 ## 🎯 Project Overview
 IVY Beauty & Spa is a luxury medical aesthetics brand specializing in melasma and acne treatment. The design philosophy follows Tiffany & Co. and TR Spa principles: **Timeless Elegance over Trendy Flashiness**.
 
+## 📚 CRITICAL DOCUMENTATION CONTEXT (REQUIRED READING)
+
+**AI Agents MUST reference these files for technical implementation:**
+
+1.  **Implementation Guide (Booking & POS):** `docs/IMPLEMENTATION-GUIDE-BOOKING-ORDER.md`
+    *   *Contains:* Step-by-step guide for Booking module, POS logic, and Data Architecture.
+2.  **Master Architecture:** `Project_Plan/analysis/MASTER-ARCHITECTURE-AND-REFACTORING-PLAN.md`
+    *   *Contains:* Modular Monolith structure, Unified Stack strategy (Payload + Next.js).
+3.  **Migration Plan:** `docs/Root_Docs/Nextjs_Migration/NEXTJS-MIGRATION-PLAN.md`
+    *   *Contains:* Strategy for moving from SmartMeal/Firebase to Payload CMS.
+4.  **Documentation Guide:** `.github/AI-AGENT-DOCUMENTATION-GUIDE.md`
+    *   *Contains:* Rules for where to save new documentation.
+
 ---
 
 ## 🎨 CRITICAL DESIGN RULES - NEVER VIOLATE

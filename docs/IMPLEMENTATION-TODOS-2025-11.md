@@ -32,8 +32,14 @@
 
 ## 🔴 WEEK 1 (Nov 17-23): CRITICAL FEATURES
 
-### ✅ COMPLETED (Nov 17-22)
+### ✅ COMPLETED (Nov 17-24)
 
+- [X] **Admin UI Crash Fix** - Switched to Slate Editor to resolve Lexical `useConfig` error.
+- [X] **Treatment Instructions Fallback** - Implemented `textarea` fields for stable data entry.
+- [X] **Booking System Integration** - Completed Backend API and Frontend UI connection.
+- [X] **POS System Integration** - Ported SmartMeal POS logic to IVY Spa theme.
+- [X] **Admin Dashboard** - Implemented Calendar, Revenue Reports, and Quick Check-in.
+- [X] **Customer Portal** - Completed Login, Register, Profile, and Booking History.
 - [X] **Build System Stabilization** - Fixed all TypeScript errors, `undici` conflicts, and component type mismatches.
 - [X] **Admin Branding Restoration** - Restored custom Icon/Logo in Payload Admin.
 - [X] **Fix Admin Panel Crash** - Resolved `payload config` error by ensuring `importMap.js` generation and restoring custom branding.
@@ -62,6 +68,7 @@
 - [X] **Dark Mode Additional Pages** - 5 additional pages verified (pricing, promotions, videos, services, category)
 - [X] **Gallery Standalone Page** - Full-featured gallery.html with before/after, videos, facilities
 - [X] **Lazy Load Images Fix** - Created lazy-load.ts with MutationObserver, integrated across 8 pages (20+ images now visible)
+- [X] **Booking Status Flow Update** - Added `no-show` status and updated Calendar UI to support it.
 
 ### ✅ TODO 1: i18n Translation Gaps (COMPLETED ✅)
 
@@ -1062,14 +1069,14 @@ TODO: Create admin panel for consent management
 
 **Testing Status:**
 
-- [X] Page loads all components correctly
-- [X] Gallery tabs switch properly
-- [X] Before/after slider interactive
-- [X] Stats cards display correctly
-- [X] Booking modal opens from CTA
-- [X] Dark mode works correctly
-- [X] Mobile responsive tested
-- [X] Language switching (vi ↔ en)
+- ✅ Page loads all components correctly
+- ✅ Gallery tabs switch (Before/After, Videos, Facilities)
+- ✅ Before/after slider interactive
+- ✅ Stats cards display properly
+- ✅ Booking modal opens from CTA
+- ✅ Dark mode works correctly
+- ✅ Mobile responsive (360px - 768px)
+- ✅ Language switching (vi ↔ en)
 
 **SEO:**
 

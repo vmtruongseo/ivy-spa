@@ -357,6 +357,7 @@ This inventory tracks every feature, page, and component to ensure 100% parity d
 ### 6. Customer Portal (Phase 2.2 - Future)
 
 *Note: These are planned for Q2 2026 but architecture should support them.*
+**UPDATE (23/11/2025):** Khi triển khai, BẮT BUỘC sử dụng kiến trúc Modular Monolith (`src/modules/crm`)
 
 | ID      | Page Name    | Next.js Route                         | Status    |
 | :------ | :----------- | :------------------------------------ | :-------- |

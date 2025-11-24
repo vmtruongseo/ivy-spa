@@ -19,7 +19,9 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 1. **AI-AGENT-DOCUMENTATION-GUIDE.md** (5 min) - Documentation organization rules
 2. **IMPLEMENTATION-TODOS-2025-11.md** (10 min) - Current tasks and priorities
 3. **PROJECT-STATUS-CURRENT.md** (5 min) - Latest project status
-4. **Project_Plan/features/FEATURE-GAP-ANALYSIS.md** (5 min) - Feature completion tracking
+4. **docs/IMPLEMENTATION-GUIDE-BOOKING-ORDER.md** (CRITICAL) - Booking & POS Implementation Guide
+5. **Project_Plan/analysis/MASTER-ARCHITECTURE-AND-REFACTORING-PLAN.md** (CRITICAL) - Unified Architecture Strategy
+6. **Project_Plan/features/FEATURE-GAP-ANALYSIS.md** (5 min) - Feature completion tracking
 
 **Documentation Workflow:**
 
@@ -42,6 +44,8 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 
 - 📋 Current todos: `/IMPLEMENTATION-TODOS-2025-11.md`
 - 📊 Project status: `/Project_Plan/PROJECT-STATUS-2025-11.md`
+- 🛠️ Implementation Guide: `/docs/IMPLEMENTATION-GUIDE-BOOKING-ORDER.md`
+- 🏗️ Architecture: `/Project_Plan/analysis/MASTER-ARCHITECTURE-AND-REFACTORING-PLAN.md`
 - ✅ Daily checklist: `/docs/WEBSITE-COMPLETION-CHECKLIST.md`
 - 🎯 Feature tracking: `/Project_Plan/features/FEATURE-GAP-ANALYSIS.md`
 
@@ -51,6 +55,7 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 
 - **`Website/`**: This is the **MAIN TypeScript codebase**. All development happens here.
 - **`Website_old/`**: This is the **LEGACY HTML/JS codebase**. It is for reference only. **DO NOT EDIT**.
+- **`website-next/`**: This is the **NEW Next.js codebase** (Phase 2 Migration). All new features (Booking, POS) go here.
 
 **Source vs. Output:**
 
@@ -64,6 +69,50 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 3. **Compilation:** Always run `npm run build` in `Website/` after making changes to TypeScript files.
 4. **Validation:** Always run `npm run type-check` to verify type safety before finishing a task.
 5. **Legacy Code:** If you need to check how something worked before, look in `Website_old/`.
+
+## 🏗️ MODULAR MONOLITH ARCHITECTURE (NEW - NOV 2025)
+
+**We are adopting a Modular Monolith architecture for the Next.js platform (`website-next`).**
+
+**Do NOT put all collections in `collections/`. Use `src/modules/` instead.**
+
+| Module | Path | Purpose |
+| :--- | :--- | :--- |
+| **Core** | `src/modules/core` | Auth (Users), Media, Settings, Locations |
+| **Service Ops** | `src/modules/service-ops` | **Bookings**, Services, Staff, Rooms |
+| **Sales** | `src/modules/sales` | **Orders**, Products, Inventory, POS |
+| **CRM** | `src/modules/crm` | **Customers**, BeautyJourneys, Memberships |
+| **Content** | `src/modules/content` | Blogs, Promotions, FAQs |
+
+**Rule:** When creating a new feature, ask yourself: "Which module does this belong to?" and place it there.
+
+## 🚀 UNIFIED STACK STRATEGY (PAYLOAD CMS + NEXT.JS)
+
+**We are MIGRATING from SmartMeal (Firebase) to Payload CMS.**
+
+1.  **Single Source of Truth:** Payload CMS (MongoDB) is the ONLY database. Do not use Firebase for data storage.
+2.  **SmartMeal Legacy:** Treat `smartmeal-source` as a **UI Library**.
+    *   **DO:** Copy React components (POS, Dashboard) to Next.js.
+    *   **DO NOT:** Copy Firebase logic (`useFirestore`, `db.collection`).
+    *   **REPLACE:** Firebase calls with Payload API calls (`fetch('/api/...')` or `payload.find()`).
+3.  **Authentication:** Use Payload Auth for everything (Admin, Staff, Customer).
+
+## 🎨 UI/UX GUIDELINES - TIFFANY LUXURY STYLE
+
+**All new interfaces (especially Booking & POS) must follow these rules:**
+
+1.  **Colors:**
+    *   **Primary:** `#0ABAB5` (Tiffany Blue) - Use for Call-to-Action (Pay, Book).
+    *   **Text:** `#2B2C28` (Ink Black) - Never use pure black `#000`.
+    *   **Background:** `#FFFAFB` (Snow White) - Keep it clean.
+2.  **Typography:**
+    *   **Headings:** `Playfair Display` (Serif) - For elegance.
+    *   **Body/UI:** `Futura` (Sans-serif) - For modern readability.
+    *   **Numbers/Prices:** `Montserrat` (Bold) - For clarity.
+3.  **Interaction:**
+    *   **Feedback:** Use Toast notifications (Sonner) instead of alerts.
+    *   **Loading:** Use Skeleton screens, not spinners.
+    *   **Spacing:** "Luxury is space". Add 24px-48px padding everywhere.
 
 ## 🚨 CRITICAL RULES - NEVER BREAK
 

@@ -1,40 +1,54 @@
 # IVY Beauty & Spa - Project Status Report
-**Date:** November 22, 2025 (Current)
+**Date:** November 24, 2025 (Current)
 **Project:** Medical Aesthetics - Full Stack (Website + WebApp PWA)
-**Version:** Website 1.7.0 | WebApp 0.1.0 (Planning) | **TypeScript Migration 100% ✅ COMPLETE** | **Build System STABLE ✅**
+**Version:** Website 2.0.0 (Next.js Migration) | **TypeScript Migration 100% ✅ COMPLETE**
 
-> ℹ️ **Note:** This file is the **Single Source of Truth** for the current project status. It is updated daily/weekly.
-> For historical status reports, see `Project_Plan/archive/`.
+> ℹ️ **Note:** This file is the **Single Source of Truth** for the current project status.
+> For detailed November status, see `Project_Plan/PROJECT-STATUS-2025-11.md`.
 
 ---
 
 ## 🚀 Developer Quick Start & Next Steps
 
-### 🎯 Immediate Priorities (Phase 2 Kickoff)
+### 🎯 Immediate Priorities (Booking & POS Phase)
 
-#### 1. CMS Integration (Website)
+#### 1. Booking System (Backend + Frontend)
 
-**Goal:** Replace static JSON files with Payload CMS API.
+**Goal:** Enable real-time booking with Payload CMS.
 
-- [x] **Step 1:** Deploy Payload CMS (Integrated Local API).
-- [x] **Step 2:** Define Collections matching JSON schema (Services, Products, Staff, Locations, Blogs, Reviews).
-- [x] **Step 3:** Create API Adapter (Implemented `getPayloadClient` in Next.js Server Components).
-- [x] **Step 4:** Frontend Integration (Home, Services, Gallery, Promotions, Contact, Locations, About pages connected to CMS).
-- [x] **Step 5:** **Build Stabilization** (Fixed all TypeScript errors, `undici` conflicts, and component type mismatches).
-- [x] **Step 6:** **Admin Branding** (Restored custom Icon/Logo in Payload Admin).
-- [ ] **Step 7:** Migrate existing JSON data to CMS Database (Pending data entry).
+- [x] **Step 1:** Create `src/modules/service-ops/collections/Bookings.ts`.
+- [x] **Step 2:** Implement `POST /api/bookings` and `GET /api/booking/slots`.
+- [x] **Step 3:** Connect `BookingPage` UI to real APIs.
+- [x] **Status:** ✅ **Integrated** (Ready for Testing)
 
-#### 2. WebApp Development (SmartMeal Clone)
+#### 2. POS System (Staff Interface)
 
-**Goal:** Adapt existing React Native/Expo source code (`smartmeal-source`) for IVY Spa.
+**Goal:** Port SmartMeal POS to IVY Spa (Tiffany Blue Theme).
 
-- [ ] **Step 1:** Analyze `smartmeal-source` structure (React Native + Expo).
-- [ ] **Step 2:** Rebrand UI (Colors: Tiffany Blue `#0ABAB5`, Fonts: Playfair/Montserrat).
-- [ ] **Step 3:** Map features:
-  - *Meal Selection* → *Service Booking*
-  - *Nutrition Info* → *Treatment Details*
-  - *Subscription* → *Membership Packages*
-- [ ] **Step 4:** Connect to same Payload CMS backend as Website.
+- [x] **Step 1:** Create `src/modules/sales/collections/Orders.ts` (Service + Product support).
+- [x] **Step 2:** Create `SpaPOS` component in `src/modules/sales/components`.
+- [x] **Step 3:** Implement Checkout logic.
+- [x] **Status:** ✅ **Integrated** (Ready for Testing)
+
+#### 3. Admin Dashboard (Staff Interface)
+
+**Goal:** Provide operational visibility.
+
+- [x] **Step 1:** Create Booking Calendar (`/dashboard/calendar`).
+- [x] **Step 2:** Create Revenue Report (`/dashboard/revenue`).
+- [x] **Step 3:** Implement Reporting APIs.
+- [x] **Status:** ✅ **Integrated** (Ready for Testing)
+
+#### 4. Customer Portal (Client Interface)
+
+**Goal:** Enable customers to manage their account and bookings.
+
+- [x] **Step 1:** Create Login & Register Pages (`/login`, `/register`).
+- [x] **Step 2:** Create Account Dashboard Layout (`/account`).
+- [x] **Step 3:** Connect Booking History to API.
+- [x] **Step 4:** Connect Order History to API.
+- [x] **Step 5:** Implement Profile Editing.
+- [x] **Status:** ✅ **Integrated** (Ready for Testing)
 
 ### 🛠️ Development Commands
 
@@ -73,7 +87,13 @@ npx expo start    # Start mobile dev server
 
 ---
 
-## 🆕 LATEST UPDATES (November 22, 2025)
+## 🆕 LATEST UPDATES (November 24, 2025)
+
+### Admin UI & CMS Stability ✅
+- **Admin Crash Fixed:** Switched from Lexical to Slate Editor to resolve `useConfig` context error.
+- **Treatment Instructions:** Implemented fallback `textarea` fields to ensure collection usability.
+- **Seed Script:** Updated `app/api/seed/instructions/route.ts` to support new data structure.
+- **Import Map:** Fixed `payload generate:importmap` issues by temporarily disabling custom components.
 
 ### Build System & Branding ✅
 - **Build Fixed:** `npm run build` passing in `website-next`.

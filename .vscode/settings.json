@@ -64,6 +64,22 @@
         {
             "filePath": "docs\\BACKEND-REQUIREMENTS-BOOKING-ORDER.md",
             "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\analysis\\MASTER-ARCHITECTURE-AND-REFACTORING-PLAN.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\analysis\\COLLECTION-REFACTORING-PLAN.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\analysis\\UNIFIED-ARCHITECTURE-ANALYSIS-AND-MIGRATION-PLAN.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\architecture\\OPERATIONAL-USER-FLOW.md",
+            "group": "Default"
         }
     ],
     "favorites.sortOrder": "DESC"
