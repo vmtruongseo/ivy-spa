@@ -25,10 +25,11 @@
 19,AI Chatbot,Tích hợp chatbot AI hỗ trợ tư vấn,"Chatbot đơn giản, AI API Wraper (phát sinh phí API khi sử dụng)",
 ,Tích hợp Website E-Commerce & Admin,,,
 20,🆕 Unified POS (Services + Products),"Admin panel với UNIFIED screen cho booking services + selling products (không tách riêng). Database schema: UnifiedOrder với OrderItem.type: 'service' | 'product'.","🔴 CRITICAL - Documented in PROJECT-STRUCTURE-ANALYSIS.md Section VII",✅ Integrated (Nov 2025)
-21,🆕 Đồng bộ Product Inventory,"Đồng bộ product catalog từ website (products.json) vào admin panel. Quản lý stock, low inventory alerts.","Phụ thuộc: Website E-Commerce (✅ DONE 98%)",✅ Integrated (Nov 2025)
+21,🆕 Đồng bộ Product Inventory,"Đồng bộ product catalog từ website (products.json) vào admin panel. Quản lý stock, low inventory alerts.","Phụ thuộc: Website E-Commerce (✅ DONE 98%)",⏳ Planned (Nov 2025)
 22,🆕 Quản lý Đơn hàng Website,"Admin panel hiển thị đơn hàng từ website e-commerce (cart, payment, thankyou). Order tracking, status updates.","Phụ thuộc: Website E-Commerce (✅ DONE 98%)",✅ Integrated (Nov 2025)
-23,🆕 Sales Analytics (Product Revenue),"Báo cáo doanh thu từ bán sản phẩm (retail), tách biệt với doanh thu dịch vụ. Charts, KPIs.",Complement với Feature #6 (Báo cáo & Phân tích),✅ Integrated (Nov 2025)
-24,🆕 Beauty Journey Tracking,"Lưu lịch sử treatment của khách hàng (services used, products purchased, before/after photos). Hiển thị timeline.","Complement với Feature #8 (CRM)",✅ Integrated (Nov 2025)
-25,🆕 Aftercare Management,"Quản lý aftercare instructions cho từng dịch vụ. Tự động gửi email/SMS aftercare checklist sau khi hoàn thành treatment.","Phụ thuộc: Website đã có aftercare data (✅ DONE 10 services)",🆕 Nov 2025
-26,🆕 Therapist Scheduling,"Lịch làm việc của therapist với time slots, service assignment, room allocation. Avoid double booking.","Complement với Feature #5 (Quản lý Nhân sự)",✅ Integrated (Nov 2025)
+23,🆕 Sales Analytics (Product Revenue),"Báo cáo doanh thu từ bán sản phẩm (retail), tách biệt với doanh thu dịch vụ. Charts, KPIs.",Complement với Feature #6 (Báo cáo & Phân tích),⏳ Planned (Nov 2025)
+24,🆕 Beauty Journey (Marketing Showcase),"Lưu lịch sử treatment của khách hàng (services used, products purchased, before/after photos) cho mục đích MARKETING PUBLIC.","⚠️ PUBLIC CONTENT ONLY. Separate from Clinical Records.",⏳ Planned (Nov 2025)
+25,🆕 Aftercare Management,"Quản lý aftercare instructions cho từng dịch vụ. Tự động gửi email/SMS aftercare checklist sau khi hoàn thành treatment.","Phụ thuộc: Website đã có aftercare data (✅ DONE 10 services)",⏳ Planned (Nov 2025)
+26,🆕 Therapist Scheduling,"Lịch làm việc của therapist với time slots, service assignment, room allocation. Avoid double booking.","Complement với Feature #5 (Quản lý Nhân sự)",⏳ Planned (Nov 2025)
 27,🆕 SmartMeal POS Adaptation,"Adapt SmartMeal source code (120+ components) cho IVY Spa admin panel. Reuse 90% codebase, save $20k-$25k development cost.","Reference: SMARTMEAL-ADAPTATION-ANALYSIS (Parts 1-2), Timeline: 2-3 months",✅ Integrated (Nov 2025)
+28,🆕 Clinical Treatment Records (Internal),"Ghi chép hồ sơ điều trị nội bộ (Medical History, Treatment Notes, Parameters). Bảo mật, chỉ lưu hành nội bộ.","⚠️ INTERNAL ONLY. Staff App Feature.",⏳ Planned (Nov 2025)
