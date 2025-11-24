@@ -203,7 +203,7 @@ export const MENU_CONFIG: MenuConfig = {
             items: [
               { label: { vi: "Đặt Lịch Dịch Vụ", en: "Book Appointment" }, href: "/booking", icon: "event_available" },
               { label: { vi: "Mua Sản Phẩm", en: "Shop Products" }, href: "/products", icon: "shopping_bag" },
-              { label: { vi: "Theo Dõi Đơn Hàng", en: "Track Order" }, href: "/orders/track", icon: "local_shipping" }
+              { label: { vi: "Theo Dõi Đơn Hàng", en: "Track Order" }, href: "/track-order", icon: "local_shipping" }
             ]
           },
           {
@@ -218,8 +218,8 @@ export const MENU_CONFIG: MenuConfig = {
             type: 'standard',
             title: { vi: "Tài Khoản", en: "Account" },
             items: [
-              { label: { vi: "Lịch Hẹn Của Tôi", en: "My Appointments" }, href: "/booking#my-bookings", icon: "calendar_month" },
-              { label: { vi: "Đơn Hàng Của Tôi", en: "My Orders" }, href: "/orders/track", icon: "receipt_long" }
+              { label: { vi: "Lịch Hẹn Của Tôi", en: "My Appointments" }, href: "/account", icon: "calendar_month" },
+              { label: { vi: "Đơn Hàng Của Tôi", en: "My Orders" }, href: "/account", icon: "receipt_long" }
             ]
           }
         ]

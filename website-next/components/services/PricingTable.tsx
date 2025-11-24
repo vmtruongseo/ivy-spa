@@ -55,7 +55,7 @@ export function PricingTable() {
                     
                     <div className="text-right min-w-[120px]">
                       <div className="font-playfair font-bold text-xl text-spa-primary">
-                        {service.price === 0 ? 'Liên hệ' : formatCurrency(service.price * 25000)}
+                        {service.price === 0 ? 'Liên hệ' : formatCurrency(service.price)}
                       </div>
                     </div>
                     

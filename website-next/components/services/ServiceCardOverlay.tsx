@@ -83,7 +83,7 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
 
           <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
             <div className="text-lg font-bold text-spa-primary">
-              {service.price ? formatCurrency(service.price * 1000) : 'Liên hệ'}
+              {service.price ? formatCurrency(service.price) : 'Liên hệ'}
             </div>
             
             <div className="flex gap-2">
@@ -152,7 +152,7 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
             </h3>
             <div className="flex items-center justify-between">
               <div className="text-lg font-bold text-spa-primary">
-                {service.price ? formatCurrency(service.price * 1000) : 'Liên hệ'}
+                {service.price ? formatCurrency(service.price) : 'Liên hệ'}
               </div>
               {service.duration && (
                 <div className="flex items-center gap-1 text-xs text-gray-300">

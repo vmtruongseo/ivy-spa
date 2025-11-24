@@ -17,6 +17,10 @@ const Users: CollectionConfig = {
       type: 'text',
     },
     {
+      name: 'phone',
+      type: 'text',
+    },
+    {
       name: 'roles',
       type: 'select',
       hasMany: true,
@@ -25,6 +29,18 @@ const Users: CollectionConfig = {
         {
           label: 'Admin',
           value: 'admin',
+        },
+        {
+          label: 'Manager',
+          value: 'manager',
+        },
+        {
+          label: 'Receptionist',
+          value: 'receptionist',
+        },
+        {
+          label: 'Staff',
+          value: 'staff',
         },
         {
           label: 'Customer',

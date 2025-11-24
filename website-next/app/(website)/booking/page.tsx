@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { LOCATIONS } from "@/data/locations";
 import { SERVICES, CATEGORIES } from "@/data/services";
 import { STAFF } from "@/data/staff";
+import { useSession } from "next-auth/react";
 
 import { BookingSteps } from "@/components/features/booking/BookingSteps";
 import { BookingSummary } from "@/components/features/booking/BookingSummary";
@@ -30,6 +31,7 @@ const STEPS = [
 ];
 
 export default function BookingPage() {
+  const { data: session } = useSession();
   const searchParams = useSearchParams();
   const router = useRouter();
   const [step, setStep] = useState<BookingStep>(1);
@@ -55,6 +57,72 @@ export default function BookingPage() {
     isFirstTime: true,
     companionCount: 0,
   });
+
+  const [availableSlots, setAvailableSlots] = useState<string[] | undefined>(undefined);
+
+  // Auto-fill user data from session
+  useEffect(() => {
+    if (session?.user) {
+      setData(prev => ({
+        ...prev,
+        name: prev.name || session.user?.name || "",
+        email: prev.email || session.user?.email || "",
+      }));
+    }
+  }, [session]);
+
+  // Handle URL params for re-booking or direct links
+  useEffect(() => {
+    const serviceId = searchParams.get('serviceId');
+    const locationId = searchParams.get('locationId');
+
+    if (serviceId || locationId) {
+      setData(prev => ({
+        ...prev,
+        serviceIds: serviceId ? [serviceId] : prev.serviceIds,
+        locationId: locationId || prev.locationId
+      }));
+      
+      // Auto-advance steps based on provided data
+      if (locationId && serviceId) {
+        setStep(3); // Skip to Date/Time
+      } else if (locationId) {
+        setStep(2); // Skip to Service selection
+      }
+    }
+  }, [searchParams]);
+
+  // Fetch available slots when date or service changes
+  useEffect(() => {
+    const fetchSlots = async () => {
+      if (!data.date || data.serviceIds.length === 0) {
+        setAvailableSlots(undefined);
+        return;
+      }
+
+      try {
+        const params = new URLSearchParams({
+          date: data.date.toISOString(),
+          serviceId: data.serviceIds[0], // Use first service for duration calculation
+          locationId: data.locationId,
+        });
+
+        const res = await fetch(`/api/booking/slots?${params.toString()}`);
+        if (res.ok) {
+          const result = await res.json();
+          setAvailableSlots(result.slots);
+        } else {
+            // Fallback to default if API fails
+            setAvailableSlots(undefined);
+        }
+      } catch (error) {
+        console.error("Failed to fetch slots:", error);
+        setAvailableSlots(undefined);
+      }
+    };
+
+    fetchSlots();
+  }, [data.date, data.serviceIds, data.locationId]);
 
   // Load data from DB
   useEffect(() => {
@@ -174,15 +242,48 @@ export default function BookingPage() {
     router.replace(`?${params.toString()}`, { scroll: false });
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (step < 4) {
       updateStep((step + 1) as BookingStep);
     } else {
       // Submit booking
-      console.log("Booking Data:", data);
-      // Clear local storage on success
-      localStorage.removeItem("booking_progress");
-      setIsSuccess(true);
+      try {
+        setLoading(true);
+        const response = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            service: data.serviceIds[0],
+            startTime: new Date(data.date!.setHours(
+                parseInt(data.time.split(':')[0]),
+                parseInt(data.time.split(':')[1])
+            )).toISOString(),
+            customer: {
+                name: data.name,
+                phone: data.phone,
+                email: data.email,
+            },
+            location: data.locationId,
+            notes: data.note,
+          }),
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to create booking');
+        }
+
+        // Clear local storage on success
+        localStorage.removeItem("booking_progress");
+        setIsSuccess(true);
+        toast.success("Đặt lịch thành công!");
+      } catch (error) {
+        console.error("Booking error:", error);
+        toast.error("Có lỗi xảy ra. Vui lòng thử lại.");
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -318,6 +419,7 @@ export default function BookingPage() {
                           services={dbData.services}
                           companionCount={data.companionCount}
                           onCompanionCountChange={(count) => updateData({ companionCount: count })}
+                          availableSlots={availableSlots}
                         />
                       )}
                       {step === 4 && (

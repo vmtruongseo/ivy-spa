@@ -305,7 +305,7 @@ export function ServiceSearchFilter({ services = SERVICES, categories = CATEGORI
                       {service.duration} phút
                     </div>
                     <div className="font-montserrat font-bold text-spa-primary">
-                      {service.isFree ? 'Miễn phí' : (service.price === 0 ? 'Liên hệ' : formatCurrency(service.price * 25000))}
+                      {service.isFree ? 'Miễn phí' : (service.price === 0 ? 'Liên hệ' : formatCurrency(service.price))}
                     </div>
                   </div>
                   

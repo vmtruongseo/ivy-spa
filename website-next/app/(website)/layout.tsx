@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { Playfair_Display, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
+import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
@@ -6,21 +11,93 @@ import { QuickContactDock } from '@/components/layout/QuickContactDock';
 import { ClientOverlays } from '@/components/layout/ClientOverlays';
 import { Providers } from "@/components/providers";
 
+const playfair = Playfair_Display({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+const futura = localFont({
+  src: [
+    { path: "../fonts/SFUFuturaLight.ttf", weight: "300", style: "normal" },
+    { path: "../fonts/SFUFuturaLightOblique.ttf", weight: "300", style: "italic" },
+    { path: "../fonts/SFUFuturaLight.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/SFUFuturaLightOblique.ttf", weight: "400", style: "italic" },
+    { path: "../fonts/SFUFuturaRegular.ttf", weight: "500", style: "normal" },
+    { path: "../fonts/SFUFuturaObliqueTTF.ttf", weight: "500", style: "italic" },
+    { path: "../fonts/SFUFuturaHeavy.ttf", weight: "600", style: "normal" },
+    { path: "../fonts/SFUFuturaHeavyOblique.ttf", weight: "600", style: "italic" },
+    { path: "../fonts/SFUFuturaBold.ttf", weight: "700", style: "normal" },
+    { path: "../fonts/SFUFuturaBoldOblique.ttf", weight: "700", style: "italic" },
+    { path: "../fonts/SFUFuturaExtraBold.ttf", weight: "800", style: "normal" },
+    { path: "../fonts/SFUFuturaExtraBoldOblique.ttf", weight: "800", style: "italic" },
+  ],
+  variable: "--font-futura",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    template: "%s | IVY Beauty & Spa",
+    default: "IVY Beauty & Spa - Luxury Medical Aesthetics",
+  },
+  description: "Trải nghiệm dịch vụ thẩm mỹ y khoa chuẩn 5 sao tại IVY Beauty & Spa. Chuyên điều trị nám, mụn và trẻ hóa da với công nghệ hiện đại.",
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: "https://ivybeautyspa.com",
+    siteName: "IVY Beauty & Spa",
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "IVY Beauty & Spa",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@ivybeautyspa",
+    creator: "@ivybeautyspa",
+  },
+  icons: {
+    icon: "/assets/images/ico.svg",
+    shortcut: "/assets/images/ico.svg",
+    apple: "/assets/images/ico.svg",
+  },
+};
+
 export default function WebsiteLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <Providers>
-      <Header />
-      <MainLayout>
-        {children}
-      </MainLayout>
-      <PreFooterCTA />
-      <Footer />
-      <ClientOverlays />
-      <QuickContactDock />
-    </Providers>
+    <html lang="vi" suppressHydrationWarning>
+      <body
+        className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-ivy-body-bg text-ivy-ink`}
+      >
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        )}
+        <Providers>
+          <Header />
+          <MainLayout>
+            {children}
+          </MainLayout>
+          <PreFooterCTA />
+          <Footer />
+          <ClientOverlays />
+          <QuickContactDock />
+        </Providers>
+      </body>
+    </html>
   );
 }

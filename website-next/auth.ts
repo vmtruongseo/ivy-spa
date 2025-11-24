@@ -129,6 +129,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
              // @ts-ignore
              session.user.id = user.id
              // @ts-ignore
+             session.user.roles = user.roles || ['customer']
+             // @ts-ignore
              session.user.role = user.roles?.includes('admin') ? 'admin' : 'customer'
           }
         } catch (e) {

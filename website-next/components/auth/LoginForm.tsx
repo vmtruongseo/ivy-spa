@@ -1,0 +1,132 @@
+"use client"
+
+import { useState } from "react"
+import { signIn } from "next-auth/react"
+import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { toast } from "sonner"
+import Link from "next/link"
+
+export function LoginForm() {
+  const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false)
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  })
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsLoading(true)
+
+    try {
+      const result = await signIn("credentials", {
+        email: formData.email,
+        password: formData.password,
+        redirect: false,
+      })
+
+      if (result?.error) {
+        toast.error("Invalid email or password")
+      } else {
+        toast.success("Logged in successfully")
+        router.push("/account")
+        router.refresh()
+      }
+    } catch (error) {
+      toast.error("Something went wrong")
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  return (
+    <div className="w-full max-w-md mx-auto p-6 bg-white rounded-xl shadow-lg border border-gray-100">
+      <div className="text-center mb-8">
+        <h1 className="text-3xl font-playfair font-bold text-ivy-text mb-2">Welcome Back</h1>
+        <p className="text-gray-500 font-futura">Sign in to manage your appointments</p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="space-y-2">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder="name@example.com"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="h-12"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password">Password</Label>
+          </div>
+          <Input
+            id="password"
+            type="password"
+            required
+            value={formData.password}
+            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+            className="h-12"
+          />
+        </div>
+
+        <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+                <input 
+                    type="checkbox" 
+                    id="remember" 
+                    className="h-4 w-4 rounded border-gray-300 text-ivy-primary focus:ring-ivy-primary accent-[#0ABAB5]"
+                />
+                <label htmlFor="remember" className="text-sm font-medium text-gray-600 cursor-pointer select-none">Remember me</label>
+            </div>
+            <Link 
+              href="/forgot-password" 
+              className="text-sm text-ivy-primary hover:underline font-medium"
+            >
+              Forgot password?
+            </Link>
+        </div>
+
+        <Button 
+          type="submit" 
+          className="w-full h-12 bg-ivy-primary hover:bg-ivy-primary/90 text-white font-montserrat font-semibold text-lg"
+          disabled={isLoading}
+        >
+          {isLoading ? "Signing in..." : "Sign In"}
+        </Button>
+
+        <div className="relative my-6">
+          <div className="absolute inset-0 flex items-center">
+            <span className="w-full border-t border-gray-200" />
+          </div>
+          <div className="relative flex justify-center text-xs uppercase">
+            <span className="bg-white px-2 text-gray-500">Or continue with</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <Button variant="outline" type="button" onClick={() => signIn("google")} className="h-11">
+            Google
+          </Button>
+          <Button variant="outline" type="button" onClick={() => signIn("facebook")} className="h-11">
+            Facebook
+          </Button>
+        </div>
+
+        <div className="text-center mt-6 text-sm text-gray-600">
+          Don't have an account?{" "}
+          <Link href="/register" className="text-ivy-primary font-semibold hover:underline">
+            Sign up
+          </Link>
+        </div>
+      </form>
+    </div>
+  )
+}

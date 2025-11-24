@@ -20,6 +20,7 @@ import { BookingSuccess } from "./BookingSuccess";
 import { BookingSteps } from "./BookingSteps";
 import { BookingSummary } from "./BookingSummary";
 import { Gift } from "lucide-react";
+import { useSession } from "next-auth/react";
 
 const STEPS = [
   { id: 1, title: "Chọn Chi Nhánh", icon: MapPin },
@@ -34,9 +35,12 @@ interface BookingModalProps {
   initialLocationId?: string;
   initialServiceId?: string;
   initialCategoryId?: string;
+  onSuccess?: () => void;
 }
 
-export function BookingModal({ isOpen, onClose, initialLocationId, initialServiceId, initialCategoryId }: BookingModalProps) {
+export function BookingModal({ isOpen, onClose, initialLocationId, initialServiceId, initialCategoryId, onSuccess }: BookingModalProps) {
+  const { data: session } = useSession();
+
   useEffect(() => {
     if (isOpen) {
       console.log("BookingModal: Opened with props:", { initialLocationId, initialServiceId, initialCategoryId });
@@ -131,18 +135,77 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
         ...prev,
         locationId: initialLocationId || prev.locationId,
         serviceIds: initialServiceId ? [initialServiceId] : prev.serviceIds,
+        // Pre-fill user data if logged in
+        name: session?.user?.name || prev.name,
+        email: session?.user?.email || prev.email,
+        userId: session?.user?.id || undefined,
       }));
     }
-  }, [isOpen, initialLocationId, initialServiceId, initialCategoryId]);
+  }, [isOpen, initialLocationId, initialServiceId, initialCategoryId, session]);
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (step < 4) {
       setStep((prev) => (prev + 1) as BookingStep);
     } else {
       // Submit booking
-      console.log("Booking submitted:", data);
-      setIsSuccess(true);
+      try {
+        setLoading(true);
+        const response = await fetch('/api/bookings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                customer: {
+                    name: data.name,
+                    phone: data.phone,
+                    email: data.email,
+                    user: data.userId,
+                },
+                service: data.serviceIds, // Array of IDs
+                location: data.locationId,
+                startTime: new Date(`${formatDateForInput(data.date)}T${data.time}:00`).toISOString(),
+                endTime: new Date(`${formatDateForInput(data.date)}T${calculateEndTime(data.time, 60)}:00`).toISOString(), // Estimate end time
+                status: 'pending',
+                notes: data.note,
+            }),
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to create booking');
+        }
+
+        const result = await response.json();
+        console.log("Booking created:", result);
+        
+        if (onSuccess) {
+            onSuccess();
+        }
+        
+        setIsSuccess(true);
+      } catch (error) {
+        console.error("Booking submission error:", error);
+        // Show error toast?
+      } finally {
+        setLoading(false);
+      }
     }
+  };
+
+  // Helper to format date as YYYY-MM-DD
+  const formatDateForInput = (date: Date | null) => {
+    if (!date) return '';
+    const offset = date.getTimezoneOffset();
+    const localDate = new Date(date.getTime() - (offset * 60 * 1000));
+    return localDate.toISOString().split('T')[0];
+  };
+
+  // Helper to calculate end time (simple version)
+  const calculateEndTime = (startTime: string, durationMinutes: number) => {
+      const [hours, minutes] = startTime.split(':').map(Number);
+      const date = new Date();
+      date.setHours(hours, minutes + durationMinutes);
+      return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
   };
 
   const handleBack = () => {

@@ -81,10 +81,11 @@ export interface Config {
     galleries: Gallery;
     promotions: Promotion;
     'beauty-journeys': BeautyJourney;
-    aftercare: Aftercare;
+    'treatment-instructions': TreatmentInstruction;
     'consent-forms': ConsentForm;
     faqs: Faq;
     orders: Order;
+    bookings: Booking;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -106,10 +107,11 @@ export interface Config {
     galleries: GalleriesSelect<false> | GalleriesSelect<true>;
     promotions: PromotionsSelect<false> | PromotionsSelect<true>;
     'beauty-journeys': BeautyJourneysSelect<false> | BeautyJourneysSelect<true>;
-    aftercare: AftercareSelect<false> | AftercareSelect<true>;
+    'treatment-instructions': TreatmentInstructionsSelect<false> | TreatmentInstructionsSelect<true>;
     'consent-forms': ConsentFormsSelect<false> | ConsentFormsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
+    bookings: BookingsSelect<false> | BookingsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -154,7 +156,8 @@ export interface UserAuthOperations {
 export interface User {
   id: string;
   name?: string | null;
-  roles?: ('admin' | 'customer')[] | null;
+  phone?: string | null;
+  roles?: ('admin' | 'manager' | 'receptionist' | 'staff' | 'customer')[] | null;
   provider?: string | null;
   providerId?: string | null;
   updatedAt: string;
@@ -231,21 +234,11 @@ export interface Service {
   category?: (string | null) | Category;
   image?: (string | null) | Media;
   imageUrl?: string | null;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
+  description?:
+    | {
         [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      }[]
+    | null;
   duration?: number | null;
   isFree?: boolean | null;
   isFirstTimeOnly?: boolean | null;
@@ -313,21 +306,11 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
+  description?:
+    | {
         [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      }[]
+    | null;
   shortDescription?: string | null;
   ingredients?: string | null;
   howToUse?: string | null;
@@ -384,21 +367,11 @@ export interface Staff {
   id: string;
   name: string;
   role: string;
-  bio?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
+  bio?:
+    | {
         [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      }[]
+    | null;
   image?: (string | null) | Media;
   imageUrl?: string | null;
   specialties?:
@@ -494,21 +467,11 @@ export interface Blog {
   title: string;
   slug: string;
   excerpt?: string | null;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
+  content?:
+    | {
         [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      }[]
+    | null;
   image?: (string | null) | Media;
   imageUrl?: string | null;
   author?: (string | null) | User;
@@ -651,21 +614,11 @@ export interface BeautyJourney {
         id?: string | null;
       }[]
     | null;
-  outcome?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
+  outcome?:
+    | {
         [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      }[]
+    | null;
   featured?: boolean | null;
   meta?: {
     title?: string | null;
@@ -680,63 +633,38 @@ export interface BeautyJourney {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "aftercare".
+ * via the `definition` "treatment-instructions".
  */
-export interface Aftercare {
+export interface TreatmentInstruction {
   id: string;
-  service: string | Service;
-  title?: string | null;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  title: string;
+  type: 'pre-treatment' | 'after-care';
+  /**
+   * Select specific services this instruction applies to
+   */
+  service?: (string | Service)[] | null;
+  /**
+   * Select categories this instruction applies to (e.g., All Facials)
+   */
+  category?: (string | Category)[] | null;
+  /**
+   * Description (Text Only)
+   */
+  description_text?: string | null;
   instructions?:
     | {
+        /**
+         * e.g., "24 hours before", "Immediately after"
+         */
         timeline?: string | null;
-        dos?:
-          | {
-              item?: string | null;
-              id?: string | null;
-            }[]
-          | null;
-        donts?:
-          | {
-              item?: string | null;
-              id?: string | null;
-            }[]
-          | null;
+        content_text?: string | null;
         id?: string | null;
       }[]
     | null;
   /**
-   * Specific contact info for complications related to this service
+   * Specific contact info for complications
    */
-  emergencyContact?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  emergencyContact_text?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -747,36 +675,14 @@ export interface Aftercare {
 export interface ConsentForm {
   id: string;
   title: string;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
+  description?:
+    | {
         [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      }[]
+    | null;
   content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
     [k: string]: unknown;
-  };
+  }[];
   version: string;
   requiredSignatures?: ('client' | 'both') | null;
   /**
@@ -795,20 +701,8 @@ export interface Faq {
   id: string;
   question: string;
   answer: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
     [k: string]: unknown;
-  };
+  }[];
   category?: ('general' | 'services' | 'booking' | 'payment' | 'aftercare') | null;
   order?: number | null;
   updatedAt: string;
@@ -820,22 +714,54 @@ export interface Faq {
  */
 export interface Order {
   id: string;
-  user?: (string | null) | User;
+  status: 'pending' | 'processing' | 'completed' | 'cancelled';
   items: {
-    product: string | Product;
+    type: 'service' | 'product';
+    product?: (string | null) | Product;
+    service?: (string | null) | Service;
     quantity: number;
     price: number;
     id?: string | null;
   }[];
   total: number;
-  status?: ('pending' | 'processing' | 'completed' | 'cancelled') | null;
+  booking?: (string | null) | Booking;
   customerInfo: {
     fullName: string;
-    email: string;
+    email?: string | null;
     phone: string;
     address?: string | null;
+    user?: (string | null) | User;
   };
-  paymentMethod?: ('cod' | 'bank_transfer') | null;
+  paymentMethod?: ('cash' | 'credit_card' | 'bank_transfer') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings".
+ */
+export interface Booking {
+  id: string;
+  status: 'pending' | 'confirmed' | 'checked-in' | 'in-service' | 'completed' | 'cancelled' | 'no-show';
+  service: (string | Service)[];
+  staff?: (string | null) | Staff;
+  location: string | Location;
+  startTime: string;
+  endTime: string;
+  customer: {
+    name: string;
+    phone: string;
+    email?: string | null;
+    user?: (string | null) | User;
+  };
+  notes?: string | null;
+  actualStartTime?: string | null;
+  actualEndTime?: string | null;
+  serviceNotes?:
+    | {
+        [k: string]: unknown;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -920,8 +846,8 @@ export interface PayloadLockedDocument {
         value: string | BeautyJourney;
       } | null)
     | ({
-        relationTo: 'aftercare';
-        value: string | Aftercare;
+        relationTo: 'treatment-instructions';
+        value: string | TreatmentInstruction;
       } | null)
     | ({
         relationTo: 'consent-forms';
@@ -934,6 +860,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'orders';
         value: string | Order;
+      } | null)
+    | ({
+        relationTo: 'bookings';
+        value: string | Booking;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -983,6 +913,7 @@ export interface PayloadMigration {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  phone?: T;
   roles?: T;
   provider?: T;
   providerId?: T;
@@ -1438,31 +1369,22 @@ export interface BeautyJourneysSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "aftercare_select".
+ * via the `definition` "treatment-instructions_select".
  */
-export interface AftercareSelect<T extends boolean = true> {
-  service?: T;
+export interface TreatmentInstructionsSelect<T extends boolean = true> {
   title?: T;
-  description?: T;
+  type?: T;
+  service?: T;
+  category?: T;
+  description_text?: T;
   instructions?:
     | T
     | {
         timeline?: T;
-        dos?:
-          | T
-          | {
-              item?: T;
-              id?: T;
-            };
-        donts?:
-          | T
-          | {
-              item?: T;
-              id?: T;
-            };
+        content_text?: T;
         id?: T;
       };
-  emergencyContact?: T;
+  emergencyContact_text?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1498,17 +1420,19 @@ export interface FaqsSelect<T extends boolean = true> {
  * via the `definition` "orders_select".
  */
 export interface OrdersSelect<T extends boolean = true> {
-  user?: T;
+  status?: T;
   items?:
     | T
     | {
+        type?: T;
         product?: T;
+        service?: T;
         quantity?: T;
         price?: T;
         id?: T;
       };
   total?: T;
-  status?: T;
+  booking?: T;
   customerInfo?:
     | T
     | {
@@ -1516,8 +1440,35 @@ export interface OrdersSelect<T extends boolean = true> {
         email?: T;
         phone?: T;
         address?: T;
+        user?: T;
       };
   paymentMethod?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings_select".
+ */
+export interface BookingsSelect<T extends boolean = true> {
+  status?: T;
+  service?: T;
+  staff?: T;
+  location?: T;
+  startTime?: T;
+  endTime?: T;
+  customer?:
+    | T
+    | {
+        name?: T;
+        phone?: T;
+        email?: T;
+        user?: T;
+      };
+  notes?: T;
+  actualStartTime?: T;
+  actualEndTime?: T;
+  serviceNotes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

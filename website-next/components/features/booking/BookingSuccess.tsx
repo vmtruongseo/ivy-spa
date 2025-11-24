@@ -140,8 +140,8 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
 
   const handleShare = async () => {
     const shareUrl = typeof window !== 'undefined' 
-      ? `${window.location.origin}/booking/checkin/${bookingId}`
-      : `https://ivybeautyspa.com/booking/checkin/${bookingId}`;
+      ? `${window.location.origin}/booking/${bookingId}/checkin`
+      : `https://ivybeautyspa.com/booking/${bookingId}/checkin`;
 
     const shareData = {
       title: 'IVY Beauty & Spa Booking',
@@ -165,8 +165,8 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
 
   // Generate QR URL
   const qrUrl = typeof window !== 'undefined' 
-    ? `${window.location.origin}/booking/checkin/${bookingId}`
-    : `https://ivybeautyspa.com/booking/checkin/${bookingId}`;
+    ? `${window.location.origin}/booking/${bookingId}/checkin`
+    : `https://ivybeautyspa.com/booking/${bookingId}/checkin`;
 
   return (
     <div className="flex flex-col items-center justify-center h-full p-8 text-center space-y-6 overflow-y-auto">

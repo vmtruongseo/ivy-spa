@@ -1,16 +1,46 @@
 import { Metadata } from 'next';
-import { STAFF } from '@/data/staff';
 import { Container } from '@/components/ui/container';
 import { StaffCard } from '@/components/team/StaffCard';
+import { getPayloadClient } from '@/lib/payload';
 
 export const metadata: Metadata = {
   title: 'Đội Ngũ Chuyên Gia | IVY Beauty & Spa',
   description: 'Gặp gỡ đội ngũ chuyên gia, bác sĩ và kỹ thuật viên giàu kinh nghiệm tại IVY Beauty & Spa. Chúng tôi cam kết mang đến dịch vụ chất lượng cao nhất.',
 };
 
-export default function TeamPage() {
-  // Sort staff by displayOrder
-  const sortedStaff = [...STAFF].sort((a, b) => a.displayOrder - b.displayOrder);
+export default async function TeamPage() {
+  const payload = await getPayloadClient();
+  const { docs: staffList } = await payload.find({
+    collection: 'staff',
+    sort: 'order',
+    limit: 100,
+  });
+
+  // Map Payload data to StaffCard format
+  const mappedStaff = staffList.map((member: any) => {
+    let avatar = '/images/placeholder-staff.jpg';
+    if (member.image && typeof member.image === 'object' && member.image.url) {
+      avatar = member.image.url;
+    } else if (member.imageUrl) {
+      avatar = member.imageUrl;
+    }
+
+    // Extract text from RichText bio if needed, or just use a placeholder
+    // For now, we'll use a truncated version or a specific field if available
+    // Since 'bio' is RichText, extracting plain text is complex without a helper.
+    // We'll assume 'experience' is not directly available and use a generic string or part of bio.
+    const experience = "Chuyên gia giàu kinh nghiệm"; 
+
+    return {
+      id: member.id,
+      name: member.name,
+      title: member.role,
+      avatar: avatar,
+      experience: experience,
+      specialties: member.specialties?.map((s: any) => s.specialty) || [],
+      displayOrder: member.order || 99,
+    };
+  });
 
   return (
     <main className="min-h-screen bg-gray-50 pb-20 pt-32">
@@ -26,9 +56,15 @@ export default function TeamPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-          {sortedStaff.map((member) => (
-            <StaffCard key={member.id} staff={member} />
-          ))}
+          {mappedStaff.length > 0 ? (
+            mappedStaff.map((member) => (
+              <StaffCard key={member.id} staff={member} />
+            ))
+          ) : (
+            <div className="col-span-full text-center text-gray-500">
+              Đang cập nhật danh sách đội ngũ...
+            </div>
+          )}
         </div>
       </Container>
     </main>

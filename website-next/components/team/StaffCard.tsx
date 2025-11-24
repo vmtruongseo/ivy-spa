@@ -1,8 +1,16 @@
 import Image from 'next/image';
-import { Staff } from '@/data/staff';
+
+export interface StaffMember {
+  id: string;
+  name: string;
+  title: string;
+  avatar: string;
+  experience: string;
+  specialties: string[];
+}
 
 interface StaffCardProps {
-  staff: Staff;
+  staff: StaffMember;
   lang?: 'vi' | 'en';
 }
 

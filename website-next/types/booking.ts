@@ -10,6 +10,7 @@ export interface BookingData {
   note?: string;
   isFirstTime: boolean;
   companionCount?: number;
+  userId?: string;
 }
 
 export type BookingStep = 1 | 2 | 3 | 4 | 5;

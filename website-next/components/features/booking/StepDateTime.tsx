@@ -20,9 +20,10 @@ interface StepDateTimeProps {
   services?: Service[];
   companionCount?: number;
   onCompanionCountChange?: (count: number) => void;
+  availableSlots?: string[];
 }
 
-const TIME_SLOTS = [
+const DEFAULT_TIME_SLOTS = [
   "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
   "12:00", "12:30", "13:00", "13:30", "14:00", "14:30",
   "15:00", "15:30", "16:00", "16:30", "17:00", "17:30",
@@ -40,11 +41,12 @@ export function StepDateTime({
   selectedServiceIds = [],
   services = [],
   companionCount = 0,
-  onCompanionCountChange
+  onCompanionCountChange,
+  availableSlots
 }: StepDateTimeProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // Generate next 14 days
+  const timeSlots = availableSlots || DEFAULT_TIME_SLOTS;
   const dates = Array.from({ length: 14 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() + i);
@@ -302,7 +304,7 @@ export function StepDateTime({
             </div>
           ) : (
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-              {TIME_SLOTS.map((slot) => (
+              {timeSlots.map((slot) => (
                 <button
                   key={slot}
                   onClick={() => onTimeChange(slot)}

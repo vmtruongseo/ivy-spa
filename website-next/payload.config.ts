@@ -1,5 +1,6 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+// import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { slateEditor } from '@payloadcms/richtext-slate'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { buildConfig } from 'payload'
 import path from 'path'
@@ -19,13 +20,17 @@ import Videos from './collections/Videos'
 import Galleries from './collections/Galleries'
 import Promotions from './collections/Promotions'
 import BeautyJourneys from './collections/BeautyJourneys'
-import Aftercare from './collections/Aftercare'
+// import Aftercare from './collections/Aftercare' // Replaced by TreatmentInstructions
+import TreatmentInstructions from './collections/TreatmentInstructions'
 import ConsentForms from './collections/ConsentForms'
 import FAQs from './collections/FAQs'
-import Orders from './collections/Orders'
+// import Orders from './collections/Orders' // Replaced by Modular Orders
+import Orders from './src/modules/sales/collections/Orders'
+import Bookings from './src/modules/service-ops/collections/Bookings'
 import { Icon } from './components/payload/Icon'
 import { Logo } from './components/payload/Logo'
 import BeforeDashboard from './components/payload/BeforeDashboard'
+import Login from './components/payload/Login'
 
 import sharp from 'sharp'
 
@@ -39,11 +44,16 @@ export default buildConfig({
       titleSuffix: '- IVY Beauty & Spa',
     },
     components: {
-      graphics: {
-        Icon: Icon as any,
-        Logo: Logo as any,
-      },
-      beforeDashboard: [BeforeDashboard as any],
+      // graphics: {
+      //   Icon: Icon as any,
+      //   Logo: Logo as any,
+      // },
+      // beforeDashboard: [BeforeDashboard as any],
+      // views: {
+      //   Login: {
+      //     Component: Login as any,
+      //   },
+      // },
     },
   },
   collections: [
@@ -61,10 +71,12 @@ export default buildConfig({
     Galleries,
     Promotions,
     BeautyJourneys,
-    Aftercare,
+    // Aftercare,
+    TreatmentInstructions, // Updated 2025-11-24
     ConsentForms,
     FAQs,
     Orders,
+    Bookings,
   ],
   plugins: [
     seoPlugin({
@@ -74,7 +86,7 @@ export default buildConfig({
       generateDescription: ({ doc }: any) => doc?.excerpt?.value || doc?.description?.value || doc?.excerpt || doc?.description || '',
     }),
   ],
-  editor: lexicalEditor({}),
+  editor: slateEditor({}),
   localization: {
     locales: ['en', 'vi'],
     defaultLocale: 'en',
@@ -87,5 +99,12 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || 'mongodb://localhost:27017/ivyspa-cms',
   }),
+  // email: {
+  //   defaultFromAddress: 'no-reply@ivybeautyspa.com',
+  //   defaultFromName: 'IVY Beauty & Spa',
+  //   sendEmail: async (message) => {
+  //     console.log('Mock Email Sent:', message);
+  //   },
+  // },
   sharp,
 })
