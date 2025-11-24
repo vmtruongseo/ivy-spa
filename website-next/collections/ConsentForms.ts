@@ -48,6 +48,36 @@ const ConsentForms: CollectionConfig = {
       defaultValue: 'client',
     },
     {
+      name: 'isRequiredForAllServices',
+      type: 'checkbox',
+      label: 'Required for ALL Services',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'If checked, this form will be required for every booking regardless of service.',
+      },
+    },
+    {
+      name: 'requiredServices',
+      type: 'relationship',
+      relationTo: 'services',
+      hasMany: true,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Select services that require this consent form (ignored if "Required for ALL" is checked)',
+        condition: (data) => !data.isRequiredForAllServices,
+      },
+    },
+    {
+      name: 'isActive',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'validityPeriod',
       type: 'number',
       admin: {

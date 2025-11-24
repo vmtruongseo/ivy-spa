@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { CheckCircle, Clock, XCircle, AlertCircle, PlayCircle, UserCheck } from 'lucide-react';
+import { CheckCircle, Clock, XCircle, AlertCircle, PlayCircle, UserCheck, ArrowRight, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
 
 type BookingStatus = 'pending' | 'confirmed' | 'checked-in' | 'in-service' | 'completed' | 'cancelled' | 'no-show';
 
@@ -22,12 +24,31 @@ const STATUS_CONFIG: Record<BookingStatus, { label: string; color: string; icon:
     'no-show': { label: 'No Show', color: 'bg-orange-100 text-orange-800 border-orange-200', icon: AlertCircle },
 };
 
+const NEXT_STATUS_MAP: Record<BookingStatus, BookingStatus | null> = {
+    'pending': 'confirmed',
+    'confirmed': 'checked-in',
+    'checked-in': 'in-service',
+    'in-service': 'completed',
+    'completed': null,
+    'cancelled': null,
+    'no-show': null
+};
+
+const PREV_STATUS_MAP: Record<BookingStatus, BookingStatus | null> = {
+    'pending': null,
+    'confirmed': 'pending',
+    'checked-in': 'confirmed',
+    'in-service': 'checked-in',
+    'completed': 'in-service',
+    'cancelled': 'pending', // Default back to pending if cancelled
+    'no-show': 'pending'    // Default back to pending if no-show
+};
+
 export default function BookingStatusSelector({ bookingId, currentStatus, onStatusChange, className }: BookingStatusSelectorProps) {
     const [isLoading, setIsLoading] = useState(false);
     const [status, setStatus] = useState<BookingStatus>(currentStatus);
 
-    const handleStatusChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const newStatus = e.target.value as BookingStatus;
+    const updateStatus = async (newStatus: BookingStatus) => {
         if (newStatus === status) return;
 
         setIsLoading(true);
@@ -54,29 +75,77 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
     };
 
     const CurrentIcon = STATUS_CONFIG[status]?.icon || Clock;
+    const nextStatus = NEXT_STATUS_MAP[status];
+    const prevStatus = PREV_STATUS_MAP[status];
 
     return (
-        <div className={cn("relative inline-block", className)}>
-            <div className={cn(
-                "flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors cursor-pointer hover:opacity-80",
-                STATUS_CONFIG[status]?.color || 'bg-gray-100 text-gray-800'
-            )}>
-                <CurrentIcon className="w-3.5 h-3.5" />
-                <select
-                    value={status}
-                    onChange={handleStatusChange}
+        <div className={cn("flex items-center gap-1", className)}>
+            {prevStatus && (
+                <Button 
+                    size="icon" 
+                    variant="ghost" 
+                    className="h-8 w-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#0ABAB5]"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        updateStatus(prevStatus);
+                    }}
+                    title={`Previous: ${STATUS_CONFIG[prevStatus].label}`}
                     disabled={isLoading}
-                    className="bg-transparent border-none outline-none appearance-none cursor-pointer w-full h-full absolute inset-0 opacity-0"
                 >
+                    <ChevronLeft className="w-5 h-5" />
+                </Button>
+            )}
+
+            <Select 
+                value={status} 
+                onValueChange={(val) => updateStatus(val as BookingStatus)}
+                disabled={isLoading}
+            >
+                <SelectTrigger 
+                    className={cn(
+                        "h-8 px-3 text-xs font-medium rounded-full border transition-colors min-w-[130px]",
+                        STATUS_CONFIG[status]?.color || 'bg-gray-100 text-gray-800'
+                    )}
+                >
+                    <div className="flex items-center gap-2">
+                        {isLoading ? (
+                            <span className="animate-spin w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full" />
+                        ) : (
+                            <CurrentIcon className="w-3.5 h-3.5" />
+                        )}
+                        <span>{STATUS_CONFIG[status]?.label}</span>
+                    </div>
+                </SelectTrigger>
+                <SelectContent className="bg-white">
                     {Object.entries(STATUS_CONFIG).map(([key, config]) => (
-                        <option key={key} value={key}>
-                            {config.label}
-                        </option>
+                        <SelectItem key={key} value={key} className="cursor-pointer my-1 focus:bg-gray-50">
+                            <div className={cn(
+                                "flex items-center gap-2 px-2 py-1 rounded-md w-full",
+                                config.color
+                            )}>
+                                <config.icon className="w-4 h-4 opacity-70" />
+                                <span className="font-medium">{config.label}</span>
+                            </div>
+                        </SelectItem>
                     ))}
-                </select>
-                <span>{STATUS_CONFIG[status]?.label}</span>
-                {isLoading && <span className="animate-spin ml-1">⟳</span>}
-            </div>
+                </SelectContent>
+            </Select>
+
+            {nextStatus && (
+                <Button 
+                    size="icon" 
+                    variant="ghost" 
+                    className="h-8 w-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#0ABAB5]"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        updateStatus(nextStatus);
+                    }}
+                    title={`Next: ${STATUS_CONFIG[nextStatus].label}`}
+                    disabled={isLoading}
+                >
+                    <ChevronRight className="w-5 h-5" />
+                </Button>
+            )}
         </div>
     );
 }

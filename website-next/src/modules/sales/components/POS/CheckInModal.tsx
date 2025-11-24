@@ -124,7 +124,7 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-[600px]">
+            <DialogContent className="sm:max-w-[600px] bg-white">
                 <DialogHeader>
                     <DialogTitle className="font-playfair text-2xl">Check-in: {booking?.customer.name}</DialogTitle>
                     <DialogDescription>
@@ -145,7 +145,7 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                                 <SelectTrigger id="staff-select" className="w-full">
                                     <SelectValue placeholder="Select a staff member..." />
                                 </SelectTrigger>
-                                <SelectContent>
+                                <SelectContent className="bg-white">
                                     {staffList.map((staff) => (
                                         <SelectItem key={staff.id} value={staff.id}>
                                             {staff.name}

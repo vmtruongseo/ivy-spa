@@ -87,6 +87,7 @@ export interface Config {
     orders: Order;
     bookings: Booking;
     'treatment-records': TreatmentRecord;
+    'signed-consents': SignedConsent;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -114,6 +115,7 @@ export interface Config {
     orders: OrdersSelect<false> | OrdersSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     'treatment-records': TreatmentRecordsSelect<false> | TreatmentRecordsSelect<true>;
+    'signed-consents': SignedConsentsSelect<false> | SignedConsentsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -760,6 +762,15 @@ export interface ConsentForm {
   version: string;
   requiredSignatures?: ('client' | 'both') | null;
   /**
+   * If checked, this form will be required for every booking regardless of service.
+   */
+  isRequiredForAllServices?: boolean | null;
+  /**
+   * Select services that require this consent form (ignored if "Required for ALL" is checked)
+   */
+  requiredServices?: (string | Service)[] | null;
+  isActive?: boolean | null;
+  /**
    * Number of days this form is valid for (e.g., 365)
    */
   validityPeriod?: number | null;
@@ -931,6 +942,44 @@ export interface TreatmentRecord {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "signed-consents".
+ */
+export interface SignedConsent {
+  id: string;
+  booking: string | Booking;
+  customer: string | User;
+  template: string | ConsentForm;
+  contentSnapshot: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  medicalHistoryAnswers?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  signature: string | Media;
+  signedAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1032,6 +1081,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'treatment-records';
         value: string | TreatmentRecord;
+      } | null)
+    | ({
+        relationTo: 'signed-consents';
+        value: string | SignedConsent;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1566,6 +1619,9 @@ export interface ConsentFormsSelect<T extends boolean = true> {
   content?: T;
   version?: T;
   requiredSignatures?: T;
+  isRequiredForAllServices?: T;
+  requiredServices?: T;
+  isActive?: T;
   validityPeriod?: T;
   relatedServices?: T;
   updatedAt?: T;
@@ -1676,6 +1732,21 @@ export interface TreatmentRecordsSelect<T extends boolean = true> {
       };
   nextAppointmentRecommendation?: T;
   aftercareSent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "signed-consents_select".
+ */
+export interface SignedConsentsSelect<T extends boolean = true> {
+  booking?: T;
+  customer?: T;
+  template?: T;
+  contentSnapshot?: T;
+  medicalHistoryAnswers?: T;
+  signature?: T;
+  signedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

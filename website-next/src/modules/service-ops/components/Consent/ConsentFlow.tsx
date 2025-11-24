@@ -1,0 +1,212 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { RichTextRenderer } from './RichTextRenderer';
+import { SignaturePad } from './SignaturePad';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { toast } from 'sonner';
+import { Loader2, CheckCircle, FileText } from 'lucide-react';
+
+interface ConsentForm {
+  id: string;
+  title: string;
+  content: any;
+  isSigned: boolean;
+  signedDate: string | null;
+}
+
+interface ConsentFlowProps {
+  bookingId: string;
+}
+
+export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId }) => {
+  const [loading, setLoading] = useState(true);
+  const [consents, setConsents] = useState<ConsentForm[]>([]);
+  const [selectedConsent, setSelectedConsent] = useState<ConsentForm | null>(null);
+  const [isSigning, setIsSigning] = useState(false);
+
+  const [customerId, setCustomerId] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchConsents();
+  }, [bookingId]);
+
+  const fetchConsents = async () => {
+    try {
+      const res = await fetch(`/api/bookings/${bookingId}/required-consents`);
+      if (!res.ok) throw new Error('Failed to fetch consents');
+      const data = await res.json();
+      setConsents(data.consents);
+      setCustomerId(data.customerId);
+    } catch (error) {
+      console.error(error);
+      toast.error('Failed to load consent forms');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSign = async (signatureDataUrl: string) => {
+    if (!selectedConsent || !customerId) {
+      toast.error('Missing required information');
+      return;
+    }
+
+    try {
+      setIsSigning(true);
+      // 1. Convert Data URL to Blob
+      const res = await fetch(signatureDataUrl);
+      const blob = await res.blob();
+      const file = new File([blob], 'signature.png', { type: 'image/png' });
+
+      // 2. Upload Signature
+      const formData = new FormData();
+      formData.append('file', file);
+      
+      const uploadRes = await fetch('/api/media', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!uploadRes.ok) throw new Error('Failed to upload signature');
+      const mediaDoc = await uploadRes.json();
+
+      // 3. Create SignedConsent Record
+      const consentData = {
+        booking: bookingId,
+        customer: customerId,
+        template: selectedConsent.id,
+        contentSnapshot: selectedConsent.content,
+        signature: mediaDoc.doc.id,
+        signedAt: new Date().toISOString(),
+      };
+
+      const createRes = await fetch('/api/signed-consents', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(consentData),
+      });
+
+      if (!createRes.ok) throw new Error('Failed to save consent');
+
+      toast.success('Consent signed successfully');
+      
+      // Refresh list and go back
+      await fetchConsents();
+      setSelectedConsent(null);
+
+    } catch (error) {
+      console.error(error);
+      toast.error('Failed to save signature');
+    } finally {
+      setIsSigning(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <Loader2 className="h-8 w-8 animate-spin text-ivy-primary" />
+      </div>
+    );
+  }
+
+  if (selectedConsent) {
+    return (
+      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="flex items-center space-x-4">
+          <Button variant="ghost" onClick={() => setSelectedConsent(null)} className="pl-0 hover:pl-2 transition-all">
+            Back to List
+          </Button>
+        </div>
+
+        <Card className="border-none shadow-lg">
+          <CardHeader className="bg-gray-50 border-b">
+            <CardTitle className="font-playfair text-2xl text-ivy-text">
+              {selectedConsent.title}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="prose max-w-none mb-8 font-futura">
+              <RichTextRenderer content={selectedConsent.content} />
+            </div>
+
+            <div className="border-t pt-8">
+              <h3 className="text-lg font-bold font-montserrat mb-4">Signature</h3>
+              {selectedConsent.isSigned ? (
+                <div className="bg-green-50 border border-green-200 rounded-lg p-4 flex items-center text-green-800">
+                  <CheckCircle className="h-5 w-5 mr-2" />
+                  This form was signed on {new Date(selectedConsent.signedDate!).toLocaleDateString()}
+                </div>
+              ) : (
+                <SignaturePad 
+                  onSave={handleSign} 
+                  onCancel={() => setSelectedConsent(null)} 
+                />
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="text-center mb-8">
+        <h1 className="font-playfair text-3xl text-ivy-text mb-2">Required Consents</h1>
+        <p className="text-gray-500">Please review and sign the following documents for your treatment.</p>
+      </div>
+
+      <div className="grid gap-4">
+        {consents.length === 0 ? (
+          <div className="text-center py-12 bg-gray-50 rounded-lg">
+            <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-gray-900">All Set!</h3>
+            <p className="text-gray-500">No consent forms required for this booking.</p>
+          </div>
+        ) : (
+          consents.map((consent) => (
+            <Card 
+              key={consent.id} 
+              className={`cursor-pointer transition-all hover:shadow-md border-l-4 ${
+                consent.isSigned ? 'border-l-green-500 bg-green-50/30' : 'border-l-ivy-primary'
+              }`}
+              onClick={() => setSelectedConsent(consent)}
+            >
+              <CardContent className="p-6 flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div className={`p-3 rounded-full ${consent.isSigned ? 'bg-green-100' : 'bg-blue-50'}`}>
+                    <FileText className={`h-6 w-6 ${consent.isSigned ? 'text-green-600' : 'text-ivy-primary'}`} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-ivy-text">{consent.title}</h3>
+                    <p className="text-sm text-gray-500">
+                      {consent.isSigned ? 'Signed' : 'Pending Signature'}
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  {consent.isSigned ? (
+                    <Badge className="bg-green-100 text-green-800 hover:bg-green-200 border-none">
+                      <CheckCircle className="h-3 w-3 mr-1" />
+                      Completed
+                    </Badge>
+                  ) : (
+                    <Button size="sm" className="bg-ivy-primary text-white hover:bg-ivy-primary/90">
+                      Sign Now
+                    </Button>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          ))
+        )}
+      </div>
+    </div>
+  );
+};

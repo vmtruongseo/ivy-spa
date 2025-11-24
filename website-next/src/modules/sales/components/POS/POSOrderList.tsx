@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import DateRangeFilter from './DateRangeFilter';
 
 interface OrderItem {
     type: 'service' | 'product';
@@ -40,11 +41,19 @@ const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 export default function POSOrderList({ onResume }: POSOrderListProps) {
     const [statusFilter, setStatusFilter] = React.useState<'pending' | 'completed'>('pending');
+    const [dateRange, setDateRange] = React.useState<{ start: Date; end: Date }>({
+        start: new Date(),
+        end: new Date()
+    });
 
     const { data: orders, error, isLoading, mutate } = useSWR<Order[]>(
-        `/api/orders?status=${statusFilter}`,
+        `/api/orders?status=${statusFilter}&start=${dateRange.start.toISOString()}&end=${dateRange.end.toISOString()}`,
         fetcher
     );
+
+    const handleDateFilterChange = (start: Date, end: Date) => {
+        setDateRange({ start, end });
+    };
 
     const formatCurrency = (amount: number) => {
         return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(amount);
@@ -60,6 +69,45 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
         
         if (count === 1) return firstItemName;
         return `${firstItemName} + ${count - 1} more`;
+    };
+
+    const OrderItemsList = ({ items }: { items: OrderItem[] }) => {
+        const [expanded, setExpanded] = React.useState(false);
+        
+        if (items.length <= 1) {
+            return <span className="text-gray-600">{getItemSummary(items)}</span>;
+        }
+
+        if (!expanded) {
+            return (
+                <div className="flex items-center gap-2">
+                    <span className="text-gray-600">{getItemSummary(items)}</span>
+                    <button 
+                        onClick={(e) => { e.stopPropagation(); setExpanded(true); }}
+                        className="text-xs text-ivy-primary hover:underline"
+                    >
+                        Show details
+                    </button>
+                </div>
+            );
+        }
+
+        return (
+            <div className="space-y-1 mt-2">
+                {items.map((item, idx) => (
+                    <div key={idx} className="flex justify-between text-sm text-gray-600">
+                        <span>{item.quantity}x {item.service ? (typeof item.service === 'string' ? item.service : item.service.name) : (typeof item.product === 'string' ? item.product : item.product?.name)}</span>
+                        <span>{formatCurrency(item.price * item.quantity)}</span>
+                    </div>
+                ))}
+                <button 
+                    onClick={(e) => { e.stopPropagation(); setExpanded(false); }}
+                    className="text-xs text-gray-400 hover:underline mt-1"
+                >
+                    Show less
+                </button>
+            </div>
+        );
     };
 
     const handleSendAftercare = async (e: React.MouseEvent, order: Order) => {
@@ -82,9 +130,7 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
                         <ShoppingBag className="w-5 h-5 text-[#0ABAB5]" />
                         Orders
                     </h2>
-                    <Button variant="outline" size="sm" onClick={() => mutate()}>
-                        Refresh
-                    </Button>
+                    <DateRangeFilter onFilterChange={handleDateFilterChange} />
                 </div>
                 <div className="flex p-1 bg-gray-100 rounded-lg">
                     <button
@@ -111,71 +157,65 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {isLoading ? (
                     <div className="p-8 text-center text-gray-500">Loading orders...</div>
-                ) : !orders || orders.length === 0 ? (
+                ) : orders?.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-64 text-gray-500">
                         <ShoppingBag className="w-12 h-12 mb-4 opacity-20" />
-                        <p>No {statusFilter} orders found.</p>
+                        <p>No orders found for this period.</p>
                     </div>
                 ) : (
-                    orders.map((order) => (
+                    orders?.map((order) => (
                         <div 
                             key={order.id}
                             className="bg-white rounded-xl border border-gray-100 p-4 transition-all hover:shadow-md cursor-pointer group"
-                            onClick={() => statusFilter === 'pending' && onResume(order)}
+                            onClick={() => onResume(order)}
                         >
                             <div className="flex justify-between items-start mb-3">
                                 <div className="flex items-center gap-3">
-                                    <div className={cn(
-                                        "w-10 h-10 rounded-full flex items-center justify-center",
-                                        statusFilter === 'pending' ? "bg-orange-100 text-orange-500" : "bg-green-100 text-green-500"
-                                    )}>
-                                        {statusFilter === 'pending' ? <Clock className="w-5 h-5" /> : <CheckCircle className="w-5 h-5" />}
+                                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+                                        <User className="w-5 h-5" />
                                     </div>
                                     <div>
                                         <h4 className="font-medium text-gray-900">{order.customerInfo.fullName}</h4>
                                         <p className="text-xs text-gray-500">{order.customerInfo.phone}</p>
                                     </div>
                                 </div>
-                                <div className="flex flex-col items-end gap-1">
-                                    <Badge variant="outline" className={cn(
-                                        statusFilter === 'pending' ? "bg-yellow-50 text-yellow-700 border-yellow-200" : "bg-green-50 text-green-700 border-green-200"
-                                    )}>
-                                        {order.status}
-                                    </Badge>
-                                    {statusFilter === 'pending' && order.booking?.status === 'completed' && (
-                                        <Badge className="bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-100">
-                                            Service Done
-                                        </Badge>
+                                <Badge variant={order.status === 'completed' ? 'default' : 'secondary'} className={cn(
+                                    order.status === 'completed' ? "bg-green-100 text-green-700 hover:bg-green-100" : "bg-yellow-100 text-yellow-700 hover:bg-yellow-100"
+                                )}>
+                                    {order.status}
+                                </Badge>
+                            </div>
+
+                            <div className="space-y-2 mb-3">
+                                <div className="flex items-center gap-2 text-sm text-gray-600">
+                                    <Clock className="w-4 h-4 text-[#0ABAB5]" />
+                                    <span>{format(new Date(order.createdAt), 'MMM d, HH:mm')}</span>
+                                </div>
+                                <OrderItemsList items={order.items} />
+                            </div>
+
+                            <div className="flex items-center justify-between pt-3 border-t border-gray-50">
+                                <div className="flex items-center gap-1 font-bold text-gray-900">
+                                    <DollarSign className="w-4 h-4 text-[#0ABAB5]" />
+                                    {formatCurrency(order.total)}
+                                </div>
+                                <div className="flex gap-2">
+                                    {order.status === 'completed' && (
+                                        <Button 
+                                            size="sm" 
+                                            variant="ghost" 
+                                            className="h-8 text-xs text-[#0ABAB5] hover:text-[#099995] hover:bg-[#0ABAB5]/10"
+                                            onClick={(e) => handleSendAftercare(e, order)}
+                                        >
+                                            <Send className="w-3 h-3 mr-1" />
+                                            Aftercare
+                                        </Button>
                                     )}
+                                    <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#0ABAB5] group-hover:text-white transition-colors">
+                                        <ArrowRight className="w-4 h-4" />
+                                    </div>
                                 </div>
                             </div>
-
-                            <div className="space-y-2 mb-4">
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-gray-600">{getItemSummary(order.items)}</span>
-                                    <span className="font-medium">{formatCurrency(order.total)}</span>
-                                </div>
-                                <div className="text-xs text-gray-400">
-                                    {format(new Date(order.createdAt), 'MMM d, HH:mm')}
-                                </div>
-                            </div>
-
-                            {statusFilter === 'pending' ? (
-                                <Button 
-                                    className="w-full bg-white border border-[#0ABAB5] text-[#0ABAB5] hover:bg-[#0ABAB5] hover:text-white group-hover:bg-[#0ABAB5] group-hover:text-white transition-colors"
-                                >
-                                    Resume Order <ArrowRight className="w-4 h-4 ml-2" />
-                                </Button>
-                            ) : (
-                                <Button 
-                                    variant="outline"
-                                    className="w-full gap-2 hover:bg-ivy-primary hover:text-white hover:border-ivy-primary"
-                                    onClick={(e) => handleSendAftercare(e, order)}
-                                >
-                                    <Send className="w-4 h-4" />
-                                    Send Aftercare
-                                </Button>
-                            )}
                         </div>
                     ))
                 )}

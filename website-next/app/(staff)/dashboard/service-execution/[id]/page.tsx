@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import useSWR, { mutate } from 'swr';
 import { format, parseISO } from 'date-fns';
-import { ArrowLeft, Save, Clock, User, AlertCircle, Camera, Plus, Trash2, CheckCircle } from 'lucide-react';
+import { ArrowLeft, Save, Clock, User, AlertCircle, Camera, Plus, Trash2, CheckCircle, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -21,6 +21,10 @@ export default function TreatmentRecordPage() {
   const bookingId = params.id as string;
 
   const { data: booking, error: bookingError } = useSWR(bookingId ? `/api/bookings/${bookingId}` : null, fetcher);
+  const { data: consentData } = useSWR(bookingId ? `/api/bookings/${bookingId}/required-consents` : null, fetcher);
+  
+  const missingConsents = consentData?.consents?.filter((c: any) => !c.isSigned) || [];
+  const hasMissingConsents = missingConsents.length > 0;
   
   // State for Treatment Record Form
   const [notes, setNotes] = useState('');
@@ -121,8 +125,17 @@ export default function TreatmentRecordPage() {
         
         <div className="flex items-center gap-3">
           {booking.status === 'checked-in' && (
-            <Button onClick={handleStartService} className="bg-blue-600 hover:bg-blue-700 text-white">
-              <Clock className="w-4 h-4 mr-2" /> Start Timer
+            <Button 
+              onClick={() => {
+                if (hasMissingConsents) {
+                  toast.warning('Please ensure all consents are signed before starting.');
+                }
+                handleStartService();
+              }} 
+              className={`${hasMissingConsents ? 'bg-orange-500 hover:bg-orange-600' : 'bg-blue-600 hover:bg-blue-700'} text-white`}
+            >
+              {hasMissingConsents ? <AlertCircle className="w-4 h-4 mr-2" /> : <Clock className="w-4 h-4 mr-2" />}
+              {hasMissingConsents ? 'Start (Missing Consent)' : 'Start Timer'}
             </Button>
           )}
           {booking.status === 'in-service' && (
@@ -187,10 +200,16 @@ export default function TreatmentRecordPage() {
           {/* Right Column: Treatment Form */}
           <div className="col-span-2 space-y-6">
             <Tabs defaultValue="notes" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className="grid w-full grid-cols-4">
                 <TabsTrigger value="notes">Clinical Notes</TabsTrigger>
                 <TabsTrigger value="params">Parameters</TabsTrigger>
                 <TabsTrigger value="photos">Photos</TabsTrigger>
+                <TabsTrigger value="consents" className="relative">
+                  Consents
+                  {hasMissingConsents && (
+                    <span className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full animate-pulse" />
+                  )}
+                </TabsTrigger>
               </TabsList>
               
               <TabsContent value="notes" className="space-y-4 mt-4">
@@ -302,6 +321,45 @@ export default function TreatmentRecordPage() {
                     <Plus className="w-4 h-4 mr-2" /> Upload Photos
                   </Button>
                   <p className="text-xs text-gray-400 mt-2">(Feature coming soon)</p>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="consents" className="space-y-4 mt-4">
+                <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                  <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <FileText className="w-5 h-5" /> Required Consents
+                  </h3>
+                  
+                  <div className="space-y-3">
+                    {consentData?.consents?.map((consent: any) => (
+                      <div key={consent.id} className="flex items-center justify-between p-4 border rounded-lg bg-gray-50">
+                        <div className="flex items-center gap-3">
+                          <div className={`p-2 rounded-full ${consent.isSigned ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
+                            {consent.isSigned ? <CheckCircle className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
+                          </div>
+                          <div>
+                            <p className="font-medium text-gray-900">{consent.title}</p>
+                            <p className="text-xs text-gray-500">
+                              {consent.isSigned 
+                                ? `Signed on ${new Date(consent.signedDate).toLocaleDateString()}` 
+                                : 'Signature Required'}
+                            </p>
+                          </div>
+                        </div>
+                        {!consent.isSigned && (
+                          <Button size="sm" variant="outline" onClick={() => router.push(`/checkin/consent/${bookingId}`)}>
+                            Sign Now
+                          </Button>
+                        )}
+                      </div>
+                    ))}
+                    
+                    {consentData?.consents?.length === 0 && (
+                      <div className="text-center py-8 text-gray-500">
+                        No consent forms required for this service.
+                      </div>
+                    )}
+                  </div>
                 </div>
               </TabsContent>
             </Tabs>

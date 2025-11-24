@@ -1,18 +1,25 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { Search, ShoppingCart, Plus, Minus, Trash2, CreditCard, User, Filter, Grid, List, X, CalendarDays, ChevronDown, ChevronUp, ShoppingBag, PauseCircle } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
+import { 
+    Search, ShoppingCart, Plus, Minus, Trash2, CreditCard, User, Filter, Grid, List, X, 
+    CalendarDays, ChevronDown, ChevronUp, ShoppingBag, PauseCircle,
+    Sparkles, Activity, Scissors, Palette, Droplets, Heart, LayoutGrid, SprayCan, Flower2, Gem
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import useSWR from 'swr';
 import POSBookingList from './POSBookingList';
 import POSOrderList from './POSOrderList';
+import QuickCheckIn from './QuickCheckIn';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import { getServiceImage, getProductImage } from '@/lib/image-fallback';
 
 // --- Types ---
 type ItemType = 'service' | 'product';
-type TabType = 'menu' | 'bookings' | 'orders';
+type TabType = 'menu' | 'bookings' | 'orders' | 'checkin';
 
 interface POSItem {
     id: string;
@@ -35,6 +42,14 @@ interface Category {
     id: string;
     name: string;
     type: ItemType | 'all';
+    icon?: string;
+}
+
+interface ApiCategory {
+    id: string;
+    name: string;
+    icon?: string;
+    type: 'service' | 'product' | 'both';
 }
 
 interface CustomerInfo {
@@ -59,6 +74,19 @@ const MOCK_CATEGORIES: Category[] = [
 
 // --- Fetcher ---
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
+
+const DynamicIcon = ({ name, className }: { name?: string, className?: string }) => {
+    if (!name) return <LayoutGrid className={className} />;
+    
+    // Capitalize first letter to match Lucide component names if needed, 
+    // but usually the DB should store "Sparkles" or "sparkles"
+    // We try exact match first, then PascalCase
+    const IconComponent = (LucideIcons as any)[name] || (LucideIcons as any)[name.charAt(0).toUpperCase() + name.slice(1)];
+    
+    if (!IconComponent) return <Gem className={className} />;
+    
+    return <IconComponent className={className} />;
+};
 
 const ImageWithFallback = ({ item }: { item: POSItem }) => {
     const [error, setError] = useState(false);
@@ -95,7 +123,19 @@ const ImageWithFallback = ({ item }: { item: POSItem }) => {
 
 export default function SpaPOS() {
     // State
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const activeTab = (searchParams.get('tab') as TabType) || 'menu';
+
+    const setActiveTab = (tab: TabType) => {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set('tab', tab);
+        router.push(`?${params.toString()}`);
+    };
+
     const { data: fetchedItems, error, isLoading } = useSWR<POSItem[]>('/api/pos/items', fetcher);
+    const { data: apiCategoriesData } = useSWR<any>('/api/categories?limit=100', fetcher);
+    
     const [cart, setCart] = useState<CartItem[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -103,7 +143,7 @@ export default function SpaPOS() {
     const [customerInfo, setCustomerInfo] = useState<CustomerInfo>({ fullName: 'Walk-in Customer', phone: '0000000000' });
     const [showCustomerModal, setShowCustomerModal] = useState(false);
     const [isCheckingOut, setIsCheckingOut] = useState(false);
-    const [activeTab, setActiveTab] = useState<TabType>('menu');
+    // const [activeTab, setActiveTab] = useState<TabType>('menu');
     const [currentBookingId, setCurrentBookingId] = useState<string | null>(null);
     const [currentOrderId, setCurrentOrderId] = useState<string | null>(null);
     const [isCategoryExpanded, setIsCategoryExpanded] = useState(false);
@@ -113,27 +153,57 @@ export default function SpaPOS() {
 
     // Dynamic Categories
     const categories = useMemo(() => {
-        const uniqueCategories = Array.from(new Set(items.map(item => item.category))).filter(Boolean);
-        const dynamicCats = uniqueCategories.map(catId => {
-            // Find first item of this category to determine type
-            const sampleItem = items.find(i => i.category === catId);
-            return {
-                id: catId,
-                name: sampleItem?.categoryName || catId, // Use categoryName if available, fallback to ID
-                type: sampleItem?.type || 'all'
-            };
+        // Group by category name to merge duplicates (e.g. "Facial" service vs "Facial" product)
+        const categoryMap = new Map<string, { id: string, name: string, types: Set<string> }>();
+
+        items.forEach(item => {
+            const catName = item.categoryName || item.category;
+            if (!catName) return;
+
+            if (!categoryMap.has(catName)) {
+                categoryMap.set(catName, {
+                    id: catName, // Use name as ID for merged categories
+                    name: catName,
+                    types: new Set([item.type])
+                });
+            } else {
+                categoryMap.get(catName)?.types.add(item.type);
+            }
         });
+
+        // Create a map of name -> icon from apiCategories
+        const iconMap = new Map<string, string>();
+        
+        // Handle PayloadCMS paginated response (data.docs) or direct array
+        const categoryDocs = apiCategoriesData?.docs || (Array.isArray(apiCategoriesData) ? apiCategoriesData : []);
+        
+        if (categoryDocs) {
+            categoryDocs.forEach((c: any) => {
+                if (c.icon) iconMap.set(c.name, c.icon);
+            });
+        }
+
+        const mergedCats = Array.from(categoryMap.values()).map(cat => ({
+            id: cat.id,
+            name: cat.name,
+            type: cat.types.size > 1 ? 'all' : Array.from(cat.types)[0] as ItemType | 'all',
+            icon: iconMap.get(cat.name)
+        }));
         
         return [
-            { id: 'all', name: 'All Items', type: 'all' },
-            ...dynamicCats.sort((a, b) => a.name.localeCompare(b.name))
+            { id: 'all', name: 'All Items', type: 'all', icon: 'LayoutGrid' },
+            ...mergedCats.sort((a, b) => a.name.localeCompare(b.name))
         ];
-    }, [items]);
+    }, [items, apiCategoriesData]);
     
     const filteredItems = useMemo(() => {
         return items.filter(item => {
             const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
-            const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+            
+            // Match against category name since we're using that as the ID now
+            const itemCatName = item.categoryName || item.category;
+            const matchesCategory = selectedCategory === 'all' || itemCatName === selectedCategory;
+            
             const matchesType = selectedType === 'all' || item.type === selectedType;
             return matchesSearch && matchesCategory && matchesType;
         });
@@ -344,6 +414,20 @@ export default function SpaPOS() {
         }
     };
 
+    const handleQuickCheckIn = (identifier: string, type: 'phone' | 'qr') => {
+        // In a real implementation, this would search for a booking
+        // For now, we'll simulate finding a booking and switching to the bookings tab
+        toast.info(`Searching for ${type === 'phone' ? 'phone' : 'QR code'}: ${identifier}`);
+        
+        // Simulate API call delay
+        setTimeout(() => {
+            // Mock success
+            toast.success('Customer found! Redirecting to bookings...');
+            setActiveTab('bookings');
+            // Ideally, we would filter the booking list here
+        }, 1000);
+    };
+
     // Format Currency
     const formatCurrency = (amount: number) => {
         return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(amount);
@@ -393,6 +477,18 @@ export default function SpaPOS() {
                             >
                                 <ShoppingBag className="w-4 h-4" />
                                 Orders
+                            </button>
+                            <button
+                                onClick={() => setActiveTab('checkin')}
+                                className={cn(
+                                    "px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2",
+                                    activeTab === 'checkin' 
+                                        ? "bg-white text-[#0ABAB5] shadow-sm" 
+                                        : "text-gray-500 hover:text-gray-700"
+                                )}
+                            >
+                                <User className="w-4 h-4" />
+                                Check-in
                             </button>
                         </div>
 
@@ -450,13 +546,14 @@ export default function SpaPOS() {
                                                 key={cat.id}
                                                 onClick={() => setSelectedCategory(cat.id)}
                                                 className={cn(
-                                                    "px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap border flex-shrink-0",
+                                                    "px-4 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap border flex items-center gap-2 flex-shrink-0",
                                                     selectedCategory === cat.id 
-                                                        ? "bg-[#0ABAB5] text-white border-[#0ABAB5] shadow-md" 
-                                                        : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                                                        ? "bg-[#0ABAB5] text-white border-[#0ABAB5] shadow-md shadow-[#0ABAB5]/20" 
+                                                        : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50 hover:border-[#0ABAB5]/30 hover:text-[#0ABAB5]"
                                                 )}
                                             >
-                                                {cat.name}
+                                                <DynamicIcon name={cat.icon} className="w-4 h-4" />
+                                                <span>{cat.name}</span>
                                             </button>
                                         ))}
                                     </div>
@@ -517,9 +614,12 @@ export default function SpaPOS() {
                     ) : activeTab === 'bookings' ? (
                         /* Bookings List View */
                         <POSBookingList onCheckIn={handleBookingCheckIn} />
-                    ) : (
+                    ) : activeTab === 'orders' ? (
                         /* Orders List View */
                         <POSOrderList onResume={handleResumeOrder} />
+                    ) : (
+                        /* Check-in View */
+                        <QuickCheckIn onCheckIn={handleQuickCheckIn} />
                     )}
                 </div>
             </div>

@@ -28,6 +28,7 @@ import FAQs from './collections/FAQs'
 import Orders from './src/modules/sales/collections/Orders'
 import Bookings from './src/modules/service-ops/collections/Bookings'
 import TreatmentRecords from './src/modules/service-ops/collections/TreatmentRecords'
+import SignedConsents from './src/modules/service-ops/collections/SignedConsents'
 import { Icon } from './components/payload/Icon'
 import { Logo } from './components/payload/Logo'
 import BeforeDashboard from './components/payload/BeforeDashboard'
@@ -79,6 +80,7 @@ export default buildConfig({
     Orders,
     Bookings,
     TreatmentRecords,
+    SignedConsents,
   ],
   plugins: [
     seoPlugin({

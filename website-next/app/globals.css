@@ -67,3 +67,94 @@ body {
   color: var(--foreground);
   font-family: var(--font-futura);
 }
+
+/* ============================================
+   Custom Scrollbar Styling (Ported from theme.css)
+   ============================================ */
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivy-body-bg, #f1f1f1);
+  border-radius: 4px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(10, 186, 181, 0.3); /* Ivy Primary with opacity */
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(10, 186, 181, 0.5);
+}
+
+/* Dark mode support */
+.dark ::-webkit-scrollbar-track {
+  background: #262929;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(16, 200, 194, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 200, 194, 0.5);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(10, 186, 181, 0.3) var(--color-ivy-body-bg, #f1f1f1);
+}
+
+.dark * {
+  scrollbar-color: rgba(16, 200, 194, 0.3) #262929;
+}
+
+/* Modal Scrollbar with Border Radius Margin */
+.modal-container::-webkit-scrollbar-track,
+.modal-dialog::-webkit-scrollbar-track,
+.quickview-modal .modal-container::-webkit-scrollbar-track {
+  margin: 20px 0;
+}
+
+/* ============================================
+   Mobile Optimization (Ported from mobile-optimization.css)
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Hide scrollbar for horizontal snap containers */
+  .scroll-snap-container {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+  
+  .scroll-snap-container::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+  
+  .scroll-snap-item {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* Utility to hide scrollbar but allow scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
