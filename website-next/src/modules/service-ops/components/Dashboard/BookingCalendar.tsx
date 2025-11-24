@@ -97,12 +97,6 @@ export default function BookingCalendar() {
     }
   };
 
-  const handleStatusUpdate = async (status: string) => {
-    if (!selectedBooking) return;
-    // Implementation handled by BookingStatusSelector, but kept for buttons
-    // ...
-  };
-
   const handleStaffUpdate = async (staffId: string) => {
     if (!selectedBooking) return;
     
