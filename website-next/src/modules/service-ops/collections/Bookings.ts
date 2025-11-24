@@ -1,6 +1,7 @@
 import { CollectionConfig } from 'payload';
 import { sendBookingEmails } from '../hooks/sendBookingEmails';
 import { sendBookingNotifications } from '../hooks/sendBookingNotifications';
+import { updateStatusHistory } from '../hooks/updateStatusHistory';
 
 const Bookings: CollectionConfig = {
   slug: 'bookings',
@@ -20,6 +21,7 @@ const Bookings: CollectionConfig = {
     delete: () => true,
   },
   hooks: {
+    beforeChange: [updateStatusHistory],
     afterChange: [sendBookingEmails, sendBookingNotifications],
   },
   fields: [
@@ -117,6 +119,85 @@ const Bookings: CollectionConfig = {
       name: 'serviceNotes',
       type: 'richText',
       label: 'Treatment Notes (Staff Only)',
+    },
+    {
+      name: 'serviceDetails',
+      type: 'array',
+      label: 'Service Details (Advanced)',
+      fields: [
+        {
+          name: 'service',
+          type: 'relationship',
+          relationTo: 'services',
+          required: true,
+        },
+        {
+          name: 'staff',
+          type: 'relationship',
+          relationTo: 'staff',
+        },
+        {
+          name: 'startTime',
+          type: 'date',
+          admin: {
+            date: {
+              pickerAppearance: 'dayAndTime',
+            },
+          },
+        },
+        {
+          name: 'endTime',
+          type: 'date',
+          admin: {
+            date: {
+              pickerAppearance: 'dayAndTime',
+            },
+          },
+        },
+        {
+          name: 'status',
+          type: 'select',
+          options: [
+            { label: 'Pending', value: 'pending' },
+            { label: 'In Progress', value: 'in-progress' },
+            { label: 'Completed', value: 'completed' },
+          ],
+          defaultValue: 'pending',
+        },
+        {
+            name: 'notes',
+            type: 'text',
+        }
+      ],
+    },
+    {
+      name: 'statusHistory',
+      type: 'array',
+      label: 'Status History',
+      admin: {
+        readOnly: true,
+      },
+      fields: [
+        {
+          name: 'status',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'timestamp',
+          type: 'date',
+          required: true,
+        },
+        {
+          name: 'updatedBy',
+          type: 'relationship',
+          relationTo: 'users',
+        },
+        {
+            name: 'notes',
+            type: 'text',
+        }
+      ],
     },
     {
       name: 'reminder24hSent',

@@ -39,6 +39,12 @@ interface Booking {
     }[];
     location?: { id: string; name: string } | string;
     staff?: { id: string; name: string } | string;
+    statusHistory?: {
+        status: string;
+        timestamp: string;
+        updatedBy?: any;
+        notes?: string;
+    }[];
 }
 
 export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
@@ -159,7 +165,7 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
                 )}
             </div>
 
-            <BookingJourneyTracker status={booking.status} className="mb-4" />
+            <BookingJourneyTracker status={booking.status} statusHistory={booking.statusHistory} className="mb-4" />
             
             {/* Action Buttons - Simplified for Check-in View */}
             <div className="flex gap-2 mt-2">

@@ -963,6 +963,26 @@ export interface Booking {
     };
     [k: string]: unknown;
   } | null;
+  serviceDetails?:
+    | {
+        service: string | Service;
+        staff?: (string | null) | Staff;
+        startTime?: string | null;
+        endTime?: string | null;
+        status?: ('pending' | 'in-progress' | 'completed') | null;
+        notes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  statusHistory?:
+    | {
+        status: string;
+        timestamp: string;
+        updatedBy?: (string | null) | User;
+        notes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   reminder24hSent?: boolean | null;
   reminder1hSent?: boolean | null;
   rebookingReminderSent?: boolean | null;
@@ -2014,6 +2034,26 @@ export interface BookingsSelect<T extends boolean = true> {
   actualStartTime?: T;
   actualEndTime?: T;
   serviceNotes?: T;
+  serviceDetails?:
+    | T
+    | {
+        service?: T;
+        staff?: T;
+        startTime?: T;
+        endTime?: T;
+        status?: T;
+        notes?: T;
+        id?: T;
+      };
+  statusHistory?:
+    | T
+    | {
+        status?: T;
+        timestamp?: T;
+        updatedBy?: T;
+        notes?: T;
+        id?: T;
+      };
   reminder24hSent?: T;
   reminder1hSent?: T;
   rebookingReminderSent?: T;

@@ -48,6 +48,12 @@ interface Booking {
     }[];
     location?: Location | string;
     staff?: Staff | string;
+    statusHistory?: {
+        status: string;
+        timestamp: string;
+        updatedBy?: any;
+        notes?: string;
+    }[];
 }
 
 interface POSBookingListProps {
@@ -295,7 +301,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                 )}
             </div>
 
-            <BookingJourneyTracker status={booking.status} className="mb-4" />
+            <BookingJourneyTracker status={booking.status} statusHistory={booking.statusHistory} className="mb-4" />
 
             <div className="flex gap-2">
                 {booking.status === 'pending' && (
