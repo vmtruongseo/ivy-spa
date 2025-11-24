@@ -16,6 +16,8 @@ This repository contains the complete source code and documentation for the IVY 
 * **[System Architecture](Project_Plan/architecture/SYSTEM-ARCHITECTURE-v2.md)** - Technical design and structure.
 * **[Business Strategy](Project_Plan/architecture/BUSINESS-STRATEGY-DIRECTION.md)** - Growth strategy and vision.
 * **[Scalable Model Analysis](Project_Plan/architecture/SCALABLE-BUSINESS-MODEL-ANALYSIS.md)** - SaaS/Productized Service model.
+* **[WebApp Feature List](Project_Plan/features/Webapp-feature-list.csv)** - Detailed operational features.
+* **[Website Feature List](Project_Plan/features/Website-feature-list.csv)** - Public website components and pages.
 
 ---
 

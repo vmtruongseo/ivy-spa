@@ -2,7 +2,7 @@
 COMP-G-01,Global Component,Header chung,Global Header,"Logo, Menu chính, Nút đặt lịch, Chuyển đổi ngôn ngữ, Icon tìm kiếm. Dính khi cuộn.",1,Xuất hiện trên mọi trang
 COMP-G-02,Global Component,Bảng tìm kiếm chung,Global Search Panel,"Bảng tìm kiếm toàn trang được kích hoạt từ header, tìm kiếm thời gian thực.",4,Trigger: Ctrl+K hoặc icon
 COMP-G-03,Global Component,Thanh liên hệ nhanh,Quick Contact Dock,"Thanh liên hệ cố định bên phải (Hotline, Zalo, Messenger).",1,"Cố định trên màn hình desktop, thanh dưới cùng trên mobile"
-COMP-G-04,Global Component,Quy trình đặt lịch (Modal),Booking Wizard (Modal),Quy trình đặt lịch 5 bước trong một cửa sổ pop-up (modal).,4,Thành phần quan trọng cho chuyển đổi
+COMP-G-04,Global Component,Quy trình đặt lịch (Modal),Booking Wizard (Modal),Quy trình đặt lịch 5 bước trong một cửa sổ pop-up (modal).,4,✅ Integrated (Nov 2025)
 COMP-G-05,Global Component,Footer chung,Site Footer,"Chân trang với các liên kết, thông tin công ty, mạng xã hội, đối tác.",1,Xuất hiện trên mọi trang
 COMP-G-06,Global Component,Kêu gọi hành động trước Footer,Pre-footer CTA,Khu vực kêu gọi hành động (CTA) toàn cục trước khi vào footer.,1,,
 COMP-H-01,Homepage Module,Hero Banner,Hero Banner,"Slider tự động xoay với 3 slide chính, chứa các CTA và thông điệp thương hiệu.",2,,
@@ -47,7 +47,7 @@ PAGE-11,E-Commerce,Trang Chi tiết Sản phẩm,Product Detail Page,Template ch
 PAGE-12,E-Commerce,Trang Giỏ Hàng,Shopping Cart Page,"Trang giỏ hàng với quantity controls, update, delete items.",✅ DONE Nov 2025,cart.html,🆕 Nov 2025
 PAGE-13,E-Commerce,Trang Thanh Toán,Payment/Checkout Page,"Form checkout với customer info, payment method, order summary, auto-save.",✅ DONE Nov 2025,payment.html,🆕 Nov 2025
 PAGE-14,E-Commerce,Trang Xác Nhận Đơn Hàng,Order Confirmation Page,"Trang xác nhận đơn hàng với print invoice, QR code, Share API (WhatsApp/Email/Facebook).",✅ DONE Nov 2025,thankyou.html,🆕 Nov 2025
-PAGE-15,E-Commerce,Trang Theo Dõi Đơn Hàng,Order Tracking Page,Trang tra cứu trạng thái đơn hàng bằng mã QR hoặc order ID.,⏳ PLANNED,track-order.html,🆕 Nov 2025
+PAGE-15,E-Commerce,Trang Theo Dõi Đơn Hàng,Order Tracking Page,Trang tra cứu trạng thái đơn hàng bằng mã QR hoặc order ID.,✅ DONE Nov 2025,track-order.html,🆕 Nov 2025
 COMP-EC-01,E-Commerce Component,Cart Sidebar,Cart Sidebar Component,"Mini cart component tự động mở khi add to cart, hiển thị tóm tắt giỏ hàng.",✅ DONE Nov 2025,cart-sidebar.html,🆕 Nov 2025
 COMP-EC-02,E-Commerce Component,Product Card,Product Card Component,Component hiển thị product trong grid/carousel (image, name, price, add to cart button).,✅ DONE Nov 2025,product-card.html,🆕 Nov 2025
 COMP-EC-03,E-Commerce Component,Related Products,Related Products Component,Carousel hiển thị sản phẩm liên quan trong product detail page.,✅ DONE Nov 2025,related-products.html,🆕 Nov 2025
