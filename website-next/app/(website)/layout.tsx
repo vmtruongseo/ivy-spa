@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -9,7 +10,9 @@ import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { QuickContactDock } from '@/components/layout/QuickContactDock';
 import { ClientOverlays } from '@/components/layout/ClientOverlays';
+import PushNotificationManager from '@/components/PushNotificationManager';
 import { Providers } from "@/components/providers";
+import { InstallPrompt } from '@/components/pwa/InstallPrompt';
 
 const playfair = Playfair_Display({
   subsets: ["latin", "vietnamese"],
@@ -87,6 +90,7 @@ export default function WebsiteLayout({
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}
+        <ServiceWorkerRegister />
         <Providers>
           <Header />
           <MainLayout>
@@ -96,6 +100,8 @@ export default function WebsiteLayout({
           <Footer />
           <ClientOverlays />
           <QuickContactDock />
+          <PushNotificationManager />
+          <InstallPrompt />
         </Providers>
       </body>
     </html>

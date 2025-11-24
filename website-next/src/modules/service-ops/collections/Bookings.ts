@@ -1,6 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { sendBookingEmails } from '../hooks/sendBookingEmails';
-import { sendAftercareInstructions } from '../hooks/sendAftercareInstructions';
+import { sendBookingNotifications } from '../hooks/sendBookingNotifications';
 
 const Bookings: CollectionConfig = {
   slug: 'bookings',
@@ -11,7 +11,7 @@ const Bookings: CollectionConfig = {
   admin: {
     useAsTitle: 'id',
     group: 'Service Ops',
-    defaultColumns: ['startTime', 'customer', 'service', 'status'],
+    defaultColumns: ['startTime', 'customer', 'service', 'location', 'status'],
   },
   access: {
     read: () => true,
@@ -20,7 +20,7 @@ const Bookings: CollectionConfig = {
     delete: () => true,
   },
   hooks: {
-    afterChange: [sendBookingEmails, sendAftercareInstructions],
+    afterChange: [sendBookingEmails, sendBookingNotifications],
   },
   fields: [
     {
@@ -117,6 +117,33 @@ const Bookings: CollectionConfig = {
       name: 'serviceNotes',
       type: 'richText',
       label: 'Treatment Notes (Staff Only)',
+    },
+    {
+      name: 'reminder24hSent',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+      },
+    },
+    {
+      name: 'reminder1hSent',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+      },
+    },
+    {
+      name: 'rebookingReminderSent',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+      },
     },
   ],
 };

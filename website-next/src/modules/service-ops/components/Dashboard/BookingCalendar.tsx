@@ -20,6 +20,13 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import { BookingModal } from '@/components/features/booking/BookingModal';
 import BookingDetailsCard from '@/modules/service-ops/components/Shared/BookingDetailsCard';
@@ -47,6 +54,15 @@ interface Booking {
     id: string;
     name: string;
   };
+  location?: {
+    id: string;
+    name: string;
+  } | string;
+}
+
+interface Location {
+  id: string;
+  name: string;
 }
 
 type ShiftType = 'all' | 'morning' | 'afternoon' | 'evening';
@@ -55,8 +71,12 @@ export default function BookingCalendar() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
   const staffList = staffData?.docs || [];
+  const { data: locationsData } = useSWR('/api/locations', fetcher);
+  const locationsList: Location[] = locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [];
+  
   const [view, setView] = useState<'day' | 'week' | 'month'>('week');
   const [shift, setShift] = useState<ShiftType>('all');
+  const [locationFilter, setLocationFilter] = useState<string>('all');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
@@ -75,7 +95,7 @@ export default function BookingCalendar() {
 
   // Fetch bookings
   const { data: bookings, isLoading, mutate } = useSWR<Booking[]>(
-    `/api/bookings?start=${startDate.toISOString()}&end=${endDate.toISOString()}`,
+    `/api/bookings?start=${startDate.toISOString()}&end=${endDate.toISOString()}&location=${locationFilter}`,
     fetcher
   );
 
@@ -226,6 +246,20 @@ export default function BookingCalendar() {
             <Plus className="w-4 h-4" />
             New Booking
           </Button>
+
+          {/* Location Filter */}
+          <Select value={locationFilter} onValueChange={setLocationFilter}>
+            <SelectTrigger className="w-[150px] h-9 mr-2">
+              <MapPin className="w-4 h-4 mr-2 text-gray-400" />
+              <SelectValue placeholder="All Locations" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Locations</SelectItem>
+              {locationsList.map(loc => (
+                  <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
           {/* Shift Filter */}
           <div className="flex items-center bg-gray-100 rounded-lg p-1 mr-2">
@@ -429,6 +463,12 @@ export default function BookingCalendar() {
                                 <Clock className="w-3 h-3" />
                                 <span>{format(parseISO(booking.startTime), 'HH:mm')}</span>
                               </div>
+                              {booking.location && (
+                                <div className="flex items-center gap-1 mt-0.5 opacity-75">
+                                    <MapPin className="w-3 h-3" />
+                                    <span className="truncate">{typeof booking.location === 'string' ? 'Loc' : booking.location.name}</span>
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>

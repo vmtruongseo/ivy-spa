@@ -15,6 +15,7 @@
     "@eslint/compat": "^1.4.1",
     "@eslint/eslintrc": "^3.3.1",
     "@payloadcms/db-mongodb": "^3.64.0",
+    "@payloadcms/email-nodemailer": "^3.64.0",
     "@payloadcms/next": "^3.64.0",
     "@payloadcms/plugin-seo": "^3.64.0",
     "@payloadcms/richtext-lexical": "^3.64.0",
@@ -32,6 +33,7 @@
     "next": "16.0.3",
     "next-auth": "^5.0.0-beta.30",
     "next-themes": "^0.4.6",
+    "nodemailer": "^7.0.10",
     "payload": "^3.64.0",
     "qrcode.react": "^4.2.0",
     "react": "latest",
@@ -43,7 +45,8 @@
     "sonner": "^2.0.7",
     "swr": "^2.3.6",
     "tailwind-merge": "^3.4.0",
-    "undici": "5.28.4"
+    "undici": "5.28.4",
+    "web-push": "^3.6.7"
   },
   "overrides": {
     "next": "16.0.3"
@@ -55,6 +58,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
     "eslint": "^9",
     "eslint-config-next": "16.0.3",
     "tailwindcss": "^4",

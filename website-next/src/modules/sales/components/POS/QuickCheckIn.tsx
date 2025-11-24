@@ -5,12 +5,40 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Phone, QrCode, Delete, ArrowRight, Search, UserCheck, Keyboard } from 'lucide-react';
+import { Phone, QrCode, Delete, ArrowRight, Search, UserCheck, Keyboard, Calendar, Clock, User, MapPin, CheckCircle, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import BookingStatusSelector from './BookingStatusSelector';
+import BookingJourneyTracker from './BookingJourneyTracker';
 
 interface QuickCheckInProps {
     onCheckIn: (identifier: string, type: 'phone' | 'qr') => void;
+}
+
+interface Booking {
+    id: string;
+    bookingId: string;
+    customer: {
+        name: string;
+        phone: string;
+        email?: string;
+    };
+    startTime: string;
+    status: 'pending' | 'confirmed' | 'checked-in' | 'in-service' | 'completed' | 'cancelled' | 'no-show';
+    service: {
+        id: string;
+        name: string;
+        price: number;
+        duration: number;
+    } | {
+        id: string;
+        name: string;
+        price: number;
+        duration: number;
+    }[];
+    location?: { id: string; name: string } | string;
+    staff?: { id: string; name: string } | string;
 }
 
 export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
@@ -18,6 +46,10 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
     const [inputValue, setInputValue] = useState('');
     const [isScanning, setIsScanning] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
+    
+    const [searchResults, setSearchResults] = useState<Booking[]>([]);
+    const [hasSearched, setHasSearched] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
 
     // Auto-focus on desktop when switching to phone mode
     useEffect(() => {
@@ -38,15 +70,40 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
 
     const handleClear = () => {
         setInputValue('');
+        setHasSearched(false);
+        setSearchResults([]);
         inputRef.current?.focus();
     };
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         if (inputValue.length < 3) {
-            toast.error('Please enter a valid phone number or booking code');
+            toast.error('Please enter a valid phone number or booking code (min 3 chars)');
             return;
         }
-        onCheckIn(inputValue, 'phone');
+        
+        setIsLoading(true);
+        setHasSearched(false);
+        setSearchResults([]);
+
+        try {
+            const res = await fetch(`/api/bookings?search=${inputValue}`);
+            if (!res.ok) throw new Error('Search failed');
+            
+            const data = await res.json();
+            setSearchResults(data);
+            setHasSearched(true);
+            
+            if (data.length === 0) {
+                toast.info('No bookings found');
+            } else {
+                toast.success(`Found ${data.length} booking(s)`);
+            }
+        } catch (error) {
+            console.error(error);
+            toast.error('Failed to search bookings');
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -55,9 +112,85 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
         }
     };
 
+    const getServiceName = (service: Booking['service']) => {
+        if (Array.isArray(service)) {
+            return service.map(s => s.name).join(', ');
+        }
+        return service?.name || 'Unknown Service';
+    };
+
+    const renderBookingCard = (booking: Booking) => (
+        <div 
+            key={booking.id}
+            className={cn(
+                "bg-white rounded-xl border p-4 transition-all shadow-sm hover:shadow-md w-full text-left",
+                booking.status === 'checked-in' ? "border-green-200 bg-green-50/30" : "border-gray-200"
+            )}
+        >
+            <div className="flex justify-between items-start mb-3">
+                <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+                        <User className="w-5 h-5" />
+                    </div>
+                    <div>
+                        <h4 className="font-medium text-gray-900">{booking.customer.name}</h4>
+                        <p className="text-xs text-gray-500">{booking.customer.phone}</p>
+                    </div>
+                </div>
+                <BookingStatusSelector 
+                    bookingId={booking.id}
+                    currentStatus={booking.status}
+                    onStatusChange={() => handleSubmit()} // Refresh after change
+                />
+            </div>
+
+            <div className="space-y-2 mb-4">
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Clock className="w-4 h-4 text-[#0ABAB5]" />
+                    <span>{format(new Date(booking.startTime), 'MMM d, HH:mm')}</span>
+                    <span className="text-gray-300">|</span>
+                    <span className="truncate">{getServiceName(booking.service)}</span>
+                </div>
+                {booking.location && (
+                    <div className="flex items-center gap-2 text-xs text-gray-500">
+                        <MapPin className="w-3 h-3" />
+                        <span>{typeof booking.location === 'string' ? 'Location' : booking.location.name}</span>
+                    </div>
+                )}
+            </div>
+
+            <BookingJourneyTracker status={booking.status} className="mb-4" />
+            
+            {/* Action Buttons - Simplified for Check-in View */}
+            <div className="flex gap-2 mt-2">
+                 {booking.status === 'confirmed' && (
+                    <Button 
+                        className="w-full bg-[#0ABAB5] hover:bg-[#099995] text-white"
+                        onClick={async () => {
+                            try {
+                                const res = await fetch(`/api/bookings/${booking.id}`, {
+                                    method: 'PATCH',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ status: 'checked-in' }),
+                                });
+                                if (!res.ok) throw new Error('Failed');
+                                toast.success('Checked in successfully');
+                                handleSubmit(); // Refresh
+                            } catch (e) {
+                                toast.error('Check-in failed');
+                            }
+                        }}
+                    >
+                        Check In Now
+                    </Button>
+                )}
+            </div>
+        </div>
+    );
+
     return (
-        <div className="flex flex-col items-center justify-center h-full w-full p-4 bg-slate-50/50">
-            <Card className="w-full max-w-md shadow-lg border-slate-200">
+        <div className="flex flex-col items-center justify-start h-full w-full p-4 bg-slate-50/50 overflow-y-auto">
+            <Card className="w-full max-w-md shadow-lg border-slate-200 flex-shrink-0 mb-6">
                 <CardHeader className="text-center pb-2">
                     <CardTitle className="text-2xl font-playfair text-ivy-primary">Quick Check-in</CardTitle>
                     <CardDescription>Enter phone number, booking code, or scan QR</CardDescription>
@@ -81,8 +214,8 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
                                     value={inputValue}
                                     onChange={(e) => setInputValue(e.target.value)}
                                     onKeyDown={handleKeyDown}
-                                    className="text-center text-2xl font-bold h-16 tracking-widest bg-white border-2 focus-visible:ring-ivy-primary"
-                                    placeholder="Phone / Booking Code"
+                                    className="text-center text-2xl font-bold h-16 tracking-widest bg-white border-2 focus-visible:ring-ivy-primary pr-10"
+                                    placeholder="Phone / Code"
                                     autoComplete="off"
                                 />
                                 {inputValue && (
@@ -92,7 +225,7 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
                                         className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500"
                                         onClick={handleClear}
                                     >
-                                        <Delete className="w-5 h-5" />
+                                        <X className="w-5 h-5" />
                                     </Button>
                                 )}
                             </div>
@@ -171,6 +304,31 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
                     </Tabs>
                 </CardContent>
             </Card>
+
+            {/* Search Results */}
+            {isLoading && (
+                <div className="w-full max-w-md p-8 text-center">
+                    <div className="animate-spin w-8 h-8 border-4 border-ivy-primary border-t-transparent rounded-full mx-auto mb-4"></div>
+                    <p className="text-slate-500">Searching bookings...</p>
+                </div>
+            )}
+
+            {!isLoading && hasSearched && searchResults.length === 0 && (
+                <div className="w-full max-w-md p-8 text-center bg-white rounded-xl border border-dashed border-slate-300">
+                    <Search className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                    <h3 className="font-medium text-gray-900">No bookings found</h3>
+                    <p className="text-sm text-gray-500 mt-1">Try a different phone number or code</p>
+                </div>
+            )}
+
+            {!isLoading && hasSearched && searchResults.length > 0 && (
+                <div className="w-full max-w-md space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
+                    <div className="flex items-center justify-between px-1">
+                        <h3 className="font-medium text-gray-900">Search Results ({searchResults.length})</h3>
+                    </div>
+                    {searchResults.map(renderBookingCard)}
+                </div>
+            )}
         </div>
     );
 }

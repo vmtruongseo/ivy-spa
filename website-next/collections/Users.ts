@@ -21,6 +21,14 @@ const Users: CollectionConfig = {
       type: 'text',
     },
     {
+      name: 'dob',
+      type: 'date',
+      label: 'Date of Birth',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'roles',
       type: 'select',
       hasMany: true,
@@ -60,6 +68,14 @@ const Users: CollectionConfig = {
       type: 'text',
       admin: {
         readOnly: true,
+      },
+    },
+    {
+      name: 'lastBirthdayWishSent',
+      type: 'date',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
       },
     },
   ],

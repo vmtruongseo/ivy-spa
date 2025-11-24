@@ -33,8 +33,12 @@ import Coupons from './src/modules/marketing/collections/Coupons'
 import Bookings from './src/modules/service-ops/collections/Bookings'
 import TreatmentRecords from './src/modules/service-ops/collections/TreatmentRecords'
 import SignedConsents from './src/modules/service-ops/collections/SignedConsents'
+import { PushSubscriptions } from './src/modules/core/collections/PushSubscriptions'
+import { Notifications } from './src/modules/core/collections/Notifications'
 import NotificationSettings from './collections/NotificationSettings'
 import { sendBookingEmailTask } from './src/modules/service-ops/tasks/sendBookingEmailTask'
+import { sendOrderConfirmationTask } from './src/modules/sales/tasks/sendOrderConfirmationTask'
+import { sendLowStockEmailTask } from './src/modules/sales/tasks/sendLowStockEmailTask'
 import { Icon } from './components/payload/Icon'
 import { Logo } from './components/payload/Logo'
 import BeforeDashboard from './components/payload/BeforeDashboard'
@@ -89,6 +93,8 @@ export default buildConfig({
     Bookings,
     TreatmentRecords,
     SignedConsents,
+    PushSubscriptions,
+    Notifications,
   ],
   globals: [
     NotificationSettings,
@@ -103,6 +109,8 @@ export default buildConfig({
     },
     tasks: [
       sendBookingEmailTask,
+      sendOrderConfirmationTask,
+      sendLowStockEmailTask,
     ],
     deleteJobOnComplete: false, // Keep jobs history for debugging
     jobsCollectionOverrides: ({ defaultJobsCollection }) => {

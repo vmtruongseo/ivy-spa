@@ -3,6 +3,7 @@ import { RootLayout, handleServerFunctions } from '@payloadcms/next/layouts'
 import '@payloadcms/next/css'
 import './custom.scss'
 import React from 'react'
+import PushNotificationManager from '@/components/PushNotificationManager'
 
 import { importMap } from './admin/importMap'
 
@@ -12,12 +13,16 @@ type Args = {
 
 async function serverFunction(args: any) {
   'use server'
-  return handleServerFunctions(args)
+  return handleServerFunctions({
+    ...args,
+    config: configPromise,
+  })
 }
 
 const Layout = ({ children }: Args) => (
   <RootLayout config={configPromise} importMap={importMap} serverFunction={serverFunction}>
     {children}
+    <PushNotificationManager />
   </RootLayout>
 )
 

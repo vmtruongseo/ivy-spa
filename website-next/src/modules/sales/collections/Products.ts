@@ -63,6 +63,29 @@ const Products: CollectionConfig = {
       ],
     },
     {
+      name: 'manageStock',
+      type: 'checkbox',
+      label: 'Manage Stock?',
+      defaultValue: true,
+    },
+    {
+      name: 'stockQuantity',
+      type: 'number',
+      label: 'Stock Quantity',
+      admin: {
+        condition: (data) => data.manageStock,
+      },
+    },
+    {
+      name: 'lowStockThreshold',
+      type: 'number',
+      label: 'Low Stock Threshold',
+      defaultValue: 5,
+      admin: {
+        condition: (data) => data.manageStock,
+      },
+    },
+    {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
@@ -108,10 +131,6 @@ const Products: CollectionConfig = {
         {
           name: 'volume',
           type: 'text',
-        },
-        {
-          name: 'stockQuantity',
-          type: 'number',
         },
       ],
     },

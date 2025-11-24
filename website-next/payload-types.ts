@@ -86,10 +86,14 @@ export interface Config {
     'consent-forms': ConsentForm;
     faqs: Faq;
     orders: Order;
+    coupons: Coupon;
     bookings: Booking;
     'treatment-records': TreatmentRecord;
     'signed-consents': SignedConsent;
+    'push-subscriptions': PushSubscription;
+    notifications: Notification;
     'payload-kv': PayloadKv;
+    'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -115,10 +119,14 @@ export interface Config {
     'consent-forms': ConsentFormsSelect<false> | ConsentFormsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
+    coupons: CouponsSelect<false> | CouponsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     'treatment-records': TreatmentRecordsSelect<false> | TreatmentRecordsSelect<true>;
     'signed-consents': SignedConsentsSelect<false> | SignedConsentsSelect<true>;
+    'push-subscriptions': PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
+    notifications: NotificationsSelect<false> | NotificationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -126,14 +134,26 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'notification-settings': NotificationSetting;
+  };
+  globalsSelect: {
+    'notification-settings': NotificationSettingsSelect<false> | NotificationSettingsSelect<true>;
+  };
   locale: 'en' | 'vi';
   user: User & {
     collection: 'users';
   };
   jobs: {
-    tasks: unknown;
+    tasks: {
+      sendBookingEmail: TaskSendBookingEmail;
+      sendOrderConfirmation: TaskSendOrderConfirmation;
+      sendLowStockEmail: TaskSendLowStockEmail;
+      inline: {
+        input: unknown;
+        output: unknown;
+      };
+    };
     workflows: unknown;
   };
 }
@@ -163,9 +183,11 @@ export interface User {
   id: string;
   name?: string | null;
   phone?: string | null;
+  dob?: string | null;
   roles?: ('admin' | 'manager' | 'receptionist' | 'staff' | 'customer')[] | null;
   provider?: string | null;
   providerId?: string | null;
+  lastBirthdayWishSent?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -255,7 +277,14 @@ export interface Service {
     };
     [k: string]: unknown;
   } | null;
-  duration?: number | null;
+  /**
+   * Duration in minutes
+   */
+  duration: number;
+  /**
+   * Recommended frequency in weeks (for re-booking reminders)
+   */
+  frequency?: number | null;
   isFree?: boolean | null;
   isFirstTimeOnly?: boolean | null;
   highlights?:
@@ -270,6 +299,16 @@ export interface Service {
         icon?: string | null;
         title?: string | null;
         description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Products consumed when performing this service (e.g., masks, serums). Stock will be deducted automatically.
+   */
+  consumables?:
+    | {
+        product: string | Product;
+        quantity: number;
         id?: string | null;
       }[]
     | null;
@@ -314,6 +353,9 @@ export interface Product {
   price: number;
   originalPrice?: number | null;
   currency?: string | null;
+  manageStock?: boolean | null;
+  stockQuantity?: number | null;
+  lowStockThreshold?: number | null;
   image?: (string | null) | Media;
   imageUrl?: string | null;
   images?:
@@ -341,7 +383,6 @@ export interface Product {
   ingredients?: string | null;
   howToUse?: string | null;
   volume?: string | null;
-  stockQuantity?: number | null;
   inStock?: boolean | null;
   featured?: boolean | null;
   bestseller?: boolean | null;
@@ -833,6 +874,8 @@ export interface Order {
     id?: string | null;
   }[];
   total: number;
+  coupon?: (string | null) | Coupon;
+  discount?: number | null;
   booking?: (string | null) | Booking;
   tips?:
     | {
@@ -850,6 +893,37 @@ export interface Order {
     user?: (string | null) | User;
   };
   paymentMethod?: ('cash' | 'credit_card' | 'bank_transfer') | null;
+  location: string | Location;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coupons".
+ */
+export interface Coupon {
+  id: string;
+  /**
+   * The code users enter to apply the coupon (e.g., SAVE10)
+   */
+  code: string;
+  type: 'percentage' | 'fixed';
+  /**
+   * Percentage (0-100) or Fixed Amount
+   */
+  value: number;
+  /**
+   * Minimum order total required to use this coupon
+   */
+  minOrderValue?: number | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  /**
+   * Total number of times this coupon can be used
+   */
+  usageLimit?: number | null;
+  usedCount?: number | null;
+  isActive?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -889,6 +963,9 @@ export interface Booking {
     };
     [k: string]: unknown;
   } | null;
+  reminder24hSent?: boolean | null;
+  reminder1hSent?: boolean | null;
+  rebookingReminderSent?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1000,6 +1077,62 @@ export interface SignedConsent {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions".
+ */
+export interface PushSubscription {
+  id: string;
+  user: string | User;
+  endpoint: string;
+  keys:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  userAgent?: string | null;
+  platform?: ('mobile' | 'desktop') | null;
+  active?: boolean | null;
+  lastSentAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notifications".
+ */
+export interface Notification {
+  id: string;
+  title: string;
+  body: string;
+  type: 'system' | 'marketing' | 'transactional';
+  targetType: 'broadcast' | 'role' | 'user';
+  targetRoles?: ('admin' | 'manager' | 'receptionist' | 'staff' | 'customer')[] | null;
+  targetUsers?: (string | User)[] | null;
+  status?: ('sent' | 'failed' | 'scheduled') | null;
+  sentAt?: string | null;
+  clicks?: number | null;
+  deliveryStats?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  scheduling?: {
+    type?: ('immediate' | 'scheduled' | 'recurring') | null;
+    scheduledFor?: string | null;
+    recurrence?: ('daily' | 'weekly' | 'monthly') | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1014,6 +1147,98 @@ export interface PayloadKv {
     | number
     | boolean
     | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs".
+ */
+export interface PayloadJob {
+  id: string;
+  /**
+   * Input data provided to the job
+   */
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  taskStatus?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  completedAt?: string | null;
+  totalTried?: number | null;
+  /**
+   * If hasError is true this job will not be retried
+   */
+  hasError?: boolean | null;
+  /**
+   * If hasError is true, this is the error that caused it
+   */
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Task execution log
+   */
+  log?:
+    | {
+        executedAt: string;
+        completedAt: string;
+        taskSlug: 'inline' | 'sendBookingEmail' | 'sendOrderConfirmation' | 'sendLowStockEmail';
+        taskID: string;
+        input?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        output?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        state: 'failed' | 'succeeded';
+        error?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  taskSlug?: ('inline' | 'sendBookingEmail' | 'sendOrderConfirmation' | 'sendLowStockEmail') | null;
+  queue?: string | null;
+  waitUntil?: string | null;
+  processing?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1099,6 +1324,10 @@ export interface PayloadLockedDocument {
         value: string | Order;
       } | null)
     | ({
+        relationTo: 'coupons';
+        value: string | Coupon;
+      } | null)
+    | ({
         relationTo: 'bookings';
         value: string | Booking;
       } | null)
@@ -1109,6 +1338,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'signed-consents';
         value: string | SignedConsent;
+      } | null)
+    | ({
+        relationTo: 'push-subscriptions';
+        value: string | PushSubscription;
+      } | null)
+    | ({
+        relationTo: 'notifications';
+        value: string | Notification;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1159,9 +1396,11 @@ export interface PayloadMigration {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   phone?: T;
+  dob?: T;
   roles?: T;
   provider?: T;
   providerId?: T;
+  lastBirthdayWishSent?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1243,6 +1482,7 @@ export interface ServicesSelect<T extends boolean = true> {
   imageUrl?: T;
   description?: T;
   duration?: T;
+  frequency?: T;
   isFree?: T;
   isFirstTimeOnly?: T;
   highlights?:
@@ -1258,6 +1498,13 @@ export interface ServicesSelect<T extends boolean = true> {
         icon?: T;
         title?: T;
         description?: T;
+        id?: T;
+      };
+  consumables?:
+    | T
+    | {
+        product?: T;
+        quantity?: T;
         id?: T;
       };
   slug?: T;
@@ -1298,6 +1545,9 @@ export interface ProductsSelect<T extends boolean = true> {
   price?: T;
   originalPrice?: T;
   currency?: T;
+  manageStock?: T;
+  stockQuantity?: T;
+  lowStockThreshold?: T;
   image?: T;
   imageUrl?: T;
   images?:
@@ -1311,7 +1561,6 @@ export interface ProductsSelect<T extends boolean = true> {
   ingredients?: T;
   howToUse?: T;
   volume?: T;
-  stockQuantity?: T;
   inStock?: T;
   featured?: T;
   bestseller?: T;
@@ -1700,6 +1949,8 @@ export interface OrdersSelect<T extends boolean = true> {
         id?: T;
       };
   total?: T;
+  coupon?: T;
+  discount?: T;
   booking?: T;
   tips?:
     | T
@@ -1719,6 +1970,24 @@ export interface OrdersSelect<T extends boolean = true> {
         user?: T;
       };
   paymentMethod?: T;
+  location?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coupons_select".
+ */
+export interface CouponsSelect<T extends boolean = true> {
+  code?: T;
+  type?: T;
+  value?: T;
+  minOrderValue?: T;
+  startDate?: T;
+  endDate?: T;
+  usageLimit?: T;
+  usedCount?: T;
+  isActive?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1745,6 +2014,9 @@ export interface BookingsSelect<T extends boolean = true> {
   actualStartTime?: T;
   actualEndTime?: T;
   serviceNotes?: T;
+  reminder24hSent?: T;
+  reminder1hSent?: T;
+  rebookingReminderSent?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1804,11 +2076,82 @@ export interface SignedConsentsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions_select".
+ */
+export interface PushSubscriptionsSelect<T extends boolean = true> {
+  user?: T;
+  endpoint?: T;
+  keys?: T;
+  userAgent?: T;
+  platform?: T;
+  active?: T;
+  lastSentAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notifications_select".
+ */
+export interface NotificationsSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  type?: T;
+  targetType?: T;
+  targetRoles?: T;
+  targetUsers?: T;
+  status?: T;
+  sentAt?: T;
+  clicks?: T;
+  deliveryStats?: T;
+  scheduling?:
+    | T
+    | {
+        type?: T;
+        scheduledFor?: T;
+        recurrence?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
   key?: T;
   data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+  input?: T;
+  taskStatus?: T;
+  completedAt?: T;
+  totalTried?: T;
+  hasError?: T;
+  error?: T;
+  log?:
+    | T
+    | {
+        executedAt?: T;
+        completedAt?: T;
+        taskSlug?: T;
+        taskID?: T;
+        input?: T;
+        output?: T;
+        state?: T;
+        error?: T;
+        id?: T;
+      };
+  taskSlug?: T;
+  queue?: T;
+  waitUntil?: T;
+  processing?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1841,6 +2184,140 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-settings".
+ */
+export interface NotificationSetting {
+  id: string;
+  pushSettings?: {
+    /**
+     * If disabled, no push notifications will be sent system-wide.
+     */
+    globalEnabled?: boolean | null;
+    roleConfig?:
+      | {
+          role: 'admin' | 'manager' | 'receptionist' | 'staff' | 'customer';
+          allowedTypes?: ('system' | 'marketing' | 'transactional')[] | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  bookingConfirmation?: {
+    enabled?: boolean | null;
+    subject?: string | null;
+  };
+  preTreatment?: {
+    /**
+     * If enabled, instructions will be appended to the confirmation email.
+     */
+    enabled?: boolean | null;
+  };
+  afterCare?: {
+    enabled?: boolean | null;
+    subject?: string | null;
+    /**
+     * Delay sending after completion (requires job queue, currently immediate)
+     */
+    delay?: number | null;
+  };
+  orderConfirmation?: {
+    enabled?: boolean | null;
+    subject?: string | null;
+  };
+  adminAlerts?: {
+    lowStock?: boolean | null;
+    /**
+     * Email address to receive admin alerts (e.g., low stock).
+     */
+    alertEmail?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-settings_select".
+ */
+export interface NotificationSettingsSelect<T extends boolean = true> {
+  pushSettings?:
+    | T
+    | {
+        globalEnabled?: T;
+        roleConfig?:
+          | T
+          | {
+              role?: T;
+              allowedTypes?: T;
+              id?: T;
+            };
+      };
+  bookingConfirmation?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+      };
+  preTreatment?:
+    | T
+    | {
+        enabled?: T;
+      };
+  afterCare?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+        delay?: T;
+      };
+  orderConfirmation?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+      };
+  adminAlerts?:
+    | T
+    | {
+        lowStock?: T;
+        alertEmail?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSendBookingEmail".
+ */
+export interface TaskSendBookingEmail {
+  input: {
+    bookingId: string;
+    type: 'confirmation' | 'aftercare';
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSendOrderConfirmation".
+ */
+export interface TaskSendOrderConfirmation {
+  input: {
+    orderId: string;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSendLowStockEmail".
+ */
+export interface TaskSendLowStockEmail {
+  input: {
+    productId: string;
+    currentStock: number;
+  };
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

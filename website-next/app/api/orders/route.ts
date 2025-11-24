@@ -7,6 +7,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const status = searchParams.get('status');
     const bookingId = searchParams.get('booking');
+    const location = searchParams.get('location');
 
     const query: any = {
       collection: 'orders',
@@ -20,6 +21,9 @@ export async function GET(req: NextRequest) {
     }
     if (bookingId) {
       where.booking = { equals: bookingId };
+    }
+    if (location && location !== 'all') {
+      where.location = { equals: location };
     }
 
     if (Object.keys(where).length > 0) {
@@ -40,7 +44,7 @@ export async function POST(req: NextRequest) {
     const payload = await getPayloadClient();
     const body = await req.json();
 
-    const { items, customerInfo, total, booking } = body;
+    const { items, customerInfo, total, booking, location } = body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: 'Items are required' }, { status: 400 });
@@ -50,11 +54,38 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Customer info (name, phone) is required' }, { status: 400 });
     }
 
+    let locationId = location;
+
+    // If location is not provided but booking is, try to get location from booking
+    if (!locationId && booking) {
+        const bookingDoc = await payload.findByID({
+            collection: 'bookings',
+            id: booking,
+        });
+        if (bookingDoc && bookingDoc.location) {
+            locationId = typeof bookingDoc.location === 'object' ? bookingDoc.location.id : bookingDoc.location;
+        }
+    }
+
+    // If still no location, fetch the first one (fallback)
+    if (!locationId) {
+        const locations = await payload.find({
+            collection: 'locations',
+            limit: 1,
+        });
+        if (locations.docs.length > 0) {
+            locationId = locations.docs[0].id;
+        } else {
+             return NextResponse.json({ error: 'No location found. Please create a location first.' }, { status: 400 });
+        }
+    }
+
     // Create the order
     const order = await payload.create({
       collection: 'orders',
       data: {
         status: 'pending',
+        location: locationId,
         items: items.map((item: any) => ({
           type: item.type,
           service: item.type === 'service' ? item.id : undefined,

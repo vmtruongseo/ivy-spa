@@ -3,7 +3,7 @@
 import React from 'react';
 import useSWR from 'swr';
 import { format } from 'date-fns';
-import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter } from 'lucide-react';
+import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -18,6 +18,11 @@ interface Staff {
     id: string;
     name: string;
     role?: string;
+}
+
+interface Location {
+    id: string;
+    name: string;
 }
 
 interface Booking {
@@ -41,7 +46,7 @@ interface Booking {
         price: number;
         duration: number;
     }[];
-    location?: string;
+    location?: Location | string;
     staff?: Staff | string;
 }
 
@@ -61,9 +66,36 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
     const [viewMode, setViewMode] = React.useState<'list' | 'calendar'>('list');
     const [shiftFilter, setShiftFilter] = React.useState<'all' | 'morning' | 'afternoon' | 'evening'>('all');
     const [staffFilter, setStaffFilter] = React.useState<string>('all');
+    const [locationFilter, setLocationFilter] = React.useState<string>('all');
     
     const [checkInModalOpen, setCheckInModalOpen] = React.useState(false);
     const [selectedBooking, setSelectedBooking] = React.useState<Booking | null>(null);
+
+    const handleSendInstructions = async (booking: Booking, type: 'pre-treatment' | 'after-care') => {
+        try {
+            toast.loading(`Sending ${type} instructions...`);
+            const res = await fetch(`/api/bookings/${booking.id}/send-instructions`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type })
+            });
+            
+            const data = await res.json();
+            toast.dismiss();
+            
+            if (!res.ok) throw new Error(data.error || 'Failed to send');
+            
+            if (data.sent) {
+                toast.success(`Sent ${data.count} instruction(s) to customer`);
+            } else {
+                toast.info('No specific instructions found for this service');
+            }
+        } catch (error) {
+            toast.dismiss();
+            toast.error('Failed to send instructions');
+            console.error(error);
+        }
+    };
 
     const { data: bookingsData, error, isLoading, mutate } = useSWR<Booking[]>(
         `/api/bookings?start=${dateRange.start.toISOString()}&end=${dateRange.end.toISOString()}`,
@@ -72,6 +104,9 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
 
     const { data: staffData } = useSWR<any>('/api/staff?limit=100', fetcher);
     const staffList: Staff[] = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
+
+    const { data: locationsData } = useSWR<any>('/api/locations', fetcher);
+    const locationsList: Location[] = locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [];
 
     const bookings = bookingsData || [];
 
@@ -114,6 +149,14 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
             });
         }
 
+        // Filter by Location
+        if (locationFilter !== 'all') {
+            result = result.filter(b => {
+                const lId = typeof b.location === 'string' ? b.location : b.location?.id;
+                return lId === locationFilter;
+            });
+        }
+
         // Filter by Shift
         if (shiftFilter !== 'all') {
             result = result.filter(b => {
@@ -126,7 +169,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
         }
         
         return result;
-    }, [bookings, staffFilter, shiftFilter]);
+    }, [bookings, statusFilter, staffFilter, locationFilter, shiftFilter]);
 
     const handleDateFilterChange = (start: Date, end: Date) => {
         setDateRange({ start, end });
@@ -238,6 +281,12 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                     <span className="text-gray-300">|</span>
                     <span className="truncate max-w-[180px]">{getServiceName(booking.service)}</span>
                 </div>
+                {booking.location && (
+                    <div className="flex items-center gap-2 text-xs text-gray-500">
+                        <MapPin className="w-3 h-3" />
+                        <span>{typeof booking.location === 'string' ? 'Location' : booking.location.name}</span>
+                    </div>
+                )}
                 {booking.staff && (
                     <div className="flex items-center gap-2 text-xs text-gray-500">
                         <User className="w-3 h-3" />
@@ -262,15 +311,42 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                     </Button>
                 )}
                 {booking.status === 'confirmed' && (
+                    <>
+                        <Button 
+                            size="sm" 
+                            variant="outline"
+                            className="flex-1 border-blue-200 text-blue-600 hover:bg-blue-50"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleSendInstructions(booking, 'pre-treatment');
+                            }}
+                            title="Send Pre-Treatment Instructions"
+                        >
+                            Pre-T
+                        </Button>
+                        <Button 
+                            size="sm" 
+                            className="flex-1 bg-[#0ABAB5] hover:bg-[#099995] text-white"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleCheckInClick(booking);
+                            }}
+                        >
+                            Check-in
+                        </Button>
+                    </>
+                )}
+                {booking.status === 'completed' && (
                     <Button 
                         size="sm" 
-                        className="flex-1 bg-[#0ABAB5] hover:bg-[#099995] text-white"
+                        variant="outline"
+                        className="flex-1 border-purple-200 text-purple-600 hover:bg-purple-50"
                         onClick={(e) => {
                             e.stopPropagation();
-                            handleCheckInClick(booking);
+                            handleSendInstructions(booking, 'after-care');
                         }}
                     >
-                        Check-in
+                        Send Aftercare
                     </Button>
                 )}
                 {booking.status === 'checked-in' && (
@@ -331,6 +407,19 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
 
                 {/* Filters Row */}
                 <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                    <Select value={locationFilter} onValueChange={setLocationFilter}>
+                        <SelectTrigger className="w-[150px] h-8 text-xs bg-gray-50 border-gray-200">
+                            <MapPin className="w-3 h-3 mr-2 text-gray-500" />
+                            <SelectValue placeholder="All Locations" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All Locations</SelectItem>
+                            {locationsList.map(loc => (
+                                <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+
                     <Select value={shiftFilter} onValueChange={(val: any) => setShiftFilter(val)}>
                         <SelectTrigger className="w-[120px] h-8 text-xs bg-gray-50 border-gray-200">
                             <Clock className="w-3 h-3 mr-2 text-gray-500" />
@@ -386,7 +475,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
             <div className="flex-1 overflow-y-auto p-4 bg-gray-50/50">
                 {isLoading ? (
                     <div className="p-8 text-center text-gray-500">Loading bookings...</div>
-                ) : bookings.length === 0 ? (
+                ) : filteredBookings.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-64 text-gray-500">
                         <Calendar className="w-12 h-12 mb-4 opacity-20" />
                         <p>No bookings found for this period.</p>

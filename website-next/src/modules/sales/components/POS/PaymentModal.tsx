@@ -22,6 +22,34 @@ const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, customerName, defaultStaffId, involvedStaffIds = [] }: PaymentModalProps) {
     const [tipAmount, setTipAmount] = useState<number>(0);
+    const [couponCode, setCouponCode] = useState('');
+    const [discountAmount, setDiscountAmount] = useState(0);
+    const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
+    const [couponMessage, setCouponMessage] = useState('');
+
+    const handleApplyCoupon = async () => {
+        if (!couponCode) return;
+        setCouponMessage('Validating...');
+        try {
+            const res = await fetch('/api/marketing/validate-coupon', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code: couponCode, cartTotal: totalAmount }),
+            });
+            const data = await res.json();
+            if (data.isValid) {
+                setDiscountAmount(data.discountAmount);
+                setAppliedCoupon(data.couponCode);
+                setCouponMessage(`Coupon applied: -$${data.discountAmount}`);
+            } else {
+                setDiscountAmount(0);
+                setAppliedCoupon(null);
+                setCouponMessage(data.message || 'Invalid coupon');
+            }
+        } catch (err) {
+            setCouponMessage('Error validating coupon');
+        }
+    };
     const [paymentMethod, setPaymentMethod] = useState<string>('cash');
     const [selectedStaff, setSelectedStaff] = useState<string>('');
     
@@ -68,7 +96,9 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
             paymentMethod,
             tips,
             totalTip: tipAmount,
-            finalTotal: totalAmount + tipAmount
+            finalTotal: totalAmount - discountAmount + tipAmount,
+            couponCode: appliedCoupon,
+            discount: discountAmount
         });
     };
 
@@ -81,9 +111,39 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
                 
                 <div className="space-y-6 py-4">
                     {/* Total Display */}
-                    <div className="flex justify-between items-center text-lg font-medium p-4 bg-gray-50 rounded-xl">
-                        <span className="text-gray-600">Subtotal</span>
-                        <span className="font-montserrat">${totalAmount.toFixed(2)}</span>
+                    <div className="space-y-2 p-4 bg-gray-50 rounded-xl">
+                        <div className="flex justify-between items-center text-sm">
+                            <span className="text-gray-600">Subtotal</span>
+                            <span className="font-montserrat">${totalAmount.toFixed(2)}</span>
+                        </div>
+                        {discountAmount > 0 && (
+                            <div className="flex justify-between items-center text-sm text-green-600">
+                                <span>Discount ({appliedCoupon})</span>
+                                <span className="font-montserrat">-${discountAmount.toFixed(2)}</span>
+                            </div>
+                        )}
+                        <div className="flex justify-between items-center text-lg font-medium pt-2 border-t border-gray-200">
+                            <span className="text-gray-900">Total</span>
+                            <span className="font-montserrat">${(totalAmount - discountAmount).toFixed(2)}</span>
+                        </div>
+                    </div>
+
+                    {/* Coupon Section */}
+                    <div className="space-y-2">
+                        <div className="flex gap-2 items-end">
+                            <div className="grid w-full items-center gap-1.5">
+                                <Label htmlFor="coupon">Coupon Code</Label>
+                                <Input 
+                                    type="text" 
+                                    id="coupon" 
+                                    placeholder="Enter code" 
+                                    value={couponCode}
+                                    onChange={(e) => setCouponCode(e.target.value)}
+                                />
+                            </div>
+                            <Button type="button" onClick={handleApplyCoupon} variant="secondary">Apply</Button>
+                        </div>
+                        {couponMessage && <p className="text-sm text-gray-500">{couponMessage}</p>}
                     </div>
 
                     {/* Tip Section */}

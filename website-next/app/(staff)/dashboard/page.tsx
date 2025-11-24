@@ -19,9 +19,9 @@ export const metadata = {
 export default async function DashboardOverviewPage({
   searchParams,
 }: {
-  searchParams: Promise<{ period?: string }>;
+  searchParams: Promise<{ period?: string; startDate?: string; endDate?: string }>;
 }) {
-  const { period = 'today' } = await searchParams;
+  const { period = 'today', startDate, endDate } = await searchParams;
   const payload = await getPayloadClient();
   const now = new Date();
   
@@ -30,6 +30,17 @@ export default async function DashboardOverviewPage({
   let label = '';
 
   switch (period) {
+    case 'custom':
+      if (startDate && endDate) {
+        start = startOfDay(new Date(startDate));
+        end = endOfDay(new Date(endDate));
+        label = `${format(start, 'dd/MM/yyyy')} - ${format(end, 'dd/MM/yyyy')}`;
+      } else {
+        start = startOfDay(now);
+        end = endOfDay(now);
+        label = 'Today';
+      }
+      break;
     case 'yesterday':
       start = startOfDay(subDays(now, 1));
       end = endOfDay(subDays(now, 1));
@@ -95,6 +106,41 @@ export default async function DashboardOverviewPage({
   const completed = bookings.docs.filter((b: any) => b.status === 'completed').length;
   
   const revenue = orders.docs.reduce((sum: number, order: any) => sum + (order.total || 0), 0);
+
+  // 5. Calculate Top Services
+  const serviceCounts: Record<string, number> = {};
+  orders.docs.forEach((order: any) => {
+    if (order.items) {
+      order.items.forEach((item: any) => {
+        if (item.type === 'service') {
+          const serviceName = item.name || 'Unknown';
+          serviceCounts[serviceName] = (serviceCounts[serviceName] || 0) + (item.quantity || 1);
+        }
+      });
+    }
+  });
+  const topServices = Object.entries(serviceCounts)
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 5);
+
+  // 6. Calculate Staff Performance (Revenue)
+  const staffStats: Record<string, { name: string; revenue: number }> = {};
+  orders.docs.forEach((order: any) => {
+      if (order.items) {
+          order.items.forEach((item: any) => {
+              if (item.staff) {
+                  const staffId = typeof item.staff === 'string' ? item.staff : item.staff.id;
+                  const staffName = typeof item.staff === 'string' ? 'Unknown' : item.staff.name;
+                  if (!staffStats[staffId]) staffStats[staffId] = { name: staffName, revenue: 0 };
+                  staffStats[staffId].revenue += (item.price || 0) * (item.quantity || 1);
+              }
+          });
+      }
+  });
+  const topStaff = Object.values(staffStats)
+    .sort((a, b) => b.revenue - a.revenue)
+    .slice(0, 5);
 
   // 4. Get Next Up Bookings (Pending/Confirmed that haven't started yet or are recent)
   // Only relevant if looking at Today or Future. If looking at past, show "Recent" from that period.
@@ -201,6 +247,12 @@ export default async function DashboardOverviewPage({
                             : service?.name;
                         })()}
                       </p>
+                      {booking.location && (
+                        <p className="text-xs text-gray-400 mt-0.5 flex items-center gap-1">
+                           <span className="w-3 h-3 inline-block">📍</span>
+                           {typeof booking.location === 'string' ? 'Location' : booking.location.name}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -231,6 +283,40 @@ export default async function DashboardOverviewPage({
                 </Button>
               </Link>
             </div>
+          </div>
+
+          {/* Top Services */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+             <h2 className="text-lg font-bold text-gray-900 mb-4">Top Services</h2>
+             <div className="space-y-3">
+                {topServices.length === 0 ? (
+                    <p className="text-sm text-gray-500">No data available</p>
+                ) : (
+                    topServices.map((service, idx) => (
+                        <div key={idx} className="flex justify-between items-center text-sm">
+                            <span className="text-gray-700 truncate max-w-[180px]">{service.name}</span>
+                            <span className="font-medium bg-gray-100 px-2 py-0.5 rounded-full text-gray-600">{service.count}</span>
+                        </div>
+                    ))
+                )}
+             </div>
+          </div>
+
+          {/* Top Staff */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+             <h2 className="text-lg font-bold text-gray-900 mb-4">Top Staff (Revenue)</h2>
+             <div className="space-y-3">
+                {topStaff.length === 0 ? (
+                    <p className="text-sm text-gray-500">No data available</p>
+                ) : (
+                    topStaff.map((staff, idx) => (
+                        <div key={idx} className="flex justify-between items-center text-sm">
+                            <span className="text-gray-700">{staff.name}</span>
+                            <span className="font-medium text-emerald-600">{formatCurrency(staff.revenue)}</span>
+                        </div>
+                    ))
+                )}
+             </div>
           </div>
 
           {/* System Status / Alerts */}

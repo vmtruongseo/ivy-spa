@@ -53,16 +53,38 @@ export async function GET(req: NextRequest) {
     const start = searchParams.get('start');
     const end = searchParams.get('end');
     const status = searchParams.get('status');
+    const location = searchParams.get('location');
+    const search = searchParams.get('search');
 
     const payload = await getPayloadClient();
 
     const query: any = {};
 
-    if (start && end) {
-      query.startTime = {
-        greater_than_equal: start,
-        less_than_equal: end,
-      };
+    if (search) {
+      query.or = [
+        { 'customer.phone': { contains: search } },
+        { 'customer.name': { contains: search } },
+        // { id: { equals: search } } // ID search might need validation or specific handling
+      ];
+      // If search looks like an ID (e.g. 24 chars hex), try to match ID
+      if (/^[0-9a-fA-F]{24}$/.test(search)) {
+         query.or.push({ id: { equals: search } });
+      }
+    } else {
+        // Only apply date filter if not searching (or apply both?)
+        // Usually check-in search is global (any date), but maybe we want recent?
+        // Let's keep date filter optional if search is present, but mandatory if not?
+        // The original code required start/end for date filtering.
+        if (start && end) {
+            query.startTime = {
+                greater_than_equal: start,
+                less_than_equal: end,
+            };
+        }
+    }
+
+    if (location && location !== 'all') {
+      query.location = { equals: location };
     }
 
     if (status) {

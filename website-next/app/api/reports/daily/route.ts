@@ -49,6 +49,7 @@ export async function GET(req: NextRequest) {
         let totalRevenue = 0;
         const revenueByMethod: Record<string, number> = {};
         let itemsSold = 0;
+        const serviceCounts: Record<string, number> = {};
 
         orders.forEach((order: any) => {
             totalRevenue += order.total || 0;
@@ -58,8 +59,22 @@ export async function GET(req: NextRequest) {
 
             if (order.items) {
                 itemsSold += order.items.reduce((acc: number, item: any) => acc + (item.quantity || 0), 0);
+                
+                // Count Top Services
+                order.items.forEach((item: any) => {
+                    if (item.type === 'service') {
+                        const serviceName = item.name || 'Unknown Service';
+                        serviceCounts[serviceName] = (serviceCounts[serviceName] || 0) + (item.quantity || 1);
+                    }
+                });
             }
         });
+
+        // Sort Top Services
+        const topServices = Object.entries(serviceCounts)
+            .map(([name, count]) => ({ name, count }))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 5);
 
         // Staff Stats
         const staffStats: Record<string, { name: string; bookings: number; revenue: number; services: string[] }> = {};
@@ -112,6 +127,7 @@ export async function GET(req: NextRequest) {
                 totalBookings: bookings.length,
                 itemsSold,
             },
+            topServices,
             revenueByMethod,
             staffPerformance: Object.values(staffStats),
         });

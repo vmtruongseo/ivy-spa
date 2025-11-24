@@ -48,7 +48,19 @@ const Services: CollectionConfig = {
     },
     {
       name: 'duration',
-      type: 'number', // Changed to number to match JSON
+      type: 'number',
+      required: true,
+      admin: {
+        description: 'Duration in minutes',
+      },
+    },
+    {
+      name: 'frequency',
+      type: 'number',
+      admin: {
+        description: 'Recommended frequency in weeks (for re-booking reminders)',
+        position: 'sidebar',
+      },
     },
     {
       name: 'isFree',
@@ -90,6 +102,29 @@ const Services: CollectionConfig = {
           name: 'description',
           type: 'textarea',
           localized: true,
+        },
+      ],
+    },
+    {
+      name: 'consumables',
+      type: 'array',
+      label: 'Consumables Used',
+      admin: {
+        description: 'Products consumed when performing this service (e.g., masks, serums). Stock will be deducted automatically.',
+      },
+      fields: [
+        {
+          name: 'product',
+          type: 'relationship',
+          relationTo: 'products',
+          required: true,
+        },
+        {
+          name: 'quantity',
+          type: 'number',
+          required: true,
+          min: 0,
+          defaultValue: 1,
         },
       ],
     },

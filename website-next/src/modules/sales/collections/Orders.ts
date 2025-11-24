@@ -1,7 +1,13 @@
 import { CollectionConfig } from 'payload';
+import { deductStockOnOrder } from '../hooks/deductStockOnOrder';
+import { awardPointsOnOrder } from '../../marketing/hooks/awardPointsOnOrder';
+import { sendOrderConfirmation } from '../hooks/sendOrderConfirmation';
 
 const Orders: CollectionConfig = {
   slug: 'orders',
+  hooks: {
+    afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation],
+  },
   labels: {
     singular: 'Order',
     plural: 'Orders',
@@ -9,7 +15,7 @@ const Orders: CollectionConfig = {
   admin: {
     useAsTitle: 'id',
     group: 'Sales',
-    defaultColumns: ['createdAt', 'status', 'total', 'customerInfo'],
+    defaultColumns: ['createdAt', 'status', 'total', 'location', 'customerInfo'],
   },
   access: {
     read: () => true,
@@ -86,6 +92,17 @@ const Orders: CollectionConfig = {
       required: true,
     },
     {
+      name: 'coupon',
+      type: 'relationship',
+      relationTo: 'coupons',
+      required: false,
+    },
+    {
+      name: 'discount',
+      type: 'number',
+      defaultValue: 0,
+    },
+    {
       name: 'booking',
       type: 'relationship',
       relationTo: 'bookings',
@@ -144,6 +161,15 @@ const Orders: CollectionConfig = {
         { label: 'Credit Card', value: 'credit_card' },
         { label: 'Bank Transfer', value: 'bank_transfer' },
       ],
+    },
+    {
+      name: 'location',
+      type: 'relationship',
+      relationTo: 'locations',
+      required: true,
+      admin: {
+        position: 'sidebar',
+      },
     },
   ],
 };

@@ -51,6 +51,15 @@ interface Booking {
     id: string;
     name: string;
   };
+  location?: {
+    id: string;
+    name: string;
+  } | string;
+}
+
+interface Location {
+  id: string;
+  name: string;
 }
 
 export default function BookingList() {
@@ -60,15 +69,20 @@ export default function BookingList() {
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [locationFilter, setLocationFilter] = useState<string>('all');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
 
   // Fetch staff
   const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
   const staffList = staffData?.docs || [];
 
+  // Fetch locations
+  const { data: locationsData } = useSWR('/api/locations', fetcher);
+  const locationsList: Location[] = locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [];
+
   // Fetch bookings
   const { data: bookings, isLoading, mutate } = useSWR<Booking[]>(
-    `/api/bookings?start=${startOfDay(dateRange.start).toISOString()}&end=${endOfDay(dateRange.end).toISOString()}`,
+    `/api/bookings?start=${startOfDay(dateRange.start).toISOString()}&end=${endOfDay(dateRange.end).toISOString()}&location=${locationFilter}`,
     fetcher
   );
 
@@ -116,13 +130,13 @@ export default function BookingList() {
     }
   };
 
-  const handleSendInstructions = async (booking: any) => {
+  const handleSendInstructions = async (booking: any, type: 'pre-treatment' | 'after-care' = 'pre-treatment') => {
     try {
-      toast.loading('Sending instructions...');
+      toast.loading(`Sending ${type} instructions...`);
       const res = await fetch(`/api/bookings/${booking.id}/send-instructions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'pre-treatment' })
+        body: JSON.stringify({ type })
       });
       
       const data = await res.json();
@@ -201,6 +215,18 @@ export default function BookingList() {
               className="pl-9"
             />
           </div>
+          <Select value={locationFilter} onValueChange={setLocationFilter}>
+            <SelectTrigger className="w-[180px]">
+              <MapPin className="w-4 h-4 mr-2 text-gray-400" />
+              <SelectValue placeholder="All Locations" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Locations</SelectItem>
+              {locationsList.map(loc => (
+                  <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Filter by status" />
@@ -226,6 +252,7 @@ export default function BookingList() {
               <th className="p-4">Date & Time</th>
               <th className="p-4">Customer</th>
               <th className="p-4">Service</th>
+              <th className="p-4">Location</th>
               <th className="p-4">Status</th>
               <th className="p-4 text-right">Actions</th>
             </tr>
@@ -254,6 +281,16 @@ export default function BookingList() {
                     <div className="text-xs text-gray-500">{booking.service?.duration} min</div>
                   </td>
                   <td className="p-4">
+                    {booking.location ? (
+                        <div className="flex items-center gap-1 text-gray-600 text-sm">
+                            <MapPin className="w-3 h-3" />
+                            <span>{typeof booking.location === 'string' ? 'Location' : booking.location.name}</span>
+                        </div>
+                    ) : (
+                        <span className="text-gray-400 text-xs">-</span>
+                    )}
+                  </td>
+                  <td className="p-4">
                     <div onClick={(e) => e.stopPropagation()}>
                         <BookingStatusSelector 
                             bookingId={booking.id}
@@ -270,12 +307,26 @@ export default function BookingList() {
                             size="sm" 
                             onClick={(e) => { 
                               e.stopPropagation(); 
-                              handleSendInstructions(booking); 
+                              handleSendInstructions(booking, 'pre-treatment'); 
                             }}
                             title="Send Pre-Treatment Instructions"
                             className="text-blue-600 border-blue-200 hover:bg-blue-50"
                           >
                             <Send className="w-4 h-4 mr-1" /> Pre-T
+                          </Button>
+                        )}
+                        {booking.status === 'completed' && (
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            onClick={(e) => { 
+                              e.stopPropagation(); 
+                              handleSendInstructions(booking, 'after-care'); 
+                            }}
+                            title="Send Aftercare Instructions"
+                            className="text-purple-600 border-purple-200 hover:bg-purple-50"
+                          >
+                            <Send className="w-4 h-4 mr-1" /> Post-T
                           </Button>
                         )}
                         <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}>
@@ -308,6 +359,7 @@ export default function BookingList() {
             staffList={staffList}
             onStatusChange={handleStatusUpdate}
             onStaffChange={handleStaffUpdate}
+            onSendInstructions={(type) => selectedBooking && handleSendInstructions(selectedBooking, type)}
             onClose={() => setSelectedBooking(null)}
             onGoToPOS={() => window.open('/pos', '_blank')}
           />

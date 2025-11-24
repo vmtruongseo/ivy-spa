@@ -3,9 +3,10 @@
 import React from 'react';
 import useSWR from 'swr';
 import { format } from 'date-fns';
-import { ShoppingBag, Clock, User, ArrowRight, DollarSign, Send, CheckCircle } from 'lucide-react';
+import { ShoppingBag, Clock, User, ArrowRight, DollarSign, Send, CheckCircle, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import DateRangeFilter from './DateRangeFilter';
@@ -16,6 +17,11 @@ interface OrderItem {
     product?: { name: string } | string;
     quantity: number;
     price: number;
+}
+
+interface Location {
+    id: string;
+    name: string;
 }
 
 interface Order {
@@ -31,6 +37,7 @@ interface Order {
     booking?: {
         status: string;
     };
+    location?: Location | string;
 }
 
 interface POSOrderListProps {
@@ -45,9 +52,13 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
         start: new Date(),
         end: new Date()
     });
+    const [locationFilter, setLocationFilter] = React.useState<string>('all');
+
+    const { data: locationsData } = useSWR<any>('/api/locations', fetcher);
+    const locationsList: Location[] = locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [];
 
     const { data: orders, error, isLoading, mutate } = useSWR<Order[]>(
-        `/api/orders?status=${statusFilter}&start=${dateRange.start.toISOString()}&end=${dateRange.end.toISOString()}`,
+        `/api/orders?status=${statusFilter}&start=${dateRange.start.toISOString()}&end=${dateRange.end.toISOString()}&location=${locationFilter}`,
         fetcher
     );
 
@@ -130,7 +141,21 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
                         <ShoppingBag className="w-5 h-5 text-[#0ABAB5]" />
                         Orders
                     </h2>
-                    <DateRangeFilter onFilterChange={handleDateFilterChange} />
+                    <div className="flex items-center gap-2">
+                        <Select value={locationFilter} onValueChange={setLocationFilter}>
+                            <SelectTrigger className="w-[150px] h-8 text-xs bg-gray-50 border-gray-200">
+                                <MapPin className="w-3 h-3 mr-2 text-gray-500" />
+                                <SelectValue placeholder="All Locations" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">All Locations</SelectItem>
+                                {locationsList.map(loc => (
+                                    <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        <DateRangeFilter onFilterChange={handleDateFilterChange} />
+                    </div>
                 </div>
                 <div className="flex p-1 bg-gray-100 rounded-lg">
                     <button
@@ -190,6 +215,13 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
                                 <div className="flex items-center gap-2 text-sm text-gray-600">
                                     <Clock className="w-4 h-4 text-[#0ABAB5]" />
                                     <span>{format(new Date(order.createdAt), 'MMM d, HH:mm')}</span>
+                                    {order.location && (
+                                        <>
+                                            <span className="text-gray-300">|</span>
+                                            <MapPin className="w-3 h-3 text-gray-400" />
+                                            <span className="text-xs">{typeof order.location === 'string' ? 'Location' : order.location.name}</span>
+                                        </>
+                                    )}
                                 </div>
                                 <OrderItemsList items={order.items} />
                             </div>

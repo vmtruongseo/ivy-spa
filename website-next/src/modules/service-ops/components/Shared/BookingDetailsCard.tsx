@@ -13,6 +13,7 @@ interface BookingDetailsCardProps {
   staffList: any[];
   onStatusChange: (status: string) => void;
   onStaffChange: (staffId: string) => void;
+  onSendInstructions?: (type: 'pre-treatment' | 'after-care') => void;
   onClose: () => void;
   onGoToPOS: () => void;
 }
@@ -22,6 +23,7 @@ export default function BookingDetailsCard({
   staffList,
   onStatusChange,
   onStaffChange,
+  onSendInstructions,
   onClose,
   onGoToPOS
 }: BookingDetailsCardProps) {
@@ -117,51 +119,77 @@ export default function BookingDetailsCard({
       </div>
 
       {/* Actions Footer */}
-      <div className="flex flex-col sm:flex-row gap-2 pt-4 border-t">
-        <div className="flex gap-2 w-full sm:w-auto flex-1">
-          {booking.status === 'pending' && (
-            <>
-              <Button 
-                variant="outline" 
-                onClick={() => onStatusChange('cancelled')}
-                className="flex-1 text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 hover:text-red-700"
-              >
-                Cancel
-              </Button>
-              <Button 
-                className="bg-ivy-primary hover:bg-ivy-primary/90 text-white flex-1"
-                onClick={() => onStatusChange('confirmed')}
-              >
-                Confirm
-              </Button>
-            </>
-          )}
-          {booking.status === 'confirmed' && (
-            <>
-              <Button 
-                variant="outline" 
-                onClick={() => onStatusChange('cancelled')}
-                className="flex-1 text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 hover:text-red-700"
-              >
-                Cancel
-              </Button>
-              <Button 
-                variant="outline" 
-                onClick={() => onStatusChange('no-show')}
-                className="flex-1 text-gray-600 border-gray-200 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700"
-              >
-                No Show
-              </Button>
-            </>
-          )}
-        </div>
-        <div className="flex gap-2 w-full sm:w-auto">
-          <Button variant="ghost" onClick={onClose}>
-            Close
-          </Button>
-          <Button onClick={onGoToPOS}>
-            Go to POS
-          </Button>
+      <div className="flex flex-col gap-4 pt-4 border-t">
+        {/* Email Actions */}
+        {onSendInstructions && (
+          <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="flex-1 text-blue-600 border-blue-200 hover:bg-blue-50"
+              onClick={() => onSendInstructions('pre-treatment')}
+              disabled={booking.status === 'pending' || booking.status === 'cancelled'}
+            >
+              <Mail className="w-3 h-3 mr-2" /> Send Pre-Treatment
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="flex-1 text-purple-600 border-purple-200 hover:bg-purple-50"
+              onClick={() => onSendInstructions('after-care')}
+              disabled={booking.status === 'pending' || booking.status === 'cancelled'}
+            >
+              <Mail className="w-3 h-3 mr-2" /> Send Aftercare
+            </Button>
+          </div>
+        )}
+
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="flex gap-2 w-full sm:w-auto flex-1">
+            {booking.status === 'pending' && (
+              <>
+                <Button 
+                  variant="outline" 
+                  onClick={() => onStatusChange('cancelled')}
+                  className="flex-1 text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 hover:text-red-700"
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  className="bg-ivy-primary hover:bg-ivy-primary/90 text-white flex-1"
+                  onClick={() => onStatusChange('confirmed')}
+                >
+                  Confirm
+                </Button>
+              </>
+            )}
+            {booking.status === 'confirmed' && (
+              <>
+                <Button 
+                  variant="outline" 
+                  onClick={() => onStatusChange('cancelled')}
+                  className="flex-1 text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 hover:text-red-700"
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  variant="outline" 
+                  onClick={() => onStatusChange('no-show')}
+                  className="flex-1 text-gray-600 border-gray-200 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700"
+                >
+                  No Show
+                </Button>
+              </>
+            )}
+          </div>
+          <div className="flex gap-2 w-full sm:w-auto">
+            <Button variant="ghost" onClick={onClose}>
+              Close
+            </Button>
+            <Button onClick={onGoToPOS}>
+              Go to POS
+            </Button>
+          </div>
         </div>
       </div>
     </div>

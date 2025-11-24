@@ -9,6 +9,52 @@ const NotificationSettings: GlobalConfig = {
   },
   fields: [
     {
+      name: 'pushSettings',
+      type: 'group',
+      label: 'Push Notification System',
+      fields: [
+        {
+          name: 'globalEnabled',
+          type: 'checkbox',
+          label: 'Master Switch: Enable All Push Notifications',
+          defaultValue: true,
+          admin: {
+            description: 'If disabled, no push notifications will be sent system-wide.',
+          },
+        },
+        {
+          name: 'roleConfig',
+          type: 'array',
+          label: 'Role-Based Delivery Rules',
+          fields: [
+            {
+              name: 'role',
+              type: 'select',
+              required: true,
+              options: [
+                { label: 'Admin', value: 'admin' },
+                { label: 'Manager', value: 'manager' },
+                { label: 'Receptionist', value: 'receptionist' },
+                { label: 'Staff', value: 'staff' },
+                { label: 'Customer', value: 'customer' },
+              ],
+            },
+            {
+              name: 'allowedTypes',
+              type: 'select',
+              hasMany: true,
+              options: [
+                { label: 'System Alerts', value: 'system' },
+                { label: 'Marketing / Promos', value: 'marketing' },
+                { label: 'Transactional (Bookings)', value: 'transactional' },
+              ],
+              defaultValue: ['system', 'transactional'],
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'bookingConfirmation',
       type: 'group',
       label: 'Booking Confirmation (Welcome)',
@@ -72,6 +118,47 @@ const NotificationSettings: GlobalConfig = {
                 description: 'Delay sending after completion (requires job queue, currently immediate)',
             }
         }
+      ],
+    },
+    {
+      name: 'orderConfirmation',
+      type: 'group',
+      label: 'Order Confirmation',
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Enable Order Confirmation Emails',
+          defaultValue: true,
+        },
+        {
+          name: 'subject',
+          type: 'text',
+          label: 'Email Subject',
+          defaultValue: 'Order Confirmation - IVY Beauty & Spa',
+          localized: true,
+        },
+      ],
+    },
+    {
+      name: 'adminAlerts',
+      type: 'group',
+      label: 'Admin Alerts',
+      fields: [
+        {
+          name: 'lowStock',
+          type: 'checkbox',
+          label: 'Enable Low Stock Alerts',
+          defaultValue: true,
+        },
+        {
+          name: 'alertEmail',
+          type: 'text',
+          label: 'Alert Recipient Email',
+          admin: {
+            description: 'Email address to receive admin alerts (e.g., low stock).',
+          },
+        },
       ],
     },
   ],

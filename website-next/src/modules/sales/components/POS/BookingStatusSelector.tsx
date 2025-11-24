@@ -80,21 +80,22 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
 
     return (
         <div className={cn("flex items-center gap-1", className)}>
-            {prevStatus && (
-                <Button 
-                    size="icon" 
-                    variant="ghost" 
-                    className="h-8 w-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#0ABAB5]"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        updateStatus(prevStatus);
-                    }}
-                    title={`Previous: ${STATUS_CONFIG[prevStatus].label}`}
-                    disabled={isLoading}
-                >
-                    <ChevronLeft className="w-5 h-5" />
-                </Button>
-            )}
+            <Button 
+                size="icon" 
+                variant="ghost" 
+                className={cn(
+                    "h-8 w-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#0ABAB5]",
+                    !prevStatus && "invisible pointer-events-none"
+                )}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    if (prevStatus) updateStatus(prevStatus);
+                }}
+                title={prevStatus ? `Previous: ${STATUS_CONFIG[prevStatus].label}` : ''}
+                disabled={isLoading || !prevStatus}
+            >
+                <ChevronLeft className="w-5 h-5" />
+            </Button>
 
             <Select 
                 value={status} 
@@ -131,21 +132,22 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
                 </SelectContent>
             </Select>
 
-            {nextStatus && (
-                <Button 
-                    size="icon" 
-                    variant="ghost" 
-                    className="h-8 w-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#0ABAB5]"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        updateStatus(nextStatus);
-                    }}
-                    title={`Next: ${STATUS_CONFIG[nextStatus].label}`}
-                    disabled={isLoading}
-                >
-                    <ChevronRight className="w-5 h-5" />
-                </Button>
-            )}
+            <Button 
+                size="icon" 
+                variant="ghost" 
+                className={cn(
+                    "h-8 w-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#0ABAB5]",
+                    !nextStatus && "invisible pointer-events-none"
+                )}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    if (nextStatus) updateStatus(nextStatus);
+                }}
+                title={nextStatus ? `Next: ${STATUS_CONFIG[nextStatus].label}` : ''}
+                disabled={isLoading || !nextStatus}
+            >
+                <ChevronRight className="w-5 h-5" />
+            </Button>
         </div>
     );
 }

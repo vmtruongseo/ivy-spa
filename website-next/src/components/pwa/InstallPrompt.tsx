@@ -1,0 +1,65 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useInstallPrompt } from '@/hooks/useInstallPrompt';
+import { X, Download, Share } from 'lucide-react';
+
+export function InstallPrompt() {
+  const { deferredPrompt, isIOS, isStandalone, promptInstall } = useInstallPrompt();
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    if (isStandalone) return;
+    
+    // Show prompt after a delay if available
+    if (deferredPrompt || isIOS) {
+      const timer = setTimeout(() => setIsVisible(true), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [deferredPrompt, isIOS, isStandalone]);
+
+  if (!isVisible) return null;
+
+  return (
+    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 z-50 animate-in slide-in-from-bottom-4 fade-in">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-4 border border-gray-200 dark:border-gray-700">
+        <div className="flex items-start justify-between">
+          <div className="flex-1">
+            <h3 className="font-playfair font-bold text-lg text-ivy-primary mb-1">
+              Install IVY Spa App
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+              {isIOS 
+                ? "Install our app for a better experience. Tap 'Share' then 'Add to Home Screen'."
+                : "Install our app for quick access to bookings and exclusive offers."}
+            </p>
+            
+            {isIOS ? (
+              <div className="flex items-center gap-2 text-sm text-gray-500 bg-gray-50 dark:bg-gray-900 p-2 rounded">
+                <Share className="w-4 h-4" />
+                <span>Tap Share</span>
+                <span>→</span>
+                <span className="font-medium">Add to Home Screen</span>
+              </div>
+            ) : (
+              <button
+                onClick={promptInstall}
+                className="flex items-center gap-2 bg-ivy-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-ivy-primary-dark transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Install App
+              </button>
+            )}
+          </div>
+          
+          <button 
+            onClick={() => setIsVisible(false)}
+            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
