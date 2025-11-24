@@ -455,6 +455,7 @@
 - ✅ **videos.html** - Uses CSS variable-based theming (no page-specific dark styles needed)
 - ✅ **services.html** - Uses CSS variable-based theming (no page-specific dark styles needed)
 - ✅ **category.html** - Includes `dark-mode-text-fix.css` (verified working)
+- ✅ **gallery.html** - NEW page created Nov 20 with full dark mode
 
 **Completion:**
 
@@ -822,7 +823,7 @@ TODO: Create admin panel for consent management
 | 2      | dermal-filler      | Filler injections            | ✅ JSON + UI Demo |
 | 3      | botox              | Botox/Dysport                | ✅ JSON + UI Demo |
 | 6      | facials-technology | HydraFacial, RF, Peels, etc. | ✅ JSON + UI Demo |
-| 7      | body-massage       | All massage services         | ✅ JSON + UI Demo |
+| 7      | body-massage      
 | 8      | eyelash-extensions | Lash services                | ✅ JSON + UI Demo |
 | 9      | waxing-services    | Waxing/hair removal          | ✅ JSON + UI Demo |
 | 5      | photo-consent      | Optional (marketing)         | ✅ JSON + UI Demo |
@@ -1340,6 +1341,43 @@ Add to `menu-structure.json`:
 
 - [ ] Create `/docs/Pages/VIDEOS-DYNAMIC-COMPLETE.md`
 - [ ] Update `/docs/IMPLEMENTATION-PROGRESS-2025-11.md`
+
+---
+
+### ✅ TODO 7: Notification System (COMPLETED ✅)
+
+**Status:** ✅ **COMPLETE** (Nov 24, 2025)
+**Priority:** 🔴 Critical (Customer Communication)
+**Time Spent:** ~1 day
+
+**Deliverables:**
+
+✅ **A. Payload Jobs Queue Implementation**
+
+- Configured `payload-jobs` in `payload.config.ts`
+- Enabled Admin UI visibility for jobs (Group: Admin)
+- Set `deleteJobOnComplete: false` for audit history
+
+✅ **B. Email Task & Hook**
+
+- Created `src/modules/service-ops/tasks/sendBookingEmailTask.ts`
+- Updated `src/modules/service-ops/hooks/sendBookingEmails.ts` to use queue
+- Handles `confirmation` and `after-care` emails asynchronously
+
+✅ **C. Documentation**
+
+- Updated `/docs/NOTIFICATION-SYSTEM.md` with new architecture
+
+**Testing Status:**
+
+- ✅ Manual trigger API queues jobs correctly
+- ✅ Jobs appear in Admin Panel
+- ✅ Email sending logic executes successfully (verified with Ethereal)
+
+**Completion:**
+
+- ✅ Feature implemented and tested
+- ✅ Documentation updated
 
 ---
 

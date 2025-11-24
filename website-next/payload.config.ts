@@ -3,6 +3,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 // import { slateEditor } from '@payloadcms/richtext-slate'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { buildConfig } from 'payload'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
@@ -10,7 +11,7 @@ import Users from './collections/Users'
 import Media from './collections/Media'
 import Services from './collections/Services'
 import Categories from './collections/Categories'
-import Products from './collections/Products'
+import Products from './src/modules/sales/collections/Products'
 import Reviews from './collections/Reviews'
 import Staff from './collections/Staff'
 import Locations from './collections/Locations'
@@ -28,9 +29,12 @@ import ConsentForms from './collections/ConsentForms'
 import FAQs from './collections/FAQs'
 // import Orders from './collections/Orders' // Replaced by Modular Orders
 import Orders from './src/modules/sales/collections/Orders'
+import Coupons from './src/modules/marketing/collections/Coupons'
 import Bookings from './src/modules/service-ops/collections/Bookings'
 import TreatmentRecords from './src/modules/service-ops/collections/TreatmentRecords'
 import SignedConsents from './src/modules/service-ops/collections/SignedConsents'
+import NotificationSettings from './collections/NotificationSettings'
+import { sendBookingEmailTask } from './src/modules/service-ops/tasks/sendBookingEmailTask'
 import { Icon } from './components/payload/Icon'
 import { Logo } from './components/payload/Logo'
 import BeforeDashboard from './components/payload/BeforeDashboard'
@@ -81,10 +85,37 @@ export default buildConfig({
     ConsentForms,
     FAQs,
     Orders,
+    Coupons,
     Bookings,
     TreatmentRecords,
     SignedConsents,
   ],
+  globals: [
+    NotificationSettings,
+  ],
+  jobs: {
+    access: {
+      run: ({ req }: { req: any }) => {
+        // Allow logged in users to run jobs
+        if (req.user) return true
+        return false
+      },
+    },
+    tasks: [
+      sendBookingEmailTask,
+    ],
+    deleteJobOnComplete: false, // Keep jobs history for debugging
+    jobsCollectionOverrides: ({ defaultJobsCollection }) => {
+      return {
+        ...defaultJobsCollection,
+        admin: {
+          ...defaultJobsCollection.admin,
+          group: 'Admin',
+          hidden: false,
+        },
+      }
+    },
+  },
   plugins: [
     seoPlugin({
       collections: ['services', 'products', 'blogs', 'promotions', 'beauty-journeys'],
@@ -106,12 +137,9 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || 'mongodb://localhost:27017/ivyspa-cms',
   }),
-  // email: {
-  //   defaultFromAddress: 'no-reply@ivybeautyspa.com',
-  //   defaultFromName: 'IVY Beauty & Spa',
-  //   sendEmail: async (message) => {
-  //     console.log('Mock Email Sent:', message);
-  //   },
-  // },
+  email: nodemailerAdapter({
+    defaultFromAddress: 'no-reply@ivybeautyspa.com',
+    defaultFromName: 'IVY Beauty & Spa',
+  }),
   sharp,
 })
