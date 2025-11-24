@@ -170,6 +170,7 @@ const Bookings: CollectionConfig = {
         }
       ],
     },
+
     {
       name: 'statusHistory',
       type: 'array',
@@ -236,6 +237,24 @@ const Bookings: CollectionConfig = {
     },
     {
       name: 'reviewSent',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'preTreatmentSent',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'aftercareSent',
       type: 'checkbox',
       defaultValue: false,
       admin: {

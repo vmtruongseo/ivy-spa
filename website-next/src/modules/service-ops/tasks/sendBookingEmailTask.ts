@@ -58,16 +58,35 @@ export const sendBookingEmailTask: TaskConfig = {
             return { output: { sent: false, reason: 'Confirmation disabled in settings' } };
         }
         await sendConfirmationEmail(booking, req, settings);
+        
+        // Update sent status
+        await req.payload.update({
+            collection: 'bookings',
+            id: booking.id,
+            data: { preTreatmentSent: true }, // Assuming confirmation includes pre-treatment
+        });
+
       } else if (type === 'aftercare') {
         if (settings?.afterCare?.enabled === false) {
             return { output: { sent: false, reason: 'Aftercare disabled in settings' } };
         }
         await sendAftercareEmail(booking, req, settings);
+        
+        // Update sent status
+        await req.payload.update({
+            collection: 'bookings',
+            id: booking.id,
+            data: { aftercareSent: true },
+        });
+
       } else if (type === 'review') {
         if (settings?.serviceReview?.enabled === false) {
             return { output: { sent: false, reason: 'Review request disabled in settings' } };
         }
         await sendReviewEmail(booking, req, settings);
+        
+        // Update sent status (already done in sendReviewEmail but good to be explicit or consolidate)
+        // Note: sendReviewEmail already updates reviewSent: true
       }
 
       return { output: { sent: true, type } };
@@ -79,6 +98,27 @@ export const sendBookingEmailTask: TaskConfig = {
 };
 
 // --- Helper Functions ---
+
+// Helper to send push notification if user is subscribed
+async function sendPushNotification(req: any, userId: string, title: string, body: string, url?: string) {
+    try {
+        await req.payload.create({
+            collection: 'notifications',
+            data: {
+                title,
+                body,
+                type: 'transactional',
+                targetType: 'user',
+                targetUsers: [userId],
+                status: 'sent',
+                sentAt: new Date().toISOString(),
+                link: url
+            },
+        });
+    } catch (error) {
+        req.payload.logger.error(`Failed to send push notification to user ${userId}: ${error}`);
+    }
+}
 
 async function getInstructions(req: any, type: 'pre-treatment' | 'after-care', serviceIds: string[]) {
   const { docs: services } = await req.payload.find({
@@ -144,6 +184,12 @@ async function sendConfirmationEmail(booking: any, req: any, settings: any) {
     `,
   });
   req.payload.logger.info(`Confirmation email sent to ${booking.customer.email}`);
+
+  // Send Push Notification
+  if (booking.customer?.user) {
+      const userId = typeof booking.customer.user === 'object' ? booking.customer.user.id : booking.customer.user;
+      await sendPushNotification(req, userId, 'Booking Confirmed ✅', `Your appointment is confirmed for ${new Date(booking.startTime).toLocaleString()}`);
+  }
 }
 
 async function sendAftercareEmail(booking: any, req: any, settings: any) {
@@ -181,6 +227,12 @@ async function sendAftercareEmail(booking: any, req: any, settings: any) {
     `,
   });
   req.payload.logger.info(`Aftercare email sent to ${booking.customer.email}`);
+
+  // Send Push Notification
+  if (booking.customer?.user) {
+      const userId = typeof booking.customer.user === 'object' ? booking.customer.user.id : booking.customer.user;
+      await sendPushNotification(req, userId, 'Aftercare Instructions 🌿', `We've sent aftercare instructions to your email.`);
+  }
 }
 
 async function sendReviewEmail(booking: any, req: any, settings: any) {
@@ -213,4 +265,10 @@ async function sendReviewEmail(booking: any, req: any, settings: any) {
     id: booking.id,
     data: { reviewSent: true },
   });
+
+  // Send Push Notification
+  if (booking.customer?.user) {
+      const userId = typeof booking.customer.user === 'object' ? booking.customer.user.id : booking.customer.user;
+      await sendPushNotification(req, userId, 'Rate Your Experience ⭐', `How was your visit? Tap to leave a review.`, reviewLink);
+  }
 }

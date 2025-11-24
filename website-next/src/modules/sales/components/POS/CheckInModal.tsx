@@ -8,12 +8,14 @@ import { Label } from '@/components/ui/label';
 import { CheckCircle, FileText, PenTool, AlertCircle, User } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import ConsentSigningModal from './ConsentSigningModal';
 
 interface Booking {
     id: string;
     customer: {
         name: string;
         phone: string;
+        user?: any;
     };
     service: any; // Can be object or array
 }
@@ -22,6 +24,7 @@ interface ConsentForm {
     id: string;
     title: string;
     description?: any; // RichText
+    content?: any; // RichText
     requiredSignatures: 'client' | 'both';
 }
 
@@ -34,7 +37,7 @@ interface CheckInModalProps {
     isOpen: boolean;
     onClose: () => void;
     booking: Booking | null;
-    onConfirmCheckIn: (bookingId: string, staffId?: string) => void;
+    onConfirmCheckIn: (bookingId: string, staffId?: string, serviceDetails?: any[]) => void;
 }
 
 export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckIn }: CheckInModalProps) {
@@ -42,7 +45,9 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
     const [signedForms, setSignedForms] = useState<string[]>([]);
     const [staffList, setStaffList] = useState<Staff[]>([]);
     const [selectedStaffId, setSelectedStaffId] = useState<string>('');
+    const [serviceStaffMap, setServiceStaffMap] = useState<Record<string, string>>({});
     const [loading, setLoading] = useState(false);
+    const [signingForm, setSigningForm] = useState<ConsentForm | null>(null);
 
     // Helper to get service IDs
     const getServiceIds = () => {
@@ -53,12 +58,21 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
         return [booking.service.id];
     };
 
+    const getServices = () => {
+        if (!booking) return [];
+        if (Array.isArray(booking.service)) {
+            return booking.service;
+        }
+        return [booking.service];
+    };
+
     useEffect(() => {
         if (isOpen && booking) {
             fetchForms();
             fetchStaff();
             setSignedForms([]);
             setSelectedStaffId('');
+            setServiceStaffMap({});
         }
     }, [isOpen, booking]);
 
@@ -92,6 +106,7 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                                 id: form.id,
                                 title: typeof form.title === 'object' ? (form.title.vi || form.title.en) : form.title,
                                 description: form.description,
+                                content: form.content,
                                 requiredSignatures: form.requiredSignatures
                             });
                         }
@@ -108,14 +123,58 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
     };
 
     const handleSign = (formId: string) => {
-        // Simulate signing process
-        toast.success('Form signed successfully');
-        setSignedForms(prev => [...prev, formId]);
+        const form = forms.find(f => f.id === formId);
+        if (form) {
+            setSigningForm(form);
+        }
+    };
+
+    const handleSignatureComplete = async (formId: string, signatureData: string) => {
+        try {
+            // Get customer ID from booking (prefer linked user, fallback to booking ID if guest - but schema requires user)
+            // Assuming booking.customer.user is the User ID or object
+            const customerId = typeof booking?.customer.user === 'object' 
+                ? booking?.customer.user.id 
+                : booking?.customer.user;
+
+            // Allow signing even if no customerId (Guest)
+            
+            const res = await fetch('/api/signed-consents', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    bookingId: booking?.id,
+                    formId,
+                    signatureData,
+                    customerId, // Can be undefined
+                }),
+            });
+
+            if (!res.ok) {
+                const err = await res.json();
+                throw new Error(err.error || 'Failed to save signature');
+            }
+
+            toast.success('Form signed and saved successfully');
+            setSignedForms(prev => [...prev, formId]);
+            setSigningForm(null);
+        } catch (error: any) {
+            console.error('Signature save error:', error);
+            toast.error(error.message || 'Failed to save signature');
+        }
     };
 
     const handleConfirm = () => {
         if (booking) {
-            onConfirmCheckIn(booking.id, selectedStaffId);
+            // Construct serviceDetails array for split staff assignment
+            const serviceDetails = getServices().map((service: any) => ({
+                service: service.id,
+                staff: serviceStaffMap[service.id] || selectedStaffId // Fallback to main staff if not specific
+            }));
+
+            onConfirmCheckIn(booking.id, selectedStaffId, serviceDetails);
             onClose();
         }
     };
@@ -137,22 +196,54 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                     <div className="space-y-2">
                         <div className="flex items-center gap-2 font-medium text-ivy-primary">
                             <User className="w-5 h-5" />
-                            <h3>1. Assign Staff (Optional)</h3>
+                            <h3>1. Assign Staff</h3>
                         </div>
-                        <div className="pl-7">
-                            <Label htmlFor="staff-select" className="mb-2 block">Select Therapist</Label>
-                            <Select value={selectedStaffId} onValueChange={setSelectedStaffId}>
-                                <SelectTrigger id="staff-select" className="w-full">
-                                    <SelectValue placeholder="Select a staff member..." />
-                                </SelectTrigger>
-                                <SelectContent className="bg-white">
-                                    {staffList.map((staff) => (
-                                        <SelectItem key={staff.id} value={staff.id}>
-                                            {staff.name}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                        <div className="pl-7 space-y-3">
+                            {getServices().map((service: any) => (
+                                <div key={service.id} className="flex items-center justify-between gap-4">
+                                    <span className="text-sm font-medium flex-1 truncate">{service.name}</span>
+                                    <Select 
+                                        value={serviceStaffMap[service.id] || ''} 
+                                        onValueChange={(val) => setServiceStaffMap(prev => ({ ...prev, [service.id]: val }))}
+                                    >
+                                        <SelectTrigger className="w-[200px]">
+                                            <SelectValue placeholder="Select Staff" />
+                                        </SelectTrigger>
+                                        <SelectContent className="bg-white">
+                                            {staffList.map((staff) => (
+                                                <SelectItem key={staff.id} value={staff.id}>
+                                                    {staff.name}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                            ))}
+                            
+                            {/* Fallback for single staff assignment (legacy) */}
+                            {getServices().length > 1 && (
+                                <div className="pt-2 border-t mt-2">
+                                    <Label className="text-xs text-gray-500 mb-1 block">Or assign main staff for all:</Label>
+                                    <Select value={selectedStaffId} onValueChange={(val) => {
+                                        setSelectedStaffId(val);
+                                        // Auto-fill all services
+                                        const newMap: Record<string, string> = {};
+                                        getServices().forEach((s: any) => newMap[s.id] = val);
+                                        setServiceStaffMap(newMap);
+                                    }}>
+                                        <SelectTrigger className="w-full">
+                                            <SelectValue placeholder="Select Main Staff..." />
+                                        </SelectTrigger>
+                                        <SelectContent className="bg-white">
+                                            {staffList.map((staff) => (
+                                                <SelectItem key={staff.id} value={staff.id}>
+                                                    {staff.name}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                            )}
                         </div>
                     </div>
 
@@ -211,6 +302,13 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                     </Button>
                 </DialogFooter>
             </DialogContent>
+
+            <ConsentSigningModal 
+                isOpen={!!signingForm}
+                onClose={() => setSigningForm(null)}
+                form={signingForm}
+                onSign={handleSignatureComplete}
+            />
         </Dialog>
     );
 }

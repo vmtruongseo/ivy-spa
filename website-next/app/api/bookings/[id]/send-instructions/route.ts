@@ -13,9 +13,10 @@ export async function POST(
     const payload = await getPayloadClient();
     
     // Map API type to Task type
-    let taskType: 'confirmation' | 'aftercare';
+    let taskType: 'confirmation' | 'aftercare' | 'review';
     if (type === 'pre-treatment') taskType = 'confirmation';
     else if (type === 'after-care') taskType = 'aftercare';
+    else if (type === 'review') taskType = 'review';
     else return NextResponse.json({ error: 'Invalid type' }, { status: 400 });
 
     // Queue the job

@@ -85,16 +85,16 @@ export default function BookingJourneyTracker({ status, statusHistory = [], clas
                     }
 
                     return (
-                        <div key={step.id} className="flex flex-col items-center bg-white px-1 z-10 min-w-[40px] relative group">
+                        <div key={step.id} className="flex flex-col items-center px-1 z-10 min-w-[40px] relative group">
                             {/* Duration Tooltip/Label */}
                             {duration && (
-                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-[9px] font-bold text-ivy-primary bg-ivy-primary/10 px-1.5 rounded-full whitespace-nowrap">
+                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-[9px] font-bold text-ivy-primary bg-white border border-ivy-primary/20 px-1.5 rounded-full whitespace-nowrap shadow-sm z-20">
                                     {duration}
                                 </div>
                             )}
 
                             <div className={cn(
-                                "flex items-center justify-center transition-colors bg-white",
+                                "flex items-center justify-center transition-colors bg-white relative z-10",
                                 step.isPoint ? "w-4 h-4 mt-2" : "w-8 h-8 rounded-full border-2",
                                 !step.isPoint && isCompleted ? "bg-ivy-primary border-ivy-primary text-white" : "bg-white border-gray-300 text-gray-300",
                                 !step.isPoint && isCurrent && "ring-2 ring-offset-2 ring-ivy-primary",
@@ -103,7 +103,7 @@ export default function BookingJourneyTracker({ status, statusHistory = [], clas
                                 <Icon className={cn(step.isPoint ? "w-2 h-2 fill-current" : "w-4 h-4")} />
                             </div>
                             <span className={cn(
-                                "text-xs mt-1 font-medium text-center leading-tight",
+                                "text-xs mt-1 font-medium text-center leading-tight bg-white/80 px-1 rounded",
                                 isCompleted ? "text-ivy-primary" : "text-gray-400",
                                 step.isPoint && "text-[10px] text-gray-500"
                             )}>
@@ -112,7 +112,7 @@ export default function BookingJourneyTracker({ status, statusHistory = [], clas
                             
                             {/* Time Display */}
                             {time && (
-                                <span className="text-[9px] text-gray-500 mt-0.5 font-mono">
+                                <span className="text-[9px] text-gray-500 mt-0.5 font-mono bg-white/80 px-1 rounded">
                                     {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                 </span>
                             )}

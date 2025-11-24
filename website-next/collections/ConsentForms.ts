@@ -70,6 +70,18 @@ const ConsentForms: CollectionConfig = {
       },
     },
     {
+      name: 'requiredCategories',
+      type: 'relationship',
+      relationTo: 'categories',
+      hasMany: true,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Select categories that require this consent form (e.g. All Facials)',
+        condition: (data) => !data.isRequiredForAllServices,
+      },
+    },
+    {
       name: 'isActive',
       type: 'checkbox',
       defaultValue: true,

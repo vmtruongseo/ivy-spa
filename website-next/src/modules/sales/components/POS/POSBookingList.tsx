@@ -3,7 +3,7 @@
 import React from 'react';
 import useSWR from 'swr';
 import { format } from 'date-fns';
-import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin } from 'lucide-react';
+import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -13,6 +13,7 @@ import BookingStatusSelector from './BookingStatusSelector';
 import CheckInModal from './CheckInModal';
 import BookingJourneyTracker from './BookingJourneyTracker';
 import DateRangeFilter from './DateRangeFilter';
+import ConsentStatusButton from './ConsentStatusButton';
 
 interface Staff {
     id: string;
@@ -32,6 +33,7 @@ interface Booking {
         name: string;
         phone: string;
         email?: string;
+        user?: any;
     };
     startTime: string;
     status: 'pending' | 'confirmed' | 'checked-in' | 'in-service' | 'completed' | 'cancelled' | 'no-show';
@@ -54,6 +56,9 @@ interface Booking {
         updatedBy?: any;
         notes?: string;
     }[];
+    preTreatmentSent?: boolean;
+    aftercareSent?: boolean;
+    reviewSent?: boolean;
 }
 
 interface POSBookingListProps {
@@ -77,9 +82,9 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
     const [checkInModalOpen, setCheckInModalOpen] = React.useState(false);
     const [selectedBooking, setSelectedBooking] = React.useState<Booking | null>(null);
 
-    const handleSendInstructions = async (booking: Booking, type: 'pre-treatment' | 'after-care') => {
+    const handleSendInstructions = async (booking: Booking, type: 'pre-treatment' | 'after-care' | 'review') => {
         try {
-            toast.loading(`Sending ${type} instructions...`);
+            toast.loading(`Sending ${type}...`);
             const res = await fetch(`/api/bookings/${booking.id}/send-instructions`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -91,14 +96,15 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
             
             if (!res.ok) throw new Error(data.error || 'Failed to send');
             
-            if (data.sent) {
-                toast.success(`Sent ${data.count} instruction(s) to customer`);
+            if (data.queued) {
+                toast.success(`Queued ${type} for customer`);
+                mutate(); // Refresh to update button state
             } else {
-                toast.info('No specific instructions found for this service');
+                toast.info('Request processed');
             }
         } catch (error) {
             toast.dismiss();
-            toast.error('Failed to send instructions');
+            toast.error('Failed to send');
             console.error(error);
         }
     };
@@ -193,7 +199,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
         setCheckInModalOpen(true);
     };
 
-    const handleConfirmCheckIn = async (bookingId: string, staffId?: string) => {
+    const handleConfirmCheckIn = async (bookingId: string, staffId?: string, serviceDetails?: any[]) => {
         if (!selectedBooking) return;
         
         try {
@@ -201,6 +207,9 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
             const body: any = { status: 'checked-in' };
             if (staffId) {
                 body.staff = staffId;
+            }
+            if (serviceDetails && serviceDetails.length > 0) {
+                body.serviceDetails = serviceDetails;
             }
 
             const res = await fetch(`/api/bookings/${bookingId}`, {
@@ -255,14 +264,45 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
         return (statusPriority[a.status] || 99) - (statusPriority[b.status] || 99);
     });
 
-    const renderBookingCard = (booking: Booking) => (
+    const renderBookingCard = (booking: Booking) => {
+        // Calculate Overtime Status
+        let isOvertime = false;
+        let overtimeMinutes = 0;
+
+        if (booking.status === 'in-service' && booking.statusHistory) {
+            const startEntry = booking.statusHistory.find(h => h.status === 'in-service');
+            if (startEntry) {
+                const startTime = new Date(startEntry.timestamp);
+                const duration = Array.isArray(booking.service) 
+                    ? booking.service.reduce((acc, s) => acc + s.duration, 0) 
+                    : booking.service.duration;
+                
+                const endTime = new Date(startTime.getTime() + duration * 60000);
+                const now = new Date();
+                const diff = Math.ceil((now.getTime() - endTime.getTime()) / 60000);
+                
+                if (diff > 0) {
+                    isOvertime = true;
+                    overtimeMinutes = diff;
+                }
+            }
+        }
+
+        return (
         <div 
             key={booking.id}
             className={cn(
-                "bg-white rounded-xl border p-4 transition-all hover:shadow-md cursor-pointer group",
-                booking.status === 'checked-in' ? "border-green-200 bg-green-50/30" : "border-gray-100"
+                "bg-white rounded-xl border p-4 transition-all hover:shadow-md cursor-pointer group relative overflow-hidden",
+                booking.status === 'checked-in' ? "border-green-200 bg-green-50/30" : "border-gray-100",
+                isOvertime && "border-red-500 bg-red-50/30"
             )}
         >
+            {isOvertime && (
+                <div className="absolute top-0 right-0 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg z-10 animate-pulse">
+                    OVERTIME: +{overtimeMinutes}m
+                </div>
+            )}
+
             <div className="flex justify-between items-start mb-3">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
@@ -278,6 +318,21 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                     currentStatus={booking.status}
                     onStatusChange={() => mutate()}
                 />
+                <div className="ml-2">
+                    <ConsentStatusButton
+                        bookingId={booking.id}
+                        serviceId={(() => {
+                            const s = booking.service;
+                            if (!s) return [];
+                            if (Array.isArray(s)) return s.map((item: any) => typeof item === 'string' ? item : item.id);
+                            return typeof s === 'string' ? s : s.id;
+                        })()}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            handleCheckInClick(booking);
+                        }}
+                    />
+                </div>
             </div>
 
             <div className="space-y-2 mb-4">
@@ -321,14 +376,18 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                         <Button 
                             size="sm" 
                             variant="outline"
-                            className="flex-1 border-blue-200 text-blue-600 hover:bg-blue-50"
+                            className={cn(
+                                "flex-1 border-blue-200 text-blue-600 hover:bg-blue-50",
+                                booking.preTreatmentSent && "opacity-50 cursor-not-allowed bg-blue-50"
+                            )}
                             onClick={(e) => {
                                 e.stopPropagation();
-                                handleSendInstructions(booking, 'pre-treatment');
+                                if (!booking.preTreatmentSent) handleSendInstructions(booking, 'pre-treatment');
                             }}
+                            disabled={booking.preTreatmentSent}
                             title="Send Pre-Treatment Instructions"
                         >
-                            Pre-T
+                            {booking.preTreatmentSent ? 'Auto Sent' : 'Pre-T'}
                         </Button>
                         <Button 
                             size="sm" 
@@ -343,17 +402,38 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                     </>
                 )}
                 {booking.status === 'completed' && (
-                    <Button 
-                        size="sm" 
-                        variant="outline"
-                        className="flex-1 border-purple-200 text-purple-600 hover:bg-purple-50"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            handleSendInstructions(booking, 'after-care');
-                        }}
-                    >
-                        Send Aftercare
-                    </Button>
+                    <>
+                        <Button 
+                            size="sm" 
+                            variant="outline"
+                            className={cn(
+                                "flex-1 border-purple-200 text-purple-600 hover:bg-purple-50",
+                                booking.aftercareSent && "opacity-50 cursor-not-allowed bg-purple-50"
+                            )}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (!booking.aftercareSent) handleSendInstructions(booking, 'after-care');
+                            }}
+                            disabled={booking.aftercareSent}
+                        >
+                            {booking.aftercareSent ? 'Auto Sent' : 'Aftercare'}
+                        </Button>
+                        <Button 
+                            size="sm" 
+                            variant="outline"
+                            className={cn(
+                                "flex-1 border-yellow-200 text-yellow-600 hover:bg-yellow-50",
+                                booking.reviewSent && "opacity-50 cursor-not-allowed bg-yellow-50"
+                            )}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (!booking.reviewSent) handleSendInstructions(booking, 'review');
+                            }}
+                            disabled={booking.reviewSent}
+                        >
+                            {booking.reviewSent ? 'Review Sent' : 'Req Review'}
+                        </Button>
+                    </>
                 )}
                 {booking.status === 'checked-in' && (
                     <Button 
@@ -368,6 +448,8 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
             </div>
         </div>
     );
+
+    };
 
     // Service Duration Monitoring
     React.useEffect(() => {
@@ -413,7 +495,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
     }, [bookingsData]);
 
     return (
-        <div className="h-full flex flex-col">
+        <div className="h-full flex flex-col bg-gray-50/50">
             <CheckInModal 
                 isOpen={checkInModalOpen}
                 onClose={() => setCheckInModalOpen(false)}

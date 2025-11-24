@@ -12,12 +12,52 @@ export async function GET(req: NextRequest) {
 
     const payload = await getPayloadClient();
 
-    const forms = await payload.find({
-      collection: 'consent-forms',
-      where: {
+    // 1. Fetch the service to get its category
+    const service = await payload.findByID({
+      collection: 'services',
+      id: serviceId,
+    });
+
+    const categoryId = typeof service.category === 'object' ? service.category?.id : service.category;
+
+    // 2. Find forms matching: All Services OR Specific Service OR Specific Category
+    const whereConditions: any[] = [
+      {
+        isRequiredForAllServices: {
+          equals: true,
+        },
+      },
+      {
+        requiredServices: {
+          contains: serviceId,
+        },
+      },
+      {
         relatedServices: {
           contains: serviceId,
         },
+      },
+    ];
+
+    if (categoryId) {
+      whereConditions.push({
+        requiredCategories: {
+          contains: categoryId,
+        },
+      });
+    }
+
+    const forms = await payload.find({
+      collection: 'consent-forms',
+      where: {
+        or: whereConditions,
+        and: [
+          {
+            isActive: {
+              not_equals: false,
+            },
+          },
+        ],
       },
     });
 

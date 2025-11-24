@@ -766,6 +766,10 @@ export interface ConsentForm {
    * Select services that require this consent form (ignored if "Required for ALL" is checked)
    */
   requiredServices?: (string | Service)[] | null;
+  /**
+   * Select categories that require this consent form (e.g. All Facials)
+   */
+  requiredCategories?: (string | Category)[] | null;
   isActive?: boolean | null;
   /**
    * Number of days this form is valid for (e.g., 365)
@@ -988,6 +992,8 @@ export interface Booking {
   rebookingReminderSent?: boolean | null;
   overtimeMinutes?: number | null;
   reviewSent?: boolean | null;
+  preTreatmentSent?: boolean | null;
+  aftercareSent?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1066,7 +1072,7 @@ export interface TreatmentRecord {
 export interface SignedConsent {
   id: string;
   booking: string | Booking;
-  customer: string | User;
+  customer?: (string | null) | User;
   template: string | ConsentForm;
   contentSnapshot: {
     root: {
@@ -1935,6 +1941,7 @@ export interface ConsentFormsSelect<T extends boolean = true> {
   requiredSignatures?: T;
   isRequiredForAllServices?: T;
   requiredServices?: T;
+  requiredCategories?: T;
   isActive?: T;
   validityPeriod?: T;
   relatedServices?: T;
@@ -2061,6 +2068,8 @@ export interface BookingsSelect<T extends boolean = true> {
   rebookingReminderSent?: T;
   overtimeMinutes?: T;
   reviewSent?: T;
+  preTreatmentSent?: T;
+  aftercareSent?: T;
   updatedAt?: T;
   createdAt?: T;
 }

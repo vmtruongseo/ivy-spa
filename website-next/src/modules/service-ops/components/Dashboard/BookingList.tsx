@@ -27,6 +27,8 @@ import {
 } from "@/components/ui/select";
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import BookingDetailsCard from '@/modules/service-ops/components/Shared/BookingDetailsCard';
+import CheckInModal from '@/modules/sales/components/POS/CheckInModal';
+import ConsentStatusButton from '@/modules/sales/components/POS/ConsentStatusButton';
 
 // Fetcher
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
@@ -36,6 +38,7 @@ interface Booking {
   startTime: string;
   endTime: string;
   service: {
+    id: string;
     name: string;
     duration: number;
     price?: number;
@@ -71,6 +74,9 @@ export default function BookingList() {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [locationFilter, setLocationFilter] = useState<string>('all');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
+  
+  const [checkInModalOpen, setCheckInModalOpen] = useState(false);
+  const [checkInBooking, setCheckInBooking] = useState<Booking | null>(null);
 
   // Fetch staff
   const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
@@ -128,6 +134,32 @@ export default function BookingList() {
     } catch (error) {
       console.error('Failed to update staff', error);
     }
+  };
+
+  const handleCheckInClick = (booking: any) => {
+      setCheckInBooking(booking);
+      setCheckInModalOpen(true);
+  };
+
+  const handleConfirmCheckIn = async (bookingId: string, staffId?: string, serviceDetails?: any[]) => {
+      try {
+            const body: any = { status: 'checked-in' };
+            if (staffId) body.staff = staffId;
+            if (serviceDetails) body.serviceDetails = serviceDetails;
+
+            const res = await fetch(`/api/bookings/${bookingId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+            });
+
+            if (!res.ok) throw new Error('Failed to update booking status');
+            mutate();
+            toast.success('Checked in successfully');
+            setCheckInModalOpen(false);
+      } catch (err) {
+          toast.error('Failed to check in');
+      }
   };
 
   const handleSendInstructions = async (booking: any, type: 'pre-treatment' | 'after-care' = 'pre-treatment') => {
@@ -332,10 +364,23 @@ export default function BookingList() {
                         <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}>
                           Details
                         </Button>
+                        <ConsentStatusButton
+                            bookingId={booking.id}
+                            serviceId={(() => {
+                                const s = booking.service;
+                                if (!s) return [];
+                                if (Array.isArray(s)) return s.map((item: any) => typeof item === 'string' ? item : item.id);
+                                return typeof s === 'string' ? s : s.id;
+                            })()}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleCheckInClick(booking);
+                            }}
+                        />
                         <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); window.open(`/pos`, '_blank'); }}>
                           Check-in
                         </Button>
-                    </div>
+                      </div>
                   </td>
                 </tr>
               ))
@@ -365,6 +410,13 @@ export default function BookingList() {
           />
         </DialogContent>
       </Dialog>
+
+      <CheckInModal 
+        isOpen={checkInModalOpen} 
+        onClose={() => setCheckInModalOpen(false)} 
+        booking={checkInBooking}
+        onConfirmCheckIn={handleConfirmCheckIn}
+      />
     </div>
   );
 }

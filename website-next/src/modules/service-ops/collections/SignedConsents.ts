@@ -37,7 +37,7 @@ const SignedConsents: CollectionConfig = {
       name: 'customer',
       type: 'relationship',
       relationTo: 'users',
-      required: true,
+      required: false, // Changed to false to support guest bookings
     },
     {
       name: 'template',
