@@ -42,12 +42,18 @@ interface Booking {
   };
   status: string;
   notes?: string;
+  staff?: {
+    id: string;
+    name: string;
+  };
 }
 
 type ShiftType = 'all' | 'morning' | 'afternoon' | 'evening';
 
 export default function BookingCalendar() {
   const [currentDate, setCurrentDate] = useState(new Date());
+  const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
+  const staffList = staffData?.docs || [];
   const [view, setView] = useState<'day' | 'week' | 'month'>('week');
   const [shift, setShift] = useState<ShiftType>('all');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
@@ -88,6 +94,37 @@ export default function BookingCalendar() {
       }
     } catch (error) {
       console.error('Failed to update status', error);
+    }
+  };
+
+  const handleStatusUpdate = async (status: string) => {
+    if (!selectedBooking) return;
+    // Implementation handled by BookingStatusSelector, but kept for buttons
+    // ...
+  };
+
+  const handleStaffUpdate = async (staffId: string) => {
+    if (!selectedBooking) return;
+    
+    try {
+      const res = await fetch(`/api/bookings/${selectedBooking.id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          staff: staffId,
+        }),
+      });
+
+      if (res.ok) {
+        mutate(); // Refresh calendar
+        // Update local state
+        const staff = staffList.find((s: any) => s.id === staffId);
+        setSelectedBooking(prev => prev ? { ...prev, staff: { id: staffId, name: staff?.name || '' } } : null);
+      }
+    } catch (error) {
+      console.error('Failed to update staff', error);
     }
   };
 
@@ -518,6 +555,21 @@ export default function BookingCalendar() {
                       {format(parseISO(selectedBooking.startTime), 'HH:mm')} - {format(parseISO(selectedBooking.endTime), 'HH:mm')}
                       <span className="text-gray-400 text-xs ml-1">({selectedBooking.service?.duration} min)</span>
                     </p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-gray-500">Assigned Staff</p>
+                    <select 
+                        className="w-full mt-1 p-1 border border-gray-300 rounded text-sm focus:ring-ivy-primary focus:border-ivy-primary"
+                        value={selectedBooking.staff?.id || ''}
+                        onChange={(e) => handleStaffUpdate(e.target.value)}
+                    >
+                        <option value="">-- Select Staff --</option>
+                        {staffList.map((staff: any) => (
+                            <option key={staff.id} value={staff.id}>
+                                {staff.name} ({staff.role})
+                            </option>
+                        ))}
+                    </select>
                   </div>
                   {selectedBooking.notes && (
                     <div className="col-span-2">

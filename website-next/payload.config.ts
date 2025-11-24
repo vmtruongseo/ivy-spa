@@ -27,6 +27,7 @@ import FAQs from './collections/FAQs'
 // import Orders from './collections/Orders' // Replaced by Modular Orders
 import Orders from './src/modules/sales/collections/Orders'
 import Bookings from './src/modules/service-ops/collections/Bookings'
+import TreatmentRecords from './src/modules/service-ops/collections/TreatmentRecords'
 import { Icon } from './components/payload/Icon'
 import { Logo } from './components/payload/Logo'
 import BeforeDashboard from './components/payload/BeforeDashboard'
@@ -77,6 +78,7 @@ export default buildConfig({
     FAQs,
     Orders,
     Bookings,
+    TreatmentRecords,
   ],
   plugins: [
     seoPlugin({
