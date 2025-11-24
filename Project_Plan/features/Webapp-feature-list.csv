@@ -32,4 +32,4 @@
 25,🆕 Aftercare Management,"Quản lý aftercare instructions cho từng dịch vụ. Tự động gửi email/SMS aftercare checklist sau khi hoàn thành treatment.","Phụ thuộc: Website đã có aftercare data (✅ DONE 10 services)",⏳ Planned (Nov 2025)
 26,🆕 Therapist Scheduling,"Lịch làm việc của therapist với time slots, service assignment, room allocation. Avoid double booking.","Complement với Feature #5 (Quản lý Nhân sự)",✅ Integrated (Admin Assignment UI Added)
 27,🆕 SmartMeal POS Adaptation,"Adapt SmartMeal source code (120+ components) cho IVY Spa admin panel. Reuse 90% codebase, save $20k-$25k development cost.","Reference: SMARTMEAL-ADAPTATION-ANALYSIS (Parts 1-2), Timeline: 2-3 months",✅ Integrated (Nov 2025)
-28,🆕 Clinical Treatment Records (Internal),"Ghi chép hồ sơ điều trị nội bộ (Medical History, Treatment Notes, Parameters). Bảo mật, chỉ lưu hành nội bộ.","⚠️ INTERNAL ONLY. Staff App Feature.",🚧 In Progress (Backend Ready, UI Pending)
+28,🆕 Clinical Treatment Records (Internal),"Ghi chép hồ sơ điều trị nội bộ (Medical History, Treatment Notes, Parameters). Bảo mật, chỉ lưu hành nội bộ.","⚠️ INTERNAL ONLY. Staff App Feature.",✅ Integrated (UI Added)

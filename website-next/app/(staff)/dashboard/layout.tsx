@@ -16,6 +16,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <NavItem href="/dashboard" icon={Home} label="Overview" />
           <NavItem href="/dashboard/calendar" icon={Calendar} label="Calendar" />
           <NavItem href="/dashboard/bookings" icon={List} label="Booking Management" />
+          <NavItem href="/dashboard/service-execution" icon={Users} label="My Treatments" />
           <NavItem href="/pos" icon={ShoppingBag} label="POS System" />
           <NavItem href="/dashboard/revenue" icon={BarChart3} label="Revenue" />
           <NavItem href="/dashboard/customers" icon={Users} label="Customers" />
