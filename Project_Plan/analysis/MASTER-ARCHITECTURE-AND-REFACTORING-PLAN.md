@@ -1,11 +1,17 @@
 # Kế Hoạch Tổng Thể: Kiến Trúc Unified & Tái Cấu Trúc Modular (Master Plan)
 
-**Ngày:** 23/11/2025
+**Ngày:** 24/11/2025 (Updated)
 **Tài liệu hợp nhất từ:**
 1.  `UNIFIED-ARCHITECTURE-ANALYSIS-AND-MIGRATION-PLAN.md`
 2.  `COLLECTION-REFACTORING-PLAN.md`
 
 **Mục tiêu:** Xây dựng nền tảng SaaS (Software as a Service) vững chắc cho IVY Spa, sẵn sàng mở rộng Global, đồng thời đảm bảo tiến độ dự án hiện tại (Migration Phase 2).
+
+## 🔗 Quick Links (Operational References)
+- **Implementation Guide:** [`docs/IMPLEMENTATION-GUIDE-BOOKING-ORDER.md`](../../docs/IMPLEMENTATION-GUIDE-BOOKING-ORDER.md)
+- **Booking API:** [`app/api/bookings/route.ts`](../../website-next/app/api/bookings/route.ts)
+- **POS Component:** [`src/modules/sales/components/POS/SpaPOS.tsx`](../../website-next/src/modules/sales/components/POS/SpaPOS.tsx)
+- **Admin Dashboard:** [`app/(staff)/dashboard/page.tsx`](../../website-next/app/(staff)/dashboard/page.tsx)
 
 ---
 
@@ -53,35 +59,35 @@ Chúng ta sẽ **KHÔNG** sử dụng mô hình Hybrid (SmartMeal chạy Firebas
 
 ## 4. Checklist Thứ Tự Ưu Tiên (Prioritized Implementation Steps)
 
-### 🟢 Giai đoạn 1: Nền móng (Foundation) - Làm NGAY
+### 🟢 Giai đoạn 1: Nền móng (Foundation) - ✅ DONE
 *Mục tiêu: Chuẩn bị hạ tầng cho các tính năng sắp tới (Booking, POS).*
 
-1.  [ ] **Setup Folder Structure:** Tạo thư mục `src/modules` và các sub-folders (`core`, `service-ops`, `sales`, `crm`, `content`).
-2.  [ ] **Create Core Collections (New):**
+1.  [x] **Setup Folder Structure:** Tạo thư mục `src/modules` và các sub-folders (`core`, `service-ops`, `sales`, `crm`, `content`).
+2.  [x] **Create Core Collections (New):**
     *   Tạo `src/modules/service-ops/collections/Bookings.ts` (Schema mới, tách biệt khỏi Orders).
     *   Tạo `src/modules/crm/collections/Customers.ts` (Tách từ Users).
     *   Tạo `src/modules/service-ops/collections/Rooms.ts`.
-3.  [ ] **Config Payload:** Đăng ký các Collection mới này vào `payload.config.ts`.
+3.  [x] **Config Payload:** Đăng ký các Collection mới này vào `payload.config.ts`.
     *   *Lưu ý:* Vẫn giữ nguyên các Collection cũ (`Orders`, `Users`) để Web hiện tại không bị lỗi.
 
-### 🟡 Giai đoạn 2: Core Operations (Booking & Check-in) - Tuần tới
+### 🟡 Giai đoạn 2: Core Operations (Booking & Check-in) - ✅ DONE
 *Mục tiêu: Hoàn thiện luồng đặt lịch và check-in (tính năng quan trọng nhất).*
 
-4.  [ ] **Booking Engine (Backend):**
+4.  [x] **Booking Engine (Backend):**
     *   Viết logic "Check Slot" (tìm giờ trống) dựa trên `Bookings` collection mới.
     *   Viết API Endpoint `/api/booking/available-slots`.
-5.  [ ] **Booking Flow (Frontend):**
+5.  [x] **Booking Flow (Frontend):**
     *   Refactor trang `/booking` để gọi API mới.
     *   Lưu dữ liệu vào `Bookings` collection thay vì `Orders`.
-6.  [ ] **Check-in Page (Frontend):**
+6.  [x] **Check-in Page (Frontend):**
     *   Hoàn thiện trang `/booking/[id]/checkin` (đã tạo khung).
     *   Kết nối với `Bookings` collection để đổi status `Pending` -> `Confirmed`.
 
-### 🟠 Giai đoạn 3: Porting POS & Sales - Tuần tiếp theo
+### 🟠 Giai đoạn 3: Porting POS & Sales - ✅ DONE
 *Mục tiêu: Mang giao diện SmartMeal sang để nhân viên dùng.*
 
-7.  [ ] **Port UI Components:** Copy folder `POS` từ SmartMeal sang `src/modules/sales/components/POS`.
-8.  [ ] **Connect API:** Sửa logic của POS để:
+7.  [x] **Port UI Components:** Copy folder `POS` từ SmartMeal sang `src/modules/sales/components/POS`.
+8.  [x] **Connect API:** Sửa logic của POS để:
     *   Load danh sách `Services` từ Payload.
     *   Tạo `Orders` (Invoice) khi thanh toán xong.
     *   Update trạng thái `Bookings` thành `Completed`.
@@ -92,7 +98,7 @@ Chúng ta sẽ **KHÔNG** sử dụng mô hình Hybrid (SmartMeal chạy Firebas
 9.  [ ] **Customer Migration:** Viết script chuyển data từ `Users` cũ sang `Customers` mới.
 10. [ ] **Beauty Journey:** Xây dựng UI timeline điều trị.
 11. [ ] **Inventory:** Xây dựng logic trừ kho (Consumables).
-12. [ ] **Customer Portal (Frontend):**
+12. [x] **Customer Portal (Frontend):**
     *   Xây dựng `app/account/*` sử dụng kiến trúc mới.
     *   Kết nối trực tiếp với `src/modules/crm/collections/Customers.ts`.
     *   Triển khai Authentication (Login/Register) tách biệt cho khách hàng.
