@@ -23,9 +23,10 @@ export const sendBookingEmails: CollectionAfterChangeHook = async ({
       }
     }
 
-    // 2. Status changed to COMPLETED -> Queue Aftercare Task
+    // 2. Status changed to COMPLETED -> Queue Aftercare Task AND Review Request
     if (doc.status === 'completed' && previousDoc.status !== 'completed') {
       try {
+        // Aftercare
         await req.payload.jobs.queue({
           task: 'sendBookingEmail',
           input: {
@@ -34,8 +35,19 @@ export const sendBookingEmails: CollectionAfterChangeHook = async ({
           },
         });
         req.payload.logger.info(`Queued aftercare email for booking ${doc.id}`);
+
+        // Review Request
+        await req.payload.jobs.queue({
+          task: 'sendBookingEmail',
+          input: {
+            bookingId: doc.id,
+            type: 'review',
+          },
+        });
+        req.payload.logger.info(`Queued review request email for booking ${doc.id}`);
+
       } catch (error) {
-        req.payload.logger.error(`Failed to queue aftercare email for booking ${doc.id}: ${error}`);
+        req.payload.logger.error(`Failed to queue emails for booking ${doc.id}: ${error}`);
       }
     }
   }

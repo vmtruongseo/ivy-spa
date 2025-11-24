@@ -986,6 +986,8 @@ export interface Booking {
   reminder24hSent?: boolean | null;
   reminder1hSent?: boolean | null;
   rebookingReminderSent?: boolean | null;
+  overtimeMinutes?: number | null;
+  reviewSent?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2057,6 +2059,8 @@ export interface BookingsSelect<T extends boolean = true> {
   reminder24hSent?: T;
   reminder1hSent?: T;
   rebookingReminderSent?: T;
+  overtimeMinutes?: T;
+  reviewSent?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2273,6 +2277,20 @@ export interface NotificationSetting {
      */
     alertEmail?: string | null;
   };
+  serviceAlerts?: {
+    /**
+     * Notify staff X minutes before service ends.
+     */
+    warningThreshold?: number | null;
+    /**
+     * Flag service as "Overtime" if it exceeds duration by X minutes.
+     */
+    overtimeThreshold?: number | null;
+  };
+  serviceReview?: {
+    enabled?: boolean | null;
+    subject?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2323,6 +2341,18 @@ export interface NotificationSettingsSelect<T extends boolean = true> {
         lowStock?: T;
         alertEmail?: T;
       };
+  serviceAlerts?:
+    | T
+    | {
+        warningThreshold?: T;
+        overtimeThreshold?: T;
+      };
+  serviceReview?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2334,7 +2364,7 @@ export interface NotificationSettingsSelect<T extends boolean = true> {
 export interface TaskSendBookingEmail {
   input: {
     bookingId: string;
-    type: 'confirmation' | 'aftercare';
+    type: 'confirmation' | 'aftercare' | 'review';
   };
   output?: unknown;
 }

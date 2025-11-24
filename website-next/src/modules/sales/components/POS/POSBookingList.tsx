@@ -369,6 +369,49 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
         </div>
     );
 
+    // Service Duration Monitoring
+    React.useEffect(() => {
+        if (!bookingsData) return;
+
+        const checkServiceDuration = () => {
+            const now = new Date();
+            const inServiceBookings = bookingsData.filter(b => b.status === 'in-service');
+
+            inServiceBookings.forEach(booking => {
+                // Find "in-service" timestamp from history
+                const startEntry = booking.statusHistory?.find(h => h.status === 'in-service');
+                if (!startEntry) return;
+
+                const startTime = new Date(startEntry.timestamp);
+                const duration = Array.isArray(booking.service) 
+                    ? booking.service.reduce((acc, s) => acc + s.duration, 0) 
+                    : booking.service.duration;
+                
+                const endTime = new Date(startTime.getTime() + duration * 60000);
+                const remainingMinutes = Math.ceil((endTime.getTime() - now.getTime()) / 60000);
+
+                // Warning Alert (5 mins left)
+                if (remainingMinutes === 5) {
+                    toast.warning(`Service for ${booking.customer.name} ends in 5 minutes!`, {
+                        id: `warning-${booking.id}`, // Prevent duplicates
+                        duration: 10000,
+                    });
+                }
+
+                // Overtime Alert
+                if (remainingMinutes < 0) {
+                    toast.error(`Service for ${booking.customer.name} is OVERTIME by ${Math.abs(remainingMinutes)} mins!`, {
+                        id: `overtime-${booking.id}`,
+                        duration: 5000,
+                    });
+                }
+            });
+        };
+
+        const interval = setInterval(checkServiceDuration, 60000); // Check every minute
+        return () => clearInterval(interval);
+    }, [bookingsData]);
+
     return (
         <div className="h-full flex flex-col">
             <CheckInModal 

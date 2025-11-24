@@ -161,6 +161,51 @@ const NotificationSettings: GlobalConfig = {
         },
       ],
     },
+    {
+      name: 'serviceAlerts',
+      type: 'group',
+      label: 'Service Duration Alerts',
+      fields: [
+        {
+          name: 'warningThreshold',
+          type: 'number',
+          label: 'Warning Threshold (Minutes)',
+          defaultValue: 5,
+          admin: {
+            description: 'Notify staff X minutes before service ends.',
+          },
+        },
+        {
+          name: 'overtimeThreshold',
+          type: 'number',
+          label: 'Overtime Threshold (Minutes)',
+          defaultValue: 10,
+          admin: {
+            description: 'Flag service as "Overtime" if it exceeds duration by X minutes.',
+          },
+        },
+      ],
+    },
+    {
+      name: 'serviceReview',
+      type: 'group',
+      label: 'Service Review Request',
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Enable Review Request Emails',
+          defaultValue: true,
+        },
+        {
+          name: 'subject',
+          type: 'text',
+          label: 'Email Subject',
+          defaultValue: 'How was your experience at IVY Beauty & Spa?',
+          localized: true,
+        },
+      ],
+    },
   ],
 };
 

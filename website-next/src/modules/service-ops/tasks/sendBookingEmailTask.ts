@@ -2,7 +2,7 @@ import { TaskConfig } from 'payload';
 
 interface SendBookingEmailInput {
   bookingId: string;
-  type: 'confirmation' | 'aftercare';
+  type: 'confirmation' | 'aftercare' | 'review';
 }
 
 export const sendBookingEmailTask: TaskConfig = {
@@ -19,6 +19,7 @@ export const sendBookingEmailTask: TaskConfig = {
       options: [
         { label: 'Confirmation', value: 'confirmation' },
         { label: 'Aftercare', value: 'aftercare' },
+        { label: 'Review', value: 'review' },
       ],
       required: true,
     },
@@ -44,7 +45,11 @@ export const sendBookingEmailTask: TaskConfig = {
           slug: 'notification-settings',
         });
       } catch (e) {
-        settings = { bookingConfirmation: { enabled: true }, afterCare: { enabled: true } };
+        settings = { 
+            bookingConfirmation: { enabled: true }, 
+            afterCare: { enabled: true },
+            serviceReview: { enabled: true }
+        };
       }
 
       // 3. Handle Logic based on Type
@@ -58,6 +63,11 @@ export const sendBookingEmailTask: TaskConfig = {
             return { output: { sent: false, reason: 'Aftercare disabled in settings' } };
         }
         await sendAftercareEmail(booking, req, settings);
+      } else if (type === 'review') {
+        if (settings?.serviceReview?.enabled === false) {
+            return { output: { sent: false, reason: 'Review request disabled in settings' } };
+        }
+        await sendReviewEmail(booking, req, settings);
       }
 
       return { output: { sent: true, type } };
@@ -171,4 +181,36 @@ async function sendAftercareEmail(booking: any, req: any, settings: any) {
     `,
   });
   req.payload.logger.info(`Aftercare email sent to ${booking.customer.email}`);
+}
+
+async function sendReviewEmail(booking: any, req: any, settings: any) {
+  const subject = settings?.serviceReview?.subject || 'How was your experience at IVY Beauty & Spa?';
+  
+  const reviewLink = `${process.env.NEXT_PUBLIC_SERVER_URL}/reviews/new?bookingId=${booking.id}`;
+
+  const html = `
+    <div style="font-family: sans-serif; color: #333;">
+      <h1>We value your feedback!</h1>
+      <p>Hi ${booking.customer.name},</p>
+      <p>Thank you for visiting IVY Beauty & Spa. We hope you enjoyed your service.</p>
+      <p>Please take a moment to rate your experience:</p>
+      <p>
+        <a href="${reviewLink}" style="background-color: #0ABAB5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Leave a Review</a>
+      </p>
+      <p>Best regards,<br>IVY Beauty & Spa Team</p>
+    </div>
+  `;
+
+  await req.payload.sendEmail({
+    to: booking.customer.email,
+    subject,
+    html,
+  });
+  
+  // Update booking to mark review sent
+  await req.payload.update({
+    collection: 'bookings',
+    id: booking.id,
+    data: { reviewSent: true },
+  });
 }

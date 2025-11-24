@@ -226,6 +226,23 @@ const Bookings: CollectionConfig = {
         readOnly: true,
       },
     },
+    {
+      name: 'overtimeMinutes',
+      type: 'number',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'reviewSent',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      },
+    },
   ],
 };
 
