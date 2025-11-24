@@ -39,7 +39,7 @@ async function verifyData() {
       console.log("Sample Service:", sample.name);
       // Check if description is Lexical
       const desc = sample.description;
-      if (desc && typeof desc === 'object' && desc.root) {
+      if (desc && typeof desc === 'object' && (desc as any).root) {
           console.log("✅ Sample description is Lexical.");
       } else {
           console.log("❌ Sample description is NOT Lexical:", typeof desc);

@@ -19,7 +19,7 @@ const TreatmentRecords: CollectionConfig = {
     },
     create: ({ req: { user } }) => !!user, // Only logged in users (staff)
     update: ({ req: { user } }) => !!user,
-    delete: ({ req: { user } }) => user?.role === 'admin',
+    delete: ({ req: { user } }) => user?.roles?.includes('admin') || false,
   },
   fields: [
     {
