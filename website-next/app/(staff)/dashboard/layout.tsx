@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Calendar, BarChart3, ShoppingBag, Users, Settings, LogOut, Home, List } from 'lucide-react';
+import { Calendar, BarChart3, ShoppingBag, Users, Settings, LogOut, Home, List, DollarSign } from 'lucide-react';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -19,6 +19,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <NavItem href="/dashboard/service-execution" icon={Users} label="My Treatments" />
           <NavItem href="/pos" icon={ShoppingBag} label="POS System" />
           <NavItem href="/dashboard/revenue" icon={BarChart3} label="Revenue" />
+          <NavItem href="/dashboard/tips" icon={DollarSign} label="Tips & Commission" />
           <NavItem href="/dashboard/customers" icon={Users} label="Customers" />
           <div className="pt-4 mt-4 border-t border-gray-100">
             <NavItem href="/dashboard/settings" icon={Settings} label="Settings" />

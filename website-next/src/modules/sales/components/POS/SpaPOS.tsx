@@ -13,6 +13,7 @@ import useSWR from 'swr';
 import POSBookingList from './POSBookingList';
 import POSOrderList from './POSOrderList';
 import QuickCheckIn from './QuickCheckIn';
+import PaymentModal from './PaymentModal';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import { getServiceImage, getProductImage } from '@/lib/image-fallback';
@@ -36,6 +37,7 @@ interface POSItem {
 
 interface CartItem extends POSItem {
     quantity: number;
+    staffId?: string;
 }
 
 interface Category {
@@ -57,6 +59,13 @@ interface CustomerInfo {
     phone: string;
     email?: string;
     address?: string;
+}
+
+interface Staff {
+    id: string;
+    name: string;
+    role?: string; // 'doctor' | 'nurse' | 'therapist' | 'receptionist'
+    specialties?: string[];
 }
 
 // --- Mock Data ---
@@ -135,6 +144,8 @@ export default function SpaPOS() {
 
     const { data: fetchedItems, error, isLoading } = useSWR<POSItem[]>('/api/pos/items', fetcher);
     const { data: apiCategoriesData } = useSWR<any>('/api/categories?limit=100', fetcher);
+    const { data: staffData } = useSWR<any>('/api/staff?limit=100', fetcher);
+    const staffList = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
     
     const [cart, setCart] = useState<CartItem[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
@@ -142,10 +153,13 @@ export default function SpaPOS() {
     const [selectedType, setSelectedType] = useState<'all' | 'service' | 'product'>('all');
     const [customerInfo, setCustomerInfo] = useState<CustomerInfo>({ fullName: 'Walk-in Customer', phone: '0000000000' });
     const [showCustomerModal, setShowCustomerModal] = useState(false);
+    const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
     const [isCheckingOut, setIsCheckingOut] = useState(false);
     // const [activeTab, setActiveTab] = useState<TabType>('menu');
     const [currentBookingId, setCurrentBookingId] = useState<string | null>(null);
     const [currentOrderId, setCurrentOrderId] = useState<string | null>(null);
+    const [involvedStaffIds, setInvolvedStaffIds] = useState<string[]>([]);
+    const [defaultStaffId, setDefaultStaffId] = useState<string | undefined>(undefined);
     const [isCategoryExpanded, setIsCategoryExpanded] = useState(false);
 
     // Derived State
@@ -213,14 +227,31 @@ export default function SpaPOS() {
         return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
     }, [cart]);
 
+    // Sync involved staff from cart
+    useEffect(() => {
+        const staffIds = new Set<string>();
+        if (defaultStaffId) staffIds.add(defaultStaffId);
+        
+        cart.forEach(item => {
+            if (item.staffId) staffIds.add(item.staffId);
+        });
+        
+        setInvolvedStaffIds(Array.from(staffIds));
+    }, [cart, defaultStaffId]);
+
     // Handlers
-    const addToCart = (item: POSItem) => {
+    const addToCart = (item: POSItem & { staffId?: string }) => {
         setCart(prev => {
+            // If item has specific staff assigned, treat as unique item? 
+            // For now, let's assume same item ID merges, but we might overwrite staffId if not careful.
+            // Actually, if we want to support same service with different staff, we might need a composite key or just add as new line.
+            // But for simplicity, let's just add.
+            
             const existing = prev.find(i => i.id === item.id);
             if (existing) {
-                return prev.map(i => i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i);
+                return prev.map(i => i.id === item.id ? { ...i, quantity: i.quantity + 1, staffId: item.staffId || i.staffId } : i);
             }
-            return [...prev, { ...item, quantity: 1 }];
+            return [...prev, { ...item, quantity: 1, staffId: item.staffId }];
         });
         toast.success(`Added ${item.name} to cart`);
     };
@@ -237,6 +268,30 @@ export default function SpaPOS() {
         });
     };
 
+    const updateItemStaff = (itemId: string, staffId: string) => {
+        setCart(prev => prev.map(item => 
+            item.id === itemId ? { ...item, staffId } : item
+        ));
+    };
+
+    const getEligibleStaff = (item: CartItem) => {
+        const lowerName = item.name.toLowerCase();
+        const lowerCat = (item.categoryName || item.category || '').toLowerCase();
+        
+        // Filter for Doctors
+        if (lowerName.includes('tiêm') || lowerName.includes('botox') || lowerName.includes('filler') || lowerName.includes('meso') || lowerName.includes('bác sĩ')) {
+            const doctors = staffList.filter((s: Staff) => 
+                s.role === 'doctor' || 
+                s.name.toLowerCase().includes('bác sĩ') || 
+                s.name.toLowerCase().includes('dr') ||
+                s.specialties?.some(sp => sp.toLowerCase().includes('medical') || sp.toLowerCase().includes('tiêm'))
+            );
+            return doctors.length > 0 ? doctors : staffList; // Fallback to all if no doctors found
+        }
+        
+        return staffList;
+    };
+
     const handleBookingCheckIn = (booking: any) => {
         // 1. Set Customer Info
         setCustomerInfo({
@@ -248,16 +303,26 @@ export default function SpaPOS() {
         // 2. Set Booking ID
         setCurrentBookingId(booking.id);
 
-        // 3. Add Service(s) to Cart
+        // 3. Set Staff Info
+        if (booking.staff) {
+            const staffId = typeof booking.staff === 'string' ? booking.staff : booking.staff.id;
+            setDefaultStaffId(staffId);
+            // involvedStaffIds will be calculated from cart items
+        } else {
+            setDefaultStaffId(undefined);
+        }
+
+        // 4. Add Service(s) to Cart
         const services = Array.isArray(booking.service) ? booking.service : [booking.service];
 
         services.forEach((svc: any) => {
             if (!svc) return;
             
             const serviceItem = items.find(i => i.id === svc.id);
+            const staffId = typeof booking.staff === 'string' ? booking.staff : booking.staff?.id;
             
             if (serviceItem) {
-                addToCart(serviceItem);
+                addToCart({ ...serviceItem, staffId });
             } else {
                 // Fallback if service not in POS list yet
                 addToCart({
@@ -266,7 +331,8 @@ export default function SpaPOS() {
                     price: svc.price,
                     category: 'service',
                     type: 'service',
-                    duration: svc.duration
+                    duration: svc.duration,
+                    staffId
                 });
             }
         });
@@ -288,9 +354,17 @@ export default function SpaPOS() {
         setCurrentOrderId(order.id);
         if (order.booking) {
             setCurrentBookingId(order.booking.id || order.booking);
+            // Note: We might need to fetch booking details to get staff if not in order
         }
 
-        // 3. Populate Cart
+        // 3. Set Staff Info from Order Tips if available
+        if (order.tips && order.tips.length > 0) {
+             const staffIds = order.tips.map((t: any) => typeof t.staff === 'string' ? t.staff : t.staff.id);
+             setInvolvedStaffIds(staffIds);
+             if (staffIds.length === 1) setDefaultStaffId(staffIds[0]);
+        }
+
+        // 4. Populate Cart
         const newCart: CartItem[] = order.items.map((item: any) => {
             // Try to find item in catalog to get details like image/category
             const catalogItem = items.find(i => 
@@ -319,21 +393,28 @@ export default function SpaPOS() {
         setCart(prev => prev.filter(i => i.id !== itemId));
     };
 
-    const handleCheckout = async () => {
+    const handleCheckout = () => {
         if (cart.length === 0) {
             toast.error('Cart is empty');
             return;
         }
+        setIsPaymentModalOpen(true);
+    };
 
+    const processPayment = async (paymentData: any) => {
+        setIsPaymentModalOpen(false);
         setIsCheckingOut(true);
         try {
             let response;
             const orderData = {
                 items: cart,
                 customerInfo: customerInfo,
-                total: cartTotal,
+                total: paymentData.finalTotal,
                 booking: currentBookingId,
-                status: 'completed', // Checkout means completed
+                status: 'completed',
+                tips: paymentData.tips,
+                totalTip: paymentData.totalTip,
+                paymentMethod: paymentData.paymentMethod
             };
 
             if (currentOrderId) {
@@ -665,6 +746,22 @@ export default function SpaPOS() {
                                             <Trash2 className="w-4 h-4" />
                                         </button>
                                     </div>
+                                    
+                                    {/* Staff Selection */}
+                                    <div className="mt-1">
+                                        <select 
+                                            className="w-full text-xs p-1 border border-gray-200 rounded bg-gray-50 text-gray-600 outline-none focus:border-[#0ABAB5] focus:ring-1 focus:ring-[#0ABAB5]"
+                                            value={item.staffId || ''}
+                                            onChange={(e) => updateItemStaff(item.id, e.target.value)}
+                                        >
+                                            <option value="">Select Staff</option>
+                                            {getEligibleStaff(item).map((staff: Staff) => (
+                                                <option key={staff.id} value={staff.id}>
+                                                    {staff.name} {staff.role ? `(${staff.role})` : ''}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
                                     <div className="flex items-center justify-between mt-2">
                                         <span className="text-[#0ABAB5] font-medium">{formatCurrency(item.price * item.quantity)}</span>
                                         <div className="flex items-center gap-3 bg-gray-50 rounded-lg p-1">
@@ -781,6 +878,17 @@ export default function SpaPOS() {
                     </div>
                 </div>
             )}
+
+            {/* Payment Modal */}
+            <PaymentModal 
+                isOpen={isPaymentModalOpen}
+                onClose={() => setIsPaymentModalOpen(false)}
+                onConfirm={processPayment}
+                totalAmount={cartTotal}
+                customerName={customerInfo.fullName}
+                defaultStaffId={defaultStaffId}
+                involvedStaffIds={involvedStaffIds}
+            />
         </div>
     );
 }

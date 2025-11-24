@@ -818,10 +818,19 @@ export interface Order {
     service?: (string | null) | Service;
     quantity: number;
     price: number;
+    staff?: (string | null) | Staff;
     id?: string | null;
   }[];
   total: number;
   booking?: (string | null) | Booking;
+  tips?:
+    | {
+        staff: string | Staff;
+        amount: number;
+        id?: string | null;
+      }[]
+    | null;
+  totalTip?: number | null;
   customerInfo: {
     fullName: string;
     email?: string | null;
@@ -1653,10 +1662,19 @@ export interface OrdersSelect<T extends boolean = true> {
         service?: T;
         quantity?: T;
         price?: T;
+        staff?: T;
         id?: T;
       };
   total?: T;
   booking?: T;
+  tips?:
+    | T
+    | {
+        staff?: T;
+        amount?: T;
+        id?: T;
+      };
+  totalTip?: T;
   customerInfo?:
     | T
     | {

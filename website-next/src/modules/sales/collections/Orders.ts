@@ -72,6 +72,12 @@ const Orders: CollectionConfig = {
           type: 'number',
           required: true,
         },
+        {
+          name: 'staff',
+          type: 'relationship',
+          relationTo: 'staff',
+          required: false,
+        },
       ],
     },
     {
@@ -86,6 +92,32 @@ const Orders: CollectionConfig = {
       required: false,
       admin: {
         position: 'sidebar',
+      },
+    },
+    {
+      name: 'tips',
+      type: 'array',
+      fields: [
+        {
+          name: 'staff',
+          type: 'relationship',
+          relationTo: 'staff',
+          required: true,
+        },
+        {
+          name: 'amount',
+          type: 'number',
+          required: true,
+          min: 0,
+        },
+      ],
+    },
+    {
+      name: 'totalTip',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        readOnly: true,
       },
     },
     {
