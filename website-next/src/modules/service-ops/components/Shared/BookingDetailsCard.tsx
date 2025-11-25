@@ -6,6 +6,7 @@ import { vi } from 'date-fns/locale';
 import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import CheckInButton from "@/modules/service-ops/components/Dashboard/CheckInButton";
+import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import { getLocalizedName } from '@/lib/utils';
 
 interface BookingDetailsCardProps {
@@ -144,45 +145,20 @@ export default function BookingDetailsCard({
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row gap-2">
-          <div className="flex gap-2 w-full sm:w-auto flex-1">
+        <div className="flex flex-col sm:flex-row gap-2 justify-between items-center">
+          <div className="flex gap-2 items-center w-full sm:w-auto">
+            <BookingStatusSelector 
+                bookingId={booking.id} 
+                currentStatus={booking.status} 
+                onStatusChange={onStatusChange}
+            />
             {booking.status === 'confirmed' && (
-              <>
-                <Button 
-                  variant="outline" 
-                  onClick={() => onStatusChange('cancelled')}
-                  className="flex-1 text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 hover:text-red-700"
-                >
-                  Cancel
-                </Button>
                 <CheckInButton bookingId={booking.id} currentStatus={booking.status} />
-              </>
-            )}
-            {booking.status === 'confirmed' && (
-              <>
-                <Button 
-                  variant="outline" 
-                  onClick={() => onStatusChange('cancelled')}
-                  className="flex-1 text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 hover:text-red-700"
-                >
-                  Cancel
-                </Button>
-                <Button 
-                  variant="outline" 
-                  onClick={() => onStatusChange('no-show')}
-                  className="flex-1 text-gray-600 border-gray-200 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700"
-                >
-                  No Show
-                </Button>
-              </>
             )}
           </div>
-          <div className="flex gap-2 w-full sm:w-auto">
+          <div className="flex gap-2 w-full sm:w-auto justify-end">
             <Button variant="ghost" onClick={onClose}>
               Close
-            </Button>
-            <Button onClick={onGoToPOS}>
-              Go to POS
             </Button>
           </div>
         </div>

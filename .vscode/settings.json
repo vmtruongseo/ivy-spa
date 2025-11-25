@@ -80,6 +80,10 @@
         {
             "filePath": "Project_Plan\\architecture\\OPERATIONAL-USER-FLOW.md",
             "group": "Default"
+        },
+        {
+            "filePath": "Project_Plan\\analysis\\PWA-PUSH-NOTIFICATION-STRATEGY.md",
+            "group": "Default"
         }
     ],
     "favorites.sortOrder": "DESC"

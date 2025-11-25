@@ -21,7 +21,7 @@ export function InstallPrompt() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 z-50 animate-in slide-in-from-bottom-4 fade-in">
+    <div className="fixed bottom-4 left-4 right-4 md:left-4 md:right-auto md:w-96 z-50 animate-in slide-in-from-bottom-4 fade-in">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-4 border border-gray-200 dark:border-gray-700">
         <div className="flex items-start justify-between">
           <div className="flex-1">
@@ -30,12 +30,12 @@ export function InstallPrompt() {
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
               {isIOS 
-                ? "Install our app for a better experience. Tap 'Share' then 'Add to Home Screen'."
-                : "Install our app for quick access to bookings and exclusive offers."}
+                ? "To install: Tap the Share button below, then select 'Add to Home Screen'."
+                : "Thêm thông tin cài đặt để nhận thêm nhiều ưu đãi coupon"}
             </p>
             
             {isIOS ? (
-              <div className="flex items-center gap-2 text-sm text-gray-500 bg-gray-50 dark:bg-gray-900 p-2 rounded">
+              <div className="flex items-center gap-2 text-sm text-gray-500 bg-gray-50 dark:bg-gray-900 p-2 rounded border border-gray-100">
                 <Share className="w-4 h-4" />
                 <span>Tap Share</span>
                 <span>→</span>

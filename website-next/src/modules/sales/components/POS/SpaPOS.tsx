@@ -15,6 +15,7 @@ import POSOrderList from './POSOrderList';
 import QuickCheckIn from './QuickCheckIn';
 import PaymentModal from './PaymentModal';
 import { useRouter, useSearchParams } from 'next/navigation';
+import PushNotificationBell from '@/components/PushNotificationBell';
 
 import { getServiceImage, getProductImage } from '@/lib/image-fallback';
 
@@ -609,6 +610,7 @@ export default function SpaPOS() {
                             </button>
                         </div>
                     )}
+                    <PushNotificationBell />
                 </header>
 
                 {/* Content Area */}

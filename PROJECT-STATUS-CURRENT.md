@@ -1,7 +1,7 @@
 # IVY Beauty & Spa - Project Status Report
 **Date:** November 24, 2025 (Current)
 **Project:** Medical Aesthetics - Full Stack (Website + WebApp PWA)
-**Version:** Website 2.0.0 (Next.js Migration) | **TypeScript Migration 100% ✅ COMPLETE**
+**Version:** Website 2.1.0 (Phase 3: Inventory & Marketing) | **TypeScript Migration 100% ✅ COMPLETE**
 
 > ℹ️ **Note:** This file is the **Single Source of Truth** for the current project status.
 > For detailed November status, see `Project_Plan/PROJECT-STATUS-2025-11.md`.
@@ -10,45 +10,46 @@
 
 ## 🚀 Developer Quick Start & Next Steps
 
-### 🎯 Immediate Priorities (Booking & POS Phase)
+### 🎯 Immediate Priorities (Phase 3: Inventory & Marketing)
 
-#### 1. Booking System (Backend + Frontend)
+#### 1. Inventory Management (Sales Module)
 
-**Goal:** Enable real-time booking with Payload CMS.
+**Goal:** Automate stock deduction and tracking.
 
-- [x] **Step 1:** Create `src/modules/service-ops/collections/Bookings.ts`.
-- [x] **Step 2:** Implement `POST /api/bookings` and `GET /api/booking/slots`.
-- [x] **Step 3:** Connect `BookingPage` UI to real APIs.
-- [x] **Status:** ✅ **Integrated** (Ready for Testing)
+- [x] **Step 1:** Update `Products` collection with stock fields.
+- [x] **Step 2:** Implement `deductStock` hook in `Orders`.
+- [x] **Step 3:** Implement Low Stock Alerts.
+- [x] **Step 4:** Implement Service Consumables (Deduct products used in services).
+- [x] **Status:** ✅ **Integrated & Verified**
 
-#### 2. POS System (Staff Interface)
+#### 2. Marketing & Loyalty (Marketing Module)
 
-**Goal:** Port SmartMeal POS to IVY Spa (Tiffany Blue Theme).
+**Goal:** Drive retention with coupons and points.
 
-- [x] **Step 1:** Create `src/modules/sales/collections/Orders.ts` (Service + Product support).
-- [x] **Step 2:** Create `SpaPOS` component in `src/modules/sales/components`.
-- [x] **Step 3:** Implement Checkout logic.
-- [x] **Status:** ✅ **Integrated** (Ready for Testing)
+- [x] **Step 1:** Create `Coupons` collection.
+- [x] **Step 2:** Implement `validateCoupon` API.
+- [x] **Step 3:** Update POS to accept coupons.
+- [x] **Step 4:** Loyalty Points (Auto-award on order completion).
+- [x] **Status:** ✅ **Integrated & Verified**
 
-#### 3. Admin Dashboard (Staff Interface)
+#### 3. Reporting & Analytics (Analytics Module)
 
-**Goal:** Provide operational visibility.
+**Goal:** Provide actionable insights.
 
-- [x] **Step 1:** Create Booking Calendar (`/dashboard/calendar`).
-- [x] **Step 2:** Create Revenue Report (`/dashboard/revenue`).
-- [x] **Step 3:** Implement Reporting APIs.
-- [x] **Status:** ✅ **Integrated** (Ready for Testing)
+- [x] **Step 1:** Create Daily Revenue Report API.
+- [x] **Step 2:** Create Staff Performance Report API.
+- [x] **Step 3:** Visualize data in Admin Dashboard (Top Services/Staff).
+- [x] **Status:** ✅ **Integrated & Verified**
 
-#### 4. Customer Portal (Client Interface)
+### ✅ Completed Phases
 
-**Goal:** Enable customers to manage their account and bookings.
+#### Phase 2: Booking & POS (November 2025)
 
-- [x] **Step 1:** Create Login & Register Pages (`/login`, `/register`).
-- [x] **Step 2:** Create Account Dashboard Layout (`/account`).
-- [x] **Step 3:** Connect Booking History to API.
-- [x] **Step 4:** Connect Order History to API.
-- [x] **Step 5:** Implement Profile Editing.
-- [x] **Status:** ✅ **Integrated** (Ready for Testing)
+- [x] **Booking System:** Real-time booking with Payload CMS.
+- [x] **POS System:** Staff interface for orders and check-in.
+- [x] **Customer Portal:** Account management and history.
+- [x] **Service Ops:** Automated Aftercare & Beauty Journey tracking.
+- [x] **Notifications:** Email confirmation and aftercare instructions.
 
 ### 🛠️ Development Commands
 
@@ -89,13 +90,40 @@ npx expo start    # Start mobile dev server
 
 ## 🆕 LATEST UPDATES (November 24, 2025)
 
+### POS System Enhancements ✅
+- **Consent Signing UX:**
+  - **Dynamic Intake Fields:** Added support for Text, Textarea, Boolean, Select, and Date inputs.
+  - **Smart Validation:** Enforced "Scroll to Read" and mandatory "I Agree" checkbox.
+  - **Signature Pad:** Implemented dynamic resizing and "Hover-to-Draw" for instant interaction.
+- **Navigation:** Implemented URL-based tab switching (`?tab=booking|orders|checkout`) for better state persistence.
+- **Booking List:** Added status filters (All, Pending, Confirmed, Checked-in, Completed, Cancelled) with API integration.
+- **Order List:** Added "Expand/Collapse" functionality for orders with many items to improve readability.
+- **Journey Tracker:** Enhanced `BookingJourneyTracker` to support intermediate "points" (Pre-T, Consent, Post-Care) alongside main steps.
+- **UI Fixes:** Fixed `CheckInModal` dropdown transparency and adjusted `BookingDetailsCard` spacing.
+
 ### Admin UI & CMS Stability ✅
 - **Admin Crash Fixed:** Switched from Lexical to Slate Editor to resolve `useConfig` context error.
-- **Treatment Instructions:** Implemented fallback `textarea` fields to ensure collection usability.
-- **Seed Script:** Updated `app/api/seed/instructions/route.ts` to support new data structure.
-- **Import Map:** Fixed `payload generate:importmap` issues by temporarily disabling custom components.
+
+### Inventory & Frontend Enhancements ✅
+- **Inventory:** Implemented "Consumables" logic to deduct stock for products used in services.
+- **Beauty Journeys:** Created dynamic Detail Page (`/beauty-journeys/[id]`) with Before/After gallery and Treatment Timeline.
+
+### Notification System & Dashboard ✅
+
+- **Order Confirmation:** Implemented automated email confirmation for new orders using Payload Tasks.
+- **Low Stock Alerts:** Implemented automated email alerts to admins when product stock falls below threshold.
+- **Dashboard:** Added "Custom Range" date picker to the Dashboard filter for flexible reporting.
+- **Bug Fix:** Fixed Admin UI layout issue preventing image uploads.
+
+### Notification System & Admin Enhancements ✅
+
+- **Jobs Queue:** Implemented Payload Jobs Queue for asynchronous email sending.
+- **Email Notifications:** Added automated emails for Booking Confirmation, Aftercare, Order Confirmation, and Low Stock Alerts.
+- **Admin Dashboard:** Added Date Range Picker for custom reporting periods.
+- **Order Tracking:** Implemented public order tracking page.
 
 ### Build System & Branding ✅
+
 - **Build Fixed:** `npm run build` passing in `website-next`.
 - **Admin Branding:** Custom Icon/Logo restored.
 - **Types:** `payload-types.ts` manually generated to resolve circular dependency issues during build.

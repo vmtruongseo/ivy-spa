@@ -1,9 +1,9 @@
 # IVY Beauty & Spa - Complete Project Documentation
 
 **Project:** IVY Beauty & Spa - Medical Aesthetics Website + WebApp PWA  
-**Version:** Website 1.6.0 | WebApp 0.1.0 (Planning)  
-**Status:** Website 99% Complete | WebApp Planning Phase  
-**Last Updated:** November 20, 2025
+**Version:** Website 2.1.0 (Next.js Migration) | WebApp 0.1.0 (Integrated)  
+**Status:** Website 99% Complete | WebApp Integrated in Next.js  
+**Last Updated:** November 24, 2025
 
 ---
 
@@ -40,7 +40,7 @@
 IVY Beauty & Spa is a **dual-track project** consisting of:
 
 1. **Public-Facing Website** (99% Complete) - Luxury medical aesthetics brand showcasing services, facilities, team, and enabling online booking + e-commerce
-2. **WebApp PWA** (Planning Phase) - Staff management system for operations, CRM, compliance, and analytics
+2. **WebApp PWA** (Integrated) - Staff management system for operations, CRM, compliance, and analytics. Now integrated into the Next.js platform.
 
 **Design Philosophy:** Timeless Elegance inspired by Tiffany & Co. - Clean, minimal, sophisticated.
 
@@ -50,7 +50,15 @@ IVY Beauty & Spa is a **dual-track project** consisting of:
 
 ```
 IVY spa/
-├── Website/                    # 🟢 MAIN TypeScript Codebase (Source of Truth)
+├── website-next/               # 🟢 MAIN Next.js + Payload CMS Codebase (Source of Truth)
+│   ├── src/
+│   │   ├── app/                # Next.js App Router
+│   │   ├── components/         # React Components
+│   │   ├── modules/            # Modular Monolith (Core, Sales, ServiceOps)
+│   │   └── ...
+│   └── ...
+│
+├── Website/                    # 🟡 LEGACY TypeScript Codebase (Reference)
 │   ├── assets/                 # Static assets (images, css, js)
 │   ├── components/             # Reusable UI components
 │   ├── pages/                  # Page templates
@@ -88,15 +96,21 @@ IVY spa/
 
 1. **Clone & Open**
    ```bash
-   git clone [repository-url]
+   git clone https://github.com/vmtruong/ivy-spa-platform.git
    cd "IVY spa"
    code .
    ```
 
-2. **Install Live Server** (VS Code Extension)
-   - Extensions → Search "Live Server" → Install
+2. **Run Next.js Platform (Website + WebApp)**
+   ```bash
+   cd website-next
+   npm install
+   npm run dev
+   ```
+   - Website: `http://localhost:3000`
+   - Admin Panel: `http://localhost:3000/admin`
 
-3. **Run Website**
+3. **Run Legacy Website (Static)**
    - Right-click `Website/home.html`
    - "Open with Live Server"
    - Opens at `http://localhost:5500`

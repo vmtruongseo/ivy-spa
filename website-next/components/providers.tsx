@@ -10,6 +10,7 @@ import { CartProvider } from "@/components/features/cart/CartContext";
 import { QuickViewProvider } from "@/components/features/quickview/QuickViewContext";
 import { QuickViewModal } from "@/components/features/quickview/QuickViewModal";
 import { Toaster } from "sonner";
+import { PushNotificationProvider } from "@/contexts/PushNotificationContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -20,9 +21,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
             <Suspense fallback={null}>
               <BookingProvider>
                 <QuickViewProvider>
-                  {children}
-                  <QuickViewModal />
-                  <Toaster position="top-center" richColors />
+                  <PushNotificationProvider>
+                    {children}
+                    <QuickViewModal />
+                    <Toaster position="top-center" richColors />
+                  </PushNotificationProvider>
                 </QuickViewProvider>
               </BookingProvider>
             </Suspense>

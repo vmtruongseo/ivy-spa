@@ -4,10 +4,14 @@ import { useState } from 'react';
 import { X, Phone, CalendarCheck, Headset } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useBooking } from '@/components/features/booking/BookingContext';
+import PushNotificationBell from '@/components/PushNotificationBell';
 
 export function QuickContactDock() {
   const [isOpen, setIsOpen] = useState(false);
   const { openBooking } = useBooking();
+
+  // Debug log to verify rendering
+  console.log('QuickContactDock rendered');
 
   return (
     <div id="quick-contact-dock" className="fixed right-5 bottom-5 z-[9998] flex flex-col items-end gap-4">
@@ -86,6 +90,16 @@ export function QuickContactDock() {
             </svg>
           </div>
         </a>
+      </div>
+
+      {/* Notifications (Always Visible) */}
+      <div className="group flex items-center gap-3 z-50">
+        <span className="bg-white text-ivy-text-primary px-3 py-1.5 rounded-lg shadow-md text-sm font-medium opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none">
+          Thông báo
+        </span>
+        <div className="flex-shrink-0">
+          <PushNotificationBell placement="dock" />
+        </div>
       </div>
       
       {/* Main Contact Toggle Button */}

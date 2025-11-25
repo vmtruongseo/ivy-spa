@@ -1,7 +1,7 @@
 # Phân Tích & Đánh Giá Kiến Trúc Hệ Thống: Unified Payload CMS + Next.js vs. SmartMeal (Firebase)
 
-**Ngày:** 23/11/2025
-**Trạng thái:** Đề xuất Chiến lược (Strategic Recommendation)
+**Ngày:** 24/11/2025 (Updated)
+**Trạng thái:** ✅ **Đã Chốt & Đang Triển Khai** (Decided & Implementing)
 **Mục tiêu:** Xác định lộ trình phát triển tối ưu cho hệ thống quản lý IVY Beauty & Spa (WebApp).
 
 ---
@@ -12,9 +12,20 @@
 
 Nên giữ lại **SmartMeal + Firebase** (Hybrid) hay chuyển đổi hoàn toàn sang **Payload CMS + Next.js** (Unified)?
 
-### 👉 Khuyến nghị: CHUYỂN ĐỔI (MIGRATE) sang Payload CMS + Next.js (Unified Stack)
+### 👉 Quyết định: CHUYỂN ĐỔI (MIGRATE) sang Payload CMS + Next.js (Unified Stack)
 
-Chúng tôi khuyến nghị **không nên** giữ lại Firebase làm backend chính song song với PayloadCMS, mà hãy sử dụng **PayloadCMS làm Single Source of Truth (Nguồn dữ liệu duy nhất)**.
+Chúng tôi đã quyết định **không** giữ lại Firebase làm backend chính song song với PayloadCMS, mà sử dụng **PayloadCMS làm Single Source of Truth (Nguồn dữ liệu duy nhất)**.
+
+### 🔄 Cập nhật Tiến độ (Progress Update - Nov 24, 2025)
+
+Chúng ta đã hoàn thành các bước quan trọng trong lộ trình chuyển đổi:
+
+1.  **Booking System:** Đã tích hợp hoàn toàn vào Payload CMS (`Bookings` collection).
+2.  **POS System:** Đã port thành công giao diện từ SmartMeal sang Next.js và kết nối API Payload.
+3.  **Notification System:** Đã thay thế Firebase Cloud Functions bằng **Payload Jobs Queue** để gửi email (Order Confirmation, Low Stock).
+4.  **Inventory:** Đã triển khai logic trừ kho tự động (Hooks) trực tiếp trong Payload.
+
+---
 
 ### 📊 Bảng so sánh giải pháp
 
@@ -77,28 +88,31 @@ Tính năng dùng thẻ từ để check-in hoặc thanh toán ví trả trướ
 | **Đọc/Ghi thẻ** | Dùng WebNFC API (Client-side). Logic nằm ở React Component. | Dùng WebNFC API (Client-side). Logic y hệt, copy sang được ngay. | **Hòa**. Vì WebNFC chạy trên trình duyệt, không phụ thuộc Backend.                                      |
 | **Mapping Data**   | Map `CardID` -> `Student` trong Firestore.                 | Map `CardID` -> `Customer` trong MongoDB (Payload).               | **Payload tốt hơn**. Dễ dàng join data để xem lịch sử điều trị, công nợ của khách khi quẹt thẻ. |
 
-### 3. PWA (Progressive Web App)
+### 3. PWA (Progressive Web App) - Advanced Features
 
+**Tham khảo:** [What PWA Can Do](https://whatpwacando.today/)
 
-A showcase of what is possible with Progressive Web Apps today.
+Chúng ta sẽ nâng cấp PWA từ mức cơ bản (Offline) lên mức nâng cao (App-like Experience).
 
-A Progressive Web App (PWA) is a website that can be installed on your device and provide an app-like experience: https://whatpwacando.today/
+| Tính năng | Mô tả | Triển khai (Next.js 16) |
+| :--- | :--- | :--- |
+| **Install Prompt** | Tùy chỉnh giao diện cài đặt App thay vì popup mặc định của trình duyệt. | Capture event `beforeinstallprompt` và hiển thị nút "Install App" trong Menu. |
+| **App Shortcuts** | Menu nhanh khi nhấn giữ icon App (Ví dụ: "New Booking", "Check-in"). | Config `shortcuts` trong `app/manifest.ts`. |
+| **App Badging** | Hiển thị số thông báo chưa đọc trên icon App (chấm đỏ). | Dùng `navigator.setAppBadge(count)` trong Service Worker. |
+| **Share Target** | Cho phép chia sẻ ảnh/file từ App khác vào IVY Spa (Ví dụ: Chụp ảnh hóa đơn). | Config `share_target` trong Manifest và xử lý POST request. |
 
-https://nextjs.org/docs/app/guides/progressive-web-apps
+### 4. Push Notification (Modular System)
 
+Nâng cấp từ hệ thống Email Notification hiện tại lên **Modular Notification System** đa kênh.
 
-Biến web thành App cài trên iPad/Điện thoại nhân viên.
+**Mô hình:**
+`Event` (Booking Created) -> `Notification Service` -> `Channel Dispatcher` (Email/Push/SMS) -> `User`
 
-| Đặc điểm         | SmartMeal (Firebase)                        | Payload CMS + Next.js (Unified)                                     | Đánh giá & Giải pháp                                                                      |
-| :------------------- | :------------------------------------------ | :------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------- |
-| **Cài đặt** | Dùng `vite-plugin-pwa`.                  | Dùng `@ducanh2912/next-pwa` hoặc `next-pwa`.                  | **Hòa**. Cả 2 đều hỗ trợ tốt việc tạo `manifest.json` và `service-worker`. |
-| **Update**     | Cần reload lại trang để update SW mới. | Next.js xử lý caching và revalidation tốt hơn ở phía server. | **Next.js nhỉnh hơn**. Dễ quản lý version của App hơn.                            |
-
-### 4. Push Notification (Thông báo lịch hẹn/CSKH)
-
-| Đặc điểm        | SmartMeal (Firebase)                                                      | Payload CMS + Next.js (Unified)                             | Đánh giá & Giải pháp                                                                                                                                                                           |
-| :------------------ | :------------------------------------------------------------------------ | :---------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hạ tầng** | Dùng sẵn**Firebase Cloud Messaging (FCM)**. Tích hợp cực sâu. | Vẫn nên dùng**FCM** nhưng gọi từ Payload Hooks. | **Kết hợp**. Dù dùng Payload, ta vẫn cần Firebase Project (chỉ riêng module FCM) để gửi noti. Payload sẽ đóng vai trò trigger (ví dụ: `afterChange` booking -> gửi noti). |
+| Đặc điểm | SmartMeal (Firebase) | Payload CMS + Next.js (Unified) | Đánh giá & Giải pháp |
+| :--- | :--- | :--- | :--- |
+| **Hạ tầng** | Firebase Cloud Messaging (FCM). | **Web Push Protocol (VAPID)**. Không phụ thuộc Firebase. | **Web Push thắng**. Chuẩn web native, không cần config Firebase phức tạp. Dùng thư viện `web-push` trong Payload. |
+| **Targeting** | Gửi theo Topic hoặc Token. | **Granular Targeting**. Gửi theo User ID, Role (Staff/Admin), Group (VIP). | **Payload thắng**. Dữ liệu User nằm ngay trong DB, dễ dàng query để gửi đúng người. |
+| **Quản lý** | Console Firebase rời rạc. | **Admin UI tích hợp**. Xem lịch sử gửi, trạng thái gửi ngay trong Payload Admin. | **Payload thắng**. Trải nghiệm quản trị liền mạch. |
 
 ### 5. Packages & Memberships (Liệu trình/Gói thẻ)
 

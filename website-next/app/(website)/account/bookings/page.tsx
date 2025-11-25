@@ -50,8 +50,8 @@ export default async function BookingsPage() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-playfair font-bold text-lg text-ivy-text">
                       {Array.isArray(booking.service) 
-                        ? booking.service.map((s: any) => s.name?.en || s.name?.vi).join(', ')
-                        : booking.service?.name?.en || booking.service?.name?.vi || 'Service'}
+                        ? booking.service.map((s: any) => s.name?.en || s.name?.vi || s.name).join(', ')
+                        : booking.service?.name?.en || booking.service?.name?.vi || booking.service?.name || 'Service'}
                     </h3>
                     <Badge variant={
                       booking.status === 'confirmed' ? 'default' : 
@@ -73,7 +73,7 @@ export default async function BookingsPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-ivy-primary" />
-                      <span>{booking.location?.name?.en || booking.location?.name?.vi || 'Location'}</span>
+                      <span>{booking.location?.name?.en || booking.location?.name?.vi || booking.location?.name || 'Location'}</span>
                     </div>
                   </div>
                 </div>

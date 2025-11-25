@@ -1,84 +1,68 @@
 # IVY Beauty & Spa - WebApp PWA Architecture
 
-**Date:** November 17, 2025  
-**Purpose:** Progressive Web App architecture for management system  
-**Tech Stack:** React/Vue.js + Service Workers + IndexedDB  
-**Status:** Planning - Pending implementation
+**Date:** November 24, 2025 (Updated)
+**Purpose:** Progressive Web App architecture for management system (POS & Staff Dashboard)
+**Tech Stack:** Next.js 15 (App Router) + Payload CMS + MongoDB + Tailwind CSS
+**Status:** Implementation Phase
 
 ---
 
 ## 📋 PWA OVERVIEW
 
-**What is PWA?**
-Progressive Web App combines the best of web and native apps:
-- **Installable:** Add to home screen like native app
-- **Offline-capable:** Works without internet connection
-- **Fast:** Instant loading with caching strategies
-- **Engaging:** Push notifications and background sync
-- **Responsive:** Works on any device (desktop, tablet, mobile)
+**Context:**
+The PWA implementation is integrated directly into the `website-next` Modular Monolith. It primarily serves the **Staff** and **POS** modules to ensure business continuity during internet outages.
 
-**IVY Spa PWA Goals:**
-1. Enable staff to work offline during internet outages
-2. Reduce load times to < 2 seconds
-3. Send push notifications for new bookings
-4. Provide app-like experience without app store
-5. Auto-update without user intervention
+**Core Goals:**
+1.  **Offline POS:** Allow creating orders and checking in customers without internet.
+2.  **Performance:** Instant loading for Staff Dashboard.
+3.  **Device Agnostic:** Installable on iPad (Reception), Mobile (Therapists), and Desktop (Admin).
+4.  **Sync:** Automatic background synchronization when connection is restored.
 
 ---
 
-## 🏗️ ARCHITECTURE OVERVIEW
+## 🏗️ ARCHITECTURE OVERVIEW (Next.js Modular Monolith)
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                      USER DEVICES                            │
-│  Desktop Browser   Tablet   Mobile Browser   Android/iOS    │
+│  iPad (POS)    Mobile (Staff)    Desktop (Admin)            │
 └────────────────────────┬────────────────────────────────────┘
                          │
                          ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                    PWA APPLICATION                           │
+│                    NEXT.JS PWA LAYER                         │
 │  ┌───────────────────────────────────────────────────────┐  │
-│  │              SERVICE WORKER LAYER                      │  │
-│  │  • Request interception                               │  │
-│  │  • Cache management                                   │  │
-│  │  • Background sync                                    │  │
-│  │  • Push notification handling                         │  │
+│  │              SERVICE WORKER (next-pwa)                 │  │
+│  │  • Asset Caching (JS, CSS, Images)                    │  │
+│  │  • API Response Caching (Stale-while-revalidate)      │  │
+│  │  • Offline Fallback Pages                             │  │
 │  └───────────────────────────────────────────────────────┘  │
 │                         │                                    │
 │  ┌──────────────────────┼──────────────────────────────┐   │
 │  │                      ▼                               │   │
 │  │  ┌─────────────────────────────────────────────┐    │   │
-│  │  │         FRONTEND (React/Vue.js)             │    │   │
-│  │  │  • Component-based UI                       │    │   │
-│  │  │  • State management (Redux/Pinia)           │    │   │
-│  │  │  • Router (React Router/Vue Router)         │    │   │
-│  │  │  • UI Library (Material-UI/Tailwind)        │    │   │
+│  │  │         CLIENT COMPONENTS (React)           │    │   │
+│  │  │  • POS Interface                            │    │   │
+│  │  │  • SWR / TanStack Query (Data Fetching)     │    │   │
+│  │  │  • IDB (IndexedDB Wrapper)                  │    │   │
 │  │  └─────────────────────────────────────────────┘    │   │
 │  │                      │                               │   │
 │  │                      ▼                               │   │
 │  │  ┌─────────────────────────────────────────────┐    │   │
-│  │  │         LOCAL STORAGE LAYER                 │    │   │
-│  │  │  • IndexedDB (offline data)                 │    │   │
-│  │  │  • LocalStorage (user preferences)          │    │   │
-│  │  │  • SessionStorage (temp data)               │    │   │
+│  │  │         OFFLINE STORAGE (IndexedDB)         │    │   │
+│  │  │  • Products (Catalog Cache)                 │    │   │
+│  │  │  • Pending Orders (Sync Queue)              │    │   │
+│  │  │  • Customers (Lite Cache)                   │    │   │
 │  │  └─────────────────────────────────────────────┘    │   │
 │  └──────────────────────────────────────────────────────┘   │
 └────────────────────────┬────────────────────────────────────┘
-                         │
+                         │ (Online Only)
                          ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                    API GATEWAY                               │
-│  • Authentication (JWT)                                      │
-│  • Rate limiting                                             │
-│  • Request validation                                        │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   BACKEND API (REST)                         │
-│  • Node.js + Express OR Laravel                              │
-│  • PostgreSQL database                                       │
-│  • Redis cache                                               │
+│                   SERVER SIDE (Payload CMS)                  │
+│  • Next.js Server Actions / API Routes                       │
+│  • Payload Local API (Direct DB Access)                      │
+│  • MongoDB (Atlas)                                           │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -173,311 +157,235 @@ Progressive Web App combines the best of web and native apps:
 
 ---
 
-## ⚙️ SERVICE WORKER
+## ⚙️ SERVICE WORKER STRATEGY (Official Next.js Guide)
 
-**File:** `public/service-worker.js`
+**Reference:** [Next.js PWA Guide](https://nextjs.org/docs/app/guides/progressive-web-apps)
 
-### Service Worker Lifecycle
+### 1. Web App Manifest (Native)
+Instead of a static `public/manifest.json`, we use the Next.js Metadata API.
 
-```javascript
-// 1. INSTALL - Cache static assets
-self.addEventListener('install', (event) => {
-    console.log('[SW] Installing Service Worker...');
-    
-    event.waitUntil(
-        caches.open('ivy-spa-v1-static').then((cache) => {
-            console.log('[SW] Precaching App Shell');
-            return cache.addAll([
-                '/',
-                '/index.html',
-                '/static/css/main.css',
-                '/static/js/main.js',
-                '/icons/icon-192x192.png',
-                '/offline.html'
-            ]);
-        })
-    );
-    
-    // Force new SW to take control immediately
-    self.skipWaiting();
-});
+**File:** `app/manifest.ts`
 
-// 2. ACTIVATE - Clean up old caches
-self.addEventListener('activate', (event) => {
-    console.log('[SW] Activating Service Worker...');
-    
-    const cacheWhitelist = ['ivy-spa-v1-static', 'ivy-spa-v1-dynamic'];
-    
-    event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
-                cacheNames.map((cacheName) => {
-                    if (!cacheWhitelist.includes(cacheName)) {
-                        console.log('[SW] Deleting old cache:', cacheName);
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        })
-    );
-    
-    // Take control of all clients immediately
-    return self.clients.claim();
-});
+```typescript
+import { MetadataRoute } from 'next'
 
-// 3. FETCH - Handle network requests
-self.addEventListener('fetch', (event) => {
-    const { request } = event;
-    const url = new URL(request.url);
-    
-    // API requests: Network First strategy
-    if (url.origin === 'https://api.ivybeautyandspa.ca') {
-        event.respondWith(networkFirstStrategy(request));
-    }
-    // Static assets: Cache First strategy
-    else if (request.destination === 'image' || 
-             request.destination === 'style' || 
-             request.destination === 'script') {
-        event.respondWith(cacheFirstStrategy(request));
-    }
-    // HTML pages: Network First with cache fallback
-    else {
-        event.respondWith(networkFirstStrategy(request));
-    }
-});
-```
-
-### Caching Strategies
-
-**1. Cache First (Static Assets)**
-```javascript
-async function cacheFirstStrategy(request) {
-    const cache = await caches.open('ivy-spa-v1-static');
-    const cachedResponse = await cache.match(request);
-    
-    if (cachedResponse) {
-        console.log('[SW] Serving from cache:', request.url);
-        return cachedResponse;
-    }
-    
-    console.log('[SW] Fetching from network:', request.url);
-    const networkResponse = await fetch(request);
-    
-    // Cache the new response
-    cache.put(request, networkResponse.clone());
-    
-    return networkResponse;
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: 'IVY Beauty & Spa',
+    short_name: 'IVY Spa',
+    description: 'Spa management system',
+    start_url: '/',
+    display: 'standalone',
+    background_color: '#FFFAFB',
+    theme_color: '#0ABAB5',
+    icons: [
+      {
+        src: '/icons/icon-192x192.png',
+        sizes: '192x192',
+        type: 'image/png',
+      },
+      {
+        src: '/icons/icon-512x512.png',
+        sizes: '512x512',
+        type: 'image/png',
+      },
+    ],
+  }
 }
 ```
 
-**2. Network First (API Calls)**
+### 2. Service Worker (Manual Implementation)
+We implement a manual `public/sw.js` to handle Push Notifications and basic caching, as recommended by the official guide for maximum control and reliability.
+
+**File:** `public/sw.js`
+
 ```javascript
-async function networkFirstStrategy(request) {
-    try {
-        const networkResponse = await fetch(request);
-        
-        // Cache successful API responses
-        if (networkResponse.ok) {
-            const cache = await caches.open('ivy-spa-v1-dynamic');
-            cache.put(request, networkResponse.clone());
-        }
-        
-        return networkResponse;
-    } catch (error) {
-        console.log('[SW] Network failed, trying cache:', request.url);
-        
-        const cachedResponse = await caches.match(request);
-        
-        if (cachedResponse) {
-            return cachedResponse;
-        }
-        
-        // Return offline page for navigation requests
-        if (request.mode === 'navigate') {
-            return caches.match('/offline.html');
-        }
-        
-        // Return offline JSON for API requests
-        return new Response(
-            JSON.stringify({ 
-                error: 'Offline', 
-                message: 'No network connection' 
-            }),
-            { 
-                status: 503, 
-                headers: { 'Content-Type': 'application/json' } 
-            }
-        );
+self.addEventListener('push', function (event) {
+  if (event.data) {
+    const data = event.data.json()
+    const options = {
+      body: data.body,
+      icon: data.icon || '/icons/icon-192x192.png',
+      badge: '/icons/badge-72x72.png',
+      vibrate: [100, 50, 100],
+      data: {
+        dateOfArrival: Date.now(),
+        primaryKey: '2',
+        url: data.url || '/'
+      },
     }
+    event.waitUntil(self.registration.showNotification(data.title, options))
+  }
+})
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close()
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+      if (clientList.length > 0) {
+        let client = clientList[0]
+        for (let i = 0; i < clientList.length; i++) {
+          if (clientList[i].focused) {
+            client = clientList[i]
+          }
+        }
+        return client.focus()
+      }
+      return clients.openWindow(event.notification.data.url)
+    })
+  )
+})
+```
+
+### 3. Service Worker Registration
+Register the service worker in a client component (e.g., `app/PWAInit.tsx`).
+
+```tsx
+'use client'
+import { useEffect } from 'react'
+
+export function PWAInit() {
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((registration) => console.log('Scope: ', registration.scope))
+        .catch((err) => console.error('SW Registration Failed: ', err))
+    }
+  }, [])
+  return null
 }
 ```
 
-**3. Stale While Revalidate (Dashboard Data)**
-```javascript
-async function staleWhileRevalidate(request) {
-    const cache = await caches.open('ivy-spa-v1-dynamic');
-    const cachedResponse = await cache.match(request);
-    
-    const fetchPromise = fetch(request).then((networkResponse) => {
-        cache.put(request, networkResponse.clone());
-        return networkResponse;
-    });
-    
-    // Return cached response immediately, update in background
-    return cachedResponse || fetchPromise;
-}
+### 4. Offline Support (Serwist)
+For advanced offline caching (Stale-While-Revalidate), the official docs mention **Serwist**.
+*Note: Requires Webpack configuration.*
+
+**File:** `next.config.ts` (if using Serwist)
+
+```typescript
+const withSerwist = require("@serwist/next").default({
+  swSrc: "app/sw.ts",
+  swDest: "public/sw.js",
+});
+
+export default withSerwist(nextConfig);
 ```
 
 ---
 
-## 🔔 PUSH NOTIFICATIONS
+## 🔔 PUSH NOTIFICATIONS (Advanced Modular System)
 
-### Server-Side: Send Push Notification
+**Strategy:** [Detailed Analysis](/Project_Plan/analysis/PWA-PUSH-NOTIFICATION-STRATEGY.md)
 
-**Endpoint:** `POST /notifications/push`
+We are implementing a **Modular Notification System** that supports multiple channels (Email, Push, In-App) and granular targeting.
 
-```javascript
-// Backend (Node.js + web-push library)
-const webpush = require('web-push');
+### 1. Architecture
 
-// VAPID keys (generate once, store securely)
-const vapidKeys = {
-    publicKey: 'BKxK...',
-    privateKey: 'f3a...'
-};
+```
+[Trigger Event] -> [Notification Service] -> [Channel Dispatcher] -> [User Device]
+(e.g., Booking)    (Payload CMS)             (Web Push / Email)      (Browser SW)
+```
 
-webpush.setVapidDetails(
+### 2. Data Model (Payload CMS)
+
+*   **PushSubscriptions:** Stores VAPID tokens linked to Users.
+*   **Notifications:** Stores history of sent messages (Title, Body, Target, Status).
+
+### 3. Server-Side: Sending Logic
+
+**File:** `src/modules/core/tasks/sendPushNotification.ts`
+
+```typescript
+import webpush from 'web-push';
+
+export const sendPushNotification = async (subscription, payload) => {
+  webpush.setVapidDetails(
     'mailto:admin@ivybeautyandspa.ca',
-    vapidKeys.publicKey,
-    vapidKeys.privateKey
-);
+    process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+    process.env.VAPID_PRIVATE_KEY!
+  );
 
-// Send notification to subscribed clients
-async function sendPushNotification(subscription, payload) {
-    try {
-        await webpush.sendNotification(subscription, JSON.stringify(payload));
-        console.log('Push notification sent');
-    } catch (error) {
-        console.error('Push notification failed:', error);
-    }
-}
-
-// Example: New booking notification
-const payload = {
-    title: 'New Booking',
-    body: 'Trần Thị B booked Facial Treatment at 14:00',
-    icon: '/icons/icon-192x192.png',
-    badge: '/icons/badge-72x72.png',
-    data: {
-        booking_id: 'uuid',
-        url: '/bookings/uuid'
-    }
+  try {
+    await webpush.sendNotification(subscription, JSON.stringify(payload));
+  } catch (error) {
+    console.error('Push failed:', error);
+  }
 };
-
-sendPushNotification(userSubscription, payload);
 ```
 
-### Client-Side: Subscribe to Push
+### 4. Targeting Capabilities
 
-**File:** `src/utils/pushNotifications.js`
+*   **Broadcast:** Send to all subscribed users.
+*   **Role-Based:** Send to all 'staff' or 'admin'.
+*   **Group-Based:** Send to 'VIP Customers'.
+*   **Individual:** Send to specific `userId`.
 
+---
+
+## 🚀 ADVANCED PWA FEATURES
+
+To enhance the "App-like" feel, we implement:
+
+### 1. App Shortcuts (Quick Actions)
+Long-press app icon to access quick links.
+**File:** `app/manifest.ts`
+```typescript
+shortcuts: [
+  {
+    name: "New Booking",
+    short_name: "Booking",
+    description: "Create a new appointment",
+    url: "/bookings/new",
+    icons: [{ src: "/icons/shortcut-booking.png", sizes: "192x192" }]
+  },
+  {
+    name: "Check-in",
+    short_name: "Check-in",
+    description: "POS Check-in",
+    url: "/pos",
+    icons: [{ src: "/icons/shortcut-pos.png", sizes: "192x192" }]
+  }
+]
+```
+
+### 2. App Badging
+Show unread count on app icon.
 ```javascript
-// Request notification permission
-async function requestNotificationPermission() {
-    const permission = await Notification.requestPermission();
-    
-    if (permission === 'granted') {
-        console.log('Notification permission granted');
-        await subscribeToPush();
-    } else {
-        console.log('Notification permission denied');
-    }
+// In Service Worker or Client Component
+if ('setAppBadge' in navigator) {
+    navigator.setAppBadge(unreadCount);
 }
+```
 
-// Subscribe to push notifications
-async function subscribeToPush() {
+### 3. Custom Install Prompt
+Suppress default browser prompt and show custom UI.
+```javascript
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  setInstallPrompt(e); // Save event to trigger later via UI button
+});
+```
+
+### Client-Side: Subscription Hook
+
+**File:** `src/hooks/usePushNotifications.ts`
+
+```typescript
+export function usePushNotifications() {
+  const subscribe = async () => {
     const registration = await navigator.serviceWorker.ready;
-    
-    const subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+    const sub = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!)
     });
     
-    // Send subscription to backend
-    await fetch('/api/v1/notifications/subscribe', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${accessToken}`
-        },
-        body: JSON.stringify(subscription)
-    });
-    
-    console.log('Subscribed to push notifications');
+    // Save subscription to User profile in Payload
+    await saveSubscriptionToUser(sub);
+  };
+
+  return { subscribe };
 }
-
-// Helper function
-function urlBase64ToUint8Array(base64String) {
-    const padding = '='.repeat((4 - base64String.length % 4) % 4);
-    const base64 = (base64String + padding)
-        .replace(/\-/g, '+')
-        .replace(/_/g, '/');
-    
-    const rawData = window.atob(base64);
-    const outputArray = new Uint8Array(rawData.length);
-    
-    for (let i = 0; i < rawData.length; ++i) {
-        outputArray[i] = rawData.charCodeAt(i);
-    }
-    return outputArray;
-}
-```
-
-### Service Worker: Handle Push Events
-
-```javascript
-// Service Worker: Receive push notification
-self.addEventListener('push', (event) => {
-    console.log('[SW] Push notification received');
-    
-    const data = event.data.json();
-    
-    const options = {
-        body: data.body,
-        icon: data.icon,
-        badge: data.badge,
-        vibrate: [200, 100, 200],
-        data: data.data,
-        actions: [
-            {
-                action: 'view',
-                title: 'View'
-            },
-            {
-                action: 'dismiss',
-                title: 'Dismiss'
-            }
-        ]
-    };
-    
-    event.waitUntil(
-        self.registration.showNotification(data.title, options)
-    );
-});
-
-// Handle notification click
-self.addEventListener('notificationclick', (event) => {
-    console.log('[SW] Notification clicked');
-    
-    event.notification.close();
-    
-    if (event.action === 'view') {
-        const url = event.notification.data.url;
-        event.waitUntil(
-            clients.openWindow(url)
-        );
-    }
-});
 ```
 
 ### Notification Use Cases
@@ -513,133 +421,94 @@ self.addEventListener('notificationclick', (event) => {
 
 ## 💾 OFFLINE DATA MANAGEMENT
 
-### IndexedDB Schema
+### Strategy: Hybrid Cache
 
-**Database:** `ivy-spa-db`  
+We use a two-tier caching strategy:
+1.  **SWR / React Query Cache:** In-memory cache for fast UI switching.
+2.  **IndexedDB (idb):** Persistent storage for "Offline Mode" (POS Catalog, Pending Orders).
+
+### IndexedDB Schema (POS)
+
+**Database:** `ivy-pos-db`
 **Version:** 1
 
 ```javascript
-// Initialize IndexedDB
-const dbPromise = idb.openDB('ivy-spa-db', 1, {
+import { openDB } from 'idb';
+
+export const initDB = async () => {
+  return openDB('ivy-pos-db', 1, {
     upgrade(db) {
-        // Bookings store
-        if (!db.objectStoreNames.contains('bookings')) {
-            const bookingStore = db.createObjectStore('bookings', { 
-                keyPath: 'id' 
-            });
-            bookingStore.createIndex('date', 'booking_date');
-            bookingStore.createIndex('status', 'status');
-            bookingStore.createIndex('branch', 'branch_id');
-        }
-        
-        // Customers store
-        if (!db.objectStoreNames.contains('customers')) {
-            const customerStore = db.createObjectStore('customers', { 
-                keyPath: 'id' 
-            });
-            customerStore.createIndex('phone', 'phone', { unique: true });
-            customerStore.createIndex('email', 'email');
-        }
-        
-        // Services store (read-only cache)
-        if (!db.objectStoreNames.contains('services')) {
-            db.createObjectStore('services', { keyPath: 'id' });
-        }
-        
-        // Pending sync queue
-        if (!db.objectStoreNames.contains('sync-queue')) {
-            const syncStore = db.createObjectStore('sync-queue', { 
-                keyPath: 'id', 
-                autoIncrement: true 
-            });
-            syncStore.createIndex('timestamp', 'timestamp');
-        }
-    }
-});
+      // Store for Products (Read-heavy)
+      if (!db.objectStoreNames.contains('products')) {
+        const store = db.createObjectStore('products', { keyPath: 'id' });
+        store.createIndex('category', 'category');
+      }
+      
+      // Store for Pending Orders (Write-heavy)
+      if (!db.objectStoreNames.contains('pending_orders')) {
+        db.createObjectStore('pending_orders', { keyPath: 'tempId' });
+      }
+    },
+  });
+};
 ```
 
 ### Offline Operations
 
-**1. Create Booking Offline**
-```javascript
-async function createBookingOffline(bookingData) {
-    const db = await dbPromise;
-    
-    // Generate temporary ID
-    const tempId = `temp-${Date.now()}`;
-    const booking = {
-        ...bookingData,
-        id: tempId,
-        _offline: true,
-        _createdAt: new Date().toISOString()
-    };
-    
-    // Save to IndexedDB
-    await db.add('bookings', booking);
-    
-    // Add to sync queue
-    await db.add('sync-queue', {
-        action: 'create',
-        resource: 'bookings',
-        data: booking,
-        timestamp: Date.now()
-    });
-    
-    console.log('Booking saved offline, will sync when online');
-    
-    return booking;
-}
+**1. Create Order (Offline)**
+
+```typescript
+export const createOrderOffline = async (orderData) => {
+  const db = await initDB();
+  const tempId = `offline_${Date.now()}`;
+  
+  const offlineOrder = {
+    ...orderData,
+    tempId,
+    status: 'pending_sync',
+    createdAt: new Date().toISOString(),
+  };
+
+  await db.put('pending_orders', offlineOrder);
+  
+  // Register Background Sync (if supported)
+  if ('serviceWorker' in navigator && 'SyncManager' in window) {
+    const sw = await navigator.serviceWorker.ready;
+    await sw.sync.register('sync-orders');
+  }
+  
+  return offlineOrder;
+};
 ```
 
-**2. Sync When Online**
-```javascript
-// Register background sync
-navigator.serviceWorker.ready.then((registration) => {
-    return registration.sync.register('sync-bookings');
-});
+**2. Sync Logic (Hook)**
 
-// Service Worker: Handle background sync
-self.addEventListener('sync', (event) => {
-    if (event.tag === 'sync-bookings') {
-        event.waitUntil(syncOfflineData());
+```typescript
+export function useOfflineSync() {
+  const { isOnline } = useNetworkStatus();
+
+  useEffect(() => {
+    if (isOnline) {
+      syncPendingOrders();
     }
-});
+  }, [isOnline]);
 
-async function syncOfflineData() {
-    const db = await idb.openDB('ivy-spa-db', 1);
-    const syncQueue = await db.getAll('sync-queue');
+  const syncPendingOrders = async () => {
+    const db = await initDB();
+    const orders = await db.getAll('pending_orders');
     
-    for (const item of syncQueue) {
-        try {
-            if (item.action === 'create') {
-                // Send to API
-                const response = await fetch(`/api/v1/${item.resource}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${accessToken}`
-                    },
-                    body: JSON.stringify(item.data)
-                });
-                
-                if (response.ok) {
-                    const serverData = await response.json();
-                    
-                    // Update IndexedDB with server ID
-                    await db.delete('bookings', item.data.id); // Remove temp ID
-                    await db.add('bookings', serverData.data); // Add with real ID
-                    
-                    // Remove from sync queue
-                    await db.delete('sync-queue', item.id);
-                    
-                    console.log('[SW] Synced offline booking:', item.data.id);
-                }
-            }
-        } catch (error) {
-            console.error('[SW] Sync failed:', error);
-            // Will retry on next sync event
-        }
+    for (const order of orders) {
+      try {
+        await fetch('/api/orders', {
+          method: 'POST',
+          body: JSON.stringify(order)
+        });
+        await db.delete('pending_orders', order.tempId);
+      } catch (err) {
+        console.error('Sync failed for order:', order.tempId);
+      }
     }
+  };
 }
 ```
 
@@ -647,211 +516,60 @@ async function syncOfflineData() {
 
 ## 🔄 UPDATE STRATEGY
 
-### Automatic Updates
+**Manual Updates:**
+Since we are using a manual Service Worker, we handle the lifecycle events directly.
 
-**Service Worker Update Flow:**
-```javascript
-// Check for updates every hour
-setInterval(() => {
-    navigator.serviceWorker.register('/service-worker.js');
-}, 60 * 60 * 1000);
+1.  **Skip Waiting:** The Service Worker calls `self.skipWaiting()` on install to activate immediately.
+2.  **Clients Claim:** The Service Worker calls `self.clients.claim()` on activate to control open tabs.
 
-// Listen for new service worker
-navigator.serviceWorker.addEventListener('controllerchange', () => {
-    console.log('New service worker activated, reloading...');
-    window.location.reload();
-});
+**User Prompt:**
+We use a global toast notification when a new version is detected.
 
-// Notify user of available update
-let refreshing = false;
+```typescript
+// src/components/PWAUpdateToast.tsx
+'use client';
+import { useEffect } from 'react';
 
-navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
-    refreshing = true;
-    
-    // Show update notification
-    showUpdateNotification('New version available. Reloading...');
-    
-    setTimeout(() => {
+export function PWAUpdateToast() {
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+      window.addEventListener('controllerchange', () => {
+        // Show Toast: "New version available. Refreshing..."
         window.location.reload();
-    }, 1000);
-});
-```
-
-**Service Worker:** Skip waiting on user confirmation
-```javascript
-self.addEventListener('message', (event) => {
-    if (event.data === 'skipWaiting') {
-        self.skipWaiting();
+      });
     }
-});
-```
-
-**Frontend:** Prompt user to update
-```javascript
-function showUpdatePrompt() {
-    const updateBanner = document.createElement('div');
-    updateBanner.innerHTML = `
-        <div class="update-banner">
-            <p>New version available!</p>
-            <button onclick="updateApp()">Update Now</button>
-        </div>
-    `;
-    document.body.appendChild(updateBanner);
-}
-
-function updateApp() {
-    navigator.serviceWorker.controller.postMessage('skipWaiting');
+  }, []);
+  
+  return null;
 }
 ```
 
 ---
 
-## 📊 PERFORMANCE OPTIMIZATION
+## 📊 PERFORMANCE & SECURITY
 
-### Lighthouse PWA Checklist
+### Performance Targets
+- **Lighthouse PWA Score:** > 90
+- **First Contentful Paint:** < 1.5s (Static Shell)
+- **Time to Interactive:** < 3.0s (POS Load)
 
-**Requirements for Installable PWA:**
-- ✅ Served over HTTPS
-- ✅ Includes Web App Manifest with required properties
-- ✅ Service Worker registered and controlling page
-- ✅ At least one icon 192x192 or larger
-- ✅ At least one icon 512x512 or larger
-- ✅ `display` property in manifest (standalone, fullscreen, or minimal-ui)
-- ✅ `start_url` loads while offline
-
-**Performance Targets:**
-- First Contentful Paint (FCP): < 1.8s
-- Largest Contentful Paint (LCP): < 2.5s
-- Time to Interactive (TTI): < 3.8s
-- Total Blocking Time (TBT): < 200ms
-- Cumulative Layout Shift (CLS): < 0.1
-
-### Code Splitting
-
-**React Lazy Loading:**
-```javascript
-import React, { lazy, Suspense } from 'react';
-
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const Bookings = lazy(() => import('./pages/Bookings'));
-const Customers = lazy(() => import('./pages/Customers'));
-
-function App() {
-    return (
-        <Suspense fallback={<LoadingSpinner />}>
-            <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/bookings" element={<Bookings />} />
-                <Route path="/customers" element={<Customers />} />
-            </Routes>
-        </Suspense>
-    );
-}
-```
-
-**Webpack Bundle Analysis:**
-```bash
-npm run build -- --stats
-npx webpack-bundle-analyzer build/bundle-stats.json
-```
+### Security
+- **HTTPS Only:** Required for Service Worker.
+- **Manifest:** `start_url` must be within scope.
+- **Data:** Sensitive customer data in IndexedDB should be minimized or encrypted if shared device.
 
 ---
 
-## 🔐 SECURITY CONSIDERATIONS
+## 📚 IMPLEMENTATION CHECKLIST
 
-**1. HTTPS Only**
-```javascript
-// Service Worker only works on HTTPS
-if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
-    console.error('Service Worker requires HTTPS');
-}
-```
-
-**2. Content Security Policy (CSP)**
-```html
-<meta http-equiv="Content-Security-Policy" 
-      content="default-src 'self'; 
-               script-src 'self' 'unsafe-inline'; 
-               style-src 'self' 'unsafe-inline'; 
-               img-src 'self' data: https:; 
-               connect-src 'self' https://api.ivybeautyandspa.ca;">
-```
-
-**3. Secure Token Storage**
-```javascript
-// Store JWT in HttpOnly cookie (backend sets)
-// Access token in memory only (not localStorage)
-let accessToken = null;
-
-async function login(email, password) {
-    const response = await fetch('/api/v1/auth/login', {
-        method: 'POST',
-        credentials: 'include', // Send cookies
-        body: JSON.stringify({ email, password })
-    });
-    
-    const data = await response.json();
-    accessToken = data.access_token; // Store in memory
-}
-```
+- [ ] **Step 1:** Create `app/manifest.ts` (Native Metadata API).
+- [ ] **Step 2:** Create `public/sw.js` (Manual Service Worker).
+- [ ] **Step 3:** Create `src/components/ServiceWorkerRegister.tsx` (Client Component).
+- [ ] **Step 4:** Add `<ServiceWorkerRegister />` to `app/layout.tsx`.
+- [ ] **Step 5:** Implement `initDB` utility for POS (IndexedDB).
+- [ ] **Step 6:** Test Offline Mode (Network Throttling).
 
 ---
 
-## 📱 INSTALLATION PROMPT
-
-**Trigger Install Prompt:**
-```javascript
-let deferredPrompt;
-
-window.addEventListener('beforeinstallprompt', (e) => {
-    // Prevent Chrome 67 and earlier from automatically showing the prompt
-    e.preventDefault();
-    
-    // Stash the event so it can be triggered later
-    deferredPrompt = e;
-    
-    // Show custom install button
-    showInstallButton();
-});
-
-function showInstallButton() {
-    const installButton = document.getElementById('install-button');
-    installButton.style.display = 'block';
-    
-    installButton.addEventListener('click', async () => {
-        if (deferredPrompt) {
-            deferredPrompt.prompt();
-            
-            const { outcome } = await deferredPrompt.userChoice;
-            console.log(`User response: ${outcome}`);
-            
-            deferredPrompt = null;
-            installButton.style.display = 'none';
-        }
-    });
-}
-
-// Track installation
-window.addEventListener('appinstalled', () => {
-    console.log('PWA installed successfully');
-    // Send analytics event
-});
-```
-
----
-
-## 📚 RELATED DOCUMENTATION
-
-- **Database Schema:** `WEBAPP-DATABASE-SCHEMA.md`
-- **API Specification:** `WEBAPP-API-SPEC.md`
-- **WebApp Features:** `Project_Plan/features/Webapp-feature-list.csv`
-- **TR Spa Reference:** `Project_Plan/references/TR-SPA-WEBAPP-REFERENCE-ANALYSIS.md`
-- **Roadmap:** `Project_Plan/docs/ROADMAP.md` (WebApp v0.1.0 - v0.7.0)
-
----
-
-**Last Updated:** November 17, 2025  
-**PWA Version:** 1.0.0  
-**Status:** Planning - Pending implementation  
-**Next Steps:** Phase 1 implementation (Service Worker + App Manifest)
+**Last Updated:** November 24, 2025
+**Status:** Ready for Implementation

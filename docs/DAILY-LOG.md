@@ -5,6 +5,26 @@
 
 ---
 
+## 📅 November 24, 2025
+
+### 🛍️ POS System Enhancements
+
+- **Navigation & State:**
+    - Refactored `SpaPOS.tsx` to use `useSearchParams` for tab management.
+    - Enabled deep linking to specific POS tabs (e.g., `/pos?tab=orders`).
+- **Booking Management:**
+    - Updated `POSBookingList.tsx` with status filter tabs.
+    - Integrated filters with SWR data fetching.
+- **Order Management:**
+    - Created `OrderItemsList` component in `POSOrderList.tsx` to handle long lists of items gracefully.
+- **Customer Journey:**
+    - Upgraded `BookingJourneyTracker.tsx` to visualize granular steps (Pre-treatment, Consent forms) within the main booking flow.
+- **UI Fixes:**
+    - Resolved `CheckInModal` dropdown background issue.
+    - Standardized spacing in `BookingDetailsCard`.
+
+---
+
 ## 📅 November 23, 2025
 
 ### 🔧 Project Management & Infrastructure

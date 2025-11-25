@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Calendar, BarChart3, ShoppingBag, Users, Settings, LogOut, Home, List, DollarSign } from 'lucide-react';
 import { auth } from "@/auth";
+import PushNotificationBell from '@/components/PushNotificationBell';
 
 const MENU_ITEMS = [
   { href: "/dashboard", icon: Home, label: "Overview", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
@@ -48,7 +49,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
       {/* Main Content */}
       <main className="flex-1 overflow-hidden flex flex-col relative">
-        {children}
+        <header className="bg-white border-b border-gray-200 px-6 py-4 flex justify-end items-center">
+            <PushNotificationBell />
+        </header>
+        <div className="flex-1 overflow-y-auto">
+            {children}
+        </div>
       </main>
     </div>
   );
@@ -56,9 +62,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
 function NavItem({ href, icon: Icon, label }: { href: string; icon: any; label: string }) {
   return (
-    <Link href={href} className="flex items-center gap-3 px-4 py-3 text-gray-600 rounded-lg hover:bg-[#0ABAB5]/10 hover:text-[#0ABAB5] transition-colors">
-      <Icon className="w-5 h-5" />
-      <span className="font-medium">{label}</span>
+    <Link href={href} className="flex items-center gap-3 px-4 py-4 text-gray-600 rounded-lg hover:bg-[#0ABAB5]/10 hover:text-[#0ABAB5] transition-colors">
+      <Icon className="w-6 h-6" />
+      <span className="font-medium text-lg">{label}</span>
     </Link>
   );
 }

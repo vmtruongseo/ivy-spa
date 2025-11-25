@@ -1,7 +1,7 @@
 # IVY Beauty & Spa - Feature Analysis & Gap Report
 
-**Generated:** November 17, 2025  
-**Updated:** November 20, 2025 (E-Commerce + Customer Portal Added)  
+**Generated:** November 17, 2025
+**Updated:** November 20, 2025 (E-Commerce + Customer Portal Added)
 **Purpose:** So sánh Website-feature-list.csv với hiện trạng implementation, xác định gaps và next steps
 
 ---
@@ -40,17 +40,17 @@
 
 ### 1. Global Components (9 items) 🆕 +3
 
-| ID        | Feature                | Status      | Notes                                                   |
-| --------- | ---------------------- | ----------- | ------------------------------------------------------- |
-| COMP-G-01 | Global Header          | ✅ Complete | `global-header-center.html` + transparent variant     |
-| COMP-G-02 | Global Search Panel    | ✅ Complete | `global-search-panel.html` + Ctrl+K trigger           |
-| COMP-G-03 | Quick Contact Dock     | ✅ Complete | `quick-contact-dock.html` - Phone, Zalo, Messenger    |
-| COMP-G-04 | Booking Wizard (Modal) | ✅ Complete | `booking-modal.html` - Multi-step flow, pre-selection |
-| COMP-G-05 | Site Footer            | ✅ Complete | `footer.html` - Multi-column layout                   |
-| COMP-G-06 | Pre-footer CTA         | ✅ Complete | `prefooter-cta.html`                                  |
+| ID           | Feature                | Status      | Notes                                                                   |
+| ------------ | ---------------------- | ----------- | ----------------------------------------------------------------------- |
+| COMP-G-01    | Global Header          | ✅ Complete | `global-header-center.html` + transparent variant                     |
+| COMP-G-02    | Global Search Panel    | ✅ Complete | `global-search-panel.html` + Ctrl+K trigger                           |
+| COMP-G-03    | Quick Contact Dock     | ✅ Complete | `quick-contact-dock.html` - Phone, Zalo, Messenger                    |
+| COMP-G-04    | Booking Wizard (Modal) | ✅ Complete | `booking-modal.html` - Multi-step flow, pre-selection                 |
+| COMP-G-05    | Site Footer            | ✅ Complete | `footer.html` - Multi-column layout                                   |
+| COMP-G-06    | Pre-footer CTA         | ✅ Complete | `prefooter-cta.html`                                                  |
 | 🆕 COMP-G-07 | Menu System v2.0       | ✅ Complete | `menu-structure.json` - 3 columns (Quick Actions, Resources, Account) |
-| 🆕 COMP-G-08 | Welcome Popup          | ✅ Complete | `welcome-popup.html` - One-time per session, GDPR compliant |
-| 🆕 COMP-G-09 | Cookie Consent         | ✅ Complete | `cookie-consent.html` - GDPR banner with accept/reject |
+| 🆕 COMP-G-08 | Welcome Popup          | ✅ Complete | `welcome-popup.html` - One-time per session, GDPR compliant           |
+| 🆕 COMP-G-09 | Cookie Consent         | ✅ Complete | `cookie-consent.html` - GDPR banner with accept/reject                |
 
 **Coverage:** 9/9 (100%)
 
@@ -74,25 +74,25 @@
 
 ### 3. Main Pages (17 items) 🆕 +9
 
-| ID      | Feature              | Status      | Current File                                                               | Notes                               |
-| ------- | -------------------- | ----------- | -------------------------------------------------------------------------- | ----------------------------------- |
-| PAGE-01 | Homepage             | ✅ Complete | `home.html`                                                              | All 7 modules integrated            |
-| PAGE-02 | About Page           | ✅ Complete | `about.html`                                                             | Founder, facilities, awards         |
-| PAGE-03 | Services Hub         | ✅ Complete | `services.html`                                                          | Category matrix + pricing tabs      |
-| PAGE-04 | Customer Reviews Hub | ✅ Complete | `reviews.html`                                                           | Multi-source reviews, filter, stats |
-| PAGE-05 | Blog Hub             | ✅ Complete | `blog.html`                                                              | Listing with categories, search     |
-| PAGE-06 | Video Hub            | ✅ Complete | `videos.html`                                                            | YouTube integration, categories     |
-| PAGE-07 | Contact Page         | ✅ Complete | `contact.html`                                                           | Form, maps, branch info             |
-| PAGE-08 | Legal Pages (3)      | ✅ Complete | `privacy-policy.html`, `terms-of-service.html`, `customer-care.html` | 3 pages                             |
-| 🆕 PAGE-09 | Products Listing     | ✅ Complete | `products.html`                                                          | 40+ skincare products, filters      |
-| 🆕 PAGE-10 | Products Category    | ✅ Complete | `products-category.html`                                                 | Category filter (4 categories)      |
-| 🆕 PAGE-11 | Product Detail       | ✅ Complete | `product-detail.html`                                                    | Description, price, related products |
-| 🆕 PAGE-12 | Shopping Cart        | ✅ Complete | `cart.html`                                                              | Quantity controls, update, delete   |
+| ID         | Feature              | Status      | Current File                                                               | Notes                                    |
+| ---------- | -------------------- | ----------- | -------------------------------------------------------------------------- | ---------------------------------------- |
+| PAGE-01    | Homepage             | ✅ Complete | `home.html`                                                              | All 7 modules integrated                 |
+| PAGE-02    | About Page           | ✅ Complete | `about.html`                                                             | Founder, facilities, awards              |
+| PAGE-03    | Services Hub         | ✅ Complete | `services.html`                                                          | Category matrix + pricing tabs           |
+| PAGE-04    | Customer Reviews Hub | ✅ Complete | `reviews.html`                                                           | Multi-source reviews, filter, stats      |
+| PAGE-05    | Blog Hub             | ✅ Complete | `blog.html`                                                              | Listing with categories, search          |
+| PAGE-06    | Video Hub            | ✅ Complete | `videos.html`                                                            | YouTube integration, categories          |
+| PAGE-07    | Contact Page         | ✅ Complete | `contact.html`                                                           | Form, maps, branch info                  |
+| PAGE-08    | Legal Pages (3)      | ✅ Complete | `privacy-policy.html`, `terms-of-service.html`, `customer-care.html` | 3 pages                                  |
+| 🆕 PAGE-09 | Products Listing     | ✅ Complete | `products.html`                                                          | 40+ skincare products, filters           |
+| 🆕 PAGE-10 | Products Category    | ✅ Complete | `products-category.html`                                                 | Category filter (4 categories)           |
+| 🆕 PAGE-11 | Product Detail       | ✅ Complete | `product-detail.html`                                                    | Description, price, related products     |
+| 🆕 PAGE-12 | Shopping Cart        | ✅ Complete | `cart.html`                                                              | Quantity controls, update, delete        |
 | 🆕 PAGE-13 | Payment/Checkout     | ✅ Complete | `payment.html`                                                           | Customer info, payment method, auto-save |
-| 🆕 PAGE-14 | Order Confirmation   | ✅ Complete | `thankyou.html`                                                          | Print, QR code, Share API           |
-| 🆕 PAGE-15 | Order Tracking       | ⏳ Planned  | `track-order.html`                                                       | Track order by QR/ID (backend needed) |
-| 🆕 PAGE-16 | Consent Forms Demo   | ✅ Complete | `consent-forms-demo.html`                                                | 9 medical forms, e-signature, bilingual |
-| 🆕 PAGE-17 | Sitemap v2.2         | ✅ Complete | `sitemap.html`                                                           | 70 pages, 12 categories, TOC navigation |
+| 🆕 PAGE-14 | Order Confirmation   | ✅ Complete | `thankyou.html`                                                          | Print, QR code, Share API                |
+| 🆕 PAGE-15 | Order Tracking       | ⏳ Planned  | `track-order.html`                                                       | Track order by QR/ID (backend needed)    |
+| 🆕 PAGE-16 | Consent Forms Demo   | ✅ Complete | `consent-forms-demo.html`                                                | 9 medical forms, e-signature, bilingual  |
+| 🆕 PAGE-17 | Sitemap v2.2         | ✅ Complete | `sitemap.html`                                                           | 70 pages, 12 categories, TOC navigation  |
 
 **Coverage:** 16/17 (94%) - Order tracking pending backend
 
@@ -100,13 +100,13 @@
 
 ### 4. Templates (5 items)
 
-| ID          | Feature               | Status       | Current Implementation                 | Notes                                                           |
-| ----------- | --------------------- | ------------ | -------------------------------------- | --------------------------------------------------------------- |
-| TEMPLATE-01 | Service Category Page | ✅ Complete  | `category.html`                      | Used by 6 category pages                                        |
-| TEMPLATE-02 | Service Detail Page   | ✅ Complete  | `service-detail.html`                | 6 components (hero, description, tech, price, gallery, related) |
-| TEMPLATE-03 | Blog Listing Template | ✅ Complete  | `blog.html`                          | Archive page template                                           |
-| TEMPLATE-04 | Single Post Template  | ✅ Complete  | `blog-detail.html`                   | Individual blog post                                            |
-| TEMPLATE-05 | Team Member Profile   | ✅ Complete  | `team.html` + modal                  | Grid view with detail modal (no dedicated pages)                |
+| ID          | Feature               | Status      | Current Implementation  | Notes                                                           |
+| ----------- | --------------------- | ----------- | ----------------------- | --------------------------------------------------------------- |
+| TEMPLATE-01 | Service Category Page | ✅ Complete | `category.html`       | Used by 6 category pages                                        |
+| TEMPLATE-02 | Service Detail Page   | ✅ Complete | `service-detail.html` | 6 components (hero, description, tech, price, gallery, related) |
+| TEMPLATE-03 | Blog Listing Template | ✅ Complete | `blog.html`           | Archive page template                                           |
+| TEMPLATE-04 | Single Post Template  | ✅ Complete | `blog-detail.html`    | Individual blog post                                            |
+| TEMPLATE-05 | Team Member Profile   | ✅ Complete | `team.html` + modal   | Grid view with detail modal (no dedicated pages)                |
 
 **Coverage:** 5/5 (100%)
 
@@ -124,13 +124,13 @@
 
 ### 6. CMS Post Types (5 items)
 
-| ID     | Feature                 | Status      | Implementation                   | Notes                             |
-| ------ | ----------------------- | ----------- | -------------------------------- | --------------------------------- |
-| CPT-01 | Post Type: Services     | ✅ Complete | `services.json` data structure | 28 services with custom fields    |
-| CPT-02 | Post Type: Reviews      | ✅ Complete | Review component system          | Rating, source, customer info     |
-| CPT-03 | Post Type: Videos       | ✅ Complete | Video gallery system             | URL, duration, category           |
-| CPT-04 | Post Type: Team Members | ✅ Complete | `staff.json` (16 members)        | Integrated with team.html + reviews |
-| CPT-05 | Post Type: Promotions   | ✅ Complete | `promotions.html` page         | Promotion cards with expiry dates |
+| ID     | Feature                 | Status      | Implementation                   | Notes                               |
+| ------ | ----------------------- | ----------- | -------------------------------- | ----------------------------------- |
+| CPT-01 | Post Type: Services     | ✅ Complete | `services.json` data structure | 28 services with custom fields      |
+| CPT-02 | Post Type: Reviews      | ✅ Complete | Review component system          | Rating, source, customer info       |
+| CPT-03 | Post Type: Videos       | ✅ Complete | Video gallery system             | URL, duration, category             |
+| CPT-04 | Post Type: Team Members | ✅ Complete | `staff.json` (16 members)      | Integrated with team.html + reviews |
+| CPT-05 | Post Type: Promotions   | ✅ Complete | `promotions.html` page         | Promotion cards with expiry dates   |
 
 **Coverage:** 4/5 (80%)
 
@@ -233,20 +233,20 @@
 
 #### Category 1: Quản Lý Vận Hành & Hệ Thống (6 features)
 
-| # | Feature                           | Priority | Complexity | Notes                                                         |
-| - | --------------------------------- | -------- | ---------- | ------------------------------------------------------------- |
+| # | Feature                           | Priority | Complexity | Notes                                                                                                                                 |
+| - | --------------------------------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | 1 | Quản lý Đa Chi Nhánh          | P0       | High       | **3 chi nhánh Canada:** Mississauga (Primary - 800 Dundas St E), Scarborough (3280 Midland Ave), North York (3240 Dufferin St) |
-| 2 | Hệ thống POS                    | P0       | High       | Touch interface, QR payment, checkout                         |
-| 3 | Quản lý Phân Quyền User       | P0       | Medium     | Role-based access control (Admin, Manager, Staff, Accountant) |
-| 4 | Quản lý Kho Hàng               | P1       | Medium     | Inventory tracking, alerts, service material allocation       |
-| 5 | Quản lý Nhân sự & Chấm công | P1       | Medium     | Scheduling, payroll, QR code check-in                         |
-| 6 | Báo cáo & Phân tích           | P1       | High       | Revenue, staff performance, branch analytics                  |
+| 2 | Hệ thống POS                    | P0       | High       | Touch interface, QR payment, checkout                                                                                                 |
+| 3 | Quản lý Phân Quyền User       | P0       | Medium     | Role-based access control (Admin, Manager, Staff, Accountant)                                                                         |
+| 4 | Quản lý Kho Hàng               | P1       | Medium     | Inventory tracking, alerts, service material allocation                                                                               |
+| 5 | Quản lý Nhân sự & Chấm công | P1       | Medium     | Scheduling, payroll, QR code check-in                                                                                                 |
+| 6 | Báo cáo & Phân tích           | P1       | High       | Revenue, staff performance, branch analytics                                                                                          |
 
 #### Category 2: CRM & Trải Nghiệm Khách Hàng (4 features)
 
 | #  | Feature                               | Priority | Complexity | Notes                                                   |
 | -- | ------------------------------------- | -------- | ---------- | ------------------------------------------------------- |
-| 7  | Đặt lịch Trực Tuyến & E-commerce | P0       | High       | 24/7 booking, product/voucher sales - **CRITICAL** |
+| 7  | Đặt lịch Trực Tuyến & E-commerce | P0       | High       | 24/7 booking, product/voucher sales -**CRITICAL** |
 | 8  | Quản lý Check-in/Check-out          | P0       | Medium     | QR code scanning, customer tracking                     |
 | 9  | Hệ thống Thông báo + PWA          | P1       | High       | SMS/Email automation, push notifications                |
 | 10 | Tiện ích Shortlink                  | P2       | Low        | URL shortener for booking/campaigns                     |
@@ -255,8 +255,8 @@
 
 | #  | Feature                | Priority | Complexity | Notes                                                                   |
 | -- | ---------------------- | -------- | ---------- | ----------------------------------------------------------------------- |
-| 11 | Quản lý Consent Form | P0       | Medium     | Dynamic forms per service, e-signature - **LEGAL REQUIREMENT**     |
-| 12 | Tuân thủ GDPR        | P0       | High       | Opt-in, right to be forgotten, data export - **LEGAL REQUIREMENT** |
+| 11 | Quản lý Consent Form | P0       | Medium     | Dynamic forms per service, e-signature -**LEGAL REQUIREMENT**     |
+| 12 | Tuân thủ GDPR        | P0       | High       | Opt-in, right to be forgotten, data export -**LEGAL REQUIREMENT** |
 | 13 | Kế toán & Thuế      | P1       | High       | Multi-level VAT, gratuities handling, EU invoices                       |
 | 14 | Biểu mẫu Tư vấn    | P1       | Medium     | Health/consultation forms before service                                |
 
@@ -272,27 +272,27 @@
 
 #### 🆕 Category 5: Tích hợp Website E-Commerce & Admin (8 features)
 
-| #  | Feature                                     | Priority | Complexity | Notes                                                 |
-| -- | ------------------------------------------- | -------- | ---------- | ----------------------------------------------------- |
-| 🆕 20 | **Unified POS (Services + Products)**   | **P0** | **High** | **CRITICAL - Admin panel MUST support booking services + selling products in SINGLE screen (not separate). Database: UnifiedOrder with OrderItem.type: 'service' \| 'product'** |
-| 🆕 21 | Đồng bộ Product Inventory               | P0       | Medium     | Sync product catalog from website (products.json) to admin. Stock management, low inventory alerts. |
-| 🆕 22 | Quản lý Đơn hàng Website              | P0       | Medium     | Admin view website e-commerce orders (cart, payment, thankyou). Order tracking, status updates. |
-| 🆕 23 | Sales Analytics (Product Revenue)          | P1       | Medium     | Revenue reports from product sales (retail), separate from service revenue. Charts, KPIs. |
-| 🆕 24 | Beauty Journey Tracking                    | P1       | Medium     | Customer treatment history (services used, products purchased, before/after photos). Timeline display. |
-| 🆕 25 | Aftercare Management                       | P1       | Low        | Manage aftercare instructions per service. Auto-send email/SMS aftercare checklist after treatment. |
-| 🆕 26 | Therapist Scheduling                       | P0       | High       | Therapist work schedules with time slots, service assignment, room allocation. Avoid double booking. |
-| 🆕 27 | SmartMeal POS Adaptation                   | P0       | High       | Adapt SmartMeal source code (120+ components) for IVY Spa admin panel. Reuse 90% codebase, save $20k-$25k. Timeline: 2-3 months. |
+| #     | Feature                                     | Priority     | Complexity     | Notes                                                                                                                                                                                 |
+| ----- | ------------------------------------------- | ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🆕 20 | **Unified POS (Services + Products)** | **P0** | **High** | **CRITICAL - Admin panel MUST support booking services + selling products in SINGLE screen (not separate). Database: UnifiedOrder with OrderItem.type: 'service' \| 'product'** |
+| 🆕 21 | Đồng bộ Product Inventory                | P0           | Medium         | Sync product catalog from website (products.json) to admin. Stock management, low inventory alerts.                                                                                   |
+| 🆕 22 | Quản lý Đơn hàng Website               | P0           | Medium         | Admin view website e-commerce orders (cart, payment, thankyou). Order tracking, status updates.                                                                                       |
+| 🆕 23 | Sales Analytics (Product Revenue)           | P1           | Medium         | Revenue reports from product sales (retail), separate from service revenue. Charts, KPIs.                                                                                             |
+| 🆕 24 | Beauty Journey Tracking                     | P1           | Medium         | Customer treatment history (services used, products purchased, before/after photos). Timeline display.                                                                                |
+| 🆕 25 | Aftercare Management                        | P1           | Low            | Manage aftercare instructions per service. Auto-send email/SMS aftercare checklist after treatment.                                                                                   |
+| 🆕 26 | Therapist Scheduling                        | P0           | High           | Therapist work schedules with time slots, service assignment, room allocation. Avoid double booking.                                                                                  |
+| 🆕 27 | SmartMeal POS Adaptation                    | P0           | High           | Adapt SmartMeal source code (120+ components) for IVY Spa admin panel. Reuse 90% codebase, save $20k-$25k. Timeline: 2-3 months.                                                      |
 
 ---
 
 ### 🎯 WebApp Priority Summary
 
-| Priority | Features | Status | Notes |
-|----------|----------|--------|-------|
-| **P0 (Critical)** | 11 features | ⏳ Planning | Multi-branch, Unified POS, RBAC, Booking, Check-in, Consent, GDPR, Integration, Product Sync, Order Management, Therapist Scheduling, SmartMeal Adaptation |
-| **P1 (High)** | 10 features | ⏳ Planned | Inventory, HR, Analytics, Notifications, Campaigns, Feedback, VAT, Consultation, Sales Analytics, Beauty Journey, Aftercare |
-| **P2 (Medium)** | 6 features | ⏳ Future | Shortlink, Templates, AI Chatbot |
-| **TOTAL** | **27 features** | **0% Complete** | **Pre-development phase** |
+| Priority                | Features              | Status                | Notes                                                                                                                                                      |
+| ----------------------- | --------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **P0 (Critical)** | 11 features           | ⏳ Planning           | Multi-branch, Unified POS, RBAC, Booking, Check-in, Consent, GDPR, Integration, Product Sync, Order Management, Therapist Scheduling, SmartMeal Adaptation |
+| **P1 (High)**     | 10 features           | ⏳ Planned            | Inventory, HR, Analytics, Notifications, Campaigns, Feedback, VAT, Consultation, Sales Analytics, Beauty Journey, Aftercare                                |
+| **P2 (Medium)**   | 6 features            | ⏳ Future             | Shortlink, Templates, AI Chatbot                                                                                                                           |
+| **TOTAL**         | **27 features** | **0% Complete** | **Pre-development phase**                                                                                                                            |
 
 **🆕 Key Addition:** Unified POS requirement now documented (Feature #20) - see `PROJECT-STRUCTURE-ANALYSIS.md` Section VII
 

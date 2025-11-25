@@ -3,12 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { CheckCircle, FileText, PenTool, AlertCircle, User } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import ConsentSigningModal from './ConsentSigningModal';
+import { StaffSelect } from '@/components/ui/staff-select';
 
 interface Booking {
     id: string;
@@ -205,21 +205,12 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                             {getServices().map((service: any) => (
                                 <div key={service.id} className="flex items-center justify-between gap-4">
                                     <span className="text-sm font-medium flex-1 truncate">{service.name}</span>
-                                    <Select 
+                                    <StaffSelect 
                                         value={serviceStaffMap[service.id] || ''} 
-                                        onValueChange={(val) => setServiceStaffMap(prev => ({ ...prev, [service.id]: val }))}
-                                    >
-                                        <SelectTrigger className="w-[200px]">
-                                            <SelectValue placeholder="Select Staff" />
-                                        </SelectTrigger>
-                                        <SelectContent className="bg-white">
-                                            {staffList.map((staff) => (
-                                                <SelectItem key={staff.id} value={staff.id}>
-                                                    {staff.name}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
+                                        onSelect={(val) => setServiceStaffMap(prev => ({ ...prev, [service.id]: val }))}
+                                        staff={staffList}
+                                        className="w-[240px]"
+                                    />
                                 </div>
                             ))}
                             
@@ -227,24 +218,18 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                             {getServices().length > 1 && (
                                 <div className="pt-2 border-t mt-2">
                                     <Label className="text-xs text-gray-500 mb-1 block">Or assign main staff for all:</Label>
-                                    <Select value={selectedStaffId} onValueChange={(val) => {
-                                        setSelectedStaffId(val);
-                                        // Auto-fill all services
-                                        const newMap: Record<string, string> = {};
-                                        getServices().forEach((s: any) => newMap[s.id] = val);
-                                        setServiceStaffMap(newMap);
-                                    }}>
-                                        <SelectTrigger className="w-full">
-                                            <SelectValue placeholder="Select Main Staff..." />
-                                        </SelectTrigger>
-                                        <SelectContent className="bg-white">
-                                            {staffList.map((staff) => (
-                                                <SelectItem key={staff.id} value={staff.id}>
-                                                    {staff.name}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
+                                    <StaffSelect 
+                                        value={selectedStaffId} 
+                                        onSelect={(val) => {
+                                            setSelectedStaffId(val);
+                                            // Auto-fill all services
+                                            const newMap: Record<string, string> = {};
+                                            getServices().forEach((s: any) => newMap[s.id] = val);
+                                            setServiceStaffMap(newMap);
+                                        }}
+                                        staff={staffList}
+                                        className="w-[240px]"
+                                    />
                                 </div>
                             )}
                         </div>

@@ -13,13 +13,33 @@ export function WelcomePopup() {
   const [language, setLanguage] = useState('');
 
   useEffect(() => {
-    // Check if popup has been shown
-    const hasSeenPopup = localStorage.getItem('hasSeenWelcomePopup');
-    if (!hasSeenPopup) {
-      // Show after 2 seconds
-      const timer = setTimeout(() => setIsOpen(true), 2000);
-      return () => clearTimeout(timer);
-    }
+    const checkAndShowPopup = () => {
+      // Check if popup has been shown
+      const hasSeenPopup = localStorage.getItem('hasSeenWelcomePopup');
+      // Check if cookie consent has been handled (accepted or rejected)
+      const cookieConsent = localStorage.getItem('cookieConsent');
+
+      if (!hasSeenPopup && cookieConsent) {
+        // Show after 2 seconds
+        const timer = setTimeout(() => setIsOpen(true), 2000);
+        return () => clearTimeout(timer);
+      }
+    };
+
+    // Check on mount
+    const cleanup = checkAndShowPopup();
+
+    // Listen for cookie consent updates
+    const handleCookieUpdate = () => {
+      checkAndShowPopup();
+    };
+
+    window.addEventListener('cookieConsentUpdated', handleCookieUpdate);
+
+    return () => {
+      if (cleanup) cleanup();
+      window.removeEventListener('cookieConsentUpdated', handleCookieUpdate);
+    };
   }, []);
 
   const handleClose = () => {

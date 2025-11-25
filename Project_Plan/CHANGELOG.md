@@ -19,6 +19,96 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.9.2] - 2025-11-25
+
+### Fixed
+- **Push Notifications**:
+  - **Admin Panel Error**: Resolved `usePushNotification` context error in Payload CMS admin layout.
+  - **Public Access**: Enabled broadcast notifications for anonymous users (fixed 401 Unauthorized).
+  - **Local Testing**: Added HTTPS support (`npm run dev:https`) and documentation for testing on mobile devices via local network.
+  - **Sound**: Added notification sound effect for new alerts.
+  - **UI**: Moved Notification Bell outside the Quick Contact Dock for better visibility.
+- **Booking Details Modal**:
+  - **Cleanup**: Removed duplicate "Cancel", "No Show", and "Go to POS" buttons.
+  - **Status Selector**: Integrated unified `BookingStatusSelector` for consistent status management.
+- **Cookie Banner & Welcome Popup**:
+  - **Conflict Resolution**: Welcome Popup now waits for Cookie Banner interaction (accept/reject) before appearing.
+  - **Mobile UX**: Optimized Cookie Banner layout, font sizes, and button spacing for mobile screens.
+
+---
+
+## [1.9.1] - 2025-11-25
+
+### Enhanced
+- **Consent Signing UX**:
+  - **Dynamic Intake Fields**: Added support for Text, Textarea, Boolean, Select, and Date inputs in consent forms.
+  - **Date of Birth Input**: Implemented native date picker for easier date entry.
+  - **Validation Logic**: Enforced "Scroll to Read" and mandatory "I Agree" checkbox before signing.
+  - **Signature Pad**:
+    - **Dynamic Resizing**: Signature area expands automatically when agreement is checked.
+    - **Hover-to-Draw**: Signature pad activates immediately on hover (no click required).
+    - **Coordinate Fix**: Resolved coordinate offset issues during resizing.
+
+---
+
+## [1.9.0] - 2025-11-25
+
+### Added
+- **Customer Profile (360 View)**:
+  - **Overview**: Comprehensive dashboard with contact info, total spent, visit stats, and quick actions (Call, Email, Zalo).
+  - **Booking History**: Detailed list of past and upcoming bookings with staff assignment.
+  - **Order History**: Complete record of product purchases and service payments.
+  - **Medical Profile**: Dedicated section for allergies, skin type, and treatment records.
+  - **Signed Consents**: Repository of all digital consent forms signed by the customer.
+  - **Badges**: Auto-assigned badges for VIP, Loyal, and New customers.
+- **Dashboard Enhancements**:
+  - **Finishing Soon**: Real-time list of services currently in progress sorted by remaining time.
+  - **Recent Transactions**: Unified feed of completed bookings and orders.
+  - **Top Stats**: Visual ranking of Top Services and Top Staff with medal icons.
+  - **Status Cards**: Added "In Service" and "Completed" metrics.
+- **System Settings**:
+  - **Localization**: Configure default language (EN/VI) and Timezone.
+  - **Currency**: Set default currency (CAD/VND/USD) with dynamic formatting support.
+
+### Fixed
+- **API**: Implemented `GET /api/signed-consents` to resolve 405 Method Not Allowed errors in POS.
+- **Performance**: Optimized POS polling interval to 30s and disabled focus revalidation to reduce API load.
+- **Runtime Errors**: Fixed potential undefined property access in Booking List and POS components.
+
+---
+
+## [1.8.0] - 2025-11-25
+
+### Fixed
+- **POS Booking List**: Fixed layout shift in `BookingStatusSelector` where action buttons would expand when siblings were hidden.
+- **POS Filters**: Fixed `locationFilter` and `statusFilter` not triggering re-renders in `POSBookingList`.
+
+### Enhanced
+- **POS Quick Check-in**: 
+  - Implemented real-time search by phone number, name, or booking ID.
+  - Displayed search results directly in the Check-in tab instead of redirecting.
+  - Added "Check In Now" action directly on search results.
+  - Improved UI feedback for loading and empty states.
+- **Backend API**: Updated `/api/bookings` to support `search` query parameter for finding bookings by customer details.
+- **Service Monitoring & Alerts**:
+  - **Real-time Alerts**: Added POS toast notifications for services ending in 5 minutes and overtime services.
+  - **Overtime Tracking**: Added `overtimeMinutes` field to Bookings to track service efficiency.
+  - **Admin Settings**: Added configurable thresholds for Warning (default 5m) and Overtime (default 10m) in Notification Settings.
+
+---
+
+## [1.7.0] - 2025-11-24
+
+### Enhanced
+- **POS System (Point of Sale)**
+  - **Navigation:** Tabs now sync with URL parameters for better browser history support.
+  - **Booking List:** Added horizontal scrollable tabs for filtering bookings by status.
+  - **Order List:** Added collapsible item lists for orders with more than 2 items.
+  - **Journey Tracker:** Redesigned timeline to show intermediate compliance steps (Consent, Pre-T) as small dots between main status nodes.
+  - **UI/UX:** Fixed transparency issues in Check-in Modal and improved spacing in Booking Details cards.
+
+---
+
 ## [1.6.0] - 2025-11-20
 
 ### Added
@@ -92,6 +182,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - 120+ total components tracked
     - TypeScript conversion status (45/120 files)
   - Files: `COMPONENTS.md`
+
+- **Booking Journey Tracker (Advanced)**:
+  - **Schema**: Added `serviceDetails` and `statusHistory` to `Bookings` collection for granular tracking.
+  - **Logic**: Implemented automatic status history logging via `updateStatusHistory` hook.
+  - **UI**: Updated `BookingJourneyTracker` to visualize time duration between status changes (e.g., Wait Time).
+  - **Documentation**: Created `docs/BOOKING-JOURNEY-TRACKER-ADVANCED.md` with technical analysis and upgrade plan.
 
 ### Changed
 - **README.md Navigation** - Enhanced with Quick Navigation section

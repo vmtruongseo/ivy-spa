@@ -63,7 +63,7 @@ export default function CheckInModal({ isOpen, onClose, bookingId, onCheckIn }: 
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="max-w-3xl h-[80vh] overflow-y-auto flex flex-col">
+            <DialogContent className="max-w-3xl h-[80vh] overflow-y-auto flex flex-col bg-white">
                 <DialogHeader>
                     <DialogTitle>Check-in Process - Step {step}/3</DialogTitle>
                 </DialogHeader>

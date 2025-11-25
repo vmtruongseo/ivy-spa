@@ -7,6 +7,8 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
+    console.log(`Fetching booking with ID: ${id}`);
+    
     const payload = await getPayloadClient();
 
     const booking = await payload.findByID({
@@ -16,6 +18,7 @@ export async function GET(
     });
 
     if (!booking) {
+      console.warn(`Booking not found for ID: ${id}`);
       return NextResponse.json({ error: 'Booking not found' }, { status: 404 });
     }
 

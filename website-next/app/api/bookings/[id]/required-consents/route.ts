@@ -79,9 +79,42 @@ export async function GET(
       typeof doc.template === 'string' ? doc.template : doc.template.id
     );
 
+    // Helper to replace placeholders in Lexical content
+    const replacePlaceholders = (content: any, replacements: Record<string, string>) => {
+      if (!content) return content;
+      const newContent = JSON.parse(JSON.stringify(content));
+
+      const traverse = (node: any) => {
+        if (node.text && typeof node.text === 'string') {
+          let text = node.text;
+          Object.entries(replacements).forEach(([key, value]) => {
+            text = text.replace(new RegExp(`{{${key}}}`, 'g'), value || '');
+          });
+          node.text = text;
+        }
+        if (node.children && Array.isArray(node.children)) {
+          node.children.forEach(traverse);
+        }
+      };
+
+      if (newContent.root) {
+        traverse(newContent.root);
+      }
+      return newContent;
+    };
+
+    const replacements = {
+      customerName: booking.customer.name,
+      customerPhone: booking.customer.phone,
+      customerEmail: booking.customer.email || '',
+      bookingDate: new Date(booking.startTime).toLocaleDateString('vi-VN'),
+      bookingTime: new Date(booking.startTime).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+    };
+
     // 5. Map results to include status
     const results = consentForms.docs.map((form) => ({
       ...form,
+      content: replacePlaceholders(form.content, replacements),
       isSigned: signedTemplateIds.includes(form.id),
       signedDate: signedConsents.docs.find((s: any) => {
         const tId = typeof s.template === 'string' ? s.template : s.template.id;

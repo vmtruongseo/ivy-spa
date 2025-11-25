@@ -91,6 +91,47 @@
 - [x] **Team Page:** List staff with bios and specialties.
 - [x] **Customer Portal:** Re-booking and history.
 
+### 11. Advanced Booking Features (Journey Tracker)
+
+- [x] **Documentation:** Create `docs/BOOKING-JOURNEY-TRACKER-ADVANCED.md`.
+- [x] **Schema:** Update `Bookings.ts` with `serviceDetails` and `statusHistory`.
+- [x] **Logic:** Implement `updateStatusHistory` hook.
+- [x] **UI:** Update `BookingJourneyTracker` to visualize time metrics.
+- [x] **Integration:** Update `POSBookingList` and `QuickCheckIn` to support new data.
+
+### 12. Service Alerts and Reviews
+
+- [x] **Service Alerts:**
+  - [x] **Settings:** Added `serviceAlerts` (Warning/Overtime thresholds) to `NotificationSettings`.
+  - [x] **UI:** Implemented real-time toast alerts in POS for "5 min warning" and "Overtime".
+  - [x] **Schema:** Added `overtimeMinutes` to `Bookings` for reporting.
+- [x] **Service Reviews:**
+  - [x] **Settings:** Added `serviceReview` settings (Subject, Enabled).
+  - [x] **Logic:** Auto-send review request email when booking is `completed`.
+
+### 13. Phase 2 Enhancements (Reviews & POS)
+
+- [ ] **Review System:**
+  - [ ] Create `/reviews/new` page for customer feedback.
+  - [ ] Validate `bookingId` and prevent duplicate reviews.
+- [ ] **POS Improvements:**
+  - [ ] **Visual Overtime:** Add red border/badge to `POSBookingList` cards.
+  - [ ] **Split Staff:** Update `CheckInModal` to allow per-service staff assignment.
+
+### 12. Phase 2 Enhancements (Alerts & Reviews)
+
+- [x] **Service Alerts:**
+  - [x] UI: Visual "Overtime" badge and red border in POS.
+  - [x] Logic: 5-minute warning toast and Overtime toast.
+  - [x] Backend: Calculate and save `overtimeMinutes` in `updateStatusHistory`.
+- [x] **Automated Reviews:**
+  - [x] Task: `sendBookingEmailTask` sends review request after completion.
+  - [x] Page: Create `/reviews/new` for customer feedback submission.
+- [x] **Split Staff Assignment:**
+  - [x] Schema: Add `serviceDetails` array to `Bookings` collection.
+  - [x] UI: Update `CheckInModal` to allow per-service staff selection.
+  - [x] Logic: Save split staff assignments to backend.
+
 ---
 
 ## ✅ COMPLETED (November)

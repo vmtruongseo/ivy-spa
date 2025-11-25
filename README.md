@@ -19,6 +19,16 @@ This repository contains the complete source code and documentation for the IVY 
 * **[WebApp Feature List](Project_Plan/features/Webapp-feature-list.csv)** - Detailed operational features.
 * **[Website Feature List](Project_Plan/features/Website-feature-list.csv)** - Public website components and pages.
 
+### 🖥️ UI Interfaces
+
+| User Group | Interface | URL | Description |
+| :--- | :--- | :--- | :--- |
+| **Customers** | **Public Website** | [http://localhost:3000](http://localhost:3000) | Main website for browsing services and booking. |
+| **Customers** | **Customer Portal** | [http://localhost:3000/account](http://localhost:3000/account) | Manage bookings, orders, and profile. |
+| **Staff** | **POS System** | [http://localhost:3000/pos](http://localhost:3000/pos) | Point of Sale for check-in, orders, and payments. |
+| **Staff** | **Staff Dashboard** | [http://localhost:3000/dashboard](http://localhost:3000/dashboard) | Personal schedule and performance metrics. |
+| **Admin** | **Admin Panel** | [http://localhost:3000/admin](http://localhost:3000/admin) | System configuration, CMS, and reporting. |
+
 ---
 
 ## ⚠️ AI Governance & Review Policy
@@ -61,9 +71,18 @@ We are transitioning from a single-project outsourcing model to a **Scalable Pro
 * Git
 * VS Code (Recommended)
 
+### Local Notification Testing (HTTPS)
+
+To test Push Notifications on a local network (e.g., mobile device), you must enable "Insecure origins treated as secure" in Chrome:
+
+1.  Go to `chrome://flags/#unsafely-treat-insecure-origin-as-secure` on your mobile device.
+2.  Enable the flag.
+3.  Add your local IP address to the text box: `http://192.168.x.x:3000` (Replace `x.x` with your actual IP).
+4.  Relaunch Chrome.
+
 ### Getting Started
 
-1. **Clone the repository:**
+1.  **Clone the repository:**
    ```bash
    git clone https://github.com/vmtruong/ivy-spa-platform.git
    ```

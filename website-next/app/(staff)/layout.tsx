@@ -5,7 +5,6 @@ import localFont from "next/font/local";
 import "../globals.css";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { Providers } from '@/components/providers';
-import PushNotificationManager from '@/components/PushNotificationManager';
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -70,7 +69,6 @@ export default async function StaffLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-gray-50`}>
         <ServiceWorkerRegister />
-        <PushNotificationManager />
         <Providers>
             {children}
         </Providers>
