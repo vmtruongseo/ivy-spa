@@ -41,7 +41,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                id: user.id,
                email: user.email,
                name: user.name,
-               role: user.roles?.includes('admin') ? 'admin' : 'customer'
+               roles: (user.roles || []) as string[], // Pass all roles
+               location: user.location, // Pass location/branch ID
              }
           }
           return null
@@ -130,6 +131,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
              session.user.id = user.id
              // @ts-ignore
              session.user.roles = user.roles || ['customer']
+             // @ts-ignore
+             session.user.location = user.location
              // @ts-ignore
              session.user.role = user.roles?.includes('admin') ? 'admin' : 'customer'
           }

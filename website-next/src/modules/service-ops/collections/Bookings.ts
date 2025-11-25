@@ -2,6 +2,7 @@ import { CollectionConfig } from 'payload';
 import { sendBookingEmails } from '../hooks/sendBookingEmails';
 import { sendBookingNotifications } from '../hooks/sendBookingNotifications';
 import { updateStatusHistory } from '../hooks/updateStatusHistory';
+import { deductConsumablesOnBooking } from '../hooks/deductConsumablesOnBooking';
 
 const Bookings: CollectionConfig = {
   slug: 'bookings',
@@ -22,7 +23,7 @@ const Bookings: CollectionConfig = {
   },
   hooks: {
     beforeChange: [updateStatusHistory],
-    afterChange: [sendBookingEmails, sendBookingNotifications],
+    afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking],
   },
   fields: [
     {

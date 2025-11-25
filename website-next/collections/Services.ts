@@ -108,15 +108,15 @@ const Services: CollectionConfig = {
     {
       name: 'consumables',
       type: 'array',
-      label: 'Consumables Used',
+      label: 'Bill of Materials (Consumables)',
       admin: {
-        description: 'Products consumed when performing this service (e.g., masks, serums). Stock will be deducted automatically.',
+        description: 'Inventory items consumed when this service is performed',
       },
       fields: [
         {
-          name: 'product',
+          name: 'item',
           type: 'relationship',
-          relationTo: 'products',
+          relationTo: 'inventory-items',
           required: true,
         },
         {
@@ -124,7 +124,9 @@ const Services: CollectionConfig = {
           type: 'number',
           required: true,
           min: 0,
-          defaultValue: 1,
+          admin: {
+            description: 'Amount consumed (e.g., 5ml, 1pc)',
+          },
         },
       ],
     },

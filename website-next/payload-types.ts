@@ -92,6 +92,13 @@ export interface Config {
     'signed-consents': SignedConsent;
     'push-subscriptions': PushSubscription;
     notifications: Notification;
+    suppliers: Supplier;
+    'inventory-items': InventoryItem;
+    'stock-levels': StockLevel;
+    'stock-movements': StockMovement;
+    expenses: Expense;
+    'cash-drawers': CashDrawer;
+    rosters: Roster;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -125,6 +132,13 @@ export interface Config {
     'signed-consents': SignedConsentsSelect<false> | SignedConsentsSelect<true>;
     'push-subscriptions': PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
     notifications: NotificationsSelect<false> | NotificationsSelect<true>;
+    suppliers: SuppliersSelect<false> | SuppliersSelect<true>;
+    'inventory-items': InventoryItemsSelect<false> | InventoryItemsSelect<true>;
+    'stock-levels': StockLevelsSelect<false> | StockLevelsSelect<true>;
+    'stock-movements': StockMovementsSelect<false> | StockMovementsSelect<true>;
+    expenses: ExpensesSelect<false> | ExpensesSelect<true>;
+    'cash-drawers': CashDrawersSelect<false> | CashDrawersSelect<true>;
+    rosters: RostersSelect<false> | RostersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -184,7 +198,20 @@ export interface User {
   name?: string | null;
   phone?: string | null;
   dob?: string | null;
-  roles?: ('admin' | 'manager' | 'receptionist' | 'staff' | 'customer')[] | null;
+  roles?: ('super-admin' | 'branch-manager' | 'admin' | 'manager' | 'receptionist' | 'staff' | 'customer')[] | null;
+  /**
+   * Assigned location for this user
+   */
+  location?: (string | null) | Location;
+  jobTitle?: string | null;
+  /**
+   * Base monthly salary
+   */
+  salaryBase?: number | null;
+  /**
+   * Commission rate (%)
+   */
+  commissionRate?: number | null;
   provider?: string | null;
   providerId?: string | null;
   lastBirthdayWishSent?: string | null;
@@ -205,6 +232,71 @@ export interface User {
       }[]
     | null;
   password?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations".
+ */
+export interface Location {
+  id: string;
+  name: string;
+  isPrimary?: boolean | null;
+  address?: {
+    street?: string | null;
+    city?: string | null;
+    province?: string | null;
+    postalCode?: string | null;
+    country?: string | null;
+    full?: string | null;
+  };
+  phone?: string | null;
+  email?: string | null;
+  mapUrl?: string | null;
+  embedMapUrl?: string | null;
+  coordinates?: {
+    lat?: number | null;
+    lng?: number | null;
+  };
+  image?: (string | null) | Media;
+  hours?: {
+    monday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    tuesday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    wednesday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    thursday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    friday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    saturday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    sunday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -303,11 +395,14 @@ export interface Service {
       }[]
     | null;
   /**
-   * Products consumed when performing this service (e.g., masks, serums). Stock will be deducted automatically.
+   * Inventory items consumed when this service is performed
    */
   consumables?:
     | {
-        product: string | Product;
+        item: string | InventoryItem;
+        /**
+         * Amount consumed (e.g., 5ml, 1pc)
+         */
         quantity: number;
         id?: string | null;
       }[]
@@ -342,6 +437,27 @@ export interface Category {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inventory-items".
+ */
+export interface InventoryItem {
+  id: string;
+  name: string;
+  sku: string;
+  type: 'retail' | 'consumable' | 'asset';
+  unit: 'pcs' | 'ml' | 'g' | 'box' | 'set';
+  costPrice?: number | null;
+  retailPrice?: number | null;
+  /**
+   * Link to public product for e-commerce sync
+   */
+  linkedProduct?: (string | null) | Product;
+  supplier?: (string | null) | Supplier;
+  minThreshold?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products".
  */
 export interface Product {
@@ -353,6 +469,10 @@ export interface Product {
   price: number;
   originalPrice?: number | null;
   currency?: string | null;
+  /**
+   * Link to inventory item for stock tracking
+   */
+  inventoryItem?: (string | null) | InventoryItem;
   manageStock?: boolean | null;
   stockQuantity?: number | null;
   lowStockThreshold?: number | null;
@@ -403,6 +523,21 @@ export interface Product {
      */
     image?: (string | null) | Media;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "suppliers".
+ */
+export interface Supplier {
+  id: string;
+  name: string;
+  contactPerson?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  productsSupplied?: (string | InventoryItem)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -467,71 +602,6 @@ export interface Staff {
    * Order of appearance on the Team page
    */
   order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "locations".
- */
-export interface Location {
-  id: string;
-  name: string;
-  isPrimary?: boolean | null;
-  address?: {
-    street?: string | null;
-    city?: string | null;
-    province?: string | null;
-    postalCode?: string | null;
-    country?: string | null;
-    full?: string | null;
-  };
-  phone?: string | null;
-  email?: string | null;
-  mapUrl?: string | null;
-  embedMapUrl?: string | null;
-  coordinates?: {
-    lat?: number | null;
-    lng?: number | null;
-  };
-  image?: (string | null) | Media;
-  hours?: {
-    monday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    tuesday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    wednesday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    thursday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    friday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    saturday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    sunday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-  };
   updatedAt: string;
   createdAt: string;
 }
@@ -1161,6 +1231,121 @@ export interface Notification {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stock-levels".
+ */
+export interface StockLevel {
+  id: string;
+  item: string | InventoryItem;
+  location: string | Location;
+  quantity: number;
+  status?: ('in-stock' | 'low-stock' | 'out-of-stock') | null;
+  lastUpdated?: string | null;
+  /**
+   * Quantity to trigger low stock alert
+   */
+  minThreshold?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stock-movements".
+ */
+export interface StockMovement {
+  id: string;
+  type: 'inbound' | 'outbound' | 'transfer' | 'adjustment';
+  date: string;
+  status?: ('pending' | 'approved' | 'completed' | 'cancelled') | null;
+  fromLocation?: (string | null) | Location;
+  toLocation?: (string | null) | Location;
+  items?:
+    | {
+        item: string | InventoryItem;
+        quantity: number;
+        id?: string | null;
+      }[]
+    | null;
+  notes?: string | null;
+  createdBy?: (string | null) | User;
+  approvedBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "expenses".
+ */
+export interface Expense {
+  id: string;
+  title: string;
+  amount: number;
+  currency?: ('VND' | 'USD') | null;
+  date: string;
+  category: 'rent' | 'utilities' | 'salaries' | 'inventory' | 'marketing' | 'maintenance' | 'other';
+  location: string | Location;
+  status?: ('pending' | 'approved' | 'paid' | 'rejected') | null;
+  paymentMethod?: ('cash' | 'bank_transfer' | 'credit_card') | null;
+  attachments?: (string | null) | Media;
+  notes?: string | null;
+  requestedBy?: (string | null) | User;
+  approvedBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cash-drawers".
+ */
+export interface CashDrawer {
+  id: string;
+  location: string | Location;
+  openedBy: string | User;
+  closedBy?: (string | null) | User;
+  openedAt: string;
+  closedAt?: string | null;
+  status?: ('open' | 'closed') | null;
+  openingBalance: number;
+  closingBalance?: number | null;
+  /**
+   * Calculated from Opening + Sales - Expenses
+   */
+  expectedBalance?: number | null;
+  /**
+   * Closing - Expected
+   */
+  discrepancy?: number | null;
+  notes?: string | null;
+  transactions?:
+    | {
+        type?: ('sale' | 'expense' | 'refund') | null;
+        amount?: number | null;
+        referenceId?: string | null;
+        timestamp?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rosters".
+ */
+export interface Roster {
+  id: string;
+  staff: string | User;
+  location: string | Location;
+  date: string;
+  shift: 'morning' | 'afternoon' | 'evening' | 'full_day';
+  status?: ('scheduled' | 'present' | 'absent' | 'leave') | null;
+  checkInTime?: string | null;
+  checkOutTime?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1374,6 +1559,34 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'notifications';
         value: string | Notification;
+      } | null)
+    | ({
+        relationTo: 'suppliers';
+        value: string | Supplier;
+      } | null)
+    | ({
+        relationTo: 'inventory-items';
+        value: string | InventoryItem;
+      } | null)
+    | ({
+        relationTo: 'stock-levels';
+        value: string | StockLevel;
+      } | null)
+    | ({
+        relationTo: 'stock-movements';
+        value: string | StockMovement;
+      } | null)
+    | ({
+        relationTo: 'expenses';
+        value: string | Expense;
+      } | null)
+    | ({
+        relationTo: 'cash-drawers';
+        value: string | CashDrawer;
+      } | null)
+    | ({
+        relationTo: 'rosters';
+        value: string | Roster;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1426,6 +1639,10 @@ export interface UsersSelect<T extends boolean = true> {
   phone?: T;
   dob?: T;
   roles?: T;
+  location?: T;
+  jobTitle?: T;
+  salaryBase?: T;
+  commissionRate?: T;
   provider?: T;
   providerId?: T;
   lastBirthdayWishSent?: T;
@@ -1531,7 +1748,7 @@ export interface ServicesSelect<T extends boolean = true> {
   consumables?:
     | T
     | {
-        product?: T;
+        item?: T;
         quantity?: T;
         id?: T;
       };
@@ -1573,6 +1790,7 @@ export interface ProductsSelect<T extends boolean = true> {
   price?: T;
   originalPrice?: T;
   currency?: T;
+  inventoryItem?: T;
   manageStock?: T;
   stockQuantity?: T;
   lowStockThreshold?: T;
@@ -2164,6 +2382,138 @@ export interface NotificationsSelect<T extends boolean = true> {
         scheduledFor?: T;
         recurrence?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "suppliers_select".
+ */
+export interface SuppliersSelect<T extends boolean = true> {
+  name?: T;
+  contactPerson?: T;
+  email?: T;
+  phone?: T;
+  address?: T;
+  productsSupplied?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inventory-items_select".
+ */
+export interface InventoryItemsSelect<T extends boolean = true> {
+  name?: T;
+  sku?: T;
+  type?: T;
+  unit?: T;
+  costPrice?: T;
+  retailPrice?: T;
+  linkedProduct?: T;
+  supplier?: T;
+  minThreshold?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stock-levels_select".
+ */
+export interface StockLevelsSelect<T extends boolean = true> {
+  item?: T;
+  location?: T;
+  quantity?: T;
+  status?: T;
+  lastUpdated?: T;
+  minThreshold?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stock-movements_select".
+ */
+export interface StockMovementsSelect<T extends boolean = true> {
+  type?: T;
+  date?: T;
+  status?: T;
+  fromLocation?: T;
+  toLocation?: T;
+  items?:
+    | T
+    | {
+        item?: T;
+        quantity?: T;
+        id?: T;
+      };
+  notes?: T;
+  createdBy?: T;
+  approvedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "expenses_select".
+ */
+export interface ExpensesSelect<T extends boolean = true> {
+  title?: T;
+  amount?: T;
+  currency?: T;
+  date?: T;
+  category?: T;
+  location?: T;
+  status?: T;
+  paymentMethod?: T;
+  attachments?: T;
+  notes?: T;
+  requestedBy?: T;
+  approvedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cash-drawers_select".
+ */
+export interface CashDrawersSelect<T extends boolean = true> {
+  location?: T;
+  openedBy?: T;
+  closedBy?: T;
+  openedAt?: T;
+  closedAt?: T;
+  status?: T;
+  openingBalance?: T;
+  closingBalance?: T;
+  expectedBalance?: T;
+  discrepancy?: T;
+  notes?: T;
+  transactions?:
+    | T
+    | {
+        type?: T;
+        amount?: T;
+        referenceId?: T;
+        timestamp?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rosters_select".
+ */
+export interface RostersSelect<T extends boolean = true> {
+  staff?: T;
+  location?: T;
+  date?: T;
+  shift?: T;
+  status?: T;
+  checkInTime?: T;
+  checkOutTime?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

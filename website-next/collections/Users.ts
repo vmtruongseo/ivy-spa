@@ -35,11 +35,19 @@ const Users: CollectionConfig = {
       defaultValue: ['customer'],
       options: [
         {
+          label: 'Super Admin',
+          value: 'super-admin',
+        },
+        {
+          label: 'Branch Manager',
+          value: 'branch-manager',
+        },
+        {
           label: 'Admin',
           value: 'admin',
         },
         {
-          label: 'Manager',
+          label: 'Manager', // Deprecated, keep for backward compatibility
           value: 'manager',
         },
         {
@@ -47,7 +55,7 @@ const Users: CollectionConfig = {
           value: 'receptionist',
         },
         {
-          label: 'Staff',
+          label: 'Staff / Therapist',
           value: 'staff',
         },
         {
@@ -55,6 +63,41 @@ const Users: CollectionConfig = {
           value: 'customer',
         },
       ],
+    },
+    {
+      name: 'location',
+      type: 'relationship',
+      relationTo: 'locations',
+      hasMany: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Assigned location for this user',
+      },
+    },
+    {
+      name: 'jobTitle',
+      type: 'text',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'salaryBase',
+      type: 'number',
+      admin: {
+        description: 'Base monthly salary',
+        condition: (data) => ['staff', 'receptionist', 'branch-manager'].some(r => data.roles?.includes(r)),
+      },
+    },
+    {
+      name: 'commissionRate',
+      type: 'number',
+      min: 0,
+      max: 100,
+      admin: {
+        description: 'Commission rate (%)',
+        condition: (data) => ['staff', 'branch-manager'].some(r => data.roles?.includes(r)),
+      },
     },
     {
       name: 'provider',

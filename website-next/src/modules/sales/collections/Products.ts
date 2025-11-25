@@ -63,10 +63,22 @@ const Products: CollectionConfig = {
       ],
     },
     {
+      name: 'inventoryItem',
+      type: 'relationship',
+      relationTo: 'inventory-items',
+      admin: {
+        position: 'sidebar',
+        description: 'Link to inventory item for stock tracking',
+      },
+    },
+    {
       name: 'manageStock',
       type: 'checkbox',
       label: 'Manage Stock?',
       defaultValue: true,
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'stockQuantity',

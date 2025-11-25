@@ -36,6 +36,13 @@ import SignedConsents from './src/modules/service-ops/collections/SignedConsents
 import { PushSubscriptions } from './src/modules/core/collections/PushSubscriptions'
 import { Notifications } from './src/modules/core/collections/Notifications'
 import NotificationSettings from './collections/NotificationSettings'
+import Suppliers from './collections/Suppliers'
+import InventoryItems from './collections/InventoryItems'
+import StockLevels from './collections/StockLevels'
+import StockMovements from './collections/StockMovements'
+import Expenses from './collections/Expenses'
+import CashDrawers from './collections/CashDrawers'
+import Rosters from './collections/Rosters'
 import { sendBookingEmailTask } from './src/modules/service-ops/tasks/sendBookingEmailTask'
 import { sendOrderConfirmationTask } from './src/modules/sales/tasks/sendOrderConfirmationTask'
 import { sendLowStockEmailTask } from './src/modules/sales/tasks/sendLowStockEmailTask'
@@ -95,6 +102,13 @@ export default buildConfig({
     SignedConsents,
     PushSubscriptions,
     Notifications,
+    Suppliers,
+    InventoryItems,
+    StockLevels,
+    StockMovements,
+    Expenses,
+    CashDrawers,
+    Rosters,
   ],
   globals: [
     NotificationSettings,
