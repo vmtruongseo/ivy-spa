@@ -5,7 +5,7 @@ import { format, parseISO } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock } from 'lucide-react';
 import { Button } from "@/components/ui/button";
-import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
+import CheckInButton from "@/modules/service-ops/components/Dashboard/CheckInButton";
 import { getLocalizedName } from '@/lib/utils';
 
 interface BookingDetailsCardProps {
@@ -146,7 +146,7 @@ export default function BookingDetailsCard({
 
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex gap-2 w-full sm:w-auto flex-1">
-            {booking.status === 'pending' && (
+            {booking.status === 'confirmed' && (
               <>
                 <Button 
                   variant="outline" 
@@ -155,12 +155,7 @@ export default function BookingDetailsCard({
                 >
                   Cancel
                 </Button>
-                <Button 
-                  className="bg-ivy-primary hover:bg-ivy-primary/90 text-white flex-1"
-                  onClick={() => onStatusChange('confirmed')}
-                >
-                  Confirm
-                </Button>
+                <CheckInButton bookingId={booking.id} currentStatus={booking.status} />
               </>
             )}
             {booking.status === 'confirmed' && (

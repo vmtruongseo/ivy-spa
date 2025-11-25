@@ -47,7 +47,7 @@ export default function ConsentStatusButton({
             // If the API only handles one, we might miss forms for secondary services.
             // Let's try to fetch for each.
             
-            const ids = serviceIds.split(',');
+            const ids = serviceIds.split(',').filter((id: string) => id && id.trim().length > 0);
             const allForms = [];
             for (const id of ids) {
                 const res = await fetch(`/api/consent-forms?serviceId=${id}`);
@@ -76,7 +76,10 @@ export default function ConsentStatusButton({
     // Calculate status
     const totalForms = forms.length;
     const signedCount = signedConsents.filter((signed: any) => 
-        forms.some((f: any) => f.id === signed.form.id || f.id === signed.form)
+        signed && signed.form && forms.some((f: any) => 
+            (f && f.id && signed.form.id && f.id === signed.form.id) || 
+            (f && f.id && f.id === signed.form)
+        )
     ).length;
 
     const isComplete = totalForms > 0 && signedCount >= totalForms;

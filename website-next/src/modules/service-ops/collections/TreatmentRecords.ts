@@ -30,6 +30,13 @@ const TreatmentRecords: CollectionConfig = {
       hasMany: false,
     },
     {
+      name: 'customer',
+      type: 'relationship',
+      relationTo: 'customers',
+      required: false, // Optional for now to support legacy/guest
+      index: true,
+    },
+    {
       name: 'customerName', // Snapshot of customer name for easy search
       type: 'text',
       required: true,

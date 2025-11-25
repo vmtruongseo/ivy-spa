@@ -1,7 +1,84 @@
 import { CollectionConfig } from 'payload';
 
+const syncMedicalHistory = async ({ doc, req, operation }: any) => {
+  // Only run on create and if we have a customer (User ID) and answers
+  if (operation === 'create' && doc.customer && doc.medicalHistoryAnswers) {
+    try {
+      // 1. Find the CRM Customer linked to this User
+      // doc.customer is likely the User ID
+      const userId = typeof doc.customer === 'object' ? doc.customer.id : doc.customer;
+
+      const customers = await req.payload.find({
+        collection: 'customers',
+        where: {
+          user: {
+            equals: userId,
+          },
+        },
+        limit: 1,
+      });
+
+      if (customers.docs.length > 0) {
+        const customer = customers.docs[0];
+        const updates: any = {};
+        const answers = doc.medicalHistoryAnswers;
+
+        // 2. Map answers to medicalHistory fields
+        // Expected answers format: { "medicalHistory.allergies": "Peanuts", ... }
+        
+        if (answers && typeof answers === 'object') {
+            const currentHistory = customer.medicalHistory || {};
+            let hasUpdates = false;
+            const newHistory = { ...currentHistory };
+
+            Object.keys(answers).forEach(key => {
+                // Handle medicalHistory fields
+                if (key.startsWith('medicalHistory.')) {
+                    const fieldName = key.split('.')[1];
+                    // Only update if value is provided
+                    if (answers[key]) {
+                        // Append if it's a list-like field (allergies, medications) to avoid overwriting?
+                        // For now, let's overwrite or append with newline if existing
+                        if (['allergies', 'medications', 'conditions', 'surgeries', 'notes'].includes(fieldName) && newHistory[fieldName]) {
+                             newHistory[fieldName] = `${newHistory[fieldName]}\n[New]: ${answers[key]}`;
+                        } else {
+                             newHistory[fieldName] = answers[key];
+                        }
+                        hasUpdates = true;
+                    }
+                } 
+                // Handle direct customer fields (address, dob, gender)
+                else if (['address', 'dob', 'gender'].includes(key)) {
+                    if (answers[key]) {
+                        updates[key] = answers[key];
+                        hasUpdates = true;
+                    }
+                }
+            });
+
+            if (hasUpdates) {
+                updates.medicalHistory = newHistory;
+                await req.payload.update({
+                    collection: 'customers',
+                    id: customer.id,
+                    data: updates,
+                });
+                req.payload.logger.info(`Synced medical history for customer ${customer.id} from signed consent ${doc.id}`);
+            }
+        }
+      }
+    } catch (error: any) {
+      req.payload.logger.error(`Failed to sync medical history: ${error.message}`);
+    }
+  }
+  return doc;
+};
+
 const SignedConsents: CollectionConfig = {
   slug: 'signed-consents',
+  hooks: {
+    afterChange: [syncMedicalHistory],
+  },
   labels: {
     singular: 'Signed Consent',
     plural: 'Signed Consents',

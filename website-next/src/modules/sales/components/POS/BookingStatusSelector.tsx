@@ -74,7 +74,8 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
         }
     };
 
-    const CurrentIcon = STATUS_CONFIG[status]?.icon || Clock;
+    const config = STATUS_CONFIG[status] || STATUS_CONFIG['pending'];
+    const CurrentIcon = config.icon;
     const nextStatus = NEXT_STATUS_MAP[status];
     const prevStatus = PREV_STATUS_MAP[status];
 
@@ -91,7 +92,7 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
                     e.stopPropagation();
                     if (prevStatus) updateStatus(prevStatus);
                 }}
-                title={prevStatus ? `Previous: ${STATUS_CONFIG[prevStatus].label}` : ''}
+                title={prevStatus && STATUS_CONFIG[prevStatus] ? `Previous: ${STATUS_CONFIG[prevStatus].label}` : ''}
                 disabled={isLoading || !prevStatus}
             >
                 <ChevronLeft className="w-5 h-5" />
@@ -105,7 +106,7 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
                 <SelectTrigger 
                     className={cn(
                         "h-8 px-3 text-xs font-medium rounded-full border transition-colors min-w-[130px]",
-                        STATUS_CONFIG[status]?.color || 'bg-gray-100 text-gray-800'
+                        config.color
                     )}
                 >
                     <div className="flex items-center gap-2">
@@ -114,7 +115,7 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
                         ) : (
                             <CurrentIcon className="w-3.5 h-3.5" />
                         )}
-                        <span>{STATUS_CONFIG[status]?.label}</span>
+                        <span>{config.label}</span>
                     </div>
                 </SelectTrigger>
                 <SelectContent className="bg-white">
@@ -143,7 +144,7 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
                     e.stopPropagation();
                     if (nextStatus) updateStatus(nextStatus);
                 }}
-                title={nextStatus ? `Next: ${STATUS_CONFIG[nextStatus].label}` : ''}
+                title={nextStatus && STATUS_CONFIG[nextStatus] ? `Next: ${STATUS_CONFIG[nextStatus].label}` : ''}
                 disabled={isLoading || !nextStatus}
             >
                 <ChevronRight className="w-5 h-5" />

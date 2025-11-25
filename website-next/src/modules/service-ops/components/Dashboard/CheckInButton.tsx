@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useRouter } from 'next/navigation';
+import CheckInModal from './CheckInModal';
 
 interface CheckInButtonProps {
     bookingId: string;
@@ -12,14 +13,18 @@ interface CheckInButtonProps {
 
 export default function CheckInButton({ bookingId, currentStatus }: CheckInButtonProps) {
     const [isLoading, setIsLoading] = useState(false);
+    const [isModalOpen, setIsModalOpen] = useState(false);
     const router = useRouter();
 
-    const handleCheckIn = async () => {
+    const handleCheckInClick = () => {
         if (currentStatus === 'checked-in') {
             toast.info('Booking is already checked in');
             return;
         }
+        setIsModalOpen(true);
+    };
 
+    const handleConfirmCheckIn = async (staffId: string) => {
         setIsLoading(true);
         try {
             const response = await fetch(`/api/bookings/${bookingId}`, {
@@ -27,7 +32,10 @@ export default function CheckInButton({ bookingId, currentStatus }: CheckInButto
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ status: 'checked-in' }),
+                body: JSON.stringify({ 
+                    status: 'checked-in',
+                    staff: staffId 
+                }),
             });
 
             if (!response.ok) {
@@ -39,6 +47,7 @@ export default function CheckInButton({ bookingId, currentStatus }: CheckInButto
         } catch (error) {
             console.error('Check-in error:', error);
             toast.error('Failed to check in');
+            throw error; // Re-throw to let modal know
         } finally {
             setIsLoading(false);
         }
@@ -53,14 +62,23 @@ export default function CheckInButton({ bookingId, currentStatus }: CheckInButto
     }
 
     return (
-        <Button 
-            size="sm" 
-            variant="outline" 
-            onClick={handleCheckIn} 
-            disabled={isLoading}
-            className="text-[#0ABAB5] border-[#0ABAB5] hover:bg-[#0ABAB5] hover:text-white"
-        >
-            {isLoading ? 'Checking in...' : 'Check-in'}
-        </Button>
+        <>
+            <Button 
+                size="sm" 
+                variant="outline" 
+                onClick={handleCheckInClick} 
+                disabled={isLoading}
+                className="text-[#0ABAB5] border-[#0ABAB5] hover:bg-[#0ABAB5] hover:text-white"
+            >
+                Check-in
+            </Button>
+
+            <CheckInModal 
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                bookingId={bookingId}
+                onCheckIn={handleConfirmCheckIn}
+            />
+        </>
     );
 }

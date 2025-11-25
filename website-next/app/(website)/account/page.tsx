@@ -46,7 +46,7 @@ export default async function AccountPage() {
   const orders = await payload.find({
       collection: 'orders',
       where: { 
-          'customerInfo.email': { equals: session.user.email } 
+          'customerInfo.user': { equals: session.user.id } 
       },
       sort: '-createdAt',
   });

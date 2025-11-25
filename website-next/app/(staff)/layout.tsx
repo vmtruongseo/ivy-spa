@@ -38,17 +38,34 @@ const futura = localFont({
   display: "swap",
 });
 
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+
 export const metadata: Metadata = {
   title: "Staff Portal - IVY Beauty & Spa",
   description: "Staff Dashboard",
   robots: "noindex, nofollow",
 };
 
-export default function StaffLayout({
+export default async function StaffLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth();
+
+  if (!session?.user) {
+    redirect("/login");
+  }
+
+  // Allow staff, managers, and admins
+  const roles = session.user.roles || [];
+  const hasAccess = roles.some(role => ['staff', 'branch-manager', 'admin', 'super-admin'].includes(role));
+
+  if (!hasAccess) {
+    redirect("/");
+  }
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-gray-50`}>

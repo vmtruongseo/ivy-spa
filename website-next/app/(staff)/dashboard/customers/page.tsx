@@ -1,15 +1,6 @@
 import { Metadata } from "next"
 import { getPayloadClient } from "@/lib/payload"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
-import { Badge } from "@/components/ui/badge"
-import { format } from "date-fns"
+import CustomerList from "./CustomerList"
 
 export const metadata: Metadata = {
   title: "Customers | IVY Spa",
@@ -85,50 +76,7 @@ export default async function CustomersPage() {
         <p className="text-gray-500">Manage customer profiles and history</p>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Type</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Phone</TableHead>
-              <TableHead>First Seen</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {allCustomers.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={6} className="text-center py-8 text-gray-500">
-                  No customers found
-                </TableCell>
-              </TableRow>
-            ) : (
-              allCustomers.map((customer: any) => (
-                <TableRow key={customer.id}>
-                  <TableCell className="font-medium">{customer.name}</TableCell>
-                  <TableCell>
-                    <Badge variant={customer.type === 'Member' ? 'default' : 'secondary'}>
-                      {customer.type}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>{customer.email}</TableCell>
-                  <TableCell>{customer.phone}</TableCell>
-                  <TableCell>
-                    {format(new Date(customer.createdAt), 'MMM d, yyyy')}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                      {customer.status}
-                    </Badge>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </div>
+      <CustomerList data={allCustomers} />
     </div>
   )
 }

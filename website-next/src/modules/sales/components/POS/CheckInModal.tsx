@@ -26,6 +26,7 @@ interface ConsentForm {
     description?: any; // RichText
     content?: any; // RichText
     requiredSignatures: 'client' | 'both';
+    intakeFields?: any[];
 }
 
 interface Staff {
@@ -107,6 +108,7 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                                 title: typeof form.title === 'object' ? (form.title.vi || form.title.en) : form.title,
                                 description: form.description,
                                 content: form.content,
+                                intakeFields: form.intakeFields,
                                 requiredSignatures: form.requiredSignatures
                             });
                         }
@@ -129,7 +131,7 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
         }
     };
 
-    const handleSignatureComplete = async (formId: string, signatureData: string) => {
+    const handleSignatureComplete = async (formId: string, signatureData: string, answers?: any) => {
         try {
             // Get customer ID from booking (prefer linked user, fallback to booking ID if guest - but schema requires user)
             // Assuming booking.customer.user is the User ID or object
@@ -148,6 +150,7 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                     bookingId: booking?.id,
                     formId,
                     signatureData,
+                    answers,
                     customerId, // Can be undefined
                 }),
             });
@@ -281,7 +284,7 @@ export default function CheckInModal({ isOpen, onClose, booking, onConfirmCheckI
                                                 onClick={() => handleSign(form.id)}
                                             >
                                                 <PenTool className="w-3 h-3" />
-                                                Sign
+                                                Read & Sign
                                             </Button>
                                         )}
                                     </div>

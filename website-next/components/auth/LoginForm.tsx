@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { signIn } from "next-auth/react"
+import { useState, useEffect } from "react"
+import { signIn, getSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,14 +12,29 @@ import Link from "next/link"
 export function LoginForm() {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
+  const [rememberMe, setRememberMe] = useState(false)
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   })
 
+  useEffect(() => {
+    const savedEmail = localStorage.getItem("rememberedEmail")
+    if (savedEmail) {
+      setFormData(prev => ({ ...prev, email: savedEmail }))
+      setRememberMe(true)
+    }
+  }, [])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+
+    if (rememberMe) {
+      localStorage.setItem("rememberedEmail", formData.email)
+    } else {
+      localStorage.removeItem("rememberedEmail")
+    }
 
     try {
       const result = await signIn("credentials", {
@@ -32,7 +47,21 @@ export function LoginForm() {
         toast.error("Invalid email or password")
       } else {
         toast.success("Logged in successfully")
-        router.push("/account")
+        
+        // Check session to determine redirect
+        const session = await getSession()
+        const roles = (session?.user as any)?.roles || []
+        
+        if (roles.includes('super-admin') || roles.includes('admin')) {
+          router.push("/admin/dashboard")
+        } else if (roles.includes('branch-manager')) {
+          router.push("/manager/dashboard")
+        } else if (roles.includes('staff')) {
+          router.push("/dashboard")
+        } else {
+          router.push("/account")
+        }
+        
         router.refresh()
       }
     } catch (error) {
@@ -82,6 +111,8 @@ export function LoginForm() {
                 <input 
                     type="checkbox" 
                     id="remember" 
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
                     className="h-4 w-4 rounded border-gray-300 text-ivy-primary focus:ring-ivy-primary accent-[#0ABAB5]"
                 />
                 <label htmlFor="remember" className="text-sm font-medium text-gray-600 cursor-pointer select-none">Remember me</label>

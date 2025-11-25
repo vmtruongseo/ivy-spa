@@ -1,8 +1,28 @@
 import React from 'react';
 import Link from 'next/link';
 import { Calendar, BarChart3, ShoppingBag, Users, Settings, LogOut, Home, List, DollarSign } from 'lucide-react';
+import { auth } from "@/auth";
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+const MENU_ITEMS = [
+  { href: "/dashboard", icon: Home, label: "Overview", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
+  { href: "/dashboard/calendar", icon: Calendar, label: "Calendar", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
+  { href: "/dashboard/bookings", icon: List, label: "Booking Management", roles: ['branch-manager', 'admin', 'super-admin'] },
+  { href: "/dashboard/service-execution", icon: Users, label: "My Treatments", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
+  { href: "/pos", icon: ShoppingBag, label: "POS System", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
+  { href: "/dashboard/revenue", icon: BarChart3, label: "Revenue", roles: ['branch-manager', 'admin', 'super-admin'] },
+  { href: "/dashboard/tips", icon: DollarSign, label: "Tips & Commission", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
+  { href: "/dashboard/customers", icon: Users, label: "Customers", roles: ['branch-manager', 'admin', 'super-admin'] },
+  { href: "/dashboard/settings", icon: Settings, label: "Settings", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
+];
+
+export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const session = await auth();
+  const userRoles = session?.user?.roles || [];
+
+  const filteredMenu = MENU_ITEMS.filter(item => 
+    item.roles.some(role => userRoles.includes(role))
+  );
+
   return (
     <div className="flex h-screen bg-gray-50">
       {/* Sidebar */}
@@ -13,24 +33,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </div>
         
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-          <NavItem href="/dashboard" icon={Home} label="Overview" />
-          <NavItem href="/dashboard/calendar" icon={Calendar} label="Calendar" />
-          <NavItem href="/dashboard/bookings" icon={List} label="Booking Management" />
-          <NavItem href="/dashboard/service-execution" icon={Users} label="My Treatments" />
-          <NavItem href="/pos" icon={ShoppingBag} label="POS System" />
-          <NavItem href="/dashboard/revenue" icon={BarChart3} label="Revenue" />
-          <NavItem href="/dashboard/tips" icon={DollarSign} label="Tips & Commission" />
-          <NavItem href="/dashboard/customers" icon={Users} label="Customers" />
-          <div className="pt-4 mt-4 border-t border-gray-100">
-            <NavItem href="/dashboard/settings" icon={Settings} label="Settings" />
-          </div>
+          {filteredMenu.map((item) => (
+            <NavItem key={item.href} href={item.href} icon={item.icon} label={item.label} />
+          ))}
         </nav>
 
         <div className="p-4 border-t border-gray-200">
-          <button className="flex w-full items-center gap-3 px-4 py-3 text-gray-600 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors">
+          <Link href="/api/auth/signout" className="flex w-full items-center gap-3 px-4 py-3 text-gray-600 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors">
             <LogOut className="w-5 h-5" />
             <span className="font-medium">Logout</span>
-          </button>
+          </Link>
         </div>
       </aside>
 

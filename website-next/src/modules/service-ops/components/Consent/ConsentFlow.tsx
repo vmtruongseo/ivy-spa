@@ -198,7 +198,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId }) => {
                     </Badge>
                   ) : (
                     <Button size="sm" className="bg-ivy-primary text-white hover:bg-ivy-primary/90">
-                      Sign Now
+                      Read & Sign
                     </Button>
                   )}
                 </div>

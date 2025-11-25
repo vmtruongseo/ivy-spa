@@ -163,7 +163,7 @@ export default function SpaPOS() {
     const [isCategoryExpanded, setIsCategoryExpanded] = useState(false);
 
     // Derived State
-    const items = fetchedItems || [];
+    const items = (fetchedItems || []).filter(item => item && item.id && typeof item.id === 'string');
 
     // Dynamic Categories
     const categories = useMemo(() => {
@@ -193,7 +193,7 @@ export default function SpaPOS() {
         
         if (categoryDocs) {
             categoryDocs.forEach((c: any) => {
-                if (c.icon) iconMap.set(c.name, c.icon);
+                if (c && c.icon) iconMap.set(c.name, c.icon);
             });
         }
 

@@ -80,17 +80,19 @@ export default function BookingList() {
 
   // Fetch staff
   const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
-  const staffList = staffData?.docs || [];
+  const staffList = (staffData?.docs || []).filter((s: any) => s && s.id);
 
   // Fetch locations
   const { data: locationsData } = useSWR('/api/locations', fetcher);
-  const locationsList: Location[] = locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [];
+  const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
 
   // Fetch bookings
-  const { data: bookings, isLoading, mutate } = useSWR<Booking[]>(
+  const { data: bookingsData, isLoading, mutate } = useSWR<Booking[]>(
     `/api/bookings?start=${startOfDay(dateRange.start).toISOString()}&end=${endOfDay(dateRange.end).toISOString()}&location=${locationFilter}`,
     fetcher
   );
+  
+  const bookings = bookingsData || [];
 
   const handleStatusUpdate = async (status: string) => {
     if (!selectedBooking) return;
@@ -191,9 +193,14 @@ export default function BookingList() {
   const filteredBookings = useMemo(() => {
     if (!bookings) return [];
     return bookings.filter(booking => {
+      if (!booking || !booking.id || typeof booking.id !== 'string') return false;
+      
+      const customerName = getLocalizedName(booking.customer) || '';
+      const customerPhone = booking.customer?.phone || '';
+      
       const matchesSearch = 
-        booking.customer.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        booking.customer.phone.includes(searchQuery) ||
+        customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        customerPhone.includes(searchQuery) ||
         booking.id.toLowerCase().includes(searchQuery.toLowerCase());
       
       const matchesStatus = statusFilter === 'all' || booking.status === statusFilter;
@@ -369,8 +376,13 @@ export default function BookingList() {
                             serviceId={(() => {
                                 const s = booking.service;
                                 if (!s) return [];
-                                if (Array.isArray(s)) return s.map((item: any) => typeof item === 'string' ? item : item.id);
-                                return typeof s === 'string' ? s : s.id;
+                                if (Array.isArray(s)) {
+                                    return s
+                                        .map((item: any) => (item && typeof item === 'string') ? item : (item?.id || ''))
+                                        .filter((id: string) => id && id.length > 0);
+                                }
+                                const singleId = typeof s === 'string' ? s : (s?.id || '');
+                                return singleId ? [singleId] : [];
                             })()}
                             onClick={(e) => {
                                 e.stopPropagation();

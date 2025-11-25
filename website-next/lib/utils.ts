@@ -5,10 +5,20 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('vi-VN', {
+export function formatCurrency(amount: number, currency: string = 'CAD', locale: string = 'en-CA'): string {
+  // Map common currencies to locales if needed, or let the user pass both
+  const localeMap: Record<string, string> = {
+    'VND': 'vi-VN',
+    'USD': 'en-US',
+    'CAD': 'en-CA',
+    'EUR': 'de-DE', // Example
+  };
+
+  const finalLocale = localeMap[currency] || locale;
+
+  return new Intl.NumberFormat(finalLocale, {
     style: 'currency',
-    currency: 'VND',
+    currency: currency,
   }).format(amount);
 }
 

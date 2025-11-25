@@ -13,24 +13,34 @@ export async function POST(req: NextRequest) {
     const payload = await getPayloadClient();
 
     // 1. Get Service Duration to calculate endTime
-    const serviceDoc = await payload.findByID({
-      collection: 'services',
-      id: service,
-    });
+    // Service can be a single ID or an array of IDs
+    const serviceIds = Array.isArray(service) ? service : [service];
+    let totalDuration = 0;
 
-    if (!serviceDoc) {
-      return NextResponse.json({ error: 'Service not found' }, { status: 404 });
+    for (const serviceId of serviceIds) {
+        try {
+            const serviceDoc = await payload.findByID({
+                collection: 'services',
+                id: serviceId,
+            });
+            if (serviceDoc) {
+                totalDuration += serviceDoc.duration || 60;
+            }
+        } catch (e) {
+            console.warn(`Service ${serviceId} not found`);
+        }
     }
 
-    const duration = serviceDoc.duration || 60;
+    if (totalDuration === 0) totalDuration = 60; // Default fallback
+
     const start = new Date(startTime);
-    const end = new Date(start.getTime() + duration * 60000);
+    const end = new Date(start.getTime() + totalDuration * 60000);
 
     // 2. Create Booking
     const booking = await payload.create({
       collection: 'bookings',
       data: {
-        service,
+        service: serviceIds, // Pass array
         location,
         startTime: start.toISOString(),
         endTime: end.toISOString(),

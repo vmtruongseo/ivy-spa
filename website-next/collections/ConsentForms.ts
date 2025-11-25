@@ -33,6 +33,82 @@ const ConsentForms: CollectionConfig = {
       localized: true,
     },
     {
+      name: 'intakeFields',
+      type: 'array',
+      label: 'Intake Fields (Structured Data)',
+      admin: {
+        description: 'Define fields that the customer must fill out. These can be mapped to their profile.',
+      },
+      fields: [
+        {
+          name: 'label',
+          type: 'text',
+          required: true,
+          localized: true,
+        },
+        {
+          name: 'type',
+          type: 'select',
+          required: true,
+          options: [
+            { label: 'Text (Short)', value: 'text' },
+            { label: 'Text (Long)', value: 'textarea' },
+            { label: 'Yes/No', value: 'boolean' },
+            { label: 'Checkbox', value: 'checkbox' },
+            { label: 'Dropdown (Select)', value: 'select' },
+          ],
+        },
+        {
+          name: 'options',
+          type: 'array',
+          label: 'Options (for Dropdown)',
+          admin: {
+            condition: (data, siblingData) => siblingData.type === 'select',
+          },
+          fields: [
+            {
+              name: 'label',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'value',
+              type: 'text',
+              required: true,
+            },
+          ],
+        },
+        {
+          name: 'required',
+          type: 'checkbox',
+          defaultValue: false,
+        },
+        {
+          name: 'mapToProfile',
+          type: 'select',
+          label: 'Map to Customer Profile',
+          admin: {
+            description: 'If selected, the answer will update this field in the customer\'s profile.',
+          },
+          options: [
+            { label: 'None', value: 'none' },
+            { label: 'Medical - Allergies', value: 'medicalHistory.allergies' },
+            { label: 'Medical - Medications', value: 'medicalHistory.medications' },
+            { label: 'Medical - Conditions', value: 'medicalHistory.conditions' },
+            { label: 'Medical - Surgeries', value: 'medicalHistory.surgeries' },
+            { label: 'Medical - Skincare Routine', value: 'medicalHistory.skincareRoutine' },
+            { label: 'Medical - Lifestyle', value: 'medicalHistory.lifestyle' },
+            { label: 'Medical - Contraindications', value: 'medicalHistory.contraindications' },
+            { label: 'Medical - Skin Type', value: 'medicalHistory.skinType' },
+            { label: 'Medical - Notes', value: 'medicalHistory.notes' },
+            { label: 'Customer - Address', value: 'address' },
+            { label: 'Customer - DOB', value: 'dob' },
+            { label: 'Customer - Gender', value: 'gender' },
+          ],
+        },
+      ],
+    },
+    {
       name: 'version',
       type: 'text',
       required: true,

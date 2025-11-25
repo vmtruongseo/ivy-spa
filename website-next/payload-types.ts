@@ -826,6 +826,44 @@ export interface ConsentForm {
     };
     [k: string]: unknown;
   };
+  /**
+   * Define fields that the customer must fill out. These can be mapped to their profile.
+   */
+  intakeFields?:
+    | {
+        label: string;
+        type: 'text' | 'textarea' | 'boolean' | 'checkbox' | 'select';
+        options?:
+          | {
+              label: string;
+              value: string;
+              id?: string | null;
+            }[]
+          | null;
+        required?: boolean | null;
+        /**
+         * If selected, the answer will update this field in the customer's profile.
+         */
+        mapToProfile?:
+          | (
+              | 'none'
+              | 'medicalHistory.allergies'
+              | 'medicalHistory.medications'
+              | 'medicalHistory.conditions'
+              | 'medicalHistory.surgeries'
+              | 'medicalHistory.skincareRoutine'
+              | 'medicalHistory.lifestyle'
+              | 'medicalHistory.contraindications'
+              | 'medicalHistory.skinType'
+              | 'medicalHistory.notes'
+              | 'address'
+              | 'dob'
+              | 'gender'
+            )
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   version: string;
   requiredSignatures?: ('client' | 'both') | null;
   /**
@@ -864,6 +902,28 @@ export interface Customer {
   loyaltyPoints?: number | null;
   user?: (string | null) | User;
   notes?: string | null;
+  medicalHistory?: {
+    allergies?: string | null;
+    medications?: string | null;
+    conditions?: string | null;
+    surgeries?: string | null;
+    skincareRoutine?: string | null;
+    lifestyle?: string | null;
+    contraindications?:
+      | (
+          | 'pregnancy'
+          | 'breastfeeding'
+          | 'pacemaker'
+          | 'metal_implants'
+          | 'keloid_scarring'
+          | 'accutane'
+          | 'retin_a'
+          | 'recent_surgery'
+        )[]
+      | null;
+    skinType?: ('I' | 'II' | 'III' | 'IV' | 'V' | 'VI') | null;
+    notes?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -1074,6 +1134,7 @@ export interface Booking {
 export interface TreatmentRecord {
   id: string;
   booking: string | Booking;
+  customer?: (string | null) | Customer;
   customerName: string;
   customerUser?: (string | null) | User;
   staff: string | Staff;
@@ -2123,6 +2184,19 @@ export interface CustomersSelect<T extends boolean = true> {
   loyaltyPoints?: T;
   user?: T;
   notes?: T;
+  medicalHistory?:
+    | T
+    | {
+        allergies?: T;
+        medications?: T;
+        conditions?: T;
+        surgeries?: T;
+        skincareRoutine?: T;
+        lifestyle?: T;
+        contraindications?: T;
+        skinType?: T;
+        notes?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2155,6 +2229,22 @@ export interface ConsentFormsSelect<T extends boolean = true> {
   title?: T;
   description?: T;
   content?: T;
+  intakeFields?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        options?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        required?: T;
+        mapToProfile?: T;
+        id?: T;
+      };
   version?: T;
   requiredSignatures?: T;
   isRequiredForAllServices?: T;
@@ -2297,6 +2387,7 @@ export interface BookingsSelect<T extends boolean = true> {
  */
 export interface TreatmentRecordsSelect<T extends boolean = true> {
   booking?: T;
+  customer?: T;
   customerName?: T;
   customerUser?: T;
   staff?: T;

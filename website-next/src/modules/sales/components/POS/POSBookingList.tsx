@@ -3,7 +3,7 @@
 import React from 'react';
 import useSWR from 'swr';
 import { format } from 'date-fns';
-import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin, FileText } from 'lucide-react';
+import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin, FileText, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -111,14 +111,18 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
 
     const { data: bookingsData, error, isLoading, mutate } = useSWR<Booking[]>(
         `/api/bookings?start=${dateRange.start.toISOString()}&end=${dateRange.end.toISOString()}`,
-        fetcher
+        fetcher,
+        {
+            refreshInterval: 30000, // Auto-refresh every 30 seconds
+            revalidateOnFocus: false, // Disable revalidate on focus to reduce API calls
+        }
     );
 
     const { data: staffData } = useSWR<any>('/api/staff?limit=100', fetcher);
-    const staffList: Staff[] = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
+    const staffList: Staff[] = (staffData?.docs || (Array.isArray(staffData) ? staffData : []) || []).filter((s: any) => s && s.id);
 
     const { data: locationsData } = useSWR<any>('/api/locations', fetcher);
-    const locationsList: Location[] = locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [];
+    const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
 
     const bookings = bookingsData || [];
 
@@ -146,7 +150,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
 
     // Filter Logic
     const filteredBookings = React.useMemo(() => {
-        let result = bookings;
+        let result = bookings.filter(b => b && b.id && typeof b.id === 'string');
 
         // Filter by Status
         if (statusFilter !== 'all') {
@@ -319,13 +323,18 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                     onStatusChange={() => mutate()}
                 />
                 <div className="ml-2">
-                    <ConsentStatusButton
+                        <ConsentStatusButton
                         bookingId={booking.id}
                         serviceId={(() => {
                             const s = booking.service;
                             if (!s) return [];
-                            if (Array.isArray(s)) return s.map((item: any) => typeof item === 'string' ? item : item.id);
-                            return typeof s === 'string' ? s : s.id;
+                            if (Array.isArray(s)) {
+                                return s
+                                    .map((item: any) => (item && typeof item === 'string') ? item : (item?.id || ''))
+                                    .filter((id: string) => id && id.length > 0);
+                            }
+                            const singleId = typeof s === 'string' ? s : (s?.id || '');
+                            return singleId ? [singleId] : [];
                         })()}
                         onClick={(e) => {
                             e.stopPropagation();
@@ -532,7 +541,19 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                                 <LayoutGrid className="w-4 h-4" />
                             </button>
                         </div>
-                        <DateRangeFilter onFilterChange={handleDateFilterChange} />
+                        <div className="relative flex-1 md:w-64">
+                            <DateRangeFilter onFilterChange={handleDateFilterChange} />
+                        </div>
+                        <Button 
+                            variant="outline" 
+                            size="icon" 
+                            onClick={() => mutate()} 
+                            disabled={isLoading}
+                            className={cn("shrink-0", isLoading && "animate-spin")}
+                            title="Refresh Bookings"
+                        >
+                            <RefreshCw className="w-4 h-4" />
+                        </Button>
                     </div>
                 </div>
 

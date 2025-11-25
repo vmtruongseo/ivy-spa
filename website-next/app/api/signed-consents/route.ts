@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { bookingId, formId, signatureData, customerId } = body;
+    const { bookingId, formId, signatureData, customerId, answers } = body;
 
     if (!bookingId || !formId || !signatureData) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -43,20 +43,48 @@ export async function POST(req: NextRequest) {
         contentSnapshot: form.content,
         signature: media.id,
         signedAt: new Date().toISOString(),
+        medicalHistoryAnswers: answers,
     };
 
     if (customerId) {
         consentData.customer = customerId;
     }
 
-    const signedConsent = await payload.create({
+    await payload.create({
       collection: 'signed-consents',
       data: consentData,
     });
 
-    return NextResponse.json(signedConsent);
+    return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error saving signed consent:', error);
+    console.error('Error saving consent:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
+export async function GET(req: NextRequest) {
+  const searchParams = req.nextUrl.searchParams;
+  const bookingId = searchParams.get('bookingId');
+
+  if (!bookingId) {
+    return NextResponse.json({ error: 'Missing bookingId' }, { status: 400 });
+  }
+
+  const payload = await getPayloadClient();
+  
+  try {
+    const result = await payload.find({
+      collection: 'signed-consents',
+      where: {
+        booking: {
+          equals: bookingId,
+        },
+      },
+      depth: 1,
+    });
+    return NextResponse.json(result);
+  } catch (error) {
+    console.error('Error fetching signed consents:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

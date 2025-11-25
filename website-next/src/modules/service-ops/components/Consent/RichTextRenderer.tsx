@@ -27,6 +27,16 @@ const IS_SUPERSCRIPT = 64;
 const TextNode = ({ node }: { node: LexicalNode }) => {
   let text: React.ReactNode = node.text;
 
+  // Handle newlines in text
+  if (typeof text === 'string' && text.includes('\n')) {
+    text = text.split('\n').map((line, i, arr) => (
+      <React.Fragment key={i}>
+        {line}
+        {i < arr.length - 1 && <br />}
+      </React.Fragment>
+    ));
+  }
+
   if (node.format) {
     if (node.format & IS_BOLD) {
       text = <strong>{text}</strong>;
@@ -92,13 +102,24 @@ const NodeRenderer = ({ node }: { node: LexicalNode }) => {
 };
 
 export const RichTextRenderer: React.FC<RichTextRendererProps> = ({ content, className }) => {
-  if (!content || !content.root) {
-    return null;
+  if (!content) {
+    return <div className="text-gray-500 italic p-4 border border-dashed rounded">No content available to display.</div>;
+  }
+
+  // Handle potential localization nesting or raw structure
+  // Sometimes Payload returns { en: { root: ... } } or just { root: ... }
+  const actualContent = content.root 
+    ? content 
+    : (content.en?.root ? content.en : (content.vi?.root ? content.vi : null));
+
+  if (!actualContent || !actualContent.root) {
+    console.warn('RichTextRenderer: Invalid content structure', content);
+    return <div className="text-red-500 italic p-4 border border-dashed border-red-300 rounded">Error: Content format is invalid.</div>;
   }
 
   return (
     <div className={`rich-text-content ${className || ''}`}>
-      {content.root.children.map((node: LexicalNode, i: number) => (
+      {actualContent.root.children.map((node: LexicalNode, i: number) => (
         <NodeRenderer key={i} node={node} />
       ))}
     </div>

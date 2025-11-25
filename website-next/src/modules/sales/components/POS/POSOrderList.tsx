@@ -55,12 +55,14 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
     const [locationFilter, setLocationFilter] = React.useState<string>('all');
 
     const { data: locationsData } = useSWR<any>('/api/locations', fetcher);
-    const locationsList: Location[] = locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [];
+    const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
 
-    const { data: orders, error, isLoading, mutate } = useSWR<Order[]>(
+    const { data: ordersData, error, isLoading, mutate } = useSWR<Order[]>(
         `/api/orders?status=${statusFilter}&start=${dateRange.start.toISOString()}&end=${dateRange.end.toISOString()}&location=${locationFilter}`,
         fetcher
     );
+    
+    const orders = (ordersData || []).filter(o => o && o.id && typeof o.id === 'string');
 
     const handleDateFilterChange = (start: Date, end: Date) => {
         setDateRange({ start, end });
