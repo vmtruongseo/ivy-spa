@@ -1,13 +1,13 @@
 import React from 'react';
 import type { Metadata } from "next";
-import { Playfair_Display, Montserrat } from "next/font/google";
+import { Playfair, Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import "../globals.css";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { Providers } from '@/components/providers';
 import PushNotificationManager from '@/components/PushNotificationManager';
 
-const playfair = Playfair_Display({
+const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
   variable: "--font-playfair",
   display: "swap",

@@ -3,6 +3,41 @@ import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { LayoutDashboard, Users, Package, DollarSign, ClipboardList, LogOut } from "lucide-react";
+import { Playfair, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
+import "../globals.css";
+import { Providers } from '@/components/providers';
+
+const playfair = Playfair({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+const futura = localFont({
+  src: [
+    { path: "../fonts/SFUFuturaLight.ttf", weight: "300", style: "normal" },
+    { path: "../fonts/SFUFuturaLightOblique.ttf", weight: "300", style: "italic" },
+    { path: "../fonts/SFUFuturaLight.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/SFUFuturaLightOblique.ttf", weight: "400", style: "italic" },
+    { path: "../fonts/SFUFuturaRegular.ttf", weight: "500", style: "normal" },
+    { path: "../fonts/SFUFuturaObliqueTTF.ttf", weight: "500", style: "italic" },
+    { path: "../fonts/SFUFuturaHeavy.ttf", weight: "600", style: "normal" },
+    { path: "../fonts/SFUFuturaHeavyOblique.ttf", weight: "600", style: "italic" },
+    { path: "../fonts/SFUFuturaBold.ttf", weight: "700", style: "normal" },
+    { path: "../fonts/SFUFuturaBoldOblique.ttf", weight: "700", style: "italic" },
+    { path: "../fonts/SFUFuturaExtraBold.ttf", weight: "800", style: "normal" },
+    { path: "../fonts/SFUFuturaExtraBoldOblique.ttf", weight: "800", style: "italic" },
+  ],
+  variable: "--font-futura",
+  display: "swap",
+});
 
 export default async function ManagerLayout({
   children,
@@ -12,7 +47,7 @@ export default async function ManagerLayout({
   const session = await auth();
 
   if (!session?.user) {
-    redirect("/auth/login");
+    redirect("/login");
   }
 
   const roles = session.user.roles || [];
@@ -23,8 +58,11 @@ export default async function ManagerLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
-      {/* Sidebar */}
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-gray-50`}>
+        <Providers>
+          <div className="min-h-screen bg-gray-100 flex">
+            {/* Sidebar */}
       <aside className="w-64 bg-white shadow-md hidden md:flex flex-col">
         <div className="p-6 border-b">
           <h1 className="text-2xl font-playfair font-bold text-ivy-primary">IVY Manager</h1>
@@ -66,10 +104,13 @@ export default async function ManagerLayout({
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 overflow-y-auto p-8">
-        {children}
-      </main>
-    </div>
+            {/* Main Content */}
+            <main className="flex-1 overflow-y-auto p-8">
+              {children}
+            </main>
+          </div>
+        </Providers>
+      </body>
+    </html>
   );
 }
