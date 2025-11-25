@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { X, Gift, MapPin, Globe, ArrowRight, ChevronDown, Crosshair } from 'lucide-react';
 import Image from 'next/image';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -67,6 +67,7 @@ export function WelcomePopup() {
 
         {/* Header */}
         <div className="p-8 pb-6 text-center">
+          <DialogTitle className="sr-only">Chào Mừng Đến IVY Beauty & Spa</DialogTitle>
           <div className="flex justify-center mb-4">
             <Image
               src="/images/logo.png"

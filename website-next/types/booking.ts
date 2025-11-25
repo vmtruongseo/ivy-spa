@@ -1,4 +1,5 @@
 export interface BookingData {
+  id?: string;
   locationId: string;
   serviceIds: string[];
   staffId?: string;

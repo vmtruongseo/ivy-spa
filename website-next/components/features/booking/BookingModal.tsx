@@ -182,6 +182,8 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
             onSuccess();
         }
         
+        // Pass the real booking ID to the success screen
+        setData(prev => ({ ...prev, id: result.id || result.doc?.id }));
         setIsSuccess(true);
       } catch (error) {
         console.error("Booking submission error:", error);

@@ -79,6 +79,23 @@ const ConsentForms: CollectionConfig = {
           ],
         },
         {
+          name: 'suggestions',
+          type: 'array',
+          label: 'Quick Suggestions (Chips)',
+          admin: {
+            description: 'Pre-defined answers users can click to fill text fields (e.g., "None", "Penicillin" for Allergies)',
+            condition: (data, siblingData) => ['text', 'textarea'].includes(siblingData.type),
+          },
+          fields: [
+            {
+              name: 'text',
+              type: 'text',
+              required: true,
+              localized: true,
+            },
+          ],
+        },
+        {
           name: 'required',
           type: 'checkbox',
           defaultValue: false,

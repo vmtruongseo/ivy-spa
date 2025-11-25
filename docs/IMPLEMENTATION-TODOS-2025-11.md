@@ -70,6 +70,7 @@
 - [X] **Lazy Load Images Fix** - Created lazy-load.ts with MutationObserver, integrated across 8 pages (20+ images now visible)
 - [X] **Booking Status Flow Update** - Added `no-show` status and updated Calendar UI to support it.
 - [X] **Notification System (Phase 5)** - Complete implementation of Push Notifications, Scheduled/Recurring logic, and Automated Reminders (24h/1h/Birthday/Re-booking).
+- [X] **Consent Form Prefill & API Consistency** - Implemented auto-population of customer data in forms and standardized API payloads across POS and Dashboard.
 
 ### ✅ TODO 1: i18n Translation Gaps (COMPLETED ✅)
 

@@ -73,7 +73,14 @@ export function CheckInCard({ bookingId }: CheckInCardProps) {
   }
 
   // Handle service data
-  const serviceName = typeof data.service?.name === 'object' ? data.service?.name?.vi : data.service?.name || 'Dịch vụ';
+  const services = Array.isArray(data.service) ? data.service : (data.service ? [data.service] : []);
+  const serviceNames = services.map((s: any) => {
+      if (!s) return 'Dịch vụ';
+      // Handle case where service is just an ID string (not populated)
+      if (typeof s === 'string') return 'Dịch vụ (ID: ' + s.slice(-4) + ')';
+      
+      return typeof s.name === 'object' ? s.name?.vi : s.name || 'Dịch vụ';
+  });
 
   return (
     <div className="w-full max-w-md mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
@@ -138,7 +145,13 @@ export function CheckInCard({ bookingId }: CheckInCardProps) {
                 <div>
                     <p className="text-sm text-gray-500">Dịch vụ</p>
                     <ul className="list-disc list-inside text-sm text-gray-900 mt-1">
-                        <li>{serviceName}</li>
+                        {serviceNames.length > 0 ? (
+                            serviceNames.map((name: string, index: number) => (
+                                <li key={index}>{name}</li>
+                            ))
+                        ) : (
+                            <li>Chưa chọn dịch vụ</li>
+                        )}
                     </ul>
                 </div>
             </div>

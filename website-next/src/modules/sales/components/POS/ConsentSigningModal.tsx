@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import SignatureCanvas from 'react-signature-canvas';
+import { SignaturePad, SignaturePadRef } from '@/components/ui/signature-pad';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Eraser, Check, X } from 'lucide-react';
@@ -22,15 +22,17 @@ interface ConsentSigningModalProps {
         intakeFields?: any[];
     } | null;
     onSign: (formId: string, signatureData: string, answers?: any) => void;
+    customer?: any;
 }
 
-export default function ConsentSigningModal({ isOpen, onClose, form, onSign }: ConsentSigningModalProps) {
-    const sigPad = useRef<SignatureCanvas>(null);
+export default function ConsentSigningModal({ isOpen, onClose, form, onSign, customer }: ConsentSigningModalProps) {
+    const sigPad = useRef<SignaturePadRef>(null);
     const scrollRef = useRef<HTMLDivElement>(null);
     const [isEmpty, setIsEmpty] = useState(true);
     const [answers, setAnswers] = useState<Record<string, any>>({});
     const [hasRead, setHasRead] = useState(false);
     const [agreed, setAgreed] = useState(false);
+    const [prefilledFields, setPrefilledFields] = useState<string[]>([]);
 
     useEffect(() => {
         if (isOpen) {
@@ -38,8 +40,16 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign }: C
             setAgreed(false);
             setAnswers({});
             setIsEmpty(true);
+            setPrefilledFields([]);
             sigPad.current?.clear();
             
+            // Prefill logic
+            if (form?.intakeFields && customer) {
+                const { values, prefilled } = prefillIntakeFields(form.intakeFields, customer);
+                setAnswers(values);
+                setPrefilledFields(prefilled);
+            }
+
             // Check if content is short enough to not need scrolling
             setTimeout(() => {
                 if (scrollRef.current) {
@@ -50,30 +60,41 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign }: C
                 }
             }, 100);
         }
-    }, [isOpen, form]);
+    }, [isOpen, form, customer]);
+
+    const prefillIntakeFields = (fields: any[], customerData: any) => {
+        const values: Record<string, any> = {};
+        const prefilled: string[] = [];
+
+        fields.forEach(field => {
+            let value = '';
+            const label = field.label.toLowerCase();
+            const mapTo = field.mapToProfile;
+
+            if (mapTo === 'fullName' || label.includes('name') || label.includes('tên')) {
+                value = customerData.name;
+            } else if (mapTo === 'phone' || label.includes('phone') || label.includes('sđt') || label.includes('số điện thoại')) {
+                value = customerData.phone;
+            } else if (mapTo === 'email' || label.includes('email')) {
+                value = customerData.email;
+            }
+
+            if (value) {
+                values[field.id] = value;
+                prefilled.push(field.id);
+            }
+        });
+
+        return { values, prefilled };
+    };
 
     useEffect(() => {
         if (hasRead) {
             // Clear signature when expanding to prevent stretching/distortion
             sigPad.current?.clear();
             setIsEmpty(true);
-            
-            // Focus canvas for immediate drawing
-            setTimeout(() => {
-                const canvas = sigPad.current?.getCanvas();
-                if (canvas) {
-                    canvas.focus();
-                }
-            }, 50);
         }
     }, [hasRead]);
-
-    const handleCanvasEnter = () => {
-        const canvas = sigPad.current?.getCanvas();
-        if (canvas) {
-            canvas.focus();
-        }
-    };
 
     const handleScroll = () => {
         if (scrollRef.current) {
@@ -116,7 +137,7 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign }: C
             return;
         }
         
-        const signatureData = sigPad.current?.getTrimmedCanvas().toDataURL('image/png');
+        const signatureData = sigPad.current?.getSignature();
         if (signatureData && form) {
             onSign(form.id, signatureData, answers);
             onClose();
@@ -163,10 +184,16 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign }: C
                             <div className="space-y-6">
                                 {form.intakeFields.map((field: any, index: number) => {
                                     const key = field.mapToProfile || field.label;
+                                    const isPrefilled = prefilledFields.includes(field.id);
                                     return (
                                         <div key={index} className="space-y-4">
-                                            <Label className="text-base font-montserrat font-medium text-gray-700">
+                                            <Label className="text-base font-montserrat font-medium text-gray-700 flex items-center gap-2">
                                                 {field.label} {field.required && <span className="text-red-500">*</span>}
+                                                {isPrefilled && (
+                                                    <span className="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-normal">
+                                                        Prefilled from booking
+                                                    </span>
+                                                )}
                                             </Label>
                                             
                                             {field.type === 'text' && (
@@ -263,19 +290,15 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign }: C
                             {!hasRead && <p className="text-xs text-amber-600 italic font-futura">Scroll to end to expand</p>}
                         </div>
                         <div 
-                            onMouseEnter={handleCanvasEnter}
                             className={`w-full bg-white cursor-crosshair ${hasRead ? 'h-[200px]' : 'h-[60px]'}`}
                         >
-                            <SignatureCanvas 
+                            <SignaturePad 
                                 key={hasRead ? 'expanded' : 'collapsed'}
                                 ref={sigPad}
-                                canvasProps={{
-                                    className: 'w-full h-full outline-none',
-                                    style: { width: '100%', height: '100%' },
-                                    tabIndex: 0
-                                }}
+                                height={hasRead ? 200 : 60}
                                 onEnd={handleEnd}
-                                backgroundColor="rgba(255, 255, 255, 1)"
+                                showClearButton={false}
+                                className="border-none"
                             />
                         </div>
                     </div>

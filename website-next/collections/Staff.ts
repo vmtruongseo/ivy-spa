@@ -53,6 +53,26 @@ const Staff: CollectionConfig = {
       ],
     },
     {
+      name: 'allowedCategories',
+      type: 'relationship',
+      relationTo: 'categories',
+      hasMany: true,
+      label: 'Allowed Categories',
+      admin: {
+        description: 'Categories this staff member is qualified to perform',
+      },
+    },
+    {
+      name: 'allowedServices',
+      type: 'relationship',
+      relationTo: 'services',
+      hasMany: true,
+      label: 'Allowed Services',
+      admin: {
+        description: 'Specific services this staff member is qualified to perform',
+      },
+    },
+    {
       name: 'email',
       type: 'email',
     },

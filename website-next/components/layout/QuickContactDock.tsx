@@ -14,7 +14,7 @@ export function QuickContactDock() {
   console.log('QuickContactDock rendered');
 
   return (
-    <div id="quick-contact-dock" className="fixed right-5 bottom-5 z-[9998] flex flex-col items-end gap-4">
+    <div id="quick-contact-dock" className="fixed right-5 bottom-5 z-[9998] hidden lg:flex flex-col items-end gap-4">
       {/* Contact Options Menu */}
       <div 
         id="quick-contact-menu" 

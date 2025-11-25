@@ -510,6 +510,52 @@ export default function SpaPOS() {
         }, 1000);
     };
 
+    const handleQuickCheckout = (booking: any) => {
+        // 1. Set Customer Info
+        setCustomerInfo({
+            fullName: booking.customer.name,
+            phone: booking.customer.phone,
+            email: booking.customer.email
+        });
+
+        // 2. Add items to cart
+        const services = Array.isArray(booking.service) ? booking.service : [booking.service];
+        
+        // Clear cart first? Or append? Let's append for now, but maybe warn user if cart not empty.
+        if (cart.length > 0) {
+            if (!confirm('Current cart is not empty. Add booking items to current cart?')) {
+                return;
+            }
+        }
+
+        services.forEach((svc: any) => {
+            const item: POSItem = {
+                id: svc.id,
+                name: svc.name,
+                price: svc.price,
+                category: 'service', // Default
+                type: 'service',
+                duration: svc.duration
+            };
+            addToCart(item);
+        });
+
+        // 3. Switch to Menu/Cart view
+        setActiveTab('menu');
+        toast.success('Booking loaded into cart');
+    };
+
+    const handleCreateWalkIn = (phoneNumber: string) => {
+        setCustomerInfo(prev => ({
+            ...prev,
+            phone: phoneNumber,
+            fullName: 'Walk-in Customer' // Placeholder
+        }));
+        setActiveTab('menu');
+        setShowCustomerModal(true); // Open modal to fill details
+        toast.info('Please update customer details');
+    };
+
     // Format Currency
     const formatCurrency = (amount: number) => {
         return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(amount);
@@ -702,7 +748,11 @@ export default function SpaPOS() {
                         <POSOrderList onResume={handleResumeOrder} />
                     ) : (
                         /* Check-in View */
-                        <QuickCheckIn onCheckIn={handleQuickCheckIn} />
+                        <QuickCheckIn 
+                            onCheckIn={handleQuickCheckIn} 
+                            onCheckout={handleQuickCheckout}
+                            onCreateWalkIn={handleCreateWalkIn}
+                        />
                     )}
                 </div>
             </div>

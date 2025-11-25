@@ -13,6 +13,7 @@ import { MobileMenu } from '@/components/layout/MobileMenu';
 import { useBooking } from '@/components/features/booking/BookingContext';
 import { useLanguage } from '@/components/features/language/LanguageContext';
 import { useCart } from '@/components/features/cart/CartContext';
+import { useUI } from '@/components/providers/UIContext';
 import { MENU_CONFIG } from '@/config/menu';
 import dynamic from 'next/dynamic';
 
@@ -25,11 +26,13 @@ export function Header() {
   const { language, setLanguage } = useLanguage();
   const { items, openCart } = useCart();
   const { theme, setTheme } = useTheme();
+  const { 
+    isSearchOpen, openSearch, closeSearch, 
+    isMobileMenuOpen, openMobileMenu, closeMobileMenu, toggleMobileMenu 
+  } = useUI();
   
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   const pathname = usePathname();
@@ -123,7 +126,7 @@ export function Header() {
                 isScrolled ? "h-[40px]" : "h-[48px]"
               )}
             >
-              <Link href="/" className="block h-full relative w-[200px]">
+              <Link href="/" className="block h-full relative w-[100px] md:w-[200px]">
                 <Image 
                   src="/assets/images/logo-ivy-beauty-spa-2025.svg" 
                   alt="IVY Beauty & Spa" 
@@ -145,7 +148,7 @@ export function Header() {
             {/* Right Actions */}
             <div className="flex items-center gap-4 justify-end">
               <button 
-                onClick={() => setIsSearchOpen(true)}
+                onClick={openSearch}
                 className={cn(
                   "p-2 transition-colors rounded-full",
                   isTransparent 
@@ -188,7 +191,7 @@ export function Header() {
               {/* Mobile Menu Toggle */}
               <div className="lg:hidden">
                 <button 
-                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  onClick={toggleMobileMenu}
                   className={cn(
                     "p-2 transition-colors",
                     isTransparent ? "text-white hover:text-ivy-primary-light" : "text-ivy-text-secondary hover:text-ivy-primary"
@@ -259,11 +262,11 @@ export function Header() {
       {/* Mobile Menu */}
       <MobileMenu 
         isOpen={isMobileMenuOpen} 
-        onClose={() => setIsMobileMenuOpen(false)} 
+        onClose={closeMobileMenu} 
       />
 
       {/* Global Features */}
-      <GlobalSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <GlobalSearch isOpen={isSearchOpen} onClose={closeSearch} />
     </header>
   );
 }

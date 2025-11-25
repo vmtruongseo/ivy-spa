@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { format, parseISO } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock } from 'lucide-react';
+import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock, Sparkles } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import CheckInButton from "@/modules/service-ops/components/Dashboard/CheckInButton";
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
@@ -28,6 +28,39 @@ export default function BookingDetailsCard({
   onClose,
   onGoToPOS
 }: BookingDetailsCardProps) {
+  const [recommendedStaffIds, setRecommendedStaffIds] = useState<string[]>([]);
+  const [isLoadingRecommendation, setIsLoadingRecommendation] = useState(false);
+
+  const handleRecommendStaff = async () => {
+    setIsLoadingRecommendation(true);
+    try {
+      // Handle service ID extraction (could be array or object)
+      let serviceId = '';
+      if (Array.isArray(booking.service)) {
+        serviceId = booking.service[0]?.id || booking.service[0];
+      } else {
+        serviceId = booking.service?.id || booking.service;
+      }
+
+      if (!serviceId) return;
+
+      const res = await fetch(`/api/staff/recommend?serviceId=${serviceId}&startTime=${booking.startTime}&endTime=${booking.endTime}`);
+      const data = await res.json();
+      
+      if (data.recommended) {
+        setRecommendedStaffIds(data.recommended.map((s: any) => s.id));
+        // Optional: Auto-select if only one recommended and current is empty
+        if (data.recommended.length === 1 && !booking.staff) {
+            onStaffChange(data.recommended[0].id);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to get recommendations", e);
+    } finally {
+      setIsLoadingRecommendation(false);
+    }
+  };
+
   if (!booking) return null;
 
   return (
@@ -94,19 +127,37 @@ export default function BookingDetailsCard({
             </p>
           </div>
           <div className="col-span-2">
-            <p className="text-xs text-gray-500 mb-2">Assigned Staff</p>
+            <div className="flex justify-between items-center mb-2">
+                <p className="text-xs text-gray-500">Assigned Staff</p>
+                <button 
+                    onClick={handleRecommendStaff}
+                    disabled={isLoadingRecommendation}
+                    className="text-xs flex items-center gap-1 text-ivy-primary hover:underline disabled:opacity-50"
+                >
+                    <Sparkles className="w-3 h-3" />
+                    {isLoadingRecommendation ? 'Checking...' : 'Smart Assign'}
+                </button>
+            </div>
             <select 
                 className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-ivy-primary/20 focus:border-ivy-primary outline-none transition-all"
                 value={booking.staff?.id || ''}
                 onChange={(e) => onStaffChange(e.target.value)}
             >
                 <option value="">-- Select Staff --</option>
-                {staffList.map((staff: any) => (
-                    <option key={staff.id} value={staff.id}>
-                        {staff.name} ({staff.role})
-                    </option>
-                ))}
+                {staffList.map((staff: any) => {
+                    const isRecommended = recommendedStaffIds.includes(staff.id);
+                    return (
+                        <option key={staff.id} value={staff.id} className={isRecommended ? 'font-bold text-green-600' : ''}>
+                            {isRecommended ? '✨ ' : ''}{staff.name} ({staff.role})
+                        </option>
+                    );
+                })}
             </select>
+            {recommendedStaffIds.length > 0 && (
+                <p className="text-xs text-green-600 mt-1">
+                    Found {recommendedStaffIds.length} recommended staff available.
+                </p>
+            )}
           </div>
           {booking.notes && (
             <div className="col-span-2">

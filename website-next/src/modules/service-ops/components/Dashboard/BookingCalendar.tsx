@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import useSWR from 'swr';
 import { 
   format, startOfWeek, addDays, isSameDay, parseISO, startOfDay, endOfDay, 
@@ -68,17 +69,43 @@ interface Location {
 type ShiftType = 'all' | 'morning' | 'afternoon' | 'evening';
 
 export default function BookingCalendar() {
-  const [currentDate, setCurrentDate] = useState(new Date());
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  // Initialize state from URL params
+  const initialDate = searchParams.get('date') ? parseISO(searchParams.get('date')!) : new Date();
+  const initialView = (searchParams.get('view') as 'day' | 'week' | 'month' | 'staff') || 'week';
+  const initialLocation = searchParams.get('location') || 'all';
+  const initialShift = (searchParams.get('shift') as ShiftType) || 'all';
+
+  const [currentDate, setCurrentDate] = useState(initialDate);
   const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
-  const staffList = staffData?.docs || [];
+  const staffList = (staffData?.docs || []).filter((s: any) => s && s.id);
   const { data: locationsData } = useSWR('/api/locations', fetcher);
-  const locationsList: Location[] = locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [];
+  const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
   
-  const [view, setView] = useState<'day' | 'week' | 'month'>('week');
-  const [shift, setShift] = useState<ShiftType>('all');
-  const [locationFilter, setLocationFilter] = useState<string>('all');
+  const [view, setView] = useState<'day' | 'week' | 'month' | 'staff'>(initialView);
+  const [shift, setShift] = useState<ShiftType>(initialShift);
+  const [locationFilter, setLocationFilter] = useState<string>(initialLocation);
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Update URL when state changes
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    params.set('view', view);
+    params.set('date', format(currentDate, 'yyyy-MM-dd'));
+    params.set('location', locationFilter);
+    params.set('shift', shift);
+    
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }, [view, currentDate, locationFilter, shift, pathname, router, searchParams]);
 
   // Calculate range
   const startDate = view === 'month' 
@@ -94,10 +121,12 @@ export default function BookingCalendar() {
       : endOfDay(currentDate);
 
   // Fetch bookings
-  const { data: bookings, isLoading, mutate } = useSWR<Booking[]>(
+  const { data: rawBookings, isLoading, mutate } = useSWR<Booking[]>(
     `/api/bookings?start=${startDate.toISOString()}&end=${endDate.toISOString()}&location=${locationFilter}`,
     fetcher
   );
+  
+  const bookings = Array.isArray(rawBookings) ? rawBookings.filter(b => b && b.id) : undefined;
 
   const handleStatusUpdate = async (status: string) => {
     if (!selectedBooking) return;
@@ -145,7 +174,8 @@ export default function BookingCalendar() {
 
   const handleCreateBookingSuccess = () => {
     mutate(); // Refresh calendar
-    setIsBookingModalOpen(false);
+    // Do not close modal here, let BookingModal show success screen
+    // setIsBookingModalOpen(false); 
   };
 
   // Navigation
@@ -234,6 +264,12 @@ export default function BookingCalendar() {
               className={cn("px-3 py-1 rounded-md text-sm font-medium transition-colors", view === 'month' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
             >
               Tháng
+            </button>
+            <button 
+              onClick={() => setView('staff')}
+              className={cn("px-3 py-1 rounded-md text-sm font-medium transition-colors", view === 'staff' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
+            >
+              Nhân viên
             </button>
           </div>
         </div>
@@ -324,7 +360,103 @@ export default function BookingCalendar() {
 
       {/* Calendar Grid */}
       <div className="flex-1 overflow-auto">
-        {view === 'month' ? (
+        {view === 'staff' ? (
+          // Staff View
+          <div className="min-w-[800px]">
+            {/* Staff Header */}
+            <div className="grid grid-cols-[60px_1fr] border-b border-gray-200 sticky top-0 bg-white z-10">
+              <div className="p-4 border-r border-gray-200 bg-gray-50"></div>
+              <div className="grid" style={{ gridTemplateColumns: `repeat(${staffList.length}, minmax(150px, 1fr))` }}>
+                {staffList.map((staff: any) => (
+                  <div 
+                    key={staff.id} 
+                    className="p-3 text-center border-r border-gray-200 last:border-r-0"
+                  >
+                    <div className="text-sm font-bold text-gray-900 truncate">{staff.name}</div>
+                    <div className="text-xs text-gray-500">{staff.role || 'Staff'}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Time Slots */}
+            <div className="grid grid-cols-[60px_1fr]">
+              {/* Time Column */}
+              <div className="border-r border-gray-200 bg-gray-50">
+                {hours.map(hour => (
+                  <div key={hour} className="h-24 border-b border-gray-200 text-xs text-gray-500 text-center pt-2 relative">
+                    <span className="-top-2 relative bg-gray-50 px-1">
+                      {hour}:00
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Staff Grid */}
+              <div className="grid" style={{ gridTemplateColumns: `repeat(${staffList.length}, minmax(150px, 1fr))` }}>
+                {staffList.map((staff: any) => (
+                  <div key={staff.id} className="border-r border-gray-200 last:border-r-0 relative">
+                    {hours.map(hour => {
+                      // Filter bookings for this staff and hour
+                      const cellBookings = (bookings || []).filter(b => {
+                        const bookingStart = parseISO(b.startTime);
+                        const cellStart = addHours(startOfDay(currentDate), hour);
+                        const cellEnd = addHours(cellStart, 1);
+                        const isTimeMatch = isWithinInterval(bookingStart, { start: cellStart, end: new Date(cellEnd.getTime() - 1) });
+                        const isStaffMatch = b.staff?.id === staff.id;
+                        return isTimeMatch && isStaffMatch;
+                      });
+
+                      return (
+                        <div key={hour} className="h-24 border-b border-gray-200 p-1 relative group hover:bg-gray-50 transition-colors">
+                          {cellBookings.map(booking => (
+                            <div 
+                              key={booking.id}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedBooking(booking);
+                              }}
+                              className={cn(
+                                "absolute left-1 right-1 p-2 rounded-md border text-xs shadow-sm cursor-pointer hover:shadow-md transition-all z-10 hover:opacity-90",
+                                getStatusColor(booking.status)
+                              )}
+                              style={{
+                                top: '4px',
+                                height: 'calc(100% - 8px)'
+                              }}
+                            >
+                              <div className="font-bold truncate">{getLocalizedName(booking.service) || 'Service'}</div>
+                              <div className="flex items-center gap-1 mt-1 opacity-90">
+                                <User className="w-3 h-3" />
+                                <span className="truncate">{getLocalizedName(booking.customer) || 'Guest'}</span>
+                              </div>
+                              <div className="flex items-center gap-1 mt-0.5 opacity-75">
+                                <Clock className="w-3 h-3" />
+                                <span>{format(parseISO(booking.startTime), 'HH:mm')}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    })}
+                    
+                    {/* Current Time Indicator (if today) */}
+                    {isMounted && isSameDay(currentDate, new Date()) && (
+                      <div 
+                        className="absolute left-0 right-0 border-t-2 border-red-500 z-20 pointer-events-none"
+                        style={{
+                          top: `${((new Date().getHours() - 8) * 60 + new Date().getMinutes()) / (13 * 60) * 100}%`
+                        }}
+                      >
+                        <div className="absolute -left-1.5 -top-1.5 w-3 h-3 bg-red-500 rounded-full"></div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : view === 'month' ? (
           // Month View
           <div className="h-full flex flex-col">
             {/* Days Header */}
@@ -476,7 +608,7 @@ export default function BookingCalendar() {
                     })}
                     
                     {/* Current Time Indicator (if today) */}
-                    {isSameDay(day, new Date()) && (
+                    {isMounted && isSameDay(day, new Date()) && (
                       <div 
                         className="absolute left-0 right-0 border-t-2 border-red-500 z-20 pointer-events-none"
                         style={{

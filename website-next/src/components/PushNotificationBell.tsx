@@ -7,7 +7,7 @@ import { usePushNotification } from '@/contexts/PushNotificationContext';
 import { cn } from '@/lib/utils';
 
 interface PushNotificationBellProps {
-  placement?: 'bottom-right' | 'header' | 'dock';
+  placement?: 'bottom-right' | 'header' | 'dock' | 'bottom-nav';
   className?: string;
 }
 
@@ -56,6 +56,8 @@ export default function PushNotificationBell({ placement = 'header', className }
           "relative group transition-all duration-300",
           placement === 'dock' 
             ? "w-10 h-10 rounded-full bg-white text-ivy-primary shadow-lg flex items-center justify-center hover:scale-110 active:scale-105"
+            : placement === 'bottom-nav'
+            ? "w-full h-full flex items-center justify-center text-gray-500 hover:text-gray-900"
             : "bg-white text-ivy-primary p-2 rounded-full hover:bg-gray-50 border border-gray-200"
         )}
         aria-label="Notifications"
@@ -63,6 +65,7 @@ export default function PushNotificationBell({ placement = 'header', className }
         <Bell className={cn(
           "transition-transform",
           placement === 'dock' ? "w-5 h-5" : "w-6 h-6",
+          placement === 'bottom-nav' ? "w-6 h-6" : "",
           unreadCount > 0 ? 'animate-swing' : ''
         )} />
         {!subscription ? (
@@ -83,7 +86,8 @@ export default function PushNotificationBell({ placement = 'header', className }
           "absolute w-80 md:w-96 bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col max-h-[600px] animate-in duration-200 z-50",
           placement === 'bottom-right' && "bottom-16 right-0 slide-in-from-bottom-5",
           placement === 'header' && "top-12 right-0 slide-in-from-top-2",
-          placement === 'dock' && "bottom-0 right-14 slide-in-from-right-5 origin-bottom-right"
+          placement === 'dock' && "bottom-0 right-14 slide-in-from-right-5 origin-bottom-right",
+          placement === 'bottom-nav' && "bottom-16 right-0 slide-in-from-bottom-5"
         )}>
           <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-white sticky top-0 z-10">
             <div className="flex items-center gap-2">

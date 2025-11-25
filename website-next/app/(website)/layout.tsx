@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { PreFooterCTA } from "@/components/layout/PreFooterCTA";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { QuickContactDock } from '@/components/layout/QuickContactDock';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { ClientOverlays } from '@/components/layout/ClientOverlays';
 import { Providers } from "@/components/providers";
 import { InstallPrompt } from '@/components/pwa/InstallPrompt';
@@ -84,7 +85,7 @@ export default function WebsiteLayout({
   return (
     <html lang="vi" suppressHydrationWarning>
       <body
-        className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-ivy-body-bg text-ivy-ink`}
+        className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-ivy-body-bg text-ivy-ink overflow-x-hidden pb-24 lg:pb-0`}
       >
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
@@ -99,6 +100,7 @@ export default function WebsiteLayout({
           <Footer />
           <ClientOverlays />
           <QuickContactDock />
+          <MobileBottomNav />
           <InstallPrompt />
         </Providers>
       </body>

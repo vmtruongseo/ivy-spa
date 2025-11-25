@@ -19,6 +19,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.9.4] - 2025-11-26
+
+### Added
+- **Mobile Experience**:
+  - **Bottom Navigation**: Implemented app-like fixed bottom bar with Home, Search, Booking, Notify, and Menu.
+  - **UI Context**: Created global `UIContext` to manage state between Header and Bottom Nav.
+- **POS System**:
+  - **Quick Actions**: Added "Quick Checkout" and "Walk-in" booking flows.
+
+### Fixed
+- **Mobile Layout**:
+  - **Horizontal Scroll**: Fixed overflow issue caused by oversized logo on mobile.
+  - **Safe Areas**: Added proper bottom padding (`pb-safe`) to prevent content overlap with bottom bar.
+  - **Menu Visibility**: Fixed "White text on White background" issue in Mobile Sidebar.
+  - **Overlap**: Hidden `QuickContactDock` on mobile devices to avoid clutter.
+- **Header**:
+  - **Logo**: Optimized logo sizing for mobile (`w-[140px]`) vs desktop (`w-[200px]`).
+
+## [1.9.3] - 2025-11-26
+
+### Fixed
+- **Booking System**:
+  - **Calendar**: Fixed crash caused by undefined staff/location data and hydration errors.
+  - **Modal**: Resolved ID access error (`result.id` vs `result.doc.id`) and fixed success screen visibility.
+  - **Check-in Page**: Updated service display to handle multiple services and fallback to ID if name is missing.
+- **Consent Forms**:
+  - **UX**: Added "Quick Suggestions" chips for intake fields with localized text support.
+- **Smart Staff Assignment**: Fixed 404 error by moving API route to correct `app/` directory structure.
+- **Booking Calendar**: Added URL parameter support (`?view=`, `?date=`, `?location=`, `?shift=`) for better navigation and state persistence.
+
 ## [1.9.2] - 2025-11-25
 
 ### Fixed

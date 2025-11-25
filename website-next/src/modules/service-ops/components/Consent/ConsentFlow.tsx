@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { RichTextRenderer } from './RichTextRenderer';
-import { SignaturePad } from './SignaturePad';
+import { SignaturePad, SignaturePadRef } from '@/components/ui/signature-pad';
+import { IntakeFields } from './IntakeFields';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -15,23 +16,65 @@ interface ConsentForm {
   content: any;
   isSigned: boolean;
   signedDate: string | null;
+  intakeFields?: any[];
 }
 
 interface ConsentFlowProps {
   bookingId: string;
+  customer?: any;
 }
 
-export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId }) => {
+export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer }) => {
   const [loading, setLoading] = useState(true);
   const [consents, setConsents] = useState<ConsentForm[]>([]);
   const [selectedConsent, setSelectedConsent] = useState<ConsentForm | null>(null);
   const [isSigning, setIsSigning] = useState(false);
+  const [intakeValues, setIntakeValues] = useState<Record<string, any>>({});
+  const [prefilledFields, setPrefilledFields] = useState<string[]>([]);
+  const sigPadRef = useRef<SignaturePadRef>(null);
 
   const [customerId, setCustomerId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchConsents();
   }, [bookingId]);
+
+  // Prefill logic when a consent is selected
+  useEffect(() => {
+    if (selectedConsent && selectedConsent.intakeFields && customer && !selectedConsent.isSigned) {
+        const { values, prefilled } = prefillIntakeFields(selectedConsent.intakeFields, customer);
+        setIntakeValues(prev => ({ ...prev, ...values }));
+        setPrefilledFields(prefilled);
+    } else {
+        setPrefilledFields([]);
+    }
+  }, [selectedConsent, customer]);
+
+  const prefillIntakeFields = (fields: any[], customerData: any) => {
+      const values: Record<string, any> = {};
+      const prefilled: string[] = [];
+
+      fields.forEach(field => {
+          let value = '';
+          const label = field.label.toLowerCase();
+          const mapTo = field.mapToProfile;
+
+          if (mapTo === 'fullName' || label.includes('name') || label.includes('tên')) {
+              value = customerData.name;
+          } else if (mapTo === 'phone' || label.includes('phone') || label.includes('sđt') || label.includes('số điện thoại')) {
+              value = customerData.phone;
+          } else if (mapTo === 'email' || label.includes('email')) {
+              value = customerData.email;
+          }
+
+          if (value) {
+              values[field.id] = value;
+              prefilled.push(field.id);
+          }
+      });
+
+      return { values, prefilled };
+  };
 
   const fetchConsents = async () => {
     try {
@@ -48,39 +91,27 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId }) => {
     }
   };
 
-  const handleSign = async (signatureDataUrl: string) => {
+  const handleSign = async () => {
     if (!selectedConsent || !customerId) {
       toast.error('Missing required information');
       return;
     }
 
+    const signatureDataUrl = sigPadRef.current?.getSignature();
+    if (!signatureDataUrl) {
+        toast.error('Please sign the form');
+        return;
+    }
+
     try {
       setIsSigning(true);
-      // 1. Convert Data URL to Blob
-      const res = await fetch(signatureDataUrl);
-      const blob = await res.blob();
-      const file = new File([blob], 'signature.png', { type: 'image/png' });
 
-      // 2. Upload Signature
-      const formData = new FormData();
-      formData.append('file', file);
-      
-      const uploadRes = await fetch('/api/media', {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!uploadRes.ok) throw new Error('Failed to upload signature');
-      const mediaDoc = await uploadRes.json();
-
-      // 3. Create SignedConsent Record
-      const consentData = {
-        booking: bookingId,
-        customer: customerId,
-        template: selectedConsent.id,
-        contentSnapshot: selectedConsent.content,
-        signature: mediaDoc.doc.id,
-        signedAt: new Date().toISOString(),
+      const payload = {
+        bookingId: bookingId,
+        formId: selectedConsent.id,
+        signatureData: signatureDataUrl,
+        customerId: customerId,
+        answers: intakeValues
       };
 
       const createRes = await fetch('/api/signed-consents', {
@@ -88,7 +119,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId }) => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(consentData),
+        body: JSON.stringify(payload),
       });
 
       if (!createRes.ok) throw new Error('Failed to save consent');
@@ -135,6 +166,17 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId }) => {
               <RichTextRenderer content={selectedConsent.content} />
             </div>
 
+            {/* Intake Fields */}
+            {selectedConsent.intakeFields && selectedConsent.intakeFields.length > 0 && (
+                <IntakeFields 
+                    fields={selectedConsent.intakeFields} 
+                    values={intakeValues}
+                    onChange={(id, val) => setIntakeValues(prev => ({ ...prev, [id]: val }))}
+                    readOnly={selectedConsent.isSigned}
+                    prefilledFields={prefilledFields}
+                />
+            )}
+
             <div className="border-t pt-8">
               <h3 className="text-lg font-bold font-montserrat mb-4">Signature</h3>
               {selectedConsent.isSigned ? (
@@ -143,10 +185,15 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId }) => {
                   This form was signed on {new Date(selectedConsent.signedDate!).toLocaleDateString()}
                 </div>
               ) : (
-                <SignaturePad 
-                  onSave={handleSign} 
-                  onCancel={() => setSelectedConsent(null)} 
-                />
+                <div className="space-y-4">
+                    <SignaturePad ref={sigPadRef} />
+                    <div className="flex justify-end gap-2">
+                        <Button variant="outline" onClick={() => setSelectedConsent(null)}>Cancel</Button>
+                        <Button onClick={handleSign} disabled={isSigning}>
+                            {isSigning ? 'Saving...' : 'Confirm & Sign'}
+                        </Button>
+                    </div>
+                </div>
               )}
             </div>
           </CardContent>

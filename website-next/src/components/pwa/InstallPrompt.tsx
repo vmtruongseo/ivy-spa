@@ -35,12 +35,22 @@ export function InstallPrompt() {
             </p>
             
             {isIOS ? (
-              <div className="flex items-center gap-2 text-sm text-gray-500 bg-gray-50 dark:bg-gray-900 p-2 rounded border border-gray-100">
+              <button 
+                className="flex items-center gap-2 text-sm text-gray-500 bg-gray-50 dark:bg-gray-900 p-2 rounded border border-gray-100 w-full justify-center hover:bg-gray-100 transition-colors"
+                onClick={() => {
+                  if (navigator.share) {
+                    navigator.share({
+                      title: 'IVY Spa',
+                      url: window.location.href
+                    }).catch(() => {}); // Ignore share errors/cancellations
+                  }
+                }}
+              >
                 <Share className="w-4 h-4" />
                 <span>Tap Share</span>
                 <span>→</span>
                 <span className="font-medium">Add to Home Screen</span>
-              </div>
+              </button>
             ) : (
               <button
                 onClick={promptInstall}

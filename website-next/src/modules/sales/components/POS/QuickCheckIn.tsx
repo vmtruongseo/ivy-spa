@@ -5,15 +5,20 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Phone, QrCode, Delete, ArrowRight, Search, UserCheck, Keyboard, Calendar, Clock, User, MapPin, CheckCircle, X } from 'lucide-react';
+import { Phone, QrCode, Delete, ArrowRight, Search, UserCheck, Keyboard, Calendar, Clock, User, MapPin, CheckCircle, X, Camera, RefreshCw, CreditCard, UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { Html5Qrcode } from 'html5-qrcode';
+import { motion } from 'framer-motion';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import BookingStatusSelector from './BookingStatusSelector';
 import BookingJourneyTracker from './BookingJourneyTracker';
 
 interface QuickCheckInProps {
     onCheckIn: (identifier: string, type: 'phone' | 'qr') => void;
+    onCheckout?: (booking: Booking) => void;
+    onCreateWalkIn?: (phoneNumber: string) => void;
 }
 
 interface Booking {
@@ -47,11 +52,14 @@ interface Booking {
     }[];
 }
 
-export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
+export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn }: QuickCheckInProps) {
     const [mode, setMode] = useState<'phone' | 'qr'>('phone');
     const [inputValue, setInputValue] = useState('');
     const [isScanning, setIsScanning] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
+    const scannerRef = useRef<Html5Qrcode | null>(null);
+    const [cameras, setCameras] = useState<Array<{ id: string; label: string }>>([]);
+    const [selectedCamera, setSelectedCamera] = useState<string>('');
     
     const [searchResults, setSearchResults] = useState<Booking[]>([]);
     const [hasSearched, setHasSearched] = useState(false);
@@ -81,8 +89,9 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
         inputRef.current?.focus();
     };
 
-    const handleSubmit = async () => {
-        if (inputValue.length < 3) {
+    const handleSubmit = async (overrideValue?: string) => {
+        const searchValue = overrideValue || inputValue;
+        if (searchValue.length < 3) {
             toast.error('Please enter a valid phone number or booking code (min 3 chars)');
             return;
         }
@@ -92,7 +101,7 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
         setSearchResults([]);
 
         try {
-            const res = await fetch(`/api/bookings?search=${inputValue}`);
+            const res = await fetch(`/api/bookings?search=${searchValue}`);
             if (!res.ok) throw new Error('Search failed');
             
             const data = await res.json();
@@ -190,9 +199,96 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
                         Check In Now
                     </Button>
                 )}
+
+                {/* Quick Checkout Button */}
+                {(booking.status === 'in-service' || booking.status === 'completed' || booking.status === 'checked-in') && (
+                    <Button 
+                        className="w-full bg-slate-900 hover:bg-slate-800 text-white"
+                        onClick={() => onCheckout?.(booking)}
+                    >
+                        <CreditCard className="w-4 h-4 mr-2" />
+                        Quick Checkout
+                    </Button>
+                )}
             </div>
         </div>
     );
+
+    // Handle QR Scanner
+    useEffect(() => {
+        if (mode === 'qr') {
+            Html5Qrcode.getCameras().then(devices => {
+                if (devices && devices.length) {
+                    setCameras(devices);
+                    if (!selectedCamera) {
+                        setSelectedCamera(devices[0].id);
+                    }
+                }
+            }).catch(err => {
+                console.error("Error getting cameras", err);
+                toast.error("Could not access camera");
+            });
+        }
+
+        return () => {
+            if (scannerRef.current) {
+                scannerRef.current.stop().catch(() => {});
+                try {
+                    scannerRef.current.clear();
+                } catch (e) {
+                    // ignore
+                }
+                scannerRef.current = null;
+            }
+        };
+    }, [mode]);
+
+    const toggleScanning = async () => {
+        if (isScanning) {
+            if (scannerRef.current) {
+                try {
+                    await scannerRef.current.stop();
+                    scannerRef.current.clear();
+                } catch (e) {
+                    console.error("Failed to stop scanner", e);
+                }
+                scannerRef.current = null;
+            }
+            setIsScanning(false);
+        } else {
+            if (!selectedCamera) {
+                toast.error("No camera selected");
+                return;
+            }
+            try {
+                const html5QrCode = new Html5Qrcode("reader");
+                scannerRef.current = html5QrCode;
+                await html5QrCode.start(
+                    selectedCamera,
+                    {
+                        fps: 10,
+                        qrbox: { width: 250, height: 250 },
+                        aspectRatio: 1.0
+                    },
+                    (decodedText) => {
+                        setInputValue(decodedText);
+                        setMode('phone');
+                        toggleScanning();
+                        toast.success('QR Code scanned!');
+                        handleSubmit(decodedText);
+                    },
+                    (errorMessage) => {
+                        // Ignore errors
+                    }
+                );
+                setIsScanning(true);
+            } catch (err) {
+                console.error("Error starting scanner", err);
+                toast.error("Failed to start scanner");
+                setIsScanning(false);
+            }
+        }
+    };
 
     return (
         <div className="flex flex-col items-center justify-start h-full w-full p-4 bg-slate-50/50 overflow-y-auto">
@@ -264,7 +360,7 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
                                 </Button>
                                 <Button
                                     className="h-16 text-xl font-bold bg-ivy-primary hover:bg-ivy-primary/90 text-white shadow-md shadow-ivy-primary/20"
-                                    onClick={handleSubmit}
+                                    onClick={() => handleSubmit()}
                                 >
                                     <ArrowRight className="w-6 h-6" />
                                 </Button>
@@ -272,40 +368,73 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
                         </TabsContent>
 
                         <TabsContent value="qr" className="flex flex-col items-center justify-center py-8 space-y-6">
-                            <div className="relative w-64 h-64 bg-black rounded-2xl overflow-hidden flex items-center justify-center shadow-inner border-4 border-slate-200">
-                                {isScanning ? (
-                                    <div className="absolute inset-0 bg-slate-900 flex flex-col items-center justify-center text-white/70">
-                                        <div className="w-full h-1 bg-red-500/50 absolute top-1/2 animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.5)]"></div>
-                                        <p className="mt-32 text-sm">Camera Active</p>
-                                    </div>
-                                ) : (
-                                    <QrCode className="w-24 h-24 text-slate-300" />
-                                )}
+                            <div className="relative w-full max-w-[320px] bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center shadow-inner border-4 border-slate-200 min-h-[320px]">
+                                <div id="reader" className="w-full h-full absolute inset-0"></div>
                                 
-                                {/* Corner markers */}
-                                <div className="absolute top-4 left-4 w-8 h-8 border-t-4 border-l-4 border-ivy-primary rounded-tl-lg"></div>
-                                <div className="absolute top-4 right-4 w-8 h-8 border-t-4 border-r-4 border-ivy-primary rounded-tr-lg"></div>
-                                <div className="absolute bottom-4 left-4 w-8 h-8 border-b-4 border-l-4 border-ivy-primary rounded-bl-lg"></div>
-                                <div className="absolute bottom-4 right-4 w-8 h-8 border-b-4 border-r-4 border-ivy-primary rounded-br-lg"></div>
-                            </div>
-
-                            <div className="text-center space-y-2">
-                                <h3 className="font-medium text-lg">Scan Customer QR Code</h3>
-                                <p className="text-sm text-slate-500 max-w-[200px] mx-auto">
-                                    Point the camera at the QR code on the customer's mobile device
-                                </p>
-                            </div>
-
-                            <Button 
-                                size="lg" 
-                                className={cn(
-                                    "w-full font-medium",
-                                    isScanning ? "bg-red-500 hover:bg-red-600" : "bg-ivy-primary hover:bg-ivy-primary/90"
+                                {!isScanning && (
+                                    <div className="flex flex-col items-center justify-center text-slate-400 w-full h-full absolute inset-0 bg-slate-900 z-10">
+                                        <QrCode className="w-24 h-24 mb-4 opacity-50" />
+                                        <p className="text-sm font-medium">Camera is off</p>
+                                    </div>
                                 )}
-                                onClick={() => setIsScanning(!isScanning)}
-                            >
-                                {isScanning ? 'Stop Scanning' : 'Start Camera'}
-                            </Button>
+
+                                {isScanning && (
+                                    <>
+                                        {/* Scan Overlay Animation */}
+                                        <motion.div 
+                                            initial={{ top: 0, opacity: 0 }}
+                                            animate={{ top: "100%", opacity: [0, 1, 1, 0] }}
+                                            transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
+                                            className="absolute left-0 w-full h-0.5 bg-ivy-primary shadow-[0_0_8px_rgba(10,186,181,0.8)] z-20"
+                                        />
+                                        
+                                        {/* Corner markers */}
+                                        <div className="absolute top-8 left-8 w-8 h-8 border-t-4 border-l-4 border-ivy-primary rounded-tl-lg z-20"></div>
+                                        <div className="absolute top-8 right-8 w-8 h-8 border-t-4 border-r-4 border-ivy-primary rounded-tr-lg z-20"></div>
+                                        <div className="absolute bottom-8 left-8 w-8 h-8 border-b-4 border-l-4 border-ivy-primary rounded-bl-lg z-20"></div>
+                                        <div className="absolute bottom-8 right-8 w-8 h-8 border-b-4 border-r-4 border-ivy-primary rounded-br-lg z-20"></div>
+                                    </>
+                                )}
+                            </div>
+
+                            <div className="w-full max-w-[320px] space-y-4">
+                                {cameras.length > 0 && (
+                                    <Select value={selectedCamera} onValueChange={setSelectedCamera} disabled={isScanning}>
+                                        <SelectTrigger className="w-full bg-white">
+                                            <Camera className="w-4 h-4 mr-2 text-slate-500" />
+                                            <SelectValue placeholder="Select Camera" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {cameras.map(camera => (
+                                                <SelectItem key={camera.id} value={camera.id}>
+                                                    {camera.label || `Camera ${camera.id.slice(0, 5)}...`}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                )}
+
+                                <Button 
+                                    size="lg" 
+                                    className={cn(
+                                        "w-full font-medium transition-all duration-300",
+                                        isScanning 
+                                            ? "bg-red-500 hover:bg-red-600 shadow-red-200" 
+                                            : "bg-ivy-primary hover:bg-ivy-primary/90 shadow-ivy-primary/20"
+                                    )}
+                                    onClick={toggleScanning}
+                                >
+                                    {isScanning ? (
+                                        <>
+                                            <X className="w-5 h-5 mr-2" /> Stop Scanning
+                                        </>
+                                    ) : (
+                                        <>
+                                            <RefreshCw className="w-5 h-5 mr-2" /> Start Camera
+                                        </>
+                                    )}
+                                </Button>
+                            </div>
                         </TabsContent>
                     </Tabs>
                 </CardContent>
@@ -323,7 +452,18 @@ export default function QuickCheckIn({ onCheckIn }: QuickCheckInProps) {
                 <div className="w-full max-w-md p-8 text-center bg-white rounded-xl border border-dashed border-slate-300">
                     <Search className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                     <h3 className="font-medium text-gray-900">No bookings found</h3>
-                    <p className="text-sm text-gray-500 mt-1">Try a different phone number or code</p>
+                    <p className="text-sm text-gray-500 mt-1 mb-4">Try a different phone number or code</p>
+                    
+                    {onCreateWalkIn && inputValue.length >= 3 && !isNaN(Number(inputValue)) && (
+                        <Button 
+                            variant="outline" 
+                            className="w-full border-ivy-primary text-ivy-primary hover:bg-ivy-primary/5"
+                            onClick={() => onCreateWalkIn(inputValue)}
+                        >
+                            <UserPlus className="w-4 h-4 mr-2" />
+                            Create Walk-in Order
+                        </Button>
+                    )}
                 </div>
             )}
 

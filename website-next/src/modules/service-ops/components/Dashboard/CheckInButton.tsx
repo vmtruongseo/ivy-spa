@@ -24,18 +24,33 @@ export default function CheckInButton({ bookingId, currentStatus }: CheckInButto
         setIsModalOpen(true);
     };
 
-    const handleConfirmCheckIn = async (staffId: string) => {
+    const handleConfirmCheckIn = async (staffData: any) => {
         setIsLoading(true);
         try {
+            // Determine payload based on whether staffData is a string (legacy) or object (multi-staff)
+            const payload: any = {
+                status: 'checked-in',
+            };
+
+            if (typeof staffData === 'string') {
+                payload.staff = staffData;
+            } else if (typeof staffData === 'object') {
+                // If it's a map of serviceId -> staffId
+                // We'll send the first staff as primary 'staff' for backward compatibility
+                const staffIds = Object.values(staffData);
+                if (staffIds.length > 0) {
+                    payload.staff = staffIds[0];
+                }
+                // And send the full map as 'serviceStaff'
+                payload.serviceStaff = staffData;
+            }
+
             const response = await fetch(`/api/bookings/${bookingId}`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ 
-                    status: 'checked-in',
-                    staff: staffId 
-                }),
+                body: JSON.stringify(payload),
             });
 
             if (!response.ok) {

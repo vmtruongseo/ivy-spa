@@ -11,25 +11,28 @@ import { QuickViewProvider } from "@/components/features/quickview/QuickViewCont
 import { QuickViewModal } from "@/components/features/quickview/QuickViewModal";
 import { Toaster } from "sonner";
 import { PushNotificationProvider } from "@/contexts/PushNotificationContext";
+import { UIProvider } from "@/components/providers/UIContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
         <LanguageProvider>
-          <CartProvider>
-            <Suspense fallback={null}>
-              <BookingProvider>
-                <QuickViewProvider>
-                  <PushNotificationProvider>
-                    {children}
-                    <QuickViewModal />
-                    <Toaster position="top-center" richColors />
-                  </PushNotificationProvider>
-                </QuickViewProvider>
-              </BookingProvider>
-            </Suspense>
-          </CartProvider>
+          <UIProvider>
+            <CartProvider>
+              <Suspense fallback={null}>
+                <BookingProvider>
+                  <QuickViewProvider>
+                    <PushNotificationProvider>
+                      {children}
+                      <QuickViewModal />
+                      <Toaster position="top-center" richColors />
+                    </PushNotificationProvider>
+                  </QuickViewProvider>
+                </BookingProvider>
+              </Suspense>
+            </CartProvider>
+          </UIProvider>
         </LanguageProvider>
       </ThemeProvider>
     </SessionProvider>

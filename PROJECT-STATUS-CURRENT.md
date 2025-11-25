@@ -88,9 +88,13 @@ npx expo start    # Start mobile dev server
 
 ---
 
-## 🆕 LATEST UPDATES (November 24, 2025)
+## 🆕 LATEST UPDATES (November 26, 2025)
 
-### POS System Enhancements ✅
+### POS & Dashboard Enhancements ✅
+- **Consent Form Prefill:**
+  - **Auto-Population:** Name, Phone, and Email are now automatically filled from the Booking record.
+  - **Visual Feedback:** Added "Prefilled from booking" badge to indicate source.
+  - **API Consistency:** Standardized payload structure across POS and Dashboard for signature submission.
 - **Consent Signing UX:**
   - **Dynamic Intake Fields:** Added support for Text, Textarea, Boolean, Select, and Date inputs.
   - **Smart Validation:** Enforced "Scroll to Read" and mandatory "I Agree" checkbox.

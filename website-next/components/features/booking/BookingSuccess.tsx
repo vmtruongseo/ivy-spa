@@ -15,10 +15,10 @@ interface BookingSuccessProps {
 }
 
 export function BookingSuccess({ data, location, services = [], onClose }: BookingSuccessProps) {
-  // Generate a stable booking ID
+  // Use real booking ID if available, otherwise fallback to random (only for visual demo if API fails)
   const bookingId = React.useMemo(() => {
-    return Math.random().toString(36).substr(2, 8).toUpperCase();
-  }, []);
+    return data.id || Math.random().toString(36).substr(2, 8).toUpperCase();
+  }, [data.id]);
 
   // Helper to get service names
   const getServiceNames = () => {

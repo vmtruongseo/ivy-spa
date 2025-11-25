@@ -58,7 +58,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               </div>
               <button 
                 onClick={onClose} 
-                className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-ivy-text-primary"
+                className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-ivy-ink"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -77,7 +77,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         <Link 
                           href={item.href}
                           onClick={() => !hasSubmenu && onClose()}
-                          className="flex-1 font-medium text-ivy-text-secondary hover:text-ivy-primary transition-colors"
+                          className="flex-1 font-medium text-gray-600 hover:text-ivy-primary transition-colors"
                         >
                           {item.label[language]}
                         </Link>

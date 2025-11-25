@@ -592,6 +592,14 @@ export interface Staff {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Categories this staff member is qualified to perform
+   */
+  allowedCategories?: (string | Category)[] | null;
+  /**
+   * Specific services this staff member is qualified to perform
+   */
+  allowedServices?: (string | Service)[] | null;
   email?: string | null;
   socialLinks?: {
     instagram?: string | null;
@@ -837,6 +845,15 @@ export interface ConsentForm {
           | {
               label: string;
               value: string;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Pre-defined answers users can click to fill text fields (e.g., "None", "Penicillin" for Allergies)
+         */
+        suggestions?:
+          | {
+              text: string;
               id?: string | null;
             }[]
           | null;
@@ -1925,6 +1942,8 @@ export interface StaffSelect<T extends boolean = true> {
         specialty?: T;
         id?: T;
       };
+  allowedCategories?: T;
+  allowedServices?: T;
   email?: T;
   socialLinks?:
     | T
@@ -2239,6 +2258,12 @@ export interface ConsentFormsSelect<T extends boolean = true> {
           | {
               label?: T;
               value?: T;
+              id?: T;
+            };
+        suggestions?:
+          | T
+          | {
+              text?: T;
               id?: T;
             };
         required?: T;
