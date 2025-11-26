@@ -1,5 +1,7 @@
 import React from 'react';
 import { getPayloadClient } from "@/lib/payload";
+import { auth } from "@/auth";
+import { isFeatureEnabled } from "@/config/modules";
 import { 
   startOfDay, endOfDay, format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, 
   subDays, subWeeks, subMonths, differenceInMinutes 
@@ -23,8 +25,25 @@ export default async function DashboardOverviewPage({
 }) {
   const { period = 'today', startDate, endDate } = await searchParams;
   const payload = await getPayloadClient();
+  const session = await auth();
+  const user = session?.user;
   const now = new Date();
   
+  // Data Scoping Logic
+  const userRoles = (user?.roles as string[]) || [];
+  const userLocation = user?.location;
+  
+  const isSuperAdmin = userRoles.includes('super-admin') || userRoles.includes('admin');
+  const isStaffOrManager = userRoles.some(r => ['branch-manager', 'receptionist', 'doctor', 'nurse', 'staff'].includes(r));
+  
+  let locationFilter: any = {};
+  
+  if (!isSuperAdmin && isStaffOrManager && userLocation) {
+    locationFilter = {
+      location: { equals: userLocation }
+    };
+  }
+
   let start: Date;
   let end: Date;
   let label = '';
@@ -78,26 +97,38 @@ export default async function DashboardOverviewPage({
   const endIso = end.toISOString();
 
   // 1. Fetch Bookings
-  const bookings = await payload.find({
-    collection: 'bookings',
-    where: {
-      startTime: { greater_than_equal: startIso, less_than_equal: endIso },
-      status: { not_equals: 'cancelled' }
-    },
-    depth: 1,
-    sort: 'startTime',
-    limit: 100,
-  });
+  let bookings: any = { docs: [] };
+  if (isFeatureEnabled('sales', 'bookings')) {
+    bookings = await payload.find({
+      collection: 'bookings',
+      where: {
+        and: [
+          { startTime: { greater_than_equal: startIso, less_than_equal: endIso } },
+          { status: { not_equals: 'cancelled' } },
+          ...(Object.keys(locationFilter).length > 0 ? [locationFilter] : [])
+        ]
+      },
+      depth: 1,
+      sort: 'startTime',
+      limit: 100,
+    });
+  }
 
   // 2. Fetch Orders (Revenue)
-  const orders = await payload.find({
-    collection: 'orders',
-    where: {
-      createdAt: { greater_than_equal: startIso, less_than_equal: endIso },
-      status: { not_equals: 'cancelled' }
-    },
-    limit: 100,
-  });
+  let orders: any = { docs: [] };
+  if (isFeatureEnabled('sales', 'pos')) {
+    orders = await payload.find({
+      collection: 'orders',
+      where: {
+        and: [
+          { createdAt: { greater_than_equal: startIso, less_than_equal: endIso } },
+          { status: { not_equals: 'cancelled' } },
+          ...(Object.keys(locationFilter).length > 0 ? [locationFilter] : [])
+        ]
+      },
+      limit: 100,
+    });
+  }
 
   // 3. Calculate Stats
   const totalBookings = bookings.docs.length;
@@ -293,7 +324,9 @@ export default async function DashboardOverviewPage({
                   <p>No pending bookings for today</p>
                 </div>
               ) : (
-                upcomingBookings.map((booking: any) => (
+                upcomingBookings.map((booking: any) => {
+                  if (!booking || !booking.id) return null;
+                  return (
                   <div key={booking.id} className="flex items-center justify-between p-4 rounded-lg border border-gray-100 hover:border-ivy-primary/30 hover:bg-ivy-primary/5 transition-colors">
                     <div className="flex items-center gap-4">
                       <div className="w-16 text-center">
@@ -335,7 +368,8 @@ export default async function DashboardOverviewPage({
                       <CheckInButton bookingId={booking.id} currentStatus={booking.status} />
                     </div>
                   </div>
-                ))
+                  );
+                })
               )}
             </div>
           </div>

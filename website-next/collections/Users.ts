@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { canReadUsers, isAdmin, isSelfOrAdmin } from '@/lib/access';
 
 const Users: CollectionConfig = {
   slug: 'users',
@@ -10,6 +11,12 @@ const Users: CollectionConfig = {
   admin: {
     useAsTitle: 'email',
     group: 'System',
+  },
+  access: {
+    read: canReadUsers,
+    create: () => true, // Public registration allowed
+    update: isSelfOrAdmin, // Only update self or admin can update anyone. (Refine later for Managers)
+    delete: isAdmin,
   },
   fields: [
     {
@@ -55,7 +62,15 @@ const Users: CollectionConfig = {
           value: 'receptionist',
         },
         {
-          label: 'Staff / Therapist',
+          label: 'Doctor',
+          value: 'doctor',
+        },
+        {
+          label: 'Nurse',
+          value: 'nurse',
+        },
+        {
+          label: 'Therapist (Staff)',
           value: 'staff',
         },
         {

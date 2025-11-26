@@ -16,12 +16,20 @@ import { useCart } from '@/components/features/cart/CartContext';
 import { useUI } from '@/components/providers/UIContext';
 import { MENU_CONFIG } from '@/config/menu';
 import dynamic from 'next/dynamic';
+import { Navigation } from '@/payload-types';
 
 const GlobalSearch = dynamic(() => import('@/components/features/search/GlobalSearch').then(mod => mod.GlobalSearch), {
   ssr: false
 });
 
-export function Header() {
+interface HeaderProps {
+  menuData?: {
+    vi?: Navigation;
+    en?: Navigation;
+  } | null;
+}
+
+export function Header({ menuData }: HeaderProps) {
   const { openBooking } = useBooking();
   const { language, setLanguage } = useLanguage();
   const { items, openCart } = useCart();
@@ -37,6 +45,23 @@ export function Header() {
 
   const pathname = usePathname();
   const isHome = pathname === '/' || pathname === '/home';
+
+  // Resolve dynamic menu items if available
+  const currentMenuData = menuData?.[language as 'vi' | 'en'] || menuData?.en;
+  
+  const navItems = currentMenuData?.items?.map((item, index) => {
+    // Try to find matching config for Mega Menu by label (case insensitive)
+    const configItem = MENU_CONFIG.mainNav.find(c => 
+      c.label[language as 'vi' | 'en']?.toLowerCase() === item.label?.toLowerCase()
+    );
+
+    return {
+      id: configItem?.id || `nav-${index}`,
+      label: { vi: item.label, en: item.label }, // Payload label is already localized in currentMenuData
+      href: item.url || (item.reference?.value as any)?.slug || '#',
+      megamenu: configItem?.megamenu // Preserve mega menu if matched
+    };
+  }) || MENU_CONFIG.mainNav;
 
   // Avoid hydration mismatch
   useEffect(() => {
@@ -69,7 +94,7 @@ export function Header() {
   const isTransparent = isHome && !isScrolled && !activeMenu;
 
   // Find active mega menu data
-  const activeMegaMenu = activeMenu ? MENU_CONFIG.mainNav.find(item => item.id === activeMenu)?.megamenu : null;
+  const activeMegaMenu = activeMenu ? navItems.find(item => item.id === activeMenu)?.megamenu : null;
 
   return (
     <header 
@@ -209,7 +234,7 @@ export function Header() {
             isScrolled ? "mt-2" : "mt-4"
           )}>
             <nav className="flex items-center gap-8 relative">
-              {MENU_CONFIG.mainNav.map((item) => (
+              {navItems.map((item) => (
                 <div 
                   key={item.id}
                   className="group relative h-full flex items-center"
@@ -225,7 +250,8 @@ export function Header() {
                         : (isTransparent ? "text-white/90 hover:text-white" : "text-ivy-text-secondary hover:text-ivy-text-primary")
                     )}
                   >
-                    {item.label[language]}
+                    {/* Handle label which might be string (from Payload) or object (from Config) */}
+                    {typeof item.label === 'string' ? item.label : item.label[language as 'vi' | 'en']}
                     <span 
                       className={cn(
                         "absolute left-0 w-full h-0.5 transform origin-center transition-transform duration-300",

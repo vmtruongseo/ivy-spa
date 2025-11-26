@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { isAdmin, isBranchManager } from '@/lib/access';
 
 const Products: CollectionConfig = {
   slug: 'products',
@@ -16,6 +17,9 @@ const Products: CollectionConfig = {
   },
   access: {
     read: () => true,
+    create: (args) => isAdmin(args) || isBranchManager(args),
+    update: (args) => isAdmin(args) || isBranchManager(args),
+    delete: isAdmin,
   },
   fields: [
     {

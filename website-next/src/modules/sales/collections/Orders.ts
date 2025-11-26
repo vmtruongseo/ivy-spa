@@ -2,6 +2,7 @@ import { CollectionConfig } from 'payload';
 import { deductStockOnOrder } from '../hooks/deductStockOnOrder';
 import { awardPointsOnOrder } from '../../marketing/hooks/awardPointsOnOrder';
 import { sendOrderConfirmation } from '../hooks/sendOrderConfirmation';
+import { canReadOrders, isAdmin } from '@/lib/access';
 
 const Orders: CollectionConfig = {
   slug: 'orders',
@@ -18,10 +19,10 @@ const Orders: CollectionConfig = {
     defaultColumns: ['createdAt', 'status', 'total', 'location', 'customerInfo'],
   },
   access: {
-    read: () => true,
-    create: () => true,
-    update: () => true,
-    delete: () => true,
+    read: canReadOrders,
+    create: () => true, // Public creation allowed (e.g. checkout)
+    update: isAdmin, // Only admin can update orders manually for now (or staff via POS)
+    delete: isAdmin,
   },
   fields: [
     {
@@ -135,6 +136,15 @@ const Orders: CollectionConfig = {
       defaultValue: 0,
       admin: {
         readOnly: true,
+      },
+    },
+    {
+      name: 'customer',
+      type: 'relationship',
+      relationTo: 'customers',
+      index: true,
+      admin: {
+        position: 'sidebar',
       },
     },
     {

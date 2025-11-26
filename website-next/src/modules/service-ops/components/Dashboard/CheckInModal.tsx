@@ -49,8 +49,17 @@ export default function CheckInModal({ isOpen, onClose, bookingId, onCheckIn }: 
 
     const handleNext = () => {
         if (step === 1) {
-            const services = Array.isArray(bookingData?.service) ? bookingData.service : [bookingData?.service];
-            const missingStaff = services.some((s: any) => !staffAssignments[s.id]);
+            if (!bookingData?.service) {
+                // If no service, we can't assign staff, but maybe we should allow proceeding?
+                // Assuming every booking must have a service.
+                toast.error("Invalid booking data: No service found");
+                return;
+            }
+            const services = Array.isArray(bookingData.service) ? bookingData.service : [bookingData.service];
+            // Filter out any potentially undefined services to avoid crashes
+            const validServices = services.filter((s: any) => s && s.id);
+            
+            const missingStaff = validServices.some((s: any) => !staffAssignments[s.id]);
             
             if (missingStaff) {
                 toast.error("Please assign a staff member for all services");

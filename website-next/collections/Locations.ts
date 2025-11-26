@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { isAdmin } from '@/lib/access';
 
 const Locations: CollectionConfig = {
   slug: 'locations',
@@ -13,6 +14,9 @@ const Locations: CollectionConfig = {
   },
   access: {
     read: () => true,
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
   fields: [
     {

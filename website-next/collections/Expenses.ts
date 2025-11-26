@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
 
 const Expenses: CollectionConfig = {
   slug: 'expenses',
@@ -8,7 +9,10 @@ const Expenses: CollectionConfig = {
     defaultColumns: ['title', 'amount', 'date', 'category', 'location', 'status'],
   },
   access: {
-    read: () => true,
+    read: isSelfOrHasLocationAccess,
+    create: isSelfOrHasLocationAccess,
+    update: isSelfOrHasLocationAccess,
+    delete: isAdmin,
   },
   fields: [
     {

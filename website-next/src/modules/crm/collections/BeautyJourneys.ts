@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { isAdmin, canReadBeautyJourneys } from '@/lib/access';
 
 const BeautyJourneys: CollectionConfig = {
   slug: 'beauty-journeys',
@@ -12,14 +13,18 @@ const BeautyJourneys: CollectionConfig = {
     defaultColumns: ['title', 'customerName', 'isPublic', 'service'],
   },
   access: {
-    read: ({ req: { user } }) => {
-      if (user) return true; // Staff can read all
-      return {
-        isPublic: {
-          equals: true,
-        },
-      };
+    read: canReadBeautyJourneys,
+    create: ({ req: { user } }) => {
+      if (!user) return false;
+      const roles = (user.roles as string[]) || [];
+      return roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r));
     },
+    update: ({ req: { user } }) => {
+      if (!user) return false;
+      const roles = (user.roles as string[]) || [];
+      return roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r));
+    },
+    delete: isAdmin,
   },
   fields: [
     {
@@ -46,6 +51,28 @@ const BeautyJourneys: CollectionConfig = {
       type: 'text',
       required: true,
       localized: true,
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      admin: {
+        position: 'sidebar',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value, data }) => {
+            if (!value && data?.title) {
+              // Simple slugify fallback if not provided
+              // Note: In a real app, use a proper slugify library that handles Vietnamese
+              return (typeof data.title === 'string' ? data.title : data.title.vi || 'journey')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/(^-|-$)+/g, '');
+            }
+            return value;
+          },
+        ],
+      },
     },
     {
       name: 'customer',

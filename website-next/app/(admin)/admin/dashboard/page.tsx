@@ -4,6 +4,7 @@ import { startOfDay, endOfDay } from "date-fns";
 import { formatCurrency } from "@/lib/utils";
 import { DollarSign, ShoppingBag, AlertTriangle, FileText, MapPin } from "lucide-react";
 import Link from "next/link";
+import { auth } from "@/auth";
 
 export const metadata = {
   title: 'Super Manager Dashboard | IVY Spa',
@@ -11,17 +12,36 @@ export const metadata = {
 
 export default async function AdminDashboard() {
   const payload = await getPayloadClient();
+  const session = await auth();
+  const user = session?.user;
   const today = new Date();
+
+  const roles = (user?.roles as string[]) || [];
+  const isSuperAdmin = roles.includes('super-admin') || roles.includes('admin');
+  const isBranchManager = roles.includes('branch-manager');
+  const userLocation = user?.location;
+
+  let locationFilter: any = {};
+  if (!isSuperAdmin && isBranchManager && userLocation) {
+    locationFilter = {
+      location: { equals: userLocation }
+    };
+  }
 
   // 1. Fetch Orders Today (Completed)
   const { docs: orders } = await payload.find({
     collection: 'orders',
     where: {
-      createdAt: {
-        greater_than_equal: startOfDay(today).toISOString(),
-        less_than_equal: endOfDay(today).toISOString(),
-      },
-      status: { equals: 'completed' }
+      and: [
+        {
+          createdAt: {
+            greater_than_equal: startOfDay(today).toISOString(),
+            less_than_equal: endOfDay(today).toISOString(),
+          },
+        },
+        { status: { equals: 'completed' } },
+        ...(Object.keys(locationFilter).length > 0 ? [locationFilter] : [])
+      ]
     },
     depth: 0,
     limit: 1000,
@@ -33,6 +53,7 @@ export default async function AdminDashboard() {
   // 2. Fetch Locations
   const { docs: locations } = await payload.find({
     collection: 'locations',
+    where: Object.keys(locationFilter).length > 0 ? { id: { equals: userLocation } } : {},
     pagination: false,
   });
 
@@ -50,13 +71,19 @@ export default async function AdminDashboard() {
   // 4. Fetch Pending Expenses
   const { totalDocs: pendingExpensesCount } = await payload.find({
     collection: 'expenses',
-    where: { status: { equals: 'pending' } },
+    where: { 
+      and: [
+        { status: { equals: 'pending' } },
+        ...(Object.keys(locationFilter).length > 0 ? [locationFilter] : [])
+      ]
+    },
     limit: 0,
   });
 
   // 5. Fetch Low Stock Items
   const { docs: stockLevels } = await payload.find({
     collection: 'stock-levels',
+    where: Object.keys(locationFilter).length > 0 ? locationFilter : {},
     limit: 1000,
     depth: 1,
   });
@@ -70,7 +97,9 @@ export default async function AdminDashboard() {
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-playfair font-bold text-gray-800">Global Overview</h2>
+        <h2 className="text-3xl font-playfair font-bold text-gray-800">
+          {isSuperAdmin ? 'Global Overview' : 'Branch Overview'}
+        </h2>
         <div className="text-sm text-gray-500">
           {today.toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
         </div>

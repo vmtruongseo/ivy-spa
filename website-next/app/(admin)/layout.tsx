@@ -52,8 +52,9 @@ export default async function AdminLayout({
 
   const roles = session.user.roles || [];
   const isSuperAdmin = roles.includes('super-admin') || roles.includes('admin');
+  const isBranchManager = roles.includes('branch-manager');
 
-  if (!isSuperAdmin) {
+  if (!isSuperAdmin && !isBranchManager) {
     redirect("/"); // Redirect unauthorized users to home
   }
 
@@ -66,7 +67,7 @@ export default async function AdminLayout({
       <aside className="w-64 bg-white shadow-md hidden md:flex flex-col">
         <div className="p-6 border-b">
           <h1 className="text-2xl font-playfair font-bold text-ivy-primary">IVY Admin</h1>
-          <p className="text-xs text-gray-500 mt-1">Super Manager Portal</p>
+          <p className="text-xs text-gray-500 mt-1">{isSuperAdmin ? 'Super Manager Portal' : 'Branch Manager Portal'}</p>
         </div>
         
         <nav className="flex-1 p-4 space-y-2">
@@ -90,10 +91,12 @@ export default async function AdminLayout({
             <span className="font-medium">Finance</span>
           </Link>
 
-          <Link href="/admin/settings" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-ivy-primary/10 hover:text-ivy-primary rounded-lg transition-colors">
-            <Settings size={20} />
-            <span className="font-medium">Settings</span>
-          </Link>
+          {isSuperAdmin && (
+            <Link href="/admin/settings" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-ivy-primary/10 hover:text-ivy-primary rounded-lg transition-colors">
+              <Settings size={20} />
+              <span className="font-medium">Settings</span>
+            </Link>
+          )}
         </nav>
 
         <div className="p-4 border-t">

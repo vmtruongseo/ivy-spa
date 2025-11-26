@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { canReadStockMovements, isBranchManager, isAdmin } from '@/lib/access';
 
 const StockMovements: CollectionConfig = {
   slug: 'stock-movements',
@@ -8,7 +9,10 @@ const StockMovements: CollectionConfig = {
     defaultColumns: ['type', 'date', 'fromLocation', 'toLocation', 'status'],
   },
   access: {
-    read: () => true,
+    read: canReadStockMovements,
+    create: (args) => isAdmin(args) || isBranchManager(args),
+    update: (args) => isAdmin(args) || isBranchManager(args),
+    delete: isAdmin,
   },
   fields: [
     {

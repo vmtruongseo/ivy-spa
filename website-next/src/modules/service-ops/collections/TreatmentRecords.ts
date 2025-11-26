@@ -1,4 +1,5 @@
-import { CollectionConfig } from 'payload';
+import { CollectionConfig, APIError } from 'payload';
+import { canReadMedicalRecords, isAdmin } from '@/lib/access';
 
 const TreatmentRecords: CollectionConfig = {
   slug: 'treatment-records',
@@ -11,15 +12,68 @@ const TreatmentRecords: CollectionConfig = {
     group: 'Service Ops',
     defaultColumns: ['booking', 'customerName', 'staff', 'createdAt'],
   },
+  versions: {
+    drafts: false,
+    maxPerDoc: 50, // Quan trọng: Lưu lịch sử sửa đổi ghi chú lâm sàng
+  },
   access: {
-    read: ({ req: { user } }) => {
+    read: canReadMedicalRecords,
+    create: ({ req: { user } }) => {
       if (!user) return false;
-      // Staff can read all, Customers can only read their own (if we implement portal)
-      return true; 
+      const roles = (user.roles as string[]) || [];
+      return roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse'].includes(r));
     },
-    create: ({ req: { user } }) => !!user, // Only logged in users (staff)
-    update: ({ req: { user } }) => !!user,
-    delete: ({ req: { user } }) => user?.roles?.includes('admin') || false,
+    update: ({ req: { user } }) => {
+      if (!user) return false;
+      const roles = (user.roles as string[]) || [];
+      return roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse'].includes(r));
+    },
+    delete: isAdmin,
+  },
+  hooks: {
+    beforeChange: [
+      async ({ data, req, operation, originalDoc }) => {
+        if (operation === 'update') {
+          const user = req.user;
+          // Allow admins to bypass the lock
+          if (user?.roles?.includes('admin')) {
+            return data;
+          }
+
+          try {
+            // Fetch Global Settings
+            const settings = await req.payload.findGlobal({
+              slug: 'clinical-settings',
+            });
+
+            const isLockingEnabled = settings?.emrCompliance?.enableRecordLocking;
+            const lockHours = settings?.emrCompliance?.lockAfterHours || 24;
+
+            if (!isLockingEnabled) return data;
+
+            // Check if record is older than lockHours
+            if (originalDoc?.createdAt) {
+              const createdAt = new Date(originalDoc.createdAt);
+              const now = new Date();
+              const diffInHours = (now.getTime() - createdAt.getTime()) / (1000 * 60 * 60);
+
+              if (diffInHours > lockHours) {
+                throw new APIError(
+                  `🔒 Record Locked: This clinical note was created over ${lockHours} hours ago and is now read-only to ensure medical history integrity. Please contact a manager if you need to make a correction.`,
+                  403
+                );
+              }
+            }
+          } catch (error) {
+            // If error is APIError, rethrow it
+            if (error instanceof APIError) throw error;
+            // Otherwise log and continue (fail safe)
+            console.error('Error checking clinical settings:', error);
+          }
+        }
+        return data;
+      },
+    ],
   },
   fields: [
     {
@@ -28,6 +82,13 @@ const TreatmentRecords: CollectionConfig = {
       relationTo: 'bookings',
       required: true,
       hasMany: false,
+    },
+    {
+      name: 'treatmentCourse',
+      type: 'relationship',
+      relationTo: 'treatment-courses',
+      label: 'Part of Treatment Course',
+      index: true,
     },
     {
       name: 'customer',

@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { canReadRosters, isBranchManager, isAdmin } from '@/lib/access';
 
 const Rosters: CollectionConfig = {
   slug: 'rosters',
@@ -8,7 +9,10 @@ const Rosters: CollectionConfig = {
     defaultColumns: ['staff', 'location', 'date', 'shift', 'status'],
   },
   access: {
-    read: () => true,
+    read: canReadRosters,
+    create: (args) => isAdmin(args) || isBranchManager(args),
+    update: (args) => isAdmin(args) || isBranchManager(args),
+    delete: isAdmin,
   },
   fields: [
     {

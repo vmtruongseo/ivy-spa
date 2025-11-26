@@ -28,6 +28,15 @@ const Galleries: CollectionConfig = {
       required: true,
     },
     {
+      name: 'customer',
+      type: 'relationship',
+      relationTo: 'customers',
+      index: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       type: 'row',
       fields: [
         {

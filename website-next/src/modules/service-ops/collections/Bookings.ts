@@ -3,6 +3,7 @@ import { sendBookingEmails } from '../hooks/sendBookingEmails';
 import { sendBookingNotifications } from '../hooks/sendBookingNotifications';
 import { updateStatusHistory } from '../hooks/updateStatusHistory';
 import { deductConsumablesOnBooking } from '../hooks/deductConsumablesOnBooking';
+import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
 
 const Bookings: CollectionConfig = {
   slug: 'bookings',
@@ -16,15 +17,16 @@ const Bookings: CollectionConfig = {
     defaultColumns: ['startTime', 'customer', 'service', 'location', 'status'],
   },
   access: {
-    read: () => true,
-    create: () => true,
-    update: () => true,
-    delete: () => true,
+    read: isSelfOrHasLocationAccess,
+    create: () => true, // Public booking allowed (or authenticated)
+    update: isSelfOrHasLocationAccess,
+    delete: isAdmin,
   },
   hooks: {
     beforeChange: [updateStatusHistory],
     afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking],
   },
+
   fields: [
     {
       name: 'status',

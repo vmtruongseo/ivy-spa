@@ -16,6 +16,15 @@ const Reviews: CollectionConfig = {
   },
   fields: [
     {
+      name: 'customer',
+      type: 'relationship',
+      relationTo: 'customers',
+      index: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'reviewerName',
       type: 'text',
       required: true,

@@ -13,6 +13,7 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { ClientOverlays } from '@/components/layout/ClientOverlays';
 import { Providers } from "@/components/providers";
 import { InstallPrompt } from '@/components/pwa/InstallPrompt';
+import { getNavigation } from '@/src/modules/core/api/getNavigation';
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -77,11 +78,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default function WebsiteLayout({
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0ABAB5',
+};
+
+export default async function WebsiteLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [headerNav, footer1, footer2, footer3] = await Promise.all([
+    getNavigation('header'),
+    getNavigation('footer-1'),
+    getNavigation('footer-2'),
+    getNavigation('footer-3'),
+  ]);
+
   return (
     <html lang="vi" suppressHydrationWarning>
       <body
@@ -92,12 +106,18 @@ export default function WebsiteLayout({
         )}
         <ServiceWorkerRegister />
         <Providers>
-          <Header />
+          <Header menuData={headerNav} />
           <MainLayout>
             {children}
           </MainLayout>
           <PreFooterCTA />
-          <Footer />
+          <Footer 
+            menuData={{
+              col1: footer1,
+              col2: footer2,
+              col3: footer3
+            }} 
+          />
           <ClientOverlays />
           <QuickContactDock />
           <MobileBottomNav />

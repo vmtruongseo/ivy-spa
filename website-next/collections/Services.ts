@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { isAdmin } from '@/lib/access';
 
 const Services: CollectionConfig = {
   slug: 'services',
@@ -14,7 +15,12 @@ const Services: CollectionConfig = {
       return `${process.env.NEXT_PUBLIC_SERVER_URL}/services/${doc.slug}`
     },
   },
-  access: { read: () => true }, // Public read
+  access: {
+    read: () => true,
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
+  },
   fields: [
     {
       name: 'name',

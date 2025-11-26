@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { canManageOwnSubscriptions } from '@/lib/access';
 
 export const PushSubscriptions: CollectionConfig = {
   slug: 'push-subscriptions',
@@ -8,9 +9,9 @@ export const PushSubscriptions: CollectionConfig = {
   },
   access: {
     create: ({ req: { user } }) => !!user, // Logged in users can subscribe
-    read: ({ req: { user } }) => user?.roles?.includes('admin') || false, // Only admins can read all
-    update: ({ req: { user } }) => user?.roles?.includes('admin') || false,
-    delete: ({ req: { user } }) => user?.roles?.includes('admin') || false,
+    read: canManageOwnSubscriptions,
+    update: canManageOwnSubscriptions,
+    delete: canManageOwnSubscriptions,
   },
   fields: [
     {

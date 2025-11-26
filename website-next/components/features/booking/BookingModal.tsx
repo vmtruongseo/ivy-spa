@@ -5,6 +5,7 @@ import { X, ChevronLeft, ChevronRight, MapPin, Calendar, User, CheckCircle2 } fr
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 import { BookingData, BookingStep } from "@/types/booking";
 import { LOCATIONS } from "@/data/locations";
 import { SERVICES, CATEGORIES } from "@/data/services";
@@ -172,7 +173,8 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
         });
 
         if (!response.ok) {
-            throw new Error('Failed to create booking');
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.error || 'Failed to create booking');
         }
 
         const result = await response.json();
@@ -185,9 +187,10 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
         // Pass the real booking ID to the success screen
         setData(prev => ({ ...prev, id: result.id || result.doc?.id }));
         setIsSuccess(true);
-      } catch (error) {
+        toast.success("Đặt lịch thành công!");
+      } catch (error: any) {
         console.error("Booking submission error:", error);
-        // Show error toast?
+        toast.error(error.message || "Có lỗi xảy ra khi đặt lịch. Vui lòng thử lại.");
       } finally {
         setLoading(false);
       }

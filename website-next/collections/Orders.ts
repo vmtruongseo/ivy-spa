@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
 
 const Orders: CollectionConfig = {
   slug: 'orders',
@@ -7,20 +8,10 @@ const Orders: CollectionConfig = {
     group: 'E-commerce',
   },
   access: {
-    read: ({ req: { user } }) => {
-      // @ts-ignore
-      if (user?.role === 'admin') return true;
-      return {
-        user: {
-          equals: user?.id,
-        },
-      };
-    },
+    read: isSelfOrHasLocationAccess,
     create: () => true,
-    // @ts-ignore
-    update: ({ req: { user } }) => user?.role === 'admin',
-    // @ts-ignore
-    delete: ({ req: { user } }) => user?.role === 'admin',
+    update: isSelfOrHasLocationAccess,
+    delete: isAdmin,
   },
   fields: [
     {
@@ -86,6 +77,15 @@ const Orders: CollectionConfig = {
         { label: 'COD', value: 'cod' },
         { label: 'Bank Transfer', value: 'bank_transfer' },
       ],
+    },
+    {
+      name: 'location',
+      type: 'relationship',
+      relationTo: 'locations',
+      required: false, // Optional for online orders, required for POS
+      admin: {
+        position: 'sidebar',
+      },
     },
   ],
 };

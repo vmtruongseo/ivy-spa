@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { NotificationService } from '../services/NotificationService';
+import { canReadNotifications, isAdmin } from '@/lib/access';
 
 export const Notifications: CollectionConfig = {
   slug: 'notifications',
@@ -42,10 +43,10 @@ export const Notifications: CollectionConfig = {
     ],
   },
   access: {
-    read: ({ req: { user } }) => !!user,
-    create: ({ req: { user } }) => user?.roles?.includes('admin') || user?.roles?.includes('manager') || false,
-    update: ({ req: { user } }) => user?.roles?.includes('admin') || false,
-    delete: ({ req: { user } }) => user?.roles?.includes('admin') || false,
+    read: canReadNotifications,
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
   fields: [
     {

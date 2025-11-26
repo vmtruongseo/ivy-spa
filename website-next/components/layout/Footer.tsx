@@ -16,6 +16,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/components/features/language/LanguageContext';
 import type { Location } from '@/types/global';
+import { Navigation } from '@/payload-types';
 
 // Custom TikTok Icon since it's not in Lucide (or use a similar one)
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -24,12 +25,59 @@ const TikTokIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export function Footer() {
+interface FooterProps {
+  menuData?: {
+    col1?: { vi?: Navigation; en?: Navigation } | null;
+    col2?: { vi?: Navigation; en?: Navigation } | null;
+    col3?: { vi?: Navigation; en?: Navigation } | null;
+  };
+}
+
+export function Footer({ menuData }: FooterProps) {
   const { language } = useLanguage();
   const { theme } = useTheme();
   const [locations, setLocations] = useState<Location[]>([]);
   const [primaryBranch, setPrimaryBranch] = useState<Location | null>(null);
   const [loading, setLoading] = useState(true);
+
+  // Helper to resolve menu items
+  const getMenuItems = (colData?: { vi?: Navigation; en?: Navigation } | null) => {
+    const nav = colData?.[language as 'vi' | 'en'] || colData?.en;
+    return nav?.items?.map(item => ({
+      label: item.label,
+      href: item.url || (item.reference?.value as any)?.slug || '#',
+    })) || [];
+  };
+
+  const col1Items = getMenuItems(menuData?.col1);
+  const col2Items = getMenuItems(menuData?.col2);
+  const col3Items = getMenuItems(menuData?.col3);
+
+  // Fallback data if CMS is empty
+  const defaultCol1 = [
+    { href: '/services/facial-care', label: { vi: 'Chăm Sóc Da Mặt', en: 'Facial Care' } },
+    { href: '/services/skin-treatment', label: { vi: 'Điều Trị Da', en: 'Skin Treatment' } },
+    { href: '/services/body-care', label: { vi: 'Chăm Sóc Body', en: 'Body Care' } },
+    { href: '/services/permanent-makeup', label: { vi: 'Phun Xăm Thẩm Mỹ', en: 'Permanent Makeup' } },
+    { href: '/services/lash-extensions', label: { vi: 'Nối Mi', en: 'Lash Extensions' } },
+    { href: '/services/relaxation', label: { vi: 'Thư Giãn', en: 'Relaxation' } },
+  ];
+
+  const defaultCol2 = [
+    { href: '/about', label: { vi: 'Giới Thiệu', en: 'Introduction' } },
+    { href: '/about#story', label: { vi: 'Câu Chuyện Thương Hiệu', en: 'Brand Story' } },
+    { href: '/about#experts', label: { vi: 'Đội Ngũ Chuyên Gia', en: 'Our Experts' } },
+    { href: '/about#facilities', label: { vi: 'Cơ Sở Vật Chất', en: 'Facilities' } },
+    { href: '/about#certificates', label: { vi: 'Chứng Nhận & Giải Thưởng', en: 'Certificates & Awards' } },
+  ];
+
+  const defaultCol3 = [
+    { href: '/reviews', label: { vi: 'Khách Hàng Đánh Giá', en: 'Reviews' } },
+    { href: '/beauty-journeys', label: { vi: 'Hành Trình Làm Đẹp', en: 'Beauty Journeys' } },
+    { href: '/promotions', label: { vi: 'Ưu Đãi & Khuyến Mãi', en: 'Promotions' } },
+    { href: '/blog', label: { vi: 'Blog & Tin Tức', en: 'Blog & News' } },
+    { href: '/faq', label: { vi: 'Câu Hỏi Thường Gặp', en: 'FAQ' } },
+  ];
 
   useEffect(() => {
     async function fetchLocations() {
@@ -96,23 +144,18 @@ export function Footer() {
           {/* Column 2: Services */}
           <div className="flex flex-col gap-4">
             <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
-              {language === 'vi' ? 'Dịch Vụ' : 'Services'}
+              {menuData?.col1?.[language as 'vi' | 'en']?.title || (language === 'vi' ? 'Dịch Vụ' : 'Services')}
             </h3>
             <ul className="flex flex-col gap-3">
-              {[
-                { href: '/services/facial-care', label: { vi: 'Chăm Sóc Da Mặt', en: 'Facial Care' } },
-                { href: '/services/skin-treatment', label: { vi: 'Điều Trị Da', en: 'Skin Treatment' } },
-                { href: '/services/body-care', label: { vi: 'Chăm Sóc Body', en: 'Body Care' } },
-                { href: '/services/permanent-makeup', label: { vi: 'Phun Xăm Thẩm Mỹ', en: 'Permanent Makeup' } },
-                { href: '/services/lash-extensions', label: { vi: 'Nối Mi', en: 'Lash Extensions' } },
-                { href: '/services/relaxation', label: { vi: 'Thư Giãn', en: 'Relaxation' } },
-              ].map((link) => (
+              {(col1Items.length > 0 ? col1Items : defaultCol1).map((link) => (
                 <li key={link.href}>
                   <Link 
                     href={link.href} 
                     className="font-montserrat text-sm font-medium text-ivy-text-secondary/75 dark:text-white/70 hover:text-ivy-primary hover:translate-x-1 transition-all duration-200 inline-block"
                   >
-                    {link.label[language]}
+                    {'label' in link && typeof link.label === 'string' 
+                      ? link.label 
+                      : (link as any).label[language]}
                   </Link>
                 </li>
               ))}
@@ -122,22 +165,18 @@ export function Footer() {
           {/* Column 3: About IVY */}
           <div className="flex flex-col gap-4">
             <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
-              {language === 'vi' ? 'Về IVY' : 'About IVY'}
+              {menuData?.col2?.[language as 'vi' | 'en']?.title || (language === 'vi' ? 'Về IVY' : 'About IVY')}
             </h3>
             <ul className="flex flex-col gap-3">
-              {[
-                { href: '/about', label: { vi: 'Giới Thiệu', en: 'Introduction' } },
-                { href: '/about#story', label: { vi: 'Câu Chuyện Thương Hiệu', en: 'Brand Story' } },
-                { href: '/about#experts', label: { vi: 'Đội Ngũ Chuyên Gia', en: 'Our Experts' } },
-                { href: '/about#facilities', label: { vi: 'Cơ Sở Vật Chất', en: 'Facilities' } },
-                { href: '/about#certificates', label: { vi: 'Chứng Nhận & Giải Thưởng', en: 'Certificates & Awards' } },
-              ].map((link) => (
+              {(col2Items.length > 0 ? col2Items : defaultCol2).map((link) => (
                 <li key={link.href}>
                   <Link 
                     href={link.href} 
                     className="font-montserrat text-sm font-medium text-ivy-text-secondary/75 dark:text-white/70 hover:text-ivy-primary hover:translate-x-1 transition-all duration-200 inline-block"
                   >
-                    {link.label[language]}
+                    {'label' in link && typeof link.label === 'string' 
+                      ? link.label 
+                      : (link as any).label[language]}
                   </Link>
                 </li>
               ))}
@@ -147,22 +186,18 @@ export function Footer() {
           {/* Column 4: Resources */}
           <div className="flex flex-col gap-4">
             <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
-              {language === 'vi' ? 'Khách Hàng' : 'Customers'}
+              {menuData?.col3?.[language as 'vi' | 'en']?.title || (language === 'vi' ? 'Khách Hàng' : 'Customers')}
             </h3>
             <ul className="flex flex-col gap-3">
-              {[
-                { href: '/reviews', label: { vi: 'Khách Hàng Đánh Giá', en: 'Reviews' } },
-                { href: '/beauty-journeys', label: { vi: 'Hành Trình Làm Đẹp', en: 'Beauty Journeys' } },
-                { href: '/promotions', label: { vi: 'Ưu Đãi & Khuyến Mãi', en: 'Promotions' } },
-                { href: '/blog', label: { vi: 'Blog & Tin Tức', en: 'Blog & News' } },
-                { href: '/faq', label: { vi: 'Câu Hỏi Thường Gặp', en: 'FAQ' } },
-              ].map((link) => (
+              {(col3Items.length > 0 ? col3Items : defaultCol3).map((link) => (
                 <li key={link.href}>
                   <Link 
                     href={link.href} 
                     className="font-montserrat text-sm font-medium text-ivy-text-secondary/75 dark:text-white/70 hover:text-ivy-primary hover:translate-x-1 transition-all duration-200 inline-block"
                   >
-                    {link.label[language]}
+                    {'label' in link && typeof link.label === 'string' 
+                      ? link.label 
+                      : (link as any).label[language]}
                   </Link>
                 </li>
               ))}

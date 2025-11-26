@@ -99,12 +99,22 @@ export default function BookingCalendar() {
   // Update URL when state changes
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
-    params.set('view', view);
-    params.set('date', format(currentDate, 'yyyy-MM-dd'));
-    params.set('location', locationFilter);
-    params.set('shift', shift);
+    const newDate = format(currentDate, 'yyyy-MM-dd');
     
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    // Only update if something changed
+    if (
+      params.get('view') !== view ||
+      params.get('date') !== newDate ||
+      params.get('location') !== locationFilter ||
+      params.get('shift') !== shift
+    ) {
+      params.set('view', view);
+      params.set('date', newDate);
+      params.set('location', locationFilter);
+      params.set('shift', shift);
+      
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    }
   }, [view, currentDate, locationFilter, shift, pathname, router, searchParams]);
 
   // Calculate range

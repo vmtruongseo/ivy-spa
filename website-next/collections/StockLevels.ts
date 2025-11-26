@@ -1,14 +1,18 @@
 import { CollectionConfig } from 'payload';
+import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
 
 const StockLevels: CollectionConfig = {
   slug: 'stock-levels',
   admin: {
     useAsTitle: 'id', // Will customize list view
     group: 'Inventory',
-    defaultColumns: ['item', 'branch', 'quantity', 'status'],
+    defaultColumns: ['item', 'location', 'quantity', 'status'],
   },
   access: {
-    read: () => true,
+    read: isSelfOrHasLocationAccess,
+    create: isAdmin, // Only admins create stock records initially? Or auto-created.
+    update: isSelfOrHasLocationAccess, // Managers update counts
+    delete: isAdmin,
   },
   fields: [
     {

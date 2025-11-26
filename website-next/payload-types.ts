@@ -85,10 +85,12 @@ export interface Config {
     'treatment-instructions': TreatmentInstruction;
     'consent-forms': ConsentForm;
     faqs: Faq;
+    navigation: Navigation;
     orders: Order;
     coupons: Coupon;
     bookings: Booking;
     'treatment-records': TreatmentRecord;
+    'treatment-courses': TreatmentCourse;
     'signed-consents': SignedConsent;
     'push-subscriptions': PushSubscription;
     notifications: Notification;
@@ -125,10 +127,12 @@ export interface Config {
     'treatment-instructions': TreatmentInstructionsSelect<false> | TreatmentInstructionsSelect<true>;
     'consent-forms': ConsentFormsSelect<false> | ConsentFormsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
     coupons: CouponsSelect<false> | CouponsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     'treatment-records': TreatmentRecordsSelect<false> | TreatmentRecordsSelect<true>;
+    'treatment-courses': TreatmentCoursesSelect<false> | TreatmentCoursesSelect<true>;
     'signed-consents': SignedConsentsSelect<false> | SignedConsentsSelect<true>;
     'push-subscriptions': PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
     notifications: NotificationsSelect<false> | NotificationsSelect<true>;
@@ -150,9 +154,11 @@ export interface Config {
   };
   globals: {
     'notification-settings': NotificationSetting;
+    'clinical-settings': ClinicalSetting;
   };
   globalsSelect: {
     'notification-settings': NotificationSettingsSelect<false> | NotificationSettingsSelect<true>;
+    'clinical-settings': ClinicalSettingsSelect<false> | ClinicalSettingsSelect<true>;
   };
   locale: 'en' | 'vi';
   user: User & {
@@ -198,7 +204,19 @@ export interface User {
   name?: string | null;
   phone?: string | null;
   dob?: string | null;
-  roles?: ('super-admin' | 'branch-manager' | 'admin' | 'manager' | 'receptionist' | 'staff' | 'customer')[] | null;
+  roles?:
+    | (
+        | 'super-admin'
+        | 'branch-manager'
+        | 'admin'
+        | 'manager'
+        | 'receptionist'
+        | 'doctor'
+        | 'nurse'
+        | 'staff'
+        | 'customer'
+      )[]
+    | null;
   /**
    * Assigned location for this user
    */
@@ -547,6 +565,7 @@ export interface Supplier {
  */
 export interface Review {
   id: string;
+  customer?: (string | null) | Customer;
   reviewerName: string;
   title?: string | null;
   rating: number;
@@ -558,6 +577,46 @@ export interface Review {
   status?: ('pending' | 'approved' | 'rejected') | null;
   source?: ('direct' | 'google' | 'facebook') | null;
   avatar?: (string | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers".
+ */
+export interface Customer {
+  id: string;
+  fullName: string;
+  phone: string;
+  email?: string | null;
+  dob?: string | null;
+  gender?: ('female' | 'male' | 'other') | null;
+  address?: string | null;
+  loyaltyPoints?: number | null;
+  user?: (string | null) | User;
+  notes?: string | null;
+  medicalHistory?: {
+    allergies?: string | null;
+    medications?: string | null;
+    conditions?: string | null;
+    surgeries?: string | null;
+    skincareRoutine?: string | null;
+    lifestyle?: string | null;
+    contraindications?:
+      | (
+          | 'pregnancy'
+          | 'breastfeeding'
+          | 'pacemaker'
+          | 'metal_implants'
+          | 'keloid_scarring'
+          | 'accutane'
+          | 'retin_a'
+          | 'recent_surgery'
+        )[]
+      | null;
+    skinType?: ('I' | 'II' | 'III' | 'IV' | 'V' | 'VI') | null;
+    notes?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -701,6 +760,7 @@ export interface Gallery {
   id: string;
   title: string;
   service: string | Service;
+  customer?: (string | null) | Customer;
   beforeImage?: (string | null) | Media;
   beforeImageUrl?: string | null;
   afterImage?: (string | null) | Media;
@@ -760,6 +820,7 @@ export interface BeautyJourney {
   isPublic?: boolean | null;
   consentForm?: (string | null) | ConsentForm;
   title: string;
+  slug?: string | null;
   customer?: (string | null) | Customer;
   customerName: string;
   customerAvatar?: (string | null) | Media;
@@ -906,46 +967,6 @@ export interface ConsentForm {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "customers".
- */
-export interface Customer {
-  id: string;
-  fullName: string;
-  phone: string;
-  email?: string | null;
-  dob?: string | null;
-  gender?: ('female' | 'male' | 'other') | null;
-  address?: string | null;
-  loyaltyPoints?: number | null;
-  user?: (string | null) | User;
-  notes?: string | null;
-  medicalHistory?: {
-    allergies?: string | null;
-    medications?: string | null;
-    conditions?: string | null;
-    surgeries?: string | null;
-    skincareRoutine?: string | null;
-    lifestyle?: string | null;
-    contraindications?:
-      | (
-          | 'pregnancy'
-          | 'breastfeeding'
-          | 'pacemaker'
-          | 'metal_implants'
-          | 'keloid_scarring'
-          | 'accutane'
-          | 'retin_a'
-          | 'recent_surgery'
-        )[]
-      | null;
-    skinType?: ('I' | 'II' | 'III' | 'IV' | 'V' | 'VI') | null;
-    notes?: string | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "treatment-instructions".
  */
 export interface TreatmentInstruction {
@@ -1010,6 +1031,62 @@ export interface Faq {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: string;
+  title: string;
+  /**
+   * Where this menu will appear on the website
+   */
+  location: 'header' | 'footer-1' | 'footer-2' | 'footer-3' | 'mobile';
+  items?:
+    | {
+        label: string;
+        type?: ('link' | 'reference' | 'sub-menu') | null;
+        url?: string | null;
+        reference?:
+          | ({
+              relationTo: 'services';
+              value: string | Service;
+            } | null)
+          | ({
+              relationTo: 'blogs';
+              value: string | Blog;
+            } | null)
+          | ({
+              relationTo: 'promotions';
+              value: string | Promotion;
+            } | null);
+        children?:
+          | {
+              label: string;
+              type?: ('link' | 'reference') | null;
+              url?: string | null;
+              reference?:
+                | ({
+                    relationTo: 'services';
+                    value: string | Service;
+                  } | null)
+                | ({
+                    relationTo: 'blogs';
+                    value: string | Blog;
+                  } | null)
+                | ({
+                    relationTo: 'promotions';
+                    value: string | Promotion;
+                  } | null);
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "orders".
  */
 export interface Order {
@@ -1036,6 +1113,7 @@ export interface Order {
       }[]
     | null;
   totalTip?: number | null;
+  customer?: (string | null) | Customer;
   customerInfo: {
     fullName: string;
     email?: string | null;
@@ -1151,6 +1229,7 @@ export interface Booking {
 export interface TreatmentRecord {
   id: string;
   booking: string | Booking;
+  treatmentCourse?: (string | null) | TreatmentCourse;
   customer?: (string | null) | Customer;
   customerName: string;
   customerUser?: (string | null) | User;
@@ -1210,6 +1289,48 @@ export interface TreatmentRecord {
     | null;
   nextAppointmentRecommendation?: string | null;
   aftercareSent?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "treatment-courses".
+ */
+export interface TreatmentCourse {
+  id: string;
+  title: string;
+  customer: string | Customer;
+  service?: (string | null) | Service;
+  status: 'planned' | 'active' | 'completed' | 'cancelled' | 'on-hold';
+  startDate: string;
+  endDate?: string | null;
+  totalSessions: number;
+  completedSessions?: number | null;
+  frequency?: string | null;
+  notes?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  schedule?:
+    | {
+        sessionNumber?: number | null;
+        plannedDate?: string | null;
+        status?: ('pending' | 'booked' | 'completed' | 'skipped') | null;
+        booking?: (string | null) | Booking;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1611,6 +1732,10 @@ export interface PayloadLockedDocument {
         value: string | Faq;
       } | null)
     | ({
+        relationTo: 'navigation';
+        value: string | Navigation;
+      } | null)
+    | ({
         relationTo: 'orders';
         value: string | Order;
       } | null)
@@ -1625,6 +1750,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'treatment-records';
         value: string | TreatmentRecord;
+      } | null)
+    | ({
+        relationTo: 'treatment-courses';
+        value: string | TreatmentCourse;
       } | null)
     | ({
         relationTo: 'signed-consents';
@@ -1912,6 +2041,7 @@ export interface ProductsSelect<T extends boolean = true> {
  * via the `definition` "reviews_select".
  */
 export interface ReviewsSelect<T extends boolean = true> {
+  customer?: T;
   reviewerName?: T;
   title?: T;
   rating?: T;
@@ -2103,6 +2233,7 @@ export interface VideosSelect<T extends boolean = true> {
 export interface GalleriesSelect<T extends boolean = true> {
   title?: T;
   service?: T;
+  customer?: T;
   beforeImage?: T;
   beforeImageUrl?: T;
   afterImage?: T;
@@ -2153,6 +2284,7 @@ export interface BeautyJourneysSelect<T extends boolean = true> {
   isPublic?: T;
   consentForm?: T;
   title?: T;
+  slug?: T;
   customer?: T;
   customerName?: T;
   customerAvatar?: T;
@@ -2295,6 +2427,34 @@ export interface FaqsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  title?: T;
+  location?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        url?: T;
+        reference?: T;
+        children?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              url?: T;
+              reference?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "orders_select".
  */
 export interface OrdersSelect<T extends boolean = true> {
@@ -2322,6 +2482,7 @@ export interface OrdersSelect<T extends boolean = true> {
         id?: T;
       };
   totalTip?: T;
+  customer?: T;
   customerInfo?:
     | T
     | {
@@ -2412,6 +2573,7 @@ export interface BookingsSelect<T extends boolean = true> {
  */
 export interface TreatmentRecordsSelect<T extends boolean = true> {
   booking?: T;
+  treatmentCourse?: T;
   customer?: T;
   customerName?: T;
   customerUser?: T;
@@ -2443,6 +2605,33 @@ export interface TreatmentRecordsSelect<T extends boolean = true> {
       };
   nextAppointmentRecommendation?: T;
   aftercareSent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "treatment-courses_select".
+ */
+export interface TreatmentCoursesSelect<T extends boolean = true> {
+  title?: T;
+  customer?: T;
+  service?: T;
+  status?: T;
+  startDate?: T;
+  endDate?: T;
+  totalSessions?: T;
+  completedSessions?: T;
+  frequency?: T;
+  notes?: T;
+  schedule?:
+    | T
+    | {
+        sessionNumber?: T;
+        plannedDate?: T;
+        status?: T;
+        booking?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2771,6 +2960,29 @@ export interface NotificationSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clinical-settings".
+ */
+export interface ClinicalSetting {
+  id: string;
+  emrCompliance?: {
+    /**
+     * If enabled, clinical notes cannot be edited by staff after a set period.
+     */
+    enableRecordLocking?: boolean | null;
+    /**
+     * Number of hours after creation when the record becomes read-only for staff.
+     */
+    lockAfterHours?: number | null;
+    /**
+     * If enabled, therapists must explicitly "Sign" a record to finalize it.
+     */
+    enableTherapistSignature?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "notification-settings_select".
  */
 export interface NotificationSettingsSelect<T extends boolean = true> {
@@ -2827,6 +3039,22 @@ export interface NotificationSettingsSelect<T extends boolean = true> {
     | {
         enabled?: T;
         subject?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clinical-settings_select".
+ */
+export interface ClinicalSettingsSelect<T extends boolean = true> {
+  emrCompliance?:
+    | T
+    | {
+        enableRecordLocking?: T;
+        lockAfterHours?: T;
+        enableTherapistSignature?: T;
       };
   updatedAt?: T;
   createdAt?: T;

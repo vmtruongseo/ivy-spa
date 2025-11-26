@@ -1,4 +1,6 @@
 import { CollectionConfig } from 'payload';
+import { isAdmin, isSelfCustomer } from '@/lib/access';
+import CustomerProfile360Field from '../../../components/admin/CustomerProfile360/CustomerProfile360FieldProxy';
 
 const Customers: CollectionConfig = {
   slug: 'customers',
@@ -12,12 +14,26 @@ const Customers: CollectionConfig = {
     defaultColumns: ['fullName', 'phone', 'email', 'loyaltyPoints'],
   },
   access: {
-    read: () => true,
-    create: () => true,
-    update: () => true,
-    delete: () => true,
+    read: isSelfCustomer,
+    create: () => true, // Allow public creation for booking flow
+    update: ({ req: { user } }) => {
+      if (!user) return false;
+      const roles = (user.roles as string[]) || [];
+      return roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r));
+    },
+    delete: isAdmin,
   },
   fields: [
+    {
+      name: 'profile360',
+      type: 'ui',
+      admin: {
+        position: 'sidebar',
+        components: {
+          Field: CustomerProfile360Field as any,
+        },
+      },
+    },
     {
       name: 'fullName',
       type: 'text',

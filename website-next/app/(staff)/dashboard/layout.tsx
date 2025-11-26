@@ -1,28 +1,46 @@
 import React from 'react';
 import Link from 'next/link';
-import { Calendar, BarChart3, ShoppingBag, Users, Settings, LogOut, Home, List, DollarSign } from 'lucide-react';
+import { Calendar, BarChart3, ShoppingBag, Users, Settings, LogOut, Home, List, DollarSign, Package, FileText } from 'lucide-react';
 import { auth } from "@/auth";
 import PushNotificationBell from '@/components/PushNotificationBell';
+import { isFeatureEnabled, ModuleConfig } from '@/config/modules';
 
-const MENU_ITEMS = [
+type MenuItem = {
+  href: string;
+  icon: any;
+  label: string;
+  roles: string[];
+  module?: keyof ModuleConfig;
+  feature?: string;
+};
+
+const MENU_ITEMS: MenuItem[] = [
   { href: "/dashboard", icon: Home, label: "Overview", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
-  { href: "/dashboard/calendar", icon: Calendar, label: "Calendar", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
-  { href: "/dashboard/bookings", icon: List, label: "Booking Management", roles: ['branch-manager', 'admin', 'super-admin'] },
-  { href: "/dashboard/service-execution", icon: Users, label: "My Treatments", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
-  { href: "/pos", icon: ShoppingBag, label: "POS System", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
-  { href: "/dashboard/revenue", icon: BarChart3, label: "Revenue", roles: ['branch-manager', 'admin', 'super-admin'] },
-  { href: "/dashboard/tips", icon: DollarSign, label: "Tips & Commission", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
-  { href: "/dashboard/customers", icon: Users, label: "Customers", roles: ['branch-manager', 'admin', 'super-admin'] },
+  { href: "/dashboard/calendar", icon: Calendar, label: "Calendar", roles: ['staff', 'branch-manager', 'admin', 'super-admin'], module: 'sales', feature: 'bookings' },
+  { href: "/dashboard/bookings", icon: List, label: "Booking Management", roles: ['branch-manager', 'admin', 'super-admin'], module: 'sales', feature: 'bookings' },
+  { href: "/dashboard/service-execution", icon: Users, label: "My Treatments", roles: ['staff', 'branch-manager', 'admin', 'super-admin'], module: 'medical', feature: 'emr' },
+  { href: "/pos", icon: ShoppingBag, label: "POS System", roles: ['staff', 'branch-manager', 'admin', 'super-admin'], module: 'sales', feature: 'pos' },
+  { href: "/dashboard/revenue", icon: BarChart3, label: "Revenue", roles: ['branch-manager', 'admin', 'super-admin'], module: 'finance', feature: 'pnl' },
+  { href: "/dashboard/tips", icon: DollarSign, label: "Tips & Commission", roles: ['staff', 'branch-manager', 'admin', 'super-admin'], module: 'finance', feature: 'payroll' },
+  { href: "/dashboard/customers", icon: Users, label: "Customers", roles: ['branch-manager', 'admin', 'super-admin'], module: 'crm', feature: 'customer360' },
+  { href: "/dashboard/inventory", icon: Package, label: "Inventory", roles: ['branch-manager', 'admin', 'super-admin'], module: 'inventory', feature: 'stockTake' },
   { href: "/dashboard/settings", icon: Settings, label: "Settings", roles: ['staff', 'branch-manager', 'admin', 'super-admin'] },
 ];
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
-  const userRoles = session?.user?.roles || [];
+  const userRoles = (session?.user?.roles as string[]) || [];
 
-  const filteredMenu = MENU_ITEMS.filter(item => 
-    item.roles.some(role => userRoles.includes(role))
-  );
+  const filteredMenu = MENU_ITEMS.filter(item => {
+    const hasRole = item.roles.some(role => userRoles.includes(role));
+    if (!hasRole) return false;
+
+    if (item.module && item.feature) {
+      // @ts-ignore
+      return isFeatureEnabled(item.module, item.feature);
+    }
+    return true;
+  });
 
   return (
     <div className="flex h-screen bg-gray-50">
