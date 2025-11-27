@@ -202,7 +202,12 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: mongooseAdapter({
-    url: process.env.DATABASE_URI || process.env.MONGODB_URI || 'mongodb://localhost:27017/ivyspa-cms',
+    url: process.env.DATABASE_URI || process.env.MONGODB_URI || (() => {
+      if (process.env.NODE_ENV === 'production') {
+        throw new Error('❌ DATABASE_URI or MONGODB_URI is missing in Vercel Environment Variables');
+      }
+      return 'mongodb://localhost:27017/ivyspa-cms';
+    })(),
   }),
   email: nodemailerAdapter({
     defaultFromAddress: 'no-reply@ivybeautyspa.com',
