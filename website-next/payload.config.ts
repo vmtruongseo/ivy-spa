@@ -202,10 +202,23 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: mongooseAdapter({
-    url: process.env.DATABASE_URI || process.env.MONGODB_URI || (() => {
+    url: (() => {
+      const connectionString = process.env.DATABASE_URI || process.env.MONGODB_URI;
+      if (connectionString) {
+        return connectionString;
+      }
+      
       if (process.env.NODE_ENV === 'production') {
+        console.error('❌ ERROR: Database connection string is missing in Production build.');
+        console.error('   Please add MONGODB_URI to your Vercel Environment Variables.');
+        console.error('   Current NODE_ENV:', process.env.NODE_ENV);
+        console.error('   Available Env Keys:', Object.keys(process.env).filter(k => !k.includes('SECRET') && !k.includes('KEY') && !k.includes('TOKEN')));
+        
+        // Fallback to prevent build crash if possible, but it will likely fail connection
+        // Throwing error is better to stop bad deployment
         throw new Error('❌ DATABASE_URI or MONGODB_URI is missing in Vercel Environment Variables');
       }
+      
       return 'mongodb://localhost:27017/ivyspa-cms';
     })(),
   }),
