@@ -23,7 +23,7 @@ async function migrate() {
   console.log(`☁️  Target: MongoDB Atlas (Hidden)`);
 
   const localClient = new MongoClient(LOCAL_URI);
-  const atlasClient = new MongoClient(ATLAS_URI);
+  const atlasClient = new MongoClient(ATLAS_URI as string);
 
   try {
     await localClient.connect();

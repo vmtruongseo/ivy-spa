@@ -8,7 +8,9 @@ export async function GET() {
     console.log('NODE_ENV:', process.env.NODE_ENV);
     // if (process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') {
     //   return NextResponse.json({ message: `Not allowed in production (Current: ${process.env.NODE_ENV})` }, { status: 403 });
-    // }  const payload = await getPayloadClient();
+    // }
+    
+    const payload = await getPayloadClient();
 
   // 1. Ensure Roles Exist
   const ROLES = [
