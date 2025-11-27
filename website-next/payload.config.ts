@@ -202,7 +202,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: mongooseAdapter({
-    url: process.env.DATABASE_URI || 'mongodb://localhost:27017/ivyspa-cms',
+    url: process.env.DATABASE_URI || process.env.MONGODB_URI || 'mongodb://localhost:27017/ivyspa-cms',
   }),
   email: nodemailerAdapter({
     defaultFromAddress: 'no-reply@ivybeautyspa.com',
