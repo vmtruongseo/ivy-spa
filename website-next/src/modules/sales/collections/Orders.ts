@@ -2,13 +2,26 @@ import { CollectionConfig } from 'payload';
 import { deductStockOnOrder } from '../hooks/deductStockOnOrder';
 import { awardPointsOnOrder } from '../../marketing/hooks/awardPointsOnOrder';
 import { sendOrderConfirmation } from '../hooks/sendOrderConfirmation';
+import { populateAuthors } from '../../core/hooks/populateAuthors';
 import { canReadOrders, isAdmin } from '@/lib/access';
 
 const Orders: CollectionConfig = {
   slug: 'orders',
   hooks: {
+    beforeChange: [populateAuthors],
     afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation],
   },
+  indexes: [
+    {
+      fields: ['location', 'createdAt'],
+    },
+    {
+      fields: ['customer', 'createdAt'],
+    },
+    {
+      fields: ['status'],
+    },
+  ],
   labels: {
     singular: 'Order',
     plural: 'Orders',
@@ -36,6 +49,20 @@ const Orders: CollectionConfig = {
         { label: 'Cancelled', value: 'cancelled' },
       ],
       required: true,
+    },
+    {
+      name: 'source',
+      type: 'select',
+      defaultValue: 'customer',
+      options: [
+        { label: 'Customer (Online)', value: 'customer' },
+        { label: 'POS (Staff)', value: 'pos' },
+        { label: 'WebApp (Dashboard)', value: 'webapp' },
+        { label: 'Import', value: 'import' },
+      ],
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'items',
@@ -178,6 +205,58 @@ const Orders: CollectionConfig = {
       relationTo: 'locations',
       required: true,
       admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'affiliateCode',
+      type: 'text',
+      admin: {
+        description: 'Code of the partner/affiliate who referred this order',
+      },
+    },
+    {
+      name: 'referralSource',
+      type: 'select',
+      options: [
+        { label: 'Facebook', value: 'facebook' },
+        { label: 'Instagram', value: 'instagram' },
+        { label: 'Google', value: 'google' },
+        { label: 'Friend', value: 'friend' },
+        { label: 'Walk-in', value: 'walk-in' },
+        { label: 'Other', value: 'other' },
+      ],
+    },
+    {
+      name: 'utm',
+      type: 'group',
+      label: 'Marketing Tracking (UTM)',
+      admin: {
+        position: 'sidebar',
+      },
+      fields: [
+        { name: 'source', type: 'text', label: 'UTM Source' },
+        { name: 'medium', type: 'text', label: 'UTM Medium' },
+        { name: 'campaign', type: 'text', label: 'UTM Campaign' },
+        { name: 'term', type: 'text', label: 'UTM Term' },
+        { name: 'content', type: 'text', label: 'UTM Content' },
+      ],
+    },
+    {
+      name: 'createdBy',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'updatedBy',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        readOnly: true,
         position: 'sidebar',
       },
     },

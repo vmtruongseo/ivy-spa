@@ -32,16 +32,23 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
               email: credentials.email as string,
               password: credentials.password as string,
             },
+            depth: 1,
           })
 
           const user = result.user
 
           if (user) {
+             // Map roles to slugs if they are objects, or keep as strings if they are IDs (though depth 1 should return objects)
+             const roles = (user.roles || []).map((role: any) => {
+                if (typeof role === 'string') return role;
+                return role.slug || role.name || role.id;
+             });
+
              return {
                id: user.id,
                email: user.email,
                name: user.name,
-               roles: (user.roles || []) as string[], // Pass all roles
+               roles: roles, // Pass mapped role slugs
                location: user.location, // Pass location/branch ID
              }
           }
@@ -123,6 +130,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                // @ts-ignore
                session.user.id = docs[0].id
                // @ts-ignore
+               session.user.roles = docs[0].roles || ['customer']
+               // @ts-ignore
                session.user.role = docs[0].roles?.includes('admin') ? 'admin' : 'customer'
              }
           } else if (user) {
@@ -132,6 +141,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
              session.user.roles = user.roles || ['customer']
              // @ts-ignore
              session.user.location = user.location
+             // @ts-ignore
+             session.user.preferences = user.preferences
              // @ts-ignore
              session.user.role = user.roles?.includes('admin') ? 'admin' : 'customer'
           }

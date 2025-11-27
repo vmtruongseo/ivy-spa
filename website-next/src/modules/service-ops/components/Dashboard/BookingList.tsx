@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/select";
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import BookingDetailsCard from '@/modules/service-ops/components/Shared/BookingDetailsCard';
-import CheckInModal from '@/modules/sales/components/POS/CheckInModal';
+import CheckInModal from './CheckInModal';
 import ConsentStatusButton from '@/modules/sales/components/POS/ConsentStatusButton';
 
 // Fetcher
@@ -83,16 +83,16 @@ export default function BookingList() {
   const staffList = (staffData?.docs || []).filter((s: any) => s && s.id);
 
   // Fetch locations
-  const { data: locationsData } = useSWR('/api/locations', fetcher);
+  const { data: locationsData } = useSWR('/api/locations?limit=100', fetcher);
   const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
 
   // Fetch bookings
-  const { data: bookingsData, isLoading, mutate } = useSWR<Booking[]>(
+  const { data: bookingsData, isLoading, mutate, error } = useSWR<Booking[]>(
     `/api/bookings?start=${startOfDay(dateRange.start).toISOString()}&end=${endOfDay(dateRange.end).toISOString()}&location=${locationFilter}`,
     fetcher
   );
   
-  const bookings = bookingsData || [];
+  const bookings = Array.isArray(bookingsData) ? bookingsData : [];
 
   const handleStatusUpdate = async (status: string) => {
     if (!selectedBooking) return;
@@ -143,13 +143,22 @@ export default function BookingList() {
       setCheckInModalOpen(true);
   };
 
-  const handleConfirmCheckIn = async (bookingId: string, staffId?: string, serviceDetails?: any[]) => {
+  const handleConfirmCheckIn = async (staffData: any) => {
+      if (!checkInBooking) return;
       try {
             const body: any = { status: 'checked-in' };
-            if (staffId) body.staff = staffId;
-            if (serviceDetails) body.serviceDetails = serviceDetails;
+            
+            if (typeof staffData === 'string') {
+                body.staff = staffData;
+            } else if (typeof staffData === 'object') {
+                const staffIds = Object.values(staffData);
+                if (staffIds.length > 0) {
+                    body.staff = staffIds[0];
+                }
+                body.serviceStaff = staffData;
+            }
 
-            const res = await fetch(`/api/bookings/${bookingId}`, {
+            const res = await fetch(`/api/bookings/${checkInBooking.id}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body),
@@ -298,9 +307,11 @@ export default function BookingList() {
           </thead>
           <tbody className="divide-y divide-gray-100">
             {isLoading ? (
-               <tr><td colSpan={6} className="p-8 text-center">Loading bookings...</td></tr>
+               <tr><td colSpan={7} className="p-8 text-center">Loading bookings...</td></tr>
+            ) : error ? (
+               <tr><td colSpan={7} className="p-8 text-center text-red-500">Failed to load bookings. Please try again.</td></tr>
             ) : filteredBookings.length === 0 ? (
-               <tr><td colSpan={6} className="p-8 text-center text-gray-500">No bookings found.</td></tr>
+               <tr><td colSpan={7} className="p-8 text-center text-gray-500">No bookings found.</td></tr>
             ) : (
               filteredBookings.map(booking => (
                 <tr key={booking.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => setSelectedBooking(booking)}>
@@ -426,8 +437,8 @@ export default function BookingList() {
       <CheckInModal 
         isOpen={checkInModalOpen} 
         onClose={() => setCheckInModalOpen(false)} 
-        booking={checkInBooking}
-        onConfirmCheckIn={handleConfirmCheckIn}
+        bookingId={checkInBooking?.id || ''}
+        onCheckIn={handleConfirmCheckIn}
       />
     </div>
   );

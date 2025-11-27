@@ -21,6 +21,17 @@ const Products: CollectionConfig = {
     update: (args) => isAdmin(args) || isBranchManager(args),
     delete: isAdmin,
   },
+  indexes: [
+    {
+      fields: ['category', 'name'],
+    },
+    {
+      fields: ['sku'],
+    },
+    {
+      fields: ['barcode'],
+    },
+  ],
   fields: [
     {
       name: 'name',
@@ -33,6 +44,20 @@ const Products: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'sku',
+      type: 'text',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'barcode',
+      type: 'text',
       admin: {
         position: 'sidebar',
       },

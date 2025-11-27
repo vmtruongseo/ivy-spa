@@ -37,6 +37,7 @@ const ServiceListCard: React.FC<ServiceListCardProps> = ({ service }) => {
             fallbackSrc={DEFAULT_IMAGES.service}
             alt={imageAlt}
             fill
+            quality={90}
             className="object-cover transition-transform duration-500 group-hover:scale-110"
             sizes="(max-width: 768px) 100vw, 280px"
           />

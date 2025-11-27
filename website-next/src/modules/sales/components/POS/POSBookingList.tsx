@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import BookingStatusSelector from './BookingStatusSelector';
-import CheckInModal from './CheckInModal';
+import CheckInModal from '@/modules/service-ops/components/Dashboard/CheckInModal';
 import BookingJourneyTracker from './BookingJourneyTracker';
 import DateRangeFilter from './DateRangeFilter';
 import ConsentStatusButton from './ConsentStatusButton';
@@ -121,7 +121,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
     const { data: staffData } = useSWR<any>('/api/staff?limit=100', fetcher);
     const staffList: Staff[] = (staffData?.docs || (Array.isArray(staffData) ? staffData : []) || []).filter((s: any) => s && s.id);
 
-    const { data: locationsData } = useSWR<any>('/api/locations', fetcher);
+    const { data: locationsData } = useSWR<any>('/api/locations?limit=100', fetcher);
     const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
 
     const bookings = bookingsData || [];
@@ -203,20 +203,23 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
         setCheckInModalOpen(true);
     };
 
-    const handleConfirmCheckIn = async (bookingId: string, staffId?: string, serviceDetails?: any[]) => {
+    const handleConfirmCheckIn = async (staffData: any) => {
         if (!selectedBooking) return;
         
         try {
-            // 1. Call API to update status to 'checked-in'
             const body: any = { status: 'checked-in' };
-            if (staffId) {
-                body.staff = staffId;
-            }
-            if (serviceDetails && serviceDetails.length > 0) {
-                body.serviceDetails = serviceDetails;
+            
+            if (typeof staffData === 'string') {
+                body.staff = staffData;
+            } else if (typeof staffData === 'object') {
+                const staffIds = Object.values(staffData);
+                if (staffIds.length > 0) {
+                    body.staff = staffIds[0];
+                }
+                body.serviceStaff = staffData;
             }
 
-            const res = await fetch(`/api/bookings/${bookingId}`, {
+            const res = await fetch(`/api/bookings/${selectedBooking.id}`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
@@ -508,8 +511,8 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
             <CheckInModal 
                 isOpen={checkInModalOpen}
                 onClose={() => setCheckInModalOpen(false)}
-                booking={selectedBooking}
-                onConfirmCheckIn={handleConfirmCheckIn}
+                bookingId={selectedBooking?.id || ''}
+                onCheckIn={handleConfirmCheckIn}
             />
 
             <div className="p-4 border-b border-gray-100 flex flex-col gap-3 bg-white sticky top-0 z-10">
@@ -639,18 +642,20 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                 ) : (
                     <div className="flex gap-4 overflow-x-auto pb-4 h-full">
                         {/* Unassigned Column */}
-                        <div className="min-w-[300px] bg-gray-100/50 rounded-xl p-3 flex flex-col h-full">
-                            <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200">
-                                <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-                                    <User className="w-4 h-4 text-gray-500" />
+                        {filteredBookings.filter(b => !b.staff).length > 0 && (
+                            <div className="w-[85vw] md:w-[45vw] lg:w-[32vw] flex-shrink-0 bg-gray-100/50 rounded-xl p-3 flex flex-col h-full">
+                                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200">
+                                    <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+                                        <User className="w-4 h-4 text-gray-500" />
+                                    </div>
+                                    <span className="font-medium text-gray-700">Unassigned</span>
+                                    <Badge variant="secondary" className="ml-auto">{filteredBookings.filter(b => !b.staff).length}</Badge>
                                 </div>
-                                <span className="font-medium text-gray-700">Unassigned</span>
-                                <Badge variant="secondary" className="ml-auto">{filteredBookings.filter(b => !b.staff).length}</Badge>
+                                <div className="space-y-3 overflow-y-auto flex-1 pr-1">
+                                    {filteredBookings.filter(b => !b.staff).map(renderBookingCard)}
+                                </div>
                             </div>
-                            <div className="space-y-3 overflow-y-auto flex-1 pr-1">
-                                {filteredBookings.filter(b => !b.staff).map(renderBookingCard)}
-                            </div>
-                        </div>
+                        )}
 
                         {/* Staff Columns */}
                         {staffList.filter(s => staffFilter === 'all' || s.id === staffFilter).map(staff => {
@@ -662,7 +667,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                             if (staffBookings.length === 0 && staffFilter === 'all') return null;
 
                             return (
-                                <div key={staff.id} className="min-w-[300px] bg-white rounded-xl border border-gray-200 p-3 flex flex-col h-full shadow-sm">
+                                <div key={staff.id} className="w-[85vw] md:w-[45vw] lg:w-[32vw] flex-shrink-0 bg-white rounded-xl border border-gray-200 p-3 flex flex-col h-full shadow-sm">
                                     <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
                                         <div className="w-8 h-8 rounded-full bg-[#0ABAB5]/10 flex items-center justify-center">
                                             <User className="w-4 h-4 text-[#0ABAB5]" />

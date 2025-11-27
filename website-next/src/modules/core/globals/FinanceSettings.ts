@@ -1,0 +1,101 @@
+import { GlobalConfig } from 'payload';
+
+const FinanceSettings: GlobalConfig = {
+  slug: 'finance-settings',
+  label: 'Finance & Tax Settings',
+  access: {
+    read: () => true,
+    update: ({ req: { user } }) => Boolean(user?.roles?.includes('admin') || user?.roles?.includes('super-admin')),
+  },
+  fields: [
+    {
+      name: 'currency',
+      type: 'group',
+      label: 'Currency Settings',
+      fields: [
+        {
+          name: 'code',
+          type: 'select',
+          label: 'Currency Code',
+          defaultValue: 'CAD',
+          options: [
+            { label: 'Canadian Dollar (CAD)', value: 'CAD' },
+            { label: 'US Dollar (USD)', value: 'USD' },
+            { label: 'Vietnamese Dong (VND)', value: 'VND' },
+          ],
+        },
+        {
+          name: 'symbol',
+          type: 'text',
+          label: 'Currency Symbol',
+          defaultValue: '$',
+        },
+      ],
+    },
+    {
+      name: 'tax',
+      type: 'group',
+      label: 'Tax Configuration (VAT/HST)',
+      fields: [
+        {
+          name: 'enableTax',
+          type: 'checkbox',
+          label: 'Enable Tax Calculation',
+          defaultValue: true,
+        },
+        {
+          name: 'taxName',
+          type: 'text',
+          label: 'Tax Name',
+          defaultValue: 'HST',
+          admin: {
+            description: 'e.g. VAT, HST, GST',
+          },
+        },
+        {
+          name: 'taxRate',
+          type: 'number',
+          label: 'Tax Rate (%)',
+          defaultValue: 13,
+          min: 0,
+          max: 100,
+        },
+        {
+          name: 'taxID',
+          type: 'text',
+          label: 'Tax Registration ID',
+          admin: {
+            description: 'Displayed on Invoices',
+          },
+        },
+      ],
+    },
+    {
+      name: 'invoicing',
+      type: 'group',
+      label: 'Invoicing',
+      fields: [
+        {
+          name: 'nextInvoiceNumber',
+          type: 'number',
+          label: 'Next Invoice Number',
+          defaultValue: 1000,
+        },
+        {
+          name: 'invoicePrefix',
+          type: 'text',
+          label: 'Invoice Prefix',
+          defaultValue: 'INV-',
+        },
+        {
+          name: 'footerNote',
+          type: 'textarea',
+          label: 'Invoice Footer Note',
+          defaultValue: 'Thank you for your business!',
+        },
+      ],
+    },
+  ],
+};
+
+export default FinanceSettings;

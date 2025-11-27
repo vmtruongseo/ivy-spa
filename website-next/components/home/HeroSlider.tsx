@@ -284,6 +284,7 @@ const HeroSlider = () => {
               priority={slide.id === 1}
               className="object-cover z-0"
               sizes="100vw"
+              quality={90}
             />
           ) : (
             <video

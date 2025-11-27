@@ -9,7 +9,7 @@ import {
   startOfMonth, endOfMonth, addMonths, subMonths, eachDayOfInterval, endOfWeek
 } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, User, MapPin, Sun, Sunset, Moon, X, Plus, Phone, Mail, MessageCircle, List } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, User, MapPin, Sun, Sunset, Moon, X, Plus, Phone, Mail, MessageCircle, List, Users } from 'lucide-react';
 import { cn, getLocalizedName } from '@/lib/utils';
 import {
   Dialog,
@@ -31,9 +31,27 @@ import {
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import { BookingModal } from '@/components/features/booking/BookingModal';
 import BookingDetailsCard from '@/modules/service-ops/components/Shared/BookingDetailsCard';
+import { useSession } from "next-auth/react";
+import { MultiStaffSelect } from "@/components/ui/multi-staff-select";
 
 // Fetcher
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
+
+// RBAC Helper
+const canViewAllStaff = (roles: (string | { slug?: string })[]) => {
+  const roleSlugs = roles.map(r => typeof r === 'string' ? r : r.slug || '');
+  return roleSlugs.some(r => ['admin', 'super-admin', 'super-manager', 'manager', 'branch-manager', 'receptionist'].includes(r));
+};
+
+const canViewAllLocations = (roles: (string | { slug?: string })[]) => {
+  const roleSlugs = roles.map(r => typeof r === 'string' ? r : r.slug || '');
+  return roleSlugs.some(r => ['admin', 'super-admin', 'super-manager', 'manager'].includes(r));
+};
+
+interface BookingCalendarProps {
+  isCreateModalOpen?: boolean;
+  onCreateModalClose?: () => void;
+}
 
 interface Booking {
   id: string;
@@ -68,33 +86,68 @@ interface Location {
 
 type ShiftType = 'all' | 'morning' | 'afternoon' | 'evening';
 
-export default function BookingCalendar() {
+export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose }: BookingCalendarProps) {
+  const { data: session } = useSession();
+  const userRoles = (session?.user?.roles as (string | { slug?: string })[]) || [];
+  const userEmail = session?.user?.email;
+  
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
   // Initialize state from URL params
   const initialDate = searchParams.get('date') ? parseISO(searchParams.get('date')!) : new Date();
-  const initialView = (searchParams.get('view') as 'day' | 'week' | 'month' | 'staff') || 'week';
+  const paramView = searchParams.get('view');
+  const initialView = (paramView === 'staff' ? 'day' : (paramView as 'day' | 'week' | 'month')) || 'week';
   const initialLocation = searchParams.get('location') || 'all';
   const initialShift = (searchParams.get('shift') as ShiftType) || 'all';
+  const initialStaffMode = searchParams.get('mode') === 'staff' || paramView === 'staff';
+  const initialStaffFilter = searchParams.get('staff') ? searchParams.get('staff')!.split(',') : [];
 
   const [currentDate, setCurrentDate] = useState(initialDate);
-  const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
-  const staffList = (staffData?.docs || []).filter((s: any) => s && s.id);
-  const { data: locationsData } = useSWR('/api/locations', fetcher);
-  const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
-  
-  const [view, setView] = useState<'day' | 'week' | 'month' | 'staff'>(initialView);
+  const [view, setView] = useState<'day' | 'week' | 'month'>(initialView);
+  const [isStaffView, setIsStaffView] = useState(initialStaffMode);
+  const [staffFilter, setStaffFilter] = useState<string[]>(initialStaffFilter);
   const [shift, setShift] = useState<ShiftType>(initialShift);
   const [locationFilter, setLocationFilter] = useState<string>(initialLocation);
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+  
+  // RBAC: Filter Staff List
+  const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
+  let staffList = (staffData?.docs || []).filter((s: any) => s && s.id);
+
+  // Filter by Location
+  if (locationFilter !== 'all') {
+    staffList = staffList.filter((s: any) => 
+      !s.locations || 
+      s.locations.length === 0 || 
+      s.locations.some((l: any) => (typeof l === 'string' ? l : l.id) === locationFilter)
+    );
+  }
+  
+  // If user cannot view all staff, only show themselves
+  if (!canViewAllStaff(userRoles) && userEmail) {
+    staffList = staffList.filter((s: any) => s.email === userEmail);
+  }
+
+  const { data: locationsData } = useSWR('/api/locations?limit=100', fetcher);
+  let locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
+
+  // RBAC: Filter Locations
+  // If user is branch manager or staff, they might be restricted to their location
+  // For now, we assume 'location' field in user object handles this, or we restrict based on role
+  if (!canViewAllLocations(userRoles) && session?.user?.location) {
+     // Assuming session.user.location is an ID or object with ID
+     const userLocationId = typeof session.user.location === 'string' ? session.user.location : session.user.location?.id;
+     if (userLocationId) {
+        locationsList = locationsList.filter(l => l.id === userLocationId);
+     }
+  }
 
   // Update URL when state changes
   useEffect(() => {
@@ -106,16 +159,21 @@ export default function BookingCalendar() {
       params.get('view') !== view ||
       params.get('date') !== newDate ||
       params.get('location') !== locationFilter ||
-      params.get('shift') !== shift
+      params.get('shift') !== shift ||
+      (isStaffView && params.get('mode') !== 'staff') ||
+      (!isStaffView && params.get('mode') === 'staff') ||
+      params.get('staff') !== staffFilter.join(',')
     ) {
       params.set('view', view);
       params.set('date', newDate);
       params.set('location', locationFilter);
       params.set('shift', shift);
+      if (isStaffView) params.set('mode', 'staff'); else params.delete('mode');
+      if (staffFilter.length > 0) params.set('staff', staffFilter.join(',')); else params.delete('staff');
       
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     }
-  }, [view, currentDate, locationFilter, shift, pathname, router, searchParams]);
+  }, [view, currentDate, locationFilter, shift, isStaffView, staffFilter]); // Removed searchParams, router, pathname to prevent loops
 
   // Calculate range
   const startDate = view === 'month' 
@@ -136,7 +194,11 @@ export default function BookingCalendar() {
     fetcher
   );
   
-  const bookings = Array.isArray(rawBookings) ? rawBookings.filter(b => b && b.id) : undefined;
+  const bookings = Array.isArray(rawBookings) 
+    ? rawBookings
+        .filter(b => b && b.id)
+        .filter(b => staffFilter.length === 0 || (b.staff?.id && staffFilter.includes(b.staff.id)))
+    : undefined;
 
   const handleStatusUpdate = async (status: string) => {
     if (!selectedBooking) return;
@@ -248,6 +310,8 @@ export default function BookingCalendar() {
     }
   };
 
+    const visibleStaff = staffList.filter((s: any) => staffFilter.length === 0 || staffFilter.includes(s.id));
+
   return (
     <div className="flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
       {/* Header */}
@@ -275,23 +339,62 @@ export default function BookingCalendar() {
             >
               Tháng
             </button>
-            <button 
-              onClick={() => setView('staff')}
-              className={cn("px-3 py-1 rounded-md text-sm font-medium transition-colors", view === 'staff' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
-            >
-              Nhân viên
-            </button>
           </div>
+
+          {/* Staff View Toggle */}
+          <button 
+            onClick={() => setIsStaffView(!isStaffView)}
+            className={cn(
+              "ml-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 border",
+              isStaffView 
+                ? "bg-ivy-primary/10 text-ivy-primary border-ivy-primary/20" 
+                : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
+            )}
+            title="Chế độ xem theo nhân viên"
+          >
+            <Users className="w-4 h-4" />
+            <span className="hidden sm:inline">Staff View (All)</span>
+          </button>
+
+          <button
+            onClick={() => {
+               if (session?.user?.email) {
+                   // Find staff by email (assuming email matches)
+                   // In a real app, user object should have a 'staffId' or similar
+                   const staff = staffList.find((s: any) => s.email === session.user?.email);
+                   
+                   if (staff) {
+                       setStaffFilter([staff.id]);
+                       setIsStaffView(true); // Or false if you want standard view filtered by staff
+                       setView('week'); // Usually personal calendar is weekly
+                   } else {
+                       // Fallback: if no staff found, maybe show alert
+                       alert("Could not find a staff profile linked to your account.");
+                   }
+               } else {
+                   alert("Please log in to view your calendar.");
+               }
+            }}
+            className={cn(
+              "ml-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 border bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
+            )}
+            title="Lịch cá nhân"
+          >
+            <User className="w-4 h-4" />
+            <span className="hidden sm:inline">My Calendar</span>
+          </button>
         </div>
         
         <div className="flex items-center gap-2">
-          <Button 
-            onClick={() => setIsBookingModalOpen(true)} 
-            className="bg-ivy-primary hover:bg-ivy-primary/90 text-white gap-2 mr-2"
-          >
-            <Plus className="w-4 h-4" />
-            New Booking
-          </Button>
+          {/* Staff Filter */}
+          <div className="w-[250px] mr-2">
+            <MultiStaffSelect 
+              staff={staffList} 
+              selected={staffFilter} 
+              onChange={setStaffFilter} 
+              placeholder="Filter Staff"
+            />
+          </div>
 
           {/* Location Filter */}
           <Select value={locationFilter} onValueChange={setLocationFilter}>
@@ -370,14 +473,14 @@ export default function BookingCalendar() {
 
       {/* Calendar Grid */}
       <div className="flex-1 overflow-auto">
-        {view === 'staff' ? (
+        {isStaffView ? (
           // Staff View
           <div className="min-w-[800px]">
             {/* Staff Header */}
             <div className="grid grid-cols-[60px_1fr] border-b border-gray-200 sticky top-0 bg-white z-10">
               <div className="p-4 border-r border-gray-200 bg-gray-50"></div>
-              <div className="grid" style={{ gridTemplateColumns: `repeat(${staffList.length}, minmax(150px, 1fr))` }}>
-                {staffList.map((staff: any) => (
+              <div className="grid" style={{ gridTemplateColumns: `repeat(${visibleStaff.length}, minmax(150px, 1fr))` }}>
+                {visibleStaff.map((staff: any) => (
                   <div 
                     key={staff.id} 
                     className="p-3 text-center border-r border-gray-200 last:border-r-0"
@@ -403,8 +506,13 @@ export default function BookingCalendar() {
               </div>
 
               {/* Staff Grid */}
-              <div className="grid" style={{ gridTemplateColumns: `repeat(${staffList.length}, minmax(150px, 1fr))` }}>
-                {staffList.map((staff: any) => (
+              <div className="grid" style={{ gridTemplateColumns: `repeat(${visibleStaff.length}, minmax(150px, 1fr))` }}>
+                {visibleStaff.length === 0 && (
+                    <div className="col-span-full p-8 text-center text-gray-500">
+                        No staff members found matching the filter.
+                    </div>
+                )}
+                {visibleStaff.map((staff: any) => (
                   <div key={staff.id} className="border-r border-gray-200 last:border-r-0 relative">
                     {hours.map(hour => {
                       // Filter bookings for this staff and hour
@@ -659,8 +767,8 @@ export default function BookingCalendar() {
 
       {/* Booking Modal */}
       <BookingModal 
-        isOpen={isBookingModalOpen} 
-        onClose={() => setIsBookingModalOpen(false)} 
+        isOpen={!!isCreateModalOpen} 
+        onClose={() => onCreateModalClose?.()} 
         onSuccess={handleCreateBookingSuccess}
       />
     </div>

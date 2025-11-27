@@ -50,7 +50,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className="p-5 border-b border-gray-100 flex justify-between items-center bg-white">
               <div className="relative w-32 h-12">
                 <Image 
-                  src="/assets/images/logo-ivy-beauty-spa-2025.svg" 
+                  src="/assets/images/logo.svg" 
                   alt="IVY Beauty & Spa" 
                   fill
                   className="object-contain"

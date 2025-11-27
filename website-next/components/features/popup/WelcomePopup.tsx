@@ -6,8 +6,13 @@ import Image from 'next/image';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { Location } from '@/payload-types';
 
-export function WelcomePopup() {
+interface WelcomePopupProps {
+  locations?: Location[];
+}
+
+export function WelcomePopup({ locations = [] }: WelcomePopupProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [location, setLocation] = useState('');
   const [language, setLanguage] = useState('');
@@ -115,13 +120,15 @@ export function WelcomePopup() {
                 className="w-full appearance-none bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 pr-10 text-sm focus:outline-none focus:border-ivy-primary focus:ring-1 focus:ring-ivy-primary transition-all cursor-pointer"
               >
                 <option value="" disabled>Chọn chi nhánh của bạn...</option>
-                <option value="hcm">TP. Hồ Chí Minh - Quận 1</option>
-                <option value="hn">Hà Nội - Hoàn Kiếm</option>
-                <option value="dn">Đà Nẵng - Hải Châu</option>
+                {locations.map((loc) => (
+                  <option key={loc.id} value={loc.id}>
+                    {loc.name}
+                  </option>
+                ))}
               </select>
               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             </div>
-            <button className="flex items-center gap-1.5 text-xs text-ivy-primary font-medium hover:underline mt-2">
+            <button className="flex items-center gap-1.5 text-sm text-ivy-primary font-medium hover:underline mt-2">
               <Crosshair className="w-3 h-3" />
               Tìm chi nhánh gần nhất
             </button>

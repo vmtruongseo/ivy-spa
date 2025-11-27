@@ -34,7 +34,7 @@ interface FooterProps {
 }
 
 export function Footer({ menuData }: FooterProps) {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const { theme } = useTheme();
   const [locations, setLocations] = useState<Location[]>([]);
   const [primaryBranch, setPrimaryBranch] = useState<Location | null>(null);
@@ -110,7 +110,7 @@ export function Footer({ menuData }: FooterProps) {
           <div className="flex flex-col gap-4 lg:col-span-1 md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <Image 
-                src="/assets/images/SVG/logo-ivy-beauty-spa-2025.svg" 
+                src="/assets/images/SVG/logo.svg" 
                 alt="IVY Beauty & Spa" 
                 width={120} 
                 height={40} 
@@ -165,7 +165,7 @@ export function Footer({ menuData }: FooterProps) {
           {/* Column 3: About IVY */}
           <div className="flex flex-col gap-4">
             <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
-              {menuData?.col2?.[language as 'vi' | 'en']?.title || (language === 'vi' ? 'Về IVY' : 'About IVY')}
+              {menuData?.col2?.[language as 'vi' | 'en']?.title || t('footer.aboutUs')}
             </h3>
             <ul className="flex flex-col gap-3">
               {(col2Items.length > 0 ? col2Items : defaultCol2).map((link) => (
@@ -186,7 +186,7 @@ export function Footer({ menuData }: FooterProps) {
           {/* Column 4: Resources */}
           <div className="flex flex-col gap-4">
             <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
-              {menuData?.col3?.[language as 'vi' | 'en']?.title || (language === 'vi' ? 'Khách Hàng' : 'Customers')}
+              {menuData?.col3?.[language as 'vi' | 'en']?.title || t('footer.quickLinks')}
             </h3>
             <ul className="flex flex-col gap-3">
               {(col3Items.length > 0 ? col3Items : defaultCol3).map((link) => (
@@ -207,7 +207,7 @@ export function Footer({ menuData }: FooterProps) {
           {/* Column 5: Contact Info (Dynamic) */}
           <div className="flex flex-col gap-4">
             <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
-              {language === 'vi' ? 'Liên Hệ' : 'Contact'}
+              {t('footer.contact')}
             </h3>
             
             {primaryBranch ? (
@@ -239,7 +239,7 @@ export function Footer({ menuData }: FooterProps) {
                   <Clock className="w-5 h-5 text-ivy-primary mt-0.5 shrink-0" />
                   <div>
                     <p className="font-montserrat text-sm text-ivy-text-secondary/50 dark:text-white/50 mb-1">
-                      {language === 'vi' ? 'Giờ Làm Việc' : 'Working Hours'}
+                      {t('footer.hours')}
                     </p>
                     <div className="font-montserrat text-sm font-medium text-ivy-text-primary dark:text-white">
                       <p>Mon-Fri: {primaryBranch.hours?.monday?.display?.[language] || '10:00 AM – 7:30 PM'}</p>

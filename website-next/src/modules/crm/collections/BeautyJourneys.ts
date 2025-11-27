@@ -1,4 +1,4 @@
-import { CollectionConfig } from 'payload';
+import { CollectionConfig, APIError } from 'payload';
 import { isAdmin, canReadBeautyJourneys } from '@/lib/access';
 
 const BeautyJourneys: CollectionConfig = {
@@ -25,6 +25,40 @@ const BeautyJourneys: CollectionConfig = {
       return roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r));
     },
     delete: isAdmin,
+  },
+  hooks: {
+    beforeChange: [
+      async ({ data, req, operation }) => {
+        // Compliance Check: Ensure Marketing Consent exists if isPublic is true
+        if (data.isPublic && data.customer) {
+          const customerId = typeof data.customer === 'object' ? data.customer.id : data.customer;
+          
+          try {
+            const consents = await req.payload.find({
+              collection: 'signed-consents',
+              where: {
+                customer: { equals: customerId },
+                mediaConsentScope: { equals: 'marketing' },
+              },
+              limit: 1,
+            });
+
+            if (consents.totalDocs === 0) {
+              throw new APIError(
+                '⛔ Compliance Violation: Cannot publish this Beauty Journey. The customer has NOT signed a consent form authorizing "Marketing & Public Use". Please obtain a signed consent first.',
+                400
+              );
+            }
+          } catch (error) {
+             if (error instanceof APIError) throw error;
+             // Log but don't block if DB error, or block? Safer to block.
+             console.error('Error checking consent:', error);
+             throw new APIError('Failed to verify consent status.', 500);
+          }
+        }
+        return data;
+      }
+    ]
   },
   fields: [
     {

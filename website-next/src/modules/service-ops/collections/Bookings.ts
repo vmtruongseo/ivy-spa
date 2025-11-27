@@ -3,6 +3,7 @@ import { sendBookingEmails } from '../hooks/sendBookingEmails';
 import { sendBookingNotifications } from '../hooks/sendBookingNotifications';
 import { updateStatusHistory } from '../hooks/updateStatusHistory';
 import { deductConsumablesOnBooking } from '../hooks/deductConsumablesOnBooking';
+import { populateAuthors } from '../../core/hooks/populateAuthors';
 import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
 
 const Bookings: CollectionConfig = {
@@ -23,9 +24,26 @@ const Bookings: CollectionConfig = {
     delete: isAdmin,
   },
   hooks: {
-    beforeChange: [updateStatusHistory],
+    beforeChange: [updateStatusHistory, populateAuthors],
     afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking],
   },
+  indexes: [
+    {
+      fields: ['location', 'startTime'],
+    },
+    {
+      fields: ['customer.phone', 'startTime'],
+    },
+    {
+      fields: ['customer.user', 'startTime'],
+    },
+    {
+      fields: ['staff', 'startTime'],
+    },
+    {
+      fields: ['status'],
+    },
+  ],
 
   fields: [
     {
@@ -42,6 +60,61 @@ const Bookings: CollectionConfig = {
         { label: 'No Show', value: 'no-show' },
       ],
       required: true,
+    },
+    {
+      name: 'source',
+      type: 'select',
+      defaultValue: 'customer',
+      options: [
+        { label: 'Customer (Online)', value: 'customer' },
+        { label: 'POS (Staff)', value: 'pos' },
+        { label: 'WebApp (Dashboard)', value: 'webapp' },
+        { label: 'Import', value: 'import' },
+      ],
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'affiliateCode',
+      type: 'text',
+      admin: {
+        position: 'sidebar',
+        description: 'Code of the partner/affiliate who referred this booking',
+      },
+    },
+    {
+      name: 'utm',
+      type: 'group',
+      label: 'Marketing Tracking (UTM)',
+      admin: {
+        position: 'sidebar',
+      },
+      fields: [
+        { name: 'source', type: 'text', label: 'UTM Source' },
+        { name: 'medium', type: 'text', label: 'UTM Medium' },
+        { name: 'campaign', type: 'text', label: 'UTM Campaign' },
+        { name: 'term', type: 'text', label: 'UTM Term' },
+        { name: 'content', type: 'text', label: 'UTM Content' },
+      ],
+    },
+    {
+      name: 'createdBy',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'updatedBy',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      },
     },
     {
       name: 'service',

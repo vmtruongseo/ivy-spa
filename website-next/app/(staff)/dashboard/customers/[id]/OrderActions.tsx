@@ -1,14 +1,6 @@
-"use client";
-
-import { useState } from "react";
-import { 
-  MoreHorizontal, 
-  Eye, 
-  Printer, 
-  RotateCcw,
-  FileText
-} from "lucide-react";
+import React from 'react';
 import { Button } from "@/components/ui/button";
+import { MoreHorizontal, Eye, Printer, RefreshCcw } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,8 +9,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { toast } from "sonner";
-import { useRouter } from "next/navigation";
 
 interface OrderActionsProps {
   orderId: string;
@@ -26,8 +16,6 @@ interface OrderActionsProps {
 }
 
 export function OrderActions({ orderId, status }: OrderActionsProps) {
-  const router = useRouter();
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -36,27 +24,21 @@ export function OrderActions({ orderId, status }: OrderActionsProps) {
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56 bg-white">
+      <DropdownMenuContent align="end">
         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-        <DropdownMenuItem onClick={() => router.push(`/dashboard/orders/${orderId}`)}>
+        <DropdownMenuItem>
           <Eye className="mr-2 h-4 w-4" />
-          View Details
+          View Order
         </DropdownMenuItem>
-        
-        <DropdownMenuItem onClick={() => window.print()}>
+        <DropdownMenuItem>
           <Printer className="mr-2 h-4 w-4" />
           Print Invoice
         </DropdownMenuItem>
-
-        {status === 'completed' && (
-            <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => router.push(`/dashboard/orders/${orderId}/refund`)} className="text-red-600">
-                    <RotateCcw className="mr-2 h-4 w-4" />
-                    Refund Order
-                </DropdownMenuItem>
-            </>
-        )}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>
+          <RefreshCcw className="mr-2 h-4 w-4" />
+          Refund
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

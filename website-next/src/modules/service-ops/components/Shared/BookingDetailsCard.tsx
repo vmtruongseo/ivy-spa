@@ -146,9 +146,10 @@ export default function BookingDetailsCard({
                 <option value="">-- Select Staff --</option>
                 {staffList.map((staff: any) => {
                     const isRecommended = recommendedStaffIds.includes(staff.id);
+                    const displayTitle = staff.title?.vi || staff.title?.en || staff.title || staff.role || 'Staff';
                     return (
                         <option key={staff.id} value={staff.id} className={isRecommended ? 'font-bold text-green-600' : ''}>
-                            {isRecommended ? '✨ ' : ''}{staff.name} ({staff.role})
+                            {isRecommended ? '✨ ' : ''}{staff.name} ({displayTitle})
                         </option>
                     );
                 })}

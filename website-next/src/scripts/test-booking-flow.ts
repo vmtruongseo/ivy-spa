@@ -17,7 +17,7 @@ async function testBookingFlow() {
       throw new Error('No services found. Cannot test booking.')
     }
     const service = services.docs[0]
-    console.log(`✅ Step 1: Found Service "${service.name?.vi || service.id}"`)
+    console.log(`✅ Step 1: Found Service "${(service.name as any)?.vi || service.id}"`)
 
     // 2. Get a Location
     const locations = await payload.find({

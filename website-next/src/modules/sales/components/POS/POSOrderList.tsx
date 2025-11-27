@@ -54,7 +54,7 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
     });
     const [locationFilter, setLocationFilter] = React.useState<string>('all');
 
-    const { data: locationsData } = useSWR<any>('/api/locations', fetcher);
+    const { data: locationsData } = useSWR<any>('/api/locations?limit=100', fetcher);
     const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
 
     const { data: ordersData, error, isLoading, mutate } = useSWR<Order[]>(

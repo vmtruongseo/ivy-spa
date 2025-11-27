@@ -52,12 +52,8 @@ export function LoginForm() {
         const session = await getSession()
         const roles = (session?.user as any)?.roles || []
         
-        if (roles.includes('super-admin') || roles.includes('admin')) {
-          router.push("/admin/dashboard")
-        } else if (roles.includes('branch-manager')) {
-          router.push("/manager/dashboard")
-        } else if (roles.includes('staff')) {
-          router.push("/dashboard")
+        if (roles.includes('super-admin') || roles.includes('admin') || roles.includes('branch-manager') || roles.includes('staff')) {
+          router.push("/webapp/dashboard")
         } else {
           router.push("/account")
         }

@@ -9,6 +9,11 @@ export const Notifications: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'type', 'status', 'sentAt'],
   },
+  indexes: [
+    // {
+    //   fields: ['recipient', 'read', 'sentAt'],
+    // },
+  ],
   hooks: {
     beforeChange: [
       ({ data, operation }) => {

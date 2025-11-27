@@ -12,14 +12,15 @@ export const metadata: Metadata = {
   title: "Invoice Details - IVY Beauty & Spa",
 }
 
-export default async function OrderDetailPage({ params }: { params: { id: string } }) {
+export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = await params;
   const session = await auth()
   if (!session?.user?.id) return null
 
   const payload = await getPayloadClient()
   const order = await payload.findByID({
     collection: 'orders',
-    id: params.id,
+    id: resolvedParams.id,
     depth: 2,
   })
 

@@ -1,0 +1,49 @@
+@media print {
+  /* Hide non-printable elements */
+  header, 
+  nav, 
+  aside, 
+  .sidebar, 
+  .toolbar, 
+  .no-print,
+  button,
+  a[href^="?view="] {
+    display: none !important;
+  }
+
+  /* Reset layout for print */
+  body, main, .layout-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  /* Ensure cards break properly */
+  .print\:break-inside-avoid {
+    break-inside: avoid;
+  }
+
+  .print\:page-break-after-always {
+    page-break-after: always;
+  }
+
+  /* Typography adjustments */
+  body {
+    font-size: 12pt;
+    color: black;
+  }
+
+  /* Table adjustments */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  
+  th, td {
+    border: 1px solid #ddd !important;
+    padding: 8px !important;
+  }
+}

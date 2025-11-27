@@ -11,6 +11,7 @@ import { useLanguage } from '@/components/features/language/LanguageContext';
 import { cn } from '@/lib/utils';
 import { getProductImage, DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface ProductCardProps {
   product: Product;
@@ -61,6 +62,8 @@ export function ProductCard({ product }: ProductCardProps) {
           fallbackSrc={DEFAULT_IMAGES.product}
           alt={product.name[language]}
           fill
+          quality={90}
+          sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
           className="object-cover transition-transform duration-700 group-hover:scale-110"
         />
         
@@ -136,6 +139,25 @@ export function ProductCard({ product }: ProductCardProps) {
           >
             {language === 'vi' ? 'Thêm vào giỏ' : 'Add to Cart'}
           </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ProductCardSkeleton() {
+  return (
+    <div className="bg-white rounded-sm border border-gray-100 h-full flex flex-col">
+      <div className="relative aspect-square w-full">
+        <Skeleton className="h-full w-full" />
+      </div>
+      <div className="p-4 flex flex-col flex-grow">
+        <Skeleton className="h-3 w-1/3 mb-2" />
+        <Skeleton className="h-6 w-full mb-2" />
+        <Skeleton className="h-6 w-2/3 mb-4" />
+        <div className="mt-auto flex items-center justify-between">
+          <Skeleton className="h-6 w-20" />
+          <Skeleton className="h-3 w-16" />
         </div>
       </div>
     </div>

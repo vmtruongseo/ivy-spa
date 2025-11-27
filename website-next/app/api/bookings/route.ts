@@ -1,10 +1,11 @@
 import { getPayloadClient } from '@/lib/payload';
 import { NextRequest, NextResponse } from 'next/server';
+import { auth } from '@/auth';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { service, startTime, customer, location, notes } = body;
+    const { service, startTime, customer, location, notes, source, affiliateCode, utm } = body;
 
     if (!service || !startTime || !customer || !location) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -46,6 +47,9 @@ export async function POST(req: NextRequest) {
         endTime: end.toISOString(),
         customer,
         notes,
+        source: source || 'customer',
+        affiliateCode,
+        utm,
         status: 'pending',
       },
     });
@@ -59,6 +63,10 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
+    const session = await auth();
+    const userRoles = session?.user?.roles || [];
+    const userEmail = session?.user?.email;
+
     const { searchParams } = new URL(req.url);
     const start = searchParams.get('start');
     const end = searchParams.get('end');
@@ -69,6 +77,28 @@ export async function GET(req: NextRequest) {
     const payload = await getPayloadClient();
 
     const query: any = {};
+
+    // RBAC: Enforce Location Restriction
+    // If user is not admin/super-admin, restrict to their assigned location
+    const canViewAllLocations = userRoles.some((r: string) => ['admin', 'super-admin', 'super-manager'].includes(r));
+    if (!canViewAllLocations && session?.user?.location) {
+        const userLocationId = typeof session.user.location === 'string' ? session.user.location : session.user.location?.id;
+        if (userLocationId) {
+            // If client requests a different location, return empty or error?
+            // Better to force the query to the user's location
+            query.location = { equals: userLocationId };
+        }
+    } else if (location && location !== 'all') {
+      query.location = { equals: location };
+    }
+
+    // RBAC: Enforce Staff Restriction (Optional - depending on business rule)
+    // If a staff member should only see their own bookings?
+    // Usually staff can see the whole calendar for their branch, but let's add logic just in case
+    // const canViewAllStaff = userRoles.some((r: string) => ['admin', 'super-admin', 'branch-manager', 'receptionist'].includes(r));
+    // if (!canViewAllStaff && userEmail) {
+    //    query['staff.email'] = { equals: userEmail };
+    // }
 
     if (search) {
       query.or = [
@@ -91,10 +121,6 @@ export async function GET(req: NextRequest) {
                 less_than_equal: end,
             };
         }
-    }
-
-    if (location && location !== 'all') {
-      query.location = { equals: location };
     }
 
     if (status) {

@@ -3,12 +3,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Filter, X } from 'lucide-react';
 import { Product, ProductCategory } from '@/types/product';
-import { ProductCard } from './ProductCard';
+import { ProductCard, ProductCardSkeleton } from './ProductCard';
 import { useLanguage } from '@/components/features/language/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface ProductsListProps {
   products: Product[];
@@ -172,6 +173,38 @@ export function ProductsList({ products, categories, activeCategory }: ProductsL
                 </Button>
               </div>
             )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ProductsListSkeleton() {
+  return (
+    <section className="py-16 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col lg:flex-row gap-10">
+          {/* Sidebar Skeleton */}
+          <div className="w-full lg:w-64 flex-shrink-0 space-y-8">
+            <Skeleton className="h-10 w-full" />
+            <div className="space-y-4">
+              <Skeleton className="h-6 w-32" />
+              <div className="space-y-2">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Skeleton key={i} className="h-8 w-full" />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Grid Skeleton */}
+          <div className="flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <ProductCardSkeleton key={i} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

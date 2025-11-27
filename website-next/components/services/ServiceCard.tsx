@@ -9,6 +9,8 @@ import { getServiceImage, DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
 import { useBooking } from '@/components/features/booking/BookingContext';
 
+import { Skeleton } from '@/components/ui/skeleton';
+
 interface ServiceCardProps {
   service: Service;
   lang?: 'vi' | 'en';
@@ -28,6 +30,8 @@ export function ServiceCard({ service, lang = 'vi' }: ServiceCardProps) {
           fallbackSrc={DEFAULT_IMAGES.service}
           alt={service.name[lang]}
           fill
+          quality={90}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
         {service.duration && (
@@ -71,6 +75,28 @@ export function ServiceCard({ service, lang = 'vi' }: ServiceCardProps) {
               {lang === 'vi' ? 'Chi tiết' : 'Details'}
               <ArrowRight className="w-3 h-3" />
             </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ServiceCardSkeleton() {
+  return (
+    <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm h-full flex flex-col">
+      <div className="relative h-48 w-full">
+        <Skeleton className="h-full w-full" />
+      </div>
+      <div className="p-5 flex flex-col flex-grow">
+        <Skeleton className="h-6 w-3/4 mb-2" />
+        <Skeleton className="h-4 w-full mb-2" />
+        <Skeleton className="h-4 w-2/3 mb-4" />
+        <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+          <Skeleton className="h-6 w-24" />
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-8 w-8 rounded-full" />
+            <Skeleton className="h-4 w-16" />
           </div>
         </div>
       </div>

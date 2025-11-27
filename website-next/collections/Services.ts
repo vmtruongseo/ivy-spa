@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { isAdmin } from '@/lib/access';
+import { auditLogAfterChange, auditLogAfterDelete } from '@/src/modules/core/hooks/auditLog';
 
 const Services: CollectionConfig = {
   slug: 'services',
@@ -21,12 +22,39 @@ const Services: CollectionConfig = {
     update: isAdmin,
     delete: isAdmin,
   },
+  hooks: {
+    afterChange: [auditLogAfterChange],
+    afterDelete: [auditLogAfterDelete],
+  },
+  indexes: [
+    {
+      fields: ['category', 'name'],
+    },
+  ],
   fields: [
     {
       name: 'name',
       type: 'text',
       required: true,
       localized: true, // Enable i18n
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      unique: true,
+      admin: {
+        position: 'sidebar',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value, data }) => {
+            if (!value && data?.name) {
+              return data.name.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+            }
+            return value;
+          },
+        ],
+      },
     },
     {
       name: 'price',
@@ -135,27 +163,6 @@ const Services: CollectionConfig = {
           },
         },
       ],
-    },
-    {
-      name: 'slug',
-      type: 'text',
-      admin: {
-        position: 'sidebar',
-      },
-      hooks: {
-        beforeValidate: [
-          ({ value, data }) => {
-            if (!value && data?.name) {
-              // Simple slug generation fallback
-              return (data.name as string)
-                .toLowerCase()
-                .replace(/ /g, '-')
-                .replace(/[^\w-]+/g, '');
-            }
-            return value;
-          },
-        ],
-      },
     },
     {
       name: 'isPopular',

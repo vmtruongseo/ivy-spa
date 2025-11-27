@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Super Manager",
+    "slug": "super-manager",
+    "isSystem": true,
+    "permissions": [
+      "sales:orders:read", "sales:orders:create", "sales:orders:delete", "sales:pos:access", "sales:discount:custom", "sales:refund:approve",
+      "emr:records:read", "emr:records:write", "emr:sensitive:view", "emr:diagnosis:write", "emr:prescription:write",
+      "service:bookings:read", "service:bookings:create", "service:bookings:update", "service:bookings:delete", "service:schedule:view_all", "service:schedule:view_own",
+      "crm:customers:read", "crm:customers:create", "crm:customers:update", "crm:customers:delete", "crm:customers:view_sensitive"
+    ]
+  },
+  {
+    "name": "Branch Manager",
+    "slug": "branch-manager",
+    "isSystem": true,
+    "permissions": [
+      "sales:orders:read", "sales:orders:create", "sales:pos:access", "sales:discount:custom",
+      "emr:records:read", "emr:sensitive:view",
+      "service:bookings:read", "service:bookings:create", "service:bookings:update", "service:schedule:view_all",
+      "crm:customers:read", "crm:customers:create", "crm:customers:update", "crm:customers:view_sensitive"
+    ]
+  },
+  {
+    "name": "Receptionist",
+    "slug": "receptionist",
+    "isSystem": true,
+    "permissions": [
+      "sales:orders:read", "sales:orders:create", "sales:pos:access",
+      "service:bookings:read", "service:bookings:create", "service:bookings:update", "service:schedule:view_all",
+      "crm:customers:read", "crm:customers:create", "crm:customers:update"
+    ]
+  },
+  {
+    "name": "Doctor",
+    "slug": "doctor",
+    "isSystem": true,
+    "permissions": [
+      "emr:records:read", "emr:records:write", "emr:sensitive:view", "emr:diagnosis:write", "emr:prescription:write",
+      "service:schedule:view_own",
+      "crm:customers:read", "crm:customers:view_sensitive"
+    ]
+  },
+  {
+    "name": "Nurse",
+    "slug": "nurse",
+    "isSystem": true,
+    "permissions": [
+      "emr:records:read", "emr:records:write", "emr:sensitive:view",
+      "service:schedule:view_own",
+      "crm:customers:read"
+    ]
+  },
+  {
+    "name": "Therapist",
+    "slug": "therapist",
+    "isSystem": true,
+    "permissions": [
+      "service:schedule:view_own",
+      "crm:customers:read"
+    ]
+  }
+]

@@ -36,6 +36,12 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
   const [customerId, setCustomerId] = useState<string | null>(null);
 
   useEffect(() => {
+    if (customer && customer.id) {
+        setCustomerId(customer.id);
+    }
+  }, [customer]);
+
+  useEffect(() => {
     fetchConsents();
   }, [bookingId]);
 

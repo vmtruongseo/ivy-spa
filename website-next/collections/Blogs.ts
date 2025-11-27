@@ -17,6 +17,11 @@ const Blogs: CollectionConfig = {
   access: {
     read: () => true,
   },
+  indexes: [
+    {
+      fields: ['category', 'publishedDate'],
+    },
+  ],
   fields: [
     {
       name: 'title',

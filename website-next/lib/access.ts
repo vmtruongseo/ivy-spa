@@ -1,15 +1,23 @@
 import { Access, FieldAccess } from 'payload';
 import { User } from '@/payload-types';
 
+const getRoleSlugs = (user: User): string[] => {
+  if (!user || !user.roles) return [];
+  return (user.roles as any[]).map((role: any) => {
+    if (typeof role === 'string') return role;
+    return role.slug;
+  }).filter(Boolean);
+};
+
 export const isAdmin: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
-  return roles.includes('super-admin') || roles.includes('admin');
+  const roles = getRoleSlugs(user);
+  return roles.includes('super-admin') || roles.includes('admin') || roles.includes('super-manager');
 };
 
 export const isBranchManager: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
   return roles.includes('branch-manager');
 };
 
@@ -19,10 +27,10 @@ export const isAuthenticated: Access = ({ req: { user } }) => {
 
 export const hasLocationAccess: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
   
   // Super Admins can access everything
-  if (roles.includes('super-admin') || roles.includes('admin')) return true;
+  if (roles.includes('super-admin') || roles.includes('admin') || roles.includes('super-manager')) return true;
 
   // Branch Managers and Staff are scoped to their location
   if (user.location) {
@@ -39,7 +47,7 @@ export const hasLocationAccess: Access = ({ req: { user } }) => {
 
 export const isSelfOrAdmin: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
   
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
 
@@ -52,7 +60,7 @@ export const isSelfOrAdmin: Access = ({ req: { user } }) => {
 
 export const isSelfOrHasLocationAccess: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
 
   // Super Admins
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
@@ -76,7 +84,7 @@ export const isSelfOrHasLocationAccess: Access = ({ req: { user } }) => {
 
 export const isSelfCustomer: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
   
   // Staff/Admin can read all (or we could scope to location, but Customers are global usually)
   if (roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r))) return true;
@@ -91,7 +99,7 @@ export const isSelfCustomer: Access = ({ req: { user } }) => {
 
 export const canReadOrders: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
 
   // Super Admin / Admin
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
@@ -133,7 +141,7 @@ export const canReadBeautyJourneys: Access = ({ req: { user } }) => {
 
   if (!user) return publicAccess;
 
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
 
   // Staff/Admin can read all
   if (roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r))) return true;
@@ -153,7 +161,7 @@ export const canReadBeautyJourneys: Access = ({ req: { user } }) => {
 
 export const canReadNotifications: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
 
   // Admin can read all
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
@@ -183,7 +191,7 @@ export const canReadNotifications: Access = ({ req: { user } }) => {
 
 export const canManageOwnSubscriptions: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
 
   return {
@@ -195,7 +203,7 @@ export const canManageOwnSubscriptions: Access = ({ req: { user } }) => {
 
 export const canReadMedicalRecords: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
 
   // Staff/Admin can read all
   if (roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r))) return true;
@@ -210,7 +218,7 @@ export const canReadMedicalRecords: Access = ({ req: { user } }) => {
 
 export const canReadUsers: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
 
   // Super Admin / Admin
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
@@ -249,7 +257,7 @@ export const canReadUsers: Access = ({ req: { user } }) => {
 
 export const canReadRosters: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
 
   if (roles.includes('branch-manager')) {
@@ -270,7 +278,7 @@ export const canReadRosters: Access = ({ req: { user } }) => {
 
 export const canReadStockMovements: Access = ({ req: { user } }) => {
   if (!user) return false;
-  const roles = (user.roles as string[]) || [];
+  const roles = getRoleSlugs(user);
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
 
   if (roles.includes('branch-manager') && user.location) {
@@ -296,4 +304,11 @@ export const canReadStockMovements: Access = ({ req: { user } }) => {
   }
 
   return false;
+};
+
+export const isStaff: Access = ({ req: { user } }) => {
+  if (!user) return false;
+  const roles = getRoleSlugs(user);
+  const staffRoles = ['super-admin', 'admin', 'branch-manager', 'receptionist', 'doctor', 'nurse', 'therapist', 'staff'];
+  return roles.some(role => staffRoles.includes(role));
 };

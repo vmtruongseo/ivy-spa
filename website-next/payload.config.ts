@@ -12,9 +12,9 @@ import Media from './collections/Media'
 import Services from './collections/Services'
 import Categories from './collections/Categories'
 import Products from './src/modules/sales/collections/Products'
-import Reviews from './collections/Reviews'
+import Reviews from './src/modules/content/collections/Reviews'
 import Staff from './collections/Staff'
-import Locations from './collections/Locations'
+import Locations from './src/modules/core/collections/Locations'
 import Blogs from './collections/Blogs'
 import BlogCategories from './collections/BlogCategories'
 import Videos from './collections/Videos'
@@ -23,38 +23,56 @@ import Promotions from './collections/Promotions'
 // import BeautyJourneys from './collections/BeautyJourneys' // Replaced by Modular BeautyJourneys
 import BeautyJourneys from './src/modules/crm/collections/BeautyJourneys'
 import Customers from './src/modules/crm/collections/Customers'
+import Surveys from './src/modules/crm/collections/Surveys'
 // import Aftercare from './collections/Aftercare' // Replaced by TreatmentInstructions
 import TreatmentInstructions from './collections/TreatmentInstructions'
 import ConsentForms from './collections/ConsentForms'
 import FAQs from './collections/FAQs'
 // import Orders from './collections/Orders' // Replaced by Modular Orders
 import Orders from './src/modules/sales/collections/Orders'
+import PurchaseOrders from './src/modules/sales/collections/PurchaseOrders'
 import Coupons from './src/modules/marketing/collections/Coupons'
+import Vouchers from './src/modules/marketing/collections/Vouchers'
+import Campaigns from './src/modules/marketing/collections/Campaigns'
+import Popups from './src/modules/marketing/collections/Popups'
 import Bookings from './src/modules/service-ops/collections/Bookings'
-import TreatmentRecords from './src/modules/service-ops/collections/TreatmentRecords'
-import TreatmentCourses from './src/modules/service-ops/collections/TreatmentCourses'
+import Attendance from './src/modules/service-ops/collections/Attendance'
+import Payrolls from './src/modules/service-ops/collections/Payrolls'
+import KnowledgeBase from './src/modules/ai/collections/KnowledgeBase'
+import TreatmentRecords from './src/modules/emr/collections/TreatmentRecords'
+import TreatmentCourses from './src/modules/emr/collections/TreatmentCourses'
 import SignedConsents from './src/modules/service-ops/collections/SignedConsents'
 import { PushSubscriptions } from './src/modules/core/collections/PushSubscriptions'
 import { Notifications } from './src/modules/core/collections/Notifications'
 import { Navigation } from './src/modules/core/collections/Navigation'
+import AuditLogs from './src/modules/core/collections/AuditLogs'
+import { Roles } from './src/modules/core/collections/Roles'
 import NotificationSettings from './collections/NotificationSettings'
+import GeneralSettings from './collections/GeneralSettings'
 import Suppliers from './collections/Suppliers'
 import InventoryItems from './collections/InventoryItems'
 import StockLevels from './collections/StockLevels'
 import StockMovements from './collections/StockMovements'
-import Expenses from './collections/Expenses'
+import Expenses from './src/modules/analytics/collections/Expenses'
 import CashDrawers from './collections/CashDrawers'
-import Rosters from './collections/Rosters'
+import Rosters from './src/modules/service-ops/collections/Rosters'
+import PerformanceReviews from './collections/PerformanceReviews'
 import { sendBookingEmailTask } from './src/modules/service-ops/tasks/sendBookingEmailTask'
+import { archiveNotificationsTask } from './src/modules/core/tasks/archiveNotificationsTask'
+import { cleanupOrphanedMediaTask } from './src/modules/core/tasks/cleanupOrphanedMediaTask'
 import { sendOrderConfirmationTask } from './src/modules/sales/tasks/sendOrderConfirmationTask'
 import { sendLowStockEmailTask } from './src/modules/sales/tasks/sendLowStockEmailTask'
+import { backupDatabaseTask } from './src/modules/core/tasks/backupDatabaseTask'
 // import { Icon } from './components/payload/Icon'
 // import { Logo } from './components/payload/Logo'
 // import BeforeDashboard from './components/payload/BeforeDashboard'
 // import Login from './components/payload/Login'
 
 import sharp from 'sharp'
-import ClinicalSettings from './src/modules/service-ops/globals/ClinicalSettings'
+import ClinicalSettings from './src/modules/emr/globals/ClinicalSettings'
+import FinanceSettings from './src/modules/core/globals/FinanceSettings'
+import IntegrationSettings from './src/modules/integrations/globals/IntegrationSettings'
+import ModuleConfig from './src/modules/core/globals/ModuleConfig'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -62,8 +80,8 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     user: Users.slug,
-    meta: {
-      titleSuffix: '- IVY Beauty & Spa',
+    importMap: {
+      baseDir: path.resolve(dirname),
     },
     components: {
       // graphics: {
@@ -80,6 +98,7 @@ export default buildConfig({
   },
   collections: [
     Users,
+    Roles,
     Media,
     Services,
     Categories,
@@ -94,19 +113,28 @@ export default buildConfig({
     Promotions,
     BeautyJourneys,
     Customers,
+    Surveys,
     // Aftercare,
     TreatmentInstructions, // Updated 2025-11-24
     ConsentForms,
     FAQs,
     Navigation,
     Orders,
+    PurchaseOrders,
     Coupons,
+    Vouchers,
+    Campaigns,
+    Popups,
     Bookings,
+    Attendance,
+    Payrolls,
+    KnowledgeBase,
     TreatmentRecords,
     TreatmentCourses,
     SignedConsents,
     PushSubscriptions,
     Notifications,
+    AuditLogs,
     Suppliers,
     InventoryItems,
     StockLevels,
@@ -114,10 +142,15 @@ export default buildConfig({
     Expenses,
     CashDrawers,
     Rosters,
+    PerformanceReviews,
   ],
   globals: [
+    GeneralSettings,
     NotificationSettings,
     ClinicalSettings,
+    FinanceSettings,
+    IntegrationSettings,
+    ModuleConfig,
   ],
   jobs: {
     access: {
@@ -131,6 +164,9 @@ export default buildConfig({
       sendBookingEmailTask,
       sendOrderConfirmationTask,
       sendLowStockEmailTask,
+      archiveNotificationsTask,
+      cleanupOrphanedMediaTask,
+      backupDatabaseTask,
     ],
     deleteJobOnComplete: false, // Keep jobs history for debugging
     jobsCollectionOverrides: ({ defaultJobsCollection }) => {
@@ -143,6 +179,9 @@ export default buildConfig({
         },
       }
     },
+  },
+  graphQL: {
+    disable: true,
   },
   plugins: [
     seoPlugin({

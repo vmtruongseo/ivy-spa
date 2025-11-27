@@ -14,6 +14,17 @@ const StockMovements: CollectionConfig = {
     update: (args) => isAdmin(args) || isBranchManager(args),
     delete: isAdmin,
   },
+  indexes: [
+    {
+      fields: ['fromLocation', 'date'],
+    },
+    {
+      fields: ['toLocation', 'date'],
+    },
+    {
+      fields: ['items.item', 'date'],
+    },
+  ],
   fields: [
     {
       name: 'type',

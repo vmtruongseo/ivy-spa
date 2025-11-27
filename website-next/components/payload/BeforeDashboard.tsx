@@ -50,7 +50,7 @@ const BeforeDashboard = (props: any) => {
 
         <div className="before-dashboard__logo" style={{ marginBottom: '1rem' }}>
           <Image 
-            src="/assets/images/logo-ivy-beauty-spa-2025.svg" 
+            src="/assets/images/logo.svg" 
             alt="IVY Beauty & Spa" 
             width={120} 
             height={120}

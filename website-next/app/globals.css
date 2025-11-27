@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* --- IVY SPA GLOBAL STYLES --- */
+@import "./styles/ivy-theme-variables.css";
+@import "./styles/ivy-components.css";
+@import "./styles/ivy-utilities.css";
+
 @variant dark (&:where(.dark, .dark *));
 
 @theme {

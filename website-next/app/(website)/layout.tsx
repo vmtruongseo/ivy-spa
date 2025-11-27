@@ -14,6 +14,7 @@ import { ClientOverlays } from '@/components/layout/ClientOverlays';
 import { Providers } from "@/components/providers";
 import { InstallPrompt } from '@/components/pwa/InstallPrompt';
 import { getNavigation } from '@/src/modules/core/api/getNavigation';
+import { getLocations } from '@/src/modules/core/api/getLocations';
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -89,11 +90,12 @@ export default async function WebsiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [headerNav, footer1, footer2, footer3] = await Promise.all([
+  const [headerNav, footer1, footer2, footer3, locations] = await Promise.all([
     getNavigation('header'),
     getNavigation('footer-1'),
     getNavigation('footer-2'),
     getNavigation('footer-3'),
+    getLocations(),
   ]);
 
   return (
@@ -118,7 +120,7 @@ export default async function WebsiteLayout({
               col3: footer3
             }} 
           />
-          <ClientOverlays />
+          <ClientOverlays locations={locations} />
           <QuickContactDock />
           <MobileBottomNav />
           <InstallPrompt />

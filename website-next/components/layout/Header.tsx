@@ -153,7 +153,7 @@ export function Header({ menuData }: HeaderProps) {
             >
               <Link href="/" className="block h-full relative w-[100px] md:w-[200px]">
                 <Image 
-                  src="/assets/images/logo-ivy-beauty-spa-2025.svg" 
+                  src="/assets/images/logo.svg" 
                   alt="IVY Beauty & Spa" 
                   fill
                   className={cn(

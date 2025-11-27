@@ -42,8 +42,8 @@ export default async function AboutPage() {
       staff = docs.map((doc: any) => ({
         id: doc.id,
         name: doc.name?.vi || doc.name?.en || doc.name || '',
-        title: doc.role?.vi || doc.role?.en || doc.role || '',
-        role: doc.role?.vi || doc.role?.en || doc.role || '',
+        title: doc.title?.vi || doc.title?.en || doc.title || doc.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ') || 'Staff',
+        role: doc.title?.vi || doc.title?.en || doc.title || doc.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ') || 'Staff',
         avatar: doc.imageUrl || (doc.image?.url ? doc.image.url : '/images/staff/placeholder.jpg'),
         bio: extractTextFromLexical(doc.bio?.vi) || extractTextFromLexical(doc.bio) || '',
         specialties: doc.specialties?.map((s: any) => s.specialty?.vi || s.specialty?.en || s.specialty || '') || [],

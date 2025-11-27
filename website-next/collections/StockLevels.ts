@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
+import { syncProductStock } from '@/modules/sales/hooks/syncProductStock';
 
 const StockLevels: CollectionConfig = {
   slug: 'stock-levels',
@@ -14,6 +15,15 @@ const StockLevels: CollectionConfig = {
     update: isSelfOrHasLocationAccess, // Managers update counts
     delete: isAdmin,
   },
+  indexes: [
+    {
+      fields: ['location', 'item'],
+      unique: true,
+    },
+    {
+      fields: ['quantity'],
+    },
+  ],
   fields: [
     {
       name: 'item',
@@ -73,7 +83,10 @@ const StockLevels: CollectionConfig = {
         data.lastUpdated = new Date().toISOString();
         return data;
       }
-    ]
+    ],
+    afterChange: [
+      syncProductStock,
+    ],
   }
 };
 

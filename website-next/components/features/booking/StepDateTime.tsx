@@ -231,7 +231,7 @@ export function StepDateTime({
                       </div>
                     </div>
                     <div className="text-xs text-ivy-primary font-medium mb-1">
-                      {typeof s.role === 'string' ? s.role : s.role?.vi || 'Specialist'}
+                      {s.title?.vi || s.title?.en || s.title || (typeof s.role === 'string' ? s.role : s.role?.vi || 'Specialist')}
                     </div>
                     {s.specialties && s.specialties.length > 0 && (
                       <div className="flex flex-wrap gap-1">

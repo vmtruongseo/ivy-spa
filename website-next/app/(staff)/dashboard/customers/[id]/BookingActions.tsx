@@ -1,17 +1,6 @@
-"use client";
-
-import { useState } from "react";
-import { 
-  MoreHorizontal, 
-  Eye, 
-  Edit, 
-  XCircle, 
-  CheckCircle, 
-  PlayCircle, 
-  MessageSquare,
-  Receipt
-} from "lucide-react";
+import React from 'react';
 import { Button } from "@/components/ui/button";
+import { MoreHorizontal, Eye, CalendarX, CheckCircle } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,8 +9,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { toast } from "sonner";
-import { useRouter } from "next/navigation";
 
 interface BookingActionsProps {
   bookingId: string;
@@ -30,32 +17,6 @@ interface BookingActionsProps {
 }
 
 export function BookingActions({ bookingId, status, customerName }: BookingActionsProps) {
-  const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleStatusUpdate = async (newStatus: string) => {
-    setIsLoading(true);
-    try {
-      const response = await fetch(`/api/bookings/${bookingId}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ status: newStatus }),
-      });
-
-      if (!response.ok) throw new Error("Failed to update booking status");
-
-      toast.success(`Booking status updated to ${newStatus}`);
-      router.refresh();
-    } catch (error) {
-      toast.error("Error updating booking status");
-      console.error(error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -64,48 +25,24 @@ export function BookingActions({ bookingId, status, customerName }: BookingActio
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56 bg-white">
+      <DropdownMenuContent align="end">
         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-        <DropdownMenuItem onClick={() => router.push(`/dashboard/bookings/${bookingId}`)}>
+        <DropdownMenuItem>
           <Eye className="mr-2 h-4 w-4" />
           View Details
         </DropdownMenuItem>
-        
-        {(status === 'pending' || status === 'confirmed') && (
-          <DropdownMenuItem onClick={() => router.push(`/dashboard/bookings/${bookingId}/edit`)}>
-            <Edit className="mr-2 h-4 w-4" />
-            Edit Booking
-          </DropdownMenuItem>
-        )}
-
         <DropdownMenuSeparator />
-
-        {status === 'pending' && (
-          <DropdownMenuItem onClick={() => handleStatusUpdate('confirmed')}>
-            <CheckCircle className="mr-2 h-4 w-4 text-green-600" />
-            Confirm Booking
-          </DropdownMenuItem>
-        )}
-
-        {status === 'confirmed' && (
-          <DropdownMenuItem onClick={() => handleStatusUpdate('checked-in')}>
-            <PlayCircle className="mr-2 h-4 w-4 text-blue-600" />
-            Check In
-          </DropdownMenuItem>
-        )}
-
-        {(status === 'pending' || status === 'confirmed') && (
-          <DropdownMenuItem onClick={() => handleStatusUpdate('cancelled')} className="text-red-600">
-            <XCircle className="mr-2 h-4 w-4" />
+        {status !== 'cancelled' && (
+            <DropdownMenuItem className="text-red-600">
+            <CalendarX className="mr-2 h-4 w-4" />
             Cancel Booking
-          </DropdownMenuItem>
+            </DropdownMenuItem>
         )}
-        
-        {status === 'completed' && (
-             <DropdownMenuItem onClick={() => router.push(`/dashboard/pos?bookingId=${bookingId}`)}>
-                <Receipt className="mr-2 h-4 w-4" />
-                Create Invoice
-             </DropdownMenuItem>
+        {status === 'pending' && (
+            <DropdownMenuItem className="text-green-600">
+            <CheckCircle className="mr-2 h-4 w-4" />
+            Confirm Booking
+            </DropdownMenuItem>
         )}
       </DropdownMenuContent>
     </DropdownMenu>

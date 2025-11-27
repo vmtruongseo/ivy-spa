@@ -20,27 +20,27 @@ export async function GET() {
           location: 'header',
           items: [
             {
-              label: { vi: 'Dịch Vụ', en: 'Services' },
+              label: { vi: 'Dịch Vụ', en: 'Services' } as any,
               type: 'link',
               url: '/services',
             },
             {
-              label: { vi: 'Sản Phẩm', en: 'Products' },
+              label: { vi: 'Sản Phẩm', en: 'Products' } as any,
               type: 'link',
               url: '/products',
             },
             {
-              label: { vi: 'Về Chúng Tôi', en: 'About Us' },
+              label: { vi: 'Về Chúng Tôi', en: 'About Us' } as any,
               type: 'link',
               url: '/about',
             },
             {
-              label: { vi: 'Bài Viết', en: 'Blog' },
+              label: { vi: 'Bài Viết', en: 'Blog' } as any,
               type: 'link',
               url: '/blog',
             },
             {
-              label: { vi: 'Liên Hệ', en: 'Contact' },
+              label: { vi: 'Liên Hệ', en: 'Contact' } as any,
               type: 'link',
               url: '/contact',
             },
@@ -64,22 +64,22 @@ export async function GET() {
           location: 'footer-1',
           items: [
             {
-              label: { vi: 'Câu chuyện thương hiệu', en: 'Brand Story' },
+              label: { vi: 'Câu chuyện thương hiệu', en: 'Brand Story' } as any,
               type: 'link',
               url: '/about',
             },
             {
-              label: { vi: 'Đội ngũ chuyên gia', en: 'Our Team' },
+              label: { vi: 'Đội ngũ chuyên gia', en: 'Our Team' } as any,
               type: 'link',
               url: '/team',
             },
             {
-              label: { vi: 'Tuyển dụng', en: 'Careers' },
+              label: { vi: 'Tuyển dụng', en: 'Careers' } as any,
               type: 'link',
               url: '/careers',
             },
             {
-              label: { vi: 'Liên hệ', en: 'Contact' },
+              label: { vi: 'Liên hệ', en: 'Contact' } as any,
               type: 'link',
               url: '/contact',
             },
@@ -103,22 +103,22 @@ export async function GET() {
           location: 'footer-2',
           items: [
             {
-              label: { vi: 'Chăm sóc da mặt', en: 'Facial Care' },
+              label: { vi: 'Chăm sóc da mặt', en: 'Facial Care' } as any,
               type: 'link',
               url: '/services/category/facial',
             },
             {
-              label: { vi: 'Điều trị công nghệ cao', en: 'High-Tech Treatment' },
+              label: { vi: 'Điều trị công nghệ cao', en: 'High-Tech Treatment' } as any,
               type: 'link',
               url: '/services/category/high-tech',
             },
             {
-              label: { vi: 'Thư giãn & Spa', en: 'Relax & Spa' },
+              label: { vi: 'Thư giãn & Spa', en: 'Relax & Spa' } as any,
               type: 'link',
               url: '/services/category/spa',
             },
             {
-              label: { vi: 'Phun xăm thẩm mỹ', en: 'Cosmetic Tattooing' },
+              label: { vi: 'Phun xăm thẩm mỹ', en: 'Cosmetic Tattooing' } as any,
               type: 'link',
               url: '/services/category/tattoo',
             },
@@ -142,22 +142,22 @@ export async function GET() {
           location: 'footer-3',
           items: [
             {
-              label: { vi: 'Chính sách bảo mật', en: 'Privacy Policy' },
+              label: { vi: 'Chính sách bảo mật', en: 'Privacy Policy' } as any,
               type: 'link',
               url: '/legal/privacy-policy',
             },
             {
-              label: { vi: 'Điều khoản sử dụng', en: 'Terms of Service' },
+              label: { vi: 'Điều khoản sử dụng', en: 'Terms of Service' } as any,
               type: 'link',
               url: '/legal/terms-of-service',
             },
             {
-              label: { vi: 'Hướng dẫn đặt lịch', en: 'Booking Guide' },
+              label: { vi: 'Hướng dẫn đặt lịch', en: 'Booking Guide' } as any,
               type: 'link',
               url: '/booking-guide',
             },
             {
-              label: { vi: 'Câu hỏi thường gặp', en: 'FAQs' },
+              label: { vi: 'Câu hỏi thường gặp', en: 'FAQs' } as any,
               type: 'link',
               url: '/faq',
             },
@@ -170,6 +170,6 @@ export async function GET() {
     return NextResponse.json({ success: true, message: 'Navigation seeded successfully' })
   } catch (error) {
     console.error('Error seeding navigation:', error)
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 })
+    return NextResponse.json({ success: false, error: (error as any).message }, { status: 500 })
   }
 }

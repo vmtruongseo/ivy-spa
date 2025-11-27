@@ -130,7 +130,7 @@ export default function CheckInModal({ isOpen, onClose, bookingId, onCheckIn }: 
                                     <SelectContent>
                                         {staffList.map((staff) => (
                                             <SelectItem key={staff.id} value={staff.id}>
-                                                {staff.name} ({staff.role})
+                                                {staff.name} ({staff.title?.vi || staff.title?.en || staff.title || staff.role || 'Staff'})
                                             </SelectItem>
                                         ))}
                                     </SelectContent>

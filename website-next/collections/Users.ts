@@ -18,6 +18,11 @@ const Users: CollectionConfig = {
     update: isSelfOrAdmin, // Only update self or admin can update anyone. (Refine later for Managers)
     delete: isAdmin,
   },
+  indexes: [
+    {
+      fields: ['roles'],
+    },
+  ],
   fields: [
     {
       name: 'name',
@@ -37,45 +42,36 @@ const Users: CollectionConfig = {
     },
     {
       name: 'roles',
-      type: 'select',
+      type: 'relationship',
+      relationTo: 'roles',
       hasMany: true,
-      defaultValue: ['customer'],
-      options: [
+      required: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'preferences',
+      type: 'group',
+      label: 'User Preferences',
+      fields: [
         {
-          label: 'Super Admin',
-          value: 'super-admin',
+          name: 'dateFormat',
+          type: 'select',
+          options: [
+            { label: 'Normal (YYYY-MM-DD)', value: 'normal' },
+            { label: 'Human Friendly (e.g. 5 mins ago)', value: 'human' },
+          ],
+          defaultValue: 'human',
         },
         {
-          label: 'Branch Manager',
-          value: 'branch-manager',
-        },
-        {
-          label: 'Admin',
-          value: 'admin',
-        },
-        {
-          label: 'Manager', // Deprecated, keep for backward compatibility
-          value: 'manager',
-        },
-        {
-          label: 'Receptionist',
-          value: 'receptionist',
-        },
-        {
-          label: 'Doctor',
-          value: 'doctor',
-        },
-        {
-          label: 'Nurse',
-          value: 'nurse',
-        },
-        {
-          label: 'Therapist (Staff)',
-          value: 'staff',
-        },
-        {
-          label: 'Customer',
-          value: 'customer',
+          name: 'language',
+          type: 'select',
+          options: [
+            { label: 'English', value: 'en' },
+            { label: 'Vietnamese', value: 'vi' },
+          ],
+          defaultValue: 'en',
         },
       ],
     },
@@ -115,6 +111,57 @@ const Users: CollectionConfig = {
       },
     },
     {
+      name: 'staffGrade',
+      type: 'select',
+      options: [
+        { label: 'Junior', value: 'junior' },
+        { label: 'Senior', value: 'senior' },
+        { label: 'Master', value: 'master' },
+        { label: 'Expert', value: 'expert' },
+      ],
+      admin: {
+        description: 'Staff seniority level (affects pricing/commission)',
+        condition: (data) => ['staff', 'doctor', 'nurse'].some(r => data.roles?.includes(r)),
+      },
+    },
+    {
+      name: 'certifications',
+      type: 'array',
+      label: 'Certifications & Licenses',
+      admin: {
+        condition: (data) => ['staff', 'doctor', 'nurse'].some(r => data.roles?.includes(r)),
+      },
+      fields: [
+        {
+          name: 'name',
+          type: 'text',
+          required: true,
+          label: 'Certification Name',
+        },
+        {
+          name: 'issuingBody',
+          type: 'text',
+          label: 'Issuing Organization',
+        },
+        {
+          name: 'issueDate',
+          type: 'date',
+          label: 'Issue Date',
+        },
+        {
+          name: 'expiryDate',
+          type: 'date',
+          label: 'Expiry Date',
+        },
+        {
+          name: 'document',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'Scan/Photo',
+        },
+      ],
+    },
+    {
       name: 'provider',
       type: 'text',
       admin: {
@@ -133,6 +180,14 @@ const Users: CollectionConfig = {
       type: 'date',
       admin: {
         readOnly: true,
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
         position: 'sidebar',
       },
     },

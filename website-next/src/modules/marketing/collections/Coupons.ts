@@ -6,6 +6,11 @@ const Coupons: CollectionConfig = {
     group: 'Marketing',
     useAsTitle: 'code',
   },
+  indexes: [
+    {
+      fields: ['endDate'],
+    },
+  ],
   fields: [
     {
       name: 'code',

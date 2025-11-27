@@ -135,6 +135,20 @@ const SignedConsents: CollectionConfig = {
       // Stores Yes/No answers to specific health questions if embedded in the form
     },
     {
+      name: 'mediaConsentScope',
+      type: 'select',
+      options: [
+        { label: 'No Consent', value: 'none' },
+        { label: 'Internal Use Only (Training/Records)', value: 'internal' },
+        { label: 'Marketing & Public Use', value: 'marketing' },
+      ],
+      defaultValue: 'none',
+      required: true,
+      admin: {
+        description: 'Level of consent granted by the customer for image usage.',
+      }
+    },
+    {
       name: 'signature',
       type: 'upload',
       relationTo: 'media',

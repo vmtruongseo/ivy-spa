@@ -31,6 +31,18 @@ const Media: CollectionConfig = {
         height: undefined,
         position: 'centre',
       },
+      {
+        name: 'desktop',
+        width: 1920,
+        height: undefined,
+        position: 'centre',
+      },
+      {
+        name: 'ultra',
+        width: 2560,
+        height: undefined,
+        position: 'centre',
+      },
     ],
     adminThumbnail: 'thumbnail',
     mimeTypes: ['image/*'],
@@ -39,6 +51,23 @@ const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
+    },
+    {
+      name: 'markedForDeletion',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Marked for deletion by automated cleanup task',
+      },
+    },
+    {
+      name: 'markedForDeletionAt',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+        condition: (data) => data.markedForDeletion,
+      },
     },
   ],
 };

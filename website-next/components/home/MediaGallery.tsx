@@ -164,11 +164,25 @@ export default function MediaGallery({
                   <div key={item.id} className="group relative bg-white dark:bg-[#262929] rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800">
                     <div className="relative h-[250px] flex">
                       <div className="w-1/2 relative border-r border-white/20">
-                        <Image src={item.before} alt="Before" fill className="object-cover" />
+                        <Image 
+                          src={item.before} 
+                          alt="Before" 
+                          fill 
+                          className="object-cover"
+                          sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 16vw"
+                          quality={90}
+                        />
                         <span className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded">Trước</span>
                       </div>
                       <div className="w-1/2 relative">
-                        <Image src={item.after} alt="After" fill className="object-cover" />
+                        <Image 
+                          src={item.after} 
+                          alt="After" 
+                          fill 
+                          className="object-cover"
+                          sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 16vw"
+                          quality={90}
+                        />
                         <span className="absolute top-2 right-2 bg-ivy-primary/80 text-white text-xs px-2 py-1 rounded">Sau</span>
                       </div>
                     </div>
@@ -188,7 +202,14 @@ export default function MediaGallery({
               {videos.map((video) => (
                 <div key={video.id} className="group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer">
                   <div className="relative h-[250px]">
-                    <Image src={video.thumbnail} alt={video.title} fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <Image 
+                      src={video.thumbnail} 
+                      alt={video.title} 
+                      fill 
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      quality={90}
+                    />
                     <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors flex items-center justify-center">
                       <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                         <Play className="w-8 h-8 text-white fill-current" />
@@ -217,7 +238,14 @@ export default function MediaGallery({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in duration-500">
               {facilities.map((item) => (
                 <div key={item.id} className="group relative h-[250px] rounded-2xl overflow-hidden cursor-pointer">
-                  <Image src={item.image} alt={item.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <Image 
+                    src={item.image} 
+                    alt={item.title} 
+                    fill 
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    quality={90}
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                     <h3 className="text-white font-montserrat font-bold text-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                       {item.title}

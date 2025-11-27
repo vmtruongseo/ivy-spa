@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { LayoutGrid, List as ListIcon } from 'lucide-react';
 import { Service } from '@/types/service';
 import { ServiceCardOverlay } from './ServiceCardOverlay';
+import { ServiceCardSkeleton } from './ServiceCard';
 import { cn } from '@/lib/utils';
 
 interface ServiceGridProps {
@@ -69,6 +70,28 @@ export function ServiceGrid({ services, lang = 'vi' }: ServiceGridProps) {
               variant={viewMode}
             />
           </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ServiceGridSkeleton() {
+  return (
+    <div>
+      <div className="flex justify-end mb-6">
+        <div className="flex items-center gap-2 bg-gray-100 p-1 rounded-lg opacity-50">
+          <div className="p-2 rounded-md bg-white shadow-sm">
+            <LayoutGrid className="w-5 h-5" />
+          </div>
+          <div className="p-2">
+            <ListIcon className="w-5 h-5" />
+          </div>
+        </div>
+      </div>
+      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <ServiceCardSkeleton key={i} />
         ))}
       </div>
     </div>

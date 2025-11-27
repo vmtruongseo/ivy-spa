@@ -1,31 +1,19 @@
-"use client";
-
-import { 
-  MoreHorizontal, 
-  Eye, 
-  Edit, 
-  XCircle, 
-  PlusCircle
-} from "lucide-react";
+import React from 'react';
 import { Button } from "@/components/ui/button";
+import { MoreHorizontal, Eye, Edit } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useRouter } from "next/navigation";
 
 interface CourseActionsProps {
   courseId: string;
-  status: string;
 }
 
-export function CourseActions({ courseId, status }: CourseActionsProps) {
-  const router = useRouter();
-
+export function CourseActions({ courseId }: CourseActionsProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -34,30 +22,16 @@ export function CourseActions({ courseId, status }: CourseActionsProps) {
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56 bg-white">
+      <DropdownMenuContent align="end">
         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-        <DropdownMenuItem onClick={() => router.push(`/dashboard/courses/${courseId}`)}>
+        <DropdownMenuItem>
           <Eye className="mr-2 h-4 w-4" />
-          View Details
+          View Progress
         </DropdownMenuItem>
-        
-        {status === 'active' && (
-          <>
-            <DropdownMenuItem onClick={() => router.push(`/dashboard/courses/${courseId}/add-session`)}>
-              <PlusCircle className="mr-2 h-4 w-4" />
-              Add Session
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => router.push(`/dashboard/courses/${courseId}/edit`)}>
-              <Edit className="mr-2 h-4 w-4" />
-              Edit Plan
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => router.push(`/dashboard/courses/${courseId}/cancel`)} className="text-red-600">
-              <XCircle className="mr-2 h-4 w-4" />
-              Cancel Plan
-            </DropdownMenuItem>
-          </>
-        )}
+        <DropdownMenuItem>
+          <Edit className="mr-2 h-4 w-4" />
+          Edit Plan
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

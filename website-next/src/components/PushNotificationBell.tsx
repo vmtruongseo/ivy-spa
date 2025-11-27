@@ -6,12 +6,18 @@ import Link from 'next/link';
 import { usePushNotification } from '@/contexts/PushNotificationContext';
 import { cn } from '@/lib/utils';
 
+import { formatDateFriendly } from '@/lib/date-utils';
+
 interface PushNotificationBellProps {
   placement?: 'bottom-right' | 'header' | 'dock' | 'bottom-nav';
   className?: string;
+  userPreferences?: {
+    dateFormat?: 'normal' | 'human' | null;
+    language?: 'en' | 'vi' | null;
+  } | null;
 }
 
-export default function PushNotificationBell({ placement = 'header', className }: PushNotificationBellProps) {
+export default function PushNotificationBell({ placement = 'header', className, userPreferences }: PushNotificationBellProps) {
   const {
     subscription,
     notifications,
@@ -73,7 +79,7 @@ export default function PushNotificationBell({ placement = 'header', className }
             !
           </span>
         ) : (
-          <span className={`absolute -top-1 -right-1 text-white text-xs font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-sm border-2 border-white transition-all ${
+          <span className={`absolute -top-1 -right-1 text-white text-xs font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-sm border-2 border-white transition-all p-2 ${
             unreadCount > 0 ? 'bg-ivy-primary scale-100' : 'bg-gray-300 scale-0'
           }`}>
             {unreadCount > 9 ? '9+' : unreadCount}
@@ -153,7 +159,7 @@ export default function PushNotificationBell({ placement = 'header', className }
                         {notif.type}
                       </span>
                       <span className="text-xs text-gray-400 whitespace-nowrap ml-2">
-                        {new Date(notif.sentAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                        {formatDateFriendly(notif.sentAt, 'human', userPreferences?.language || 'en')}
                       </span>
                     </div>
                     <h4 className={`text-sm mb-1 ${!notif.read ? 'font-bold text-gray-900' : 'font-medium text-gray-700'}`}>

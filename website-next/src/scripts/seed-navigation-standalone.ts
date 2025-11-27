@@ -95,7 +95,7 @@ async function seed() {
         collection: 'navigation',
         locale: 'en',
         data: {
-          title: 'Footer - Về IVY Spa',
+          title: 'Về IVY Spa',
           location: 'footer-1',
           items: [
             { label: 'Brand Story', type: 'link', url: '/about' },
@@ -138,7 +138,7 @@ async function seed() {
         collection: 'navigation',
         locale: 'en',
         data: {
-          title: 'Footer - Dịch Vụ',
+          title: 'Dịch Vụ',
           location: 'footer-2',
           items: [
             { label: 'Facial Care', type: 'link', url: '/services/category/facial' },
@@ -181,7 +181,7 @@ async function seed() {
         collection: 'navigation',
         locale: 'en',
         data: {
-          title: 'Footer - Hỗ Trợ',
+          title: 'Hỗ Trợ',
           location: 'footer-3',
           items: [
             { label: 'Privacy Policy', type: 'link', url: '/legal/privacy-policy' },

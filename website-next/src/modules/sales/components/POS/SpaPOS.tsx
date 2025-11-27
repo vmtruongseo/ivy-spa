@@ -5,11 +5,12 @@ import * as LucideIcons from 'lucide-react';
 import { 
     Search, ShoppingCart, Plus, Minus, Trash2, CreditCard, User, Filter, Grid, List, X, 
     CalendarDays, ChevronDown, ChevronUp, ShoppingBag, PauseCircle,
-    Sparkles, Activity, Scissors, Palette, Droplets, Heart, LayoutGrid, SprayCan, Flower2, Gem
+    Sparkles, Activity, Scissors, Palette, Droplets, Heart, LayoutGrid, SprayCan, Flower2, Gem, Home
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import useSWR from 'swr';
+import { Skeleton } from '@/components/ui/skeleton';
 import POSBookingList from './POSBookingList';
 import POSOrderList from './POSOrderList';
 import QuickCheckIn from './QuickCheckIn';
@@ -66,6 +67,7 @@ interface Staff {
     id: string;
     name: string;
     role?: string; // 'doctor' | 'nurse' | 'therapist' | 'receptionist'
+    title?: any; // Localized string or string
     specialties?: string[];
 }
 
@@ -156,6 +158,7 @@ export default function SpaPOS() {
     const [showCustomerModal, setShowCustomerModal] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
     const [isCheckingOut, setIsCheckingOut] = useState(false);
+    const [isCartOpen, setIsCartOpen] = useState(false); // Mobile cart toggle
     // const [activeTab, setActiveTab] = useState<TabType>('menu');
     const [currentBookingId, setCurrentBookingId] = useState<string | null>(null);
     const [currentOrderId, setCurrentOrderId] = useState<string | null>(null);
@@ -566,9 +569,16 @@ export default function SpaPOS() {
             {/* --- Left Side: Menu & Catalog --- */}
             <div className="flex-1 flex flex-col border-r border-gray-200 min-w-0">
                 {/* Header */}
-                <header className="p-4 border-b border-gray-200 bg-white flex items-center justify-between gap-4">
+                <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 gap-4 shadow-sm z-20 relative">
                     <div className="flex items-center gap-4 flex-1">
-                        {/* Tab Switcher */}
+                        <button 
+                            onClick={() => router.push('/webapp/dashboard')}
+                            className="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
+                            title="Back to Dashboard"
+                        >
+                            <Home className="w-5 h-5" />
+                        </button>
+
                         <div className="flex bg-gray-100 p-1 rounded-lg flex-shrink-0">
                             <button
                                 onClick={() => setActiveTab('menu')}
@@ -660,7 +670,7 @@ export default function SpaPOS() {
                 </header>
 
                 {/* Content Area */}
-                <div className="flex-1 overflow-y-auto bg-gray-50/50">
+                <div className="flex-1 overflow-y-auto bg-gray-50/50 pb-24 md:pb-0">
                     {activeTab === 'menu' ? (
                         <>
                             {/* Categories */}
@@ -699,7 +709,21 @@ export default function SpaPOS() {
                             {/* Items Grid */}
                             <div className="p-4">
                                 {isLoading ? (
-                                    <div className="flex items-center justify-center h-64 text-gray-400">Loading items...</div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                                        {[...Array(8)].map((_, i) => (
+                                            <div key={i} className="bg-white rounded-xl border border-gray-100 p-4 h-full flex flex-col gap-3">
+                                                <div className="w-full aspect-[4/3] bg-gray-100 rounded-lg animate-pulse" />
+                                                <div className="space-y-2">
+                                                    <Skeleton className="h-4 w-3/4" />
+                                                    <Skeleton className="h-4 w-1/2" />
+                                                </div>
+                                                <div className="flex justify-between items-center mt-auto pt-2">
+                                                    <Skeleton className="h-6 w-20" />
+                                                    <Skeleton className="h-8 w-8 rounded-full" />
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
                                 ) : (
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                                         {filteredItems.map(item => (
@@ -757,11 +781,40 @@ export default function SpaPOS() {
                 </div>
             </div>
 
+            {/* Mobile Cart Toggle Bar */}
+            {!isCartOpen && (
+                <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-20 flex items-center justify-between safe-area-bottom">
+                    <div className="flex flex-col">
+                        <span className="text-sm text-gray-500">{cart.reduce((acc, item) => acc + item.quantity, 0)} items</span>
+                        <span className="text-lg font-bold text-[#0ABAB5]">{formatCurrency(cartTotal)}</span>
+                    </div>
+                    <button 
+                        onClick={() => setIsCartOpen(true)}
+                        className="bg-[#0ABAB5] text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2 shadow-lg shadow-[#0ABAB5]/20"
+                    >
+                        <ShoppingCart className="w-5 h-5" />
+                        View Cart
+                    </button>
+                </div>
+            )}
+
             {/* --- Right Side: Cart & Checkout --- */}
-            <div className="w-[400px] bg-white flex flex-col shadow-xl z-10">
+            <div className={cn(
+                "bg-white flex flex-col shadow-xl z-30 transition-transform duration-300",
+                "fixed inset-0 md:relative md:inset-auto md:w-[400px] md:translate-x-0",
+                isCartOpen ? "translate-x-0" : "translate-x-full md:translate-x-0"
+            )}>
                 {/* Customer Info */}
                 <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
                     <div className="flex items-center gap-3">
+                        {/* Mobile Close Button */}
+                        <button 
+                            onClick={() => setIsCartOpen(false)}
+                            className="md:hidden p-2 -ml-2 text-gray-500 hover:text-gray-700"
+                        >
+                            <X className="w-5 h-5" />
+                        </button>
+
                         <div className="w-10 h-10 rounded-full bg-[#0ABAB5]/10 flex items-center justify-center text-[#0ABAB5]">
                             <User className="w-5 h-5" />
                         </div>
@@ -807,11 +860,14 @@ export default function SpaPOS() {
                                             onChange={(e) => updateItemStaff(item.id, e.target.value)}
                                         >
                                             <option value="">Select Staff</option>
-                                            {getEligibleStaff(item).map((staff: Staff) => (
-                                                <option key={staff.id} value={staff.id}>
-                                                    {staff.name} {staff.role ? `(${staff.role})` : ''}
-                                                </option>
-                                            ))}
+                                            {getEligibleStaff(item).map((staff: Staff) => {
+                                                const displayTitle = staff.title?.vi || staff.title?.en || staff.title || staff.role || '';
+                                                return (
+                                                    <option key={staff.id} value={staff.id}>
+                                                        {staff.name} {displayTitle ? `(${displayTitle})` : ''}
+                                                    </option>
+                                                );
+                                            })}
                                         </select>
                                     </div>
                                     <div className="flex items-center justify-between mt-2">

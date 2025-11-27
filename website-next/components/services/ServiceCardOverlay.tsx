@@ -39,6 +39,8 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
             fallbackSrc={DEFAULT_IMAGES.service}
             alt={service.name[lang]}
             fill
+            quality={90}
+            sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover transition-transform duration-700 group-hover/card:scale-110"
           />
           {/* Badges */}
@@ -117,6 +119,8 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
           fallbackSrc={DEFAULT_IMAGES.service}
           alt={service.name[lang]}
           fill
+          quality={90}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 group-hover/card:scale-110"
         />
         {/* Gradient Overlay - Always visible but darker at bottom */}

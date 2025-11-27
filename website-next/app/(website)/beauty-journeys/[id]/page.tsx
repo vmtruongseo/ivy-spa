@@ -11,16 +11,17 @@ import Link from 'next/link';
 import { format } from 'date-fns';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const resolvedParams = await params;
   const payload = await getPayloadClient();
   const journey = await payload.findByID({
     collection: 'beauty-journeys',
-    id: params.id,
+    id: resolvedParams.id,
   });
 
   if (!journey) {
@@ -38,13 +39,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BeautyJourneyDetailPage({ params }: PageProps) {
+  const resolvedParams = await params;
   const payload = await getPayloadClient();
   let journey: BeautyJourney | null = null;
 
   try {
     journey = await payload.findByID({
       collection: 'beauty-journeys',
-      id: params.id,
+      id: resolvedParams.id,
       depth: 2,
     });
   } catch (error) {

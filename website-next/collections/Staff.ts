@@ -10,7 +10,7 @@ const Staff: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Operations',
-    defaultColumns: ['name', 'role', 'email'],
+    defaultColumns: ['name', 'roles', 'email'],
   },
   access: {
     read: () => true,
@@ -26,15 +26,70 @@ const Staff: CollectionConfig = {
       localized: true,
     },
     {
-      name: 'role',
+      name: 'title',
       type: 'text',
-      required: true,
       localized: true,
+      admin: {
+        description: 'Public job title (e.g. Founder & CEO, Senior Therapist)',
+      },
+    },
+    {
+      name: 'roles',
+      type: 'relationship',
+      relationTo: 'roles',
+      hasMany: true,
+      required: true,
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'bio',
       type: 'richText',
       localized: true,
+    },
+    {
+      name: 'experience',
+      type: 'text',
+      localized: true,
+    },
+    {
+      name: 'education',
+      type: 'text',
+      localized: true,
+    },
+    {
+      name: 'languages',
+      type: 'array',
+      fields: [
+        {
+          name: 'language',
+          type: 'text',
+          localized: true,
+        },
+      ],
+    },
+    {
+      name: 'certifications',
+      type: 'array',
+      fields: [
+        {
+          name: 'certification',
+          type: 'text',
+          localized: true,
+        },
+      ],
+    },
+    {
+      name: 'achievements',
+      type: 'array',
+      fields: [
+        {
+          name: 'achievement',
+          type: 'text',
+          localized: true,
+        },
+      ],
     },
     {
       name: 'image',
@@ -74,6 +129,16 @@ const Staff: CollectionConfig = {
       label: 'Allowed Services',
       admin: {
         description: 'Specific services this staff member is qualified to perform',
+      },
+    },
+    {
+      name: 'location',
+      type: 'relationship',
+      relationTo: 'locations',
+      hasMany: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Primary location where this staff member works',
       },
     },
     {

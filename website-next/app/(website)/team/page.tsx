@@ -34,7 +34,7 @@ export default async function TeamPage() {
     return {
       id: member.id,
       name: member.name,
-      title: member.role,
+      title: member.title || member.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ') || 'Staff',
       avatar: avatar,
       experience: experience,
       specialties: member.specialties?.map((s: any) => s.specialty) || [],

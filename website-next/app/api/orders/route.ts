@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     const payload = await getPayloadClient();
     const body = await req.json();
 
-    const { items, customerInfo, total, booking, location } = body;
+    const { items, customerInfo, total, booking, location, source, affiliateCode, utm } = body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: 'Items are required' }, { status: 400 });
@@ -86,6 +86,9 @@ export async function POST(req: NextRequest) {
       data: {
         status: 'pending',
         location: locationId,
+        source: source || 'customer',
+        affiliateCode,
+        utm,
         items: items.map((item: any) => ({
           type: item.type,
           service: item.type === 'service' ? item.id : undefined,

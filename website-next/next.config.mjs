@@ -1,13 +1,27 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 import path from 'path';
 import { fileURLToPath } from 'url';
+import bundleAnalyzer from '@next/bundle-analyzer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const withBundleAnalyzer = bundleAnalyzer({
+  enabled: process.env.ANALYZE === 'true',
+});
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
+  logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
   images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",
@@ -33,4 +47,4 @@ const nextConfig = {
   },
 };
 
-export default withPayload(nextConfig);
+export default withPayload(withBundleAnalyzer(nextConfig));

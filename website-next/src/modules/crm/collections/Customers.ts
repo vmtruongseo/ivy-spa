@@ -1,6 +1,8 @@
 import { CollectionConfig } from 'payload';
 import { isAdmin, isSelfCustomer } from '@/lib/access';
 import CustomerProfile360Field from '../../../components/admin/CustomerProfile360/CustomerProfile360FieldProxy';
+import { mergeCustomersHandler } from '../endpoints/merge-customers';
+import { findDuplicatesHandler } from '../endpoints/find-duplicates';
 
 const Customers: CollectionConfig = {
   slug: 'customers',
@@ -23,6 +25,26 @@ const Customers: CollectionConfig = {
     },
     delete: isAdmin,
   },
+  endpoints: [
+    {
+      path: '/merge',
+      method: 'post',
+      handler: mergeCustomersHandler,
+    },
+    {
+      path: '/duplicates',
+      method: 'get',
+      handler: findDuplicatesHandler,
+    },
+  ],
+  indexes: [
+    {
+      fields: ['email'],
+    },
+    {
+      fields: ['fullName', 'phone'],
+    },
+  ],
   fields: [
     {
       name: 'profile360',
@@ -93,14 +115,38 @@ const Customers: CollectionConfig = {
       type: 'group',
       label: 'Medical History (Sensitive)',
       access: {
-        read: ({ req: { user } }) => {
+        read: async ({ req }) => {
+          try {
+            const config = await req.payload.findGlobal({ slug: 'module-config' });
+            if (!config.enableEmr) return false;
+          } catch (e) {
+            return false;
+          }
+
+          const user = req.user;
           if (!user) return false;
-          if (user.roles?.some(r => ['super-admin', 'admin', 'manager', 'branch-manager', 'staff'].includes(r))) return true;
+          // Added doctor/nurse to allowed roles
+          if (user.roles?.some((r: any) => {
+            const slug = typeof r === 'string' ? r : r.slug;
+            return ['super-admin', 'admin', 'manager', 'branch-manager', 'staff', 'doctor', 'nurse'].includes(slug);
+          })) return true;
           return false;
         },
-        update: ({ req: { user } }) => {
+        update: async ({ req }) => {
+          try {
+            const config = await req.payload.findGlobal({ slug: 'module-config' });
+            if (!config.enableEmr) return false;
+          } catch (e) {
+            return false;
+          }
+
+          const user = req.user;
           if (!user) return false;
-          if (user.roles?.some(r => ['super-admin', 'admin', 'manager', 'branch-manager', 'staff'].includes(r))) return true;
+          // Added doctor/nurse to allowed roles
+          if (user.roles?.some((r: any) => {
+            const slug = typeof r === 'string' ? r : r.slug;
+            return ['super-admin', 'admin', 'manager', 'branch-manager', 'staff', 'doctor', 'nurse'].includes(slug);
+          })) return true;
           return false;
         },
       },

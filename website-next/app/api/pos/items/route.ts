@@ -10,6 +10,17 @@ export async function GET(req: NextRequest) {
       collection: 'services',
       limit: 1000,
       locale: 'vi', // Default to Vietnamese for POS
+      depth: 1,
+      select: {
+        name: true,
+        price: true,
+        category: true,
+        duration: true,
+        image: true,
+        imageUrl: true,
+        isBestSeller: true,
+        isPopular: true,
+      },
     });
 
     // Fetch Products
@@ -17,6 +28,16 @@ export async function GET(req: NextRequest) {
       collection: 'products',
       limit: 1000,
       locale: 'vi',
+      depth: 1,
+      select: {
+        name: true,
+        price: true,
+        category: true,
+        inStock: true,
+        image: true,
+        bestseller: true,
+        featured: true,
+      },
     });
 
     // Map to POSItem format

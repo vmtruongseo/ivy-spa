@@ -27,6 +27,21 @@ const ConsentForms: CollectionConfig = {
       localized: true,
     },
     {
+      name: 'mediaConsentScope',
+      type: 'select',
+      label: 'Media Consent Scope (Default)',
+      options: [
+        { label: 'No Consent (Medical Only)', value: 'none' },
+        { label: 'Internal Use Only (Training/Records)', value: 'internal' },
+        { label: 'Marketing & Public Use', value: 'marketing' },
+      ],
+      defaultValue: 'none',
+      required: true,
+      admin: {
+        description: 'Defines the level of media usage consent this form is requesting.',
+      },
+    },
+    {
       name: 'content',
       type: 'richText',
       required: true,
