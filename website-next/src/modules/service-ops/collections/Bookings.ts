@@ -124,6 +124,16 @@ const Bookings: CollectionConfig = {
       required: true,
     },
     {
+      name: 'journey',
+      type: 'relationship',
+      relationTo: 'beauty-journeys',
+      label: 'Journey Tracker',
+      admin: {
+        description: 'Link this booking to a customer beauty journey',
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'staff',
       type: 'relationship',
       relationTo: 'staff',
