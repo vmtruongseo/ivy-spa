@@ -7,6 +7,7 @@ import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock, Spar
 import { Button } from "@/components/ui/button";
 import CheckInButton from "@/modules/service-ops/components/Dashboard/CheckInButton";
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
+import BookingJourneyTracker from "@/modules/sales/components/POS/BookingJourneyTracker";
 import { getLocalizedName } from '@/lib/utils';
 
 interface BookingDetailsCardProps {
@@ -65,6 +66,11 @@ export default function BookingDetailsCard({
 
   return (
     <div className="grid gap-8 py-6 bg-white">
+      {/* Journey Tracker */}
+      <div className="px-2">
+        <BookingJourneyTracker status={booking.status} statusHistory={booking.statusHistory} />
+      </div>
+
       {/* Customer Info Section */}
       <div className="bg-gray-50 p-6 rounded-xl space-y-4 border border-gray-100">
         <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-2 uppercase tracking-wider">
