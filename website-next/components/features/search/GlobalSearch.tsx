@@ -6,6 +6,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/components/features/language/LanguageContext';
+import { useUI } from '@/components/providers/UIContext';
 import { cn } from '@/lib/utils';
 
 interface GlobalSearchProps {
@@ -16,6 +17,7 @@ interface GlobalSearchProps {
 export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
   const [query, setQuery] = useState('');
   const { t } = useLanguage();
+  const { toggleSearch } = useUI();
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Focus input when opened
@@ -24,6 +26,22 @@ export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [isOpen]);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        toggleSearch();
+      }
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, toggleSearch, onClose]);
 
   // Mock data based on original HTML structure
   const popularServices = [
@@ -48,7 +66,7 @@ export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
   return (
     <div 
       className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center transition-opacity duration-200",
+        "fixed inset-0 z-[9999] flex items-start justify-center pt-[15vh] transition-opacity duration-200",
         isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
       )}
     >
