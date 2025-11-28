@@ -1,13 +1,15 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { Search, X, ArrowRight, Clock, TrendingUp } from 'lucide-react';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
+import { Search, X, ArrowRight, Clock, TrendingUp, Trash2 } from 'lucide-react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/components/features/language/LanguageContext';
 import { useUI } from '@/components/providers/UIContext';
 import { cn } from '@/lib/utils';
+import { SERVICES, CATEGORIES } from '@/data/services';
 
 interface GlobalSearchProps {
   isOpen: boolean;
@@ -16,9 +18,45 @@ interface GlobalSearchProps {
 
 export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
   const [query, setQuery] = useState('');
-  const { t } = useLanguage();
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const { t, language } = useLanguage();
   const { toggleSearch } = useUI();
+  const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Load recent searches from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem('ivy_recent_searches');
+    if (saved) {
+      try {
+        setRecentSearches(JSON.parse(saved));
+      } catch (e) {
+        console.error('Failed to parse recent searches', e);
+      }
+    }
+  }, []);
+
+  const addToHistory = (term: string) => {
+    const newHistory = [term, ...recentSearches.filter(s => s !== term)].slice(0, 5);
+    setRecentSearches(newHistory);
+    localStorage.setItem('ivy_recent_searches', JSON.stringify(newHistory));
+  };
+
+  const clearHistory = () => {
+    setRecentSearches([]);
+    localStorage.removeItem('ivy_recent_searches');
+  };
+
+  const handleSelect = (url: string, term?: string) => {
+    if (term) addToHistory(term);
+    onClose();
+    router.push(url);
+  };
+
+  const handleSearch = (term: string) => {
+    setQuery(term);
+    // Optional: trigger search immediately or just set query
+  };
 
   // Focus input when opened
   useEffect(() => {
@@ -43,25 +81,43 @@ export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, toggleSearch, onClose]);
 
-  // Mock data based on original HTML structure
-  const popularServices = [
-    'Trị mụn chuẩn y khoa',
-    'Trẻ hóa da Hifu',
-    'Tắm trắng phi thuyền',
-    'Massage body đá nóng'
-  ];
+  // Dynamic Popular Services (taking first 4 for now)
+  const popularServices = useMemo(() => {
+    return SERVICES.slice(0, 4).map(s => ({
+      name: s.name[language as 'vi' | 'en'],
+      url: `/services/${s.slug || s.id}`
+    }));
+  }, [language]);
 
-  const recentSearches = [
-    'Triệt lông vĩnh viễn',
-    'Chăm sóc da mặt'
-  ];
+  // Dynamic Search Results
+  const results = useMemo(() => {
+    if (query.length < 2) return [];
+    
+    const lowerQuery = query.toLowerCase();
+    const lang = language as 'vi' | 'en';
 
-  // Mock search results
-  const results = query.length > 1 ? [
-    { id: 1, title: 'Trị liệu da mặt chuyên sâu', type: 'Service', url: '/services/facial-care' },
-    { id: 2, title: 'Massage thư giãn toàn thân', type: 'Service', url: '/services/body-care' },
-    { id: 3, title: 'Cách chăm sóc da mùa đông', type: 'Blog', url: '/blog/winter-skincare' },
-  ] : [];
+    const serviceResults = SERVICES.filter(s => 
+      s.name.vi.toLowerCase().includes(lowerQuery) || 
+      s.name.en.toLowerCase().includes(lowerQuery)
+    ).map(s => ({
+      id: s.id,
+      title: s.name[lang],
+      type: 'Service',
+      url: `/services/${s.slug || s.id}`
+    }));
+
+    const categoryResults = CATEGORIES.filter(c => 
+      c.name.vi.toLowerCase().includes(lowerQuery) || 
+      c.name.en.toLowerCase().includes(lowerQuery)
+    ).map(c => ({
+      id: c.id,
+      title: c.name[lang],
+      type: 'Category',
+      url: `/services/category/${c.id}`
+    }));
+
+    return [...categoryResults, ...serviceResults].slice(0, 10);
+  }, [query, language]);
 
   return (
     <div 
@@ -113,60 +169,66 @@ export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
               <div className="space-y-4">
                 <h3 className="flex items-center gap-2 text-sm font-bold text-gray-400 uppercase tracking-wider">
                   <TrendingUp className="w-4 h-4" />
-                  Dịch vụ phổ biến
+                  {t('popular_services') || 'Dịch vụ phổ biến'}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {popularServices.map((service, index) => (
                     <button
                       key={index}
-                      onClick={() => setQuery(service)}
+                      onClick={() => handleSelect(service.url, service.name)}
                       className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm text-gray-600 hover:border-ivy-primary hover:text-ivy-primary hover:shadow-sm transition-all"
                     >
-                      {service}
+                      {service.name}
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Recent Searches */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="flex items-center gap-2 text-sm font-bold text-gray-400 uppercase tracking-wider">
-                    <Clock className="w-4 h-4" />
-                    Tìm kiếm gần đây
-                  </h3>
-                  <button className="text-xs text-gray-400 hover:text-red-500 transition-colors">
-                    Xóa lịch sử
-                  </button>
-                </div>
-                <div className="space-y-2">
-                  {recentSearches.map((item, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setQuery(item)}
-                      className="flex items-center w-full p-3 bg-white rounded-lg hover:bg-gray-50 transition-colors group text-left"
+              {recentSearches.length > 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="flex items-center gap-2 text-sm font-bold text-gray-400 uppercase tracking-wider">
+                      <Clock className="w-4 h-4" />
+                      {t('recent_searches') || 'Tìm kiếm gần đây'}
+                    </h3>
+                    <button 
+                      onClick={clearHistory}
+                      className="text-xs text-gray-400 hover:text-red-500 transition-colors flex items-center gap-1"
                     >
-                      <Clock className="w-4 h-4 text-gray-300 mr-3 group-hover:text-ivy-primary" />
-                      <span className="text-gray-600 group-hover:text-gray-900">{item}</span>
+                      <Trash2 className="w-3 h-3" />
+                      {t('clear_history') || 'Xóa lịch sử'}
                     </button>
-                  ))}
+                  </div>
+                  <div className="space-y-2">
+                    {recentSearches.map((item, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleSearch(item)}
+                        className="flex items-center w-full p-3 bg-white rounded-lg hover:bg-gray-50 transition-colors group text-left"
+                      >
+                        <Clock className="w-4 h-4 text-gray-300 mr-3 group-hover:text-ivy-primary" />
+                        <span className="text-gray-600 group-hover:text-gray-900">{item}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           ) : (
             /* Search Results */
             <div className="space-y-6">
               <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider">
-                Kết quả cho "{query}"
+                {t('results_for') || 'Kết quả cho'} "{query}"
               </h3>
               
               {results.length > 0 ? (
                 <div className="space-y-2">
                   {results.map((result) => (
-                    <a
-                      key={result.id}
-                      href={result.url}
-                      className="flex items-center justify-between p-4 bg-white rounded-xl border border-gray-100 hover:border-ivy-primary hover:shadow-md transition-all group"
+                    <button
+                      key={`${result.type}-${result.id}`}
+                      onClick={() => handleSelect(result.url, result.title)}
+                      className="flex items-center justify-between w-full p-4 bg-white rounded-xl border border-gray-100 hover:border-ivy-primary hover:shadow-md transition-all group text-left"
                     >
                       <div className="flex items-center gap-4">
                         <div className="w-10 h-10 rounded-lg bg-ivy-primary/10 flex items-center justify-center text-ivy-primary">
@@ -182,7 +244,7 @@ export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
                         </div>
                       </div>
                       <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-ivy-primary transform group-hover:translate-x-1 transition-all" />
-                    </a>
+                    </button>
                   ))}
                 </div>
               ) : (
@@ -192,10 +254,10 @@ export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
                     <Search className="w-8 h-8 text-gray-400" />
                   </div>
                   <h3 className="text-lg font-medium text-gray-900 mb-2">
-                    Không tìm thấy kết quả
+                    {t('no_results') || 'Không tìm thấy kết quả'}
                   </h3>
                   <p className="text-gray-500 max-w-xs">
-                    Chúng tôi không tìm thấy kết quả nào cho "{query}". Vui lòng thử từ khóa khác.
+                    {t('no_results_desc') || `Chúng tôi không tìm thấy kết quả nào cho "${query}". Vui lòng thử từ khóa khác.`}
                   </p>
                 </div>
               )}
