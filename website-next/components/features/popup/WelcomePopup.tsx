@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { X, Gift, MapPin, Globe, ArrowRight, ChevronDown, Crosshair } from 'lucide-react';
 import Image from 'next/image';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -74,13 +75,15 @@ export function WelcomePopup({ locations = [] }: WelcomePopupProps) {
         <div className="p-8 pb-6 text-center">
           <DialogTitle className="sr-only">Chào Mừng Đến IVY Beauty & Spa</DialogTitle>
           <div className="flex justify-center mb-4">
-            <Image
-              src="/images/logo.png"
-              alt="IVY Beauty & Spa"
-              width={120}
-              height={40}
-              className="h-10 w-auto object-contain"
-            />
+            <Link href="/">
+              <Image
+                src="/assets/images/logo.svg"
+                alt="IVY Beauty & Spa"
+                width={120}
+                height={40}
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
           </div>
           <h2 className="font-playfair text-2xl font-bold text-ivy-text-primary mb-2">
             Chào Mừng Đến IVY Beauty & Spa
