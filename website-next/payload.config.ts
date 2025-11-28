@@ -64,7 +64,7 @@ import { sendOrderConfirmationTask } from './src/modules/sales/tasks/sendOrderCo
 import { sendLowStockEmailTask } from './src/modules/sales/tasks/sendLowStockEmailTask'
 import { backupDatabaseTask } from './src/modules/core/tasks/backupDatabaseTask'
 // import { Icon } from './components/payload/Icon'
-// import { Logo } from './components/payload/Logo'
+import { Logo } from './components/payload/Logo'
 // import BeforeDashboard from './components/payload/BeforeDashboard'
 // import Login from './components/payload/Login'
 
@@ -84,10 +84,10 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
-      // graphics: {
-      //   Icon: Icon as any,
-      //   Logo: Logo as any,
-      // },
+      graphics: {
+        // Icon: Icon as any,
+        Logo: Logo as any,
+      },
       // beforeDashboard: [BeforeDashboard as any],
       // views: {
       //   Login: {
