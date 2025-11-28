@@ -75,11 +75,22 @@
 - [x] **Checkout Integration:**
   - [x] UI: Update `POSOrderList` to show "Service Done" badge for completed bookings.
 
-### 8. User Management & RBAC
+### 8. User Management & RBAC (Advanced Implementation)
 
 - [x] **Roles:** Update `Users` collection with `manager`, `receptionist`, `staff`.
 - [x] **Auth:** Update `auth.ts` to pass roles to session.
 - [x] **Guard:** Create `RoleGuard` component for route protection.
+- [x] **Phase 1: Backend Foundation**
+  - [x] **Architecture:** Define Registry Pattern & Union Strategy.
+  - [x] **Schema:** Create `Roles` collection & Update `Users` relation.
+  - [x] **Logic:** Implement `checkPermission` & `getRoleSlugs`.
+  - [x] **Registry:** Create `src/modules/core/access/registry.ts`.
+- [x] **Phase 2: Data & Migration**
+  - [x] **Seed:** Create default roles (Super Admin, Branch Manager, etc.).
+  - [x] **Migrate:** Update existing users to new Role IDs.
+- [x] **Phase 3: Frontend UI**
+  - [x] **Matrix:** Build Role/Permission Matrix UI (`/webapp/settings/roles`).
+  - [x] **Management:** Assign roles to users in Admin Dashboard (`/webapp/users`).
 
 ### 9. Reporting & Analytics (Next)
 
@@ -111,26 +122,49 @@
 
 ### 13. Phase 2 Enhancements (Reviews & POS)
 
-- [ ] **Review System:**
-  - [ ] Create `/reviews/new` page for customer feedback.
-  - [ ] Validate `bookingId` and prevent duplicate reviews.
-- [ ] **POS Improvements:**
-  - [ ] **Visual Overtime:** Add red border/badge to `POSBookingList` cards.
-  - [ ] **Split Staff:** Update `CheckInModal` to allow per-service staff assignment.
+- [x] **Review System:**
+  - [x] **Task:** `sendBookingEmailTask` sends review request after completion.
+  - [x] **Page:** Create `/reviews/new` page for customer feedback.
+  - [x] **Logic:** Validate `bookingId` and prevent duplicate reviews.
+- [x] **POS Improvements:**
+  - [x] **Visual Overtime:**
+    - [x] UI: Add red border/badge to `POSBookingList` cards.
+    - [x] Logic: 5-minute warning toast and Overtime toast.
+    - [x] Backend: Calculate and save `overtimeMinutes` in `updateStatusHistory`.
+  - [x] **Split Staff:**
+    - [x] Schema: Add `serviceDetails` array to `Bookings` collection.
+    - [x] UI: Update `CheckInModal` to allow per-service staff assignment.
+    - [x] Logic: Save split staff assignments to backend.
 
-### 12. Phase 2 Enhancements (Alerts & Reviews)
+### 14. Customer 360 & EMR Compliance
 
-- [x] **Service Alerts:**
-  - [x] UI: Visual "Overtime" badge and red border in POS.
-  - [x] Logic: 5-minute warning toast and Overtime toast.
-  - [x] Backend: Calculate and save `overtimeMinutes` in `updateStatusHistory`.
-- [x] **Automated Reviews:**
-  - [x] Task: `sendBookingEmailTask` sends review request after completion.
-  - [x] Page: Create `/reviews/new` for customer feedback submission.
-- [x] **Split Staff Assignment:**
-  - [x] Schema: Add `serviceDetails` array to `Bookings` collection.
-  - [x] UI: Update `CheckInModal` to allow per-service staff selection.
-  - [x] Logic: Save split staff assignments to backend.
+- [x] **Customer Profile 360:**
+  - [x] **Backend:** Created `TreatmentCourses`, `TreatmentRecords`, `BeautyJourneys` collections.
+  - [x] **UI:** Implemented `CustomerProfile360Field` for Payload Admin.
+  - [x] **Dashboard:** Created custom Staff Dashboard at `/dashboard/customers/[id]`.
+- [x] **EMR Compliance:**
+  - [x] **Audit:** Conducted Modular Monolith & EMR Standards audit.
+  - [x] **Settings:** Created `ClinicalSettings` Global Config (Locking, Signatures).
+  - [x] **Security:** Implemented "Record Locking" (24h rule) via `beforeChange` hook.
+
+### 15. Phase 4: Launch Prep & Testing (Current)
+
+- [x] **Data Seeding:**
+  - [x] Script: `src/scripts/seed-navigation-standalone.ts` (Header/Footer Menus).
+  - [x] Execution: Populated Navigation global.
+- [x] **Content Audit:**
+  - [x] Script: `src/scripts/audit-content.ts`.
+  - [x] Verification: Confirmed content status with user.
+- [x] **Backend Logic Testing:**
+  - [x] **Booking Flow:** Verified via `src/scripts/test-booking-flow.ts` (Create, Notify).
+  - [x] **POS Flow:** Verified via `src/scripts/test-pos-flow.ts` (Order, Stock Deduction).
+- [x] **Mobile Config:**
+  - [x] Added `viewport` export to `app/(website)/layout.tsx`.
+- [ ] **Performance:**
+  - [ ] Run Lighthouse Audit.
+- [ ] **Deployment:**
+  - [ ] Configure `.env.production`.
+  - [ ] Deploy to Vercel.
 
 ---
 
@@ -143,3 +177,54 @@
   - [x] Config: Setup Email Adapter (Mock/Dev).
   - [x] Content: Create `TreatmentInstructions` (Pre/Post care).
   - [x] Logic: `afterChange` hook on Bookings to trigger emails.
+- [x] **Performance & UX Enhancements:**
+  - [x] **Image Optimization:**
+    - [x] Config: Update `next.config.mjs` for 4K/Retina support (`deviceSizes`, `formats`).
+    - [x] CMS: Add `enableHighQuality` setting in `GeneralSettings`.
+    - [x] CMS: Add `desktop` (1920px) and `ultra` (2560px) image sizes in `Media` collection.
+    - [x] Frontend: Apply `quality={90}` and responsive `sizes` to `MediaGallery`.
+  - [x] **Loading States:**
+    - [x] Component: Create reusable `Skeleton` component.
+    - [x] Page: Implement `loading.tsx` for Gallery page.
+    - [x] Page: Implement `loading.tsx` for Services page.
+    - [x] Page: Implement `loading.tsx` for Products page.
+    - [x] Component: Add `ServiceCardSkeleton` and `ProductCardSkeleton`.
+    - [x] Optimization: Apply `quality={90}` and `sizes` to `ServiceCard`, `ProductCard`, `Hero`, `HeroSlider`.
+
+### 12. Module Management & Settings Refactor
+
+- [x] **Settings UI:** Refactor `SettingsForm` to use URL parameters (`?tab=...`).
+- [x] **Module Separation:** Extract "Modules" configuration to a dedicated page (`/webapp/modules`).
+- [x] **Module Settings:** Implement specific settings UI for each module (HR, Inventory, Marketing, EMR).
+- [x] **Navigation:** Add "Modules" to the main sidebar under "System".
+- [x] **Medical Spa Config:** Add `facilityType` (Spa/Medi-Spa) to `ModuleConfig`.
+
+### 13. Testing & Deployment Checklist
+
+**Pre-Deployment Checks:**
+
+- [ ] **Build Verification:** Run `npm run build` and ensure 0 errors.
+- [ ] **Type Safety:** Run `npm run type-check` (if available) or verify no TypeScript errors in VS Code.
+- [ ] **Environment Variables:** Verify `.env` contains all necessary keys (PAYLOAD_SECRET, MONGODB_URI, NEXTAUTH_SECRET).
+- [x] **Vercel Token:** Ensure Vercel token is configured for deployment (see `docs/Deployment/DEPLOYMENT.md`).
+- [ ] **Database Indexes:** Ensure MongoDB indexes are created for frequently queried fields (e.g., `bookings.startTime`, `customers.phone`).
+
+**Functional Testing:**
+
+- [ ] **Module Toggling:**
+    - [ ] Disable "EMR Module" -> Verify "Clinical & EMR" settings are hidden.
+    - [ ] Enable "Inventory Module" -> Verify "Inventory" settings are visible.
+- [ ] **Settings Persistence:**
+    - [ ] Change a setting (e.g., Site Name) -> Save -> Refresh -> Verify value persists.
+    - [ ] Change a module setting (e.g., Facility Type) -> Save -> Refresh -> Verify value persists.
+- [ ] **Navigation:**
+    - [ ] Click "Modules" in sidebar -> Verify correct page loads.
+    - [ ] Click "Settings" in sidebar -> Verify correct page loads.
+- [ ] **Role Access:**
+    - [ ] Login as `admin` -> Verify access to Settings and Modules.
+    - [ ] Login as `staff` -> Verify NO access to Settings and Modules.
+
+**Post-Deployment:**
+
+- [ ] **Smoke Test:** Log in, view dashboard, create a test booking.
+- [ ] **Logs:** Check server logs for any startup errors.

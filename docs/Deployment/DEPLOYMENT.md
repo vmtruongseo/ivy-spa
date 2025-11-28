@@ -29,8 +29,9 @@
 2. **Deploy:**
    ```bash
    cd "C:\Khach hang\IVY spa\Website"
-   vercel
+   vercel --token 9izAbSiSmGSP1NRh0ULMPqff
    ```
+   *(Token provided for project access: `9izAbSiSmGSP1NRh0ULMPqff`)*
 
 3. **Follow prompts:**
    - Link to Vercel account

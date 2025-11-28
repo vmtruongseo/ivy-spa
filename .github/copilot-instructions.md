@@ -35,10 +35,20 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 **Always perform these checks before generating a single line of code:**
 
 1. **Status Check:** Read `PROJECT-STATUS-*.md` to know what's already done.
-2. **Type Check:** Run `npm run type-check` in `Website/` to ensure a clean state.
+2. **Type Check:** Run `npm run type-check` in `Website/` or `npm run lint` in `website-next/` to ensure a clean state.
 3. **Design Check:** Review `.cursorrules` for color/font constraints.
 4. **File Check:** Verify you are editing `assets/js/src/` (Source), NOT `assets/js/dist/` (Output).
 5. **Role Check:** "Am I acting as a Designer, Developer, or QA right now?" (Switch if needed).
+
+## ✅ DEFINITION OF DONE (DoD) - CRITICAL
+
+**A task is ONLY considered "Done" when:**
+
+1. **Build Passes:** `npm run build` (in `website-next`) or `npm run type-check` (in `Website`) completes with **EXIT CODE 0**.
+2. **Lint Passes:** No ESLint warnings or errors remain.
+3. **Documentation Updated:** `PROJECT-STATUS-CURRENT.md` and `CHANGELOG.md` are updated **AFTER** the build passes.
+   * ❌ **NEVER** update status docs if the build is failing.
+   * ❌ **NEVER** mark a task as "Completed" if the code doesn't compile.
 
 **Quick Reference:**
 
@@ -96,6 +106,17 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
     *   **DO NOT:** Copy Firebase logic (`useFirestore`, `db.collection`).
     *   **REPLACE:** Firebase calls with Payload API calls (`fetch('/api/...')` or `payload.find()`).
 3.  **Authentication:** Use Payload Auth for everything (Admin, Staff, Customer).
+
+## 🧩 UNIFIED UI LIBRARY (SHADCN/UI + RADIX UI + GLOBAL CSS)
+
+**We are standardizing on `shadcn/ui` for React components while maintaining the Brand Design System via Global CSS.**
+
+1.  **Primary Library:** Use `shadcn/ui` components (based on Radix UI + Tailwind CSS).
+2.  **Brand Styling:** Utilize the global CSS files imported in `globals.css` (`ivy-theme-variables.css`, `ivy-components.css`, `ivy-utilities.css`) to ensure exact brand matching.
+3.  **Consistency:** Do NOT introduce new UI libraries (e.g., MUI, AntD, Chakra) unless absolutely necessary and approved.
+4.  **Icons:** Use `lucide-react` for all icons.
+5.  **Styling:** Use Tailwind CSS utility classes. Avoid custom CSS modules unless for complex animations.
+6.  **Components:** If a component exists in `components/ui/`, USE IT. Do not reinvent the wheel.
 
 ## 🎨 UI/UX GUIDELINES - TIFFANY LUXURY STYLE
 

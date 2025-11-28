@@ -84,6 +84,18 @@
         {
             "filePath": "Project_Plan\\analysis\\PWA-PUSH-NOTIFICATION-STRATEGY.md",
             "group": "Default"
+        },
+        {
+            "filePath": "docs\\EMR-COMPLIANCE-AUDIT-2025-11-26.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "website-next\\src",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\RBAC-ARCHITECTURE-DESIGN.md",
+            "group": "Default"
         }
     ],
     "favorites.sortOrder": "DESC"

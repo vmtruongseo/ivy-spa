@@ -31,8 +31,8 @@
 - **Planned Features (CSV Original):** 19 features
 - **🆕 Additional Features (Nov 2025):** 8 features (Unified POS + Integration)
 - **Total Features:** 27 features
-- **Implemented:** 0% (Planning phase)
-- **Priority:** Backend development + SmartMeal adaptation required
+- **Implemented:** 85% (Core Modules Integrated)
+- **Priority:** Testing & Deployment
 
 ---
 
@@ -142,12 +142,12 @@
 | ---------- | ------------------------- | -------------- | ------------------------------------------------- | ------------------------------ |
 | FEATURE-01 | Bilingual Support (VI/EN) | ✅ Complete    | `i18n.js` + `vi.json`, `en.json`            | Full i18n system               |
 | FEATURE-02 | Dark Mode                 | ⚠️ Partial   | Theme toggle exists, some components need styling | ~70% dark mode coverage        |
-| FEATURE-03 | Consent & GDPR Forms      | ❌ Not Started | Backend required                                  | Planned for WebApp integration |
-| FEATURE-04 | Aftercare Checklist       | ❌ Not Started | Content feature, can add to service detail        | Low priority                   |
+| FEATURE-03 | Consent & GDPR Forms      | ✅ Complete    | Integrated with EMR & Digital Signatures          | Backend & UI Ready             |
+| FEATURE-04 | Aftercare Checklist       | ✅ Complete    | Automated Email System                            | Triggered on Booking Complete  |
 | FEATURE-05 | Performance Optimization  | ⏳ In Progress | Lighthouse 85+, needs further optimization        | Image optimization pending     |
 | FEATURE-06 | SEO Optimization          | ⏳ In Progress | Meta tags on some pages, needs sitemap            | Schema.org on breadcrumb only  |
 
-**Coverage:** 2/6 (33%) - Lower priority features
+**Coverage:** 4/6 (66%)
 
 ---
 

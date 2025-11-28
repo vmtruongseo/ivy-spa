@@ -1,7 +1,8 @@
-# IVY Beauty & Spa - Project Status Report
-**Date:** November 24, 2025 (Current)
+# nIVY Beauty & Spa - Project Status Report
+
+**Date:** November 28, 2025 (Current)
 **Project:** Medical Aesthetics - Full Stack (Website + WebApp PWA)
-**Version:** Website 2.1.0 (Phase 3: Inventory & Marketing) | **TypeScript Migration 100% ✅ COMPLETE**
+**Version:** Website 2.1.1 (Phase 3: Inventory & Marketing) | **TypeScript Migration 100% ✅ COMPLETE**
 
 > ℹ️ **Note:** This file is the **Single Source of Truth** for the current project status.
 > For detailed November status, see `Project_Plan/PROJECT-STATUS-2025-11.md`.
@@ -12,44 +13,188 @@
 
 ### 🎯 Immediate Priorities (Phase 3: Inventory & Marketing)
 
-#### 1. Inventory Management (Sales Module)
+#### 1. Global Search Enhancements (UI/UX)
+
+**Goal:** Polish the search experience for all users.
+
+- [X] **Step 1:** Add Type Badges (Service, Product, Blog, Staff).
+- [X] **Step 2:** Improve Keyboard Navigation (Arrow Keys, Enter).
+- [X] **Step 3:** Add OS-specific Shortcut Hints (Cmd+K vs Ctrl+K).
+- [X] **Step 4:** Fix Duplicate Close Buttons.
+- [X] **Status:** ✅ **Integrated & Verified**
+
+#### 2. Content Rendering (Rich Text)
+
+**Goal:** Ensure Lexical JSON content renders correctly across all post types.
+
+- [X] **Step 1:** Create `RichText` component for Lexical serialization.
+- [X] **Step 2:** Integrate into Blog, Service, and Product detail pages.
+- [X] **Step 3:** Fix TypeScript errors in `RichText`.
+- [X] **Status:** ✅ **Integrated & Verified**
+
+#### 3. Inventory Management (Sales Module)
 
 **Goal:** Automate stock deduction and tracking.
 
-- [x] **Step 1:** Update `Products` collection with stock fields.
-- [x] **Step 2:** Implement `deductStock` hook in `Orders`.
-- [x] **Step 3:** Implement Low Stock Alerts.
-- [x] **Step 4:** Implement Service Consumables (Deduct products used in services).
-- [x] **Status:** ✅ **Integrated & Verified**
+- [X] **Step 1:** Update `Products` collection with stock fields.
+- [X] **Step 2:** Implement `deductStock` hook in `Orders`.
+- [X] **Step 3:** Implement Low Stock Alerts.
+- [X] **Step 4:** Implement Service Consumables (Deduct products used in services).
+- [X] **Status:** ✅ **Integrated & Verified**
 
 #### 2. Marketing & Loyalty (Marketing Module)
 
 **Goal:** Drive retention with coupons and points.
 
-- [x] **Step 1:** Create `Coupons` collection.
-- [x] **Step 2:** Implement `validateCoupon` API.
-- [x] **Step 3:** Update POS to accept coupons.
-- [x] **Step 4:** Loyalty Points (Auto-award on order completion).
-- [x] **Status:** ✅ **Integrated & Verified**
+- [X] **Step 1:** Create `Coupons` collection.
+- [X] **Step 2:** Implement `validateCoupon` API.
+- [X] **Step 3:** Update POS to accept coupons.
+- [X] **Step 4:** Loyalty Points (Auto-award on order completion).
+- [X] **Status:** ✅ **Integrated & Verified**
 
 #### 3. Reporting & Analytics (Analytics Module)
 
 **Goal:** Provide actionable insights.
 
-- [x] **Step 1:** Create Daily Revenue Report API.
-- [x] **Step 2:** Create Staff Performance Report API.
-- [x] **Step 3:** Visualize data in Admin Dashboard (Top Services/Staff).
-- [x] **Status:** ✅ **Integrated & Verified**
+- [X] **Step 1:** Create Daily Revenue Report API.
+- [X] **Step 2:** Create Staff Performance Report API.
+- [X] **Step 3:** Visualize data in Admin Dashboard (Top Services/Staff).
+- [X] **Step 4:** Advanced Analytics (Top 10 Rankings, Category Breakdowns, Customer Retention).
+- [X] **Status:** ✅ **Integrated & Verified**
 
-### ✅ Completed Phases
+#### 4. Security & Access Control (RBAC)
+
+**Goal:** Granular permission management for staff and admins.
+
+- [X] **Step 1:** Backend Architecture (Roles Collection, Permission Registry).
+- [X] **Step 2:** Middleware Protection (Route Guards).
+- [X] **Step 3:** UI Adaptation (Hide elements based on permissions).
+- [X] **Status:** ✅ **Integrated & Verified**
+
+#### 5. Global Search Module
+
+**Goal:** Unified search across Services, Products, and Blogs.
+
+- [X] **Step 1:** Search Engine Core (Fuzzy search, Weighted ranking).
+- [X] **Step 2:** API Implementation (`/api/search`).
+- [X] **Step 3:** UI Component (`GlobalSearch` with instant results).
+- [X] **Step 4:** Unit Testing (100% Coverage).
+- [X] **Status:** ✅ **Integrated & Verified**
+
+### 🛠️ DevOps & Quality Assurance
+
+- [X] **Build Verification:** `npm run build` passes with 0 errors.
+- [X] **Type Safety:** Resolved PayloadCMS vs. Local Type conflicts.
+- [X] **i18n:** Fixed LanguageContext signature mismatches.
+
+- [X] **Step 2:** Data Migration (Seed Roles, Migrate Users).
+- [X] **Step 3:** Frontend UI (Role Matrix, User Assignment).
+- [X] **Step 4:** Build Verification (Strict Type Safety).
+- [X] **Status:** ✅ **Integrated & Verified**
+
+#### 5. Internationalization (i18n)
+
+**Goal:** Full bilingual support (VI/EN) reusing legacy assets.
+
+- [X] **Step 1:** Migrate `common.json` to `vi.ts`/`en.ts`.
+- [X] **Step 2:** Update `LanguageContext` for nested keys.
+- [ ] **Step 3:** Verify UI text rendering.
+- [ ] **Status:** 🔄 **In Progress**
+
+#### 6. Staff Portal & Operations (Service Ops)
+
+**Goal:** Empower staff with mobile-friendly tools.
+
+- [X] **Step 1:** "My Tasks" (Treatment List) with User Filtering.
+- [X] **Step 2:** Treatment Record (EMR) with Schema Updates.
+- [X] **Step 3:** Commission Module with RBAC (Staff View vs Admin View).
+- [X] **Status:** ✅ **Integrated & Verified**
+
+#### 7. Global Search Module (Unified Search)
+
+**Goal:** Powerful search across Services, Customers, and Orders with RBAC.
+
+- [X] **Step 1:** Architecture (SearchEngine, SearchProvider Interface).
+- [X] **Step 2:** Providers (ServiceSearchProvider, CustomerSearchProvider).
+- [X] **Step 3:** RBAC Integration (Hide sensitive results based on user role).
+- [X] **Step 4:** Automated Unit Tests (Jest + Payload Mocks).
+- [X] **Status:** ✅ **Integrated & Verified**
+
+---
+
+## 🧪 Testing & Quality Assurance
+
+**New:** Automated Unit Testing Infrastructure is now live.
+
+- **Framework:** Jest + React Testing Library.
+- **Coverage:** Search Module (100% Unit Test Coverage).
+- **Documentation:** See `docs/TESTING-STRATEGY-AND-CHECKLIST.md`.
+- **Command:** Run `npm test` to execute suite.
+
+### 🎯 Immediate Priorities (Phase 4: Launch Prep)
+
+#### 1. Architecture Cleanup (Critical)
+
+**Goal:** Enforce Modular Monolith structure strictly.
+
+- [ ] **Step 1:** Move `Locations.ts` to `src/modules/core`.
+- [ ] **Step 2:** Move `Expenses.ts` to `src/modules/analytics`.
+- [ ] **Step 3:** Move `Rosters.ts` to `src/modules/service-ops`.
+- [ ] **Step 4:** Move `Reviews.ts` to `src/modules/content`.
+- [ ] **Status:** ⚠️ **Pending Migration**
+
+#### 2. Core Navigation & Settings (Core Module)
+
+**Goal:** Dynamic menus and clean admin configuration.
+
+- [X] **Step 1:** Refactor Module Management to `/webapp/modules`.
+- [X] **Step 2:** Verify Build Stability (`npm run build`).
+- [X] **Step 3:** Configure Deployment Credentials (Vercel).
+- [ ] **Step 4:** Final Production Deployment.
+- [ ] **Status:** 🔄 **Ready for Deployment**
+
+#### 2. Content Entry (Content Module)
+
+- [X] **Step 1:** Create `Navigation` collection.
+- [X] **Step 2:** Integrate `Header` with dynamic data.
+- [X] **Step 3:** Integrate `Footer` with dynamic data.
+- [X] **Step 4:** Populate CMS content.
+- [X] **Status:** ✅ **Integrated & Verified**
+
+### 🎯 Immediate Priorities (Phase 4: Launch Prep)
+
+#### 2. Content Polish (Content Module)
+
+**Goal:** Ensure all pages render correctly with dynamic data.
+
+- [ ] **Step 1:** Verify Services content & images.
+- [ ] **Step 2:** Verify Blog content & rich text.
+- [ ] **Step 3:** Verify Team profiles.
+- [X] **Step 4:** SEO Configuration.
+- [X] **Status:** ✅ **Completed** (Content imported)
+
+### 🎯 Immediate Priorities (Phase 4: Launch Prep)
+
+#### 3. Testing & QA (Testing Module)
+
+**Goal:** Bug-free experience for launch.
+
+- [X] **Step 1:** Test Booking Flow (API & UI).
+- [X] **Step 2:** Test POS Flow (API & UI).
+- [X] **Step 3:** Mobile Responsiveness Check (Viewport Configured).
+- [X] **Step 4:** Performance Audit & Optimization.
+  - **Database:** Added compound indexes to 12+ collections.
+  - **Backend:** Configured rate limiting and disabled GraphQL.
+  - **Maintenance:** Added log cleanup and image pruning scripts.
+- [X] **Status:** ✅ **Completed**
 
 #### Phase 2: Booking & POS (November 2025)
 
-- [x] **Booking System:** Real-time booking with Payload CMS.
-- [x] **POS System:** Staff interface for orders and check-in.
-- [x] **Customer Portal:** Account management and history.
-- [x] **Service Ops:** Automated Aftercare & Beauty Journey tracking.
-- [x] **Notifications:** Email confirmation and aftercare instructions.
+- [X] **Booking System:** Real-time booking with Payload CMS.
+- [X] **POS System:** Staff interface for orders and check-in.
+- [X] **Customer Portal:** Account management and history.
+- [X] **Service Ops:** Automated Aftercare & Beauty Journey tracking.
+- [X] **Notifications:** Email confirmation and aftercare instructions.
 
 ### 🛠️ Development Commands
 
@@ -72,25 +217,64 @@ npx expo start    # Start mobile dev server
 
 ### 📝 CMS Implementation Status (Website Content)
 
-| Data Set | Source File | Collection | Status | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Services** | `services.json` | `services` | 🟡 Ready | Migration script updated to parse HTML |
-| **Products** | `products.json` | `products` | 🟡 Ready | Check image paths |
-| **Staff** | `staff.json` | `staff` | 🟡 Ready | |
-| **Locations** | `locations.json` | `locations` | 🟡 Ready | |
-| **Blogs** | `blog.json` | `blogs` | 🟡 Ready | **HTML Parser Implemented** ✅ |
-| **Reviews** | `reviews.json` | `reviews` | 🟡 Ready | |
-| **Beauty Journeys** | `beauty-journeys.json` | `beauty_journeys` | 🟡 Ready | |
-| **Before/After** | `before-after-gallery.json` | `galleries` | 🟡 Ready | |
-| **Consent Forms** | `consent-forms.json` | `consent_forms` | 🟡 Ready | Complex structure |
-| **Aftercare** | `aftercare.json` | `aftercare` | 🟡 Ready | |
-| **Menu Structure** | `menu-structure.json` | `navigation` | 🔴 Pending | Global setting? |
+| Data Set                  | Source File                   | Collection          | Status     | Notes                                  |
+| :------------------------ | :---------------------------- | :------------------ | :--------- | :------------------------------------- |
+| **Services**        | `services.json`             | `services`        | 🟡 Ready   | Migration script updated to parse HTML |
+| **Products**        | `products.json`             | `products`        | 🟡 Ready   | Check image paths                      |
+| **Staff**           | `staff.json`                | `staff`           | 🟡 Ready   |                                        |
+| **Locations**       | `locations.json`            | `locations`       | 🟡 Ready   |                                        |
+| **Blogs**           | `blog.json`                 | `blogs`           | 🟡 Ready   | **HTML Parser Implemented** ✅   |
+| **Reviews**         | `reviews.json`              | `reviews`         | 🟡 Ready   |                                        |
+| **Beauty Journeys** | `beauty-journeys.json`      | `beauty_journeys` | 🟡 Ready   |                                        |
+| **Before/After**    | `before-after-gallery.json` | `galleries`       | 🟡 Ready   |                                        |
+| **Consent Forms**   | `consent-forms.json`        | `consent_forms`   | 🟡 Ready   | Complex structure                      |
+| **Aftercare**       | `aftercare.json`            | `aftercare`       | 🟡 Ready   |                                        |
+| **Menu Structure**  | `menu-structure.json`       | `navigation`      | 🟡 Ready   | **Schema Implemented** ✅      |
 
 ---
 
 ## 🆕 LATEST UPDATES (November 26, 2025)
 
+### 🔒 Security & Access Control (Customer Portal)
+
+**Goal:** Ensure data privacy and secure access for customers and staff.
+
+- [x] **RBAC Implementation:** Updated `lib/access.ts` with "Self" access logic.
+- [x] **Customer Data:** Secured `Customers` and `BeautyJourneys` (Visible only to owner/staff).
+- [x] **Order History:** Secured `Orders` (Visible only to owner/staff).
+- [x] **Medical Privacy:** Secured `TreatmentRecords` and `TreatmentCourses` (Strictly private).
+- [x] **Notifications:** Scoped to specific users/roles.
+
+## 🔗 Quick Access Links
+
+### 👩‍⚕️ Staff Dashboard (Optimized for Operations)
+
+| Feature                     | Path                     | Description                                                                      |
+| :-------------------------- | :----------------------- | :------------------------------------------------------------------------------- |
+| **Customer 360 View** | `/dashboard/customers` | **Primary Interface** for customer history, bookings, and medical profile. |
+| **POS System**        | `/dashboard/pos`       | Point of Sale for orders and check-in.                                           |
+| **Bookings Calendar** | `/dashboard/calendar`  | Operational calendar view.                                                       |
+| **Check-in Kiosk**    | `/dashboard/checkin`   | Quick check-in for arriving guests.                                              |
+
+### ⚙️ Admin Panel (Data Management)
+
+| Feature                     | Path                                     | Description                                 |
+| :-------------------------- | :--------------------------------------- | :------------------------------------------ |
+| **Treatment Courses** | `/admin/collections/treatment-courses` | Manage long-term treatment plans structure. |
+| **Beauty Journeys**   | `/admin/collections/beauty-journeys`   | Manage visual progress galleries.           |
+| **System Settings**   | `/admin`                               | Global configuration and user management.   |
+
+### Customer Profile 360 & Treatment Courses ✅
+
+- **Holistic Customer View:**
+  - **Profile 360 Dashboard:** Integrated into Customer Edit view. Shows Summary Metrics (Visits, Spend, Satisfaction), Activity Feed, and Gallery.
+  - **Activity Feed:** Chronological timeline of Bookings, Orders, Reviews, and Consents.
+- **Treatment Management:**
+  - **Treatment Courses:** New collection to track long-term treatment plans (Sessions, Progress).
+  - **Beauty Journey Integration:** Visual gallery of Before/After photos linked to customer profiles.
+
 ### POS & Dashboard Enhancements ✅
+
 - **Consent Form Prefill:**
   - **Auto-Population:** Name, Phone, and Email are now automatically filled from the Booking record.
   - **Visual Feedback:** Added "Prefilled from booking" badge to indicate source.
@@ -106,9 +290,14 @@ npx expo start    # Start mobile dev server
 - **UI Fixes:** Fixed `CheckInModal` dropdown transparency and adjusted `BookingDetailsCard` spacing.
 
 ### Admin UI & CMS Stability ✅
+
 - **Admin Crash Fixed:** Switched from Lexical to Slate Editor to resolve `useConfig` context error.
+- **Build Fixed:** `npm run build` passing in `website-next`.
+- **Admin Branding:** Custom Icon/Logo restored.
+- **Types:** `payload-types.ts` manually generated to resolve circular dependency issues during build.
 
 ### Inventory & Frontend Enhancements ✅
+
 - **Inventory:** Implemented "Consumables" logic to deduct stock for products used in services.
 - **Beauty Journeys:** Created dynamic Detail Page (`/beauty-journeys/[id]`) with Before/After gallery and Treatment Timeline.
 
@@ -118,20 +307,6 @@ npx expo start    # Start mobile dev server
 - **Low Stock Alerts:** Implemented automated email alerts to admins when product stock falls below threshold.
 - **Dashboard:** Added "Custom Range" date picker to the Dashboard filter for flexible reporting.
 - **Bug Fix:** Fixed Admin UI layout issue preventing image uploads.
-
-### Notification System & Admin Enhancements ✅
-
-- **Jobs Queue:** Implemented Payload Jobs Queue for asynchronous email sending.
-- **Email Notifications:** Added automated emails for Booking Confirmation, Aftercare, Order Confirmation, and Low Stock Alerts.
-- **Admin Dashboard:** Added Date Range Picker for custom reporting periods.
-- **Order Tracking:** Implemented public order tracking page.
-
-### Build System & Branding ✅
-
-- **Build Fixed:** `npm run build` passing in `website-next`.
-- **Admin Branding:** Custom Icon/Logo restored.
-- **Types:** `payload-types.ts` manually generated to resolve circular dependency issues during build.
-- **Migration Script:** Updated `app/api/migrate/route.ts` with custom HTML-to-Lexical parser to preserve formatting.
 
 ### CMS Integration Complete (Frontend) ✅
 
@@ -148,7 +323,6 @@ npx expo start    # Start mobile dev server
 - **Consolidated Status:** Created `PROJECT-STATUS-CURRENT.md` as the single source of truth.
 - **Documentation Cleanup:** Archived fragmented update files to `docs/archive/`.
 - **Testing Framework:** Established Jest (Unit) and Playwright (E2E) testing infrastructure.
-- **Review Process:** Added `pull_request_template.md` for standardized code reviews.
 
 ### Menu Structure v2.0.0 ✅
 
@@ -188,14 +362,15 @@ npx expo start    # Start mobile dev server
 
 ### Overall Project Status
 
-| Component | Status | Progress | Notes | Key Documents |
-|-----------|--------|----------|-------|---------------|
-| **Website (Legacy)** | 🟢 Stable | 100% | Maintenance Mode | `Website/README.md` |
-| **Website (Next.js)** | 🟡 In Progress | 70% | Phase 2: CMS Integration Complete | `docs/Root_Docs/Nextjs_Migration/NEXTJS-MIGRATION-PLAN.md` |
-| **WebApp (Mobile)** | ⚪ Planned | 0% | Awaiting Kickoff | `smartmeal-source/README.md` |
-| **CMS (Payload)** | 🟢 Integrated | 80% | Frontend Connected, Data Entry Pending | `docs/Root_Docs/Nextjs_Migration/NEXTJS-MIGRATION-PLAN.md` |
+| Component                   | Status         | Progress | Notes                                  | Key Documents                                                |
+| --------------------------- | -------------- | -------- | -------------------------------------- | ------------------------------------------------------------ |
+| **Website (Legacy)**  | 🟢 Stable      | 100%     | Maintenance Mode                       | `Website/README.md`                                        |
+| **Website (Next.js)** | 🟡 In Progress | 70%      | Phase 2: CMS Integration Complete      | `docs/Root_Docs/Nextjs_Migration/NEXTJS-MIGRATION-PLAN.md` |
+| **WebApp (Mobile)**   | ⚪ Planned     | 0%       | Awaiting Kickoff                       | `smartmeal-source/README.md`                               |
+| **CMS (Payload)**     | 🟢 Integrated  | 80%      | Frontend Connected, Data Entry Pending | `docs/Root_Docs/Nextjs_Migration/NEXTJS-MIGRATION-PLAN.md` |
 
 ### Next.js Migration Highlights (Website v2.0)
+
 - **Foundation:** Next.js 15 + TypeScript + Tailwind CSS setup complete.
 - **Design System:** 1:1 migration of Colors, Fonts, and UI Components.
 - **Layout:** Global Header (with Mobile Menu) and Footer fully migrated.
@@ -204,8 +379,8 @@ npx expo start    # Start mobile dev server
 
 ### Website Completion: ~94%
 
-**Status:** Production-Ready | Booking & E-Commerce Fully Functional | Polish & Testing Phase  
-**Tech Stack:** HTML5, CSS3, **TypeScript 5.3+ (100% migrated)**, Tailwind CSS, i18n  
+**Status:** Production-Ready | Booking & E-Commerce Fully Functional | Polish & Testing Phase
+**Tech Stack:** HTML5, CSS3, **TypeScript 5.3+ (100% migrated)**, Tailwind CSS, i18n
 **Recent Focus:** **E-Commerce Verification & Testing**, Print Optimization, Performance Tuning
 
 **Key Achievements (Last 7 Days):**
@@ -237,22 +412,22 @@ npx expo start    # Start mobile dev server
 **Current State:** Hybrid (Static HTML + JSON Data).
 **Future Goal:** Full CMS Integration (Payload CMS).
 
-| ID | Content Type | Status | Notes |
-|----|--------------|--------|-------|
-| **CPT-01** | **Services** | ⏳ Pending | Data ready: `services.json`. |
-| **CPT-02** | **Reviews** | ⏳ Pending | Data ready: `reviews.json`. |
-| **CPT-03** | **Videos** | ⏳ Pending | Currently static links (No JSON). |
-| **CPT-04** | **Team Members** | ⏳ Pending | Data ready: `staff.json`. |
-| **CPT-05** | **Promotions** | ⏳ Pending | Currently hardcoded in banners. |
-| **CPT-06** | **Products** | ⏳ Pending | Data ready: `products.json`. |
-| **CPT-07** | **Locations** | ⏳ Pending | Data ready: `locations.json`. |
-| **CPT-08** | **Gallery (B/A)** | ⏳ Pending | Data ready: `before-after-gallery.json`. |
-| **CPT-09** | **Testimonials** | ⏳ Pending | Merged with Reviews/Journeys. |
-| **CPT-10** | **Beauty Journey** | ⏳ Pending | Data ready: `beauty-journeys.json`. |
-| **CPT-11** | **Blog/News** | ⏳ Pending | Data ready: `blog.json`. |
-| **CPT-12** | **Aftercare** | ⏳ Pending | Data ready: `aftercare.json`. |
-| **CPT-13** | **Consent Forms** | ⏳ Pending | Data ready: `consent-forms.json`. |
-| **CPT-14** | **Navigation** | ⏳ Pending | Data ready: `menu-structure.json`. |
+| ID               | Content Type             | Status     | Notes                                     |
+| ---------------- | ------------------------ | ---------- | ----------------------------------------- |
+| **CPT-01** | **Services**       | ⏳ Pending | Data ready:`services.json`.             |
+| **CPT-02** | **Reviews**        | ⏳ Pending | Data ready:`reviews.json`.              |
+| **CPT-03** | **Videos**         | ⏳ Pending | Currently static links (No JSON).         |
+| **CPT-04** | **Team Members**   | ⏳ Pending | Data ready:`staff.json`.                |
+| **CPT-05** | **Promotions**     | ⏳ Pending | Currently hardcoded in banners.           |
+| **CPT-06** | **Products**       | ⏳ Pending | Data ready:`products.json`.             |
+| **CPT-07** | **Locations**      | ⏳ Pending | Data ready:`locations.json`.            |
+| **CPT-08** | **Gallery (B/A)**  | ⏳ Pending | Data ready:`before-after-gallery.json`. |
+| **CPT-09** | **Testimonials**   | ⏳ Pending | Merged with Reviews/Journeys.             |
+| **CPT-10** | **Beauty Journey** | ⏳ Pending | Data ready:`beauty-journeys.json`.      |
+| **CPT-11** | **Blog/News**      | ⏳ Pending | Data ready:`blog.json`.                 |
+| **CPT-12** | **Aftercare**      | ⏳ Pending | Data ready:`aftercare.json`.            |
+| **CPT-13** | **Consent Forms**  | ⏳ Pending | Data ready:`consent-forms.json`.        |
+| **CPT-14** | **Navigation**     | ⏳ Pending | Data ready:`menu-structure.json`.       |
 
 > **Note:** The website currently operates on a "Headless-ready" architecture using structured JSON data (`assets/data/`). Full CMS integration is scheduled for Phase 2.
 

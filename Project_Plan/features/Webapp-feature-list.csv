@@ -3,20 +3,20 @@
 1,Quản lý Đa Chi Nhánh,"Quản lý tập trung và riêng biệt (dữ liệu, giá, kho, nhân viên) theo từng chi nhánh. 📍 3 chi nhánh: Mississauga (Primary - 800 Dundas St E), Scarborough (3280 Midland Ave), North York (3240 Dufferin St).",,🔄 Updated location info
 2,"Hệ thống POS 
 (Điểm Bán Hàng)","Giao diện cảm ứng, thao tác đơn giản, hỗ trợ thanh toán đa dạng. Tiện ích QR Code cho thanh toán và Check-in.",
-3,Quản lý Phân Quyền User,"Phân quyền chi tiết (Quản lý cấp cao, Quản lý Chi nhánh, Nhân viên, Kế toán) để giới hạn truy cập.",
-4,Quản lý Kho Hàng,"Quản lý nhập/xuất, định lượng nguyên vật liệu cho dịch vụ, cảnh báo tồn kho.",
-5,Quản lý Nhân sự & Chấm công,"Lịch làm việc, tính lương/hoa hồng. Chấm công nhanh bằng QR Code/ứng dụng di động.",
-6,Báo cáo & Phân tích,"Báo cáo doanh thu, hiệu suất nhân viên, tình hình kinh doanh tổng thể và chi tiết theo chi nhánh.",✅ Integrated (Basic Revenue Report)
+3,Quản lý Phân Quyền User,"Phân quyền chi tiết (Quản lý cấp cao, Quản lý Chi nhánh, Nhân viên, Kế toán) để giới hạn truy cập.",✅ Integrated (Backend) - `lib/access.ts`
+4,Quản lý Kho Hàng,"Quản lý nhập/xuất, định lượng nguyên vật liệu cho dịch vụ, cảnh báo tồn kho.",✅ Integrated (Nov 2025) - StockLevels & Movements
+5,Quản lý Nhân sự & Chấm công,"Lịch làm việc, tính lương/hoa hồng. Chấm công nhanh bằng QR Code/ứng dụng di động.",✅ Integrated (Nov 2025) - Rosters & Staff Dashboard
+6,Báo cáo & Phân tích,"Báo cáo doanh thu, hiệu suất nhân viên, tình hình kinh doanh tổng thể và chi tiết theo chi nhánh.",✅ Integrated (Nov 2025) - Finance Module
 ,CRM & Trải Nghiệm Khách Hàng,,
 7,Đặt lịch Trực Tuyến (Booking) & E-commerce,"Hệ thống Booking 24/7 (web/app), bán sản phẩm/voucher online.",✅ Integrated (Nov 2025),
 8,Quản lý Check-in/Check-out,Check-in nhanh bằng quét QR Code booking hoặc mã khách hàng.,✅ Integrated (Nov 2025),
-9,Hệ thống Thông báo + PWA,"Thông báo tự động qua SMS/Email cho khách hàng (nhắc lịch, xác nhận) và nhân viên/quản lý, Push Notification (thông báo trên web app mobile PWA)",
+9,Hệ thống Thông báo + PWA,"Thông báo tự động qua SMS/Email cho khách hàng (nhắc lịch, xác nhận) và nhân viên/quản lý, Push Notification (thông báo trên web app mobile PWA)",✅ Integrated (Nov 2025) - Push & Email
 10,Tiện ích Shortlink,"Tự động tạo shortlink rút gọn cho Booking Form, Voucher, hoặc chiến dịch marketing để dễ dàng chia sẻ.",
 ,Tuân Thủ & Tiêu Chuẩn Châu Âu (EU),,
-11,Quản lý Consent Form (Biểu mẫu Đồng ý),Hỗ trợ tạo mẫu động và bắt buộc gán Consent Form theo TỪNG DỊCH VỤ CỤ THỂ (bao gồm ký điện tử).,
-12,Tuân thủ GDPR,"Quản lý Opt-in, hỗ trợ Quyền ""Được lãng quên"" và Quyền truy xuất dữ liệu cá nhân.",
-13,Kế toán & Thuế,Quản lý VAT Đa Mức (theo dịch vụ/sản phẩm) và xử lý Tiền Tips (Gratuities) riêng biệt. Xuất hóa đơn theo tiêu chuẩn EU.,
-14,Biểu mẫu Tư vấn,Quản lý các Biểu mẫu Tư vấn/Sức khỏe (Consultation/Health Form) bắt buộc trước dịch vụ.,
+11,Quản lý Consent Form (Biểu mẫu Đồng ý),Hỗ trợ tạo mẫu động và bắt buộc gán Consent Form theo TỪNG DỊCH VỤ CỤ THỂ (bao gồm ký điện tử).,✅ Integrated (Nov 2025) - Digital Signatures & EMR
+12,Tuân thủ GDPR,"Quản lý Opt-in, hỗ trợ Quyền ""Được lãng quên"" và Quyền truy xuất dữ liệu cá nhân.",✅ Integrated (Nov 2025) - Cookie & Welcome Popup
+13,Kế toán & Thuế,Quản lý VAT Đa Mức (theo dịch vụ/sản phẩm) và xử lý Tiền Tips (Gratuities) riêng biệt. Xuất hóa đơn theo tiêu chuẩn EU.,✅ Integrated (Settings) - FinanceSettings
+14,Biểu mẫu Tư vấn,Quản lý các Biểu mẫu Tư vấn/Sức khỏe (Consultation/Health Form) bắt buộc trước dịch vụ.,✅ Integrated (Nov 2025) - Clinical Records
 ,Marketing & Chiến dịch (Campaign Management),,
 15,Quản lý Chiến dịch (Coupon & Gift Card),Tạo và theo dõi hiệu quả Coupon/Mã giảm giá và Thẻ Quà tặng (Gift Card).,
 16,Thư viện Mẫu (Theme Template),"Cung cấp Template cho các dịp lễ, ngày kỷ niệm để tạo Email/Voucher/Gift Card điện tử nhanh chóng.",
@@ -25,11 +25,11 @@
 19,AI Chatbot,Tích hợp chatbot AI hỗ trợ tư vấn,"Chatbot đơn giản, AI API Wraper (phát sinh phí API khi sử dụng)",
 ,Tích hợp Website E-Commerce & Admin,,,
 20,🆕 Unified POS (Services + Products),"Admin panel với UNIFIED screen cho booking services + selling products (không tách riêng). Database schema: UnifiedOrder với OrderItem.type: 'service' | 'product'.","🔴 CRITICAL - Documented in PROJECT-STRUCTURE-ANALYSIS.md Section VII",✅ Integrated (Nov 2025)
-21,🆕 Đồng bộ Product Inventory,"Đồng bộ product catalog từ website (products.json) vào admin panel. Quản lý stock, low inventory alerts.","Phụ thuộc: Website E-Commerce (✅ DONE 98%)",⏳ Planned (Nov 2025)
+21,🆕 Đồng bộ Product Inventory,"Đồng bộ product catalog từ website (products.json) vào admin panel. Quản lý stock, low inventory alerts.","Phụ thuộc: Website E-Commerce (✅ DONE 98%)",✅ Integrated (Nov 2025)
 22,🆕 Quản lý Đơn hàng Website,"Admin panel hiển thị đơn hàng từ website e-commerce (cart, payment, thankyou). Order tracking, status updates.","Phụ thuộc: Website E-Commerce (✅ DONE 98%)",✅ Integrated (Nov 2025)
-23,🆕 Sales Analytics (Product Revenue),"Báo cáo doanh thu từ bán sản phẩm (retail), tách biệt với doanh thu dịch vụ. Charts, KPIs.",Complement với Feature #6 (Báo cáo & Phân tích),✅ Integrated (Basic Revenue Report)
-24,🆕 Beauty Journey (Marketing Showcase),"Lưu lịch sử treatment của khách hàng (services used, products purchased, before/after photos) cho mục đích MARKETING PUBLIC.","⚠️ PUBLIC CONTENT ONLY. Separate from Clinical Records.",⏳ Planned (Nov 2025)
-25,🆕 Aftercare Management,"Quản lý aftercare instructions cho từng dịch vụ. Tự động gửi email/SMS aftercare checklist sau khi hoàn thành treatment.","Phụ thuộc: Website đã có aftercare data (✅ DONE 10 services)",⏳ Planned (Nov 2025)
-26,🆕 Therapist Scheduling,"Lịch làm việc của therapist với time slots, service assignment, room allocation. Avoid double booking.","Complement với Feature #5 (Quản lý Nhân sự)",✅ Integrated (Admin Assignment UI Added)
+23,🆕 Sales Analytics (Product Revenue),"Báo cáo doanh thu từ bán sản phẩm (retail), tách biệt với doanh thu dịch vụ. Charts, KPIs.",Complement với Feature #6 (Báo cáo & Phân tích),✅ Integrated (Nov 2025) - Finance Module
+24,🆕 Beauty Journey (Marketing Showcase),"Lưu lịch sử treatment của khách hàng (services used, products purchased, before/after photos) cho mục đích MARKETING PUBLIC.","⚠️ PUBLIC CONTENT ONLY. Separate from Clinical Records.",✅ Integrated (Nov 2025) - Customer 360
+25,🆕 Aftercare Management,"Quản lý aftercare instructions cho từng dịch vụ. Tự động gửi email/SMS aftercare checklist sau khi hoàn thành treatment.","Phụ thuộc: Website đã có aftercare data (✅ DONE 10 services)",✅ Integrated (Nov 2025) - Automated Emails
+26,🆕 Therapist Scheduling,"Lịch làm việc của therapist với time slots, service assignment, room allocation. Avoid double booking.","Complement với Feature #5 (Quản lý Nhân sự)",✅ Integrated (Nov 2025) - Rosters Collection
 27,🆕 SmartMeal POS Adaptation,"Adapt SmartMeal source code (120+ components) cho IVY Spa admin panel. Reuse 90% codebase, save $20k-$25k development cost.","Reference: SMARTMEAL-ADAPTATION-ANALYSIS (Parts 1-2), Timeline: 2-3 months",✅ Integrated (Nov 2025)
-28,🆕 Clinical Treatment Records (Internal),"Ghi chép hồ sơ điều trị nội bộ (Medical History, Treatment Notes, Parameters). Bảo mật, chỉ lưu hành nội bộ.","⚠️ INTERNAL ONLY. Staff App Feature.",✅ Integrated (UI Added)
+28,🆕 Clinical Treatment Records (Internal),"Ghi chép hồ sơ điều trị nội bộ (Medical History, Treatment Notes, Parameters). Bảo mật, chỉ lưu hành nội bộ.","⚠️ INTERNAL ONLY. Staff App Feature.",✅ Integrated (Nov 2025) - EMR Compliance

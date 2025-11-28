@@ -1,0 +1,231 @@
+import { CollectionConfig } from 'payload';
+import { deductStockOnOrder } from '../hooks/deductStockOnOrder';
+import { awardPointsOnOrder } from '../../marketing/hooks/awardPointsOnOrder';
+import { sendOrderConfirmation } from '../hooks/sendOrderConfirmation';
+import { canReadOrders, isAdmin } from '@/lib/access';
+
+const Orders: CollectionConfig = {
+  slug: 'orders',
+  hooks: {
+    afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation],
+  },
+  indexes: [
+    {
+      fields: ['location', 'createdAt'],
+    },
+    {
+      fields: ['customer', 'createdAt'],
+    },
+    {
+      fields: ['status'],
+    },
+  ],
+  labels: {
+    singular: 'Order',
+    plural: 'Orders',
+  },
+  admin: {
+    useAsTitle: 'id',
+    group: 'Sales',
+    defaultColumns: ['createdAt', 'status', 'total', 'location', 'customerInfo'],
+  },
+  access: {
+    read: canReadOrders,
+    create: () => true, // Public creation allowed (e.g. checkout)
+    update: isAdmin, // Only admin can update orders manually for now (or staff via POS)
+    delete: isAdmin,
+  },
+  fields: [
+    {
+      name: 'status',
+      type: 'select',
+      defaultValue: 'pending',
+      options: [
+        { label: 'Pending', value: 'pending' },
+        { label: 'Processing', value: 'processing' },
+        { label: 'Completed', value: 'completed' },
+        { label: 'Cancelled', value: 'cancelled' },
+      ],
+      required: true,
+    },
+    {
+      name: 'source',
+      type: 'select',
+      defaultValue: 'customer',
+      options: [
+        { label: 'Customer (Online)', value: 'customer' },
+        { label: 'POS (Staff)', value: 'pos' },
+        { label: 'WebApp (Dashboard)', value: 'webapp' },
+        { label: 'Import', value: 'import' },
+      ],
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'items',
+      type: 'array',
+      required: true,
+      fields: [
+        {
+          name: 'type',
+          type: 'select',
+          options: [
+            { label: 'Service', value: 'service' },
+            { label: 'Product', value: 'product' },
+          ],
+          required: true,
+        },
+        {
+          name: 'product',
+          type: 'relationship',
+          relationTo: 'products',
+          admin: {
+            condition: (data, siblingData) => siblingData?.type === 'product',
+          },
+        },
+        {
+          name: 'service',
+          type: 'relationship',
+          relationTo: 'services',
+          admin: {
+            condition: (data, siblingData) => siblingData?.type === 'service',
+          },
+        },
+        {
+          name: 'quantity',
+          type: 'number',
+          required: true,
+          min: 1,
+          defaultValue: 1,
+        },
+        {
+          name: 'price',
+          type: 'number',
+          required: true,
+        },
+        {
+          name: 'staff',
+          type: 'relationship',
+          relationTo: 'staff',
+          required: false,
+        },
+      ],
+    },
+    {
+      name: 'total',
+      type: 'number',
+      required: true,
+    },
+    {
+      name: 'coupon',
+      type: 'relationship',
+      relationTo: 'coupons',
+      required: false,
+    },
+    {
+      name: 'discount',
+      type: 'number',
+      defaultValue: 0,
+    },
+    {
+      name: 'booking',
+      type: 'relationship',
+      relationTo: 'bookings',
+      required: false,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'tips',
+      type: 'array',
+      fields: [
+        {
+          name: 'staff',
+          type: 'relationship',
+          relationTo: 'staff',
+          required: true,
+        },
+        {
+          name: 'amount',
+          type: 'number',
+          required: true,
+          min: 0,
+        },
+      ],
+    },
+    {
+      name: 'totalTip',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        readOnly: true,
+      },
+    },
+    {
+      name: 'customer',
+      type: 'relationship',
+      relationTo: 'customers',
+      index: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'customerInfo',
+      type: 'group',
+      fields: [
+        { name: 'fullName', type: 'text', required: true },
+        { name: 'email', type: 'email' },
+        { name: 'phone', type: 'text', required: true },
+        { name: 'address', type: 'textarea' },
+        {
+            name: 'user',
+            type: 'relationship',
+            relationTo: 'users',
+            required: false,
+        }
+      ],
+    },
+    {
+      name: 'paymentMethod',
+      type: 'select',
+      options: [
+        { label: 'Cash', value: 'cash' },
+        { label: 'Credit Card', value: 'credit_card' },
+        { label: 'Bank Transfer', value: 'bank_transfer' },
+      ],
+    },
+    {
+      name: 'location',
+      type: 'relationship',
+      relationTo: 'locations',
+      required: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'affiliateCode',
+      type: 'text',
+      admin: {
+        description: 'Code of the partner/affiliate who referred this order',
+      },
+    },
+    {
+      name: 'referralSource',
+      type: 'select',
+      options: [
+        { label: 'Facebook', value: 'facebook' },
+        { label: 'Instagram', value: 'instagram' },
+        { label: 'Google', value: 'google' },
+        { label: 'Friend', value: 'friend' },
+        { label: 'Walk-in', value: 'walk-in' },
+        { label: 'Other', value: 'other' },
+      ],
+    },
+  ],
+};
+
+export default Orders;

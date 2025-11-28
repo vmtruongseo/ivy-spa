@@ -71,6 +71,10 @@
 - [X] **Booking Status Flow Update** - Added `no-show` status and updated Calendar UI to support it.
 - [X] **Notification System (Phase 5)** - Complete implementation of Push Notifications, Scheduled/Recurring logic, and Automated Reminders (24h/1h/Birthday/Re-booking).
 - [X] **Consent Form Prefill & API Consistency** - Implemented auto-population of customer data in forms and standardized API payloads across POS and Dashboard.
+- [X] **Treatment Courses Collection** - Created new collection for managing long-term treatment plans with session tracking.
+- [X] **Customer Profile 360** - Implemented holistic dashboard in Admin with Activity Feed, Summary Metrics, and Gallery.
+- [X] **Beauty Journey Integration** - Connected Beauty Journeys and Treatment Records to the Customer Profile 360 view.
+- [X] **Build System Verification** - Resolved all TypeScript errors related to new collections and components.
 
 ### ✅ TODO 1: i18n Translation Gaps (COMPLETED ✅)
 

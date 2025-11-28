@@ -19,6 +19,103 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.9.7] - 2025-11-28
+
+### 🚀 Major Features & Modules
+- **Dynamic Location System**:
+  - Replaced hardcoded location data with dynamic fetching from CMS (`getLocations` API).
+  - Updated `WelcomePopup` to display real-time branch options (Mississauga, Scarborough, North York).
+  - Integrated `ClientOverlays` with server-side location data injection.
+- **Advanced Seed Data System**:
+  - **Bilingual Support**: Implemented full English/Vietnamese data seeding for Staff and Users.
+  - **Real Staff Profiles**: Added detailed profiles for Ivy Nguyen, Thanh Phan, and Dr. Johnny Nguyen.
+  - **Accurate Locations**: Updated seed scripts with precise coordinates, hours, and addresses for all 3 branches.
+  - **Stability**: Fixed API route 500 errors and optimized query logic.
+
+### 📦 Module Consolidations (Formalized)
+- **AI Chatbot Module**:
+  - RAG-ready `KnowledgeBase` collection.
+  - Floating `ChatWidget` UI with LLM integration hooks.
+- **Analytics Module**:
+  - Real-time Revenue Dashboard using `recharts`.
+  - Daily/Monthly sales tracking and staff performance reports.
+- **EMR Module (Clinical)**:
+  - `TreatmentRecords` with digital signatures and 24h auto-lock compliance.
+  - `TreatmentCourses` for tracking long-term treatment plans.
+- **HR & Payroll Module**:
+  - GPS/Wifi-based Attendance tracking.
+  - Automated Payroll generation (Salary + Commission).
+- **Inventory Module**:
+  - Purchase Order workflow (Draft -> Received).
+  - Real-time stock level tracking per branch.
+- **Marketing Module**:
+  - Coupon and Voucher management systems.
+  - Campaign manager for Email/SMS blasts.
+
+### 🛠️ Technical Improvements
+- **Server Stability**: Resolved `UntrustedHost` errors in Auth.js configuration.
+- **Environment Config**: Optimized `.env` handling for local vs production builds.
+- **Data Integrity**: Fixed validation logic in `seed-users-standalone.ts` to ensure correct relationship mapping.
+
+---
+
+## [1.9.6] - 2025-11-26
+
+### Added
+- **HR Module**:
+  - **Staff Dashboard**: Comprehensive view (`/admin/staff/[id]`) with real-time KPIs (Revenue, Bookings, Rating).
+  - **Roster Management**: Ability to assign shifts (Morning/Afternoon/Evening) via `CreateShiftDialog`.
+  - **Performance Reviews**: System for tracking qualitative feedback and scores (`PerformanceReviews` collection).
+  - **Certifications**: Tracking for medical licenses and expiry dates.
+- **UI Components**:
+  - **Avatar**: Added `@/components/ui/avatar` (shadcn/ui) to fix build errors.
+  - **Dialogs**: Added `CreateShiftDialog` and `CreateReviewDialog` for admin actions.
+
+### Changed
+- **Users Schema**: Added `staffGrade`, `certifications`, and `image` fields.
+- **Access Control**: Enforced Branch Manager restrictions on Staff Listing pages.
+- **Documentation**: Created `docs/HR-MODULE-AND-ADMIN-UPDATES-2025-11-26.md`.
+
+---
+
+## [1.9.5] - 2025-11-26
+
+### Added
+
+- **Testing & QA**:
+  - **Automated Scripts**: Added `test-booking-flow.ts` and `test-pos-flow.ts` for backend logic verification.
+  - **Content Audit**: Added `audit-content.ts` for identifying missing CMS data.
+  - **Data Seeding**: Added `seed-navigation-standalone.ts` for populating global navigation menus.
+  - **Documentation**: Added `TESTING-REPORT-2025-11-26.md` and updated `ROLE-PERMISSION-MATRIX.md` with testing strategy.
+- **EMR Compliance**:
+  - **Record Locking**: Implemented 24-hour auto-lock for `TreatmentRecords` to meet medical compliance standards.
+  - **Clinical Settings**: Added Global Config for managing compliance rules (Locking, Signatures).
+  - **Treatment Courses**: Added new collection for tracking multi-session treatment plans.
+- **Admin Panel Expansion**:
+  - **Finance**: Added Finance management pages (`/admin/finance`).
+  - **Inventory**: Added Inventory management pages (`/admin/inventory`).
+  - **Settings**: Added System Settings pages (`/admin/settings`).
+- **Review System**:
+  - **Automation**: Implemented `sendBookingEmailTask` for post-service review requests.
+  - **UI**: Created `/reviews/new` page for customer feedback.
+
+### Enhanced
+
+- **POS System**:
+  - **Visual Overtime**: Added red border and "Overtime" badge to booking cards for immediate staff awareness.
+  - **Split Staff**: Updated `CheckInModal` to support assigning different staff to individual services in a multi-service booking.
+- **Mobile Experience**:
+  - **Viewport Config**: Optimized `layout.tsx` viewport settings for consistent mobile rendering.
+- **Navigation**:
+  - **Dynamic Menus**: Migrated Header/Footer to use database-driven `Navigation` collection.
+
+### Fixed
+
+- **Backend Logic**:
+  - **Booking Schema**: Corrected `customer` field group structure to support Guest bookings.
+  - **Inventory Logic**: Fixed `StockLevel` validation and deduction logic in POS flow.
+  - **Order Schema**: Resolved enum mismatches for `product` vs `service` items.
+
 ## [1.9.4] - 2025-11-26
 
 ### Added

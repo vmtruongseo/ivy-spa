@@ -1,6 +1,7 @@
 # IVY SPA Design System - Quick Start
 
 ## 🎨 Design Philosophy
+
 **"Timeless Elegance over Trendy Flashiness"**
 
 Inspired by Tiffany & Co. and TR Spa luxury principles.
@@ -10,14 +11,17 @@ Inspired by Tiffany & Co. and TR Spa luxury principles.
 ## ⚡ Critical Rules (NEVER VIOLATE)
 
 ### 1. Contrast Requirements
+
 ```
 ✅ PASS:  white text on dark (#2B2C28)     - 15:1
 ✅ PASS:  dark text on Tiffany (#0ABAB5)   - 7:1
 ❌ FAIL:  white text on Tiffany (#0ABAB5)  - 2.1:1
 ❌ FAIL:  white text on Gold (#BF9850)     - 2.8:1
+
 ```
 
 ### 2. Futura Font Weight Limit
+
 ```
 ✅ font-weight: 300-500  (Light, Book, Regular)
 ❌ font-weight: 600-800  (Semibold, Bold) - ILLEGIBLE!
@@ -25,7 +29,11 @@ Inspired by Tiffany & Co. and TR Spa luxury principles.
 
 **For bold text, use Montserrat instead.**
 
-### 3. Color Distribution
+### 3. Color Distribution❌ FAIL:  white text on Tiffany (#0ABAB5)  - 2.1:1 
+
+❌ FAIL:  white text on Gold (#BF9850)     - 2.8:1❌ FAIL:  white text on Tiffany (#0ABAB5)  - 2.1:1
+❌ FAIL:  white text on Gold (#BF9850)     - 2.8:1
+
 - 85% White (`#FFFAFB`)
 - 10% Text (`#2B2C28`)
 - 4% Tiffany Blue (`#0ABAB5`)

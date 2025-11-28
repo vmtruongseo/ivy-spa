@@ -42,7 +42,7 @@ IVY Beauty & Spa is a luxury medical aesthetics brand specializing in melasma an
 #### ❌ FORBIDDEN Color Combinations:
 ```css
 /* NEVER USE THESE - FAIL WCAG AA */
-.bad-contrast-1 { background: #0ABAB5; color: white; } /* Contrast 2.1:1 ❌ */
+.bad-contrast-1 { background: #0ABAB5; color: white; } /* Contrast 2.1:1 ❌ (Forbidden for text < 18px) */
 .bad-contrast-2 { background: #BF9850; color: white; } /* Contrast 2.8:1 ❌ */
 .bad-contrast-3 { background: #0ABAB5; color: #BF9850; } /* Hard to read ❌ */
 ```

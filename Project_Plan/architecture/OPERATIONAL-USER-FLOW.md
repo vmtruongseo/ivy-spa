@@ -53,6 +53,48 @@ sequenceDiagram
     end
 ```
 
+## 🔄 Detailed Feature Flow Mapping
+
+### 1. Booking & Scheduling Flow
+- **User:** Customer
+- **Interface:** Website (`/booking`)
+- **Modules:** `Service Ops` (Bookings), `Core` (Notifications)
+- **Flow:**
+    1. Select Service -> Check Availability (`GET /api/booking/slots`)
+    2. Select Staff (Optional) -> Reserve Slot
+    3. Enter Details -> Create Booking (`POST /api/bookings`)
+    4. System -> Send Confirmation (Email/SMS)
+
+### 2. Check-in & Consent Flow
+- **User:** Receptionist / Customer
+- **Interface:** POS / Kiosk (`/dashboard/checkin`)
+- **Modules:** `Service Ops` (Consents), `EMR` (Records)
+- **Flow:**
+    1. Scan QR / Search Booking -> Retrieve Details
+    2. Generate Consent Forms -> Display on Tablet
+    3. Customer Signs -> Save Signature (`POST /api/signed-consents`)
+    4. Update Status -> "Checked In"
+
+### 3. Service Execution & EMR Flow
+- **User:** Therapist / Doctor
+- **Interface:** Staff App (`/staff/schedule`)
+- **Modules:** `EMR` (Treatment Records), `Inventory` (Consumables)
+- **Flow:**
+    1. View Schedule -> Open Patient Record
+    2. Review History -> Start Treatment
+    3. Record Notes/Photos -> Save Record (`POST /api/emr/records`)
+    4. Deduct Consumables -> Update Inventory
+
+### 4. Checkout & Payment Flow
+- **User:** Receptionist
+- **Interface:** POS (`/pos`)
+- **Modules:** `Sales` (Orders), `CRM` (Loyalty), `Marketing` (Coupons)
+- **Flow:**
+    1. Review Order -> Add Retail Products
+    2. Apply Coupon/Points -> Calculate Total
+    3. Process Payment -> Update Order Status (`PATCH /api/orders`)
+    4. Award Points -> Send Receipt
+
 ## 🧩 Module & Role Mapping
 
 | Phase                 | System Module                            | Primary User                         | Key Actions                                                                                                        | Data State                                                          | Status                 |
@@ -112,3 +154,68 @@ sequenceDiagram
   3. Payment processed (Cash/Card/Transfer).
   4. Loyalty points updated.
   5. Aftercare guide sent via Email/Zalo (triggered by system).
+
+## 🔐 Role-Based Access & Feature Maps
+
+### 1. Customer (Guest & Member)
+**Access Points:**
+- **Public Website:** [`/`](/) - Browse services & promotions.
+- **Booking Portal:** [`/booking`](/booking) - Make appointments.
+- **Member Portal:** [`/portal`](/portal) - View history, points, rewards.
+
+```mermaid
+graph LR
+    C[Customer] --> Browse[Browse Services]
+    C --> Book[Book Appointment]
+    C --> CheckIn[Self Check-in QR]
+    C --> Portal[Member Portal]
+    Portal --> History[View History]
+    Portal --> Rewards[Redeem Points]
+```
+
+### 2. Receptionist (Front Desk)
+**Access Points:**
+- **POS System:** [`/pos`](/webapp/pos) - Sales & Checkout.
+- **Check-in Kiosk:** [`/dashboard/checkin`](/webapp/checkin) - Guest intake.
+- **Booking Calendar:** [`/dashboard/calendar`](/webapp/calendar) - Schedule management.
+
+```mermaid
+graph LR
+    R[Receptionist] --> Cal[Manage Calendar]
+    R --> CheckIn[Process Check-in]
+    R --> POS[POS Checkout]
+    R --> CRM[Customer Lookup]
+    CheckIn --> Consent[Verify Consent]
+    POS --> Payment[Process Payment]
+```
+
+### 3. Therapist / Doctor (Clinical Staff)
+**Access Points:**
+- **My Schedule:** [`/staff/schedule`](/staff/schedule) - Daily appointments.
+- **EMR System:** [`/staff/emr`](/staff/emr) - Treatment records.
+- **Commission View:** [`/staff/performance`](/staff/performance) - Track earnings.
+
+```mermaid
+graph LR
+    S[Staff] --> Sched[View Schedule]
+    S --> EMR[Clinical Records]
+    S --> Inv[Request Supplies]
+    EMR --> Hist[View Medical History]
+    EMR --> Notes[Write Treatment Notes]
+    EMR --> Photos[Upload Before/After]
+```
+
+### 4. Manager / Admin
+**Access Points:**
+- **Admin Dashboard:** [`/admin`](/admin) - CMS & System config.
+- **Reports Center:** [`/webapp/reports`](/webapp/reports) - Analytics.
+- **Inventory:** [`/webapp/inventory`](/webapp/inventory) - Stock management.
+
+```mermaid
+graph LR
+    M[Manager] --> Dash[Dashboard Overview]
+    M --> Staff[Staff Management]
+    M --> Inv[Inventory Control]
+    M --> Mkt[Marketing Campaigns]
+    M --> Fin[Financial Reports]
+```
