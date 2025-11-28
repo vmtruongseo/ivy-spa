@@ -9,7 +9,7 @@ type Language = 'vi' | 'en';
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (key: string) => string;
+  t: (key: string, defaultValue?: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -35,7 +35,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('language', lang);
   };
 
-  const t = (key: string) => {
+  const t = (key: string, defaultValue?: string) => {
     const keys = key.split('.');
     let value: any = translations[language];
     
@@ -43,11 +43,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (value && typeof value === 'object' && k in value) {
         value = value[k];
       } else {
-        return key;
+        return defaultValue || key;
       }
     }
     
-    return typeof value === 'string' ? value : key;
+    return typeof value === 'string' ? value : (defaultValue || key);
   };
 
   return (

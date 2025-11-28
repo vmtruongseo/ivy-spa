@@ -27,6 +27,7 @@ const mapPayloadToProduct = (doc: any): Product => {
     image: doc.imageUrl || (doc.image?.url ? doc.image.url : '/images/products/placeholder.jpg'),
     images: doc.images?.map((img: any) => img.url || img) || [],
     description: doc.description || { vi: '', en: '' },
+    content: doc.content,
     shortDescription: doc.shortDescription || { vi: '', en: '' },
     ingredients: doc.ingredients || { vi: '', en: '' },
     howToUse: doc.howToUse || { vi: '', en: '' },

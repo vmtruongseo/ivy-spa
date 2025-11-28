@@ -21,7 +21,7 @@ export function InstallPrompt() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-4 md:right-auto md:w-96 z-50 animate-in slide-in-from-bottom-4 fade-in">
+    <div className="fixed bottom-24 md:bottom-4 left-4 right-4 md:left-4 md:right-auto md:w-96 z-50 animate-in slide-in-from-bottom-4 fade-in">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-4 border border-gray-200 dark:border-gray-700">
         <div className="flex items-start justify-between">
           <div className="flex-1">
@@ -47,9 +47,9 @@ export function InstallPrompt() {
                 }}
               >
                 <Share className="w-4 h-4" />
-                <span>Tap Share</span>
+                <span>Chia sẻ</span>
                 <span>→</span>
-                <span className="font-medium">Add to Home Screen</span>
+                <span className="font-medium">Thêm vào Màn hình chính</span>
               </button>
             ) : (
               <button
@@ -57,7 +57,7 @@ export function InstallPrompt() {
                 className="flex items-center gap-2 bg-ivy-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-ivy-primary-dark transition-colors"
               >
                 <Download className="w-4 h-4" />
-                Install App
+                Cài Đặt Ngay
               </button>
             )}
           </div>

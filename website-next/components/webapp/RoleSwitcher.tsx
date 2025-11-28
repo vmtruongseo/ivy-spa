@@ -32,8 +32,8 @@ export function RoleSwitcher() {
     setIsMounted(true);
   }, []);
 
-  // Only show in development and after mount to prevent hydration mismatch
-  if (process.env.NODE_ENV !== "development" || !isMounted) {
+  // Only show after mount to prevent hydration mismatch
+  if (!isMounted) {
     return null;
   }
 

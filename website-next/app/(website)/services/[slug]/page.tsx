@@ -122,6 +122,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           vi: 'Mô tả dịch vụ đang cập nhật...',
           en: 'Service description updating...',
         },
+        content: doc.content,
         slug: doc.slug,
         isFree: doc.isFree,
         highlights: doc.highlights,

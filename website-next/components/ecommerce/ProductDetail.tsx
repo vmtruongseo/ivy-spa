@@ -12,6 +12,7 @@ import { Container } from '@/components/ui/container';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getProductImage, DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
+import { RichText } from '@/components/ui/RichText';
 
 interface ProductDetailProps {
   product: Product;
@@ -246,7 +247,11 @@ export function ProductDetail({ product }: ProductDetailProps) {
               </TabsList>
               
               <TabsContent value="description" className="prose prose-sm max-w-none text-gray-600">
-                <div dangerouslySetInnerHTML={{ __html: product.description[language] }} />
+                {product.content ? (
+                  <RichText content={product.content} />
+                ) : (
+                  <div dangerouslySetInnerHTML={{ __html: product.description[language] }} />
+                )}
                 
                 {product.benefits && (
                   <div className="mt-6">

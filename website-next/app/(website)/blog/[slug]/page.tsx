@@ -10,6 +10,7 @@ import { getPayloadClient } from "@/lib/payload";
 import { BlogPost } from "@/types/blog";
 import { getBlogImage, DEFAULT_IMAGES } from "@/lib/image-fallback";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
+import { RichText } from "@/components/ui/RichText";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -248,22 +249,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
             {/* Main Content */}
             <div className="lg:col-span-8 lg:col-start-3">
-              {contentHtml ? (
-                <div 
-                  className="prose prose-lg prose-headings:font-playfair prose-headings:text-gray-900 prose-p:text-gray-600 prose-p:font-futura prose-a:text-ivy-primary prose-img:rounded-xl max-w-none"
-                  dangerouslySetInnerHTML={{ __html: contentHtml }}
-                />
-              ) : (
-                <div className="prose prose-lg max-w-none">
-                  {isLexical ? (
-                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-800">
-                      <p>Content is in Rich Text format (Lexical) and needs a renderer.</p>
-                    </div>
-                  ) : (
-                    <p>Nội dung đang được cập nhật.</p>
-                  )}
-                </div>
-              )}
+              <div className="prose prose-lg prose-headings:font-playfair prose-headings:text-gray-900 prose-p:text-gray-600 prose-p:font-futura prose-a:text-ivy-primary prose-img:rounded-xl max-w-none">
+                <RichText content={post.content[lang] || post.content} />
+              </div>
 
               {/* Tags (Placeholder) */}
               <div className="mt-12 pt-8 border-t border-gray-100">

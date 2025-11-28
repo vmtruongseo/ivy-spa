@@ -27,6 +27,7 @@ export interface Service {
     en: string;
     vi: string;
   };
+  content?: any; // Lexical Rich Text
   slug?: string;
   isFree?: boolean;
   isPopular?: boolean;

@@ -10,6 +10,7 @@ import { Container } from '@/components/ui/container';
 import { cn } from '@/lib/utils';
 import { getServiceImage, DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
+import { RichText } from '@/components/ui/RichText';
 
 interface ServiceDetailProps {
   service: Service;
@@ -63,7 +64,11 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
             </div>
 
             <div className="prose prose-lg text-gray-600 mb-8">
-              <p>{service.description?.[language]}</p>
+              {service.content ? (
+                <RichText content={service.content} />
+              ) : (
+                <p>{service.description?.[language]}</p>
+              )}
             </div>
 
             {service.highlights && service.highlights.length > 0 && (

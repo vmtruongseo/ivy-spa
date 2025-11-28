@@ -21,6 +21,7 @@ export interface Product {
     vi: string;
     en: string;
   };
+  content?: any; // Lexical Rich Text
   shortDescription: {
     vi: string;
     en: string;
