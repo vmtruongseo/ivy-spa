@@ -9,6 +9,7 @@ export async function getLocations(): Promise<Location[]> {
       collection: 'locations',
       depth: 1,
       pagination: false,
+      locale: 'vi',
     });
 
     return locations.docs;

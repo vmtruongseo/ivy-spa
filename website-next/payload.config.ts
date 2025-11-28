@@ -203,7 +203,15 @@ export default buildConfig({
   },
   db: mongooseAdapter({
     url: (() => {
-      const connectionString = process.env.DATABASE_URI || process.env.MONGODB_URI;
+      const connectionString = process.env.MONGODB_URI || process.env.DATABASE_URI;
+      
+      console.log('--- DB CONNECTION DEBUG ---');
+      console.log('NODE_ENV:', process.env.NODE_ENV);
+      console.log('DATABASE_URI present:', !!process.env.DATABASE_URI);
+      console.log('MONGODB_URI present:', !!process.env.MONGODB_URI);
+      console.log('Available Env Keys:', Object.keys(process.env).filter(k => !k.includes('SECRET') && !k.includes('KEY') && !k.includes('TOKEN')));
+      console.log('---------------------------');
+
       if (connectionString) {
         return connectionString;
       }

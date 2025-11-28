@@ -58,7 +58,7 @@ export function MultiStaffSelect({ staff, selected, onChange, placeholder = "Sel
           aria-expanded={open}
           className={cn("w-full justify-between bg-white h-auto min-h-10 py-2", className)}
         >
-          <div className="flex flex-wrap gap-1 overflow-hidden">
+          <div className="flex flex-nowrap gap-1 overflow-hidden">
             {selected.length > 0 ? (
               <>
                 {selected.slice(0, 2).map((id) => {
