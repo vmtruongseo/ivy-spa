@@ -83,6 +83,12 @@ export default async function CommissionPage({
     depth: 1, // Ensure roles are populated or we handle IDs
   });
 
+  // Fetch ALL Staff to match Order IDs
+  const { docs: allStaff } = await payload.find({
+    collection: 'staff',
+    limit: 1000,
+  });
+
   const users = allUsers.filter((u: any) => {
     if (!u.roles || !Array.isArray(u.roles)) return false;
     return u.roles.some((r: any) => {
@@ -94,7 +100,8 @@ export default async function CommissionPage({
   console.log('Commission Page Debug:', { 
     commissionRoleIds, 
     totalUsers: allUsers.length,
-    filteredUsers: users.length 
+    filteredUsers: users.length,
+    totalStaff: allStaff.length
   });
 
   // Map User Email -> Commission Rate & Base Salary
@@ -135,10 +142,11 @@ export default async function CommissionPage({
     }
   };
 
-  // Initialize all staff members from the users collection
+  // Initialize all staff members from the STAFF collection
   // This ensures staff with no orders still appear in the report (e.g. for base salary)
-  users.forEach((user: any) => {
-    initStaff(user.id, user.name, user.email);
+  allStaff.forEach((staff: any) => {
+    const name = typeof staff.name === 'string' ? staff.name : (staff.name?.vi || staff.name?.en || 'Unknown');
+    initStaff(staff.id, name, staff.email);
   });
 
   orders.forEach((order: any) => {

@@ -17,7 +17,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import SearchInput from "@/components/admin/SearchInput";
 import Pagination from "@/components/admin/Pagination";
-import { cn, getLocalizedName } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import Image from 'next/image';
 
 interface Staff {
@@ -36,6 +36,18 @@ interface StaffListClientProps {
   totalPages: number;
   currentPage: number;
 }
+
+const getStaffName = (name: string | { vi: string; en: string } | undefined) => {
+    if (!name) return '';
+    if (typeof name === 'string') return name;
+    return name.vi || name.en || '';
+};
+
+const getStaffTitle = (title: string | { vi: string; en: string } | undefined) => {
+    if (!title) return '';
+    if (typeof title === 'string') return title;
+    return title.vi || title.en || '';
+};
 
 export default function StaffListClient({
   data,
@@ -108,17 +120,17 @@ export default function StaffListClient({
                         <div className="flex items-center gap-3">
                           <div className="relative w-10 h-10 rounded-full overflow-hidden bg-gray-100">
                             {staff.avatar?.url ? (
-                                <Image src={staff.avatar.url} alt={getLocalizedName(staff.name) || 'Staff'} fill className="object-cover" />
+                                <Image src={staff.avatar.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
                             ) : (
                                 <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold">
-                                    {getLocalizedName(staff.name)?.charAt(0) || 'S'}
+                                    {getStaffName(staff.name)?.charAt(0) || 'S'}
                                 </div>
                             )}
                           </div>
-                          <div className="font-medium text-gray-900">{getLocalizedName(staff.name)}</div>
+                          <div className="font-medium text-gray-900">{getStaffName(staff.name)}</div>
                         </div>
                       </td>
-                      <td className="p-4 text-gray-600">{getLocalizedName(staff.title)}</td>
+                      <td className="p-4 text-gray-600">{getStaffTitle(staff.title)}</td>
                       <td className="p-4">
                         <div className="flex gap-1 flex-wrap">
                             {staff.roles?.map((role: any, idx) => (
@@ -168,16 +180,16 @@ export default function StaffListClient({
             >
               <div className="aspect-square relative bg-gray-100">
                 {staff.avatar?.url ? (
-                    <Image src={staff.avatar.url} alt={getLocalizedName(staff.name) || 'Staff'} fill className="object-cover" />
+                    <Image src={staff.avatar.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-gray-300">
-                        {getLocalizedName(staff.name)?.charAt(0) || 'S'}
+                        {getStaffName(staff.name)?.charAt(0) || 'S'}
                     </div>
                 )}
               </div>
               <CardContent className="p-4">
-                <h3 className="font-bold text-lg mb-1">{getLocalizedName(staff.name)}</h3>
-                <p className="text-sm text-ivy-primary font-medium mb-2">{getLocalizedName(staff.title)}</p>
+                <h3 className="font-bold text-lg mb-1">{getStaffName(staff.name)}</h3>
+                <p className="text-sm text-ivy-primary font-medium mb-2">{getStaffTitle(staff.title)}</p>
                 
                 <div className="flex gap-1 flex-wrap mb-4">
                     {staff.roles?.map((role: any, idx) => (
