@@ -47,8 +47,9 @@ export default async function AboutPage() {
         avatar: doc.imageUrl || (doc.image?.url ? doc.image.url : '/images/staff/placeholder.jpg'),
         bio: extractTextFromLexical(doc.bio?.vi) || extractTextFromLexical(doc.bio) || '',
         specialties: doc.specialties?.map((s: any) => s.specialty?.vi || s.specialty?.en || s.specialty || '') || [],
-        experience: doc.experience || '',
-        education: doc.education || '',
+        experience: doc.experience?.en || doc.experience?.vi || doc.experience || "",
+        education:
+          doc.education?.en || doc.education?.vi || doc.education || "",
         quote: doc.quote || '',
         featured: doc.featured || false,
       }));
