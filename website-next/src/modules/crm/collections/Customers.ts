@@ -86,6 +86,11 @@ const Customers: CollectionConfig = {
       ],
     },
     {
+      name: 'avatar',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
       name: 'address',
       type: 'textarea',
     },

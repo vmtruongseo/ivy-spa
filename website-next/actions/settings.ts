@@ -18,6 +18,10 @@ export async function updateGeneralSettings(data: any) {
           defaultDateFormat: data.defaultDateFormat,
           defaultLanguage: data.defaultLanguage,
         },
+        searchSettings: {
+          mode: data.searchMode,
+          showInHeader: data.showSearchInHeader,
+        },
         security: {
           twoFactorEnabled: data.twoFactorEnabled === 'on' || data.twoFactorEnabled === true,
         },

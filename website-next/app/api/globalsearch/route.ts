@@ -7,6 +7,9 @@ import { z } from 'zod';
 const SearchSchema = z.object({
   q: z.string().min(1).max(100),
   context: z.enum(['public', 'admin']).default('public'),
+  type: z.string().optional(),
+  page: z.coerce.number().min(1).default(1),
+  limit: z.coerce.number().min(1).max(50).default(10),
 });
 
 export const GET = async (req: NextRequest) => {
@@ -15,10 +18,16 @@ export const GET = async (req: NextRequest) => {
     const { searchParams } = new URL(req.url);
     const q = searchParams.get('q');
     const contextParam = searchParams.get('context');
+    const type = searchParams.get('type');
+    const page = searchParams.get('page');
+    const limit = searchParams.get('limit');
 
     const validation = SearchSchema.safeParse({ 
       q, 
-      context: contextParam || 'public' 
+      context: contextParam || 'public',
+      type: type || undefined,
+      page: page || 1,
+      limit: limit || 10
     });
 
     if (!validation.success) {
@@ -28,7 +37,7 @@ export const GET = async (req: NextRequest) => {
       );
     }
 
-    const { q: query, context } = validation.data;
+    const { q: query, context, type: filterType, page: pageNum, limit: limitNum } = validation.data;
 
     // 2. Authenticate
     const payload = await getPayload({ config });
@@ -43,7 +52,11 @@ export const GET = async (req: NextRequest) => {
     }
 
     // 4. Execute Search
-    const results = await searchEngine.execute(query, user, context);
+    const results = await searchEngine.execute(query, user, context, {
+      type: filterType,
+      page: pageNum,
+      limit: limitNum
+    });
 
     return NextResponse.json({ results });
 

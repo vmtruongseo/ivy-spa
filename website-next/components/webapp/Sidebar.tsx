@@ -42,6 +42,7 @@ const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 interface SidebarProps {
   userRoles: string[]
+  moduleConfig?: any
 }
 
 type MenuItem = {
@@ -50,6 +51,7 @@ type MenuItem = {
   icon: any
   roles: string[]
   exact?: boolean
+  module?: string
 }
 
 type MenuSection = {
@@ -61,7 +63,7 @@ const MENU_ITEMS: MenuSection[] = [
   {
     items: [
       { label: "Dashboard", href: "/webapp/dashboard", icon: LayoutDashboard, roles: ['all'], exact: true },
-      { label: "Reports", href: "/webapp/reports/analytics", icon: BarChart, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Reports", href: "/webapp/reports/analytics", icon: BarChart, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAnalytics' },
       { label: "Calendar", href: "/webapp/calendar", icon: Calendar, roles: ['all'] },
     ]
   },
@@ -70,6 +72,7 @@ const MENU_ITEMS: MenuSection[] = [
     items: [
       { label: "POS", href: "/webapp/pos", icon: ShoppingBag, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "Bookings", href: "/webapp/bookings", icon: List, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
+      { label: "Orders", href: "/webapp/orders", icon: ClipboardList, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "Check-in", href: "/webapp/checkin/quick", icon: UserCheck, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "My Tasks", href: "/webapp/my-tasks", icon: ClipboardList, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
       { label: "My Tips", href: "/webapp/tips", icon: Coins, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
@@ -79,11 +82,11 @@ const MENU_ITEMS: MenuSection[] = [
     title: "Management",
     items: [
       { label: "Customers", href: "/webapp/customers", icon: Users, roles: ['all'] },
-      { label: "Staff & HR", href: "/webapp/staff", icon: BadgeCheck, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
-      { label: "Inventory", href: "/webapp/inventory", icon: Package, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Staff & HR", href: "/webapp/staff", icon: BadgeCheck, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
+      { label: "Inventory", href: "/webapp/inventory", icon: Package, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableInventory' },
       { label: "Finance", href: "/webapp/finance", icon: DollarSign, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
-      { label: "Commission", href: "/webapp/commission", icon: Coins, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
-      { label: "Marketing", href: "/webapp/marketing", icon: Megaphone, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Commission", href: "/webapp/commission", icon: Coins, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
+      { label: "Marketing", href: "/webapp/marketing", icon: Megaphone, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
     ]
   },
   {
@@ -93,12 +96,12 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Roles", href: "/webapp/settings/roles", icon: BadgeCheck, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Modules", href: "/webapp/modules", icon: Package, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Preferences", href: "/webapp/preferences", icon: User, roles: ['all'] },
-      { label: "Settings", href: "/webapp/settings", icon: Settings, roles: ['all'] },
+      { label: "Settings", href: "/webapp/settings", icon: Settings, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
     ]
   }
 ]
 
-export function Sidebar({ userRoles }: SidebarProps) {
+export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
   const pathname = usePathname()
   const { t } = useLanguage()
   const { isCollapsed, toggleSidebar, isMobileOpen, closeMobileSidebar } = useSidebar()
@@ -126,6 +129,12 @@ export function Sidebar({ userRoles }: SidebarProps) {
     // Grant full access to super-admin and admin
     if (roles.includes('super-admin') || roles.includes('admin')) return true
     return requiredRoles.some(role => roles.includes(role))
+  }
+
+  const isModuleEnabled = (moduleName?: string) => {
+    if (!moduleName) return true;
+    if (!moduleConfig) return true; // Default to true if config not loaded yet
+    return moduleConfig[moduleName] === true;
   }
 
   return (
@@ -183,7 +192,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
         <ScrollArea className="flex-1">
           <nav className="p-2 space-y-6">
             {MENU_ITEMS.map((section, i) => {
-              const visibleItems = section.items.filter(item => hasRole(item.roles))
+              const visibleItems = section.items.filter(item => hasRole(item.roles) && isModuleEnabled(item.module))
               if (visibleItems.length === 0) return null
 
               const isSectionOpen = !section.title || openSections.includes(section.title)

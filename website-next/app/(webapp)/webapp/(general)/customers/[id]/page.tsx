@@ -1,7 +1,9 @@
 import React from 'react';
 import { getPayloadClient } from "@/lib/payload";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import CustomerProfileView from "./CustomerProfileView";
+import { auth } from "@/auth";
+import { checkPermission } from "@/lib/permissions";
 
 export const metadata = {
   title: 'Customer Profile | IVY Spa',
@@ -12,8 +14,24 @@ export default async function CustomerProfilePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const session = await auth();
+  if (!session?.user) {
+    redirect('/login');
+  }
+
   const { id } = await params;
   const payload = await getPayloadClient();
+
+  // Fetch user with roles to check permissions
+  const currentUser = await payload.findByID({
+    collection: 'users',
+    id: session.user.id,
+    depth: 1,
+  });
+
+  if (!checkPermission(currentUser, 'crm:customers:read')) {
+    redirect('/webapp');
+  }
 
   let customer: any = null;
   let crmCustomer: any = null;
@@ -68,32 +86,58 @@ export default async function CustomerProfilePage({
     }
 
   } else {
-    // Registered User
+    // Try to find by CRM ID first (since List page sends CRM ID)
     try {
-      customer = await payload.findByID({
-        collection: 'users',
+      crmCustomer = await payload.findByID({
+        collection: 'customers',
         id: id,
       });
-      customer.type = 'Member';
       
-      // Fetch bookings
-      const bookingRes = await payload.find({
-        collection: 'bookings',
-        where: { 'customer.user': { equals: id } },
-        sort: '-startTime',
-        limit: 100,
-        depth: 2, // Ensure staff relationship is populated
-      });
-      bookings = bookingRes.docs;
+      if (crmCustomer) {
+        // Construct customer object from CRM data
+        customer = {
+          id: crmCustomer.id,
+          name: crmCustomer.fullName,
+          phone: crmCustomer.phone,
+          email: crmCustomer.email,
+          type: crmCustomer.type || 'Member',
+          createdAt: crmCustomer.createdAt,
+          ...crmCustomer
+        };
 
-      // Try to find CRM record by User ID
-      const crmRes = await payload.find({
-        collection: 'customers',
-        where: { user: { equals: id } },
-        limit: 1,
-      });
-      if (crmRes.docs.length > 0) {
-        crmCustomer = crmRes.docs[0];
+        // If linked to a User, fetch User data
+        if (crmCustomer.user) {
+          try {
+            const userId = typeof crmCustomer.user === 'string' ? crmCustomer.user : crmCustomer.user.id;
+            const user = await payload.findByID({
+              collection: 'users',
+              id: userId,
+            });
+            customer.user = user;
+            // Merge user data if missing in CRM
+            if (!customer.email) customer.email = user.email;
+          } catch (e) {
+            console.warn('Linked user not found', e);
+          }
+        }
+
+        // Fetch bookings for this CRM customer
+        // Bookings might be linked via User ID or Phone
+        const bookingConditions: any[] = [];
+        if (customer.phone) bookingConditions.push({ 'customer.phone': { equals: customer.phone } });
+        if (customer.user?.id) bookingConditions.push({ 'customer.user': { equals: customer.user.id } });
+        
+        if (bookingConditions.length > 0) {
+          const bookingRes = await payload.find({
+            collection: 'bookings',
+            where: { or: bookingConditions },
+            sort: '-startTime',
+            limit: 100,
+            depth: 2,
+          });
+          bookings = bookingRes.docs;
+        }
+
         // Fetch reviews
         const reviewRes = await payload.find({
             collection: 'reviews',
@@ -102,9 +146,44 @@ export default async function CustomerProfilePage({
         });
         reviews = reviewRes.docs;
       }
-
     } catch (error) {
-      console.error('User not found', error);
+      // Not a CRM ID, try as User ID (Legacy/Fallback)
+      try {
+        customer = await payload.findByID({
+          collection: 'users',
+          id: id,
+        });
+        customer.type = 'Member';
+        
+        // Fetch bookings
+        const bookingRes = await payload.find({
+          collection: 'bookings',
+          where: { 'customer.user': { equals: id } },
+          sort: '-startTime',
+          limit: 100,
+          depth: 2,
+        });
+        bookings = bookingRes.docs;
+
+        // Try to find CRM record by User ID
+        const crmRes = await payload.find({
+          collection: 'customers',
+          where: { user: { equals: id } },
+          limit: 1,
+        });
+        if (crmRes.docs.length > 0) {
+          crmCustomer = crmRes.docs[0];
+          // Fetch reviews
+          const reviewRes = await payload.find({
+              collection: 'reviews',
+              where: { customer: { equals: crmCustomer.id } },
+              limit: 100,
+          });
+          reviews = reviewRes.docs;
+        }
+      } catch (userError) {
+        console.error('User/Customer not found', userError);
+      }
     }
   }
 

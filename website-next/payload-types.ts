@@ -237,6 +237,7 @@ export interface User {
   name?: string | null;
   phone?: string | null;
   dob?: string | null;
+  avatar?: (string | null) | Media;
   roles: (string | Role)[];
   preferences?: {
     dateFormat?: ('normal' | 'human') | null;
@@ -290,6 +291,72 @@ export interface User {
       }[]
     | null;
   password?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: string;
+  alt?: string | null;
+  /**
+   * Marked for deletion by automated cleanup task
+   */
+  markedForDeletion?: boolean | null;
+  markedForDeletionAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    tablet?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    desktop?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    ultra?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -384,72 +451,6 @@ export interface Location {
     | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  alt?: string | null;
-  /**
-   * Marked for deletion by automated cleanup task
-   */
-  markedForDeletion?: boolean | null;
-  markedForDeletionAt?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumbnail?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    tablet?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    desktop?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    ultra?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -683,6 +684,7 @@ export interface Customer {
   email?: string | null;
   dob?: string | null;
   gender?: ('female' | 'male' | 'other') | null;
+  avatar?: (string | null) | Media;
   address?: string | null;
   loyaltyPoints?: number | null;
   user?: (string | null) | User;
@@ -2230,6 +2232,7 @@ export interface UsersSelect<T extends boolean = true> {
   name?: T;
   phone?: T;
   dob?: T;
+  avatar?: T;
   roles?: T;
   preferences?:
     | T
@@ -2800,6 +2803,7 @@ export interface CustomersSelect<T extends boolean = true> {
   email?: T;
   dob?: T;
   gender?: T;
+  avatar?: T;
   address?: T;
   loyaltyPoints?: T;
   user?: T;
@@ -3580,6 +3584,16 @@ export interface GeneralSetting {
   supportEmail: string;
   phoneNumber?: string | null;
   address?: string | null;
+  searchSettings?: {
+    /**
+     * Choose "Accuracy" for better Vietnamese handling (slower) or "Performance" for speed.
+     */
+    mode?: ('accuracy' | 'performance') | null;
+    /**
+     * Display the search bar/button in the WebApp header.
+     */
+    showInHeader?: boolean | null;
+  };
   imageSettings?: {
     /**
      * Serve higher resolution images for Retina and 4K displays (increases bandwidth usage).
@@ -3790,6 +3804,12 @@ export interface GeneralSettingsSelect<T extends boolean = true> {
   supportEmail?: T;
   phoneNumber?: T;
   address?: T;
+  searchSettings?:
+    | T
+    | {
+        mode?: T;
+        showInHeader?: T;
+      };
   imageSettings?:
     | T
     | {

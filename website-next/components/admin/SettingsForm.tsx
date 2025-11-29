@@ -49,6 +49,8 @@ export function SettingsForm({
     defaultDateFormat: generalSettings?.localization?.defaultDateFormat || 'normal',
     defaultLanguage: generalSettings?.localization?.defaultLanguage || 'en',
     twoFactorEnabled: generalSettings?.security?.twoFactorEnabled || false,
+    searchMode: generalSettings?.searchSettings?.mode || 'accuracy',
+    showSearchInHeader: generalSettings?.searchSettings?.showInHeader ?? true,
   })
 
   // Notification Settings State
@@ -163,6 +165,36 @@ export function SettingsForm({
                   value={generalData.address} 
                   onChange={(e) => setGeneralData({...generalData, address: e.target.value})} 
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 border-t pt-4 mt-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="searchMode">Search Mode</Label>
+                  <Select 
+                    value={generalData.searchMode} 
+                    onValueChange={(value) => setGeneralData({ ...generalData, searchMode: value })}
+                  >
+                    <SelectTrigger id="searchMode">
+                      <SelectValue placeholder="Select mode" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="accuracy">Accuracy (Fuzzy Matching)</SelectItem>
+                      <SelectItem value="performance">Performance (Exact/Fast)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-500">
+                    Accuracy handles Vietnamese accents better but is slower.
+                  </p>
+                </div>
+
+                <div className="flex items-center space-x-2 pt-6">
+                  <Switch
+                    id="showSearchInHeader"
+                    checked={generalData.showSearchInHeader}
+                    onCheckedChange={(checked) => setGeneralData({ ...generalData, showSearchInHeader: checked })}
+                  />
+                  <Label htmlFor="showSearchInHeader">Show Search in Header</Label>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">

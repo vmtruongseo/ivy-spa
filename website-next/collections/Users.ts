@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { canReadUsers, isAdmin, isSelfOrAdmin } from '@/lib/access';
+import { syncCustomerFromUser } from '@/modules/core/hooks/syncCustomerFromUser';
 
 const Users: CollectionConfig = {
   slug: 'users',
@@ -17,6 +18,9 @@ const Users: CollectionConfig = {
     create: () => true, // Public registration allowed
     update: isSelfOrAdmin, // Only update self or admin can update anyone. (Refine later for Managers)
     delete: isAdmin,
+  },
+  hooks: {
+    afterChange: [syncCustomerFromUser],
   },
   indexes: [
     {
@@ -36,6 +40,14 @@ const Users: CollectionConfig = {
       name: 'dob',
       type: 'date',
       label: 'Date of Birth',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'avatar',
+      type: 'upload',
+      relationTo: 'media',
       admin: {
         position: 'sidebar',
       },

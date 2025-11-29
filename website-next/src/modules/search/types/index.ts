@@ -24,5 +24,14 @@ export interface SearchProvider {
    * Execute the search logic.
    * MUST pass `user` to payload.find() to enforce Row-Level Security.
    */
-  search(query: string, user: User | null, context: 'public' | 'admin'): Promise<SearchResult[]>;
+  search(
+    query: string, 
+    user: User | null, 
+    context: 'public' | 'admin', 
+    options?: { 
+      mode?: 'accuracy' | 'performance';
+      limit?: number;
+      page?: number;
+    }
+  ): Promise<SearchResult[]>;
 }

@@ -2,16 +2,28 @@ import { getPayload } from 'payload';
 import config from '@payload-config';
 import { SearchProvider, SearchResult } from '../types';
 import { User } from '@/payload-types';
+import { createFuzzyRegex } from '../utils/textProcessor';
 
 export class BookingSearchProvider implements SearchProvider {
   name = 'Bookings';
   collection = 'bookings';
   requiredPermission = 'service-ops:bookings:read';
 
-  async search(query: string, user: User | null, context: 'public' | 'admin'): Promise<SearchResult[]> {
+  async search(
+    query: string, 
+    user: User | null, 
+    context: 'public' | 'admin', 
+    options?: { 
+      mode?: 'accuracy' | 'performance';
+      limit?: number;
+      page?: number;
+    }
+  ): Promise<SearchResult[]> {
     if (context !== 'admin') return [];
 
     const payload = await getPayload({ config });
+    const limit = options?.limit || 5;
+    const page = options?.page || 1;
     const where: any = { or: [] };
 
     // 1. ID Search (Exact match for MongoDB ID)
@@ -25,13 +37,22 @@ export class BookingSearchProvider implements SearchProvider {
         where.or.push({ status: { equals: query.toLowerCase() } });
     }
 
-    // If no valid search criteria, return empty (don't return all bookings)
-    if (where.or.length === 0) return [];
+    // 3. Customer Name Search (Fuzzy)
+    const isAccuracyMode = options?.mode === 'accuracy';
+    const searchPattern = isAccuracyMode ? createFuzzyRegex(query) : query;
+    const operator = isAccuracyMode ? 'regex' : 'like';
+    
+    // Search by customer name (relationship)
+    where.or.push({ 'customer.fullName': { [operator]: searchPattern } });
 
+    // If no valid search criteria (and not searching customer), return empty? 
+    // Actually, we always search customer name now, so where.or will not be empty.
+    
     const results = await payload.find({
       collection: 'bookings',
       where,
-      limit: 5,
+      limit,
+      page,
       user: user || undefined,
       overrideAccess: false, // Enforce RLS
     });
@@ -40,7 +61,7 @@ export class BookingSearchProvider implements SearchProvider {
       id: doc.id,
       title: `Booking: ${doc.status.toUpperCase()}`,
       subtitle: `${new Date(doc.startTime).toLocaleString()} - ${doc.customer?.fullName || 'Unknown Customer'}`,
-      url: `/admin/collections/bookings/${doc.id}`,
+      url: `/webapp/bookings/${doc.id}`,
       type: 'booking',
       score: 15,
     }));

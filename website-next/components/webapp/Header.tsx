@@ -1,26 +1,29 @@
 "use client"
 
-import React from 'react'
+import React, { useState } from 'react'
 import { useTheme } from "next-themes"
-import { Moon, Sun, Menu } from "lucide-react"
+import { Moon, Sun, Menu, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import PushNotificationBell from "@/components/PushNotificationBell"
 import { usePathname } from 'next/navigation'
 import { LanguageSwitcher } from "@/components/ui/language-switcher"
 
 import { useSidebar } from "./SidebarProvider"
+import { GlobalSearch } from "@/modules/search/components/GlobalSearch"
 
 interface HeaderProps {
   userPreferences?: {
     dateFormat?: 'normal' | 'human' | null;
     language?: 'en' | 'vi' | null;
   } | null;
+  showSearch?: boolean;
 }
 
-export function Header({ userPreferences }: HeaderProps) {
+export function Header({ userPreferences, showSearch = true }: HeaderProps) {
   const { theme, setTheme } = useTheme()
   const pathname = usePathname()
   const { toggleMobileSidebar } = useSidebar()
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
 
   // Simple breadcrumb or title logic
   const getTitle = () => {
@@ -33,18 +36,43 @@ export function Header({ userPreferences }: HeaderProps) {
 
   return (
     <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-10">
-      <div className="flex items-center gap-4">
-        <Button 
-          variant="ghost" 
+      <div className="flex items-center gap-2">
+        <Button
+          variant="ghost"
           size="icon" 
           className="md:hidden"
           onClick={toggleMobileSidebar}
         >
           <Menu className="h-5 w-5" />
         </Button>
-        <h2 className="text-xl font-playfair font-bold text-ivy-ink capitalize">
+        <h2 className="text-xl font-playfair font-bold text-ivy-ink capitalize hidden md:block">
           {getTitle()}
         </h2>
+
+        {showSearch && (
+          <>
+            <Button 
+              variant="outline" 
+              className="w-64 justify-start text-muted-foreground hidden md:inline-flex ml-4" 
+              onClick={() => setIsSearchOpen(true)}
+            >
+              <Search className="mr-2 h-4 w-4" />
+              Search...
+              <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground ml-auto opacity-100">
+                <span className="text-xs">⌘</span>K
+              </kbd>
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setIsSearchOpen(true)}
+            >
+              <Search className="h-5 w-5" />
+            </Button>
+            <GlobalSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} context="admin" />
+          </>
+        )}
       </div>
 
       <div className="flex items-center gap-2">

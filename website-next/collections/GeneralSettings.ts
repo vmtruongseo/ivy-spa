@@ -33,6 +33,35 @@ const GeneralSettings: GlobalConfig = {
       label: 'Address',
     },
     {
+      name: 'searchSettings',
+      type: 'group',
+      label: 'Search Configuration',
+      fields: [
+        {
+          name: 'mode',
+          type: 'select',
+          label: 'Search Mode',
+          defaultValue: 'accuracy',
+          options: [
+            { label: 'Accuracy (Fuzzy Matching)', value: 'accuracy' },
+            { label: 'Performance (Exact/Fast)', value: 'performance' },
+          ],
+          admin: {
+            description: 'Choose "Accuracy" for better Vietnamese handling (slower) or "Performance" for speed.',
+          },
+        },
+        {
+          name: 'showInHeader',
+          type: 'checkbox',
+          label: 'Show Search in Header',
+          defaultValue: true,
+          admin: {
+            description: 'Display the search bar/button in the WebApp header.',
+          },
+        },
+      ],
+    },
+    {
       name: 'imageSettings',
       type: 'group',
       label: 'Image Optimization',

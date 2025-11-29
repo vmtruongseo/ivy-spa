@@ -564,6 +564,32 @@ export default function SpaPOS() {
         return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(amount);
     };
 
+    const searchCustomer = async (phone: string) => {
+        if (!phone || phone.length < 3) {
+            toast.error('Please enter a valid phone number');
+            return;
+        }
+        try {
+            const res = await fetch(`/api/customers?where[phone][equals]=${phone}`);
+            const data = await res.json();
+            if (data.docs && data.docs.length > 0) {
+                const customer = data.docs[0];
+                setCustomerInfo({
+                    fullName: customer.fullName,
+                    phone: customer.phone,
+                    email: customer.email,
+                    address: customer.address
+                });
+                toast.success('Customer found!');
+            } else {
+                toast.info('Customer not found. Please enter details.');
+            }
+        } catch (e) {
+            console.error(e);
+            toast.error('Error searching customer');
+        }
+    };
+
     return (
         <div className="flex h-screen bg-[#FFFAFB] text-[#2B2C28] font-sans overflow-hidden">
             {/* --- Left Side: Menu & Catalog --- */}
@@ -960,12 +986,22 @@ export default function SpaPOS() {
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                                <input 
-                                    type="text" 
-                                    className="w-full p-2 border border-gray-300 rounded-lg outline-none focus:border-[#0ABAB5]"
-                                    value={customerInfo.phone}
-                                    onChange={(e) => setCustomerInfo({...customerInfo, phone: e.target.value})}
-                                />
+                                <div className="flex gap-2">
+                                    <input 
+                                        type="text" 
+                                        className="flex-1 p-2 border border-gray-300 rounded-lg outline-none focus:border-[#0ABAB5]"
+                                        value={customerInfo.phone}
+                                        onChange={(e) => setCustomerInfo({...customerInfo, phone: e.target.value})}
+                                        placeholder="Enter phone to search"
+                                    />
+                                    <button
+                                        onClick={() => searchCustomer(customerInfo.phone)}
+                                        className="px-3 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200"
+                                        title="Search Customer"
+                                    >
+                                        <Search className="w-4 h-4" />
+                                    </button>
+                                </div>
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Email (Optional)</label>

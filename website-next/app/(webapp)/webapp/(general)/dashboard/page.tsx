@@ -12,14 +12,15 @@ import DashboardFilters from "@/components/admin/DashboardFilters";
 export default async function WebappDashboard({
   searchParams,
 }: {
-  searchParams: { [key: string]: string | string[] | undefined }
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const payload = await getPayloadClient();
+  const resolvedSearchParams = await searchParams;
 
   // Parse Date Range
-  const range = typeof searchParams.range === 'string' ? searchParams.range : 'today';
-  const customStart = typeof searchParams.startDate === 'string' ? searchParams.startDate : undefined;
-  const customEnd = typeof searchParams.endDate === 'string' ? searchParams.endDate : undefined;
+  const range = typeof resolvedSearchParams.range === 'string' ? resolvedSearchParams.range : 'today';
+  const customStart = typeof resolvedSearchParams.startDate === 'string' ? resolvedSearchParams.startDate : undefined;
+  const customEnd = typeof resolvedSearchParams.endDate === 'string' ? resolvedSearchParams.endDate : undefined;
 
   const { start: startDate, end: endDate } = getDateRange(range, customStart, customEnd);
 

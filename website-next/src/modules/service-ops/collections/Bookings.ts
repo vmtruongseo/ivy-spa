@@ -3,6 +3,7 @@ import { sendBookingEmails } from '../hooks/sendBookingEmails';
 import { sendBookingNotifications } from '../hooks/sendBookingNotifications';
 import { updateStatusHistory } from '../hooks/updateStatusHistory';
 import { deductConsumablesOnBooking } from '../hooks/deductConsumablesOnBooking';
+import { syncCustomerFromBooking } from '../hooks/syncCustomerFromBooking';
 import { populateAuthors } from '../../core/hooks/populateAuthors';
 import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
 
@@ -25,7 +26,7 @@ const Bookings: CollectionConfig = {
   },
   hooks: {
     beforeChange: [updateStatusHistory, populateAuthors],
-    afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking],
+    afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking, syncCustomerFromBooking],
   },
   indexes: [
     {
