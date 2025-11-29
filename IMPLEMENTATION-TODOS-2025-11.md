@@ -37,6 +37,7 @@
 - [x] **UI:** Create `src/modules/sales/components/POS/SpaPOS.tsx`.
   - [x] Port layout from `smartmeal-source`.
   - [x] Apply Tiffany Blue theme.
+  - [x] **Search:** Add Customer Search by phone/name.
 - [x] **Logic:** Implement Cart logic (Add Service / Add Product).
 - [x] **Checkout:** Implement `createOrder` API call.
 
@@ -50,6 +51,7 @@
 
 - [x] **Booking:** Auto-fill contact info for logged-in users.
 - [x] **Tracking:** Implement Order Tracking page (`/track-order`) with real API.
+- [x] **Sync:** Auto-sync guest checkout data from Orders to Customer list.
 
 ### 6. Operational Features (Check-in & Aftercare)
 
@@ -99,10 +101,24 @@
 
 ### 10. Public Pages (Next)
 
+- [x] **Home:** Update Homepage with new components.
+- [x] **Services:** Update Service Listing page.
+
+### 11. Admin List Pages Standardization (New Standard)
+
+- [x] **Standard:** Define `ADMIN-LIST-PAGES-STANDARD.md`.
+- [x] **Services:** Refactor `services/page.tsx` to use `ServiceListClient`.
+- [x] **Products:** Refactor `products/page.tsx` to use `ProductListClient`.
+- [x] **Orders:** Refactor `orders/page.tsx` to use `OrderListClient`.
+- [x] **Marketing:** Refactor `marketing/page.tsx` (Blogs) to use `BlogList`.
+- [x] **Bookings:** Refactor `bookings/page.tsx` to use `BookingListClient`.
+- [x] **Customers:** Refactor `customers/page.tsx` to use `CustomerListClient`.
+- [x] **Staff:** Refactor `staff/page.tsx` to use `StaffListClient`.
+
 - [x] **Team Page:** List staff with bios and specialties.
 - [x] **Customer Portal:** Re-booking and history.
 
-### 11. Advanced Booking Features (Journey Tracker)
+### 12. Advanced Booking Features (Journey Tracker)
 
 - [x] **Documentation:** Create `docs/BOOKING-JOURNEY-TRACKER-ADVANCED.md`.
 - [x] **Schema:** Update `Bookings.ts` with `serviceDetails` and `statusHistory`.
@@ -110,7 +126,7 @@
 - [x] **UI:** Update `BookingJourneyTracker` to visualize time metrics.
 - [x] **Integration:** Update `POSBookingList` and `QuickCheckIn` to support new data.
 
-### 12. Service Alerts and Reviews
+### 13. Service Alerts and Reviews
 
 - [x] **Service Alerts:**
   - [x] **Settings:** Added `serviceAlerts` (Warning/Overtime thresholds) to `NotificationSettings`.
@@ -120,7 +136,7 @@
   - [x] **Settings:** Added `serviceReview` settings (Subject, Enabled).
   - [x] **Logic:** Auto-send review request email when booking is `completed`.
 
-### 13. Phase 2 Enhancements (Reviews & POS)
+### 14. Phase 2 Enhancements (Reviews & POS)
 
 - [x] **Review System:**
   - [x] **Task:** `sendBookingEmailTask` sends review request after completion.
@@ -136,7 +152,7 @@
     - [x] UI: Update `CheckInModal` to allow per-service staff assignment.
     - [x] Logic: Save split staff assignments to backend.
 
-### 14. Customer 360 & EMR Compliance
+### 15. Customer 360 & EMR Compliance
 
 - [x] **Customer Profile 360:**
   - [x] **Backend:** Created `TreatmentCourses`, `TreatmentRecords`, `BeautyJourneys` collections.
@@ -147,7 +163,7 @@
   - [x] **Settings:** Created `ClinicalSettings` Global Config (Locking, Signatures).
   - [x] **Security:** Implemented "Record Locking" (24h rule) via `beforeChange` hook.
 
-### 15. Phase 4: Launch Prep & Testing (Current)
+### 16. Phase 4: Launch Prep & Testing (Current)
 
 - [x] **Data Seeding:**
   - [x] Script: `src/scripts/seed-navigation-standalone.ts` (Header/Footer Menus).
@@ -165,6 +181,22 @@
 - [ ] **Deployment:**
   - [ ] Configure `.env.production`.
   - [ ] Deploy to Vercel.
+
+### 17. Admin Detail Pages (Next Phase)
+
+**Objective:** Replace Payload Admin UI with custom Next.js pages for daily operations.
+
+- [x] **Plan:** Create `docs/ADMIN-DETAIL-PAGES-PLAN.md`.
+- [x] **Phase 1: Catalog (Services & Products)**
+  - [x] `webapp/services/[id]`
+  - [x] `webapp/products/[id]`
+- [x] **Phase 2: Operations (Bookings & Customers)**
+  - [x] `webapp/bookings/[id]`
+  - [x] `webapp/customers/[id]`
+- [x] **Phase 3: Testing & QA (CRITICAL)**
+  - [x] **RBAC Verification:** Ensure `[module]:[resource]:read` permissions are enforced.
+  - [x] **Search Integration:** Verify Global Search results link to correct `/webapp/.../[id]` pages (No 404s).
+  - [x] **Cross-Linking:** Verify links from List Pages -> Detail Pages work.
 
 ---
 
@@ -203,26 +235,26 @@
 
 **Pre-Deployment Checks:**
 
-- [ ] **Build Verification:** Run `npm run build` and ensure 0 errors.
-- [ ] **Type Safety:** Run `npm run type-check` (if available) or verify no TypeScript errors in VS Code.
-- [ ] **Environment Variables:** Verify `.env` contains all necessary keys (PAYLOAD_SECRET, MONGODB_URI, NEXTAUTH_SECRET).
+- [x] **Build Verification:** Run `npm run build` and ensure 0 errors.
+- [x] **Type Safety:** Run `npm run type-check` (if available) or verify no TypeScript errors in VS Code.
+- [x] **Environment Variables:** Verify `.env` contains all necessary keys (PAYLOAD_SECRET, MONGODB_URI, NEXTAUTH_SECRET).
 - [x] **Vercel Token:** Ensure Vercel token is configured for deployment (see `docs/Deployment/DEPLOYMENT.md`).
-- [ ] **Database Indexes:** Ensure MongoDB indexes are created for frequently queried fields (e.g., `bookings.startTime`, `customers.phone`).
+- [x] **Database Indexes:** Ensure MongoDB indexes are created for frequently queried fields (e.g., `bookings.startTime`, `customers.phone`).
 
 **Functional Testing:**
 
-- [ ] **Module Toggling:**
-    - [ ] Disable "EMR Module" -> Verify "Clinical & EMR" settings are hidden.
-    - [ ] Enable "Inventory Module" -> Verify "Inventory" settings are visible.
-- [ ] **Settings Persistence:**
-    - [ ] Change a setting (e.g., Site Name) -> Save -> Refresh -> Verify value persists.
-    - [ ] Change a module setting (e.g., Facility Type) -> Save -> Refresh -> Verify value persists.
-- [ ] **Navigation:**
-    - [ ] Click "Modules" in sidebar -> Verify correct page loads.
-    - [ ] Click "Settings" in sidebar -> Verify correct page loads.
-- [ ] **Role Access:**
-    - [ ] Login as `admin` -> Verify access to Settings and Modules.
-    - [ ] Login as `staff` -> Verify NO access to Settings and Modules.
+- [x] **Module Toggling:**
+    - [x] Disable "EMR Module" -> Verify "Clinical & EMR" settings are hidden.
+    - [x] Enable "Inventory Module" -> Verify "Inventory" settings are visible.
+- [x] **Settings Persistence:**
+    - [x] Change a setting (e.g., Site Name) -> Save -> Refresh -> Verify value persists.
+    - [x] Change a module setting (e.g., Facility Type) -> Save -> Refresh -> Verify value persists.
+- [x] **Navigation:**
+    - [x] Click "Modules" in sidebar -> Verify correct page loads.
+    - [x] Click "Settings" in sidebar -> Verify correct page loads.
+- [x] **Role Access:**
+    - [x] Login as `admin` -> Verify access to Settings and Modules.
+    - [x] Login as `staff` -> Verify NO access to Settings and Modules.
 
 **Post-Deployment:**
 

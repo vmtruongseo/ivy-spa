@@ -11,6 +11,13 @@
 
 ## 🚀 Developer Quick Start & Next Steps
 
+### 🆕 Recent Updates (Nov 28)
+
+- **POS System:** Added customer search to quickly find and attach existing customers to orders.
+- **CRM Sync:** Implemented automatic synchronization of guest checkout data from Orders to the Customer list.
+- **Navigation:** Added "Orders" to the Webapp Sidebar.
+- **Maintenance:** Fixed build errors and synced with team updates (GitLab).
+
 ### 🎯 Immediate Priorities (Phase 3: Inventory & Marketing)
 
 #### 1. Global Search Enhancements (UI/UX)
@@ -48,6 +55,16 @@
 
 - [X] **Step 1:** Create `Coupons` collection.
 - [X] **Step 2:** Implement `validateCoupon` API.
+- [X] **Status:** ✅ **Integrated & Verified**
+
+#### 3. Admin UI Standardization (General)
+
+**Goal:** Unify all list pages with consistent Search, Filter, and View Modes.
+
+- [X] **Step 1:** Define Standard (`ADMIN-LIST-PAGES-STANDARD.md`).
+- [X] **Step 2:** Refactor Services, Products, Orders.
+- [X] **Step 3:** Refactor Marketing (Blogs), Bookings, Customers, Staff.
+- [X] **Status:** ✅ **Integrated & Verified**
 - [X] **Step 3:** Update POS to accept coupons.
 - [X] **Step 4:** Loyalty Points (Auto-award on order completion).
 - [X] **Status:** ✅ **Integrated & Verified**
@@ -80,6 +97,34 @@
 - [X] **Step 3:** UI Component (`GlobalSearch` with instant results).
 - [X] **Step 4:** Unit Testing (100% Coverage).
 - [X] **Status:** ✅ **Integrated & Verified**
+
+#### 6. Admin Detail Pages (Next Phase)
+
+**Goal:** Replace Payload Admin UI with custom Next.js pages for daily operations.
+
+- [X] **Step 1:** Create Detail Pages for Services & Products.
+- [X] **Step 2:** Create Detail Pages for Bookings & Customers.
+- [X] **Step 3:** Implement RBAC & Search Result Integration Tests.
+
+#### 7. Webapp Navigation Fixes (Bug Fix)
+
+**Goal:** Fix 404 errors on "Create" and "Edit" actions in the Webapp.
+
+- [X] **Step 1:** Redirect "Create/Edit" Service to Admin Panel.
+- [X] **Step 2:** Redirect "Create/Edit" Product to Admin Panel.
+- [X] **Step 3:** Redirect "Create" Order to Admin Panel.
+- [X] **Step 4:** Redirect "Add/Edit" Staff to Admin Panel.
+- [X] **Step 5:** Redirect "Add" Customer to Admin Panel.
+- [X] **Step 6:** Redirect "Create" Booking to Admin Panel.
+- [X] **Step 7:** Redirect "Create/Edit" Blog to Admin Panel.
+- [X] **Step 8:** Fix Customer 360 View (404 Error) with dual-lookup logic.
+- [X] **Step 9:** Fix "Add Customer" button in Webapp to create CRM Customers (Guests) instead of System Users.
+- [X] **Status:** ✅ **Integrated & Verified**
+- [X] **Step 6:** Redirect "Create" Booking to Admin Panel.
+- [X] **Step 7:** Redirect "Create/Edit" Blog Post to Admin Panel.
+- [X] **Status:** ✅ **Fixed & Verified**
+- [X] **Status:** ✅ **Integrated & Verified**
+- [ ] **Status:** 🚧 **Planned**
 
 ### 🛠️ DevOps & Quality Assurance
 
@@ -137,11 +182,11 @@
 
 **Goal:** Enforce Modular Monolith structure strictly.
 
-- [ ] **Step 1:** Move `Locations.ts` to `src/modules/core`.
-- [ ] **Step 2:** Move `Expenses.ts` to `src/modules/analytics`.
-- [ ] **Step 3:** Move `Rosters.ts` to `src/modules/service-ops`.
-- [ ] **Step 4:** Move `Reviews.ts` to `src/modules/content`.
-- [ ] **Status:** ⚠️ **Pending Migration**
+- [X] **Step 1:** Move `Locations.ts` to `src/modules/core`.
+- [X] **Step 2:** Move `Expenses.ts` to `src/modules/analytics`.
+- [X] **Step 3:** Move `Rosters.ts` to `src/modules/service-ops`.
+- [X] **Step 4:** Move `Reviews.ts` to `src/modules/content`.
+- [X] **Status:** ✅ **Completed**
 
 #### 2. Core Navigation & Settings (Core Module)
 
@@ -167,9 +212,9 @@
 
 **Goal:** Ensure all pages render correctly with dynamic data.
 
-- [ ] **Step 1:** Verify Services content & images.
-- [ ] **Step 2:** Verify Blog content & rich text.
-- [ ] **Step 3:** Verify Team profiles.
+- [X] **Step 1:** Verify Services content & images.
+- [X] **Step 2:** Verify Blog content & rich text.
+- [X] **Step 3:** Verify Team profiles.
 - [X] **Step 4:** SEO Configuration.
 - [X] **Status:** ✅ **Completed** (Content imported)
 
