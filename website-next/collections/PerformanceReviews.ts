@@ -19,8 +19,8 @@ const PerformanceReviews: CollectionConfig = {
         },
       };
     },
-    create: (args) => isAdmin(args) || isBranchManager(args),
-    update: (args) => isAdmin(args) || isBranchManager(args),
+    create: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
+    update: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
     delete: isAdmin,
   },
   fields: [

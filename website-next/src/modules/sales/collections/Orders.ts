@@ -3,6 +3,9 @@ import { deductStockOnOrder } from '../hooks/deductStockOnOrder';
 import { awardPointsOnOrder } from '../../marketing/hooks/awardPointsOnOrder';
 import { sendOrderConfirmation } from '../hooks/sendOrderConfirmation';
 import { syncCustomerFromOrder } from '../hooks/syncCustomerFromOrder';
+import { calculateCommissionOnOrder } from '../../service-ops/hooks/calculateCommissionOnOrder';
+import { voidCommissionOnCancel } from '../../service-ops/hooks/voidCommissionOnCancel';
+import { extractTipOnOrder } from '../hooks/extractTipOnOrder';
 import { populateAuthors } from '../../core/hooks/populateAuthors';
 import { canReadOrders, isAdmin } from '@/lib/access';
 
@@ -10,7 +13,7 @@ const Orders: CollectionConfig = {
   slug: 'orders',
   hooks: {
     beforeChange: [populateAuthors],
-    afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation, syncCustomerFromOrder],
+    afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation, syncCustomerFromOrder, calculateCommissionOnOrder, voidCommissionOnCancel, extractTipOnOrder],
   },
   indexes: [
     {
@@ -155,6 +158,15 @@ const Orders: CollectionConfig = {
           type: 'number',
           required: true,
           min: 0,
+        },
+        {
+          name: 'method',
+          type: 'select',
+          options: [
+            { label: 'Cash', value: 'cash' },
+            { label: 'Digital', value: 'digital' },
+          ],
+          defaultValue: 'cash',
         },
       ],
     },

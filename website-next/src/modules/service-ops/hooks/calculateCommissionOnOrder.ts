@@ -1,0 +1,88 @@
+import { CollectionAfterChangeHook } from 'payload';
+
+export const calculateCommissionOnOrder: CollectionAfterChangeHook = async ({
+  doc,
+  previousDoc,
+  req,
+  operation,
+}) => {
+  // Only run on update when status changes to completed
+  if (operation === 'update' && doc.status === 'completed' && previousDoc.status !== 'completed') {
+    const { payload } = req;
+
+    if (!doc.items || doc.items.length === 0) return;
+
+    try {
+      // Fetch Global Settings
+      const settings = await payload.findGlobal({
+        slug: 'commission-settings',
+      });
+
+      for (let i = 0; i < doc.items.length; i++) {
+        const item = doc.items[i];
+        if (!item.staff) continue;
+
+        // Fetch Staff to get commission config
+        const staff = await payload.findByID({
+          collection: 'staff',
+          id: typeof item.staff === 'object' ? item.staff.id : item.staff,
+        });
+
+        if (!staff) continue;
+
+        // Check Exclusions
+        // @ts-ignore
+        if (settings.exclusions?.excludedRoles?.includes(staff.role)) continue;
+        
+        let rate = 0;
+        
+        // @ts-ignore
+        const staffConfig = staff.commissionConfig || {};
+
+        // Priority 1: Grade-based Rate (if enabled)
+        // @ts-ignore
+        if (staffConfig.useGradeRate && staffConfig.grade) {
+             // @ts-ignore
+            const gradeSetting = settings.gradeRates?.find(g => g.grade === staffConfig.grade);
+            if (gradeSetting) {
+                if (item.type === 'service') rate = gradeSetting.serviceRate;
+                else if (item.type === 'product') rate = gradeSetting.productRate;
+            }
+        } 
+        // Priority 2: Staff Specific Rate (if defined)
+        else if (staffConfig.serviceRate !== undefined && staffConfig.serviceRate !== null && item.type === 'service') {
+            rate = staffConfig.serviceRate;
+        } else if (staffConfig.productRate !== undefined && staffConfig.productRate !== null && item.type === 'product') {
+            rate = staffConfig.productRate;
+        }
+        // Priority 3: Global Default Rate
+        else {
+             // @ts-ignore
+            if (item.type === 'service') rate = settings.defaultServiceRate || 0;
+             // @ts-ignore
+            else if (item.type === 'product') rate = settings.defaultProductRate || 0;
+        }
+
+        const commissionAmount = (item.price * item.quantity * rate) / 100;
+
+        if (commissionAmount > 0) {
+          await payload.create({
+            collection: 'commission-records',
+            data: {
+              staff: staff.id,
+              order: doc.id,
+              orderItemIndex: i,
+              type: item.type,
+              amount: commissionAmount,
+              rateUsed: rate,
+              saleValue: item.price * item.quantity,
+              status: 'pending',
+            },
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Error calculating commission:', error);
+    }
+  }
+};

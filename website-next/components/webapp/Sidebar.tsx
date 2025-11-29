@@ -75,7 +75,7 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Orders", href: "/webapp/orders", icon: ClipboardList, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "Check-in", href: "/webapp/checkin/quick", icon: UserCheck, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "My Tasks", href: "/webapp/my-tasks", icon: ClipboardList, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
-      { label: "My Tips", href: "/webapp/tips", icon: Coins, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
+      { label: "My Earnings", href: "/webapp/my-earnings", icon: Coins, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
     ]
   },
   {
@@ -86,6 +86,7 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Inventory", href: "/webapp/inventory", icon: Package, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableInventory' },
       { label: "Finance", href: "/webapp/finance", icon: DollarSign, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Commission", href: "/webapp/commission", icon: Coins, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
+      { label: "Tip Payouts", href: "/webapp/tips", icon: Coins, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Marketing", href: "/webapp/marketing", icon: Megaphone, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
     ]
   },

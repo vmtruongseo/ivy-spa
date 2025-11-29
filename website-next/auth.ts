@@ -23,6 +23,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
       authorize: async (credentials) => {
         try {
+          console.log('[Auth] Authorize started for:', credentials.email);
           const payload = await getPayloadClient()
           
           // Use payload.login to verify credentials
@@ -34,6 +35,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             },
             depth: 1,
           })
+
+          console.log('[Auth] Payload login success. Token present:', !!result.token);
 
           const user = result.user
 
@@ -50,10 +53,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                name: user.name,
                roles: roles, // Pass mapped role slugs
                location: user.location, // Pass location/branch ID
+               payloadToken: result.token,
              }
           }
           return null
         } catch (error) {
+          console.error('[Auth] Authorize error:', error);
           return null
         }
       }
@@ -63,6 +68,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     signIn: '/login',
   },
   callbacks: {
+    async jwt({ token, user, account }) {
+      if (user) {
+        console.log('[Auth] JWT Callback: Initial sign in. Adding payloadToken to token.');
+        token.id = user.id
+        // @ts-ignore
+        token.payloadToken = user.payloadToken
+      }
+      return token
+    },
     async signIn({ user, account, profile }) {
       if (account?.provider === 'credentials') return true
 
@@ -114,6 +128,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (token.sub && session.user) {
         // Fetch latest user role from Payload
         try {
+          // @ts-ignore
+          if (token.payloadToken) {
+            // @ts-ignore
+            session.user.payloadToken = token.payloadToken
+          } else {
+            console.warn('[Auth] Session Callback: Token missing payloadToken');
+          }
+
           const payload = await getPayloadClient()
           const user = await payload.findByID({
             collection: 'users',
@@ -151,12 +173,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }
       }
       return session
-    },
-    async jwt({ token, user, account }) {
-      if (user) {
-        token.id = user.id
-      }
-      return token
     }
   }
 })

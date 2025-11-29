@@ -1,23 +1,92 @@
-import { Access, FieldAccess } from 'payload';
+import { Access, FieldAccess, Payload } from 'payload';
 import { User } from '@/payload-types';
 
-const getRoleSlugs = (user: User): string[] => {
+const getRoleSlugs = async (user: User, payload: Payload): Promise<string[]> => {
   if (!user || !user.roles) return [];
-  return (user.roles as any[]).map((role: any) => {
-    if (typeof role === 'string') return role;
+  
+  let roles = user.roles as any[];
+  
+  // If roles are IDs (strings), fetch the full role objects
+  if (roles.length > 0 && typeof roles[0] === 'string') {
+    try {
+      const foundRoles = await payload.find({
+        collection: 'roles',
+        where: {
+          id: {
+            in: roles,
+          },
+        },
+        pagination: false,
+        overrideAccess: true,
+      });
+      roles = foundRoles.docs;
+    } catch (error) {
+      console.error('Error fetching roles in access control:', error);
+      return [];
+    }
+  }
+
+  return roles.map((role: any) => {
+    if (typeof role === 'string') return ''; // Should not happen after fetch
     return role.slug;
   }).filter(Boolean);
 };
 
-export const isAdmin: Access = ({ req: { user } }) => {
+const getUserPermissions = async (user: User, payload: Payload): Promise<string[]> => {
+  if (!user || !user.roles) return [];
+  
+  let roles = user.roles as any[];
+  
+  // If roles are IDs (strings), fetch the full role objects
+  if (roles.length > 0 && typeof roles[0] === 'string') {
+    try {
+      const foundRoles = await payload.find({
+        collection: 'roles',
+        where: {
+          id: {
+            in: roles,
+          },
+        },
+        pagination: false,
+        overrideAccess: true,
+      });
+      roles = foundRoles.docs;
+    } catch (error) {
+      console.error('Error fetching roles in access control:', error);
+      return [];
+    }
+  }
+
+  const permissions = new Set<string>();
+  roles.forEach((role: any) => {
+    if (role.permissions && Array.isArray(role.permissions)) {
+      role.permissions.forEach((p: string) => permissions.add(p));
+    }
+  });
+
+  return Array.from(permissions);
+};
+
+export const hasPermission = (permission: string): Access => async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  
+  // Super Admin bypass
+  const roles = await getRoleSlugs(user, payload);
+  if (roles.includes('super-admin') || roles.includes('admin') || roles.includes('super-manager')) return true;
+
+  const permissions = await getUserPermissions(user, payload);
+  return permissions.includes(permission);
+};
+
+export const isAdmin: Access = async ({ req: { user, payload } }) => {
+  if (!user) return false;
+  const roles = await getRoleSlugs(user, payload);
   return roles.includes('super-admin') || roles.includes('admin') || roles.includes('super-manager');
 };
 
-export const isBranchManager: Access = ({ req: { user } }) => {
+export const isBranchManager: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
   return roles.includes('branch-manager');
 };
 
@@ -25,9 +94,9 @@ export const isAuthenticated: Access = ({ req: { user } }) => {
   return Boolean(user);
 };
 
-export const hasLocationAccess: Access = ({ req: { user } }) => {
+export const hasLocationAccess: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
   
   // Super Admins can access everything
   if (roles.includes('super-admin') || roles.includes('admin') || roles.includes('super-manager')) return true;
@@ -36,7 +105,7 @@ export const hasLocationAccess: Access = ({ req: { user } }) => {
   if (user.location) {
     return {
       location: {
-        equals: user.location,
+        equals: typeof user.location === 'string' ? user.location : user.location.id,
       },
     };
   }
@@ -45,9 +114,9 @@ export const hasLocationAccess: Access = ({ req: { user } }) => {
   return false;
 };
 
-export const isSelfOrAdmin: Access = ({ req: { user } }) => {
+export const isSelfOrAdmin: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
   
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
 
@@ -58,9 +127,9 @@ export const isSelfOrAdmin: Access = ({ req: { user } }) => {
   };
 };
 
-export const isSelfOrHasLocationAccess: Access = ({ req: { user } }) => {
+export const isSelfOrHasLocationAccess: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
 
   // Super Admins
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
@@ -69,7 +138,7 @@ export const isSelfOrHasLocationAccess: Access = ({ req: { user } }) => {
   if (user.location && (roles.includes('branch-manager') || roles.includes('receptionist') || roles.includes('staff') || roles.includes('doctor') || roles.includes('nurse'))) {
     return {
       location: {
-        equals: user.location,
+        equals: typeof user.location === 'string' ? user.location : user.location.id,
       },
     } as any;
   }
@@ -82,9 +151,9 @@ export const isSelfOrHasLocationAccess: Access = ({ req: { user } }) => {
   } as any;
 };
 
-export const isSelfCustomer: Access = ({ req: { user } }) => {
+export const isSelfCustomer: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
   
   // Staff/Admin can read all (or we could scope to location, but Customers are global usually)
   if (roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r))) return true;
@@ -97,9 +166,9 @@ export const isSelfCustomer: Access = ({ req: { user } }) => {
   };
 };
 
-export const canReadOrders: Access = ({ req: { user } }) => {
+export const canReadOrders: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
 
   // Super Admin / Admin
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
@@ -108,7 +177,7 @@ export const canReadOrders: Access = ({ req: { user } }) => {
   if (user.location && roles.some(r => ['branch-manager', 'receptionist', 'staff', 'doctor', 'nurse'].includes(r))) {
     return {
       location: {
-        equals: user.location,
+        equals: typeof user.location === 'string' ? user.location : user.location.id,
       },
     } as any;
   }
@@ -131,7 +200,7 @@ export const canReadOrders: Access = ({ req: { user } }) => {
   } as any;
 };
 
-export const canReadBeautyJourneys: Access = ({ req: { user } }) => {
+export const canReadBeautyJourneys: Access = async ({ req: { user, payload } }) => {
   // Public access to public journeys
   const publicAccess = {
     isPublic: {
@@ -141,7 +210,7 @@ export const canReadBeautyJourneys: Access = ({ req: { user } }) => {
 
   if (!user) return publicAccess;
 
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
 
   // Staff/Admin can read all
   if (roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r))) return true;
@@ -159,9 +228,9 @@ export const canReadBeautyJourneys: Access = ({ req: { user } }) => {
   } as any;
 };
 
-export const canReadNotifications: Access = ({ req: { user } }) => {
+export const canReadNotifications: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
 
   // Admin can read all
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
@@ -189,9 +258,9 @@ export const canReadNotifications: Access = ({ req: { user } }) => {
   } as any;
 };
 
-export const canManageOwnSubscriptions: Access = ({ req: { user } }) => {
+export const canManageOwnSubscriptions: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
 
   return {
@@ -201,9 +270,9 @@ export const canManageOwnSubscriptions: Access = ({ req: { user } }) => {
   } as any;
 };
 
-export const canReadMedicalRecords: Access = ({ req: { user } }) => {
+export const canReadMedicalRecords: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
 
   // Staff/Admin can read all
   if (roles.some(r => ['super-admin', 'admin', 'branch-manager', 'staff', 'doctor', 'nurse', 'receptionist'].includes(r))) return true;
@@ -216,9 +285,9 @@ export const canReadMedicalRecords: Access = ({ req: { user } }) => {
   } as any;
 };
 
-export const canReadUsers: Access = ({ req: { user } }) => {
+export const canReadUsers: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
 
   // Super Admin / Admin
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
@@ -226,24 +295,29 @@ export const canReadUsers: Access = ({ req: { user } }) => {
   // Staff/Managers can read all Customers (Global CRM)
   // And anyone in their location (Staff/Colleagues)
   if (roles.some(r => ['branch-manager', 'receptionist', 'doctor', 'nurse', 'staff'].includes(r))) {
+    const orConditions: any[] = [
+      {
+        roles: {
+          contains: 'customer',
+        },
+      },
+      {
+        id: {
+          equals: user.id,
+        },
+      },
+    ];
+
+    if (user.location) {
+      orConditions.push({
+        location: {
+          equals: typeof user.location === 'string' ? user.location : user.location.id,
+        },
+      });
+    }
+
     return {
-      or: [
-        {
-          roles: {
-            contains: 'customer',
-          },
-        },
-        {
-          location: {
-            equals: user.location,
-          },
-        },
-        {
-          id: {
-            equals: user.id,
-          },
-        },
-      ],
+      or: orConditions,
     } as any;
   }
 
@@ -255,15 +329,16 @@ export const canReadUsers: Access = ({ req: { user } }) => {
   };
 };
 
-export const canReadRosters: Access = ({ req: { user } }) => {
+export const canReadRosters: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
 
   if (roles.includes('branch-manager')) {
+    if (!user.location) return false;
     return {
       location: {
-        equals: user.location,
+        equals: typeof user.location === 'string' ? user.location : user.location.id,
       },
     } as any;
   }
@@ -276,27 +351,28 @@ export const canReadRosters: Access = ({ req: { user } }) => {
   } as any;
 };
 
-export const canReadStockMovements: Access = ({ req: { user } }) => {
+export const canReadStockMovements: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
   if (roles.includes('super-admin') || roles.includes('admin')) return true;
 
   if (roles.includes('branch-manager') && user.location) {
+    const locationId = typeof user.location === 'string' ? user.location : user.location.id;
     return {
       or: [
         {
           fromLocation: {
-            equals: user.location,
+            equals: locationId,
           },
         },
         {
           toLocation: {
-            equals: user.location,
+            equals: locationId,
           },
         },
         {
           location: { // For adjustments/inbound/outbound if they use a single location field
-             equals: user.location
+             equals: locationId
           }
         }
       ],
@@ -306,9 +382,9 @@ export const canReadStockMovements: Access = ({ req: { user } }) => {
   return false;
 };
 
-export const isStaff: Access = ({ req: { user } }) => {
+export const isStaff: Access = async ({ req: { user, payload } }) => {
   if (!user) return false;
-  const roles = getRoleSlugs(user);
+  const roles = await getRoleSlugs(user, payload);
   const staffRoles = ['super-admin', 'admin', 'branch-manager', 'receptionist', 'doctor', 'nurse', 'therapist', 'staff'];
   return roles.some(role => staffRoles.includes(role));
 };

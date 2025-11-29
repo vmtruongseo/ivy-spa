@@ -30,6 +30,21 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 - ✅ After feature completion → Update both
 - ❌ NEVER create docs without checking AI-AGENT-DOCUMENTATION-GUIDE.md first
 
+## 🛡️ SECURITY & RBAC COMPLIANCE
+
+**All new features MUST adhere to the Role-Based Access Control (RBAC) policies defined in `docs/ROLE-PERMISSION-MATRIX.md`.**
+
+**Rules:**
+
+1.  **Check Permissions:** Before implementing any API or UI, check who is allowed to access it.
+2.  **Use Access Control Utilities:** Use `lib/access.ts` (e.g., `isAdmin`, `isBranchManager`, `canReadOwnData`) for Payload collections.
+3.  **UI Visibility:** Hide UI elements (buttons, menu items) if the user lacks the required role.
+4.  **Data Scoping:** Ensure users can only see data relevant to their scope (Global vs. Local vs. Personal).
+
+**Reference:**
+- `docs/ROLE-PERMISSION-MATRIX.md` (Full Matrix)
+- `src/modules/core/access/registry.ts` (Permission Registry)
+
 ## ✅ BEFORE YOU CODE CHECKLIST
 
 **Always perform these checks before generating a single line of code:**
@@ -93,8 +108,30 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 | **Sales** | `src/modules/sales` | **Orders**, Products, Inventory, POS |
 | **CRM** | `src/modules/crm` | **Customers**, BeautyJourneys, Memberships |
 | **Content** | `src/modules/content` | Blogs, Promotions, FAQs |
+| **Marketing** | `src/modules/marketing` | Coupons, Loyalty Points |
+| **Analytics** | `src/modules/analytics` | Reports, Expenses |
 
 **Rule:** When creating a new feature, ask yourself: "Which module does this belong to?" and place it there.
+
+### 📂 Folder Structure Rules
+
+Inside each module (`src/modules/<module-name>`), follow this structure:
+
+```
+src/modules/<module-name>/
+├── collections/       # Payload CMS Collections
+├── globals/           # Payload CMS Globals (Settings)
+├── components/        # React Components (UI)
+├── hooks/             # Payload Hooks (Logic)
+├── utils/             # Helper functions
+├── types/             # TypeScript definitions
+└── api/               # Next.js API Routes (optional, if module-specific)
+```
+
+**Strict Compliance:**
+1.  **No Circular Dependencies:** Modules should interact via defined APIs or shared Core utilities.
+2.  **Colocation:** Keep related logic together. Don't scatter hooks in a root `hooks/` folder.
+3.  **Naming:** Use descriptive names (e.g., `calculateCommissionOnOrder.ts` instead of `calcComm.ts`).
 
 ## 🚀 UNIFIED STACK STRATEGY (PAYLOAD CMS + NEXT.JS)
 

@@ -52,6 +52,7 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
     };
     const [paymentMethod, setPaymentMethod] = useState<string>('cash');
     const [selectedStaff, setSelectedStaff] = useState<string>('');
+    const [tipMethod, setTipMethod] = useState<string>('cash');
     
     const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
     const staffList = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
@@ -77,18 +78,18 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
                 const count = involvedStaffIds.length;
                 if (count > 0) {
                     const splitAmount = Number((tipAmount / count).toFixed(2));
-                    tips = involvedStaffIds.map(id => ({ staff: id, amount: splitAmount }));
+                    tips = involvedStaffIds.map(id => ({ staff: id, amount: splitAmount, method: tipMethod }));
                 }
             } else if (selectedStaff === 'share_all') {
                 // Split among all staff (active)
                 const count = staffList.length;
                 if (count > 0) {
                     const splitAmount = Number((tipAmount / count).toFixed(2));
-                    tips = staffList.map((s: any) => ({ staff: s.id, amount: splitAmount }));
+                    tips = staffList.map((s: any) => ({ staff: s.id, amount: splitAmount, method: tipMethod }));
                 }
             } else if (selectedStaff) {
                 // Single staff
-                tips = [{ staff: selectedStaff, amount: tipAmount }];
+                tips = [{ staff: selectedStaff, amount: tipAmount, method: tipMethod }];
             }
         }
 
@@ -96,6 +97,7 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
             paymentMethod,
             tips,
             totalTip: tipAmount,
+            tipMethod, // Pass global tip method too if needed
             finalTotal: totalAmount - discountAmount + tipAmount,
             couponCode: appliedCoupon,
             discount: discountAmount
@@ -210,6 +212,26 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
                                         ))}
                                     </SelectContent>
                                 </Select>
+
+                                <Label className="text-xs text-gray-500 mt-2 block">Tip Payment Method</Label>
+                                <div className="flex gap-2">
+                                    <Button
+                                        variant={tipMethod === 'cash' ? 'default' : 'outline'}
+                                        size="sm"
+                                        onClick={() => setTipMethod('cash')}
+                                        className={cn("flex-1 h-8 text-xs", tipMethod === 'cash' && "bg-[#0ABAB5] hover:bg-[#099995] text-white")}
+                                    >
+                                        Cash (Staff keeps)
+                                    </Button>
+                                    <Button
+                                        variant={tipMethod === 'digital' ? 'default' : 'outline'}
+                                        size="sm"
+                                        onClick={() => setTipMethod('digital')}
+                                        className={cn("flex-1 h-8 text-xs", tipMethod === 'digital' && "bg-[#0ABAB5] hover:bg-[#099995] text-white")}
+                                    >
+                                        Digital (Spa holds)
+                                    </Button>
+                                </div>
                             </div>
                         )}
                     </div>

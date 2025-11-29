@@ -14,8 +14,8 @@ const Staff: CollectionConfig = {
   },
   access: {
     read: () => true,
-    create: (args) => isAdmin(args) || isBranchManager(args),
-    update: (args) => isAdmin(args) || isBranchManager(args),
+    create: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
+    update: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
     delete: isAdmin,
   },
   fields: [
@@ -99,6 +99,55 @@ const Staff: CollectionConfig = {
     {
       name: 'imageUrl',
       type: 'text',
+    },
+    {
+      name: 'commissionConfig',
+      type: 'group',
+      label: 'Commission Configuration',
+      admin: {
+        description: 'Configure commission rates for this staff member',
+      },
+      fields: [
+        {
+          name: 'grade',
+          type: 'select',
+          options: [
+            { label: 'Junior', value: 'junior' },
+            { label: 'Senior', value: 'senior' },
+            { label: 'Master', value: 'master' },
+            { label: 'Director', value: 'director' },
+          ],
+          label: 'Staff Grade',
+          admin: {
+            description: 'Used for calculating grade-based commissions',
+          }
+        },
+        { 
+          name: 'serviceRate', 
+          type: 'number', 
+          min: 0, 
+          max: 100,
+          label: 'Service Commission Rate (%)',
+          defaultValue: 10,
+        },
+        { 
+          name: 'productRate', 
+          type: 'number', 
+          min: 0, 
+          max: 100,
+          label: 'Product Commission Rate (%)',
+          defaultValue: 5,
+        },
+        { 
+          name: 'useGradeRate', 
+          type: 'checkbox', 
+          label: 'Use Grade-based Rate',
+          defaultValue: false,
+          admin: {
+            description: 'If checked, system will use rates defined by staff grade instead of custom rates above',
+          }
+        },
+      ]
     },
     {
       name: 'specialties',

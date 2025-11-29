@@ -52,10 +52,18 @@ export async function GET(req: NextRequest) {
         const serviceCounts: Record<string, number> = {};
 
         orders.forEach((order: any) => {
-            totalRevenue += order.total || 0;
+            let orderRevenue = order.total || 0;
+
+            // Subtract tips from revenue
+            if (order.tips && Array.isArray(order.tips)) {
+                const tipTotal = order.tips.reduce((sum: number, t: any) => sum + (t.amount || 0), 0);
+                orderRevenue -= tipTotal;
+            }
+
+            totalRevenue += orderRevenue;
             
             const method = order.paymentMethod || 'unknown';
-            revenueByMethod[method] = (revenueByMethod[method] || 0) + (order.total || 0);
+            revenueByMethod[method] = (revenueByMethod[method] || 0) + orderRevenue;
 
             if (order.items) {
                 itemsSold += order.items.reduce((acc: number, item: any) => acc + (item.quantity || 0), 0);

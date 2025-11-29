@@ -97,6 +97,8 @@ export interface Config {
     bookings: Booking;
     attendance: Attendance;
     payrolls: Payroll;
+    'commission-records': CommissionRecord;
+    'tip-records': TipRecord;
     'knowledge-base': KnowledgeBase;
     'treatment-records': TreatmentRecord;
     'treatment-courses': TreatmentCourse;
@@ -150,6 +152,8 @@ export interface Config {
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     attendance: AttendanceSelect<false> | AttendanceSelect<true>;
     payrolls: PayrollsSelect<false> | PayrollsSelect<true>;
+    'commission-records': CommissionRecordsSelect<false> | CommissionRecordsSelect<true>;
+    'tip-records': TipRecordsSelect<false> | TipRecordsSelect<true>;
     'knowledge-base': KnowledgeBaseSelect<false> | KnowledgeBaseSelect<true>;
     'treatment-records': TreatmentRecordsSelect<false> | TreatmentRecordsSelect<true>;
     'treatment-courses': TreatmentCoursesSelect<false> | TreatmentCoursesSelect<true>;
@@ -174,6 +178,7 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'vi') | ('en' | 'vi')[];
   globals: {
     'general-settings': GeneralSetting;
     'notification-settings': NotificationSetting;
@@ -181,6 +186,8 @@ export interface Config {
     'finance-settings': FinanceSetting;
     'integration-settings': IntegrationSetting;
     'module-config': ModuleConfig;
+    'commission-settings': CommissionSetting;
+    'tip-settings': TipSetting;
   };
   globalsSelect: {
     'general-settings': GeneralSettingsSelect<false> | GeneralSettingsSelect<true>;
@@ -189,6 +196,8 @@ export interface Config {
     'finance-settings': FinanceSettingsSelect<false> | FinanceSettingsSelect<true>;
     'integration-settings': IntegrationSettingsSelect<false> | IntegrationSettingsSelect<true>;
     'module-config': ModuleConfigSelect<false> | ModuleConfigSelect<true>;
+    'commission-settings': CommissionSettingsSelect<false> | CommissionSettingsSelect<true>;
+    'tip-settings': TipSettingsSelect<false> | TipSettingsSelect<true>;
   };
   locale: 'en' | 'vi';
   user: User & {
@@ -763,6 +772,21 @@ export interface Staff {
     | null;
   image?: (string | null) | Media;
   imageUrl?: string | null;
+  /**
+   * Configure commission rates for this staff member
+   */
+  commissionConfig?: {
+    /**
+     * Used for calculating grade-based commissions
+     */
+    grade?: ('junior' | 'senior' | 'master' | 'director') | null;
+    serviceRate?: number | null;
+    productRate?: number | null;
+    /**
+     * If checked, system will use rates defined by staff grade instead of custom rates above
+     */
+    useGradeRate?: boolean | null;
+  };
   specialties?:
     | {
         specialty?: string | null;
@@ -1329,6 +1353,7 @@ export interface Order {
     | {
         staff: string | Staff;
         amount: number;
+        method?: ('cash' | 'digital') | null;
         id?: string | null;
       }[]
     | null;
@@ -1505,6 +1530,51 @@ export interface Payroll {
   bonus?: number | null;
   totalSalary?: number | null;
   status?: ('draft' | 'approved' | 'paid') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "commission-records".
+ */
+export interface CommissionRecord {
+  id: string;
+  staff: string | Staff;
+  order: string | Order;
+  /**
+   * Index of the item in the order items array
+   */
+  orderItemIndex?: number | null;
+  type?: ('service' | 'product' | 'course_sale') | null;
+  amount: number;
+  /**
+   * Commission rate used at the time of sale (%)
+   */
+  rateUsed?: number | null;
+  /**
+   * Value of the item sold
+   */
+  saleValue?: number | null;
+  status?: ('pending' | 'approved' | 'paid' | 'voided') | null;
+  payoutDate?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tip-records".
+ */
+export interface TipRecord {
+  id: string;
+  order: string | Order;
+  /**
+   * Staff members who receive this tip
+   */
+  staff?: (string | Staff)[] | null;
+  amount: number;
+  method: 'cash' | 'digital';
+  payoutStatus?: ('kept_by_staff' | 'held_by_spa' | 'paid_out') | null;
+  payoutDate?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2123,6 +2193,14 @@ export interface PayloadLockedDocument {
         value: string | Payroll;
       } | null)
     | ({
+        relationTo: 'commission-records';
+        value: string | CommissionRecord;
+      } | null)
+    | ({
+        relationTo: 'tip-records';
+        value: string | TipRecord;
+      } | null)
+    | ({
         relationTo: 'knowledge-base';
         value: string | KnowledgeBase;
       } | null)
@@ -2530,6 +2608,14 @@ export interface StaffSelect<T extends boolean = true> {
       };
   image?: T;
   imageUrl?: T;
+  commissionConfig?:
+    | T
+    | {
+        grade?: T;
+        serviceRate?: T;
+        productRate?: T;
+        useGradeRate?: T;
+      };
   specialties?:
     | T
     | {
@@ -2966,6 +3052,7 @@ export interface OrdersSelect<T extends boolean = true> {
     | {
         staff?: T;
         amount?: T;
+        method?: T;
         id?: T;
       };
   totalTip?: T;
@@ -3190,6 +3277,37 @@ export interface PayrollsSelect<T extends boolean = true> {
   bonus?: T;
   totalSalary?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "commission-records_select".
+ */
+export interface CommissionRecordsSelect<T extends boolean = true> {
+  staff?: T;
+  order?: T;
+  orderItemIndex?: T;
+  type?: T;
+  amount?: T;
+  rateUsed?: T;
+  saleValue?: T;
+  status?: T;
+  payoutDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tip-records_select".
+ */
+export interface TipRecordsSelect<T extends boolean = true> {
+  order?: T;
+  staff?: T;
+  amount?: T;
+  method?: T;
+  payoutStatus?: T;
+  payoutDate?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3797,6 +3915,48 @@ export interface ModuleConfig {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "commission-settings".
+ */
+export interface CommissionSetting {
+  id: string;
+  defaultServiceRate: number;
+  defaultProductRate: number;
+  gradeRates?:
+    | {
+        grade: 'junior' | 'senior' | 'master' | 'director';
+        serviceRate: number;
+        productRate: number;
+        id?: string | null;
+      }[]
+    | null;
+  exclusions?: {
+    excludedRoles?: ('receptionist' | 'trainee' | 'cleaner')[] | null;
+    excludedCategories?: (string | Category)[] | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tip-settings".
+ */
+export interface TipSetting {
+  id: string;
+  eligibility?: {
+    allowedRoles?: ('therapist' | 'senior_therapist' | 'doctor' | 'nurse')[] | null;
+  };
+  distribution?: {
+    defaultMethod?: ('direct' | 'pool') | null;
+  };
+  /**
+   * Percentage to deduct from digital tips to cover bank fees.
+   */
+  digitalTipFee?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "general-settings_select".
  */
 export interface GeneralSettingsSelect<T extends boolean = true> {
@@ -3969,6 +4129,51 @@ export interface ModuleConfigSelect<T extends boolean = true> {
   enableAi?: T;
   enableAnalytics?: T;
   enableIntegrations?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "commission-settings_select".
+ */
+export interface CommissionSettingsSelect<T extends boolean = true> {
+  defaultServiceRate?: T;
+  defaultProductRate?: T;
+  gradeRates?:
+    | T
+    | {
+        grade?: T;
+        serviceRate?: T;
+        productRate?: T;
+        id?: T;
+      };
+  exclusions?:
+    | T
+    | {
+        excludedRoles?: T;
+        excludedCategories?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tip-settings_select".
+ */
+export interface TipSettingsSelect<T extends boolean = true> {
+  eligibility?:
+    | T
+    | {
+        allowedRoles?: T;
+      };
+  distribution?:
+    | T
+    | {
+        defaultMethod?: T;
+      };
+  digitalTipFee?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

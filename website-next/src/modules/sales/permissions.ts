@@ -5,4 +5,6 @@ export const SALES_PERMISSIONS = {
   POS_ACCESS: 'sales:pos:access',
   DISCOUNT_CUSTOM: 'sales:discount:custom',
   REFUND_APPROVE: 'sales:refund:approve',
+  TIPS_READ: 'sales:tips:read',
+  TIPS_MANAGE: 'sales:tips:manage',
 } as const;

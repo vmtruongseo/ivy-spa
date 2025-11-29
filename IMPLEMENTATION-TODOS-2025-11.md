@@ -99,6 +99,22 @@
 - [x] **Daily Report:** Create `DailyOperationsReport` (Revenue, Staff Performance).
 - [x] **Export:** Export to CSV/Excel.
 
+### 10. Commission & Tips (Financial)
+
+- [x] **Architecture:** Separate `CommissionRecords` and `TipRecords`.
+- [x] **Logic:** Implement `calculateCommission` and `extractTip` hooks.
+- [x] **UI:** Create `CommissionList` and `TipPayoutManager`.
+- [x] **Staff View:** Create `MyEarnings` page.
+- [x] **Advanced:** Implement Dynamic Settings (Global Config) and Gamification (Leaderboard).
+
+### 10. Commission & Tips Separation (Financial Accuracy)
+
+- [x] **Database:** Split `CommissionRecords` and `TipRecords` collections.
+- [x] **POS:** Implement Tip Method selection (Cash vs Digital).
+- [x] **Reporting:** Exclude Tips from Revenue calculations.
+- [x] **Admin UI:** Create Commission Approval and Tip Payout Manager.
+- [x] **Staff UI:** Create "My Earnings" page for staff.
+
 ### 10. Public Pages (Next)
 
 - [x] **Home:** Update Homepage with new components.
@@ -255,6 +271,9 @@
 - [x] **Role Access:**
     - [x] Login as `admin` -> Verify access to Settings and Modules.
     - [x] Login as `staff` -> Verify NO access to Settings and Modules.
+- [x] **Commission & Tips Logic:**
+  - [x] Unit Tests: `tests/unit/commission-tips.test.ts` (7/7 Passed).
+  - [x] Build Verification: `npm run build` (Passed).
 
 **Post-Deployment:**
 

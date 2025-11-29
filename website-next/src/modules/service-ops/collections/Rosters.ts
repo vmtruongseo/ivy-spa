@@ -10,8 +10,8 @@ const Rosters: CollectionConfig = {
   },
   access: {
     read: canReadRosters,
-    create: (args) => isAdmin(args) || isBranchManager(args),
-    update: (args) => isAdmin(args) || isBranchManager(args),
+    create: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
+    update: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
     delete: isAdmin,
   },
   indexes: [

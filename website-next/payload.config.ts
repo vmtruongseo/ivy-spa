@@ -42,6 +42,10 @@ import KnowledgeBase from './src/modules/ai/collections/KnowledgeBase'
 import TreatmentRecords from './src/modules/emr/collections/TreatmentRecords'
 import TreatmentCourses from './src/modules/emr/collections/TreatmentCourses'
 import SignedConsents from './src/modules/service-ops/collections/SignedConsents'
+import { CommissionRecords } from './src/modules/service-ops/collections/CommissionRecords'
+import { TipRecords } from './src/modules/sales/collections/TipRecords'
+import { CommissionSettings } from './src/modules/service-ops/globals/CommissionSettings'
+import { TipSettings } from './src/modules/sales/globals/TipSettings'
 import { PushSubscriptions } from './src/modules/core/collections/PushSubscriptions'
 import { Notifications } from './src/modules/core/collections/Notifications'
 import { Navigation } from './src/modules/core/collections/Navigation'
@@ -128,6 +132,8 @@ export default buildConfig({
     Bookings,
     Attendance,
     Payrolls,
+    CommissionRecords,
+    TipRecords,
     KnowledgeBase,
     TreatmentRecords,
     TreatmentCourses,
@@ -151,6 +157,8 @@ export default buildConfig({
     FinanceSettings,
     IntegrationSettings,
     ModuleConfig,
+    CommissionSettings,
+    TipSettings,
   ],
   jobs: {
     access: {

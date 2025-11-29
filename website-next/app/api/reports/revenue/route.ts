@@ -78,7 +78,12 @@ export async function GET(req: NextRequest) {
     orders.docs.forEach((order: any) => {
         const date = format(new Date(order.createdAt), 'yyyy-MM-dd');
         if (dailyRevenue[date] !== undefined) {
-            dailyRevenue[date] += order.total || 0;
+            let orderRevenue = order.total || 0;
+            if (order.tips && Array.isArray(order.tips)) {
+                const tipTotal = order.tips.reduce((sum: number, t: any) => sum + (t.amount || 0), 0);
+                orderRevenue -= tipTotal;
+            }
+            dailyRevenue[date] += orderRevenue;
         }
     });
 
@@ -88,7 +93,14 @@ export async function GET(req: NextRequest) {
         revenue: dailyRevenue[format(day, 'yyyy-MM-dd')],
     }));
 
-    const totalRevenue = orders.docs.reduce((sum: number, order: any) => sum + (order.total || 0), 0);
+    const totalRevenue = orders.docs.reduce((sum: number, order: any) => {
+        let orderRevenue = order.total || 0;
+        if (order.tips && Array.isArray(order.tips)) {
+            const tipTotal = order.tips.reduce((s: number, t: any) => s + (t.amount || 0), 0);
+            orderRevenue -= tipTotal;
+        }
+        return sum + orderRevenue;
+    }, 0);
     const totalOrders = orders.docs.length;
 
     return NextResponse.json({

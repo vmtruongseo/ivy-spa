@@ -1,4 +1,4 @@
-# nIVY Beauty & Spa - Project Status Report
+# IVY Beauty & Spa - Project Status Report
 
 **Date:** November 28, 2025 (Current)
 **Project:** Medical Aesthetics - Full Stack (Website + WebApp PWA)
@@ -16,11 +16,27 @@
 - **POS System:** Added customer search to quickly find and attach existing customers to orders.
 - **CRM Sync:** Implemented automatic synchronization of guest checkout data from Orders to the Customer list.
 - **Navigation:** Added "Orders" to the Webapp Sidebar.
+- **Commission & Tips:** Fully separated Commission (Payroll) and Tips (Cash Flow) modules.
+- **Staff View:** Implemented "My Earnings" page for staff to view their own commissions and tips.
 - **Maintenance:** Fixed build errors and synced with team updates (GitLab).
 
 ### 🎯 Immediate Priorities (Phase 3: Inventory & Marketing)
 
-#### 1. Global Search Enhancements (UI/UX)
+#### 1. Commission & Tips Separation (Financial Accuracy)
+
+**Goal:** Ensure Tips are not counted as Revenue and are tracked separately for payout.
+
+- [X] **Step 1:** Database Schema (Split `CommissionRecords` and `TipRecords`).
+- [X] **Step 2:** POS Integration (Tip Method: Cash vs Digital).
+- [X] **Step 3:** Reporting Logic (Revenue = Total - Tips).
+- [X] **Step 4:** Admin UI (Commission Approval & Tip Payout Manager).
+- [X] **Step 5:** Staff UI (My Earnings Page).
+- [X] **Step 6:** Security & Logic (RBAC for Staff access, Grade-based Commission Rates).
+- [X] **Step 7:** Dynamic Configuration (Global Settings for Rates & Rules).
+- [X] **Step 8:** Gamification (Leaderboards for Sales, Tips, Commissions).
+- [X] **Status:** ✅ **Integrated & Verified**
+
+#### 2. Global Search Enhancements (UI/UX)
 
 **Goal:** Polish the search experience for all users.
 
@@ -131,7 +147,6 @@
 - [X] **Build Verification:** `npm run build` passes with 0 errors.
 - [X] **Type Safety:** Resolved PayloadCMS vs. Local Type conflicts.
 - [X] **i18n:** Fixed LanguageContext signature mismatches.
-
 - [X] **Step 2:** Data Migration (Seed Roles, Migrate Users).
 - [X] **Step 3:** Frontend UI (Role Matrix, User Assignment).
 - [X] **Step 4:** Build Verification (Strict Type Safety).
@@ -188,7 +203,7 @@
 - [X] **Step 4:** Move `Reviews.ts` to `src/modules/content`.
 - [X] **Status:** ✅ **Completed**
 
-#### 2. Core Navigation & Settings (Core Module)
+#### 3. Core Navigation & Settings (Core Module)
 
 **Goal:** Dynamic menus and clean admin configuration.
 
@@ -198,7 +213,7 @@
 - [ ] **Step 4:** Final Production Deployment.
 - [ ] **Status:** 🔄 **Ready for Deployment**
 
-#### 2. Content Entry (Content Module)
+#### 4. Content Entry (Content Module)
 
 - [X] **Step 1:** Create `Navigation` collection.
 - [X] **Step 2:** Integrate `Header` with dynamic data.
@@ -206,9 +221,7 @@
 - [X] **Step 4:** Populate CMS content.
 - [X] **Status:** ✅ **Integrated & Verified**
 
-### 🎯 Immediate Priorities (Phase 4: Launch Prep)
-
-#### 2. Content Polish (Content Module)
+#### 5. Content Polish (Content Module)
 
 **Goal:** Ensure all pages render correctly with dynamic data.
 
@@ -218,9 +231,7 @@
 - [X] **Step 4:** SEO Configuration.
 - [X] **Status:** ✅ **Completed** (Content imported)
 
-### 🎯 Immediate Priorities (Phase 4: Launch Prep)
-
-#### 3. Testing & QA (Testing Module)
+#### 6. Testing & QA (Testing Module)
 
 **Goal:** Bug-free experience for launch.
 
@@ -262,19 +273,19 @@ npx expo start    # Start mobile dev server
 
 ### 📝 CMS Implementation Status (Website Content)
 
-| Data Set                  | Source File                   | Collection          | Status     | Notes                                  |
-| :------------------------ | :---------------------------- | :------------------ | :--------- | :------------------------------------- |
-| **Services**        | `services.json`             | `services`        | 🟡 Ready   | Migration script updated to parse HTML |
-| **Products**        | `products.json`             | `products`        | 🟡 Ready   | Check image paths                      |
-| **Staff**           | `staff.json`                | `staff`           | 🟡 Ready   |                                        |
-| **Locations**       | `locations.json`            | `locations`       | 🟡 Ready   |                                        |
-| **Blogs**           | `blog.json`                 | `blogs`           | 🟡 Ready   | **HTML Parser Implemented** ✅   |
-| **Reviews**         | `reviews.json`              | `reviews`         | 🟡 Ready   |                                        |
-| **Beauty Journeys** | `beauty-journeys.json`      | `beauty_journeys` | 🟡 Ready   |                                        |
-| **Before/After**    | `before-after-gallery.json` | `galleries`       | 🟡 Ready   |                                        |
-| **Consent Forms**   | `consent-forms.json`        | `consent_forms`   | 🟡 Ready   | Complex structure                      |
-| **Aftercare**       | `aftercare.json`            | `aftercare`       | 🟡 Ready   |                                        |
-| **Menu Structure**  | `menu-structure.json`       | `navigation`      | 🟡 Ready   | **Schema Implemented** ✅      |
+| Data Set                  | Source File                   | Collection          | Status   | Notes                                  |
+| :------------------------ | :---------------------------- | :------------------ | :------- | :------------------------------------- |
+| **Services**        | `services.json`             | `services`        | 🟡 Ready | Migration script updated to parse HTML |
+| **Products**        | `products.json`             | `products`        | 🟡 Ready | Check image paths                      |
+| **Staff**           | `staff.json`                | `staff`           | 🟡 Ready |                                        |
+| **Locations**       | `locations.json`            | `locations`       | 🟡 Ready |                                        |
+| **Blogs**           | `blog.json`                 | `blogs`           | 🟡 Ready | **HTML Parser Implemented** ✅   |
+| **Reviews**         | `reviews.json`              | `reviews`         | 🟡 Ready |                                        |
+| **Beauty Journeys** | `beauty-journeys.json`      | `beauty_journeys` | 🟡 Ready |                                        |
+| **Before/After**    | `before-after-gallery.json` | `galleries`       | 🟡 Ready |                                        |
+| **Consent Forms**   | `consent-forms.json`        | `consent_forms`   | 🟡 Ready | Complex structure                      |
+| **Aftercare**       | `aftercare.json`            | `aftercare`       | 🟡 Ready |                                        |
+| **Menu Structure**  | `menu-structure.json`       | `navigation`      | 🟡 Ready | **Schema Implemented** ✅        |
 
 ---
 
@@ -284,11 +295,11 @@ npx expo start    # Start mobile dev server
 
 **Goal:** Ensure data privacy and secure access for customers and staff.
 
-- [x] **RBAC Implementation:** Updated `lib/access.ts` with "Self" access logic.
-- [x] **Customer Data:** Secured `Customers` and `BeautyJourneys` (Visible only to owner/staff).
-- [x] **Order History:** Secured `Orders` (Visible only to owner/staff).
-- [x] **Medical Privacy:** Secured `TreatmentRecords` and `TreatmentCourses` (Strictly private).
-- [x] **Notifications:** Scoped to specific users/roles.
+- [X] **RBAC Implementation:** Updated `lib/access.ts` with "Self" access logic.
+- [X] **Customer Data:** Secured `Customers` and `BeautyJourneys` (Visible only to owner/staff).
+- [X] **Order History:** Secured `Orders` (Visible only to owner/staff).
+- [X] **Medical Privacy:** Secured `TreatmentRecords` and `TreatmentCourses` (Strictly private).
+- [X] **Notifications:** Scoped to specific users/roles.
 
 ## 🔗 Quick Access Links
 
@@ -451,30 +462,6 @@ npx expo start    # Start mobile dev server
 - **Total Files:** 45/45 converted (100%) 🎉 **+4 E-Commerce Files**
 
 ---
-
-## 📝 CMS Implementation Status (Website Content)
-
-**Current State:** Hybrid (Static HTML + JSON Data).
-**Future Goal:** Full CMS Integration (Payload CMS).
-
-| ID               | Content Type             | Status     | Notes                                     |
-| ---------------- | ------------------------ | ---------- | ----------------------------------------- |
-| **CPT-01** | **Services**       | ⏳ Pending | Data ready:`services.json`.             |
-| **CPT-02** | **Reviews**        | ⏳ Pending | Data ready:`reviews.json`.              |
-| **CPT-03** | **Videos**         | ⏳ Pending | Currently static links (No JSON).         |
-| **CPT-04** | **Team Members**   | ⏳ Pending | Data ready:`staff.json`.                |
-| **CPT-05** | **Promotions**     | ⏳ Pending | Currently hardcoded in banners.           |
-| **CPT-06** | **Products**       | ⏳ Pending | Data ready:`products.json`.             |
-| **CPT-07** | **Locations**      | ⏳ Pending | Data ready:`locations.json`.            |
-| **CPT-08** | **Gallery (B/A)**  | ⏳ Pending | Data ready:`before-after-gallery.json`. |
-| **CPT-09** | **Testimonials**   | ⏳ Pending | Merged with Reviews/Journeys.             |
-| **CPT-10** | **Beauty Journey** | ⏳ Pending | Data ready:`beauty-journeys.json`.      |
-| **CPT-11** | **Blog/News**      | ⏳ Pending | Data ready:`blog.json`.                 |
-| **CPT-12** | **Aftercare**      | ⏳ Pending | Data ready:`aftercare.json`.            |
-| **CPT-13** | **Consent Forms**  | ⏳ Pending | Data ready:`consent-forms.json`.        |
-| **CPT-14** | **Navigation**     | ⏳ Pending | Data ready:`menu-structure.json`.       |
-
-> **Note:** The website currently operates on a "Headless-ready" architecture using structured JSON data (`assets/data/`). Full CMS integration is scheduled for Phase 2.
 
 ### 📚 CMS Strategy & Analysis
 
