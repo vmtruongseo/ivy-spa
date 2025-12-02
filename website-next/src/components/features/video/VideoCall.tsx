@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { Button } from '@/components/ui/button';
-import { Phone, PhoneOff, Mic, MicOff, Video as VideoIcon, VideoOff, ScreenShare, MessageSquare, Send, X, Smile, Circle, Square, Settings } from 'lucide-react';
+import { Phone, PhoneOff, Mic, MicOff, Video as VideoIcon, VideoOff, ScreenShare, MessageSquare, Send, X, Smile, Circle, Square, Settings, User } from 'lucide-react';
 import { toast } from 'sonner';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
