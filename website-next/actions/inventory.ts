@@ -35,6 +35,28 @@ export async function createInventoryItem(formData: FormData) {
   }
 }
 
+export async function updateProductStock(productId: string, newQuantity: number) {
+  const session = await auth();
+  if (!session?.user) return { error: "Unauthorized" };
+
+  const payload = await getPayloadClient();
+
+  try {
+    await payload.update({
+      collection: 'products',
+      id: productId,
+      data: {
+        stockQuantity: newQuantity,
+      },
+    });
+    revalidatePath("/webapp/products");
+    return { success: true };
+  } catch (error) {
+    console.error("Error updating stock:", error);
+    return { error: "Failed to update stock" };
+  }
+}
+
 export async function createStockTransfer(formData: FormData) {
   const session = await auth();
   if (!session?.user) return { error: "Unauthorized" };
@@ -127,4 +149,58 @@ export async function adjustStock(stockId: string, newQuantity: number, reason: 
     console.error("Error adjusting stock:", error);
     return { error: "Failed to adjust stock" };
   }
+}
+
+export async function importInventoryItems(items: any[]) {
+  const session = await auth();
+  if (!session?.user) return { error: "Unauthorized" };
+
+  const payload = await getPayloadClient();
+  let successCount = 0;
+  let errorCount = 0;
+
+  for (const item of items) {
+    try {
+      // Check if item exists by SKU
+      const existing = await payload.find({
+        collection: 'inventory-items',
+        where: { sku: { equals: item.sku } },
+      });
+
+      if (existing.totalDocs > 0) {
+        // Update
+        await payload.update({
+          collection: 'inventory-items',
+          id: existing.docs[0].id,
+          data: {
+            name: item.name,
+            type: item.type,
+            unit: item.unit,
+            costPrice: Number(item.costPrice),
+            minThreshold: Number(item.minThreshold),
+          },
+        });
+      } else {
+        // Create
+        await payload.create({
+          collection: 'inventory-items',
+          data: {
+            name: item.name,
+            sku: item.sku,
+            type: item.type || 'retail',
+            unit: item.unit || 'pcs',
+            costPrice: Number(item.costPrice) || 0,
+            minThreshold: Number(item.minThreshold) || 10,
+          },
+        });
+      }
+      successCount++;
+    } catch (error) {
+      console.error(`Error importing item ${item.sku}:`, error);
+      errorCount++;
+    }
+  }
+
+  revalidatePath("/webapp/inventory");
+  return { success: true, count: successCount, errors: errorCount };
 }

@@ -1,8 +1,14 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Calendar, MapPin, Download, ExternalLink, Share2, QrCode } from "lucide-react";
+import { CheckCircle2, Calendar, MapPin, Download, ExternalLink, Share2, QrCode, Video, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { BookingData } from "@/types/booking";
 import { Location } from "@/types/location";
 import { QRCodeCanvas } from "qrcode.react";
@@ -15,6 +21,43 @@ interface BookingSuccessProps {
 }
 
 export function BookingSuccess({ data, location, services = [], onClose }: BookingSuccessProps) {
+  const [availablePlatforms, setAvailablePlatforms] = React.useState<string[]>([]);
+  const [activePlatform, setActivePlatform] = React.useState<string>(data.meetingPlatform || 'google-meet');
+
+  React.useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const res = await fetch('/api/globals/integration-settings?depth=1');
+        if (res.ok) {
+            const settings = await res.json();
+            const platforms = [];
+            // Check Consultation specific settings
+            if (settings.consultationEnableGoogleMeet !== false) platforms.push('google-meet');
+            if (settings.consultationEnableZoom === true) platforms.push('zoom');
+            if (settings.consultationEnableZalo !== false) platforms.push('zalo');
+            if (settings.consultationEnableJitsi !== false) platforms.push('jitsi');
+            if (settings.consultationEnableInternal !== false) platforms.push('internal');
+            
+            // Fallback to old keys if new ones are missing (migration safety)
+            if (platforms.length === 0) {
+                if (settings.enableGoogleMeet !== false) platforms.push('google-meet');
+                if (settings.enableZoom === true) platforms.push('zoom');
+                if (settings.enableZalo !== false) platforms.push('zalo');
+                if (settings.enableJitsi !== false) platforms.push('jitsi');
+                if (settings.enableInternal !== false) platforms.push('internal');
+            }
+            
+            setAvailablePlatforms(platforms);
+        }
+      } catch (e) {
+        console.error("Failed to fetch integration settings", e);
+        // Fallback defaults
+        setAvailablePlatforms(['google-meet', 'zalo', 'jitsi', 'internal']);
+      }
+    };
+    fetchSettings();
+  }, []);
+
   // Use real booking ID if available, otherwise fallback to random (only for visual demo if API fails)
   const bookingId = React.useMemo(() => {
     return data.id || Math.random().toString(36).substr(2, 8).toUpperCase();
@@ -228,6 +271,85 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
           </div>
         </div>
       </div>
+
+      {/* Online Meeting Link - Only for Virtual Locations */}
+      {location?.type === 'virtual' && (
+        <div className="w-full max-w-md bg-blue-50 border border-blue-100 rounded-xl p-4">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                <Video className="w-5 h-5 text-blue-600" />
+                </div>
+                <div className="text-left">
+                <h4 className="font-medium text-gray-900">Tư vấn trực tuyến</h4>
+                <p className="text-xs text-gray-500">
+                    {activePlatform === 'internal' ? 'Hệ thống Video Call nội bộ' : 
+                    activePlatform === 'zoom' ? 'Cuộc gọi qua Zoom' :
+                    activePlatform === 'zalo' ? 'Cuộc gọi qua Zalo' :
+                    activePlatform === 'jitsi' ? 'Cuộc gọi qua Jitsi Meet' :
+                    'Cuộc gọi qua Google Meet'}
+                </p>
+                </div>
+            </div>
+
+            {availablePlatforms.length > 1 && (
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                            <Settings2 className="w-4 h-4 text-gray-500" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        {availablePlatforms.map(p => (
+                            <DropdownMenuItem key={p} onClick={() => setActivePlatform(p)}>
+                                {p === 'internal' ? 'Internal Call' : 
+                                 p === 'zoom' ? 'Zoom' :
+                                 p === 'zalo' ? 'Zalo' :
+                                 p === 'jitsi' ? 'Jitsi Meet' :
+                                 'Google Meet'}
+                            </DropdownMenuItem>
+                        ))}
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            )}
+          </div>
+          <Button 
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white gap-2"
+            onClick={() => {
+                let url = data.meetingLink;
+                
+                // If platform changed from default, generate new link pattern
+                if (activePlatform !== data.meetingPlatform) {
+                    if (activePlatform === 'internal') url = `/webapp/call/${bookingId}`;
+                    else if (activePlatform === 'zoom') url = 'https://zoom.us/join'; // Generic
+                    else if (activePlatform === 'zalo') url = `https://zalo.me/${data.phone?.replace(/^\+84|0/, '84')}`; // Try to deep link
+                    else if (activePlatform === 'jitsi') url = `https://meet.jit.si/IVY-Booking-${bookingId}`;
+                    else if (activePlatform === 'google-meet') url = 'https://meet.google.com/'; // Generic
+                } else {
+                    // Use stored link if platform matches, or fallback
+                     if (activePlatform === 'internal') {
+                        url = `/webapp/call/${bookingId}`;
+                    } else if (!url) {
+                        if (activePlatform === 'zoom') url = 'https://zoom.us/join';
+                        else if (activePlatform === 'zalo') url = 'https://zalo.me/';
+                        else if (activePlatform === 'jitsi') url = `https://meet.jit.si/IVY-Booking-${bookingId}`;
+                        else url = 'https://meet.google.com/';
+                    }
+                }
+                
+                window.open(url, '_blank');
+            }}
+          >
+            <Video className="w-4 h-4" />
+            Tham gia cuộc họp ngay
+          </Button>
+          <p className="text-[10px] text-gray-400 mt-2 text-center">
+            {activePlatform === data.meetingPlatform 
+                ? "Link cuộc họp cũng đã được gửi qua email của bạn"
+                : "Bạn đang sử dụng phương thức kết nối thay thế"}
+          </p>
+        </div>
+      )}
 
       <div className="flex flex-col sm:flex-row gap-3 w-full max-w-md">
         <Button 

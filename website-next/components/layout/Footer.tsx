@@ -18,6 +18,8 @@ import { useLanguage } from '@/components/features/language/LanguageContext';
 import type { Location } from '@/types/global';
 import { Navigation } from '@/payload-types';
 
+import { PartnersCarousel } from '@/components/features/partners/PartnersCarousel';
+
 // Custom TikTok Icon since it's not in Lucide (or use a similar one)
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -31,14 +33,15 @@ interface FooterProps {
     col2?: { vi?: Navigation; en?: Navigation } | null;
     col3?: { vi?: Navigation; en?: Navigation } | null;
   };
+  locations?: Location[];
 }
 
-export function Footer({ menuData }: FooterProps) {
+export function Footer({ menuData, locations: propLocations }: FooterProps) {
   const { language, t } = useLanguage();
   const { theme } = useTheme();
-  const [locations, setLocations] = useState<Location[]>([]);
-  const [primaryBranch, setPrimaryBranch] = useState<Location | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [locations, setLocations] = useState<Location[]>(propLocations || []);
+  const [primaryBranch, setPrimaryBranch] = useState<Location | null>(propLocations?.find(l => l.isPrimary) || propLocations?.[0] || null);
+  const [loading, setLoading] = useState(!propLocations?.length);
 
   // Helper to resolve menu items
   const getMenuItems = (colData?: { vi?: Navigation; en?: Navigation } | null) => {
@@ -80,6 +83,8 @@ export function Footer({ menuData }: FooterProps) {
   ];
 
   useEffect(() => {
+    if (propLocations && propLocations.length > 0) return;
+
     async function fetchLocations() {
       try {
         const response = await fetch('/assets/data/locations.json');
@@ -96,7 +101,7 @@ export function Footer({ menuData }: FooterProps) {
     }
 
     fetchLocations();
-  }, []);
+  }, [propLocations]);
 
   const currentYear = new Date().getFullYear();
 
@@ -296,26 +301,9 @@ export function Footer({ menuData }: FooterProps) {
         {/* Partners Section */}
         <div className="py-8 border-b border-ivy-text-primary/10 dark:border-white/10">
           <h3 className="font-montserrat text-sm font-semibold uppercase tracking-wider text-ivy-text-secondary/50 dark:text-white/50 text-center mb-6">
-            {language === 'vi' ? 'Đối Tác Công Nghệ' : 'Technology Partners'}
+            {language === 'vi' ? 'Đối Tác Của Chúng Tôi' : 'Our Partners'}
           </h3>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 items-center">
-            {[
-              { name: 'Dermapen', img: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=200&q=80' },
-              { name: 'Pico Laser', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=200&q=80' },
-              { name: 'HIFU', img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=200&q=80' },
-              { name: 'CO2 Laser', img: 'https://images.unsplash.com/photo-1583947581924-860bda6a26df?w=200&q=80' },
-              { name: 'Obagi', img: 'https://images.unsplash.com/photo-1556228841-1d42d7b17772?w=200&q=80' },
-            ].map((partner) => (
-              <div key={partner.name} className="flex items-center justify-center h-12 opacity-60 hover:opacity-100 transition-opacity duration-300">
-                <img 
-                  src={partner.img} 
-                  alt={partner.name} 
-                  className="max-w-full max-h-full object-contain grayscale brightness-50 dark:brightness-200"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
+          <PartnersCarousel />
         </div>
         
         {/* Footer Bottom */}
@@ -325,16 +313,16 @@ export function Footer({ menuData }: FooterProps) {
           </p>
           
           <div className="flex flex-wrap justify-center gap-3 items-center">
-            <Link href="/privacy-policy" className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors">
+            <Link href="/legal/privacy-policy" className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors">
               {language === 'vi' ? 'Chính Sách Bảo Mật' : 'Privacy Policy'}
             </Link>
             <span className="text-ivy-text-secondary/30 dark:text-white/30">•</span>
-            <Link href="/terms-of-service" className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors">
+            <Link href="/legal/terms-of-service" className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors">
               {language === 'vi' ? 'Điều Khoản Sử Dụng' : 'Terms of Service'}
             </Link>
             <span className="text-ivy-text-secondary/30 dark:text-white/30">•</span>
             <button 
-              onClick={() => window.openPrivacyPreferencesModal?.()} 
+              onClick={() => window.dispatchEvent(new Event('openCookieSettings'))} 
               className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors bg-transparent border-none cursor-pointer p-0"
             >
               {language === 'vi' ? 'Cài Đặt Cookie' : 'Cookie Settings'}

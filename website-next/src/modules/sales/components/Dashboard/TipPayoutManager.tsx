@@ -12,7 +12,6 @@ import { toast } from 'sonner';
 import { useSession } from 'next-auth/react';
 
 const createFetcher = (token?: string) => async (url: string) => {
-    console.log(`[TipPayoutManager] Fetching: ${url}`);
     const headers: Record<string, string> = {
         'Content-Type': 'application/json',
     };
@@ -25,9 +24,7 @@ const createFetcher = (token?: string) => async (url: string) => {
         headers,
     });
     if (!res.ok) {
-        console.error(`[TipPayoutManager] Error fetching ${url}:`, res.status, res.statusText);
-        const text = await res.text();
-        console.error(`[TipPayoutManager] Response body:`, text);
+        console.error(`Error fetching ${url}:`, res.status, res.statusText);
         throw new Error(`Failed to fetch data: ${res.status}`);
     }
     return res.json();
@@ -41,14 +38,28 @@ interface TipPayoutManagerProps {
 export default function TipPayoutManager({ staffId, readOnly = false }: TipPayoutManagerProps) {
     const { data: session } = useSession();
     const token = (session?.user as any)?.payloadToken;
-    console.log('[TipPayoutManager] Session Token:', token ? 'Present' : 'Missing', token ? token.substring(0, 10) + '...' : '');
     const fetcher = createFetcher(token);
 
     const [selectedStaff, setSelectedStaff] = useState<string>(staffId || 'all');
-    const [statusFilter, setStatusFilter] = useState<string>('held_by_spa');
+    const [statusFilter, setStatusFilter] = useState<string>('all');
     
+    // Helper to safely get staff name from localized field
+    const getStaffName = (staff: any) => {
+        if (!staff) return 'Unknown';
+        // If staff is just an ID string (not populated)
+        if (typeof staff === 'string') return 'Unknown'; 
+        
+        const name = staff.name;
+        // Handle localized object { en: "Name", vi: "Tên" }
+        if (typeof name === 'object' && name !== null) {
+            return name.en || name.vi || 'Unknown';
+        }
+        // Handle string
+        return name || 'Unknown';
+    };
+
     // Fetch staff list for filter
-    const { data: staffData } = useSWR(staffId ? null : '/api/staff?limit=100', fetcher);
+    const { data: staffData } = useSWR(token && !staffId ? '/api/staff?limit=100' : null, fetcher);
     const staffList = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
 
     // Fetch tip records
@@ -56,7 +67,7 @@ export default function TipPayoutManager({ staffId, readOnly = false }: TipPayou
         ? `/api/tip-records?where[staff][equals]=${staffId}&limit=100&sort=-createdAt&depth=1`
         : '/api/tip-records?limit=100&sort=-createdAt&depth=1';
 
-    const { data: tipData, mutate } = useSWR(endpoint, fetcher);
+    const { data: tipData, mutate } = useSWR(token ? endpoint : null, fetcher);
     const tips = tipData?.docs || [];
 
     const filteredTips = tips.filter((t: any) => {
@@ -172,7 +183,7 @@ export default function TipPayoutManager({ staffId, readOnly = false }: TipPayou
                             <SelectContent>
                                 <SelectItem value="all">All Staff</SelectItem>
                                 {staffList.map((staff: any) => (
-                                    <SelectItem key={staff.id} value={staff.id}>{staff.name}</SelectItem>
+                                    <SelectItem key={staff.id} value={staff.id}>{getStaffName(staff)}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
@@ -223,8 +234,8 @@ export default function TipPayoutManager({ staffId, readOnly = false }: TipPayou
                                         </td>
                                         <td className="p-4 font-medium text-gray-900">
                                             {Array.isArray(t.staff) 
-                                                ? t.staff.map((s: any) => s.name || 'Unknown').join(', ')
-                                                : (t.staff?.name || 'Unknown')
+                                                ? t.staff.map((s: any) => getStaffName(s)).join(', ')
+                                                : getStaffName(t.staff)
                                             }
                                         </td>
                                         <td className="p-4 text-gray-600 flex items-center gap-2">

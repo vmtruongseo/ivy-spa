@@ -26,9 +26,32 @@ const Payrolls: CollectionConfig = {
       name: 'baseSalary',
       type: 'number',
       required: true,
+      defaultValue: 0,
+    },
+    {
+      name: 'hourlyRate',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        description: 'Hourly rate for part-time staff',
+      },
+    },
+    {
+      name: 'totalHours',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        readOnly: true,
+        description: 'Total hours worked from Attendance',
+      },
     },
     {
       name: 'commissionAmount',
+      type: 'number',
+      defaultValue: 0,
+    },
+    {
+      name: 'tipsAmount',
       type: 'number',
       defaultValue: 0,
     },
@@ -54,6 +77,7 @@ const Payrolls: CollectionConfig = {
     {
       name: 'totalSalary',
       type: 'number',
+      label: 'Net Salary',
       admin: {
         readOnly: true,
       },
@@ -62,11 +86,12 @@ const Payrolls: CollectionConfig = {
           ({ siblingData }) => {
             const base = siblingData.baseSalary || 0;
             const comm = siblingData.commissionAmount || 0;
+            const tips = siblingData.tipsAmount || 0;
             const bonus = siblingData.bonus || 0;
             const deductions = Array.isArray(siblingData.deductions) 
               ? siblingData.deductions.reduce((acc: number, curr: any) => acc + (curr.amount || 0), 0) 
               : 0;
-            return base + comm + bonus - deductions;
+            return base + comm + tips + bonus - deductions;
           }
         ]
       }

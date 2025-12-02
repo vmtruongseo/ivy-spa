@@ -1,16 +1,15 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
-import { Clock, DollarSign, Check, Star, Calendar } from 'lucide-react';
+import { Clock, DollarSign, Calendar, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Service } from '@/types/service';
 import { useLanguage } from '@/components/features/language/LanguageContext';
 import { useBooking } from '@/components/features/booking/BookingContext';
 import { Container } from '@/components/ui/container';
-import { cn } from '@/lib/utils';
 import { getServiceImage, DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
-import { RichText } from '@/components/ui/RichText';
+import { useCurrency } from '@/components/features/finance/CurrencyContext';
 
 interface ServiceDetailProps {
   service: Service;
@@ -19,81 +18,78 @@ interface ServiceDetailProps {
 export function ServiceDetail({ service }: ServiceDetailProps) {
   const { language } = useLanguage();
   const { openBooking } = useBooking();
+  const { format } = useCurrency();
   const imageSrc = getServiceImage(service);
 
   return (
-    <section className="py-12 md:py-20 bg-white">
+    <section id="serviceHero" className="py-12 md:py-16 bg-white border-b border-gray-100">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left Column: Image */}
-          <div className="relative aspect-[4/3] bg-gray-50 rounded-sm overflow-hidden shadow-lg">
+          <div className="relative aspect-[4/3] bg-gray-50 rounded-sm overflow-hidden shadow-xl group">
             <ImageWithFallback
               src={imageSrc}
               fallbackSrc={DEFAULT_IMAGES.service}
               alt={service.name[language]}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
               priority
             />
             {service.isPopular && (
-              <div className="absolute top-4 left-4 bg-spa-gold text-white text-xs font-bold px-3 py-1.5 uppercase tracking-wider rounded-sm shadow-sm">
+              <div className="absolute top-6 left-6 bg-spa-gold text-white text-xs font-bold px-4 py-2 uppercase tracking-wider rounded-sm shadow-md">
                 Most Popular
               </div>
             )}
           </div>
 
-          {/* Right Column: Details */}
+          {/* Right Column: Hero Content */}
           <div className="flex flex-col justify-center">
-            <h1 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-spa-ink mb-6 leading-tight">
+            <div className="mb-4 flex items-center gap-2 text-sm font-medium text-spa-primary uppercase tracking-wider">
+              <span>IVY Beauty & Spa</span>
+              <span className="w-1 h-1 rounded-full bg-gray-300"></span>
+              <span>Premium Service</span>
+            </div>
+
+            <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-spa-ink mb-6 leading-tight">
               {service.name[language]}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-6 mb-8 text-sm font-medium text-gray-600">
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-spa-primary" />
-                <span>{service.duration} {language === 'vi' ? 'phút' : 'mins'}</span>
+            <p className="font-futura text-lg text-gray-600 mb-8 leading-relaxed max-w-xl">
+              {service.description?.[language]}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-8 mb-10 p-6 bg-spa-body rounded-sm border border-spa-primary/10">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-spa-primary shadow-sm">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="block text-xs text-gray-500 uppercase tracking-wide">{language === 'vi' ? 'Thời gian' : 'Duration'}</span>
+                  <span className="font-bold text-spa-ink">{service.duration} {language === 'vi' ? 'phút' : 'mins'}</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <DollarSign className="w-5 h-5 text-spa-primary" />
-                <span className="text-lg font-bold text-spa-ink">
-                  {service.isFree 
-                    ? (language === 'vi' ? 'Miễn phí' : 'Free') 
-                    : `$${service.price}`}
-                </span>
+              
+              <div className="w-px h-10 bg-gray-200 hidden sm:block"></div>
+
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-spa-primary shadow-sm">
+                  <DollarSign className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="block text-xs text-gray-500 uppercase tracking-wide">{language === 'vi' ? 'Chi phí' : 'Price'}</span>
+                  <span className="font-bold text-spa-ink text-lg">
+                    {service.isFree 
+                      ? (language === 'vi' ? 'Miễn phí' : 'Free') 
+                      : format(service.price)}
+                  </span>
+                </div>
               </div>
             </div>
-
-            <div className="prose prose-lg text-gray-600 mb-8">
-              {service.content ? (
-                <RichText content={service.content} />
-              ) : (
-                <p>{service.description?.[language]}</p>
-              )}
-            </div>
-
-            {service.highlights && service.highlights.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                {service.highlights.map((highlight, idx) => (
-                  <div key={idx} className="flex items-start gap-3 p-3 bg-spa-highlight/30 rounded-sm">
-                    {/* We would map icon string to Lucide icon here, but for now just use Check */}
-                    <Check className="w-5 h-5 text-spa-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      {highlight.title && (
-                        <h4 className="font-bold text-sm text-spa-ink mb-1">{highlight.title[language]}</h4>
-                      )}
-                      {highlight.text && (
-                        <p className="text-sm text-gray-600">{highlight.text[language]}</p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
                 size="lg" 
-                className="bg-spa-ink hover:bg-spa-primary text-white transition-colors h-auto py-4 text-base uppercase tracking-wide flex-1"
+                className="bg-spa-primary hover:bg-spa-primary/90 text-white transition-all h-auto py-4 px-8 text-base font-bold uppercase tracking-wide shadow-lg shadow-spa-primary/20"
                 onClick={() => openBooking(undefined, service.id)}
               >
                 <Calendar className="w-5 h-5 mr-2" />
@@ -102,41 +98,18 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
               <Button 
                 variant="outline"
                 size="lg" 
-                className="border-spa-ink text-spa-ink hover:bg-spa-ink hover:text-white transition-colors h-auto py-4 text-base uppercase tracking-wide flex-1"
+                className="border-spa-ink text-spa-ink hover:bg-spa-ink hover:text-white transition-all h-auto py-4 px-8 text-base font-bold uppercase tracking-wide"
                 onClick={() => {
-                  const element = document.getElementById('service-benefits');
+                  const element = document.getElementById('service-overview');
                   element?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
                 {language === 'vi' ? 'Xem Chi Tiết' : 'Learn More'}
+                <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </div>
           </div>
         </div>
-
-        {/* Benefits Section */}
-        {service.benefits && service.benefits.length > 0 && (
-          <div id="service-benefits" className="mt-20 pt-20 border-t border-gray-100">
-            <h2 className="font-playfair text-3xl font-bold text-center text-spa-ink mb-12">
-              {language === 'vi' ? 'Lợi Ích Dịch Vụ' : 'Service Benefits'}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {service.benefits.map((benefit, idx) => (
-                <div key={idx} className="text-center p-6 rounded-sm hover:bg-gray-50 transition-colors">
-                  <div className="w-16 h-16 mx-auto bg-spa-primary/10 rounded-full flex items-center justify-center text-spa-primary mb-6">
-                    <Star className="w-8 h-8" />
-                  </div>
-                  <h3 className="font-playfair text-xl font-bold text-spa-ink mb-3">
-                    {benefit.title[language]}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {benefit.description[language]}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </Container>
     </section>
   );

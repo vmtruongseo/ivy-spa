@@ -67,7 +67,7 @@ export default function SitemapPage() {
               {CATEGORIES.map((category) => (
                 <li key={category.id}>
                   <Link 
-                    href={`/services/category/${category.id}`}
+                    href={`/services/category/${category.slug || category.id}`}
                     className="text-gray-600 hover:text-ivy-primary transition-colors"
                   >
                     {category.name.vi}
@@ -86,7 +86,7 @@ export default function SitemapPage() {
               {BLOG_CATEGORIES.map((category) => (
                 <li key={category.id}>
                   <Link 
-                    href={`/blog/category/${category.id}`}
+                    href={`/blog/category/${category.slug || category.id}`}
                     className="text-gray-600 hover:text-ivy-primary transition-colors"
                   >
                     {category.name.vi}

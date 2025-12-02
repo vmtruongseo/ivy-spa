@@ -7,7 +7,8 @@ import {
     getServiceCategoryStats,
     getProductCategoryStats,
     getCustomerStats,
-    getBookingStats
+    getBookingStats,
+    getSupportStats
 } from "@/src/modules/analytics/actions/stats"
 import { AnalyticsDashboard } from "@/src/modules/analytics/components/AnalyticsDashboard"
 
@@ -25,7 +26,8 @@ export default async function AnalyticsPage() {
         serviceCategories,
         productCategories,
         customerStats,
-        bookingStats
+        bookingStats,
+        supportStats
     ] = await Promise.all([
         getRevenueStats(lastMonth, today),
         getTopServices(),
@@ -35,7 +37,8 @@ export default async function AnalyticsPage() {
         getServiceCategoryStats(),
         getProductCategoryStats(),
         getCustomerStats(),
-        getBookingStats()
+        getBookingStats(),
+        getSupportStats()
     ])
 
     return (
@@ -55,6 +58,7 @@ export default async function AnalyticsPage() {
                 productCategories={productCategories}
                 customerStats={customerStats}
                 bookingStats={bookingStats}
+                supportStats={supportStats}
             />
         </div>
     )

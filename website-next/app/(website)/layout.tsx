@@ -13,8 +13,10 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { ClientOverlays } from '@/components/layout/ClientOverlays';
 import { Providers } from "@/components/providers";
 import { InstallPrompt } from '@/components/pwa/InstallPrompt';
+import { ChatWidget } from '@/src/modules/support/components/ChatWidget';
 import { getNavigation } from '@/src/modules/core/api/getNavigation';
 import { getLocations } from '@/src/modules/core/api/getLocations';
+import { getFinanceSettings } from '@/src/modules/core/api/getFinanceSettings';
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -90,40 +92,45 @@ export default async function WebsiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [headerNav, footer1, footer2, footer3, locations] = await Promise.all([
+  const [headerNav, footer1, footer2, footer3, locations, financeSettings] = await Promise.all([
     getNavigation('header'),
     getNavigation('footer-1'),
     getNavigation('footer-2'),
     getNavigation('footer-3'),
     getLocations(),
+    getFinanceSettings(),
   ]);
 
   return (
     <html lang="vi" suppressHydrationWarning>
-      <body
-        className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-ivy-body-bg text-ivy-ink overflow-x-hidden pb-24 lg:pb-0`}
-      >
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
-        <ServiceWorkerRegister />
-        <Providers>
-          <Header menuData={headerNav} />
-          <MainLayout>
-            {children}
-          </MainLayout>
-          <PreFooterCTA />
-          <Footer 
-            menuData={{
-              col1: footer1,
-              col2: footer2,
-              col3: footer3
-            }} 
-          />
-          <ClientOverlays locations={locations} />
-          <QuickContactDock />
-          <MobileBottomNav />
-          <InstallPrompt />
+      <head>
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <meta name="theme-color" content="#0ABAB5" />
+        <link rel="apple-touch-icon" href="/assets/images/ico.svg" />
+      </head>
+      <body className={`${playfair.variable} ${montserrat.variable} ${futura.variable} font-futura antialiased bg-spa-body text-spa-ink`}>
+        <Providers financeSettings={financeSettings}>
+          <ServiceWorkerRegister />
+          <GoogleAnalytics />
+          <div className="flex min-h-screen flex-col">
+            <Header menuData={headerNav} />
+            <MainLayout>
+              {children}
+            </MainLayout>
+            <Footer 
+              menuData={{
+                col1: footer1,
+                col2: footer2,
+                col3: footer3
+              }}
+              locations={locations}
+            />
+            <MobileBottomNav />
+            <QuickContactDock />
+            <ClientOverlays locations={locations} />
+            <InstallPrompt />
+            <ChatWidget />
+          </div>
         </Providers>
       </body>
     </html>

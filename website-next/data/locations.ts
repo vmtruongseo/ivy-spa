@@ -1,5 +1,6 @@
 export interface Location {
   id: string;
+  type?: 'physical' | 'virtual';
   name: {
     en: string;
     vi: string;
@@ -40,7 +41,44 @@ export interface Location {
 
 export const LOCATIONS: Location[] = [
   {
+    "id": "online-consultation",
+    "type": "virtual",
+    "name": {
+      "en": "Online Consultation",
+      "vi": "Tư vấn Trực tuyến"
+    },
+    "isPrimary": false,
+    "address": {
+      "street": "",
+      "city": "",
+      "province": "",
+      "postalCode": "",
+      "country": "",
+      "full": {
+        "en": "Video Call via Google Meet / Zalo",
+        "vi": "Video Call qua Google Meet / Zalo"
+      }
+    },
+    "phone": "1-800-IVY-SPA",
+    "email": "online@ivyspa.com",
+    "hours": {
+      "monday": { "open": "09:00", "close": "21:00", "display": { "en": "9:00 AM - 9:00 PM", "vi": "9:00 - 21:00" } },
+      "tuesday": { "open": "09:00", "close": "21:00", "display": { "en": "9:00 AM - 9:00 PM", "vi": "9:00 - 21:00" } },
+      "wednesday": { "open": "09:00", "close": "21:00", "display": { "en": "9:00 AM - 9:00 PM", "vi": "9:00 - 21:00" } },
+      "thursday": { "open": "09:00", "close": "21:00", "display": { "en": "9:00 AM - 9:00 PM", "vi": "9:00 - 21:00" } },
+      "friday": { "open": "09:00", "close": "21:00", "display": { "en": "9:00 AM - 9:00 PM", "vi": "9:00 - 21:00" } },
+      "saturday": { "open": "09:00", "close": "21:00", "display": { "en": "9:00 AM - 9:00 PM", "vi": "9:00 - 21:00" } },
+      "sunday": { "open": "09:00", "close": "21:00", "display": { "en": "9:00 AM - 9:00 PM", "vi": "9:00 - 21:00" } }
+    },
+    "googleMaps": {
+      "url": "",
+      "embedUrl": "",
+      "coordinates": { "lat": 0, "lng": 0 }
+    }
+  },
+  {
     "id": "mississauga",
+    "type": "physical",
     "name": {
       "en": "Mississauga",
       "vi": "Mississauga"
@@ -128,6 +166,7 @@ export const LOCATIONS: Location[] = [
   },
   {
     "id": "scarborough",
+    "type": "physical",
     "name": {
       "en": "Scarborough",
       "vi": "Scarborough"
@@ -215,6 +254,7 @@ export const LOCATIONS: Location[] = [
   },
   {
     "id": "woodbridge",
+    "type": "physical",
     "name": {
       "en": "Woodbridge",
       "vi": "Woodbridge"
@@ -302,6 +342,7 @@ export const LOCATIONS: Location[] = [
   },
   {
     "id": "thornhill",
+    "type": "physical",
     "name": {
       "en": "Thornhill",
       "vi": "Thornhill"

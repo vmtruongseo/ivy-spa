@@ -10,23 +10,35 @@ import { Switch } from '@/components/ui/switch'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { updateGeneralSettings, updateNotificationSettings, updateFinanceSettings } from '@/actions/settings'
+import { 
+  updateGeneralSettings, 
+  updateNotificationSettings, 
+  updateFinanceSettings, 
+  updateCommissionSettings, 
+  updateIntegrationSettings,
+  updateClinicalSettings,
+  updateModuleConfig
+} from '@/actions/settings'
 import { runArchiveNotifications, runCleanupMedia } from '@/actions/maintenance'
 import { toast } from 'sonner'
-import { Trash2, Archive } from 'lucide-react'
+import { Trash2, Archive, DollarSign, Link as LinkIcon, Activity, Layers, Percent, Users, Package, Megaphone } from 'lucide-react'
 
 export function SettingsForm({ 
   generalSettings, 
   notificationSettings,
   financeSettings,
+  integrationSettings,
   clinicalSettings,
-  moduleConfig
+  moduleConfig,
+  commissionSettings
 }: { 
   generalSettings: any, 
   notificationSettings: any,
   financeSettings?: any,
+  integrationSettings?: any,
   clinicalSettings?: any,
-  moduleConfig?: any
+  moduleConfig?: any,
+  commissionSettings?: any
 }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -75,6 +87,84 @@ export function SettingsForm({
     footerNote: financeSettings?.invoicing?.footerNote || 'Thank you for your business!',
   })
 
+  // Integration Settings State
+  const [integrationData, setIntegrationData] = useState({
+    // SMS
+    twilioAccountSid: integrationSettings?.twilioAccountSid || '',
+    twilioAuthToken: integrationSettings?.twilioAuthToken || '',
+    twilioFromNumber: integrationSettings?.twilioFromNumber || '',
+    
+    // Online Consultation
+    enableOnlineConsultation: integrationSettings?.enableOnlineConsultation ?? true,
+    consultationEnableGoogleMeet: integrationSettings?.consultationEnableGoogleMeet ?? true,
+    consultationEnableZoom: integrationSettings?.consultationEnableZoom ?? false,
+    consultationEnableZalo: integrationSettings?.consultationEnableZalo ?? true,
+    consultationEnableJitsi: integrationSettings?.consultationEnableJitsi ?? true,
+    consultationEnableInternal: integrationSettings?.consultationEnableInternal ?? true,
+    consultationDefaultPlatform: integrationSettings?.consultationDefaultPlatform || 'google-meet',
+    
+    // Zoom
+    zoomApiKey: integrationSettings?.zoomApiKey || '',
+    zoomApiSecret: integrationSettings?.zoomApiSecret || '',
+    
+    // Google Meet
+    googleMeetClientId: integrationSettings?.googleMeetClientId || '',
+    googleMeetClientSecret: integrationSettings?.googleMeetClientSecret || '',
+
+    // Live Support
+    enableLiveSupportVideo: integrationSettings?.enableLiveSupportVideo ?? true,
+    supportEnableGoogleMeet: integrationSettings?.supportEnableGoogleMeet ?? false,
+    supportEnableZoom: integrationSettings?.supportEnableZoom ?? false,
+    supportEnableZalo: integrationSettings?.supportEnableZalo ?? true,
+    supportEnableJitsi: integrationSettings?.supportEnableJitsi ?? true,
+    supportEnableInternal: integrationSettings?.supportEnableInternal ?? true,
+    supportDefaultPlatform: integrationSettings?.supportDefaultPlatform || 'internal',
+
+    // Social
+    whatsappApiToken: integrationSettings?.whatsappApiToken || '',
+    whatsappPhoneNumberId: integrationSettings?.whatsappPhoneNumberId || '',
+    whatsappVerifyToken: integrationSettings?.whatsappVerifyToken || '',
+    zaloOaSecret: integrationSettings?.zaloOaSecret || '',
+    zaloOaAccessToken: integrationSettings?.zaloOaAccessToken || '',
+
+    // AI
+    openaiApiKey: integrationSettings?.openaiApiKey || '',
+    geminiApiKey: integrationSettings?.geminiApiKey || '',
+    primaryAIProvider: integrationSettings?.primaryAIProvider || 'openai',
+    openaiModel: integrationSettings?.openaiModel || 'gpt-4o',
+    geminiModel: integrationSettings?.geminiModel || 'gemini-1.5-flash',
+
+    // Marketing
+    facebookPixelId: integrationSettings?.facebookPixelId || '',
+    googleAnalyticsId: integrationSettings?.googleAnalyticsId || '',
+  })
+
+  // Clinical Settings State
+  const [clinicalData, setClinicalData] = useState({
+    enableRecordLocking: clinicalSettings?.emrCompliance?.enableRecordLocking ?? true,
+    lockAfterHours: clinicalSettings?.emrCompliance?.lockAfterHours || 24,
+    enableTherapistSignature: clinicalSettings?.emrCompliance?.enableTherapistSignature ?? false,
+  })
+
+  // Module Config State
+  const [moduleData, setModuleData] = useState({
+    enableHr: moduleConfig?.enableHr ?? true,
+    enableInventory: moduleConfig?.enableInventory ?? true,
+    enableMarketing: moduleConfig?.enableMarketing ?? true,
+    enableEmr: moduleConfig?.enableEmr ?? true,
+    enableAi: moduleConfig?.enableAi ?? false,
+    enableAnalytics: moduleConfig?.enableAnalytics ?? false,
+    enableIntegrations: moduleConfig?.enableIntegrations ?? false,
+    enableSupport: moduleConfig?.enableSupport ?? false,
+    facilityType: moduleConfig?.facilityType || 'spa',
+  })
+
+  // Commission Settings State
+  const [commissionData, setCommissionData] = useState({
+    defaultServiceRate: commissionSettings?.defaultServiceRate || 5,
+    defaultProductRate: commissionSettings?.defaultProductRate || 10,
+  })
+
   const handleGeneralSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSaving(true)
@@ -114,12 +204,69 @@ export function SettingsForm({
     }
   }
 
+  const handleCommissionSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateCommissionSettings(commissionData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('Commission settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
+  const handleClinicalSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateClinicalSettings(clinicalData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('Clinical settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
+  const handleModuleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateModuleConfig(moduleData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('Module configuration updated')
+      window.location.reload()
+    } else {
+      toast.error('Failed to update module configuration')
+    }
+  }
+
+  const handleIntegrationSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateIntegrationSettings(integrationData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('Integration settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
   return (
     <Tabs defaultValue="general" value={currentTab} onValueChange={handleTabChange} className="space-y-4">
       <TabsList>
         <TabsTrigger value="general">General</TabsTrigger>
         <TabsTrigger value="notifications">Notifications</TabsTrigger>
         <TabsTrigger value="finance">Finance & Tax</TabsTrigger>
+        <TabsTrigger value="modules">Modules</TabsTrigger>
+        <TabsTrigger value="clinical">Clinical & EMR</TabsTrigger>
+        <TabsTrigger value="commission">Commission</TabsTrigger>
+        <TabsTrigger value="integration">Integration</TabsTrigger>
         <TabsTrigger value="maintenance">Maintenance</TabsTrigger>
       </TabsList>
       
@@ -425,6 +572,508 @@ export function SettingsForm({
                   onChange={(e) => setFinanceData({...financeData, footerNote: e.target.value})} 
                 />
               </div>
+            </CardContent>
+            <CardFooter>
+              <Button type="submit" disabled={isSaving}>
+                {isSaving ? 'Saving...' : 'Save Changes'}
+              </Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </TabsContent>
+
+      <TabsContent value="modules">
+        <form onSubmit={handleModuleSubmit}>
+          <Card>
+            <CardHeader>
+              <CardTitle>Module Configuration</CardTitle>
+              <CardDescription>
+                Enable or disable system modules based on your business needs.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <Users className="h-6 w-6 text-blue-500" />
+                    <div className="space-y-0.5">
+                      <Label className="text-base">HR & Payroll</Label>
+                      <div className="text-sm text-muted-foreground">
+                        Staff management, attendance, and payroll.
+                      </div>
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={moduleData.enableHr}
+                    onCheckedChange={(checked) => setModuleData({...moduleData, enableHr: checked})}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <Package className="h-6 w-6 text-orange-500" />
+                    <div className="space-y-0.5">
+                      <Label className="text-base">Inventory</Label>
+                      <div className="text-sm text-muted-foreground">
+                        Stock tracking, suppliers, and purchase orders.
+                      </div>
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={moduleData.enableInventory}
+                    onCheckedChange={(checked) => setModuleData({...moduleData, enableInventory: checked})}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <Megaphone className="h-6 w-6 text-pink-500" />
+                    <div className="space-y-0.5">
+                      <Label className="text-base">Marketing</Label>
+                      <div className="text-sm text-muted-foreground">
+                        Loyalty program, campaigns, and promotions.
+                      </div>
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={moduleData.enableIntegrations}
+                    onCheckedChange={(checked) => setModuleData({...moduleData, enableIntegrations: checked})}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <Users className="h-6 w-6 text-blue-500" />
+                    <div className="space-y-0.5">
+                      <Label className="text-base">Customer Support Center</Label>
+                      <div className="text-sm text-muted-foreground">
+                        Ticketing, Live Chat, and Knowledge Base.
+                      </div>
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={moduleData.enableSupport}
+                    onCheckedChange={(checked) => setModuleData({...moduleData, enableSupport: checked})}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <Activity className="h-6 w-6 text-red-500" />
+                    <div className="space-y-0.5">
+                      <Label className="text-base">Clinical & EMR</Label>
+                      <div className="text-sm text-muted-foreground">
+                        Treatment records, consents, and medical history.
+                      </div>
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={moduleData.enableEmr}
+                    onCheckedChange={(checked) => setModuleData({...moduleData, enableEmr: checked})}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4 pt-4 border-t">
+                <div className="grid gap-2">
+                  <Label htmlFor="facilityType">Facility Type</Label>
+                  <Select 
+                    value={moduleData.facilityType} 
+                    onValueChange={(value) => setModuleData({...moduleData, facilityType: value})}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select facility type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="spa">Day Spa (Relaxation)</SelectItem>
+                      <SelectItem value="medispa">Medical Spa (Clinical)</SelectItem>
+                      <SelectItem value="clinic">Clinic (Medical Only)</SelectItem>
+                      <SelectItem value="salon">Beauty Salon</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-sm text-muted-foreground">
+                    This setting adjusts terminology and available features.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button type="submit" disabled={isSaving}>
+                {isSaving ? 'Saving...' : 'Save Changes'}
+              </Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </TabsContent>
+
+      <TabsContent value="clinical">
+        <form onSubmit={handleClinicalSubmit}>
+          <Card>
+            <CardHeader>
+              <CardTitle>Clinical & EMR Settings</CardTitle>
+              <CardDescription>
+                Configure compliance and medical record settings.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg">
+                <div className="space-y-0.5">
+                  <Label className="text-base">Record Locking</Label>
+                  <div className="text-sm text-muted-foreground">
+                    Automatically lock treatment records after a set period.
+                  </div>
+                </div>
+                <Switch 
+                  checked={clinicalData.enableRecordLocking}
+                  onCheckedChange={(checked) => setClinicalData({...clinicalData, enableRecordLocking: checked})}
+                />
+              </div>
+
+              {clinicalData.enableRecordLocking && (
+                <div className="grid gap-2">
+                  <Label htmlFor="lockAfterHours">Lock After (Hours)</Label>
+                  <Input 
+                    id="lockAfterHours" 
+                    type="number"
+                    value={clinicalData.lockAfterHours} 
+                    onChange={(e) => setClinicalData({...clinicalData, lockAfterHours: Number(e.target.value)})} 
+                  />
+                </div>
+              )}
+
+              <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg">
+                <div className="space-y-0.5">
+                  <Label className="text-base">Therapist Signature</Label>
+                  <div className="text-sm text-muted-foreground">
+                    Require digital signature from therapist on treatment records.
+                  </div>
+                </div>
+                <Switch 
+                  checked={clinicalData.enableTherapistSignature}
+                  onCheckedChange={(checked) => setClinicalData({...clinicalData, enableTherapistSignature: checked})}
+                />
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button type="submit" disabled={isSaving}>
+                {isSaving ? 'Saving...' : 'Save Changes'}
+              </Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </TabsContent>
+
+      <TabsContent value="commission">
+        <form onSubmit={handleCommissionSubmit}>
+          <Card>
+            <CardHeader>
+              <CardTitle>Commission Settings</CardTitle>
+              <CardDescription>
+                Configure default commission rates for services and products.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid gap-2">
+                <Label htmlFor="defaultServiceRate">Default Service Commission (%)</Label>
+                <div className="relative">
+                  <DollarSign className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Input 
+                    id="defaultServiceRate" 
+                    type="number"
+                    className="pl-9"
+                    value={commissionData.defaultServiceRate} 
+                    onChange={(e) => setCommissionData({...commissionData, defaultServiceRate: Number(e.target.value)})} 
+                  />
+                </div>
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="defaultProductRate">Default Product Commission (%)</Label>
+                <div className="relative">
+                  <DollarSign className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Input 
+                    id="defaultProductRate" 
+                    type="number"
+                    className="pl-9"
+                    value={commissionData.defaultProductRate} 
+                    onChange={(e) => setCommissionData({...commissionData, defaultProductRate: Number(e.target.value)})} 
+                  />
+                </div>
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button type="submit" disabled={isSaving}>
+                {isSaving ? 'Saving...' : 'Save Changes'}
+              </Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </TabsContent>
+
+      <TabsContent value="integration">
+        <form onSubmit={handleIntegrationSubmit}>
+          <Card>
+            <CardHeader>
+              <CardTitle>Integrations</CardTitle>
+              <CardDescription>
+                Manage third-party integrations for SMS, Video, AI, and Marketing.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-8">
+              
+              {/* SMS Section */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium flex items-center gap-2">
+                  <Megaphone className="h-5 w-5" /> SMS (Twilio)
+                </h3>
+                <div className="grid gap-4 pl-4 border-l-2 border-muted">
+                  <div className="grid gap-2">
+                    <Label htmlFor="twilioAccountSid">Account SID</Label>
+                    <Input 
+                      id="twilioAccountSid" 
+                      type="password"
+                      value={integrationData.twilioAccountSid} 
+                      onChange={(e) => setIntegrationData({...integrationData, twilioAccountSid: e.target.value})} 
+                      placeholder={integrationData.twilioAccountSid ? '••••••••' : ''}
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="twilioAuthToken">Auth Token</Label>
+                    <Input 
+                      id="twilioAuthToken" 
+                      type="password"
+                      value={integrationData.twilioAuthToken} 
+                      onChange={(e) => setIntegrationData({...integrationData, twilioAuthToken: e.target.value})} 
+                      placeholder={integrationData.twilioAuthToken ? '••••••••' : ''}
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="twilioFromNumber">From Number</Label>
+                    <Input 
+                      id="twilioFromNumber" 
+                      value={integrationData.twilioFromNumber} 
+                      onChange={(e) => setIntegrationData({...integrationData, twilioFromNumber: e.target.value})} 
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Online Consultation Section */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-medium flex items-center gap-2">
+                    <Users className="h-5 w-5" /> Online Consultation
+                  </h3>
+                  <Switch 
+                    checked={integrationData.enableOnlineConsultation}
+                    onCheckedChange={(checked) => setIntegrationData({...integrationData, enableOnlineConsultation: checked})}
+                  />
+                </div>
+                
+                {integrationData.enableOnlineConsultation && (
+                  <div className="grid gap-4 pl-4 border-l-2 border-muted">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="flex items-center justify-between border p-3 rounded">
+                        <Label>Google Meet</Label>
+                        <Switch 
+                          checked={integrationData.consultationEnableGoogleMeet}
+                          onCheckedChange={(checked) => setIntegrationData({...integrationData, consultationEnableGoogleMeet: checked})}
+                        />
+                      </div>
+                      <div className="flex items-center justify-between border p-3 rounded">
+                        <Label>Zoom</Label>
+                        <Switch 
+                          checked={integrationData.consultationEnableZoom}
+                          onCheckedChange={(checked) => setIntegrationData({...integrationData, consultationEnableZoom: checked})}
+                        />
+                      </div>
+                      <div className="flex items-center justify-between border p-3 rounded">
+                        <Label>Zalo</Label>
+                        <Switch 
+                          checked={integrationData.consultationEnableZalo}
+                          onCheckedChange={(checked) => setIntegrationData({...integrationData, consultationEnableZalo: checked})}
+                        />
+                      </div>
+                      <div className="flex items-center justify-between border p-3 rounded">
+                        <Label>Internal WebRTC</Label>
+                        <Switch 
+                          checked={integrationData.consultationEnableInternal}
+                          onCheckedChange={(checked) => setIntegrationData({...integrationData, consultationEnableInternal: checked})}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid gap-2">
+                      <Label>Default Platform</Label>
+                      <Select 
+                        value={integrationData.consultationDefaultPlatform} 
+                        onValueChange={(value) => setIntegrationData({...integrationData, consultationDefaultPlatform: value})}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select platform" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="google-meet">Google Meet</SelectItem>
+                          <SelectItem value="zoom">Zoom</SelectItem>
+                          <SelectItem value="zalo">Zalo</SelectItem>
+                          <SelectItem value="internal">Internal WebRTC</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Live Support Section */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-medium flex items-center gap-2">
+                    <Activity className="h-5 w-5" /> Live Support (Video/Chat)
+                  </h3>
+                  <Switch 
+                    checked={integrationData.enableLiveSupportVideo}
+                    onCheckedChange={(checked) => setIntegrationData({...integrationData, enableLiveSupportVideo: checked})}
+                  />
+                </div>
+
+                {integrationData.enableLiveSupportVideo && (
+                  <div className="grid gap-4 pl-4 border-l-2 border-muted">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="flex items-center justify-between border p-3 rounded">
+                        <Label>Internal WebRTC</Label>
+                        <Switch 
+                          checked={integrationData.supportEnableInternal}
+                          onCheckedChange={(checked) => setIntegrationData({...integrationData, supportEnableInternal: checked})}
+                        />
+                      </div>
+                      <div className="flex items-center justify-between border p-3 rounded">
+                        <Label>Zalo</Label>
+                        <Switch 
+                          checked={integrationData.supportEnableZalo}
+                          onCheckedChange={(checked) => setIntegrationData({...integrationData, supportEnableZalo: checked})}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Social Channels */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium flex items-center gap-2">
+                  <LinkIcon className="h-5 w-5" /> Social Channels
+                </h3>
+                <div className="grid gap-4 pl-4 border-l-2 border-muted">
+                  <div className="space-y-2">
+                    <Label className="font-semibold">Zalo OA</Label>
+                    <div className="grid gap-2">
+                      <Label htmlFor="zaloOaSecret">Secret Key</Label>
+                      <Input 
+                        id="zaloOaSecret" 
+                        type="password"
+                        value={integrationData.zaloOaSecret} 
+                        onChange={(e) => setIntegrationData({...integrationData, zaloOaSecret: e.target.value})}
+                        placeholder={integrationData.zaloOaSecret ? '••••••••' : ''}
+                      />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="zaloOaAccessToken">Access Token</Label>
+                      <Input 
+                        id="zaloOaAccessToken" 
+                        type="password"
+                        value={integrationData.zaloOaAccessToken} 
+                        onChange={(e) => setIntegrationData({...integrationData, zaloOaAccessToken: e.target.value})}
+                        placeholder={integrationData.zaloOaAccessToken ? '••••••••' : ''}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-4 border-t">
+                    <Label className="font-semibold">WhatsApp (Meta)</Label>
+                    <div className="grid gap-2">
+                      <Label htmlFor="whatsappApiToken">API Token</Label>
+                      <Input 
+                        id="whatsappApiToken" 
+                        type="password"
+                        value={integrationData.whatsappApiToken} 
+                        onChange={(e) => setIntegrationData({...integrationData, whatsappApiToken: e.target.value})}
+                        placeholder={integrationData.whatsappApiToken ? '••••••••' : ''}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* AI Section */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium flex items-center gap-2">
+                  <Activity className="h-5 w-5" /> AI (OpenAI / Gemini)
+                </h3>
+                <div className="grid gap-4 pl-4 border-l-2 border-muted">
+                  <div className="grid gap-2">
+                    <Label>Primary Provider</Label>
+                    <Select 
+                      value={integrationData.primaryAIProvider} 
+                      onValueChange={(value) => setIntegrationData({...integrationData, primaryAIProvider: value})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select provider" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="openai">OpenAI</SelectItem>
+                        <SelectItem value="gemini">Google Gemini</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="grid gap-2">
+                    <Label htmlFor="openaiApiKey">OpenAI API Key</Label>
+                    <Input 
+                      id="openaiApiKey" 
+                      type="password"
+                      value={integrationData.openaiApiKey} 
+                      onChange={(e) => setIntegrationData({...integrationData, openaiApiKey: e.target.value})} 
+                      placeholder={integrationData.openaiApiKey ? '••••••••' : ''}
+                    />
+                  </div>
+
+                  <div className="grid gap-2">
+                    <Label htmlFor="geminiApiKey">Gemini API Key</Label>
+                    <Input 
+                      id="geminiApiKey" 
+                      type="password"
+                      value={integrationData.geminiApiKey} 
+                      onChange={(e) => setIntegrationData({...integrationData, geminiApiKey: e.target.value})} 
+                      placeholder={integrationData.geminiApiKey ? '••••••••' : ''}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Marketing Section */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium flex items-center gap-2">
+                  <Activity className="h-5 w-5" /> Marketing
+                </h3>
+                <div className="grid gap-4 pl-4 border-l-2 border-muted">
+                  <div className="grid gap-2">
+                    <Label htmlFor="facebookPixelId">Facebook Pixel ID</Label>
+                    <Input 
+                      id="facebookPixelId" 
+                      value={integrationData.facebookPixelId} 
+                      onChange={(e) => setIntegrationData({...integrationData, facebookPixelId: e.target.value})} 
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="googleAnalyticsId">Google Analytics ID</Label>
+                    <Input 
+                      id="googleAnalyticsId" 
+                      value={integrationData.googleAnalyticsId} 
+                      onChange={(e) => setIntegrationData({...integrationData, googleAnalyticsId: e.target.value})} 
+                    />
+                  </div>
+                </div>
+              </div>
+
             </CardContent>
             <CardFooter>
               <Button type="submit" disabled={isSaving}>

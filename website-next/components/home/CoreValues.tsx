@@ -4,9 +4,28 @@ import React from "react";
 import { ShieldCheck, Users, Microscope, CheckCircle2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const features = [
+interface CoreValuesProps {
+  data?: {
+    features?: {
+      icon: string;
+      title: string;
+      description: string;
+      list?: string[];
+      isPrimary?: boolean;
+      badge?: string;
+    }[];
+  };
+}
+
+const ICON_MAP: Record<string, any> = {
+  ShieldCheck,
+  Users,
+  Microscope,
+};
+
+const DEFAULT_FEATURES = [
   {
-    icon: ShieldCheck,
+    icon: "ShieldCheck",
     title: "Chuẩn Y Khoa",
     description:
       "Quy trình đạt chuẩn y tế quốc tế, được kiểm định nghiêm ngặt. Đội ngũ bác sĩ & chuyên gia giàu kinh nghiệm với hơn 10 năm trong ngành thẩm mỹ.",
@@ -17,7 +36,7 @@ const features = [
     ],
   },
   {
-    icon: Users,
+    icon: "Users",
     title: "Đội Ngũ Chuyên Gia",
     description:
       "20+ chuyên gia được đào tạo bài bản tại Hàn Quốc, Thái Lan. Tay nghề vững vàng, tận tâm, luôn cập nhật xu hướng làm đẹp mới nhất.",
@@ -30,7 +49,7 @@ const features = [
     badge: "Điểm Mạnh",
   },
   {
-    icon: Microscope,
+    icon: "Microscope",
     title: "Công Nghệ Tiên Tiến",
     description:
       "Máy móc hiện đại nhập khẩu chính hãng từ Mỹ, Hàn Quốc. Pico Laser, HIFU, Thermage đảm bảo hiệu quả tối ưu và an toàn tuyệt đối.",
@@ -42,7 +61,9 @@ const features = [
   },
 ];
 
-export default function CoreValues() {
+export default function CoreValues({ data }: CoreValuesProps) {
+  const features = (data?.features && data.features.length > 0) ? data.features : DEFAULT_FEATURES;
+
   return (
     <section className="py-20 bg-gradient-to-b from-ivy-body to-[rgba(10,186,181,0.02)] dark:from-ivy-body-dark dark:to-[rgba(16,200,194,0.05)]">
       <div className="container mx-auto px-6 max-w-[1280px]">
@@ -61,7 +82,10 @@ export default function CoreValues() {
 
         {/* Value Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
+          {features.map((feature, index) => {
+            const IconComponent = ICON_MAP[feature.icon] || ICON_MAP.ShieldCheck;
+            
+            return (
             <div
               key={index}
               className={cn(
@@ -93,7 +117,7 @@ export default function CoreValues() {
                     : "bg-[rgba(10,186,181,0.1)] dark:bg-[rgba(16,200,194,0.15)] text-ivy-primary"
                 )}
               >
-                <feature.icon className="w-10 h-10" strokeWidth={1.5} />
+                <IconComponent className="w-10 h-10" strokeWidth={1.5} />
               </div>
 
               {/* Title */}
@@ -122,7 +146,7 @@ export default function CoreValues() {
 
               {/* List */}
               <ul className="space-y-3">
-                {feature.list.map((item, i) => (
+                {feature.list?.map((item, i) => (
                   <li
                     key={i}
                     className={cn(
@@ -145,7 +169,8 @@ export default function CoreValues() {
                 ))}
               </ul>
             </div>
-          ))}
+          );
+          })}
         </div>
       </div>
     </section>

@@ -26,11 +26,21 @@ export default async function CustomerProfilePage({
   const currentUser = await payload.findByID({
     collection: 'users',
     id: session.user.id,
-    depth: 1,
+    depth: 2,
   });
 
   if (!checkPermission(currentUser, 'crm:customers:read')) {
-    redirect('/webapp');
+    // redirect('/webapp');
+    return (
+      <div className="p-8">
+        <h1 className="text-2xl font-bold text-red-600">Permission Denied</h1>
+        <p>You do not have permission to view this customer.</p>
+        <p className="mt-4 font-mono text-sm bg-gray-100 p-4 rounded">
+          Required: crm:customers:read<br/>
+          Your Roles: {JSON.stringify(currentUser?.roles, null, 2)}
+        </p>
+      </div>
+    )
   }
 
   let customer: any = null;
@@ -42,6 +52,7 @@ export default async function CustomerProfilePage({
   let treatmentCourses: any[] = [];
   let beautyJourneys: any[] = [];
   let reviews: any[] = [];
+  let chatSessions: any[] = [];
 
   // Check if it's a guest (starts with 'guest-') or a registered user
   if (id.startsWith('guest-')) {
@@ -249,6 +260,34 @@ export default async function CustomerProfilePage({
       */
   }
 
+  // Fetch Chat Sessions
+  if (crmCustomer) {
+      try {
+        const chatRes = await payload.find({
+            collection: 'chat-sessions',
+            where: { customer: { equals: crmCustomer.id } },
+            sort: '-updatedAt',
+            limit: 20,
+        });
+        chatSessions = chatRes.docs;
+      } catch (e) {
+        console.warn('Failed to fetch chat sessions', e);
+      }
+  } else if (customer.phone) {
+      // Try to find by externalId (phone) if no CRM record
+      try {
+        const chatRes = await payload.find({
+            collection: 'chat-sessions',
+            where: { externalId: { equals: customer.phone } },
+            sort: '-updatedAt',
+            limit: 20,
+        });
+        chatSessions = chatRes.docs;
+      } catch (e) {
+        console.warn('Failed to fetch chat sessions by phone', e);
+      }
+  }
+
   return (
     <CustomerProfileView
       id={id}
@@ -261,6 +300,7 @@ export default async function CustomerProfilePage({
       beautyJourneys={beautyJourneys}
       reviews={reviews}
       consents={consents}
+      chatSessions={chatSessions}
     />
   );
 }

@@ -5,7 +5,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { format, parseISO, startOfDay, endOfDay, subDays, addDays, isValid } from 'date-fns';
 import { 
   Search, Filter, ChevronLeft, ChevronRight, MapPin, 
-  LayoutGrid, List as ListIcon, Send, MoreHorizontal, Plus 
+  LayoutGrid, List as ListIcon, Send, MoreHorizontal, Plus, Kanban as KanbanIcon, Users, Video
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn, getLocalizedName } from '@/lib/utils';
@@ -37,6 +37,8 @@ import BookingDetailsCard from '@/modules/service-ops/components/Shared/BookingD
 import CheckInModal from '@/modules/service-ops/components/Dashboard/CheckInModal';
 import ConsentStatusButton from '@/modules/sales/components/POS/ConsentStatusButton';
 import Pagination from '@/components/admin/Pagination';
+import BookingKanban from './BookingKanban';
+import BookingStaffView from './BookingStaffView';
 
 interface Booking {
   id: string;
@@ -88,7 +90,7 @@ export default function BookingListClient({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   
-  const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
+  const [viewMode, setViewMode] = useState<'table' | 'grid' | 'kanban' | 'staff'>('table');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [checkInModalOpen, setCheckInModalOpen] = useState(false);
   const [checkInBooking, setCheckInBooking] = useState<Booking | null>(null);
@@ -127,6 +129,19 @@ export default function BookingListClient({
       params.delete(key);
     }
     params.set('page', '1');
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
+  const handleViewModeChange = (mode: 'table' | 'grid' | 'kanban' | 'staff') => {
+    setViewMode(mode);
+    const params = new URLSearchParams(searchParams.toString());
+    if (mode === 'kanban' || mode === 'staff') {
+        params.set('limit', '200'); // Load more items for board views to avoid fragmented columns
+        params.set('page', '1');
+    } else {
+        params.delete('limit'); // Reset to default pagination
+        params.set('page', '1');
+    }
     router.push(`${pathname}?${params.toString()}`);
   };
 
@@ -293,7 +308,7 @@ export default function BookingListClient({
               variant="ghost"
               size="icon"
               className={cn("h-9 w-9", viewMode === 'table' && "bg-white shadow-sm")}
-              onClick={() => setViewMode('table')}
+              onClick={() => handleViewModeChange('table')}
             >
               <ListIcon className="h-4 w-4" />
             </Button>
@@ -301,9 +316,27 @@ export default function BookingListClient({
               variant="ghost"
               size="icon"
               className={cn("h-9 w-9", viewMode === 'grid' && "bg-white shadow-sm")}
-              onClick={() => setViewMode('grid')}
+              onClick={() => handleViewModeChange('grid')}
             >
               <LayoutGrid className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn("h-9 w-9", viewMode === 'kanban' && "bg-white shadow-sm")}
+              onClick={() => handleViewModeChange('kanban')}
+              title="Kanban View"
+            >
+              <KanbanIcon className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn("h-9 w-9", viewMode === 'staff' && "bg-white shadow-sm")}
+              onClick={() => handleViewModeChange('staff')}
+              title="Staff View"
+            >
+              <Users className="h-4 w-4" />
             </Button>
           </div>
           
@@ -318,7 +351,22 @@ export default function BookingListClient({
       </div>
 
       {/* Content */}
-      {viewMode === 'table' ? (
+      {viewMode === 'staff' ? (
+        <BookingStaffView 
+            bookings={data}
+            staffList={staffList}
+            onSelectBooking={setSelectedBooking}
+        />
+      ) : viewMode === 'kanban' ? (
+        <BookingKanban 
+            bookings={data} 
+            onStatusChange={(id, status) => {
+                setSelectedBooking(data.find(b => b.id === id) || null);
+                handleStatusUpdate(status);
+            }}
+            onSelectBooking={setSelectedBooking}
+        />
+      ) : viewMode === 'table' ? (
         <div className="bg-white rounded-lg border shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
@@ -357,7 +405,7 @@ export default function BookingListClient({
                       <td className="p-4">
                         {booking.location ? (
                             <div className="flex items-center gap-1 text-gray-600 text-sm">
-                                <MapPin className="w-3 h-3" />
+                                {booking.location.type === 'virtual' ? <Video className="w-3 h-3 text-blue-500" /> : <MapPin className="w-3 h-3" />}
                                 <span>{typeof booking.location === 'string' ? 'Location' : booking.location.name}</span>
                             </div>
                         ) : (
@@ -483,7 +531,9 @@ export default function BookingListClient({
         </div>
       )}
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      {(viewMode === 'table' || viewMode === 'grid') && (
+        <Pagination totalPages={totalPages} currentPage={currentPage} />
+      )}
 
       {/* Details Modal */}
       <Dialog open={!!selectedBooking} onOpenChange={(open) => !open && setSelectedBooking(null)}>

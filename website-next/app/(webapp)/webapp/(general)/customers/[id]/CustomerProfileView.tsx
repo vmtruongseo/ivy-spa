@@ -30,6 +30,7 @@ interface CustomerProfileViewProps {
   treatmentCourses: any[];
   beautyJourneys: any[];
   reviews: any[];
+  chatSessions?: any[];
 }
 
 export default function CustomerProfileView({
@@ -42,7 +43,8 @@ export default function CustomerProfileView({
   treatmentRecords,
   treatmentCourses,
   beautyJourneys,
-  reviews
+  reviews,
+  chatSessions = []
 }: CustomerProfileViewProps) {
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -300,6 +302,12 @@ export default function CustomerProfileView({
                     className="rounded-none border-b-2 border-transparent data-[state=active]:border-ivy-primary data-[state=active]:text-ivy-primary data-[state=active]:bg-transparent px-4 md:px-8 py-4 font-playfair text-base transition-all hover:text-ivy-primary/80 whitespace-nowrap"
                 >
                     Medical
+                </TabsTrigger>
+                <TabsTrigger 
+                    value="communication" 
+                    className="rounded-none border-b-2 border-transparent data-[state=active]:border-ivy-primary data-[state=active]:text-ivy-primary data-[state=active]:bg-transparent px-4 md:px-8 py-4 font-playfair text-base transition-all hover:text-ivy-primary/80 whitespace-nowrap"
+                >
+                    Communication
                 </TabsTrigger>
                 <TabsTrigger 
                     value="courses" 
@@ -762,6 +770,46 @@ export default function CustomerProfileView({
                             <span className="text-xs text-gray-500 font-futura">{format(new Date(review.createdAt), 'dd MMM yyyy')}</span>
                           </div>
                           <p className="text-gray-600 font-futura text-sm italic">"{review.comment}"</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="communication" className="animate-in fade-in-50 duration-300">
+              <Card className="border-none shadow-sm bg-white">
+                <CardHeader className="bg-gray-50/50 border-b border-gray-100 pb-4 flex flex-row items-center justify-between">
+                  <CardTitle className="text-lg font-playfair text-ivy-ink">Chat History</CardTitle>
+                  <Link href={`/webapp/support/inbox?customerId=${id}`}>
+                    <Button size="sm" className="bg-ivy-primary hover:bg-ivy-primary/90 text-white">Open Inbox</Button>
+                  </Link>
+                </CardHeader>
+                <CardContent className="p-0">
+                  {chatSessions && chatSessions.length === 0 ? (
+                    <div className="p-12 text-center text-gray-400 font-futura">No chat history found.</div>
+                  ) : (
+                    <div className="divide-y divide-gray-100">
+                      {chatSessions?.map((session) => (
+                        <div key={session.id} className="p-6 hover:bg-gray-50/50 transition-colors flex justify-between items-center">
+                          <div className="flex items-center gap-4">
+                             <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${session.source === 'zalo' ? 'bg-blue-500' : 'bg-gray-400'}`}>
+                                {session.source === 'zalo' ? 'Z' : 'C'}
+                             </div>
+                             <div>
+                                <div className="flex items-center gap-2">
+                                    <h4 className="font-bold text-gray-900">{session.source === 'zalo' ? 'Zalo Chat' : 'Web Chat'}</h4>
+                                    <Badge variant="outline" className={session.status === 'active' ? 'text-green-600 bg-green-50' : 'text-gray-500'}>
+                                        {session.status}
+                                    </Badge>
+                                </div>
+                                <p className="text-sm text-gray-500 mt-1">Last active: {format(new Date(session.updatedAt), 'dd MMM yyyy HH:mm')}</p>
+                             </div>
+                          </div>
+                          <Link href={`/webapp/support/inbox?sessionId=${session.id}`}>
+                             <Button variant="ghost" size="sm">View Chat</Button>
+                          </Link>
                         </div>
                       ))}
                     </div>

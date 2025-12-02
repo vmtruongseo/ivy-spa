@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState, useRef, ReactNode } from 'react';
 import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
 
 interface Notification {
   id: string;
@@ -10,6 +11,8 @@ interface Notification {
   type: 'system' | 'marketing' | 'transactional';
   sentAt: string;
   read?: boolean;
+  url?: string;
+  context?: any;
 }
 
 interface PushNotificationContextType {
@@ -52,6 +55,7 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
   const [loading, setLoading] = useState(false);
   const notificationsRef = useRef<Notification[]>([]);
   const isInitializedRef = useRef(false);
+  const router = useRouter();
 
   useEffect(() => {
     notificationsRef.current = notifications;
@@ -198,6 +202,11 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
 
   const handleNotificationClick = (notif: Notification) => {
     setNotifications(prev => prev.map(n => n.id === notif.id ? { ...n, read: true } : n));
+    
+    if (notif.url) {
+      setShowInbox(false);
+      router.push(notif.url);
+    }
   };
 
   const unreadCount = Array.isArray(notifications) ? notifications.filter(n => !n.read).length : 0;

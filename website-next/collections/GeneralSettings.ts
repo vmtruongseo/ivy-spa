@@ -117,6 +117,28 @@ const GeneralSettings: GlobalConfig = {
         },
       ],
     },
+    {
+      name: 'systemMaintenance',
+      type: 'group',
+      label: 'System Maintenance',
+      fields: [
+        {
+          name: 'jobRetentionDays',
+          type: 'select',
+          label: 'Keep Job Logs For',
+          defaultValue: '30',
+          options: [
+            { label: '1 Week', value: '7' },
+            { label: '30 Days', value: '30' },
+            { label: '60 Days', value: '60' },
+            { label: '90 Days', value: '90' },
+          ],
+          admin: {
+            description: 'Automatically delete completed job logs older than this period.',
+          },
+        },
+      ],
+    },
   ],
 }
 

@@ -30,6 +30,8 @@ export default async function InventoryPage({
     endDate?: string;
     branch?: string;
     status?: string;
+    type?: string;
+    supplier?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
@@ -38,6 +40,8 @@ export default async function InventoryPage({
   const range = resolvedParams?.range || 'this-month';
   const branch = resolvedParams?.branch || 'all';
   const status = resolvedParams?.status || 'all';
+  const type = resolvedParams?.type || 'all';
+  const supplier = resolvedParams?.supplier || 'all';
   
   let start: Date;
   let end: Date;
@@ -68,19 +72,37 @@ export default async function InventoryPage({
     sort: 'name',
   });
 
+  const { docs: suppliers } = await payload.find({
+    collection: 'suppliers',
+    limit: 100,
+    sort: 'name',
+  });
+
   // --- Logic for Current Stock ---
   let stockWhere: any = {};
 
-  if (query) {
+  if (query || type !== 'all' || supplier !== 'all') {
+    let itemWhere: any = {};
+    
+    if (query) {
+      itemWhere['or'] = [
+        { name: { like: query } },
+        { sku: { like: query } }
+      ];
+    }
+
+    if (type !== 'all') {
+      itemWhere['type'] = { equals: type };
+    }
+
+    if (supplier !== 'all') {
+      itemWhere['supplier'] = { equals: supplier };
+    }
+
     const { docs: items } = await payload.find({
       collection: 'inventory-items',
-      where: {
-        or: [
-          { name: { like: query } },
-          { sku: { like: query } }
-        ]
-      },
-      limit: 100,
+      where: itemWhere,
+      limit: 1000,
     });
 
     const itemIds = items.map(item => item.id);
@@ -166,7 +188,10 @@ export default async function InventoryPage({
 
           <div className="flex gap-4 items-center bg-white p-4 rounded-lg shadow-sm border border-gray-100">
             <SearchInput placeholder="Search by item name or SKU..." />
-            <InventoryFilters locations={locations.map(l => ({ id: l.id, name: l.name }))} />
+            <InventoryFilters 
+              locations={locations.map(l => ({ id: l.id, name: l.name }))} 
+              suppliers={suppliers.map(s => ({ id: s.id, name: s.name }))}
+            />
           </div>
 
           <Card className="border-none shadow-sm">

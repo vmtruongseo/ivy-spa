@@ -155,6 +155,7 @@ export async function GET() {
              id: locationId,
              data: {
                  name: loc.name.vi,
+                 type: 'physical',
                  isPrimary: loc.isPrimary,
                  address: {
                      ...loc.address,
@@ -183,6 +184,7 @@ export async function GET() {
              collection: 'locations',
              data: { 
                name: loc.name.vi, 
+               type: 'physical',
                isPrimary: loc.isPrimary,
                address: {
                  ...loc.address,

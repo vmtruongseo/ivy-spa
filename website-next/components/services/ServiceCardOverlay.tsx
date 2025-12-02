@@ -46,7 +46,7 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
           {/* Badges */}
           <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
             {service.isBestSeller && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-spa-gold px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
+              <span className="inline-flex items-center gap-1 rounded-full bg-ivy-gold px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
                 <Star className="h-3 w-3 fill-current" />
                 BEST SELLER
               </span>
@@ -63,7 +63,7 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
         <div className="flex-1 p-6 flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-start mb-2">
-              <div className="text-xs font-medium uppercase tracking-wider text-spa-primary/90">
+              <div className="text-xs font-medium uppercase tracking-wider text-ivy-primary/90">
                 {categoryName}
               </div>
               {service.duration && (
@@ -74,7 +74,7 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
               )}
             </div>
             
-            <h3 className="font-playfair text-xl font-bold leading-tight mb-2 text-spa-ink group-hover/card:text-spa-primary transition-colors">
+            <h3 className="font-playfair text-xl font-bold leading-tight mb-2 text-ivy-ink group-hover/card:text-ivy-primary transition-colors">
               {service.name[lang]}
             </h3>
             
@@ -84,21 +84,21 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
           </div>
 
           <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
-            <div className="text-lg font-bold text-spa-primary">
+            <div className="text-lg font-bold text-ivy-primary">
               {service.price ? formatCurrency(service.price) : 'Liên hệ'}
             </div>
             
             <div className="flex gap-2">
               <button 
                 onClick={() => openQuickView && openQuickView(service)}
-                className="p-2 rounded-full border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-spa-primary transition-colors"
+                className="p-2 rounded-full border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-ivy-primary transition-colors"
                 title="Xem nhanh"
               >
                 <Eye className="h-4 w-4" />
               </button>
               <button 
                 onClick={() => openBooking(undefined, service.id)}
-                className="flex items-center gap-2 rounded-full bg-spa-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-spa-primary/90 shadow-lg shadow-spa-primary/30"
+                className="flex items-center gap-2 rounded-full bg-ivy-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-ivy-primary/90 shadow-lg shadow-ivy-primary/30"
               >
                 <Calendar className="h-4 w-4" />
                 Đặt Lịch
@@ -123,14 +123,14 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 group-hover/card:scale-110"
         />
-        {/* Gradient Overlay - Always visible but darker at bottom */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 transition-opacity duration-300 group-hover/card:opacity-60" />
+        {/* Gradient Overlay - Subtle dark gradient for image contrast when not covered */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover/card:opacity-0" />
       </div>
 
       {/* Badges */}
       <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
         {service.isBestSeller && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-spa-gold px-3 py-1 text-xs font-bold text-white shadow-md">
+          <span className="inline-flex items-center gap-1 rounded-full bg-ivy-gold px-3 py-1 text-xs font-bold text-white shadow-md">
             <Star className="h-3 w-3 fill-current" />
             BEST SELLER
           </span>
@@ -142,24 +142,31 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
         )}
       </div>
 
-      {/* Content Overlay - Glassmorphism & Expand Effect */}
-      <div className="absolute bottom-0 left-0 w-full transform transition-all duration-500 ease-out translate-y-[calc(100%-100px)] group-hover/card:translate-y-0">
-        <div className="flex flex-col bg-black/40 backdrop-blur-md p-6 text-white group-hover/card:bg-black/70">
+      {/* Content Overlay - White Glassmorphism & Expand Effect */}
+      <div className="absolute inset-0 w-full h-full transform transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] translate-y-[calc(100%-120px)] group-hover/card:translate-y-0">
+        <div 
+          className="flex flex-col h-full p-6 text-ivy-ink"
+          style={{
+            background: 'rgba(255, 250, 251, 0.75)',
+            backdropFilter: 'blur(24px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+          }}
+        >
           
           {/* Always Visible Part (Title & Price) */}
-          <div className="mb-2">
-            <div className="mb-1 text-xs font-medium uppercase tracking-wider text-spa-primary/90">
+          <div className="shrink-0">
+            <div className="mb-1 text-xs font-medium uppercase tracking-wider text-ivy-primary">
               {categoryName}
             </div>
-            <h3 className="font-playfair text-xl font-bold leading-tight mb-2 line-clamp-2">
+            <h3 className="font-playfair text-xl font-bold leading-tight mb-2 line-clamp-2 group-hover/card:text-2xl transition-all duration-300">
               {service.name[lang]}
             </h3>
             <div className="flex items-center justify-between">
-              <div className="text-lg font-bold text-spa-primary">
+              <div className="text-lg font-bold text-ivy-primary">
                 {service.price ? formatCurrency(service.price) : 'Liên hệ'}
               </div>
               {service.duration && (
-                <div className="flex items-center gap-1 text-xs text-gray-300">
+                <div className="flex items-center gap-1 text-xs text-gray-500">
                   <Clock className="h-3 w-3" />
                   {service.duration} phút
                 </div>
@@ -168,22 +175,22 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
           </div>
 
           {/* Expanded Content (Description & Actions) */}
-          <div className="mt-4 space-y-4 opacity-0 transition-opacity duration-300 delay-100 group-hover/card:opacity-100">
-            <p className="line-clamp-3 text-sm text-gray-200 font-futura">
+          <div className="mt-6 space-y-6 opacity-0 transition-opacity duration-300 delay-100 group-hover/card:opacity-100">
+            <p className="line-clamp-4 text-sm text-gray-600 font-futura leading-relaxed">
               {service.description?.[lang]}
             </p>
             
-            <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="grid grid-cols-2 gap-3">
               <button 
                 onClick={() => openQuickView && openQuickView(service)}
-                className="flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 py-2 text-sm font-medium text-white transition-colors hover:bg-white hover:text-spa-ink backdrop-blur-sm"
+                className="flex items-center justify-center gap-2 rounded-full border border-ivy-ink/10 bg-white py-2.5 text-sm font-medium text-ivy-ink transition-colors hover:bg-gray-50 hover:text-ivy-primary hover:border-ivy-primary/30"
               >
                 <Eye className="h-4 w-4" />
                 Xem Nhanh
               </button>
               <button 
                 onClick={() => openBooking(undefined, service.id)}
-                className="flex items-center justify-center gap-2 rounded-full bg-spa-primary py-2 text-sm font-medium text-white transition-colors hover:bg-spa-primary/90 shadow-lg shadow-spa-primary/30"
+                className="flex items-center justify-center gap-2 rounded-full bg-ivy-primary py-2.5 text-sm font-medium text-white transition-colors hover:bg-ivy-primary/90 shadow-lg shadow-ivy-primary/30"
               >
                 <Calendar className="h-4 w-4" />
                 Đặt Lịch
@@ -192,7 +199,7 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
             
             <Link 
               href={`/services/${service.slug}`}
-              className="block text-center text-xs text-gray-400 hover:text-white transition-colors mt-2"
+              className="block text-center text-md text-gray-400 hover:text-ivy-primary transition-colors"
             >
               Xem chi tiết dịch vụ
             </Link>

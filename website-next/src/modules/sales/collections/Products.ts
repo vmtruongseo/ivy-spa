@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload';
 import { isAdmin, isBranchManager } from '@/lib/access';
+import { triggerAISync } from '@/src/modules/support/hooks/triggerAISync';
 
 const Products: CollectionConfig = {
   slug: 'products',
@@ -20,6 +21,9 @@ const Products: CollectionConfig = {
     create: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
     update: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
     delete: isAdmin,
+  },
+  hooks: {
+    afterChange: [triggerAISync],
   },
   indexes: [
     {

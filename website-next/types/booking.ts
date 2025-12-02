@@ -12,6 +12,8 @@ export interface BookingData {
   isFirstTime: boolean;
   companionCount?: number;
   userId?: string;
+  meetingPlatform?: 'internal' | 'google-meet' | 'zalo' | 'zoom' | 'jitsi';
+  meetingLink?: string;
 }
 
 export type BookingStep = 1 | 2 | 3 | 4 | 5;

@@ -26,6 +26,16 @@ const Locations: CollectionConfig = {
       localized: true,
     },
     {
+      name: 'type',
+      type: 'select',
+      options: [
+        { label: 'Physical Branch', value: 'physical' },
+        { label: 'Virtual / Online', value: 'virtual' },
+      ],
+      defaultValue: 'physical',
+      required: true,
+    },
+    {
       name: 'isPrimary',
       type: 'checkbox',
     },
@@ -75,6 +85,62 @@ const Locations: CollectionConfig = {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
+    },
+    {
+      name: 'mainImageCaption',
+      type: 'text',
+      localized: true,
+      label: 'Main Image Caption',
+    },
+    {
+      name: 'badge',
+      type: 'text',
+      localized: true,
+      label: 'Badge (e.g. Flagship Store)',
+    },
+    {
+      name: 'amenities',
+      type: 'array',
+      label: 'Amenities',
+      fields: [
+        {
+          name: 'icon',
+          type: 'select',
+          options: [
+            { label: 'Parking', value: 'car' },
+            { label: 'WiFi', value: 'wifi' },
+            { label: 'Coffee', value: 'coffee' },
+            { label: 'Accessibility', value: 'accessibility' },
+            { label: 'Utensils', value: 'utensils' },
+            { label: 'Info', value: 'info' },
+          ],
+          required: true,
+        },
+        {
+          name: 'label',
+          type: 'text',
+          localized: true,
+          required: true,
+        },
+      ],
+    },
+    {
+      name: 'gallery',
+      type: 'array',
+      label: 'Gallery',
+      fields: [
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+        },
+        {
+          name: 'caption',
+          type: 'text',
+          localized: true,
+        },
+      ],
     },
     {
       name: 'hours',

@@ -51,6 +51,7 @@ export interface Product {
 
 export interface ProductCategory {
   id: string;
+  slug: string;
   name: {
     vi: string;
     en: string;

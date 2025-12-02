@@ -9,6 +9,15 @@ import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
 import Link from "next/link"
 
+const DEMO_USERS = [
+  { label: 'Admin', email: 'admin@ivyspa.com', role: 'admin' },
+  { label: 'Manager', email: 'manager@ivyspa.com', role: 'branch-manager' },
+  { label: 'Reception', email: 'reception@ivyspa.com', role: 'receptionist' },
+  { label: 'Staff', email: 'staff@ivyspa.com', role: 'staff' },
+  { label: 'Therapist', email: 'therapist@ivyspa.com', role: 'therapist' },
+  { label: 'Customer', email: 'customer@ivyspa.com', role: 'customer' },
+]
+
 export function LoginForm() {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
@@ -26,20 +35,12 @@ export function LoginForm() {
     }
   }, [])
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const performLogin = async (email: string, password: string) => {
     setIsLoading(true)
-
-    if (rememberMe) {
-      localStorage.setItem("rememberedEmail", formData.email)
-    } else {
-      localStorage.removeItem("rememberedEmail")
-    }
-
     try {
       const result = await signIn("credentials", {
-        email: formData.email,
-        password: formData.password,
+        email,
+        password,
         redirect: false,
       })
 
@@ -65,6 +66,18 @@ export function LoginForm() {
     } finally {
       setIsLoading(false)
     }
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    if (rememberMe) {
+      localStorage.setItem("rememberedEmail", formData.email)
+    } else {
+      localStorage.removeItem("rememberedEmail")
+    }
+
+    await performLogin(formData.email, formData.password)
   }
 
   return (
@@ -152,6 +165,31 @@ export function LoginForm() {
           <Link href="/register" className="text-ivy-primary font-semibold hover:underline">
             Sign up
           </Link>
+        </div>
+
+        {/* Quick Role Switcher (Dev Only) */}
+        <div className="mt-8 pt-6 border-t border-gray-100">
+            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 text-center">
+                Dev Mode: Quick Login
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+                {DEMO_USERS.map((user) => (
+                    <Button
+                        key={user.role}
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="text-xs border border-dashed border-gray-300 text-gray-500 hover:text-ivy-primary hover:border-ivy-primary hover:bg-ivy-primary/5 h-auto py-2"
+                        onClick={() => performLogin(user.email, 'password123')}
+                        disabled={isLoading}
+                    >
+                        <div className="flex flex-col items-center gap-1">
+                            <span className="font-semibold">{user.label}</span>
+                            <span className="text-[10px] opacity-70">{user.email}</span>
+                        </div>
+                    </Button>
+                ))}
+            </div>
         </div>
       </form>
     </div>

@@ -25,6 +25,26 @@ export default async function ModulesPage() {
     slug: 'clinical-settings',
   })
 
+  const hrSettings = await payload.findGlobal({
+    slug: 'hr-settings',
+  })
+
+  const inventorySettings = await payload.findGlobal({
+    slug: 'inventory-settings',
+  })
+
+  const marketingSettings = await payload.findGlobal({
+    slug: 'marketing-settings',
+  })
+
+  const commissionSettings = await payload.findGlobal({
+    slug: 'commission-settings',
+  })
+
+  const tipSettings = await payload.findGlobal({
+    slug: 'tip-settings',
+  })
+
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
@@ -36,6 +56,11 @@ export default async function ModulesPage() {
       <ModuleSettings 
         moduleConfig={moduleConfig}
         clinicalSettings={clinicalSettings}
+        hrSettings={hrSettings}
+        inventorySettings={inventorySettings}
+        marketingSettings={marketingSettings}
+        commissionSettings={commissionSettings}
+        tipSettings={tipSettings}
       />
     </div>
   )

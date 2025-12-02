@@ -1,43 +1,42 @@
 import React from 'react';
 import Link from 'next/link';
 import { Clock } from 'lucide-react';
-import { Service, Media, Category } from '@/payload-types';
 import { DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
 
 interface ServiceGridCardProps {
-  service: Service;
+  service: any; // Accepts both Payload Service and App Service types
+  lang?: 'vi' | 'en';
 }
 
-const ServiceGridCard: React.FC<ServiceGridCardProps> = ({ service }) => {
+const ServiceGridCard: React.FC<ServiceGridCardProps> = ({ service, lang = 'vi' }) => {
   const {
-    name,
+    id,
     slug,
     price,
     duration,
     category,
     image,
-    description,
   } = service;
 
-  const categoryName = typeof category === 'object' && category ? category.name : '';
-  
+  // Handle localized name
+  const name = typeof service.name === 'object' ? service.name[lang] : service.name;
+
+  // Handle category name
+  let categoryName = '';
+  if (typeof category === 'object' && category) {
+    categoryName = typeof category.name === 'object' ? category.name[lang] : category.name;
+  }
+
+  // Handle image URL
   const categoryImage = typeof category === 'object' && category?.imageUrl ? category.imageUrl : null;
-  const imageUrl = (typeof image === 'object' && image?.url) ? image.url : (categoryImage || DEFAULT_IMAGES.service);
+  const imageUrl = (typeof image === 'object' && image?.url) ? image.url : (typeof image === 'string' ? image : (categoryImage || DEFAULT_IMAGES.service));
   
   const imageAlt = typeof image === 'object' && image?.alt ? image.alt : name;
 
-  // Helper to extract text from lexical description if needed, 
-  // but for now assuming we might have a short description or excerpt.
-  // Since the Service type has a complex description object, we might need a helper to render it or just use a placeholder.
-  // For this card, we'll try to use a simple text representation if available, or just hide it if it's too complex.
-  // Actually, looking at the type, description is a rich text object. 
-  // We might want to add a 'shortDescription' field to the schema later, or just not show description in grid.
-  // For now, let's skip description in grid or use a static placeholder if needed.
-  
   return (
-    <Link href={`/services/${slug}`} className="group block">
-      <div className="bg-white rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(10,186,181,0.15)] h-full flex flex-col">
+    <Link href={`/services/${slug || id}`} className="group block h-full">
+      <div className="bg-white rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(10,186,181,0.15)] h-full flex flex-col border border-gray-100">
         {/* Image Container */}
         <div className="relative w-full pt-[66.67%] overflow-hidden">
           <ImageWithFallback
@@ -61,19 +60,14 @@ const ServiceGridCard: React.FC<ServiceGridCardProps> = ({ service }) => {
           )}
 
           {/* Title */}
-          <h3 className="font-playfair text-xl font-bold text-ivy-ink m-0 leading-[1.3] min-h-[52px] line-clamp-2">
+          <h3 className="font-playfair text-xl font-bold text-ivy-ink m-0 leading-[1.3] min-h-[52px] line-clamp-2 group-hover:text-ivy-primary transition-colors">
             {name}
           </h3>
-
-          {/* Description - Optional/Hidden for now as it's rich text */}
-          {/* <div className="font-futura text-sm font-normal text-ivy-ink/70 leading-[1.6] m-0 line-clamp-2">
-            {shortDescription}
-          </div> */}
 
           {/* Meta: Price & Duration */}
           <div className="flex justify-between items-center pt-3 border-t border-ivy-primary/10 mt-auto">
             <div className="font-montserrat text-base font-bold text-ivy-primary">
-              {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price)}
+              {price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price) : 'Liên hệ'}
             </div>
             {duration && (
               <div className="flex items-center gap-1 font-montserrat text-[13px] text-ivy-ink/60">

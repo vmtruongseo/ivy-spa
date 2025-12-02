@@ -3,18 +3,20 @@
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ImageWithFallback } from '@/components/ui/image-with-fallback';
 import { 
   Search, Filter, Clock, Tag, X, ChevronDown, ChevronUp, LayoutGrid, ArrowUpDown,
   Sparkles, Stethoscope, Activity, Smile, Flower2, User, Heart, Palette, Eye, Gift, Droplets, Zap, LucideIcon 
 } from 'lucide-react';
+import { ServiceCardOverlay } from './ServiceCardOverlay';
+import { useBooking } from '@/components/features/booking/BookingContext';
+import { useCurrency } from '@/components/features/finance/CurrencyContext';
+import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
+import { Service, ServiceCategory } from '@/types/service';
+import { SERVICES, CATEGORIES } from '@/data/services';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import { SERVICES, CATEGORIES } from '@/data/services';
-import { formatCurrency } from '@/lib/utils';
-import { useBooking } from '@/components/features/booking/BookingContext';
-import { Service, ServiceCategory } from '@/types/service';
-import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
 
 // Map icon strings to Lucide components
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -36,10 +38,17 @@ interface ServiceSearchFilterProps {
   services?: Service[];
   categories?: ServiceCategory[];
   initialCategory?: string;
+  hideCategoryFilter?: boolean;
 }
 
-export function ServiceSearchFilter({ services = SERVICES, categories = CATEGORIES, initialCategory = 'all' }: ServiceSearchFilterProps) {
+export function ServiceSearchFilter({ 
+  services = SERVICES, 
+  categories = CATEGORIES, 
+  initialCategory = 'all',
+  hideCategoryFilter = false
+}: ServiceSearchFilterProps) {
   const { openBooking } = useBooking();
+  const { format } = useCurrency();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [sortOption, setSortOption] = useState('default');
@@ -164,28 +173,30 @@ export function ServiceSearchFilter({ services = SERVICES, categories = CATEGORI
             </div>
 
             {/* Filter Button */}
-            <button
-              onClick={() => setIsFilterExpanded(!isFilterExpanded)}
-              className={cn(
-                "flex items-center justify-between gap-3 px-5 py-2.5 rounded-lg border transition-all w-full md:w-[280px] h-11 bg-white",
-                isFilterExpanded 
-                  ? "border-spa-primary bg-spa-primary/5 text-spa-primary" 
-                  : "border-gray-200 hover:border-spa-primary/50 text-spa-ink"
-              )}
-            >
-              <div className="flex items-center gap-2">
-                <Filter className="w-4 h-4" />
-                <span className="font-montserrat font-semibold text-sm truncate">
-                  {activeCategoryName}
-                </span>
-              </div>
-              {isFilterExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-            </button>
+            {!hideCategoryFilter && (
+              <button
+                onClick={() => setIsFilterExpanded(!isFilterExpanded)}
+                className={cn(
+                  "flex items-center justify-between gap-3 px-5 py-2.5 rounded-lg border transition-all w-full md:w-[280px] h-11 bg-white",
+                  isFilterExpanded 
+                    ? "border-spa-primary bg-spa-primary/5 text-spa-primary" 
+                    : "border-gray-200 hover:border-spa-primary/50 text-spa-ink"
+                )}
+              >
+                <div className="flex items-center gap-2">
+                  <Filter className="w-4 h-4" />
+                  <span className="font-montserrat font-semibold text-sm truncate">
+                    {activeCategoryName}
+                  </span>
+                </div>
+                {isFilterExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+            )}
           </div>
         </div>
 
         {/* Expanded Category Grid */}
-        {isFilterExpanded && (
+        {isFilterExpanded && !hideCategoryFilter && (
           <div className="pt-4 border-t border-gray-100 mt-4 animate-in fade-in slide-in-from-top-2 duration-200">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
               {/* All Option */}
@@ -269,57 +280,12 @@ export function ServiceSearchFilter({ services = SERVICES, categories = CATEGORI
         {filteredServices.length > 0 ? (
           <>
             {filteredServices.slice(0, visibleCount).map(service => (
-              <div key={service.id} className="group bg-white border border-gray-100 rounded-sm overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col">
-                <Link href={`/services/${service.slug}`} className="block flex-grow">
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={typeof service.image === 'string' ? service.image : service.image.url}
-                      alt={service.name.vi}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    {service.isFree && (
-                      <div className="absolute top-2 right-2 bg-spa-primary text-white text-xs font-bold px-2 py-1 rounded-sm">
-                        MIỄN PHÍ
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-6 pb-2">
-                    <div className="flex items-center gap-2 mb-2 text-xs text-gray-500 font-montserrat uppercase tracking-wider">
-                      <Tag className="h-3 w-3" />
-                      {categories.find(c => c.id === service.categoryId)?.name.vi || service.categoryId}
-                    </div>
-                    <h3 className="font-playfair text-lg font-bold text-spa-ink mb-2 group-hover:text-spa-primary transition-colors">
-                      {service.name.vi}
-                    </h3>
-                    <p className="text-sm text-gray-600 mb-4 line-clamp-2 font-futura">
-                      {service.description?.vi}
-                    </p>
-                  </div>
-                </Link>
-                  
-                <div className="px-6 pb-6 mt-auto">
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                    <div className="flex items-center gap-1 text-sm text-gray-500">
-                      <Clock className="h-4 w-4" />
-                      {service.duration} phút
-                    </div>
-                    <div className="font-montserrat font-bold text-spa-primary">
-                      {service.isFree ? 'Miễn phí' : (service.price === 0 ? 'Liên hệ' : formatCurrency(service.price))}
-                    </div>
-                  </div>
-                  
-                  <Button 
-                    className="w-full mt-4 bg-white border border-spa-primary text-spa-primary hover:bg-spa-primary hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openBooking(undefined, service.id);
-                    }}
-                  >
-                    Đặt Lịch
-                  </Button>
-                </div>
-              </div>
+              <ServiceCardOverlay 
+                key={service.id} 
+                service={service} 
+                variant="grid"
+                className="h-[400px]"
+              />
             ))}
             
             {/* Infinite Scroll Sentinel */}

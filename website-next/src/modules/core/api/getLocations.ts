@@ -1,5 +1,5 @@
 import { getPayloadClient } from '@/lib/payload';
-import { Location } from '@/payload-types';
+import type { Location } from '@/types/global';
 
 export async function getLocations(): Promise<Location[]> {
   const payload = await getPayloadClient();
@@ -9,10 +9,10 @@ export async function getLocations(): Promise<Location[]> {
       collection: 'locations',
       depth: 1,
       pagination: false,
-      locale: 'vi',
+      locale: 'all',
     });
 
-    return locations.docs;
+    return locations.docs as unknown as Location[];
   } catch (error) {
     console.error('Failed to fetch locations:', error);
     return [];

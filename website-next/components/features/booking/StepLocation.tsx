@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MapPin, Phone, Clock, Navigation } from "lucide-react";
+import { MapPin, Phone, Clock, Navigation, Video } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Location } from "@/types/location";
 import { findNearestLocation } from "@/lib/booking-utils";
@@ -67,7 +67,22 @@ export function StepLocation({ selectedId, onSelect, locations }: StepLocationPr
       },
       (error) => {
         console.error("Error getting location:", error);
-        toast.error("Không thể xác định vị trí của bạn. Vui lòng kiểm tra quyền truy cập.");
+        let msg = "Không thể xác định vị trí của bạn.";
+        if (error.code === 1) {
+            msg = "Bạn đã từ chối quyền truy cập vị trí.";
+            // We cannot force the prompt to show again if denied.
+            // We can only instruct the user.
+            toast.error(msg, {
+                description: "Vui lòng kiểm tra cài đặt trình duyệt (biểu tượng ổ khóa trên thanh địa chỉ) để cho phép quyền truy cập vị trí, sau đó thử lại.",
+                duration: 8000,
+            });
+        }
+        else if (error.code === 2) msg = "Vị trí không khả dụng.";
+        else if (error.code === 3) msg = "Hết thời gian chờ lấy vị trí.";
+        
+        if (error.code !== 1) {
+            toast.error(`${msg} Vui lòng chọn chi nhánh thủ công.`);
+        }
         setIsLocating(false);
       }
     );
@@ -99,7 +114,9 @@ export function StepLocation({ selectedId, onSelect, locations }: StepLocationPr
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {locations.map((location) => (
+        {locations.map((location) => {
+          const isVirtual = location.type === 'virtual';
+          return (
           <button
             key={location.id}
             onClick={() => onSelect(location.id)}
@@ -120,8 +137,8 @@ export function StepLocation({ selectedId, onSelect, locations }: StepLocationPr
                   className="object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gray-50 text-gray-300">
-                  <MapPin className="w-12 h-12" />
+                <div className={cn("w-full h-full flex items-center justify-center text-gray-300", isVirtual ? "bg-blue-50 text-blue-300" : "bg-gray-50")}>
+                  {isVirtual ? <Video className="w-12 h-12" /> : <MapPin className="w-12 h-12" />}
                 </div>
               )}
               
@@ -144,16 +161,20 @@ export function StepLocation({ selectedId, onSelect, locations }: StepLocationPr
               <div className="flex items-start gap-4 mb-4">
                 <div className={cn(
                   "p-3 rounded-lg transition-colors",
-                  selectedId === location.id ? "bg-white text-ivy-primary" : "bg-gray-50 text-gray-500 group-hover:text-ivy-primary"
+                  selectedId === location.id ? "bg-white text-ivy-primary" : "bg-gray-50 text-gray-500 group-hover:text-ivy-primary",
+                  isVirtual && selectedId !== location.id ? "bg-blue-50 text-blue-500" : ""
                 )}>
-                  <MapPin className="w-6 h-6" />
+                  {isVirtual ? <Video className="w-6 h-6" /> : <MapPin className="w-6 h-6" />}
                 </div>
                 <div>
                   <h4 className="font-montserrat font-bold text-gray-900 text-lg mb-1">
                     {typeof location.name === 'string' ? location.name : location.name?.vi || "Chi nhánh"}
                   </h4>
                   <p className="text-sm text-gray-500 line-clamp-2">
-                    {typeof location.address === 'string' ? location.address : location.address?.full?.vi || "Địa chỉ đang cập nhật"}
+                    {isVirtual 
+                      ? "Tư vấn trực tuyến qua Video Call" 
+                      : (typeof location.address === 'string' ? location.address : location.address?.full?.vi || "Địa chỉ đang cập nhật")
+                    }
                   </p>
                 </div>
               </div>
@@ -170,7 +191,7 @@ export function StepLocation({ selectedId, onSelect, locations }: StepLocationPr
               </div>
             </div>
           </button>
-        ))}
+        )})}
       </div>
     </div>
   );

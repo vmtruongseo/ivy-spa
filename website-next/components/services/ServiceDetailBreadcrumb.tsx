@@ -7,10 +7,11 @@ import { Container } from '@/components/ui/container';
 
 interface ServiceDetailBreadcrumbProps {
   categoryName: string;
+  categorySlug?: string;
   serviceName: string;
 }
 
-export function ServiceDetailBreadcrumb({ categoryName, serviceName }: ServiceDetailBreadcrumbProps) {
+export function ServiceDetailBreadcrumb({ categoryName, categorySlug, serviceName }: ServiceDetailBreadcrumbProps) {
   return (
     <div className="bg-spa-body border-b border-gray-100">
       <Container>
@@ -23,9 +24,15 @@ export function ServiceDetailBreadcrumb({ categoryName, serviceName }: ServiceDe
             Dịch Vụ
           </Link>
           <ChevronRight className="w-4 h-4 mx-2" />
-          <span className="hover:text-ivy-primary transition-colors cursor-default">
-            {categoryName}
-          </span>
+          {categorySlug ? (
+            <Link href={`/services/category/${categorySlug}`} className="hover:text-ivy-primary transition-colors">
+              {categoryName}
+            </Link>
+          ) : (
+            <span className="hover:text-ivy-primary transition-colors cursor-default">
+              {categoryName}
+            </span>
+          )}
           <ChevronRight className="w-4 h-4 mx-2" />
           <span className="text-ivy-primary font-medium truncate max-w-[200px] sm:max-w-none">
             {serviceName}

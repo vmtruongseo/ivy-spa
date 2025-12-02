@@ -39,6 +39,7 @@ const nextConfig = {
     return config
   },
   serverExternalPackages: ['pino', 'payload', '@payloadcms/db-mongodb', 'sharp'],
+  transpilePackages: ['@payloadcms/plugin-seo'],
   experimental: {
     serverActions: {
       bodySizeLimit: '2mb',

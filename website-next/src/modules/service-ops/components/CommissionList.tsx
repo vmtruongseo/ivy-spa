@@ -9,23 +9,30 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
+import { useSession } from 'next-auth/react';
 
-const fetcher = (url: string) => fetch(url, {
-    headers: {
+const createFetcher = (token?: string) => async (url: string) => {
+    const headers: Record<string, string> = {
         'Content-Type': 'application/json',
-    },
-    // Ensure cookies are sent with the request
-    credentials: 'include',
-}).then((res) => {
+    };
+    if (token) {
+        headers['Authorization'] = `JWT ${token}`;
+    }
+
+    const res = await fetch(url, {
+        headers,
+        credentials: 'include',
+    });
+
     if (!res.ok) {
-        // Log error status for debugging
         console.error(`Fetch error for ${url}: ${res.status} ${res.statusText}`);
         if (res.status === 403) {
             throw new Error('Access Denied (403). Please check your permissions.');
         }
+        throw new Error(`Failed to fetch data: ${res.status}`);
     }
     return res.json();
-});
+};
 
 interface CommissionListProps {
     staffId?: string;
@@ -33,6 +40,10 @@ interface CommissionListProps {
 }
 
 export default function CommissionList({ staffId, readOnly = false }: CommissionListProps) {
+    const { data: session } = useSession();
+    const token = (session?.user as any)?.payloadToken;
+    const fetcher = createFetcher(token);
+
     const [selectedStaff, setSelectedStaff] = useState<string>(staffId || 'all');
     const [statusFilter, setStatusFilter] = useState<string>('all');
     
@@ -63,9 +74,12 @@ export default function CommissionList({ staffId, readOnly = false }: Commission
 
     const handleApprove = async (id: string) => {
         try {
+            const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+            if (token) headers['Authorization'] = `JWT ${token}`;
+
             const res = await fetch(`/api/commission-records/${id}`, {
                 method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
+                headers,
                 body: JSON.stringify({ status: 'approved' }),
             });
             if (!res.ok) throw new Error('Failed to approve');
@@ -85,11 +99,14 @@ export default function CommissionList({ staffId, readOnly = false }: Commission
         if (!confirm(`Approve ${pendingIds.length} pending commissions?`)) return;
 
         try {
+            const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+            if (token) headers['Authorization'] = `JWT ${token}`;
+
             // In a real app, use a bulk update endpoint
             await Promise.all(pendingIds.map((id: string) => 
                 fetch(`/api/commission-records/${id}`, {
                     method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers,
                     body: JSON.stringify({ status: 'approved' }),
                 })
             ));

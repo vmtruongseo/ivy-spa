@@ -21,14 +21,37 @@ const CustomerProfile360Field: React.FC<any> = (props) => {
 
     const fetchData = async () => {
       try {
-        const [coursesRes, bookingsRes, ordersRes, reviewsRes, journeysRes, galleriesRes] = await Promise.all([
+        // 1. Fetch Customer Details first to get Email
+        const customerRes = await fetch(`/api/customers/${id}`);
+        const customerData = await customerRes.json();
+        const customerEmail = customerData.email;
+
+        // 2. Fetch all related data
+        const promises = [
           fetch(`/api/treatment-courses?where[customer][equals]=${id}&depth=1`),
           fetch(`/api/bookings?where[customer][equals]=${id}&sort=-startDate&limit=10`),
           fetch(`/api/orders?where[customer][equals]=${id}&sort=-createdAt&limit=10`),
           fetch(`/api/reviews?where[customer][equals]=${id}&sort=-date&limit=10`),
           fetch(`/api/beauty-journeys?where[customer][equals]=${id}&depth=1`),
-          fetch(`/api/galleries?where[customer][equals]=${id}&depth=1`)
-        ]);
+          fetch(`/api/galleries?where[customer][equals]=${id}&depth=1`),
+          fetch(`/api/chat-sessions?where[customer][equals]=${id}&sort=-updatedAt&limit=10`)
+        ];
+
+        // Only fetch tickets if email exists
+        if (customerEmail) {
+            promises.push(fetch(`/api/contact-submissions?where[email][equals]=${customerEmail}&sort=-createdAt&limit=10`));
+        }
+
+        const results = await Promise.all(promises);
+        
+        const coursesRes = results[0];
+        const bookingsRes = results[1];
+        const ordersRes = results[2];
+        const reviewsRes = results[3];
+        const journeysRes = results[4];
+        const galleriesRes = results[5];
+        const chatsRes = results[6];
+        const ticketsRes = customerEmail ? results[7] : null;
 
         const coursesData = await coursesRes.json();
         const bookingsData = await bookingsRes.json();
@@ -36,6 +59,8 @@ const CustomerProfile360Field: React.FC<any> = (props) => {
         const reviewsData = await reviewsRes.json();
         const journeysData = await journeysRes.json();
         const galleriesData = await galleriesRes.json();
+        const chatsData = await chatsRes.json();
+        const ticketsData = ticketsRes ? await ticketsRes.json() : { docs: [] };
 
         setCourses(coursesData.docs || []);
 
@@ -44,8 +69,10 @@ const CustomerProfile360Field: React.FC<any> = (props) => {
           ...(bookingsData.docs || []).map((b: any) => ({ ...b, activityType: 'booking', date: b.startDate })),
           ...(ordersData.docs || []).map((o: any) => ({ ...o, activityType: 'order', date: o.createdAt })),
           ...(reviewsData.docs || []).map((r: any) => ({ ...r, activityType: 'review', date: r.date })),
+          ...(ticketsData.docs || []).map((t: any) => ({ ...t, activityType: 'ticket', date: t.createdAt })),
+          ...(chatsData.docs || []).map((c: any) => ({ ...c, activityType: 'chat', date: c.updatedAt })),
         ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-         .slice(0, 10); // Top 10 recent
+         .slice(0, 15); // Increased limit to 15
 
         setActivities(combinedActivities);
 
@@ -159,17 +186,42 @@ const CustomerProfile360Field: React.FC<any> = (props) => {
                 <div key={activity.id} className="flex items-start space-x-3">
                     <div className={`flex-shrink-0 w-2 h-2 mt-2 rounded-full ${
                         activity.activityType === 'booking' ? 'bg-blue-400' :
-                        activity.activityType === 'order' ? 'bg-green-400' : 'bg-purple-400'
+                        activity.activityType === 'order' ? 'bg-green-400' : 
+                        activity.activityType === 'ticket' ? 'bg-red-400' : 
+                        activity.activityType === 'chat' ? 'bg-teal-400' : 'bg-purple-400'
                     }`}></div>
                     <div>
                     <p className="text-sm font-medium">
                         {activity.activityType === 'booking' && <>Booked <span className="text-gray-800">{activity.service?.title}</span></>}
                         {activity.activityType === 'order' && <>Purchased Order <span className="text-gray-800">#{activity.id.substring(0, 8)}</span></>}
                         {activity.activityType === 'review' && <>Left a Review ({activity.rating} Stars)</>}
+                        {activity.activityType === 'ticket' && <>Support Ticket: <span className="text-gray-800">{activity.name}</span> - {activity.status}</>}
+                        {activity.activityType === 'chat' && <>Chat Session ({activity.source})</>}
                     </p>
                     <p className="text-xs text-gray-500">
                         {format(new Date(activity.date), 'MMM dd, yyyy HH:mm')}
                     </p>
+                    {activity.activityType === 'ticket' && (
+                        <p className="text-xs text-gray-600 mt-1 italic">"{activity.message?.substring(0, 60)}..."</p>
+                    )}
+                    {activity.activityType === 'chat' && (
+                        <div className="mt-1">
+                            {activity.sentiment && (
+                                <span className={`text-[10px] px-1.5 py-0.5 rounded-full mr-2 ${
+                                    activity.sentiment === 'Positive' ? 'bg-green-100 text-green-800' :
+                                    activity.sentiment === 'Negative' ? 'bg-red-100 text-red-800' :
+                                    'bg-gray-100 text-gray-800'
+                                }`}>
+                                    {activity.sentiment}
+                                </span>
+                            )}
+                            {activity.summary && (
+                                <p className="text-xs text-gray-600 italic bg-gray-50 p-1 rounded border border-gray-100 inline-block">
+                                    AI Summary: "{activity.summary}"
+                                </p>
+                            )}
+                        </div>
+                    )}
                     </div>
                 </div>
                 ))

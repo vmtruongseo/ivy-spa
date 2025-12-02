@@ -1,0 +1,2486 @@
+{
+  "generatedAt": "2025-12-02T19:03:47.614Z",
+  "business": {
+    "name": "IVY Beauty & Spa",
+    "description": "Luxury Medical Aesthetics & Spa"
+  },
+  "services": [
+    {
+      "name": "Phun Môi Collagen",
+      "price": 450,
+      "duration": 120,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Phun Mí Digital",
+      "price": 400,
+      "duration": 90,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Phun Mày Nano",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Phun Mày Ombre Shading",
+      "price": 500,
+      "duration": 120,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "Hiệu ứng tự nhiên, Bền lâu, An toàn",
+      "highlights": ", , "
+    },
+    {
+      "name": "Uốn Mi Tự Nhiên (Lash Lift)",
+      "price": 60,
+      "duration": 50,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Nhuộm Mi",
+      "price": 40,
+      "duration": 30,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Nối Mi Mega Volume - Full Set",
+      "price": 150,
+      "duration": 180,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Nối Mi 4D",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Nối Mi 3D",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Nối Mi Hybrid",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Nối Mi Volume - Full Set",
+      "price": 120,
+      "duration": 150,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Nối Mi Classic - Full Set",
+      "price": 100,
+      "duration": 120,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Nối Mi",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Xóa Xăm Cũ",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Triệt Lông",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "IPL Sạc Tố",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Laser Pico",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Oxy LED",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Chăm Sóc Lão Hóa",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Chăm Sóc Mụn",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Chăm Sóc Toàn Diện",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Giảm Mỡ & Săn Cơ Vùng Bụng",
+      "price": 160,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "Giảm mỡ bụng, Săn chắc, An toàn",
+      "highlights": ", , "
+    },
+    {
+      "name": "Tẩy Tế Bào Chết & Làm Sáng Toàn Thân",
+      "price": 667,
+      "duration": 120,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "Tẩy tế bào chết, Làm sáng da, Mịn màng",
+      "highlights": ", , "
+    },
+    {
+      "name": "Massage Thái",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Massage Mặt",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Massage Toàn Thân",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Toàn thân",
+      "price": 780,
+      "duration": 180,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân (cả)",
+      "price": 290,
+      "duration": 90,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Viền bikini",
+      "price": 80,
+      "duration": 30,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Ngực",
+      "price": 210,
+      "duration": 45,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tay (cả)",
+      "price": 200,
+      "duration": 60,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nách",
+      "price": 70,
+      "duration": 20,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": "Công nghệ Laser an toàn, Triệt lông vĩnh viễn, Không đau không kích ứng"
+    },
+    {
+      "name": "Toàn mặt",
+      "price": 130,
+      "duration": 40,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Cằm",
+      "price": 70,
+      "duration": 20,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Môi",
+      "price": 65,
+      "duration": 20,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Vùng bikini",
+      "price": 60,
+      "duration": 30,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Toàn mặt",
+      "price": 45,
+      "duration": 30,
+      "description": "",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nách",
+      "price": 20,
+      "duration": 15,
+      "description": "",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tay (nửa)",
+      "price": 30,
+      "duration": 20,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tay (cả)",
+      "price": 40,
+      "duration": 30,
+      "description": "",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân (nửa)",
+      "price": 35,
+      "duration": 30,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân (cả)",
+      "price": 60,
+      "duration": 45,
+      "description": "",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Cằm",
+      "price": 12,
+      "duration": 10,
+      "description": "",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Mé môi",
+      "price": 12,
+      "duration": 10,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân mày",
+      "price": 15,
+      "duration": 15,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Hoa Nở (Flora)",
+      "price": 360,
+      "duration": 240,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Suối (Stream) - Khách Yêu Thích Nhất",
+      "price": 280,
+      "duration": 180,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Mây (Cloud)",
+      "price": 190,
+      "duration": 120,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Sóng (Wave)",
+      "price": 190,
+      "duration": 120,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Hoa (Blossom)",
+      "price": 190,
+      "duration": 120,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Gió (Breeze)",
+      "price": 190,
+      "duration": 120,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Mega Volume",
+      "price": 200,
+      "duration": 150,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Volume",
+      "price": 170,
+      "duration": 120,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Classic",
+      "price": 120,
+      "duration": 90,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Mí Dưới",
+      "price": 350,
+      "duration": 60,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Mí Trên",
+      "price": 500,
+      "duration": 90,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Phun Môi Tự Nhiên",
+      "price": 650,
+      "duration": 120,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Xoá + Chỉnh Sửa Chân Mày",
+      "price": 0,
+      "duration": 0,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Sửa Dáng/Màu Chân Mày",
+      "price": 600,
+      "duration": 120,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân Mày Ombre Shading",
+      "price": 500,
+      "duration": 120,
+      "description": "",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": "Tạo dáng tự nhiên, Chuyển sắc ombre, Bao gồm dặm lại"
+    },
+    {
+      "name": "Massage Tạo Dáng Vùng Bụng",
+      "price": 160,
+      "duration": 60,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Chân Thảo Dược - 60 phút",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Chân Thảo Dược - 30 phút",
+      "price": 60,
+      "duration": 30,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Đá Nóng Toàn Thân - 120 phút",
+      "price": 180,
+      "duration": 120,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Đá Nóng Toàn Thân - 90 phút",
+      "price": 140,
+      "duration": 90,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Đá Nóng Toàn Thân - 60 phút",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Đá Nóng Toàn Thân - 30 phút",
+      "price": 60,
+      "duration": 30,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Điều Trị Viêm Nang Lông & Dày Sừng Nang Lông",
+      "price": 2000,
+      "duration": 60,
+      "description": "",
+      "category": "Liệu Trình Body",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Liệu Pháp Khử Mùi & Làm Sáng Vùng Dưới Cánh Tay",
+      "price": 1200,
+      "duration": 60,
+      "description": "",
+      "category": "Liệu Trình Body",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tẩy Tế Bào Chết & Dưỡng Trắng Toàn Thân",
+      "price": 2000,
+      "duration": 90,
+      "description": "",
+      "category": "Liệu Trình Body",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "IVY Oriental Head Spa",
+      "price": 110,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Đầu & Tóc",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "XERF – Giải Pháp Nâng Cơ Không Xâm Lấn Hàng Đầu",
+      "price": 2000,
+      "duration": 90,
+      "description": "",
+      "category": "Nâng Cơ & Trẻ Hoá Da",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Điều Trị Mụn Lưng & Viêm Nang Lông",
+      "price": 2500,
+      "duration": 90,
+      "description": "",
+      "category": "Điều Trị Da Nâng Cao",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": "Trị mụn hiệu quả, Công nghệ ánh sáng nano, 3 buổi liệu trình"
+    },
+    {
+      "name": "Xoá Sẹo Mụn & Làm Đều Màu Da",
+      "price": 200,
+      "duration": 60,
+      "description": "",
+      "category": "Điều Trị Da Nâng Cao",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": "Xóa sẹo hiệu quả, Bảo hành 6 tháng, Công nghệ y khoa"
+    },
+    {
+      "name": "Gói Điều Trị Y Khoa Cao Cấp Ivy Signature",
+      "price": 5000,
+      "duration": 0,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Loại Bỏ Mụn Thịt / Nốt Ruồi",
+      "price": 50,
+      "duration": 30,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Điều Trị Nám & Tàn Nhang Chuyên Sâu",
+      "price": 2000,
+      "duration": 90,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Liệu Trình Trắng Sáng Da VIP",
+      "price": 1800,
+      "duration": 90,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tái Tạo Làn Da Toàn Diện",
+      "price": 800,
+      "duration": 90,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Eye Collagen Treatment",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "24K Pure Gold Facial",
+      "price": 290,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nano Diamond Silk Facial",
+      "price": 250,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Snow White Brightening Facial",
+      "price": 250,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Detox CO₂ Facial",
+      "price": 190,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Lift & Tone Facial",
+      "price": 250,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Ivy's Standard Facial",
+      "price": 125,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "Phân Tích Da Chuyên Sâu, Làm Sạch & Cấp Ẩm Sâu, Da Sáng Rạng Rỡ Tự Nhiên",
+      "highlights": ""
+    },
+    {
+      "name": "Phân Tích Da Bởi Chuyên Gia Y Khoa",
+      "price": 0,
+      "duration": 30,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": "Công nghệ y khoa, Chuyên gia da liễu"
+    },
+    {
+      "name": "Phun Môi Collagen",
+      "price": 450,
+      "duration": 120,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Phun Mí Digital",
+      "price": 400,
+      "duration": 90,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Phun Mày Nano",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Uốn Mi Tự Nhiên (Lash Lift)",
+      "price": 60,
+      "duration": 50,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nhuộm Mi",
+      "price": 40,
+      "duration": 30,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Mega Volume - Full Set",
+      "price": 150,
+      "duration": 180,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi 4D",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi 3D",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Hybrid",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Volume - Full Set",
+      "price": 120,
+      "duration": 150,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Classic - Full Set",
+      "price": 100,
+      "duration": 120,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Xóa Xăm Cũ",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Triệt Lông",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "IPL Sạc Tố",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Laser Pico",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Oxy LED",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chăm Sóc Lão Hóa",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chăm Sóc Mụn",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Điều Trị Da",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Chăm Sóc Da Mặt",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Chăm Sóc Toàn Diện",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Giảm Mỡ & Săn Cơ Vùng Bụng",
+      "price": 160,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tẩy Tế Bào Chết & Làm Sáng Toàn Thân",
+      "price": 667,
+      "duration": 120,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Thái",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Mặt",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Toàn Thân",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chăm Sóc Toàn Thân",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ", , "
+    },
+    {
+      "name": "Toàn thân",
+      "price": 780,
+      "duration": 180,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Viền bikini",
+      "price": 80,
+      "duration": 30,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Ngực",
+      "price": 210,
+      "duration": 45,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Môi",
+      "price": 65,
+      "duration": 20,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Vùng bikini",
+      "price": 60,
+      "duration": 30,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Toàn mặt",
+      "price": 130,
+      "duration": 40,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nách",
+      "price": 70,
+      "duration": 20,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tay (nửa)",
+      "price": 30,
+      "duration": 20,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tay (cả)",
+      "price": 200,
+      "duration": 60,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân (nửa)",
+      "price": 35,
+      "duration": 30,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân (cả)",
+      "price": 290,
+      "duration": 90,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Cằm",
+      "price": 70,
+      "duration": 20,
+      "description": "",
+      "category": "Triệt Lông Công Nghệ Cao (Laser)",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Mé môi",
+      "price": 12,
+      "duration": 10,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân mày",
+      "price": 15,
+      "duration": 15,
+      "description": "",
+      "category": "Waxing – Triệt Lông Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Hoa Nở (Flora)",
+      "price": 360,
+      "duration": 240,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Suối (Stream) - Khách Yêu Thích Nhất",
+      "price": 280,
+      "duration": 180,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Mây (Cloud)",
+      "price": 190,
+      "duration": 120,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Sóng (Wave)",
+      "price": 190,
+      "duration": 120,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Hoa (Blossom)",
+      "price": 190,
+      "duration": 120,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Gió (Breeze)",
+      "price": 190,
+      "duration": 120,
+      "description": "",
+      "category": "Gói Chăm Sóc Ưu Đãi",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tháo Mi",
+      "price": 25,
+      "duration": 30,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Mega Volume",
+      "price": 200,
+      "duration": 150,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Volume",
+      "price": 170,
+      "duration": 120,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nối Mi Classic",
+      "price": 120,
+      "duration": 90,
+      "description": "",
+      "category": "Nối Mi Chuyên Nghiệp",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Mí Dưới",
+      "price": 350,
+      "duration": 60,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Mí Trên",
+      "price": 500,
+      "duration": 90,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Phun Môi Tự Nhiên",
+      "price": 650,
+      "duration": 120,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Xoá + Chỉnh Sửa Chân Mày",
+      "price": 0,
+      "duration": 0,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Sửa Dáng/Màu Chân Mày",
+      "price": 600,
+      "duration": 120,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Chân Mày Ombre Shading",
+      "price": 500,
+      "duration": 120,
+      "description": "",
+      "category": "Phun Xăm Thẩm Mỹ",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Tạo Dáng Vùng Bụng",
+      "price": 160,
+      "duration": 60,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Chân Thảo Dược - 60 phút",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Chân Thảo Dược - 30 phút",
+      "price": 60,
+      "duration": 30,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Đá Nóng Toàn Thân - 120 phút",
+      "price": 180,
+      "duration": 120,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Đá Nóng Toàn Thân - 90 phút",
+      "price": 140,
+      "duration": 90,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Đá Nóng Toàn Thân - 60 phút",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Massage Đá Nóng Toàn Thân - 30 phút",
+      "price": 60,
+      "duration": 30,
+      "description": "",
+      "category": "Massage & Thư Giãn",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Điều Trị Viêm Nang Lông & Dày Sừng Nang Lông",
+      "price": 2000,
+      "duration": 60,
+      "description": "",
+      "category": "Liệu Trình Body",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Liệu Pháp Khử Mùi & Làm Sáng Vùng Dưới Cánh Tay",
+      "price": 1200,
+      "duration": 60,
+      "description": "",
+      "category": "Liệu Trình Body",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tẩy Tế Bào Chết & Dưỡng Trắng Toàn Thân",
+      "price": 2000,
+      "duration": 90,
+      "description": "",
+      "category": "Liệu Trình Body",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "IVY Oriental Head Spa",
+      "price": 110,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Đầu & Tóc",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "XERF – Giải Pháp Nâng Cơ Không Xâm Lấn Hàng Đầu",
+      "price": 2000,
+      "duration": 90,
+      "description": "",
+      "category": "Nâng Cơ & Trẻ Hoá Da",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Điều Trị Mụn Lưng & Viêm Nang Lông",
+      "price": 2500,
+      "duration": 90,
+      "description": "",
+      "category": "Điều Trị Da Nâng Cao",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Xoá Sẹo Mụn & Làm Đều Màu Da",
+      "price": 200,
+      "duration": 60,
+      "description": "",
+      "category": "Điều Trị Da Nâng Cao",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Gói Điều Trị Y Khoa Cao Cấp Ivy Signature",
+      "price": 5000,
+      "duration": 0,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Loại Bỏ Mụn Thịt / Nốt Ruồi",
+      "price": 50,
+      "duration": 30,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Điều Trị Nám & Tàn Nhang Chuyên Sâu",
+      "price": 2000,
+      "duration": 90,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Liệu Trình Trắng Sáng Da VIP",
+      "price": 1800,
+      "duration": 90,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Tái Tạo Làn Da Toàn Diện",
+      "price": 800,
+      "duration": 90,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Thải Độc Da Chuyên Sâu",
+      "price": 500,
+      "duration": 60,
+      "description": "",
+      "category": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Back Facial",
+      "price": 350,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Eye Collagen Treatment",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "24K Pure Gold Facial",
+      "price": 290,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Nano Diamond Silk Facial",
+      "price": 250,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "HydraFacial",
+      "price": 250,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": "Cấp ẩm sâu, Làm sạch sâu, Da sáng ngay sau 1 buổi"
+    },
+    {
+      "name": "Snow White Brightening Facial",
+      "price": 250,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Detox CO₂ Facial",
+      "price": 190,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Lift & Tone Facial",
+      "price": 250,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Ivy's Standard Facial",
+      "price": 125,
+      "duration": 90,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    },
+    {
+      "name": "Phân Tích Da Bởi Chuyên Gia Y Khoa",
+      "price": 0,
+      "duration": 30,
+      "description": "",
+      "category": "Chăm Sóc Da Chuyên Sâu",
+      "process": "",
+      "faqs": "",
+      "benefits": "",
+      "highlights": ""
+    }
+  ],
+  "products": [
+    {
+      "name": "Bộ Lăn Ngọc Bích + Gua Sha Massage Mặt",
+      "brand": "Mount Lai",
+      "price": 45,
+      "category": "Dụng Cụ Làm Đẹp",
+      "description": ""
+    },
+    {
+      "name": "Nước Uống Collagen Làm Đẹp Da",
+      "brand": "Shiseido",
+      "price": 79,
+      "category": "Thực Phẩm Chức Năng",
+      "description": ""
+    },
+    {
+      "name": "Phấn Nước Cushion Che Phủ Tự Nhiên",
+      "brand": "Laneige",
+      "price": 59,
+      "category": "Mỹ Phẩm",
+      "description": ""
+    },
+    {
+      "name": "Kem Retinol Chống Lão Hóa",
+      "brand": "CeraVe",
+      "price": 129,
+      "category": "Chăm Sóc Da",
+      "description": ""
+    },
+    {
+      "name": "Serum Hyaluronic Acid Cấp Ẩm Sâu",
+      "brand": "La Roche-Posay",
+      "price": 89,
+      "category": "Chăm Sóc Da",
+      "description": ""
+    },
+    {
+      "name": "Serum Vitamin C Dưỡng Sáng Da",
+      "brand": "SkinCeuticals",
+      "price": 189,
+      "category": "Chăm Sóc Da",
+      "description": ""
+    },
+    {
+      "name": "Bộ Lăn Ngọc Bích + Gua Sha Massage Mặt",
+      "brand": "Mount Lai",
+      "price": 45,
+      "category": "Dụng Cụ Làm Đẹp",
+      "description": ""
+    },
+    {
+      "name": "Nước Uống Collagen Làm Đẹp Da",
+      "brand": "Shiseido",
+      "price": 79,
+      "category": "Thực Phẩm Chức Năng",
+      "description": ""
+    },
+    {
+      "name": "Phấn Nước Cushion Che Phủ Tự Nhiên",
+      "brand": "Laneige",
+      "price": 59,
+      "category": "Mỹ Phẩm",
+      "description": ""
+    },
+    {
+      "name": "Kem Retinol Chống Lão Hóa",
+      "brand": "CeraVe",
+      "price": 129,
+      "category": "Chăm Sóc Da",
+      "description": ""
+    },
+    {
+      "name": "Serum Hyaluronic Acid Cấp Ẩm Sâu",
+      "brand": "La Roche-Posay",
+      "price": 89,
+      "category": "Chăm Sóc Da",
+      "description": ""
+    },
+    {
+      "name": "Serum Vitamin C Dưỡng Sáng Da",
+      "brand": "SkinCeuticals",
+      "price": 189,
+      "category": "Chăm Sóc Da",
+      "description": ""
+    }
+  ],
+  "categories": [
+    {
+      "name": "Dụng Cụ Làm Đẹp",
+      "description": "Công cụ chăm sóc da chuyên nghiệp tại nhà",
+      "type": "product"
+    },
+    {
+      "name": "Thực Phẩm Chức Năng",
+      "description": "Thực phẩm chức năng làm đẹp từ bên trong",
+      "type": "product"
+    },
+    {
+      "name": "Mỹ Phẩm",
+      "description": "Mỹ phẩm trang điểm chính hãng, an toàn cho mọi loại da",
+      "type": "product"
+    },
+    {
+      "name": "Chăm Sóc Da",
+      "description": "Dòng sản phẩm chăm sóc da cao cấp từ các thương hiệu hàng đầu thế giới",
+      "type": "product"
+    },
+    {
+      "name": "Triệt Lông Công Nghệ Cao (Laser)",
+      "description": "An toàn · Êm dịu · Không nóng rát · Hiệu quả lâu dài",
+      "type": "service"
+    },
+    {
+      "name": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "description": "Các liệu trình laser tiên tiến cho trẻ hóa da và triệt lông",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "description": "Các liệu trình dưỡng thể, massage và thư giãn toàn diện",
+      "type": "service"
+    },
+    {
+      "name": "Waxing – Triệt Lông Thẩm Mỹ",
+      "description": "Làn da mịn màng – Đường nét sắc sảo",
+      "type": "service"
+    },
+    {
+      "name": "Gói Chăm Sóc Ưu Đãi",
+      "description": "Lấy cảm hứng từ thiên nhiên – Làm dịu cơ thể & khơi sáng tâm hồn",
+      "type": "service"
+    },
+    {
+      "name": "Nối Mi Chuyên Nghiệp",
+      "description": "Độ dày · Độ cong · Sắc nét cả ngày dài",
+      "type": "service"
+    },
+    {
+      "name": "Phun Xăm Thẩm Mỹ",
+      "description": "Vẻ đẹp sắc nét – tự nhiên – không tốn công chăm sóc",
+      "type": "service"
+    },
+    {
+      "name": "Massage & Thư Giãn",
+      "description": "Thả lỏng cơ thể – Lắng dịu tâm trí",
+      "type": "service"
+    },
+    {
+      "name": "Liệu Trình Body",
+      "description": "Mịn màng · Sáng bật · Tái sinh làn da toàn thân",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc Da Đầu & Tóc",
+      "description": "Thư giãn truyền thống – Nuôi dưỡng sâu từ gốc",
+      "type": "service"
+    },
+    {
+      "name": "Nâng Cơ & Trẻ Hoá Da",
+      "description": "Săn chắc · Định hình đường nét · Tái sinh làn da",
+      "type": "service"
+    },
+    {
+      "name": "Điều Trị Da Nâng Cao",
+      "description": "Mụn · Sẹo · Dầu thừa · Lỗ chân lông to",
+      "type": "service"
+    },
+    {
+      "name": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "description": "Nám · Mụn · Lão hóa · Tái sinh toàn diện làn da",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc Da Chuyên Sâu",
+      "description": "Làm sạch sâu · Thư giãn · Bừng sáng làn da",
+      "type": "service"
+    },
+    {
+      "name": "Dụng Cụ Làm Đẹp",
+      "description": "Công cụ chăm sóc da chuyên nghiệp tại nhà",
+      "type": "product"
+    },
+    {
+      "name": "Thực Phẩm Chức Năng",
+      "description": "Thực phẩm chức năng làm đẹp từ bên trong",
+      "type": "product"
+    },
+    {
+      "name": "Mỹ Phẩm",
+      "description": "Mỹ phẩm trang điểm chính hãng, an toàn cho mọi loại da",
+      "type": "product"
+    },
+    {
+      "name": "Chăm Sóc Da",
+      "description": "Dòng sản phẩm chăm sóc da cao cấp từ các thương hiệu hàng đầu thế giới",
+      "type": "product"
+    },
+    {
+      "name": "Triệt Lông Công Nghệ Cao (Laser)",
+      "description": "An toàn · Êm dịu · Không nóng rát · Hiệu quả lâu dài",
+      "type": "service"
+    },
+    {
+      "name": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "description": "Các liệu trình laser tiên tiến cho trẻ hóa da và triệt lông",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "description": "Các liệu trình dưỡng thể, massage và thư giãn toàn diện",
+      "type": "service"
+    },
+    {
+      "name": "Waxing – Triệt Lông Thẩm Mỹ",
+      "description": "Làn da mịn màng – Đường nét sắc sảo",
+      "type": "service"
+    },
+    {
+      "name": "Gói Chăm Sóc Ưu Đãi",
+      "description": "Lấy cảm hứng từ thiên nhiên – Làm dịu cơ thể & khơi sáng tâm hồn",
+      "type": "service"
+    },
+    {
+      "name": "Nối Mi Chuyên Nghiệp",
+      "description": "Độ dày · Độ cong · Sắc nét cả ngày dài",
+      "type": "service"
+    },
+    {
+      "name": "Phun Xăm Thẩm Mỹ",
+      "description": "Vẻ đẹp sắc nét – tự nhiên – không tốn công chăm sóc",
+      "type": "service"
+    },
+    {
+      "name": "Massage & Thư Giãn",
+      "description": "Thả lỏng cơ thể – Lắng dịu tâm trí",
+      "type": "service"
+    },
+    {
+      "name": "Liệu Trình Body",
+      "description": "Mịn màng · Sáng bật · Tái sinh làn da toàn thân",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc Da Đầu & Tóc",
+      "description": "Thư giãn truyền thống – Nuôi dưỡng sâu từ gốc",
+      "type": "service"
+    },
+    {
+      "name": "Nâng Cơ & Trẻ Hoá Da",
+      "description": "Săn chắc · Định hình đường nét · Tái sinh làn da",
+      "type": "service"
+    },
+    {
+      "name": "Điều Trị Da Nâng Cao",
+      "description": "Mụn · Sẹo · Dầu thừa · Lỗ chân lông to",
+      "type": "service"
+    },
+    {
+      "name": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "description": "Nám · Mụn · Lão hóa · Tái sinh toàn diện làn da",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc Da Chuyên Sâu",
+      "description": "Làm sạch sâu · Thư giãn · Bừng sáng làn da",
+      "type": "service"
+    },
+    {
+      "name": "Triệt Lông Công Nghệ Cao (Laser)",
+      "description": "An toàn · Êm dịu · Không nóng rát · Hiệu quả lâu dài",
+      "type": "service"
+    },
+    {
+      "name": "Công Nghệ Laser & Trị Liệu Cao Cấp",
+      "description": "Các liệu trình laser tiên tiến cho trẻ hóa da và triệt lông",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc & Trị Liệu Toàn Thân",
+      "description": "Các liệu trình dưỡng thể, massage và thư giãn toàn diện",
+      "type": "service"
+    },
+    {
+      "name": "Waxing – Triệt Lông Thẩm Mỹ",
+      "description": "Làn da mịn màng – Đường nét sắc sảo",
+      "type": "service"
+    },
+    {
+      "name": "Gói Chăm Sóc Ưu Đãi",
+      "description": "Lấy cảm hứng từ thiên nhiên – Làm dịu cơ thể & khơi sáng tâm hồn",
+      "type": "service"
+    },
+    {
+      "name": "Nối Mi Chuyên Nghiệp",
+      "description": "Độ dày · Độ cong · Sắc nét cả ngày dài",
+      "type": "service"
+    },
+    {
+      "name": "Phun Xăm Thẩm Mỹ",
+      "description": "Vẻ đẹp sắc nét – tự nhiên – không tốn công chăm sóc",
+      "type": "service"
+    },
+    {
+      "name": "Massage & Thư Giãn",
+      "description": "Thả lỏng cơ thể – Lắng dịu tâm trí",
+      "type": "service"
+    },
+    {
+      "name": "Liệu Trình Body",
+      "description": "Mịn màng · Sáng bật · Tái sinh làn da toàn thân",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc Da Đầu & Tóc",
+      "description": "Thư giãn truyền thống – Nuôi dưỡng sâu từ gốc",
+      "type": "service"
+    },
+    {
+      "name": "Nâng Cơ & Trẻ Hoá Da",
+      "description": "Săn chắc · Định hình đường nét · Tái sinh làn da",
+      "type": "service"
+    },
+    {
+      "name": "Điều Trị Da Nâng Cao",
+      "description": "Mụn · Sẹo · Dầu thừa · Lỗ chân lông to",
+      "type": "service"
+    },
+    {
+      "name": "Điều Trị Da Chuyên Sâu – Y Khoa",
+      "description": "Nám · Mụn · Lão hóa · Tái sinh toàn diện làn da",
+      "type": "service"
+    },
+    {
+      "name": "Chăm Sóc Da Chuyên Sâu",
+      "description": "Làm sạch sâu · Thư giãn · Bừng sáng làn da",
+      "type": "service"
+    }
+  ],
+  "locations": [
+    {
+      "name": "North York",
+      "address": "3240 Dufferin Street, Unit 7, North York, ON, M6A 2T3, Canada",
+      "phone": "416-789-9999",
+      "email": "IvyBeautyAndSpa@gmail.com",
+      "hours": {
+        "monday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "tuesday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "wednesday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "thursday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "friday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "saturday": {
+          "open": "10:30",
+          "close": "19:00",
+          "display": "10:30 AM – 7:00 PM"
+        },
+        "sunday": {
+          "open": "11:00",
+          "close": "18:00",
+          "display": "11:00 AM – 6:00 PM"
+        }
+      },
+      "amenities": ""
+    },
+    {
+      "name": "Scarborough",
+      "address": "3280 Midland Ave, Unit 19 & 20, Scarborough, ON, M1V 5E7, Canada",
+      "phone": "416-397-1999",
+      "email": "IvyBeautyAndSpa@gmail.com",
+      "hours": {
+        "monday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "tuesday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "wednesday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "thursday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "friday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "saturday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "sunday": {
+          "open": "11:00",
+          "close": "18:00",
+          "display": "11:00 AM – 6:00 PM"
+        }
+      },
+      "amenities": ""
+    },
+    {
+      "name": "Mississauga",
+      "address": "800 Dundas Street E., Mississauga ON, L4Y 2B6, Canada",
+      "phone": "905-232-7899",
+      "email": "IvyBeautyAndSpa@gmail.com",
+      "hours": {
+        "monday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": "10:00 AM – 7:30 PM"
+        },
+        "tuesday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": "10:00 AM – 7:30 PM"
+        },
+        "wednesday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": "10:00 AM – 7:30 PM"
+        },
+        "thursday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": "10:00 AM – 7:30 PM"
+        },
+        "friday": {
+          "open": "10:00",
+          "close": "19:30",
+          "display": "10:00 AM – 7:30 PM"
+        },
+        "saturday": {
+          "open": "10:00",
+          "close": "19:00",
+          "display": "10:00 AM – 7:00 PM"
+        },
+        "sunday": {
+          "open": "11:00",
+          "close": "18:00",
+          "display": "11:00 AM – 6:00 PM"
+        }
+      },
+      "amenities": ""
+    }
+  ],
+  "staff": [],
+  "promotions": [],
+  "policies": [],
+  "pages": [],
+  "blogs": [
+    {
+      "title": "Lịch Trình Làm Đẹp Cô Dâu: 6 Tháng Trước Đám Cưới",
+      "slug": "bridal-beauty-timeline",
+      "excerpt": "Lộ trình làm đẹp từ 6 tháng trước đám cưới. Liệu trình nào, khi nào làm để đẹp nhất ngày cưới.",
+      "content": "",
+      "category": "Xu Hướng Làm Đẹp",
+      "author": ""
+    },
+    {
+      "title": "10 Điều Nên Biết Trước Khi Đến Spa Lần Đầu",
+      "slug": "spa-etiquette-guide",
+      "excerpt": "Hướng dẫn spa etiquette để bạn tận hưởng trải nghiệm spa tốt nhất. Từ chuẩn bị trước đến tip sau.",
+      "content": "",
+      "category": "Spa & Wellness",
+      "author": ""
+    },
+    {
+      "title": "8 Tips Chăm Sóc Da Mùa Đông Để Da Không Khô Nẻ",
+      "slug": "winter-skincare-tips",
+      "excerpt": "Hướng dẫn chi tiết cách chăm sóc da mùa đông. Sản phẩm, thói quen cần thay đổi để da luôn ẩm mượt.",
+      "content": "",
+      "category": "Bí Quyết Chăm Sóc Da",
+      "author": ""
+    },
+    {
+      "title": "4 Phương Pháp Facial Chống Lão Hóa Phổ Biến Nhất 2025",
+      "slug": "anti-aging-facial-options",
+      "excerpt": "So sánh HydraFacial, Microcurrent, LED Therapy và Chemical Peel. Phương pháp nào phù hợp với bạn?",
+      "content": "",
+      "category": "Hướng Dẫn Điều Trị",
+      "author": ""
+    },
+    {
+      "title": "7 Bí Quyết Giữ Mi Nối Bền Đẹp Từ 6-8 Tuần",
+      "slug": "lash-extension-maintenance",
+      "excerpt": "Cách làm sạch, ngủ, trang điểm đúng cách để mi nối giữ được lâu và đẹp như mới nối.",
+      "content": "",
+      "category": "Xu Hướng Làm Đẹp",
+      "author": ""
+    },
+    {
+      "title": "Chăm Sóc Môi Sau Phun PMU: Hướng Dẫn Chi Tiết 7-10 Ngày",
+      "slug": "pmu-lips-care-guide",
+      "excerpt": "Quy trình chăm sóc sau phun môi PMU từng giai đoạn. Điều nên làm, không nên làm để môi đều màu, lâu phai.",
+      "content": "",
+      "category": "Bí Quyết Chăm Sóc Da",
+      "author": ""
+    },
+    {
+      "title": "So Sánh 5 Phương Pháp Trị Sẹo Rỗ Hiệu Quả Nhất 2025",
+      "slug": "acne-scar-treatment-comparison",
+      "excerpt": "Laser CO2, Microneedling, TCA Cross, Subcision hay Filler? Phân tích ưu nhược điểm từng phương pháp để chọn đúng.",
+      "content": "",
+      "category": "Hướng Dẫn Điều Trị",
+      "author": ""
+    },
+    {
+      "title": "Hướng Dẫn Chăm Sóc Sau Microblading: 7 Điều Tuyệt Đối Không Được Làm",
+      "slug": "microblading-aftercare-guide",
+      "excerpt": "Chăm sóc đúng cách sau microblading quyết định 80% kết quả. Tìm hiểu 7 điều tuyệt đối không được làm để có đôi chân mày đẹp hoàn hảo.",
+      "content": "",
+      "category": "Bí Quyết Chăm Sóc Da",
+      "author": ""
+    },
+    {
+      "title": "Laser Pico: Giải Pháp Tối Ưu Cho Nám, Tàn Nhang Và Xóa Xăm",
+      "slug": "laser-pico-pigmentation",
+      "excerpt": "Công nghệ Laser Pico hiện đại nhất hiện nay giúp trị nám, tàn nhang, xóa xăm an toàn, hiệu quả mà không để lại sẹo.",
+      "content": "",
+      "category": "Hướng Dẫn Điều Trị",
+      "author": ""
+    },
+    {
+      "title": "HydraFacial: Hướng Dẫn Toàn Diện Về Phương Pháp Chăm Sóc Da Được Yêu Thích Nhất",
+      "slug": "hydrafacial-complete-guide",
+      "excerpt": "Khám phá tại sao HydraFacial trở thành liệu trình chăm sóc da được ưa chuộng toàn cầu. Tìm hiểu quy trình, lợi ích và cách tối ưu kết quả.",
+      "content": "",
+      "category": "Hướng Dẫn Điều Trị",
+      "author": ""
+    }
+  ]
+}

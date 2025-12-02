@@ -4,10 +4,11 @@ import { ServicesHero } from '@/components/services/ServicesHero';
 import { ServicesTabs } from '@/components/services/ServicesTabs';
 import { ServiceProcess } from '@/components/services/ServiceProcess';
 import { WhyChooseIvy } from '@/components/services/WhyChooseIvy';
-import { BestSellerCarousel } from '@/components/services/BestSellerCarousel';
+import BestSellerServices from '@/components/home/BestSellerServices';
 import Testimonials from '@/components/home/Testimonials';
 import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
 import { getPayloadClient } from '@/lib/payload';
+import { getServiceImage } from '@/lib/image-fallback';
 import { Service, ServiceCategory } from '@/types/service';
 import { Review } from '@/types/review';
 import { SERVICES, CATEGORIES } from '@/data/services';
@@ -27,7 +28,7 @@ const extractTextFromLexical = (node: any): string => {
 };
 
 export const metadata: Metadata = {
-  title: 'Dịch Vụ | IVY Beauty & Spa',
+  title: 'Danh Mục Dịch Vụ | IVY Beauty & Spa',
   description: 'Dịch vụ làm đẹp chuyên sâu tại IVY Beauty & Spa - Chăm sóc da, điều trị da, body, phun xăm, nối mi, thư giãn với công nghệ Hàn Quốc.',
 };
 
@@ -53,6 +54,20 @@ export default async function ServicesPage() {
         depth: 1,
         limit: 100,
         locale: 'all',
+        where: {
+          or: [
+            {
+              type: {
+                equals: 'service',
+              },
+            },
+            {
+              type: {
+                equals: 'both',
+              },
+            },
+          ],
+        },
       }),
       // Fetch Reviews
       payload.find({
@@ -76,13 +91,22 @@ export default async function ServicesPage() {
       services = serviceDocs.map((doc: any) => {
         const categoryId = typeof doc.category === 'object' ? doc.category?.id : doc.category;
         const categoryDoc = categoryDocs.find((c: any) => c.id === categoryId);
-        const categoryImage = categoryDoc?.imageUrl || '';
+        
+        // Adapt Payload doc to ServiceCategory interface for the helper
+        const categoryForHelper = categoryDoc ? {
+            ...(categoryDoc as any),
+            image: (categoryDoc as any).imageUrl || (categoryDoc as any).image?.url || '',
+            icon: (categoryDoc as any).icon || ''
+        } as unknown as ServiceCategory : undefined;
+
+        // Use centralized fallback logic
+        const imageUrl = getServiceImage(doc, categoryForHelper);
 
         return {
           id: doc.id,
           categoryId,
           name: doc.name,
-          image: doc.image?.url || doc.imageUrl || categoryImage || '/images/placeholder-service.svg',
+          image: imageUrl,
           duration: doc.duration || 60,
           price: doc.price || 0,
           description: {
@@ -110,11 +134,13 @@ export default async function ServicesPage() {
     if (categoryDocs.length > 0) {
       categories = categoryDocs.map((doc: any) => ({
         id: doc.id,
+        slug: doc.slug || doc.id,
         name: doc.name,
         icon: doc.icon || 'spa',
-        image: doc.imageUrl || '',
+        image: doc.imageUrl || doc.image?.url || '/images/placeholder-category.svg', // Fallback for category image
         description: doc.description || { vi: '', en: '' },
-      }));
+        services: services.filter(s => s.categoryId === doc.id)
+      })).filter((cat: ServiceCategory) => cat.services && cat.services.length > 0);
     }
 
     if (reviewDocs.length > 0) {
@@ -140,7 +166,7 @@ export default async function ServicesPage() {
 
   return (
     <main className="min-h-screen bg-spa-body">
-      <BestSellerCarousel services={services} />
+      <BestSellerServices services={services} categories={categories} />
       <ServicesHero />
       <Suspense fallback={<div className="py-12 text-center">Loading services...</div>}>
         <ServicesTabs services={services} categories={categories} />

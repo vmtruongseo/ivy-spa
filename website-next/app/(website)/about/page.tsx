@@ -7,6 +7,7 @@ import Facilities from '@/components/about/Facilities';
 import AwardsShowcase from '@/components/about/AwardsShowcase';
 import ContactSection from '@/components/about/ContactSection';
 import { getPayloadClient } from '@/lib/payload';
+import { Location } from '@/types/location';
 
 // Helper to extract text from Lexical JSON
 const extractTextFromLexical = (node: any): string => {
@@ -22,6 +23,55 @@ const extractTextFromLexical = (node: any): string => {
   return '';
 };
 
+// Helper to map Payload doc to Location
+const mapPayloadToLocation = (doc: any): Location => {
+  return {
+    id: doc.id,
+    name: {
+      vi: doc.name?.vi || doc.name || '',
+      en: doc.name?.en || doc.name || ''
+    },
+    address: {
+      full: {
+        vi: doc.address?.full?.vi || doc.address?.full || '',
+        en: doc.address?.full?.en || doc.address?.full || ''
+      }
+    },
+    phone: doc.phone || '',
+    email: doc.email || '',
+    hours: {
+      vi: doc.hours?.monday?.display?.vi || '9:00 - 21:00',
+      en: doc.hours?.monday?.display?.en || '9:00 AM - 9:00 PM'
+    },
+    coordinates: doc.coordinates,
+    mapUrl: doc.mapUrl,
+    embedUrl: doc.embedMapUrl,
+    image: typeof doc.image === 'object' ? doc.image?.url : '',
+    mainImageCaption: {
+      vi: doc.mainImageCaption?.vi || '',
+      en: doc.mainImageCaption?.en || ''
+    },
+    badge: {
+      vi: doc.badge?.vi || '',
+      en: doc.badge?.en || ''
+    },
+    amenities: Array.isArray(doc.amenities) ? doc.amenities.map((a: any) => ({
+      icon: a.icon,
+      label: {
+        vi: a.label?.vi || '',
+        en: a.label?.en || ''
+      }
+    })) : [],
+    gallery: Array.isArray(doc.gallery) ? doc.gallery.map((g: any) => ({
+      image: typeof g.image === 'object' ? g.image?.url : g.image,
+      caption: {
+        vi: g.caption?.vi || '',
+        en: g.caption?.en || ''
+      }
+    })) : []
+  };
+};
+
 export const metadata: Metadata = {
   title: 'Về IVY Beauty & Spa - Câu Chuyện Thương Hiệu',
   description: 'Về IVY Beauty & Spa - Câu chuyện thương hiệu, đội ngũ chuyên gia, cơ sở vật chất và giải thưởng của thẩm mỹ viện chuẩn y khoa hàng đầu Việt Nam.',
@@ -29,17 +79,20 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   let staff: StaffMember[] = [];
+  let locations: Location[] = [];
 
   try {
     const payload = await getPayloadClient();
-    const { docs } = await payload.find({
+    
+    // Fetch Staff
+    const { docs: staffDocs } = await payload.find({
       collection: 'staff',
       limit: 100,
       locale: 'all',
     });
 
-    if (docs.length > 0) {
-      staff = docs.map((doc: any) => ({
+    if (staffDocs.length > 0) {
+      staff = staffDocs.map((doc: any) => ({
         id: doc.id,
         name: doc.name?.vi || doc.name?.en || doc.name || '',
         title: doc.title?.vi || doc.title?.en || doc.title || doc.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ') || 'Staff',
@@ -54,8 +107,20 @@ export default async function AboutPage() {
         featured: doc.featured || false,
       }));
     }
+
+    // Fetch Locations
+    const { docs: locationDocs } = await payload.find({
+      collection: 'locations',
+      sort: 'order',
+      locale: 'all',
+    });
+
+    if (locationDocs.length > 0) {
+      locations = locationDocs.map(mapPayloadToLocation);
+    }
+
   } catch (e) {
-    console.error("Failed to fetch staff", e);
+    console.error("Failed to fetch data", e);
   }
 
   return (
@@ -74,7 +139,7 @@ export default async function AboutPage() {
       <AboutIntro />
       <BrandStory />
       <ExpertTeam staff={staff} />
-      <Facilities />
+      <Facilities locations={locations} />
       <AwardsShowcase />
       <ContactSection />
     </main>

@@ -44,6 +44,21 @@ const Staff: CollectionConfig = {
       },
     },
     {
+      name: 'department',
+      type: 'select',
+      options: [
+        { label: 'General', value: 'general' },
+        { label: 'Sales', value: 'sales' },
+        { label: 'Support', value: 'support' },
+        { label: 'Technical', value: 'technical' },
+        { label: 'Management', value: 'management' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description: 'Department this staff member belongs to',
+      },
+    },
+    {
       name: 'bio',
       type: 'richText',
       localized: true,
@@ -100,6 +115,31 @@ const Staff: CollectionConfig = {
       name: 'imageUrl',
       type: 'text',
     },
+    // Support Center Fields
+    {
+      name: 'chatStatus',
+      type: 'select',
+      options: [
+        { label: 'Online', value: 'online' },
+        { label: 'Away', value: 'away' },
+        { label: 'Offline', value: 'offline' }
+      ],
+      defaultValue: 'offline',
+      admin: {
+        position: 'sidebar',
+        description: 'Current availability for chat support'
+      }
+    },
+    {
+      name: 'activeChats',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Number of currently assigned active chats'
+      }
+    },
     {
       name: 'commissionConfig',
       type: 'group',
@@ -150,6 +190,38 @@ const Staff: CollectionConfig = {
       ]
     },
     {
+      name: 'payrollConfig',
+      type: 'group',
+      label: 'Payroll Configuration',
+      admin: {
+        description: 'Salary and banking information',
+      },
+      fields: [
+        {
+          name: 'baseSalary',
+          type: 'number',
+          label: 'Base Monthly Salary',
+          min: 0,
+        },
+        {
+          name: 'hourlyRate',
+          type: 'number',
+          label: 'Hourly Rate (for Part-time)',
+          min: 0,
+        },
+        {
+          name: 'bankInfo',
+          type: 'group',
+          label: 'Bank Details',
+          fields: [
+            { name: 'bankName', type: 'text', label: 'Bank Name' },
+            { name: 'accountNumber', type: 'text', label: 'Account Number' },
+            { name: 'accountHolder', type: 'text', label: 'Account Holder Name' },
+          ]
+        }
+      ]
+    },
+    {
       name: 'specialties',
       type: 'array',
       fields: [
@@ -193,6 +265,21 @@ const Staff: CollectionConfig = {
     {
       name: 'email',
       type: 'email',
+    },
+    {
+      name: 'bankInfo',
+      type: 'group',
+      label: 'Bank Details (Private)',
+      admin: {
+        position: 'sidebar',
+        description: 'Banking information for payroll',
+      },
+      fields: [
+        { name: 'bankName', type: 'text', label: 'Bank Name' },
+        { name: 'accountName', type: 'text', label: 'Account Name' },
+        { name: 'accountNumber', type: 'text', label: 'Account Number' },
+        { name: 'branchCode', type: 'text', label: 'Branch/Swift Code' },
+      ]
     },
     {
       name: 'socialLinks',

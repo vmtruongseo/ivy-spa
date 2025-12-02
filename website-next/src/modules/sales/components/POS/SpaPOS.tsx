@@ -17,6 +17,7 @@ import QuickCheckIn from './QuickCheckIn';
 import PaymentModal from './PaymentModal';
 import { useRouter, useSearchParams } from 'next/navigation';
 import PushNotificationBell from '@/components/PushNotificationBell';
+import { useSession } from 'next-auth/react';
 
 import { getServiceImage, getProductImage } from '@/lib/image-fallback';
 
@@ -137,6 +138,7 @@ export default function SpaPOS() {
     // State
     const router = useRouter();
     const searchParams = useSearchParams();
+    const { data: session } = useSession();
     const activeTab = (searchParams.get('tab') as TabType) || 'menu';
 
     const setActiveTab = (tab: TabType) => {
@@ -148,6 +150,8 @@ export default function SpaPOS() {
     const { data: fetchedItems, error, isLoading } = useSWR<POSItem[]>('/api/pos/items', fetcher);
     const { data: apiCategoriesData } = useSWR<any>('/api/categories?limit=100', fetcher);
     const { data: staffData } = useSWR<any>('/api/staff?limit=100', fetcher);
+    const { data: locationsData } = useSWR<any>('/api/locations?limit=1', fetcher); // Fallback location
+    
     const staffList = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
     
     const [cart, setCart] = useState<CartItem[]>([]);
@@ -165,9 +169,98 @@ export default function SpaPOS() {
     const [involvedStaffIds, setInvolvedStaffIds] = useState<string[]>([]);
     const [defaultStaffId, setDefaultStaffId] = useState<string | undefined>(undefined);
     const [isCategoryExpanded, setIsCategoryExpanded] = useState(false);
+    const [locationId, setLocationId] = useState<string | null>(null);
+
+    // Clear search query when switching tabs
+    useEffect(() => {
+        setSearchQuery('');
+    }, [activeTab]);
+
+    // Set Location
+    useEffect(() => {
+        if (session?.user) {
+            const userLoc = (session.user as any).location;
+            if (userLoc) {
+                setLocationId(typeof userLoc === 'string' ? userLoc : userLoc.id);
+                return;
+            }
+        }
+        // Fallback to first location if user has none
+        if (locationsData?.docs?.length > 0) {
+            setLocationId(locationsData.docs[0].id);
+        }
+    }, [session, locationsData]);
+
+
 
     // Derived State
-    const items = (fetchedItems || []).filter(item => item && item.id && typeof item.id === 'string');
+    const items = useMemo(() => {
+        const rawItems = (fetchedItems || []).filter(item => item && item.id && typeof item.id === 'string');
+        // Deduplicate by ID
+        const uniqueItems = new Map();
+        rawItems.forEach(item => {
+            if (!uniqueItems.has(item.id)) {
+                uniqueItems.set(item.id, item);
+            }
+        });
+        return Array.from(uniqueItems.values());
+    }, [fetchedItems]);
+
+    // Handle Quick Check-in via URL
+    useEffect(() => {
+        const bookingId = searchParams.get('bookingId');
+        if (bookingId && bookingId !== currentBookingId && items.length > 0) {
+            const loadBooking = async () => {
+                try {
+                    const res = await fetch(`/api/bookings/${bookingId}`);
+                    const booking = await res.json();
+                    
+                    if (booking && booking.id) {
+                        // 1. Set Customer
+                        if (booking.customer) {
+                            const cust = booking.customer;
+                            setCustomerInfo({
+                                fullName: cust.name || 'Unknown',
+                                phone: cust.phone || '',
+                                email: cust.email,
+                                address: cust.address
+                            });
+                        }
+
+                        // 2. Set Staff
+                        const staffId = typeof booking.staff === 'object' ? booking.staff?.id : booking.staff;
+                        if (staffId) {
+                            setDefaultStaffId(staffId);
+                        }
+
+                        // 3. Add Service to Cart
+                        const serviceId = typeof booking.service === 'object' ? booking.service?.id : booking.service;
+                        if (serviceId) {
+                            const serviceItem = items.find(i => i.id === serviceId);
+                            if (serviceItem) {
+                                setCart(prev => {
+                                    // Check if already in cart to avoid duplicates on re-render
+                                    if (prev.some(i => i.id === serviceItem.id)) return prev;
+                                    return [{ ...serviceItem, quantity: 1, staffId }];
+                                });
+                                toast.success("Booking loaded for checkout");
+                            } else {
+                                toast.error("Service not found in catalog");
+                            }
+                        }
+                        
+                        setCurrentBookingId(booking.id);
+                        // Open cart on mobile or ensure we are ready to checkout
+                        if (window.innerWidth < 768) setIsCartOpen(true);
+                    }
+                } catch (error) {
+                    console.error("Error loading booking:", error);
+                    toast.error("Failed to load booking details");
+                }
+            };
+            loadBooking();
+        }
+    }, [searchParams, items, currentBookingId]);
 
     // Dynamic Categories
     const categories = useMemo(() => {
@@ -406,19 +499,32 @@ export default function SpaPOS() {
     };
 
     const processPayment = async (paymentData: any) => {
+        if (!locationId) {
+            toast.error('No location assigned. Cannot process order.');
+            return;
+        }
+
         setIsPaymentModalOpen(false);
         setIsCheckingOut(true);
         try {
             let response;
             const orderData = {
-                items: cart,
+                items: cart.map(item => ({
+                    type: item.type,
+                    [item.type]: item.id, // product: id OR service: id
+                    quantity: item.quantity,
+                    price: item.price,
+                    staff: item.staffId // Add staff if selected
+                })),
                 customerInfo: customerInfo,
                 total: paymentData.finalTotal,
                 booking: currentBookingId,
                 status: 'completed',
                 tips: paymentData.tips,
                 totalTip: paymentData.totalTip,
-                paymentMethod: paymentData.paymentMethod
+                paymentMethod: paymentData.paymentMethod,
+                location: locationId,
+                source: 'pos'
             };
 
             if (currentOrderId) {
@@ -457,16 +563,28 @@ export default function SpaPOS() {
 
     const handleHoldOrder = async () => {
         if (cart.length === 0) return;
+        if (!locationId) {
+            toast.error('No location assigned. Cannot hold order.');
+            return;
+        }
 
         setIsCheckingOut(true);
         try {
             let response;
             const orderData = {
-                items: cart,
+                items: cart.map(item => ({
+                    type: item.type,
+                    [item.type]: item.id, // product: id OR service: id
+                    quantity: item.quantity,
+                    price: item.price,
+                    staff: item.staffId // Add staff if selected
+                })),
                 customerInfo: customerInfo,
                 total: cartTotal,
                 booking: currentBookingId,
                 status: 'pending', // Hold means pending
+                location: locationId,
+                source: 'pos'
             };
 
             if (currentOrderId) {
@@ -656,18 +774,21 @@ export default function SpaPOS() {
                             </button>
                         </div>
 
-                        {activeTab === 'menu' && (
-                            <div className="flex items-center gap-2 flex-1">
-                                <Search className="w-5 h-5 text-gray-400" />
-                                <input 
-                                    type="text" 
-                                    placeholder="Search services or products..." 
-                                    className="w-full p-2 outline-none text-lg bg-transparent"
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                />
-                            </div>
-                        )}
+                        <div className="flex items-center gap-2 flex-1">
+                            <Search className="w-5 h-5 text-gray-400" />
+                            <input 
+                                type="text" 
+                                placeholder={
+                                    activeTab === 'menu' ? "Search services or products..." :
+                                    activeTab === 'bookings' ? "Search bookings..." :
+                                    activeTab === 'orders' ? "Search orders..." :
+                                    "Search..."
+                                }
+                                className="w-full p-2 outline-none text-lg bg-transparent"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                        </div>
                     </div>
                     
                     {activeTab === 'menu' && (
@@ -792,16 +913,17 @@ export default function SpaPOS() {
                         </>
                     ) : activeTab === 'bookings' ? (
                         /* Bookings List View */
-                        <POSBookingList onCheckIn={handleBookingCheckIn} />
+                        <POSBookingList onCheckIn={handleBookingCheckIn} searchQuery={searchQuery} />
                     ) : activeTab === 'orders' ? (
                         /* Orders List View */
-                        <POSOrderList onResume={handleResumeOrder} />
+                        <POSOrderList onResume={handleResumeOrder} searchQuery={searchQuery} />
                     ) : (
                         /* Check-in View */
                         <QuickCheckIn 
                             onCheckIn={handleQuickCheckIn} 
                             onCheckout={handleQuickCheckout}
                             onCreateWalkIn={handleCreateWalkIn}
+                            searchQuery={searchQuery}
                         />
                     )}
                 </div>

@@ -48,23 +48,11 @@ interface SlideData {
   }[];
 }
 
-const HeroSlider = () => {
-  const { openBooking } = useBooking();
-  const { t, language } = useLanguage();
-  const [currentSlide, setCurrentSlide] = useState(1);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const autoplayRef = useRef<NodeJS.Timeout | null>(null);
-  const sliderRef = useRef<HTMLDivElement>(null);
-  
-  // Configuration
-  const CONFIG = {
-    autoplayDelay: 5000,
-    transitionDuration: 800,
-    totalSlides: 4
-  };
+interface HeroSliderProps {
+  initialSlides?: SlideData[];
+}
 
-  // Slide Data
-  const slides: SlideData[] = [
+const DEFAULT_SLIDES: SlideData[] = [
     {
       id: 1,
       type: 'image',
@@ -146,10 +134,10 @@ const HeroSlider = () => {
       title: (
         <>
           Hàng Ngàn<br />
-          <span className="text-[var(--ivy-hero-highlight)] block mt-2">Khách Hàng Tin Tưởng</span>
+          <span className="text-[var(--ivy-hero-highlight)] block mt-2">Khách Hàng Tin Yêu</span>
         </>
       ),
-      description: '"Đội ngũ chuyên nghiệp, tận tâm. Kết quả vượt ngoài mong đợi. Tôi rất hài lòng với dịch vụ tại IVY Spa!" - Ms. Thanh Hương',
+      description: 'Hơn 10,000 khách hàng đã trải nghiệm và hài lòng với dịch vụ tại IVY Beauty & Spa',
       primaryAction: {
         label: 'Xem Review',
         icon: <Star className="w-5 h-5" />,
@@ -157,17 +145,33 @@ const HeroSlider = () => {
         href: '/reviews'
       },
       secondaryAction: {
-        label: 'Trải Nghiệm Ngay',
+        label: 'Đặt Lịch Ngay',
         type: 'button',
         action: 'booking'
-      },
-      badges: [
-        { icon: <Star className="w-5 h-5" />, label: '4.9/5 Google', gold: true },
-        { icon: <Users className="w-5 h-5" />, label: '10,000+ Khách Hàng', gold: true },
-        { icon: <Heart className="w-5 h-5" />, label: '98% Hài Lòng', gold: true }
-      ]
+      }
     }
-  ];
+];
+
+const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
+  const { openBooking } = useBooking();
+  const { t, language } = useLanguage();
+  const slides = (initialSlides && initialSlides.length > 0) ? initialSlides : DEFAULT_SLIDES;
+
+  const [currentSlide, setCurrentSlide] = useState(1);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const autoplayRef = useRef<NodeJS.Timeout | null>(null);
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const lastScrollTime = useRef(0);
+
+  // Configuration
+  const CONFIG = {
+    autoplayDelay: 5000,
+    transitionDuration: 800,
+    totalSlides: slides.length,
+    scrollCooldown: 1000 // ms between scroll-triggered slides
+  };
+
+
 
   // Navigation Functions
   const goToSlide = useCallback((slideNumber: number) => {
@@ -190,6 +194,52 @@ const HeroSlider = () => {
     const prev = currentSlide <= 1 ? CONFIG.totalSlides : currentSlide - 1;
     goToSlide(prev);
   }, [currentSlide, CONFIG.totalSlides, goToSlide]);
+
+  // Handle scroll/wheel navigation
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      const now = Date.now();
+      const isScrollingDown = e.deltaY > 0;
+      const isScrollingUp = e.deltaY < 0;
+
+      // Check boundaries
+      const isAtLastSlide = currentSlide === CONFIG.totalSlides;
+      const isAtFirstSlide = currentSlide === 1;
+
+      // If we are at the last slide and scrolling down, let the page scroll naturally
+      if (isAtLastSlide && isScrollingDown) return;
+
+      // If we are at the first slide and scrolling up, let the page scroll naturally (if not at top)
+      if (isAtFirstSlide && isScrollingUp) return;
+
+      // Otherwise, prevent default scroll and change slide
+      e.preventDefault();
+
+      if (now - lastScrollTime.current < CONFIG.scrollCooldown) return;
+
+      // Only trigger if scrolling significantly
+      if (Math.abs(e.deltaY) > 20) { // Reduced threshold for better sensitivity
+        if (isScrollingDown) {
+          goToSlide(currentSlide + 1);
+        } else {
+          goToSlide(currentSlide - 1);
+        }
+        lastScrollTime.current = now;
+      }
+    };
+
+    const sliderElement = sliderRef.current;
+    if (sliderElement) {
+      // passive: false is required to use preventDefault()
+      sliderElement.addEventListener('wheel', handleWheel, { passive: false });
+    }
+    
+    return () => {
+      if (sliderElement) {
+        sliderElement.removeEventListener('wheel', handleWheel);
+      }
+    };
+  }, [currentSlide, isTransitioning, CONFIG.totalSlides, CONFIG.scrollCooldown, goToSlide]);
 
   // Autoplay Logic
   const startAutoplay = useCallback(() => {
@@ -214,6 +264,36 @@ const HeroSlider = () => {
     startAutoplay();
     return () => stopAutoplay();
   }, [startAutoplay, stopAutoplay]);
+
+  // Handle wheel navigation
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      const now = Date.now();
+      // @ts-ignore - CONFIG is defined above
+      if (now - lastScrollTime.current < 1000) return;
+
+      if (Math.abs(e.deltaY) > 50) {
+        if (e.deltaY > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+        lastScrollTime.current = now;
+        resetAutoplay();
+      }
+    };
+
+    const sliderElement = sliderRef.current;
+    if (sliderElement) {
+      sliderElement.addEventListener('wheel', handleWheel, { passive: true });
+    }
+    
+    return () => {
+      if (sliderElement) {
+        sliderElement.removeEventListener('wheel', handleWheel);
+      }
+    };
+  }, [nextSlide, prevSlide, resetAutoplay]);
 
   // Keyboard Navigation
   useEffect(() => {

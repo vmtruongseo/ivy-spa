@@ -7,16 +7,34 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { updateClinicalSettings, updateModuleConfig } from '@/actions/settings'
+import { 
+  updateClinicalSettings, 
+  updateModuleConfig,
+  updateHrSettings,
+  updateInventorySettings,
+  updateMarketingSettings,
+  updateCommissionSettings,
+  updateTipSettings
+} from '@/actions/settings'
 import { toast } from 'sonner'
-import { Layers, Activity, ShoppingCart, Users, Megaphone, Package } from 'lucide-react'
+import { Layers, Activity, ShoppingCart, Users, Megaphone, Package, Banknote, Coins } from 'lucide-react'
 
 export function ModuleSettings({ 
   moduleConfig,
-  clinicalSettings
+  clinicalSettings,
+  hrSettings,
+  inventorySettings,
+  marketingSettings,
+  commissionSettings,
+  tipSettings
 }: { 
   moduleConfig: any,
-  clinicalSettings: any
+  clinicalSettings: any,
+  hrSettings: any,
+  inventorySettings: any,
+  marketingSettings: any,
+  commissionSettings: any,
+  tipSettings: any
 }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -49,6 +67,49 @@ export function ModuleSettings({
     enableTherapistSignature: clinicalSettings?.emrCompliance?.enableTherapistSignature ?? false,
   })
 
+  // HR Settings State
+  const [hrData, setHrData] = useState({
+    standardWorkHours: hrSettings?.attendance?.standardWorkHours || 8,
+    allowRemoteCheckin: hrSettings?.attendance?.allowRemoteCheckin ?? false,
+    checkinGracePeriod: hrSettings?.attendance?.checkinGracePeriod || 15,
+    overtimeMultiplier: hrSettings?.payroll?.overtimeMultiplier || 1.5,
+    payPeriod: hrSettings?.payroll?.payPeriod || 'monthly',
+    currency: hrSettings?.payroll?.currency || 'VND',
+    requireApprovalForLeave: hrSettings?.leaveManagement?.requireApprovalForLeave ?? true,
+    annualLeaveDays: hrSettings?.leaveManagement?.annualLeaveDays || 12,
+  })
+
+  // Inventory Settings State
+  const [inventoryData, setInventoryData] = useState({
+    lowStockThreshold: inventorySettings?.stockManagement?.lowStockThreshold || 10,
+    enableAutoReorder: inventorySettings?.stockManagement?.enableAutoReorder ?? true,
+    stockValuationMethod: inventorySettings?.stockManagement?.stockValuationMethod || 'fifo',
+    defaultTaxRate: inventorySettings?.purchasing?.defaultTaxRate || 10,
+    requirePOApproval: inventorySettings?.purchasing?.requirePOApproval ?? true,
+  })
+
+  // Marketing Settings State
+  const [marketingData, setMarketingData] = useState({
+    enableLoyaltyProgram: marketingSettings?.loyaltyProgram?.enableLoyaltyProgram ?? true,
+    pointsPerCurrencyUnit: marketingSettings?.loyaltyProgram?.pointsPerCurrencyUnit || 1,
+    redemptionRate: marketingSettings?.loyaltyProgram?.redemptionRate || 1000,
+    defaultEmailSender: marketingSettings?.communication?.defaultEmailSender || 'IVY Beauty & Spa',
+    smsProvider: marketingSettings?.communication?.smsProvider || 'manual',
+  })
+
+  // Commission Settings State
+  const [commissionData, setCommissionData] = useState({
+    defaultServiceRate: commissionSettings?.defaultServiceRate || 5,
+    defaultProductRate: commissionSettings?.defaultProductRate || 10,
+  })
+
+  // Tip Settings State
+  const [tipData, setTipData] = useState({
+    allowedRoles: tipSettings?.eligibility?.allowedRoles || ['therapist', 'senior_therapist'],
+    defaultMethod: tipSettings?.distribution?.defaultMethod || 'direct',
+    digitalTipFee: tipSettings?.digitalTipFee || 0,
+  })
+
   const handleModuleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSaving(true)
@@ -71,6 +132,71 @@ export function ModuleSettings({
     
     if (result.success) {
       toast.success('Clinical settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
+  const handleHrSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateHrSettings(hrData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('HR settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
+  const handleInventorySubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateInventorySettings(inventoryData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('Inventory settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
+  const handleMarketingSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateMarketingSettings(marketingData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('Marketing settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
+  const handleCommissionSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateCommissionSettings(commissionData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('Commission settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
+  const handleTipSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateTipSettings(tipData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('Tip settings updated')
     } else {
       toast.error('Failed to update settings')
     }
@@ -131,6 +257,28 @@ export function ModuleSettings({
               <Megaphone className="mr-2 h-4 w-4" />
               Marketing
             </Button>
+          )}
+
+          {moduleData.enableHr && (
+            <>
+              <Button
+                variant={currentModule === 'commission' ? 'secondary' : 'ghost'}
+                className="justify-start"
+                onClick={() => handleModuleChange('commission')}
+              >
+                <Banknote className="mr-2 h-4 w-4" />
+                Commissions
+              </Button>
+
+              <Button
+                variant={currentModule === 'tips' ? 'secondary' : 'ghost'}
+                className="justify-start"
+                onClick={() => handleModuleChange('tips')}
+              >
+                <Coins className="mr-2 h-4 w-4" />
+                Tips & Gratuity
+              </Button>
+            </>
           )}
         </nav>
       </aside>
@@ -321,51 +469,338 @@ export function ModuleSettings({
         )}
 
         {currentModule === 'inventory' && (
-          <Card>
-            <CardHeader>
-              <CardTitle>Inventory Settings</CardTitle>
-              <CardDescription>
-                Configure inventory thresholds and defaults.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="p-4 text-center text-muted-foreground">
-                Inventory settings coming soon.
-              </div>
-            </CardContent>
-          </Card>
+          <form onSubmit={handleInventorySubmit}>
+            <Card>
+              <CardHeader>
+                <CardTitle>Inventory Settings</CardTitle>
+                <CardDescription>
+                  Configure inventory thresholds and defaults.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="lowStockThreshold">Low Stock Threshold</Label>
+                  <Input 
+                    id="lowStockThreshold" 
+                    type="number"
+                    value={inventoryData.lowStockThreshold} 
+                    onChange={(e) => setInventoryData({...inventoryData, lowStockThreshold: Number(e.target.value)})} 
+                  />
+                </div>
+
+                <div className="flex items-center space-x-2 pt-4">
+                  <div className="space-y-0.5">
+                    <Label className="text-base">Auto-Reorder Suggestions</Label>
+                    <div className="text-sm text-muted-foreground">
+                      Automatically suggest reorders when stock is low.
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={inventoryData.enableAutoReorder}
+                    onCheckedChange={(checked) => setInventoryData({...inventoryData, enableAutoReorder: checked})}
+                  />
+                </div>
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="stockValuationMethod">Stock Valuation Method</Label>
+                  <select 
+                    id="stockValuationMethod"
+                    className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    value={inventoryData.stockValuationMethod}
+                    onChange={(e) => setInventoryData({...inventoryData, stockValuationMethod: e.target.value})}
+                  >
+                    <option value="fifo">FIFO (First In, First Out)</option>
+                    <option value="lifo">LIFO (Last In, First Out)</option>
+                    <option value="weighted-average">Weighted Average</option>
+                  </select>
+                </div>
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="defaultTaxRate">Default Tax Rate (%)</Label>
+                  <Input 
+                    id="defaultTaxRate" 
+                    type="number"
+                    value={inventoryData.defaultTaxRate} 
+                    onChange={(e) => setInventoryData({...inventoryData, defaultTaxRate: Number(e.target.value)})} 
+                  />
+                </div>
+
+                <div className="flex items-center space-x-2 pt-4">
+                  <div className="space-y-0.5">
+                    <Label className="text-base">Require PO Approval</Label>
+                    <div className="text-sm text-muted-foreground">
+                      Require manager approval for Purchase Orders.
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={inventoryData.requirePOApproval}
+                    onCheckedChange={(checked) => setInventoryData({...inventoryData, requirePOApproval: checked})}
+                  />
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button type="submit" disabled={isSaving}>
+                  {isSaving ? 'Saving...' : 'Save Changes'}
+                </Button>
+              </CardFooter>
+            </Card>
+          </form>
         )}
 
         {currentModule === 'hr' && (
-          <Card>
-            <CardHeader>
-              <CardTitle>HR & Staff Settings</CardTitle>
-              <CardDescription>
-                Configure shifts, leave types, and payroll defaults.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="p-4 text-center text-muted-foreground">
-                HR settings coming soon.
-              </div>
-            </CardContent>
-          </Card>
+          <form onSubmit={handleHrSubmit}>
+            <Card>
+              <CardHeader>
+                <CardTitle>HR & Staff Settings</CardTitle>
+                <CardDescription>
+                  Configure shifts, leave types, and payroll defaults.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="standardWorkHours">Standard Work Hours</Label>
+                  <Input 
+                    id="standardWorkHours" 
+                    type="number"
+                    value={hrData.standardWorkHours} 
+                    onChange={(e) => setHrData({...hrData, standardWorkHours: Number(e.target.value)})} 
+                  />
+                </div>
+
+                <div className="flex items-center space-x-2 pt-4">
+                  <div className="space-y-0.5">
+                    <Label className="text-base">Allow Remote Check-in</Label>
+                    <div className="text-sm text-muted-foreground">
+                      Allow staff to check in from outside the facility.
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={hrData.allowRemoteCheckin}
+                    onCheckedChange={(checked) => setHrData({...hrData, allowRemoteCheckin: checked})}
+                  />
+                </div>
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="checkinGracePeriod">Check-in Grace Period (Minutes)</Label>
+                  <Input 
+                    id="checkinGracePeriod" 
+                    type="number"
+                    value={hrData.checkinGracePeriod} 
+                    onChange={(e) => setHrData({...hrData, checkinGracePeriod: Number(e.target.value)})} 
+                  />
+                </div>
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="overtimeMultiplier">Overtime Multiplier</Label>
+                  <Input 
+                    id="overtimeMultiplier" 
+                    type="number"
+                    step="0.1"
+                    value={hrData.overtimeMultiplier} 
+                    onChange={(e) => setHrData({...hrData, overtimeMultiplier: Number(e.target.value)})} 
+                  />
+                </div>
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="payPeriod">Pay Period</Label>
+                  <select 
+                    id="payPeriod"
+                    className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    value={hrData.payPeriod}
+                    onChange={(e) => setHrData({...hrData, payPeriod: e.target.value})}
+                  >
+                    <option value="weekly">Weekly</option>
+                    <option value="bi-weekly">Bi-Weekly</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                </div>
+
+                <div className="flex items-center space-x-2 pt-4">
+                  <div className="space-y-0.5">
+                    <Label className="text-base">Require Leave Approval</Label>
+                    <div className="text-sm text-muted-foreground">
+                      Require manager approval for leave requests.
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={hrData.requireApprovalForLeave}
+                    onCheckedChange={(checked) => setHrData({...hrData, requireApprovalForLeave: checked})}
+                  />
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button type="submit" disabled={isSaving}>
+                  {isSaving ? 'Saving...' : 'Save Changes'}
+                </Button>
+              </CardFooter>
+            </Card>
+          </form>
         )}
 
         {currentModule === 'marketing' && (
-          <Card>
-            <CardHeader>
-              <CardTitle>Marketing Settings</CardTitle>
-              <CardDescription>
-                Configure campaign defaults and integrations.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="p-4 text-center text-muted-foreground">
-                Marketing settings coming soon.
-              </div>
-            </CardContent>
-          </Card>
+          <form onSubmit={handleMarketingSubmit}>
+            <Card>
+              <CardHeader>
+                <CardTitle>Marketing Settings</CardTitle>
+                <CardDescription>
+                  Configure campaign defaults and integrations.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center space-x-2 pt-4">
+                  <div className="space-y-0.5">
+                    <Label className="text-base">Enable Loyalty Program</Label>
+                    <div className="text-sm text-muted-foreground">
+                      Allow customers to earn points for purchases.
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={marketingData.enableLoyaltyProgram}
+                    onCheckedChange={(checked) => setMarketingData({...marketingData, enableLoyaltyProgram: checked})}
+                  />
+                </div>
+
+                {marketingData.enableLoyaltyProgram && (
+                  <>
+                    <div className="grid gap-2 pt-4">
+                      <Label htmlFor="pointsPerCurrencyUnit">Points per 1000 VND</Label>
+                      <Input 
+                        id="pointsPerCurrencyUnit" 
+                        type="number"
+                        value={marketingData.pointsPerCurrencyUnit} 
+                        onChange={(e) => setMarketingData({...marketingData, pointsPerCurrencyUnit: Number(e.target.value)})} 
+                      />
+                    </div>
+
+                    <div className="grid gap-2 pt-4">
+                      <Label htmlFor="redemptionRate">Redemption Value (VND per Point)</Label>
+                      <Input 
+                        id="redemptionRate" 
+                        type="number"
+                        value={marketingData.redemptionRate} 
+                        onChange={(e) => setMarketingData({...marketingData, redemptionRate: Number(e.target.value)})} 
+                      />
+                    </div>
+                  </>
+                )}
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="defaultEmailSender">Default Email Sender</Label>
+                  <Input 
+                    id="defaultEmailSender" 
+                    type="text"
+                    value={marketingData.defaultEmailSender} 
+                    onChange={(e) => setMarketingData({...marketingData, defaultEmailSender: e.target.value})} 
+                  />
+                </div>
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="smsProvider">SMS Provider</Label>
+                  <select 
+                    id="smsProvider"
+                    className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    value={marketingData.smsProvider}
+                    onChange={(e) => setMarketingData({...marketingData, smsProvider: e.target.value})}
+                  >
+                    <option value="manual">Manual (Log Only)</option>
+                    <option value="twilio">Twilio</option>
+                    <option value="vnpt">VNPT</option>
+                    <option value="viettel">Viettel</option>
+                  </select>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button type="submit" disabled={isSaving}>
+                  {isSaving ? 'Saving...' : 'Save Changes'}
+                </Button>
+              </CardFooter>
+            </Card>
+          </form>
+        )}
+
+        {currentModule === 'commission' && (
+          <form onSubmit={handleCommissionSubmit}>
+            <Card>
+              <CardHeader>
+                <CardTitle>Commission Settings</CardTitle>
+                <CardDescription>
+                  Configure default commission rates for services and products.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="defaultServiceRate">Default Service Commission (%)</Label>
+                  <Input 
+                    id="defaultServiceRate" 
+                    type="number"
+                    value={commissionData.defaultServiceRate} 
+                    onChange={(e) => setCommissionData({...commissionData, defaultServiceRate: Number(e.target.value)})} 
+                  />
+                </div>
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="defaultProductRate">Default Product Commission (%)</Label>
+                  <Input 
+                    id="defaultProductRate" 
+                    type="number"
+                    value={commissionData.defaultProductRate} 
+                    onChange={(e) => setCommissionData({...commissionData, defaultProductRate: Number(e.target.value)})} 
+                  />
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button type="submit" disabled={isSaving}>
+                  {isSaving ? 'Saving...' : 'Save Changes'}
+                </Button>
+              </CardFooter>
+            </Card>
+          </form>
+        )}
+
+        {currentModule === 'tips' && (
+          <form onSubmit={handleTipSubmit}>
+            <Card>
+              <CardHeader>
+                <CardTitle>Tips & Gratuity Settings</CardTitle>
+                <CardDescription>
+                  Configure how tips are collected and distributed.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="defaultMethod">Default Distribution Method</Label>
+                  <select 
+                    id="defaultMethod"
+                    className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    value={tipData.defaultMethod}
+                    onChange={(e) => setTipData({...tipData, defaultMethod: e.target.value})}
+                  >
+                    <option value="direct">Direct (100% to assigned staff)</option>
+                    <option value="pool">Pool (Split equally)</option>
+                  </select>
+                </div>
+
+                <div className="grid gap-2 pt-4">
+                  <Label htmlFor="digitalTipFee">Digital Tip Processing Fee (%)</Label>
+                  <Input 
+                    id="digitalTipFee" 
+                    type="number"
+                    step="0.1"
+                    value={tipData.digitalTipFee} 
+                    onChange={(e) => setTipData({...tipData, digitalTipFee: Number(e.target.value)})} 
+                  />
+                  <p className="text-sm text-muted-foreground">
+                    Percentage deducted from tips to cover credit card processing fees.
+                  </p>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button type="submit" disabled={isSaving}>
+                  {isSaving ? 'Saving...' : 'Save Changes'}
+                </Button>
+              </CardFooter>
+            </Card>
+          </form>
         )}
       </div>
     </div>

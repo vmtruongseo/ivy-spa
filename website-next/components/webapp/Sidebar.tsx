@@ -25,7 +25,10 @@ import {
   Menu,
   Coins,
   Megaphone,
-  BarChart
+  BarChart,
+  Clock,
+  MessageSquare,
+  Ticket
 } from "lucide-react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import PushNotificationBell from "@/components/PushNotificationBell"
@@ -74,6 +77,7 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Bookings", href: "/webapp/bookings", icon: List, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "Orders", href: "/webapp/orders", icon: ClipboardList, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "Check-in", href: "/webapp/checkin/quick", icon: UserCheck, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
+      { label: "My Attendance", href: "/webapp/staff/attendance", icon: Clock, roles: ['doctor', 'nurse', 'therapist', 'staff', 'receptionist', 'branch-manager', 'super-manager', 'admin', 'super-admin'], module: 'enableHr' },
       { label: "My Tasks", href: "/webapp/my-tasks", icon: ClipboardList, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
       { label: "My Earnings", href: "/webapp/my-earnings", icon: Coins, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
     ]
@@ -88,6 +92,13 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Commission", href: "/webapp/commission", icon: Coins, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
       { label: "Tip Payouts", href: "/webapp/tips", icon: Coins, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Marketing", href: "/webapp/marketing", icon: Megaphone, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+    ]
+  },
+  {
+    title: "Support",
+    items: [
+      { label: "Inbox", href: "/webapp/support/inbox", icon: MessageSquare, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
+      { label: "Tickets", href: "/webapp/support/kanban", icon: Ticket, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
     ]
   },
   {

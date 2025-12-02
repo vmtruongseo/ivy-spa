@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { Plus, ArrowRightLeft, Download, Upload } from "lucide-react"
-import { createInventoryItem, createStockTransfer } from "@/actions/inventory"
+import { createInventoryItem, createStockTransfer, importInventoryItems } from "@/actions/inventory"
 
 interface InventoryActionsProps {
   locations: { id: string; name: string }[];
@@ -20,6 +20,7 @@ export default function InventoryActions({ locations, items, stockData }: Invent
   const [addItemOpen, setAddItemOpen] = useState(false)
   const [transferOpen, setTransferOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleExport = () => {
     if (!stockData || stockData.length === 0) {
@@ -52,8 +53,46 @@ export default function InventoryActions({ locations, items, stockData }: Invent
     document.body.removeChild(link);
   }
 
-  const handleImport = () => {
-      alert("Import feature coming soon!");
+  const handleImportClick = () => {
+    fileInputRef.current?.click()
+  }
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    const reader = new FileReader()
+    reader.onload = async (event) => {
+      const text = event.target?.result as string
+      // Simple CSV parser
+      const rows = text.split('\n').map(row => row.split(',').map(cell => cell.trim().replace(/^"|"$/g, '')))
+      
+      // Expected Header: Name, SKU, Type, Unit, Cost Price, Min Threshold
+      const data = rows.slice(1).filter(row => row.length >= 2 && row[1]).map(row => ({
+        name: row[0],
+        sku: row[1],
+        type: row[2]?.toLowerCase() || 'retail',
+        unit: row[3]?.toLowerCase() || 'pcs',
+        costPrice: row[4] || '0',
+        minThreshold: row[5] || '10'
+      }))
+
+      if (data.length === 0) {
+        alert("No valid data found in CSV")
+        return
+      }
+
+      setLoading(true)
+      const result = await importInventoryItems(data)
+      if (result.success) {
+        alert(`Imported ${result.count} items successfully. ${result.errors} errors.`)
+      } else {
+        alert("Import failed")
+      }
+      setLoading(false)
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    }
+    reader.readAsText(file)
   }
 
   const handleAddItem = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -86,13 +125,20 @@ export default function InventoryActions({ locations, items, stockData }: Invent
 
   return (
     <div className="flex gap-2">
+      <input 
+        type="file" 
+        ref={fileInputRef} 
+        className="hidden" 
+        accept=".csv" 
+        onChange={handleFileChange} 
+      />
       <Button variant="outline" className="gap-2" onClick={handleExport}>
         <Download size={16} />
         Export
       </Button>
-      <Button variant="outline" className="gap-2" onClick={handleImport}>
+      <Button variant="outline" className="gap-2" onClick={handleImportClick} disabled={loading}>
         <Upload size={16} />
-        Import
+        {loading ? "Importing..." : "Import"}
       </Button>
       <Dialog open={transferOpen} onOpenChange={setTransferOpen}>
         <DialogTrigger asChild>

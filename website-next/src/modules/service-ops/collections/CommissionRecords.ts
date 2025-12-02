@@ -3,20 +3,14 @@ import { isAdmin, isBranchManager, hasPermission } from '@/lib/access';
 import { Access } from 'payload';
 import { SERVICE_OPS_PERMISSIONS } from '../permissions';
 
-console.error('!!! COMMISSION RECORDS MODULE LOADED !!!');
-
 const canReadOwnCommission: Access = async ({ req: { user, payload } }) => {
   if (!user) {
-    console.error('CommissionRecords Access: No user found in request');
     return false;
   }
   
-  console.error('CommissionRecords Access Check Start:', { userId: user.id, email: user.email, roles: user.roles });
-
   // Check for explicit permission
   // @ts-ignore
   const hasExplicitPermission = await hasPermission(SERVICE_OPS_PERMISSIONS.COMMISSION_READ)({ req: { user, payload } });
-  console.error('CommissionRecords Access: hasExplicitPermission:', hasExplicitPermission);
 
   if (hasExplicitPermission) return true;
 
@@ -24,8 +18,6 @@ const canReadOwnCommission: Access = async ({ req: { user, payload } }) => {
   const admin = await isAdmin({ req: { user, payload } });
   // @ts-ignore
   const manager = await isBranchManager({ req: { user, payload } });
-
-  console.error('CommissionRecords Access: admin:', admin, 'manager:', manager);
 
   if (admin || manager) return true;
 
@@ -41,8 +33,6 @@ const canReadOwnCommission: Access = async ({ req: { user, payload } }) => {
       overrideAccess: true,
     });
 
-    console.error('CommissionRecords Access: Staff lookup result:', staff.docs.length > 0 ? 'Found' : 'Not Found');
-
     if (staff.docs.length > 0) {
       return {
         staff: {
@@ -50,7 +40,6 @@ const canReadOwnCommission: Access = async ({ req: { user, payload } }) => {
         },
       } as any;
     } else {
-      console.error('CommissionRecords Access: No staff found, returning empty result');
       // Return empty result if no staff found
       return {
         id: {

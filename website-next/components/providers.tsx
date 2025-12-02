@@ -12,27 +12,36 @@ import { QuickViewModal } from "@/components/features/quickview/QuickViewModal";
 import { Toaster } from "sonner";
 import { PushNotificationProvider } from "@/contexts/PushNotificationContext";
 import { UIProvider } from "@/components/providers/UIContext";
+import { CurrencyProvider } from "@/components/features/finance/CurrencyContext";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ 
+  children,
+  financeSettings
+}: { 
+  children: React.ReactNode;
+  financeSettings?: any;
+}) {
   return (
     <SessionProvider>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
         <LanguageProvider>
-          <UIProvider>
-            <CartProvider>
-              <Suspense fallback={null}>
-                <BookingProvider>
-                  <QuickViewProvider>
-                    <PushNotificationProvider>
-                      {children}
-                      <QuickViewModal />
-                      <Toaster position="top-center" richColors />
-                    </PushNotificationProvider>
-                  </QuickViewProvider>
-                </BookingProvider>
-              </Suspense>
-            </CartProvider>
-          </UIProvider>
+          <CurrencyProvider initialSettings={financeSettings}>
+            <UIProvider>
+              <CartProvider>
+                <Suspense fallback={null}>
+                  <BookingProvider>
+                    <QuickViewProvider>
+                      <PushNotificationProvider>
+                        {children}
+                        <QuickViewModal />
+                        <Toaster position="top-center" richColors />
+                      </PushNotificationProvider>
+                    </QuickViewProvider>
+                  </BookingProvider>
+                </Suspense>
+              </CartProvider>
+            </UIProvider>
+          </CurrencyProvider>
         </LanguageProvider>
       </ThemeProvider>
     </SessionProvider>

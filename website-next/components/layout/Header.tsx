@@ -96,6 +96,41 @@ export function Header({ menuData }: HeaderProps) {
   // Find active mega menu data
   const activeMegaMenu = activeMenu ? navItems.find(item => item.id === activeMenu)?.megamenu : null;
 
+  const renderNav = (isCompact: boolean) => (
+    <nav className={cn("flex items-center relative", isCompact ? "gap-6" : "gap-8")}>
+      {navItems.map((item) => (
+        <div 
+          key={item.id}
+          className="group relative h-full flex items-center"
+          onMouseEnter={() => setActiveMenu(item.id)}
+          onMouseLeave={() => setActiveMenu(null)}
+        >
+          <Link 
+            href={item.href}
+            className={cn(
+              "relative py-2 text-sm font-montserrat font-semibold uppercase tracking-wider transition-colors",
+              pathname === item.href || activeMenu === item.id
+                ? (isTransparent ? "text-white" : "text-ivy-primary")
+                : (isTransparent ? "text-white/90 hover:text-white" : "text-ivy-text-secondary hover:text-ivy-text-primary")
+            )}
+          >
+            {typeof item.label === 'string' ? item.label : item.label[language as 'vi' | 'en']}
+            <span 
+              className={cn(
+                "absolute left-0 w-full h-0.5 transform origin-center transition-transform duration-300",
+                "-bottom-1",
+                isTransparent ? "bg-white" : "bg-ivy-primary",
+                pathname === item.href || activeMenu === item.id
+                  ? "scale-x-100"
+                  : "scale-x-0 group-hover:scale-x-100"
+              )}
+            />
+          </Link>
+        </div>
+      ))}
+    </nav>
+  );
+
   return (
     <header 
       className={cn(
@@ -111,7 +146,7 @@ export function Header({ menuData }: HeaderProps) {
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex flex-col w-full">
           
-          {/* Top Row: Left Action + Logo + Right Action */}
+          {/* Top Row: Left Action + Logo/Menu + Right Action */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 w-full">
             
             {/* Left Actions */}
@@ -144,30 +179,45 @@ export function Header({ menuData }: HeaderProps) {
               </div>
             </div>
 
-            {/* Center: Logo */}
-            <div 
-              className={cn(
-                "transition-all duration-400 ease-[cubic-bezier(0.25,1,0.5,1)] flex justify-center items-center",
-                isScrolled ? "h-[40px]" : "h-[48px]"
-              )}
-            >
-              <Link href="/" className="block h-full relative w-[100px] md:w-[200px]">
-                <Image 
-                  src="/assets/images/logo.svg" 
-                  alt="IVY Beauty & Spa" 
-                  fill
-                  className={cn(
-                    "object-contain transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]",
-                    isTransparent && "brightness-0 invert-[0.67] sepia-[0.3] saturate-[1085%] hue-rotate-[358deg] brightness-[0.92] contrast-[0.87]"
-                  )}
-                  style={{
-                    filter: isTransparent 
-                      ? 'brightness(0) saturate(100%) invert(67%) sepia(30%) saturate(1085%) hue-rotate(358deg) brightness(92%) contrast(87%)' 
-                      : 'none'
-                  }}
-                  priority
-                />
-              </Link>
+            {/* Center: Logo (Default) OR Menu (Scrolled) */}
+            <div className="flex flex-col items-center justify-center transition-all duration-500">
+              {/* Logo - Visible when !isScrolled */}
+              <div 
+                className={cn(
+                  "transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] flex justify-center items-center",
+                  isScrolled ? "h-0 w-0 opacity-0 overflow-hidden" : "h-[48px] w-auto opacity-100"
+                )}
+              >
+                <Link href="/" className="block h-full relative">
+                  <Image 
+                    src="/assets/images/logo.svg" 
+                    alt="IVY Beauty & Spa" 
+                    width={0}
+                    height={0}
+                    sizes="(max-width: 768px) 100px, 200px"
+                    className={cn(
+                      "w-auto h-full object-contain transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]",
+                      isTransparent && "brightness-0 invert-[0.67] sepia-[0.3] saturate-[1085%] hue-rotate-[358deg] brightness-[0.92] contrast-[0.87]"
+                    )}
+                    style={{
+                      width: 'auto',
+                      height: '100%',
+                      filter: isTransparent 
+                        ? 'brightness(0) saturate(100%) invert(67%) sepia(30%) saturate(1085%) hue-rotate(358deg) brightness(92%) contrast(87%)' 
+                        : 'none'
+                    }}
+                    priority
+                  />
+                </Link>
+              </div>
+
+              {/* Menu - Visible when isScrolled */}
+              <div className={cn(
+                "hidden lg:flex transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]",
+                isScrolled ? "h-auto w-auto opacity-100 scale-100" : "h-0 w-0 opacity-0 overflow-hidden scale-95"
+              )}>
+                {renderNav(true)}
+              </div>
             </div>
 
             {/* Right Actions */}
@@ -228,44 +278,12 @@ export function Header({ menuData }: HeaderProps) {
             </div>
           </div>
 
-          {/* Bottom Row: Navigation Menu */}
+          {/* Bottom Row: Navigation Menu (Default) */}
           <div className={cn(
-            "hidden lg:flex justify-center w-full transition-all duration-300",
-            isScrolled ? "mt-2" : "mt-4"
+            "hidden lg:flex justify-center w-full transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] origin-top",
+            isScrolled ? "h-0 opacity-0 overflow-hidden mt-0 scale-y-0" : "h-auto opacity-100 mt-4 scale-y-100"
           )}>
-            <nav className="flex items-center gap-8 relative">
-              {navItems.map((item) => (
-                <div 
-                  key={item.id}
-                  className="group relative h-full flex items-center"
-                  onMouseEnter={() => setActiveMenu(item.id)}
-                  onMouseLeave={() => setActiveMenu(null)}
-                >
-                  <Link 
-                    href={item.href}
-                    className={cn(
-                      "relative py-2 text-sm font-montserrat font-semibold uppercase tracking-wider transition-colors after:absolute after:-bottom-10 after:left-0 after:w-full after:h-10 after:content-[''] after:bg-transparent",
-                      pathname === item.href || activeMenu === item.id
-                        ? (isTransparent ? "text-white" : "text-ivy-primary")
-                        : (isTransparent ? "text-white/90 hover:text-white" : "text-ivy-text-secondary hover:text-ivy-text-primary")
-                    )}
-                  >
-                    {/* Handle label which might be string (from Payload) or object (from Config) */}
-                    {typeof item.label === 'string' ? item.label : item.label[language as 'vi' | 'en']}
-                    <span 
-                      className={cn(
-                        "absolute left-0 w-full h-0.5 transform origin-center transition-transform duration-300",
-                        isScrolled ? "-bottom-2" : "-bottom-4",
-                        isTransparent ? "bg-white" : "bg-ivy-primary",
-                        pathname === item.href || activeMenu === item.id
-                          ? "scale-x-100"
-                          : "scale-x-0 group-hover:scale-x-100"
-                      )}
-                    />
-                  </Link>
-                </div>
-              ))}
-            </nav>
+            {renderNav(false)}
           </div>
 
         </div>

@@ -40,6 +40,7 @@ export interface BlogPost {
 
 export interface BlogCategory {
   id: string;
+  slug?: string;
   name: {
     vi: string;
     en: string;

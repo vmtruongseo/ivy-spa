@@ -149,6 +149,7 @@ async function seed() {
              id: locationId,
              data: {
                  name: loc.name.vi,
+                 type: 'physical',
                  isPrimary: loc.isPrimary,
                  address: {
                      ...loc.address,
@@ -177,6 +178,7 @@ async function seed() {
              collection: 'locations',
              data: { 
                name: loc.name.vi, 
+               type: 'physical',
                isPrimary: loc.isPrimary,
                address: {
                  ...loc.address,

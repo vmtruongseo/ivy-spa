@@ -15,6 +15,14 @@ export function CookieConsent() {
       // Small delay for animation
       setTimeout(() => setIsVisible(true), 1000);
     }
+
+    const handleOpenSettings = () => {
+      console.log('CookieConsent: Opening settings via event');
+      setIsVisible(true);
+    };
+
+    window.addEventListener('openCookieSettings', handleOpenSettings);
+    return () => window.removeEventListener('openCookieSettings', handleOpenSettings);
   }, []);
 
   const handleAccept = () => {

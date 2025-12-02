@@ -57,6 +57,10 @@ export default async function FinancePage({
   }
 
   const payload = await getPayloadClient();
+  const financeSettings = await payload.findGlobal({
+    slug: "finance-settings",
+  });
+  const currency = financeSettings.currency?.code || 'VND';
   
   const orderWhere: any = {
     createdAt: {
@@ -197,7 +201,7 @@ export default async function FinancePage({
                     <Badge variant="outline" className="text-green-600 bg-green-50 border-green-100">Actual</Badge>
                 </div>
                 <p className="text-sm text-gray-500 font-medium">Total Revenue</p>
-                <h3 className="text-2xl font-bold text-gray-900">{formatCurrency(totalRevenue)}</h3>
+                <h3 className="text-2xl font-bold text-gray-900">{formatCurrency(totalRevenue, currency)}</h3>
             </CardContent>
         </Card>
         <Card className="bg-white border-none shadow-sm">
@@ -209,7 +213,7 @@ export default async function FinancePage({
                     <Badge variant="outline" className="text-blue-600 bg-blue-50 border-blue-100">Projected</Badge>
                 </div>
                 <p className="text-sm text-gray-500 font-medium">Projected Revenue</p>
-                <h3 className="text-2xl font-bold text-gray-900">{formatCurrency(projectedRevenue)}</h3>
+                <h3 className="text-2xl font-bold text-gray-900">{formatCurrency(projectedRevenue, currency)}</h3>
                 <p className="text-xs text-gray-400 mt-1">From pending bookings</p>
             </CardContent>
         </Card>
@@ -221,7 +225,7 @@ export default async function FinancePage({
                     </div>
                 </div>
                 <p className="text-sm text-gray-500 font-medium">Total Expenses</p>
-                <h3 className="text-2xl font-bold text-gray-900">{formatCurrency(totalExpenses)}</h3>
+                <h3 className="text-2xl font-bold text-gray-900">{formatCurrency(totalExpenses, currency)}</h3>
             </CardContent>
         </Card>
         <Card className="bg-white border-none shadow-sm">
@@ -232,7 +236,7 @@ export default async function FinancePage({
                     </div>
                 </div>
                 <p className="text-sm text-gray-500 font-medium">Net Profit</p>
-                <h3 className="text-2xl font-bold text-gray-900">{formatCurrency(netProfit)}</h3>
+                <h3 className="text-2xl font-bold text-gray-900">{formatCurrency(netProfit, currency)}</h3>
             </CardContent>
         </Card>
       </div>
@@ -275,7 +279,7 @@ export default async function FinancePage({
                             {new Date(order.createdAt).toLocaleDateString('vi-VN')}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right font-medium text-gray-900">
-                            {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.total)}
+                            {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: currency }).format(order.total)}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right">
                             <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
@@ -333,7 +337,7 @@ export default async function FinancePage({
                                     {new Date(booking.startTime).toLocaleDateString('vi-VN')} {new Date(booking.startTime).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-right font-medium text-gray-900">
-                                    {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(bookingValue)}
+                                    {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: currency }).format(bookingValue)}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-right">
                                     <Badge variant="outline" className={`
@@ -383,7 +387,7 @@ export default async function FinancePage({
                             {new Date(expense.date).toLocaleDateString('vi-VN')}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right font-medium text-red-600">
-                            -{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(expense.amount)}
+                            -{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: currency }).format(expense.amount)}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
                             {expense.approvedBy?.name || '-'}

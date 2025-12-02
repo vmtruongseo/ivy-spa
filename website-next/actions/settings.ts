@@ -137,6 +137,7 @@ export async function updateModuleConfig(data: any) {
         enableAi: data.enableAi,
         enableAnalytics: data.enableAnalytics,
         enableIntegrations: data.enableIntegrations,
+        enableSupport: data.enableSupport,
       },
     })
     
@@ -145,5 +146,190 @@ export async function updateModuleConfig(data: any) {
   } catch (error) {
     console.error('Error updating module config:', error)
     return { success: false, error: 'Failed to update module config' }
+  }
+}
+
+export async function updateCommissionSettings(data: any) {
+  const payload = await getPayloadClient()
+  
+  try {
+    await payload.updateGlobal({
+      slug: 'commission-settings',
+      data: {
+        defaultServiceRate: Number(data.defaultServiceRate),
+        defaultProductRate: Number(data.defaultProductRate),
+        // Note: gradeRates handling might be complex if it's an array, 
+        // for now we might just handle defaults or need a more complex form
+      },
+    })
+    
+    revalidatePath('/webapp/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating commission settings:', error)
+    return { success: false, error: 'Failed to update settings' }
+  }
+}
+
+export async function updateIntegrationSettings(data: any) {
+  const payload = await getPayloadClient()
+  
+  try {
+    await payload.updateGlobal({
+      slug: 'integration-settings',
+      data: {
+        // SMS (Twilio)
+        twilioAccountSid: data.twilioAccountSid,
+        twilioAuthToken: data.twilioAuthToken,
+        twilioFromNumber: data.twilioFromNumber,
+
+        // Online Consultation
+        enableOnlineConsultation: data.enableOnlineConsultation === 'on' || data.enableOnlineConsultation === true,
+        consultationEnableGoogleMeet: data.consultationEnableGoogleMeet === 'on' || data.consultationEnableGoogleMeet === true,
+        consultationEnableZoom: data.consultationEnableZoom === 'on' || data.consultationEnableZoom === true,
+        consultationEnableZalo: data.consultationEnableZalo === 'on' || data.consultationEnableZalo === true,
+        consultationEnableJitsi: data.consultationEnableJitsi === 'on' || data.consultationEnableJitsi === true,
+        consultationEnableInternal: data.consultationEnableInternal === 'on' || data.consultationEnableInternal === true,
+        consultationDefaultPlatform: data.consultationDefaultPlatform,
+        
+        // Zoom Integration
+        zoomApiKey: data.zoomApiKey,
+        zoomApiSecret: data.zoomApiSecret,
+        
+        // Google Meet Integration
+        googleMeetClientId: data.googleMeetClientId,
+        googleMeetClientSecret: data.googleMeetClientSecret,
+
+        // Live Support (Video/Chat)
+        enableLiveSupportVideo: data.enableLiveSupportVideo === 'on' || data.enableLiveSupportVideo === true,
+        supportEnableGoogleMeet: data.supportEnableGoogleMeet === 'on' || data.supportEnableGoogleMeet === true,
+        supportEnableZoom: data.supportEnableZoom === 'on' || data.supportEnableZoom === true,
+        supportEnableZalo: data.supportEnableZalo === 'on' || data.supportEnableZalo === true,
+        supportEnableJitsi: data.supportEnableJitsi === 'on' || data.supportEnableJitsi === true,
+        supportEnableInternal: data.supportEnableInternal === 'on' || data.supportEnableInternal === true,
+        supportDefaultPlatform: data.supportDefaultPlatform,
+
+        // Social Channels
+        whatsappApiToken: data.whatsappApiToken,
+        whatsappPhoneNumberId: data.whatsappPhoneNumberId,
+        whatsappVerifyToken: data.whatsappVerifyToken,
+        zaloOaSecret: data.zaloOaSecret,
+        zaloOaAccessToken: data.zaloOaAccessToken,
+
+        // AI (OpenAI/Gemini)
+        openaiApiKey: data.openaiApiKey,
+        geminiApiKey: data.geminiApiKey,
+        primaryAIProvider: data.primaryAIProvider,
+        openaiModel: data.openaiModel,
+        geminiModel: data.geminiModel,
+
+        // Marketing
+        facebookPixelId: data.facebookPixelId,
+        googleAnalyticsId: data.googleAnalyticsId,
+      },
+    })
+    
+    revalidatePath('/webapp/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating integration settings:', error)
+    return { success: false, error: 'Failed to update settings' }
+  }
+}
+
+export async function updateHrSettings(data: any) {
+  const payload = await getPayloadClient()
+  
+  try {
+    await payload.updateGlobal({
+      slug: 'hr-settings',
+      data: {
+        standardWorkHours: Number(data.standardWorkHours),
+        allowRemoteCheckin: data.allowRemoteCheckin === 'on' || data.allowRemoteCheckin === true,
+        checkinGracePeriod: Number(data.checkinGracePeriod),
+        overtimeMultiplier: Number(data.overtimeMultiplier),
+        payPeriod: data.payPeriod,
+        currency: data.currency,
+        requireApprovalForLeave: data.requireApprovalForLeave === 'on' || data.requireApprovalForLeave === true,
+        annualLeaveDays: Number(data.annualLeaveDays),
+      },
+    })
+    
+    revalidatePath('/webapp/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating HR settings:', error)
+    return { success: false, error: 'Failed to update settings' }
+  }
+}
+
+export async function updateInventorySettings(data: any) {
+  const payload = await getPayloadClient()
+  
+  try {
+    await payload.updateGlobal({
+      slug: 'inventory-settings',
+      data: {
+        lowStockThreshold: Number(data.lowStockThreshold),
+        enableAutoReorder: data.enableAutoReorder === 'on' || data.enableAutoReorder === true,
+        stockValuationMethod: data.stockValuationMethod,
+        defaultTaxRate: Number(data.defaultTaxRate),
+        requirePOApproval: data.requirePOApproval === 'on' || data.requirePOApproval === true,
+      },
+    })
+    
+    revalidatePath('/webapp/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating inventory settings:', error)
+    return { success: false, error: 'Failed to update settings' }
+  }
+}
+
+export async function updateMarketingSettings(data: any) {
+  const payload = await getPayloadClient()
+  
+  try {
+    await payload.updateGlobal({
+      slug: 'marketing-settings',
+      data: {
+        enableLoyaltyProgram: data.enableLoyaltyProgram === 'on' || data.enableLoyaltyProgram === true,
+        pointsPerCurrencyUnit: Number(data.pointsPerCurrencyUnit),
+        redemptionRate: Number(data.redemptionRate),
+        defaultEmailSender: data.defaultEmailSender,
+        smsProvider: data.smsProvider,
+      },
+    })
+    
+    revalidatePath('/webapp/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating marketing settings:', error)
+    return { success: false, error: 'Failed to update settings' }
+  }
+}
+
+export async function updateTipSettings(data: any) {
+  const payload = await getPayloadClient()
+  
+  try {
+    await payload.updateGlobal({
+      slug: 'tip-settings',
+      data: {
+        eligibility: {
+          allowedRoles: data.allowedRoles, // Expecting array of strings
+        },
+        distribution: {
+          defaultMethod: data.defaultMethod,
+        },
+        digitalTipFee: Number(data.digitalTipFee),
+      },
+    })
+    
+    revalidatePath('/webapp/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating tip settings:', error)
+    return { success: false, error: 'Failed to update settings' }
   }
 }

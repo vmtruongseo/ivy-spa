@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, isValidElement } from "react";
 import { ChevronDown, MessageCircle, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useBooking } from "@/components/features/booking/BookingContext";
 import { FAQItem } from "@/types/faq";
+import { RichText } from "@/components/ui/RichText";
 
 const DEFAULT_FAQS: FAQItem[] = [
 	{
@@ -216,9 +217,11 @@ const DEFAULT_FAQS: FAQItem[] = [
 
 interface FAQAccordionProps {
   items?: FAQItem[];
+  showHeader?: boolean;
+  className?: string;
 }
 
-export default function FAQAccordion({ items = DEFAULT_FAQS }: FAQAccordionProps) {
+export default function FAQAccordion({ items = DEFAULT_FAQS, showHeader = true, className }: FAQAccordionProps) {
 	const [openIndex, setOpenIndex] = useState<number | null>(0);
   const { openBooking } = useBooking();
 
@@ -227,9 +230,10 @@ export default function FAQAccordion({ items = DEFAULT_FAQS }: FAQAccordionProps
 	};
 
 	return (
-		<section className="py-20 bg-ivy-body dark:bg-ivy-body-dark">
+		<section className={cn("py-20 bg-ivy-body dark:bg-ivy-body-dark", className)}>
 			<div className="container mx-auto px-6 max-w-[900px]">
 				{/* Header */}
+				{showHeader && (
 				<div className="text-center mb-12">
 					<span className="inline-block px-4 py-1.5 bg-[rgba(10,186,181,0.1)] text-ivy-primary font-montserrat text-sm font-semibold uppercase tracking-widest rounded-full mb-4">
 						Câu Hỏi Thường Gặp
@@ -242,6 +246,7 @@ export default function FAQAccordion({ items = DEFAULT_FAQS }: FAQAccordionProps
 						Những câu hỏi phổ biến nhất từ khách hàng về dịch vụ của IVY
 					</p>
 				</div>
+				)}
 
 				{/* FAQ List */}
 				<div className="flex flex-col gap-4 mb-12">
@@ -279,11 +284,11 @@ export default function FAQAccordion({ items = DEFAULT_FAQS }: FAQAccordionProps
 								)}
 							>
 								<div className="p-7 pt-0 font-futura text-[15px] leading-relaxed text-gray-600 dark:text-gray-300">
-                {typeof faq.answer === 'string' ? (
-                  <div dangerouslySetInnerHTML={{ __html: faq.answer }} />
-                ) : (
-                  faq.answer
-                )}
+                  {isValidElement(faq.answer) ? (
+                    faq.answer
+                  ) : (
+                    <RichText content={faq.answer} />
+                  )}
 							</div>
 							</div>
 						</div>

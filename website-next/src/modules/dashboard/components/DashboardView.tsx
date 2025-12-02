@@ -1,11 +1,16 @@
 "use client"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { QuickActions } from "./QuickActions"
 import { RecentActivity } from "./RecentActivity"
+import { SystemStatusTab } from "./SystemStatusTab"
+import { SyncAIButtonWebapp } from "@/src/modules/support/components/SyncAIButtonWebapp"
+import { useEffect, useState } from "react"
 import { DollarSign, Users, Calendar, ShoppingBag, Activity, FileText, Star, Megaphone, TrendingUp } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
+import Link from "next/link"
 
 interface DashboardData {
   revenue: any
@@ -15,12 +20,32 @@ interface DashboardData {
   reviews: any
   treatments: any
   marketing: any
+  topServices: any[]
+  topProducts: any[]
+  topStaff: any[]
   recentActivities: any[]
   currency: string
 }
 
 export function DashboardView({ data }: { data: DashboardData }) {
-  const { revenue, bookings, orders, customers, reviews, treatments, marketing, recentActivities, currency } = data
+  const { revenue, bookings, orders, customers, reviews, treatments, marketing, topServices, topProducts, topStaff, recentActivities, currency } = data
+  const [systemHealth, setSystemHealth] = useState<'healthy' | 'degraded' | 'down' | 'unknown'>('unknown')
+
+  useEffect(() => {
+    fetch('/api/system-status')
+      .then(res => res.json())
+      .then(data => setSystemHealth(data.overall))
+      .catch(() => setSystemHealth('unknown'))
+  }, [])
+
+  const getHealthColor = (status: string) => {
+    switch (status) {
+      case 'healthy': return 'bg-green-500'
+      case 'degraded': return 'bg-yellow-500'
+      case 'down': return 'bg-red-500'
+      default: return 'bg-gray-300'
+    }
+  }
 
   const formatMoney = (amount: number) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: currency || 'VND' }).format(amount)
@@ -34,7 +59,10 @@ export function DashboardView({ data }: { data: DashboardData }) {
           <h2 className="text-3xl font-bold tracking-tight">Executive Dashboard</h2>
           <p className="text-muted-foreground">360° Business Overview</p>
         </div>
-        <QuickActions />
+        <div className="flex items-center gap-2">
+          <SyncAIButtonWebapp />
+          <QuickActions />
+        </div>
       </div>
 
       {/* KPI Cards - Row 1: Financial & Operational */}
@@ -150,6 +178,14 @@ export function DashboardView({ data }: { data: DashboardData }) {
               <TabsTrigger value="bookings">Bookings</TabsTrigger>
               <TabsTrigger value="orders">Orders</TabsTrigger>
               <TabsTrigger value="customers">Customers</TabsTrigger>
+              <TabsTrigger value="services">Top Services</TabsTrigger>
+              <TabsTrigger value="products">Top Products</TabsTrigger>
+              <TabsTrigger value="staff">Top Staff</TabsTrigger>
+              <TabsTrigger value="reviews">Reviews</TabsTrigger>
+              <TabsTrigger value="system" className="flex items-center gap-2">
+                System Status
+                <span className={`h-2 w-2 rounded-full ${getHealthColor(systemHealth)}`} />
+              </TabsTrigger>
             </TabsList>
             
             <TabsContent value="marketing" className="space-y-4">
@@ -179,8 +215,11 @@ export function DashboardView({ data }: { data: DashboardData }) {
 
             <TabsContent value="bookings" className="space-y-4">
               <Card>
-                <CardHeader>
+                <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle>Recent Bookings</CardTitle>
+                  <Link href="/webapp/bookings">
+                    <Button variant="outline" size="sm">View Calendar</Button>
+                  </Link>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -211,8 +250,11 @@ export function DashboardView({ data }: { data: DashboardData }) {
 
             <TabsContent value="orders" className="space-y-4">
               <Card>
-                <CardHeader>
+                <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle>Recent Orders</CardTitle>
+                  <Link href="/webapp/orders">
+                    <Button variant="outline" size="sm">View Orders</Button>
+                  </Link>
                 </CardHeader>
                 <CardContent>
                    <div className="space-y-4">
@@ -238,8 +280,11 @@ export function DashboardView({ data }: { data: DashboardData }) {
 
             <TabsContent value="customers" className="space-y-4">
                <Card>
-                <CardHeader>
+                <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle>Top Spenders</CardTitle>
+                  <Link href="/webapp/customers">
+                    <Button variant="outline" size="sm">View Customers</Button>
+                  </Link>
                 </CardHeader>
                 <CardContent>
                    <div className="space-y-4">
@@ -262,6 +307,95 @@ export function DashboardView({ data }: { data: DashboardData }) {
               </Card>
             </TabsContent>
 
+            <TabsContent value="services" className="space-y-4">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <CardTitle>Top Performing Services</CardTitle>
+                  <Link href="/webapp/services">
+                    <Button variant="outline" size="sm">View All Services</Button>
+                  </Link>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {topServices?.map((service: any, i: number) => (
+                      <div key={i} className="flex items-center justify-between border-b pb-4 last:border-0">
+                        <div className="flex items-center gap-3">
+                          <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
+                            {i + 1}
+                          </div>
+                          <div>
+                            <p className="font-medium">{service.name}</p>
+                            <p className="text-sm text-muted-foreground">{service.count} bookings</p>
+                          </div>
+                        </div>
+                        <p className="font-medium">{formatMoney(service.revenue)}</p>
+                      </div>
+                    ))}
+                    {(!topServices || topServices.length === 0) && <p className="text-muted-foreground text-center py-4">No service data available.</p>}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="products" className="space-y-4">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <CardTitle>Top Selling Products</CardTitle>
+                  <Button variant="outline" size="sm">View Inventory</Button>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {topProducts?.map((product: any, i: number) => (
+                      <div key={i} className="flex items-center justify-between border-b pb-4 last:border-0">
+                        <div className="flex items-center gap-3">
+                          <div className="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold">
+                            {i + 1}
+                          </div>
+                          <div>
+                            <p className="font-medium">{product.name}</p>
+                            <p className="text-sm text-muted-foreground">{product.count} sold</p>
+                          </div>
+                        </div>
+                        <p className="font-medium">{formatMoney(product.revenue)}</p>
+                      </div>
+                    ))}
+                    {(!topProducts || topProducts.length === 0) && <p className="text-muted-foreground text-center py-4">No product data available.</p>}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="staff" className="space-y-4">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <CardTitle>Top Performing Staff</CardTitle>
+                  <Button variant="outline" size="sm">View Team</Button>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {topStaff?.map((staff: any, i: number) => (
+                      <div key={i} className="flex items-center justify-between border-b pb-4 last:border-0">
+                        <div className="flex items-center gap-3">
+                          <div className="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold">
+                            {i + 1}
+                          </div>
+                          <div>
+                            <p className="font-medium">{staff.name}</p>
+                            <p className="text-sm text-muted-foreground">{staff.role}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-medium">{formatMoney(staff.salesRevenue)}</p>
+                          <p className="text-xs text-muted-foreground">{staff.servicesPerformed} services</p>
+                        </div>
+                      </div>
+                    ))}
+                    {(!topStaff || topStaff.length === 0) && <p className="text-muted-foreground text-center py-4">No staff data available.</p>}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
             <TabsContent value="posts" className="space-y-4">
               <Card>
                 <CardHeader>
@@ -271,6 +405,9 @@ export function DashboardView({ data }: { data: DashboardData }) {
                   <p className="text-muted-foreground text-center py-4">No recent articles.</p>
                 </CardContent>
               </Card>
+            </TabsContent>
+            <TabsContent value="system" className="space-y-4">
+              <SystemStatusTab />
             </TabsContent>
           </Tabs>
         </div>

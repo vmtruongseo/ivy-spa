@@ -19,6 +19,7 @@ interface QuickCheckInProps {
     onCheckIn: (identifier: string, type: 'phone' | 'qr') => void;
     onCheckout?: (booking: Booking) => void;
     onCreateWalkIn?: (phoneNumber: string) => void;
+    searchQuery?: string;
 }
 
 interface Booking {
@@ -52,7 +53,7 @@ interface Booking {
     }[];
 }
 
-export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn }: QuickCheckInProps) {
+export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, searchQuery }: QuickCheckInProps) {
     const [mode, setMode] = useState<'phone' | 'qr'>('phone');
     const [inputValue, setInputValue] = useState('');
     const [isScanning, setIsScanning] = useState(false);
@@ -71,6 +72,24 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn }: 
             inputRef.current?.focus();
         }
     }, [mode]);
+
+    // Handle global search query
+    useEffect(() => {
+        if (searchQuery !== undefined) {
+            setInputValue(searchQuery);
+            
+            const timer = setTimeout(() => {
+                if (searchQuery.length >= 3) {
+                    handleSubmit(searchQuery);
+                } else if (searchQuery.length === 0) {
+                    setSearchResults([]);
+                    setHasSearched(false);
+                }
+            }, 500);
+
+            return () => clearTimeout(timer);
+        }
+    }, [searchQuery]);
 
     const handleNumberClick = (num: string) => {
         setInputValue(prev => prev + num);

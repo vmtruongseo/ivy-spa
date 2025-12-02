@@ -56,6 +56,24 @@ const Categories: CollectionConfig = {
         position: 'sidebar',
       },
     },
+    {
+      name: 'isFeatured',
+      type: 'checkbox',
+      label: 'Featured Category',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'order',
+      type: 'number',
+      label: 'Display Order',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+      },
+    },
   ],
 };
 

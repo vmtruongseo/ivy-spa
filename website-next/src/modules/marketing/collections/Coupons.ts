@@ -22,6 +22,22 @@ const Coupons: CollectionConfig = {
       },
     },
     {
+      name: 'title',
+      type: 'text',
+      localized: true,
+      admin: {
+        description: 'Public title for the coupon (e.g., New Member Offer)',
+      },
+    },
+    {
+      name: 'description',
+      type: 'textarea',
+      localized: true,
+      admin: {
+        description: 'Public description for the coupon',
+      },
+    },
+    {
       name: 'type',
       type: 'select',
       options: [

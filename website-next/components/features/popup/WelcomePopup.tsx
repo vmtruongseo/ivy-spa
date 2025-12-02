@@ -7,7 +7,8 @@ import Image from 'next/image';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Location } from '@/payload-types';
+import { Location } from '@/types/global';
+import { findNearestLocation } from "@/lib/booking-utils";
 
 interface WelcomePopupProps {
   locations?: Location[];
@@ -58,6 +59,35 @@ export function WelcomePopup({ locations = [] }: WelcomePopupProps) {
       // Save preferences logic here
       handleClose();
     }
+  };
+
+  const handleFindNearest = () => {
+    if (!navigator.geolocation) {
+      alert('Trình duyệt của bạn không hỗ trợ định vị.');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        
+        // Use shared utility
+        // Cast locations to any because of type mismatch between payload-types and global types
+        const result = findNearestLocation(latitude, longitude, locations as any);
+
+        if (result) {
+          setLocation(result.location.id);
+          // Optional: Show a toast or message
+          // alert(`Đã tìm thấy chi nhánh gần nhất: ${result.location.name} (${result.distance.toFixed(1)}km)`);
+        } else {
+          alert('Không tìm thấy tọa độ của các chi nhánh.');
+        }
+      },
+      (error) => {
+        console.error('Error getting location:', error);
+        alert('Không thể lấy vị trí của bạn. Vui lòng chọn thủ công.');
+      }
+    );
   };
 
   return (
@@ -125,13 +155,17 @@ export function WelcomePopup({ locations = [] }: WelcomePopupProps) {
                 <option value="" disabled>Chọn chi nhánh của bạn...</option>
                 {locations.map((loc) => (
                   <option key={loc.id} value={loc.id}>
-                    {loc.name}
+                    {typeof loc.name === 'string' ? loc.name : loc.name?.vi || loc.name?.en || "Chi nhánh"}
                   </option>
                 ))}
               </select>
               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             </div>
-            <button className="flex items-center gap-1.5 text-sm text-ivy-primary font-medium hover:underline mt-2">
+            <button 
+              type="button"
+              onClick={handleFindNearest}
+              className="flex items-center gap-1.5 text-sm text-ivy-primary font-medium hover:underline mt-2"
+            >
               <Crosshair className="w-3 h-3" />
               Tìm chi nhánh gần nhất
             </button>

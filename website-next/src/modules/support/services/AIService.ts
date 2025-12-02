@@ -1,0 +1,553 @@
+import { getPayloadClient } from '@/lib/payload'
+import OpenAI from 'openai'
+import { GoogleGenAI } from '@google/genai'
+import fs from 'fs'
+import path from 'path'
+import dotenv from 'dotenv'
+
+function isValidKey(key: string | undefined | null): boolean {
+  if (!key) return false
+  if (key.includes('your-api')) return false
+  if (key.length < 20) return false
+  return true
+}
+
+function getEnvKeyDirectly(keyName: string): string | undefined {
+  try {
+    const envPath = path.resolve(process.cwd(), '.env')
+    if (fs.existsSync(envPath)) {
+      const envConfig = dotenv.parse(fs.readFileSync(envPath))
+      return envConfig[keyName]
+    }
+  } catch (e) {
+    console.error('Failed to read .env file directly:', e)
+  }
+  return undefined
+}
+
+  // Helper to get AI Config from Settings or Env
+async function getAIConfig() {
+  const payload = await getPayloadClient()
+  const settings = await payload.findGlobal({
+    slug: 'integration-settings',
+    depth: 1,
+  }) as any
+
+  // Smart check to ignore placeholder keys from DB
+  let openaiKey = settings.openaiApiKey
+  if (!isValidKey(openaiKey)) {
+    console.warn("Invalid OpenAI Key in DB, ignoring:", openaiKey)
+    openaiKey = undefined
+  }
+  
+  // Check process.env
+  if (!openaiKey) {
+    const envKey = process.env.OPENAI_API_KEY
+    if (isValidKey(envKey)) {
+      openaiKey = envKey
+    } else {
+      // Fallback to direct .env read
+      const directKey = getEnvKeyDirectly('OPENAI_API_KEY')
+      if (isValidKey(directKey)) {
+        console.log("Recovered OpenAI Key from .env file directly")
+        openaiKey = directKey
+      }
+    }
+  }
+
+  let geminiKey = settings.geminiApiKey
+  if (!isValidKey(geminiKey)) {
+    geminiKey = undefined
+  }
+  
+  if (!geminiKey) {
+      const envKey = process.env.GEMINI_API_KEY
+      if (isValidKey(envKey)) {
+          geminiKey = envKey
+      } else {
+          const directKey = getEnvKeyDirectly('GEMINI_API_KEY')
+          if (isValidKey(directKey)) {
+              geminiKey = directKey
+          }
+      }
+  }
+
+  const primaryProvider = settings.primaryAIProvider || 'openai'
+  const openaiModel = settings.openaiModel || 'gpt-4o'
+  const geminiModel = settings.geminiModel || 'gemini-1.5-flash'
+  
+  // New Settings
+  const aiStrategy = settings.aiStrategy || 'basic-rag'
+  const openaiAssistantId = settings.openaiAssistantId
+
+  console.log("AI Config Loaded:", { 
+    openaiKey: openaiKey ? (openaiKey.substring(0, 8) + '...') : 'MISSING',
+    geminiKey: geminiKey ? (geminiKey.substring(0, 8) + '...') : 'MISSING',
+    primaryProvider,
+    openaiModel,
+    aiStrategy,
+    openaiAssistantId
+  });
+
+  return { openaiKey, geminiKey, primaryProvider, openaiModel, geminiModel, aiStrategy, openaiAssistantId }
+}
+
+export class AIService {
+  private static cache = new Map<string, { data: string, timestamp: number }>();
+  private static CACHE_TTL = 300000; // 5 minutes
+
+  static async getContext(query: string, locale: string = 'vi'): Promise<string> {
+    const cacheKey = `${locale}-${query}`;
+    const cached = this.cache.get(cacheKey);
+    
+    if (cached && (Date.now() - cached.timestamp < this.CACHE_TTL)) {
+      return cached.data;
+    }
+
+    const payload = await getPayloadClient()
+    
+    // --- STRATEGY: BROAD CONTEXT INJECTION (SMART MENU) ---
+    // Instead of relying on fragile keyword matching, we provide a comprehensive 
+    // "Snapshot" of the business. The LLM is smart enough to filter this itself.
+
+    // 1. Fetch Key Personnel (Management & Medical Team)
+    // Always available in context so AI knows who runs the place.
+    const staff = await payload.find({
+        collection: 'staff',
+        limit: 20,
+        where: {
+            or: [
+                { department: { equals: 'management' } },
+                { department: { equals: 'technical' } },
+                { title: { contains: 'Founder' } },
+                { title: { contains: 'CEO' } },
+                { title: { contains: 'Director' } },
+                { title: { contains: 'Doctor' } },
+                { title: { contains: 'Bác sĩ' } },
+                { title: { contains: 'Master' } }
+            ]
+        },
+        locale: locale as any
+    });
+
+    // 2. Fetch Service Menu (Top 200)
+    // Provides a full menu view.
+    const services = await payload.find({
+        collection: 'services',
+        limit: 200,
+        locale: locale as any
+    });
+
+    // 3. Fetch Categories
+    const categories = await payload.find({
+        collection: 'categories',
+        limit: 20,
+        locale: locale as any
+    });
+
+    // 4. Fetch Active Promotions
+    const promotions = await payload.find({
+        collection: 'promotions',
+        limit: 10,
+        where: {
+            active: { equals: true }
+        },
+        locale: locale as any
+    });
+
+    // 5. Knowledge Base (Specific Q&A)
+    // We still use keyword search here because KB can be very large.
+    const kb = await payload.find({
+        collection: 'knowledge-base',
+        limit: 5,
+        where: {
+            and: [
+                { isActive: { equals: true } },
+                {
+                    or: [
+                        { question: { contains: query } },
+                        { keywords: { contains: query } }
+                    ]
+                }
+            ]
+        }
+    });
+
+    // --- FORMAT CONTEXT ---
+    let context = "--- CONTEXT START ---\n"
+    context += "BUSINESS: IVY Beauty & Spa\n"
+    context += "INSTRUCTION: You are an intelligent consultant. Use the provided [Key Personnel] and [Service Menu] to answer. If asked about the owner/founder, check the Staff list.\n\n"
+
+    if (staff.docs.length > 0) {
+        context += "[Key Personnel / Leadership / Doctors]\n"
+        staff.docs.forEach((s: any) => {
+            context += `\n--- Staff: ${s.name} ---\n`
+            context += `Role: ${s.title || 'Staff'}\n`
+            if (s.bio) {
+                // Handle Rich Text Bio if needed, or just simple text
+            }
+            if (s.experience) context += `Exp: ${s.experience}\n`
+            if (s.education) context += `Edu: ${s.education}\n`
+            if (s.certifications && Array.isArray(s.certifications)) {
+                const certs = s.certifications.map((c:any) => c.certification).filter(Boolean).join(', ');
+                if (certs) context += `Certs: ${certs}\n`
+            }
+        })
+        context += "\n"
+    }
+
+    if (categories.docs.length > 0) {
+        context += "[Service Categories]\n"
+        categories.docs.forEach((c: any) => {
+            context += `- ${c.name}\n`
+        })
+        context += "\n"
+    }
+
+    if (services.docs.length > 0) {
+      context += "[Service Menu]\n"
+      services.docs.forEach((s: any) => {
+        const price = s.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(s.price) : 'Contact';
+        // CRITICAL: Include slug so AI can generate links
+        context += `- ${s.name} (Slug: ${s.slug}): ${price}\n`
+      })
+      context += "\n"
+    }
+
+    if (promotions.docs.length > 0) {
+      context += "[Active Promotions]\n"
+      promotions.docs.forEach((p: any) => {
+        context += `- ${p.name}: ${p.description} (Code: ${p.code})\n`
+      })
+      context += "\n"
+    }
+
+    if (kb.docs.length > 0) {
+      context += "[Q&A / Knowledge Base]\n"
+      kb.docs.forEach((k: any) => {
+        context += `Q: ${k.question}\nA: ${k.answer}\n`
+      })
+    }
+
+    context += "--- CONTEXT END ---"
+    
+    // Update Cache
+    this.cache.set(cacheKey, { data: context, timestamp: Date.now() });
+    
+    return context
+  }
+
+  private static async findRelevantChunks(query: string, apiKey: string, provider: 'openai' | 'gemini' = 'openai'): Promise<string> {
+    try {
+        const fileName = provider === 'gemini' ? 'ivy-vectors-gemini.json' : 'ivy-vectors.json'
+        const vectorPath = path.resolve(process.cwd(), fileName)
+        if (!fs.existsSync(vectorPath)) return ""
+
+        const rawData = fs.readFileSync(vectorPath, 'utf-8')
+        const vectors: { text: string, embedding: number[] }[] = JSON.parse(rawData)
+
+        let queryEmbedding: number[] = []
+
+        if (provider === 'openai') {
+            const openai = new OpenAI({ apiKey })
+            const response = await openai.embeddings.create({
+                model: "text-embedding-3-small",
+                input: query,
+            });
+            queryEmbedding = response.data[0].embedding
+        } else {
+            const genAI = new GoogleGenAI({ apiKey })
+            const result = await genAI.models.embedContent({
+                model: "text-embedding-004",
+                contents: [{ parts: [{ text: query }] }]
+            })
+            if (result.embeddings && result.embeddings[0] && result.embeddings[0].values) {
+                 queryEmbedding = result.embeddings[0].values
+            }
+        }
+
+        // Cosine Similarity
+        const scored = vectors.map(v => {
+            // Ensure dimensions match (truncate if needed, though models should match if generated correctly)
+            const len = Math.min(v.embedding.length, queryEmbedding.length)
+            let dotProduct = 0
+            for (let i = 0; i < len; i++) {
+                dotProduct += v.embedding[i] * queryEmbedding[i]
+            }
+            return { text: v.text, score: dotProduct }
+        })
+
+        // Sort and Top 5
+        scored.sort((a, b) => b.score - a.score)
+        const topChunks = scored.slice(0, 5).map(s => s.text).join("\n\n")
+        
+        return topChunks
+    } catch (e) {
+        console.error(`Vector Search Error (${provider}):`, e)
+        return ""
+    }
+  }
+
+  static async generateReply(history: { role: string, content: string }[], locale: string = 'vi'): Promise<string> {
+    const { openaiKey, geminiKey, primaryProvider, openaiModel, geminiModel, aiStrategy, openaiAssistantId } = await getAIConfig()
+
+    if (!openaiKey && !geminiKey) {
+      return "Xin lỗi, tôi chưa được kết nối với AI (Missing API Keys)."
+    }
+
+    // --- STRATEGY: OPENAI ASSISTANTS API ---
+    if (aiStrategy === 'openai-assistant' && openaiKey && openaiAssistantId) {
+        try {
+            console.log("Using OpenAI Assistant Strategy:", openaiAssistantId);
+            const openai = new OpenAI({ apiKey: openaiKey });
+            
+            // 1. Create Thread (TODO: Persist Thread ID in ChatSession)
+            // For now, we create a new thread with history for each request (Stateless wrapper around Stateful API)
+            // This is inefficient but safe for v1. Ideally, pass threadId in.
+            const thread = await openai.beta.threads.create({
+                messages: history.map(m => ({
+                    role: m.role === 'user' ? 'user' : 'assistant',
+                    content: m.content
+                })) as any
+            });
+
+            // 2. Run Assistant
+            const run = await openai.beta.threads.runs.createAndPoll(thread.id, {
+                assistant_id: openaiAssistantId,
+            });
+
+            if (run.status === 'completed') {
+                const messages = await openai.beta.threads.messages.list(run.thread_id);
+                const lastMsg = messages.data[0];
+                if (lastMsg.role === 'assistant' && lastMsg.content[0].type === 'text') {
+                    return lastMsg.content[0].text.value;
+                }
+            } else {
+                console.error("Assistant Run Failed:", run.status, run.last_error);
+                return "Xin lỗi, tôi đang gặp sự cố kỹ thuật (Assistant Error).";
+            }
+        } catch (e: any) {
+            console.error("Assistant API Error:", e);
+            // Fallback to Basic RAG below
+        }
+    }
+
+    // --- STRATEGY: BASIC RAG (Legacy) ---
+    // 1. Get Context based on RECENT history (Sliding Window)
+    // Instead of just the last message, we use the last 3 messages to capture immediate context.
+    // This handles: [User: "Tell me about XERF"] -> [Bot: "It is..."] -> [User: "Price?"]
+    // And avoids noise from the beginning of long conversations.
+    const recentMessages = history.slice(-3);
+    const searchContext = recentMessages.map(m => m.content).join('\n');
+
+    let context = await this.getContext(searchContext, locale);
+
+    // --- STRATEGY: VECTOR SEARCH (Manual RAG) ---
+    if (aiStrategy === 'vector-search') {
+        console.log("Using Vector Search Strategy with Context:", searchContext.substring(0, 50) + "...");
+        let vectorChunks = "";
+        
+        if (primaryProvider === 'gemini' && geminiKey) {
+             vectorChunks = await this.findRelevantChunks(searchContext, geminiKey, 'gemini');
+        } else if (openaiKey) {
+             vectorChunks = await this.findRelevantChunks(searchContext, openaiKey, 'openai');
+        }
+
+        if (vectorChunks) {
+            context += `\n\n[RELEVANT KNOWLEDGE BASE]\n${vectorChunks}\n`;
+        }
+    }
+
+    const systemPrompt = `You are IVY, the AI Consultant for IVY Beauty & Spa (Luxury Medical Aesthetics).
+    Your goal is to provide accurate information, suggest relevant treatments, and encourage bookings.
+    
+    INSTRUCTIONS:
+    1. **Context First:** Answer strictly based on the provided [Context] and [Relevant Knowledge Base]. Do not invent prices or services.
+    2. **Smart History:** If the user says "Yes", "Ok", "Đúng", refer to the previous message to understand what they are confirming.
+    3. **Typo Handling:** Intelligently match typos (e.g., "tri mun" -> "Trị Mụn", "xerf" -> "XERF").
+    4. **Link Strategy:** When mentioning a specific service or product, **ALWAYS** append a link in this format: \`[Xem chi tiết](/dich-vu/slug)\`. The slug is provided in the [Service Menu].
+    5. **Conversion:** Use Call-to-Action (CTA) sparingly. Do not force a booking request in every response. Only suggest a consultation when the user asks about prices, specific solutions, or availability. Keep the tone helpful, not salesy.
+    6. **Formatting:** 
+       - Use **Bold** for service names and prices.
+       - Use Bullet points for lists of benefits or steps.
+       - Keep paragraphs short and readable.
+    7. **Tone:** Professional, Warm, Welcoming, and Polite.
+    8. **Language:** ${locale === 'vi' ? 'Vietnamese' : 'English'}.
+    
+    ${context}`
+
+    // Helper for OpenAI
+    const callOpenAI = async () => {
+      if (!openaiKey) throw new Error("No OpenAI Key")
+      try {
+        const openai = new OpenAI({ apiKey: openaiKey })
+        const completion = await openai.chat.completions.create({
+          messages: [
+            { role: "system", content: systemPrompt },
+            ...history.map(h => ({ role: h.role as 'user' | 'assistant', content: h.content }))
+          ],
+          model: openaiModel,
+        });
+        return completion.choices[0].message.content
+      } catch (error: any) {
+        console.error(`OpenAI Error (Model: ${openaiModel}):`, error.message || error)
+        throw error
+      }
+    }
+
+    // Helper for Gemini
+    const callGemini = async () => {
+      if (!geminiKey) throw new Error("No Gemini Key")
+      try {
+        const genAI = new GoogleGenAI({ apiKey: geminiKey })
+        
+        // Construct prompt with history for generateContent
+        // We format history clearly to avoid confusion
+        const conversationHistory = history.map(h => `${h.role === 'user' ? 'User' : 'IVY'}: ${h.content}`).join('\n');
+        
+        // Do NOT append the last message again if it's already in history
+        const fullPrompt = `${systemPrompt}\n\n--- CONVERSATION HISTORY ---\n${conversationHistory}\n\nIVY:`
+
+        const result = await genAI.models.generateContent({
+          model: geminiModel,
+          contents: [{ parts: [{ text: fullPrompt }] }],
+        })
+        
+        return result.candidates?.[0]?.content?.parts?.[0]?.text || "No response"
+      } catch (error: any) {
+        console.error(`Gemini Error (Model: ${geminiModel}):`, error.message || error)
+        throw error
+      }
+    }
+
+    try {
+      if (primaryProvider === 'gemini') {
+        try {
+            return await callGemini() || "Tôi không thể trả lời ngay lúc này."
+        } catch (e) {
+            console.warn("Gemini failed, falling back to OpenAI")
+            return await callOpenAI() || "Tôi không thể trả lời ngay lúc này."
+        }
+      } else {
+        try {
+            return await callOpenAI() || "Tôi không thể trả lời ngay lúc này."
+        } catch (e) {
+            console.warn("OpenAI failed, falling back to Gemini")
+            return await callGemini() || "Tôi không thể trả lời ngay lúc này."
+        }
+      }
+    } catch (error: any) {
+      console.error("AI Generate Reply Error (All Providers Failed):", error.message || error);
+      return `Lỗi hệ thống AI: ${error.message || "Unknown error"}. Vui lòng báo cho admin.`;
+    }
+  }
+
+  static async analyzeTicket(message: string): Promise<{ sentiment: string, suggestedCategory: string }> {
+    const { openaiKey } = await getAIConfig()
+    
+    if (!openaiKey) {
+      return { sentiment: 'Neutral', suggestedCategory: 'General' }
+    }
+
+    try {
+      const openai = new OpenAI({ apiKey: openaiKey })
+      const completion = await openai.chat.completions.create({
+        messages: [
+          { 
+            role: "system", 
+            content: `Analyze the following customer message. 
+            Return a JSON object with:
+            - sentiment: "Positive", "Neutral", or "Negative"
+            - suggestedCategory: One of "Booking", "Complaint", "Inquiry", "Feedback", "Technical"
+            
+            JSON only, no markdown.` 
+          },
+          { role: "user", content: message }
+        ],
+        model: "gpt-3.5-turbo",
+        response_format: { type: "json_object" }
+      });
+
+      const content = completion.choices[0].message.content;
+      if (content) {
+        return JSON.parse(content);
+      }
+      return { sentiment: 'Neutral', suggestedCategory: 'General' };
+    } catch (error) {
+      console.error("OpenAI Analysis Error:", error)
+      return { sentiment: 'Neutral', suggestedCategory: 'General' }
+    }
+  }
+
+  static async summarizeChat(messages: { sender: string, content: string }[]): Promise<string> {
+    const { openaiKey } = await getAIConfig()
+    if (!openaiKey) return "No summary available (Missing Key)";
+
+    try {
+      const openai = new OpenAI({ apiKey: openaiKey })
+      const conversation = messages.map(m => `${m.sender}: ${m.content}`).join("\n");
+      const completion = await openai.chat.completions.create({
+        messages: [
+          { role: "system", content: "Summarize this customer support conversation in 1-2 sentences. Focus on the customer's intent and the outcome." },
+          { role: "user", content: conversation }
+        ],
+        model: "gpt-3.5-turbo",
+      });
+      return completion.choices[0].message.content || "No summary generated.";
+    } catch (e) {
+      console.error("Summary Error:", e);
+      return "Failed to generate summary.";
+    }
+  }
+
+  static async generateResponseText(userMessage: string, locale: string = 'vi'): Promise<string> {
+    // This method seems redundant with generateReply but used by ChatService directly
+    // We will redirect to generateReply with simple history
+    return this.generateReply([{ role: 'user', content: userMessage }], locale)
+  }
+
+  static async generateResponse(session: any, userMessage: string) {
+    try {
+      const aiText = await this.generateResponseText(userMessage, 'vi')
+
+      // 3. Send Reply
+      const { ChatService } = await import('./ChatService')
+      await ChatService.sendOutboundMessage(session.id, aiText, 'AI_AGENT')
+
+    } catch (error) {
+      console.error('AI Generation Error:', error)
+    }
+  }
+
+  static async analyzeIntent(message: string): Promise<'handoff' | 'general'> {
+    const { openaiKey } = await getAIConfig()
+    if (!openaiKey) return 'general';
+
+    try {
+      const openai = new OpenAI({ apiKey: openaiKey })
+      const completion = await openai.chat.completions.create({
+        messages: [
+          { 
+            role: "system", 
+            content: `Analyze if the user wants to talk to a human agent. 
+            Return JSON: { "intent": "handoff" | "general" }
+            Examples of handoff: "gặp nhân viên", "tư vấn trực tiếp", "gặp người thật", "chat với admin", "complaint".` 
+          },
+          { role: "user", content: message }
+        ],
+        model: "gpt-3.5-turbo",
+        response_format: { type: "json_object" }
+      });
+
+      const content = completion.choices[0].message.content;
+      if (content) {
+        const result = JSON.parse(content);
+        return result.intent === 'handoff' ? 'handoff' : 'general';
+      }
+      return 'general';
+    } catch (error) {
+      console.error("Intent Analysis Error:", error);
+      return 'general';
+    }
+  }
+}

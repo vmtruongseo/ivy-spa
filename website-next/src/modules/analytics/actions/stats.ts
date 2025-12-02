@@ -329,10 +329,19 @@ export async function getCustomerStats(startDate?: Date, endDate?: Date) {
     // For now, we aggregate based on the fetched orders.
 
     orders.forEach(order => {
+        let id = '';
+        let name = 'Unknown Customer';
+
         if (order.customer && typeof order.customer !== 'string') {
-            const id = order.customer.id
-            const name = (order.customer as any).fullName || 'Unknown Customer'
-            
+            id = order.customer.id;
+            name = (order.customer as any).fullName || 'Unknown Customer';
+        } else if (order.customerInfo && order.customerInfo.fullName) {
+            // Fallback to customerInfo if relation is missing
+            id = order.customerInfo.phone || order.customerInfo.email || `guest-${order.id}`;
+            name = order.customerInfo.fullName;
+        }
+
+        if (id) {
             if (!customerStats.has(id)) {
                 customerStats.set(id, { name, totalSpent: 0, orderCount: 0 })
             }
@@ -491,5 +500,43 @@ export async function getMarketingStats(startDate?: Date, endDate?: Date) {
     return {
         activeCampaigns,
         funnel
+    }
+}
+
+export async function getSupportStats() {
+    const payload = await getPayloadClient()
+    
+    // Fetch Chat Sessions
+    const { docs: sessions } = await payload.find({
+        collection: 'chat-sessions',
+        limit: 1000,
+    })
+    
+    // Fetch Tickets (Contact Submissions)
+    const { docs: tickets } = await payload.find({
+        collection: 'contact-submissions',
+        limit: 1000,
+    })
+
+    const totalSessions = sessions.length
+    const resolvedSessions = sessions.filter(s => s.status === 'closed').length
+    const resolutionRate = totalSessions > 0 ? (resolvedSessions / totalSessions) * 100 : 0
+
+    const totalTickets = tickets.length
+    const resolvedTickets = tickets.filter(t => t.status === 'resolved').length
+    const ticketResolutionRate = totalTickets > 0 ? (resolvedTickets / totalTickets) * 100 : 0
+
+    // Mock Avg Response Time (in minutes) until we have real tracking
+    // In future: Calculate (First Agent Reply - User Message)
+    const avgResponseTime = 5.2 
+
+    return {
+        totalSessions,
+        resolvedSessions,
+        resolutionRate,
+        totalTickets,
+        resolvedTickets,
+        ticketResolutionRate,
+        avgResponseTime
     }
 }

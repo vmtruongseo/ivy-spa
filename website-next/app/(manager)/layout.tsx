@@ -7,6 +7,7 @@ import { Playfair, Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import "../globals.css";
 import { Providers } from '@/components/providers';
+import { getFinanceSettings } from '@/src/modules/core/api/getFinanceSettings';
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -45,6 +46,7 @@ export default async function ManagerLayout({
   children: React.ReactNode;
 }) {
   const session = await auth();
+  const financeSettings = await getFinanceSettings();
 
   if (!session?.user) {
     redirect("/login");
@@ -60,7 +62,7 @@ export default async function ManagerLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-gray-50`}>
-        <Providers>
+        <Providers financeSettings={financeSettings}>
           <div className="min-h-screen bg-gray-100 flex">
             {/* Sidebar */}
       <aside className="w-64 bg-white shadow-md hidden md:flex flex-col">

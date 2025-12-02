@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export function generateStaticParams() {
   return PRODUCT_CATEGORIES.map((category) => ({
-    slug: category.id,
+    slug: category.slug,
   }));
 }
 
@@ -92,7 +92,8 @@ export default async function ProductCategoryPage({ params }: PageProps) {
     if (catDocs.length > 0) {
       const catDoc = catDocs[0];
       category = {
-        id: catDoc.slug || catDoc.id,
+        id: catDoc.id,
+        slug: catDoc.slug || catDoc.id,
         name: {
           en: (catDoc.name as any).en || '',
           vi: (catDoc.name as any).vi || ''
@@ -159,7 +160,8 @@ export default async function ProductCategoryPage({ params }: PageProps) {
 
       if (allCatDocs.length > 0) {
         allCategories = allCatDocs.map((doc: any) => ({
-          id: doc.slug || doc.id,
+          id: doc.id,
+          slug: doc.slug || doc.id,
           name: {
             en: doc.name.en,
             vi: doc.name.vi

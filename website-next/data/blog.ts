@@ -3,6 +3,7 @@ import { BlogPost, BlogCategory } from '@/types/blog';
 export const BLOG_CATEGORIES: BlogCategory[] = [
   {
     id: "skincare-tips",
+    slug: "skincare-tips",
     name: {
       vi: "Bí Quyết Chăm Sóc Da",
       en: "Skincare Tips"
@@ -12,6 +13,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   },
   {
     id: "treatment-guides",
+    slug: "treatment-guides",
     name: {
       vi: "Hướng Dẫn Điều Trị",
       en: "Treatment Guides"
@@ -21,6 +23,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   },
   {
     id: "beauty-trends",
+    slug: "beauty-trends",
     name: {
       vi: "Xu Hướng Làm Đẹp",
       en: "Beauty Trends"
@@ -30,6 +33,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   },
   {
     id: "spa-wellness",
+    slug: "spa-wellness",
     name: {
       vi: "Spa & Wellness",
       en: "Spa & Wellness"

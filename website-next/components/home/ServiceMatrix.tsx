@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
-import { LayoutGrid, List as ListIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import React, { useState, useMemo, useRef, useEffect } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { CATEGORIES as DEFAULT_CATEGORIES } from "@/data/services";
 import { ServiceCategory } from "@/types/service";
 import { CategoryCardOverlay } from "./CategoryCardOverlay";
@@ -11,85 +12,110 @@ interface ServiceMatrixProps {
   categories?: ServiceCategory[];
 }
 
-export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
-  const displayCategories = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [visibleCategories, setVisibleCategories] = useState(8);
+const SERVICE_COUNTS: Record<string, number> = {
+  "facial": 9,
+  "medical-treatment": 6,
+  "advanced-treatment": 10,
+  "anti-aging": 7,
+  "head-spa": 3,
+  "body-treatment": 5,
+  "massage": 3,
+  "pmu": 9,
+  "lashes": 7,
+  "packages": 4,
+  "waxing": 6,
+  "laser-hair-removal": 6
+};
 
-  const handleLoadMore = () => {
-    setVisibleCategories((prev) => prev + 4);
-  };
+export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
+  const [showAll, setShowAll] = useState(false);
+
+  const sortedCategories = useMemo(() => {
+    const cats = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
+    
+    // Filter out categories with no services if we are using dynamic data
+    const validCats = categories.length > 0 
+      ? cats.filter(c => c.services && c.services.length > 0)
+      : cats;
+
+    // Sort: Featured first, then by order (asc)
+    return [...validCats].sort((a, b) => {
+      // 1. Featured first
+      if (a.isFeatured && !b.isFeatured) return -1;
+      if (!a.isFeatured && b.isFeatured) return 1;
+      
+      // 2. Then by Order
+      return (a.order || 999) - (b.order || 999);
+    });
+  }, [categories]);
+
+  const visibleCategories = showAll ? sortedCategories : sortedCategories.slice(0, 6);
+  const hasMore = sortedCategories.length > 6;
+  
+  // Infinite scroll trigger
+  const loadMoreRef = useRef(null);
+  const isInView = useInView(loadMoreRef, { margin: "100px" });
+
+  useEffect(() => {
+    if (isInView && hasMore && !showAll) {
+      setShowAll(true);
+    }
+  }, [isInView, hasMore, showAll]);
 
   return (
-    <section className="py-20 bg-white dark:bg-ivy-body-dark">
-      <div className="container mx-auto px-6 max-w-[1200px]">
+    <section className="py-20 bg-white dark:bg-ivy-body-dark overflow-hidden">
+      <div className="w-full px-4 md:px-8">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-          <div className="text-left">
-            <h2 className="font-playfair text-4xl md:text-5xl font-bold text-ivy-ink dark:text-white mb-4">
-              Danh Mục Dịch Vụ
-            </h2>
-            <p className="font-futura text-lg text-gray-600 dark:text-gray-300 max-w-2xl">
-              Khám phá các liệu trình chăm sóc sắc đẹp toàn diện tại IVY
-            </p>
-          </div>
-
-          {/* View Toggle */}
-          <div className="flex items-center gap-2 bg-gray-100 p-1 rounded-lg">
-            <button
-              onClick={() => setViewMode("grid")}
-              className={cn(
-                "p-2 rounded-md transition-all",
-                viewMode === "grid"
-                  ? "bg-white shadow-sm text-ivy-primary"
-                  : "text-gray-500 hover:text-ivy-ink"
-              )}
-              aria-label="Grid View"
-            >
-              <LayoutGrid className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => setViewMode("list")}
-              className={cn(
-                "p-2 rounded-md transition-all",
-                viewMode === "list"
-                  ? "bg-white shadow-sm text-ivy-primary"
-                  : "text-gray-500 hover:text-ivy-ink"
-              )}
-              aria-label="List View"
-            >
-              <ListIcon className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Grid/List Container */}
-        <div
-          className={cn(
-            "grid gap-6",
-            viewMode === "grid"
-              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-              : "grid-cols-1"
-          )}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
         >
-          {displayCategories.slice(0, visibleCategories).map((category) => (
-            <CategoryCardOverlay
+          <div className="inline-block px-4 py-1.5 bg-[rgba(10,186,181,0.1)] text-ivy-primary rounded-full font-montserrat text-xs font-semibold uppercase tracking-widest mb-4">
+            Khám Phá Dịch Vụ
+          </div>
+          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-ivy-ink dark:text-white mb-4">
+            Danh Mục <span className="text-ivy-primary">Dịch Vụ</span>
+          </h2>
+          <p className="font-futura text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            12 danh mục dịch vụ làm đẹp toàn diện với 60+ dịch vụ chuyên sâu, 
+            đáp ứng mọi nhu cầu chăm sóc sắc đẹp của bạn.
+          </p>
+          <div className="mt-8">
+            <Link 
+              href="/pricing" 
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-ivy-primary text-white font-montserrat font-semibold rounded-lg shadow-[0_4px_16px_rgba(10,186,181,0.2)] hover:bg-[#088C88] hover:shadow-[0_6px_24px_rgba(10,186,181,0.3)] hover:-translate-y-0.5 transition-all duration-300"
+            >
+              Xem Bảng Giá Đầy Đủ
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* Grid Container */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          {visibleCategories.map((category, index) => (
+            <motion.div
               key={category.id}
-              category={category}
-              variant={viewMode}
-            />
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <CategoryCardOverlay
+                category={category}
+                serviceCount={category.services?.length || SERVICE_COUNTS[category.id] || 5}
+              />
+            </motion.div>
           ))}
         </div>
 
-        {/* Load More */}
-        {visibleCategories < displayCategories.length && (
-          <div className="mt-12 text-center">
-            <button
-              onClick={handleLoadMore}
-              className="px-8 py-3 border border-ivy-ink text-ivy-ink rounded-full hover:bg-ivy-ink hover:text-white transition-all duration-300 font-medium"
-            >
-              Xem Thêm Danh Mục
-            </button>
+        {/* Load More Trigger (Invisible Sentinel) */}
+        {hasMore && !showAll && (
+          <div ref={loadMoreRef} className="h-20 w-full flex items-center justify-center">
+             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ivy-primary"></div>
           </div>
         )}
       </div>

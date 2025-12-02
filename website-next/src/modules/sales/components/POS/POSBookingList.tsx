@@ -2,8 +2,8 @@
 
 import React from 'react';
 import useSWR from 'swr';
-import { format } from 'date-fns';
-import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin, FileText, RefreshCw } from 'lucide-react';
+import { format, startOfDay, endOfDay } from 'date-fns';
+import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin, FileText, RefreshCw, Kanban } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -14,6 +14,7 @@ import CheckInModal from '@/modules/service-ops/components/Dashboard/CheckInModa
 import BookingJourneyTracker from './BookingJourneyTracker';
 import DateRangeFilter from './DateRangeFilter';
 import ConsentStatusButton from './ConsentStatusButton';
+import BookingKanban from '@/app/(webapp)/webapp/(general)/bookings/_components/BookingKanban';
 
 interface Staff {
     id: string;
@@ -36,7 +37,9 @@ interface Booking {
         user?: any;
     };
     startTime: string;
+    endTime: string;
     status: 'pending' | 'confirmed' | 'checked-in' | 'in-service' | 'completed' | 'cancelled' | 'no-show';
+    notes?: string;
     service: {
         id: string;
         name: string;
@@ -63,18 +66,19 @@ interface Booking {
 
 interface POSBookingListProps {
     onCheckIn: (booking: Booking) => void;
+    searchQuery?: string;
 }
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
-export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
+export default function POSBookingList({ onCheckIn, searchQuery }: POSBookingListProps) {
     // State for date filter
     const [dateRange, setDateRange] = React.useState<{ start: Date; end: Date }>({
-        start: new Date(),
-        end: new Date()
+        start: startOfDay(new Date()),
+        end: endOfDay(new Date())
     });
     const [statusFilter, setStatusFilter] = React.useState<string>('all');
-    const [viewMode, setViewMode] = React.useState<'list' | 'calendar'>('list');
+    const [viewMode, setViewMode] = React.useState<'list' | 'calendar' | 'kanban'>('list');
     const [shiftFilter, setShiftFilter] = React.useState<'all' | 'morning' | 'afternoon' | 'evening'>('all');
     const [staffFilter, setStaffFilter] = React.useState<string>('all');
     const [locationFilter, setLocationFilter] = React.useState<string>('all');
@@ -109,6 +113,24 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
         }
     };
 
+    const handleStatusUpdate = async (id: string, status: string) => {
+        try {
+            const res = await fetch(`/api/bookings/${id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status }),
+            });
+            if (res.ok) {
+                mutate();
+                toast.success('Status updated');
+            } else {
+                throw new Error('Failed to update status');
+            }
+        } catch (error) {
+            toast.error('Failed to update status');
+        }
+    };
+
     const { data: bookingsData, error, isLoading, mutate } = useSWR<Booking[]>(
         `/api/bookings?start=${dateRange.start.toISOString()}&end=${dateRange.end.toISOString()}`,
         fetcher,
@@ -124,7 +146,7 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
     const { data: locationsData } = useSWR<any>('/api/locations?limit=100', fetcher);
     const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
 
-    const bookings = bookingsData || [];
+    const bookings = Array.isArray(bookingsData) ? bookingsData : [];
 
     // Calculate status counts
     const statusCounts = React.useMemo(() => {
@@ -151,6 +173,16 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
     // Filter Logic
     const filteredBookings = React.useMemo(() => {
         let result = bookings.filter(b => b && b.id && typeof b.id === 'string');
+
+        // Filter by Search Query
+        if (searchQuery) {
+            const query = searchQuery.toLowerCase();
+            result = result.filter(b => 
+                (b.customer?.name?.toLowerCase() || '').includes(query) ||
+                (b.customer?.phone || '').includes(query) ||
+                (b.bookingId?.toLowerCase() || '').includes(query)
+            );
+        }
 
         // Filter by Status
         if (statusFilter !== 'all') {
@@ -543,6 +575,16 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                             >
                                 <LayoutGrid className="w-4 h-4" />
                             </button>
+                            <button
+                                onClick={() => setViewMode('kanban')}
+                                className={cn(
+                                    "p-1.5 rounded-md transition-all",
+                                    viewMode === 'kanban' ? "bg-white shadow-sm text-[#0ABAB5]" : "text-gray-500 hover:text-gray-700"
+                                )}
+                                title="Kanban View"
+                            >
+                                <Kanban className="w-4 h-4" />
+                            </button>
                         </div>
                         <div className="relative flex-1 md:w-64">
                             <DateRangeFilter onFilterChange={handleDateFilterChange} />
@@ -635,6 +677,20 @@ export default function POSBookingList({ onCheckIn }: POSBookingListProps) {
                         <Calendar className="w-12 h-12 mb-4 opacity-20" />
                         <p>No bookings found for this period.</p>
                     </div>
+                ) : viewMode === 'kanban' ? (
+                    <BookingKanban 
+                        bookings={filteredBookings} 
+                        onStatusChange={handleStatusUpdate}
+                        onSelectBooking={(booking) => {
+                            // For POS, we might want to show check-in modal if status is pending/confirmed
+                            if (booking.status === 'confirmed' || booking.status === 'pending') {
+                                handleCheckInClick(booking as any);
+                            } else {
+                                // Or just log for now, or show details if we had a details modal
+                                console.log('Selected booking:', booking);
+                            }
+                        }}
+                    />
                 ) : viewMode === 'list' ? (
                     <div className="space-y-3">
                         {sortedBookings.map(renderBookingCard)}

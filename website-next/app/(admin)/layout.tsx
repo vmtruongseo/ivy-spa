@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "@/app/globals.css";
 import { Providers } from '@/components/providers';
 import { Toaster } from "@/components/ui/sonner";
+import { getFinanceSettings } from '@/src/modules/core/api/getFinanceSettings';
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -41,15 +42,17 @@ export const metadata = {
   description: 'Management Dashboard for IVY Spa',
 };
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const financeSettings = await getFinanceSettings();
+
   return (
     <html lang="en" className={`${playfair.variable} ${montserrat.variable} ${futura.variable}`}>
-      <body className="font-futura bg-background text-foreground antialiased">
-        <Providers>
+      <body className="font-futura antialiased bg-gray-50 text-gray-900">
+        <Providers financeSettings={financeSettings}>
           {children}
           <Toaster />
         </Providers>

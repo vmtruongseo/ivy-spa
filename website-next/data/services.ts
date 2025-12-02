@@ -4,6 +4,7 @@ import { Service, ServiceCategory } from "../types/service";
 export const CATEGORIES: ServiceCategory[] = [
   {
     "id": "facial",
+    "slug": "facial",
     "name": {
       "en": "Professional Facials",
       "vi": "Chăm Sóc Da Chuyên Sâu"
@@ -17,6 +18,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "medical-treatment",
+    "slug": "medical-treatment",
     "name": {
       "en": "Medical Skin Treatments",
       "vi": "Điều Trị Da Chuyên Sâu – Y Khoa"
@@ -30,6 +32,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "advanced-treatment",
+    "slug": "advanced-treatment",
     "name": {
       "en": "Skin Conditions - Advanced Treatments",
       "vi": "Điều Trị Da Nâng Cao"
@@ -43,6 +46,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "anti-aging",
+    "slug": "anti-aging",
     "name": {
       "en": "Anti-Aging & Skin Lifting",
       "vi": "Nâng Cơ & Trẻ Hoá Da"
@@ -56,6 +60,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "head-spa",
+    "slug": "head-spa",
     "name": {
       "en": "Head Spa",
       "vi": "Chăm Sóc Da Đầu & Tóc"
@@ -69,6 +74,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "body-treatment",
+    "slug": "body-treatment",
     "name": {
       "en": "Body Treatments",
       "vi": "Liệu Trình Body"
@@ -82,6 +88,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "massage",
+    "slug": "massage",
     "name": {
       "en": "Relaxation Massage",
       "vi": "Massage & Thư Giãn"
@@ -95,6 +102,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "pmu",
+    "slug": "pmu",
     "name": {
       "en": "Permanent Makeup",
       "vi": "Phun Xăm Thẩm Mỹ"
@@ -108,6 +116,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "lashes",
+    "slug": "lashes",
     "name": {
       "en": "Eyelash Extensions",
       "vi": "Nối Mi Chuyên Nghiệp"
@@ -121,6 +130,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "packages",
+    "slug": "packages",
     "name": {
       "en": "Value Packages",
       "vi": "Gói Chăm Sóc Ưu Đãi"
@@ -134,6 +144,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "waxing",
+    "slug": "waxing",
     "name": {
       "en": "Waxing",
       "vi": "Waxing – Triệt Lông Thẩm Mỹ"
@@ -147,6 +158,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "body",
+    "slug": "body",
     "name": {
       "en": "Body Care & Wellness",
       "vi": "Chăm Sóc & Trị Liệu Toàn Thân"
@@ -160,6 +172,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "laser",
+    "slug": "laser",
     "name": {
       "en": "Laser & Advanced Technology",
       "vi": "Công Nghệ Laser & Trị Liệu Cao Cấp"
@@ -173,6 +186,7 @@ export const CATEGORIES: ServiceCategory[] = [
   },
   {
     "id": "laser-hair-removal",
+    "slug": "laser-hair-removal",
     "name": {
       "en": "Laser Hair Removal",
       "vi": "Triệt Lông Công Nghệ Cao (Laser)"

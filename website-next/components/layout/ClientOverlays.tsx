@@ -1,12 +1,12 @@
 "use client";
 
 import dynamic from 'next/dynamic';
-import { Location } from '@/payload-types';
+import { Location } from '@/types/global';
 
 const CartSidebar = dynamic(() => import('@/components/features/cart/CartSidebar').then(mod => mod.CartSidebar), { ssr: false });
 const WelcomePopup = dynamic(() => import('@/components/features/popup/WelcomePopup').then(mod => mod.WelcomePopup), { ssr: false });
 const CookieConsent = dynamic(() => import('@/components/features/cookie/CookieConsent').then(mod => mod.CookieConsent), { ssr: false });
-const ChatWidget = dynamic(() => import('@/components/ai/ChatWidget'), { ssr: false });
+// ChatWidget removed to avoid duplication with Support Module
 const FacebookPixel = dynamic(() => import('@/src/modules/integrations/components/FacebookPixel').then(mod => mod.FacebookPixel), { ssr: false });
 
 interface ClientOverlaysProps {
@@ -19,7 +19,6 @@ export function ClientOverlays({ locations = [] }: ClientOverlaysProps) {
       <CartSidebar />
       <WelcomePopup locations={locations} />
       <CookieConsent />
-      <ChatWidget />
       <FacebookPixel />
     </>
   );

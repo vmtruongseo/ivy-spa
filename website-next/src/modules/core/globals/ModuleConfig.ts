@@ -75,6 +75,15 @@ const ModuleConfig: GlobalConfig = {
           label: 'Advanced Modules',
           fields: [
             {
+              name: 'enableSupport',
+              type: 'checkbox',
+              label: 'Enable Customer Support Center',
+              defaultValue: true,
+              admin: {
+                description: 'Unified Inbox, Live Chat, and Ticket Management.',
+              },
+            },
+            {
               name: 'enableAi',
               type: 'checkbox',
               label: 'Enable AI Chatbot',

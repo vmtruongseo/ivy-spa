@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import useSWR from 'swr';
 import { format } from 'date-fns';
-import { Clock, User, Play, CheckSquare, FileText, AlertCircle, Timer } from 'lucide-react';
+import { Clock, User, Play, CheckSquare, FileText, AlertCircle, Timer, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
@@ -22,6 +22,12 @@ interface Booking {
     status: 'checked-in' | 'in-service' | 'completed';
     actualStartTime?: string;
     serviceNotes?: any;
+    location?: {
+        type: 'physical' | 'virtual';
+        name: string;
+    };
+    meetingLink?: string;
+    meetingPlatform?: string;
 }
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
@@ -176,13 +182,27 @@ export default function StaffServiceDashboard() {
                                     <h3 className="text-lg font-bold text-gray-900">{booking.customer.name}</h3>
                                     <p className="text-gray-600">{getServiceName(booking.service)}</p>
                                 </div>
-                                <Button 
-                                    variant="outline"
-                                    className="border-green-600 text-green-600 hover:bg-green-50 gap-2 w-full md:w-auto"
-                                    onClick={() => handleCompleteService(booking)}
-                                >
-                                    <CheckSquare className="w-4 h-4" /> Complete
-                                </Button>
+                                <div className="flex flex-col md:flex-row gap-2 w-full md:w-auto">
+                                    {booking.location?.type === 'virtual' && (
+                                        <Button
+                                            variant="outline"
+                                            className="border-blue-600 text-blue-600 hover:bg-blue-50 gap-2 w-full md:w-auto"
+                                            onClick={() => {
+                                                const url = booking.meetingLink || (booking.meetingPlatform === 'internal' ? `/webapp/call/${booking.id}` : 'https://meet.google.com/');
+                                                window.open(url, '_blank');
+                                            }}
+                                        >
+                                            <Video className="w-4 h-4" /> Join Call
+                                        </Button>
+                                    )}
+                                    <Button 
+                                        variant="outline"
+                                        className="border-green-600 text-green-600 hover:bg-green-50 gap-2 w-full md:w-auto"
+                                        onClick={() => handleCompleteService(booking)}
+                                    >
+                                        <CheckSquare className="w-4 h-4" /> Complete
+                                    </Button>
+                                </div>
                             </div>
                         ))
                     )

@@ -5,6 +5,7 @@ import ContactForm from '@/components/contact/ContactForm';
 import ContactLocations from '@/components/contact/ContactLocations';
 import ContactMap from '@/components/contact/ContactMap';
 import ContactAlternative from '@/components/contact/ContactAlternative';
+import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { getPayloadClient } from '@/lib/payload';
 import { Location } from '@/types/location';
 import { LOCATIONS as DUMMY_LOCATIONS } from '@/data/locations';
@@ -43,16 +44,23 @@ const mapPayloadToLocation = (doc: any): Location => {
 
 export default async function ContactPage() {
   let locations: Location[] = [];
+  let categories: any[] = [];
 
   try {
     const payload = await getPayloadClient();
-    const { docs } = await payload.find({
-      collection: 'locations',
-      sort: 'order'
-    });
+    
+    const [locationsRes, categoriesRes] = await Promise.all([
+      payload.find({
+        collection: 'locations',
+        sort: 'order'
+      }),
+      payload.find({
+        collection: 'categories',
+      })
+    ]);
 
-    if (docs.length > 0) {
-      locations = docs.map(mapPayloadToLocation);
+    if (locationsRes.docs.length > 0) {
+      locations = locationsRes.docs.map(mapPayloadToLocation);
     } else {
       locations = DUMMY_LOCATIONS.map(l => ({
         id: l.id,
@@ -73,8 +81,11 @@ export default async function ContactPage() {
         image: ''
       }));
     }
+
+    categories = categoriesRes.docs;
+
   } catch (e) {
-    console.error("Failed to fetch locations", e);
+    console.error("Failed to fetch data", e);
     // Fallback in case of error
     locations = DUMMY_LOCATIONS.map(l => ({
       id: l.id,
@@ -98,13 +109,21 @@ export default async function ContactPage() {
 
   return (
     <main className="min-h-screen bg-white">
+      <div className="container mx-auto px-6">
+        <Breadcrumb items={[{ label: 'Liên Hệ' }]} />
+      </div>
+
       <ContactHero />
       
       <section className="py-12 lg:py-20">
         <div className="container mx-auto px-6 max-w-[1200px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-            <ContactForm />
-            <ContactLocations locations={locations} />
+            <div id="contact-form-section" className="scroll-mt-24">
+              <ContactForm locations={locations} categories={categories} />
+            </div>
+            <div id="branch-locations" className="scroll-mt-24">
+              <ContactLocations locations={locations} />
+            </div>
           </div>
         </div>
       </section>

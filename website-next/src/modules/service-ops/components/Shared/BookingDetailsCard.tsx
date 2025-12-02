@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { format, parseISO } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock, Sparkles } from 'lucide-react';
+import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock, Sparkles, Video } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import CheckInButton from "@/modules/service-ops/components/Dashboard/CheckInButton";
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
@@ -101,6 +101,15 @@ export default function BookingDetailsCard({
           <Button variant="outline" size="sm" className="flex-1 gap-2 h-9" onClick={() => window.open(`sms:${booking.customer?.phone}`)}>
             <MessageCircle className="w-3 h-3" /> SMS
           </Button>
+          {booking.location?.type === 'virtual' && (
+             <Button variant="outline" size="sm" className="flex-1 gap-2 h-9 text-blue-600 border-blue-200 hover:bg-blue-50" onClick={() => {
+                 const isInternal = booking.meetingPlatform === 'internal';
+                 const url = booking.meetingLink || (isInternal ? `/webapp/call/${booking.id}` : 'https://meet.google.com/');
+                 window.open(url, '_blank');
+             }}>
+                <Video className="w-3 h-3" /> {booking.meetingPlatform === 'internal' ? 'Join Internal Call' : 'Join Video'}
+             </Button>
+          )}
           {booking.customer?.email && (
             <Button variant="outline" size="sm" className="flex-1 gap-2 h-9" onClick={() => window.open(`mailto:${booking.customer.email}`)}>
               <Mail className="w-3 h-3" /> Email

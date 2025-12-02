@@ -6,7 +6,10 @@ export const checkPermission = (user: User | null | undefined, permission: strin
   const roles = user.roles as any[];
 
   // Check for Super Admin role slug (bypass)
-  const isSuperAdmin = roles.some(r => (typeof r === 'string' ? r === 'super-admin' : r.slug === 'super-admin'));
+  const isSuperAdmin = roles.some(r => {
+    const slug = typeof r === 'string' ? r : r.slug;
+    return slug === 'super-admin' || slug === 'admin';
+  });
   if (isSuperAdmin) return true;
 
   // Check permissions

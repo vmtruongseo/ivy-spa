@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { Product } from '@/payload-types';
 import { Button } from "@/components/ui/button";
-import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Package } from "lucide-react";
+import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Package, Filter } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -27,6 +28,8 @@ import Link from 'next/link';
 import SearchInput from "@/components/admin/SearchInput";
 import Pagination from "@/components/admin/Pagination";
 import { useRouter } from 'next/navigation';
+import { updateProductStock } from '@/actions/inventory';
+import { toast } from "sonner";
 
 interface ProductListClientProps {
   data: Product[];
@@ -57,12 +60,54 @@ export default function ProductListClient({
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   };
 
+  const handleStockUpdate = async (productId: string, currentStock: number, change: number) => {
+    const newStock = Math.max(0, (currentStock || 0) + change);
+    const result = await updateProductStock(productId, newStock);
+    
+    if (result.success) {
+      toast.success("Stock updated");
+      router.refresh();
+    } else {
+      toast.error("Failed to update stock");
+    }
+  };
+
+  const handleFilterChange = (filter: string) => {
+    const params = new URLSearchParams(window.location.search);
+    if (filter === 'all') {
+      params.delete('filter');
+    } else {
+      params.set('filter', filter);
+    }
+    router.push(`${window.location.pathname}?${params.toString()}`);
+  };
+
   return (
     <div className="space-y-6 h-full flex flex-col">
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-md">
           <SearchInput placeholder="Search products (Name, SKU)..." />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon">
+                <Filter size={16} />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Filter by Stock</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => handleFilterChange('all')}>
+                All Products
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleFilterChange('low-stock')}>
+                Low Stock (≤ 5)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleFilterChange('out-of-stock')}>
+                Out of Stock
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
         
         <div className="flex gap-2 items-center">
@@ -110,6 +155,7 @@ export default function ProductListClient({
                   <TableHead>Name</TableHead>
                   <TableHead>SKU</TableHead>
                   <TableHead>Category</TableHead>
+                  <TableHead>Stock</TableHead>
                   <TableHead>Price</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
@@ -145,6 +191,34 @@ export default function ProductListClient({
                       ) : (
                         <span className="text-gray-400">-</span>
                       )}
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <Button 
+                          variant="outline" 
+                          size="icon" 
+                          className="h-6 w-6"
+                          onClick={() => handleStockUpdate(product.id, product.stockQuantity || 0, -1)}
+                          disabled={!permissions.canUpdate}
+                        >
+                          -
+                        </Button>
+                        <span className={cn(
+                          "w-8 text-center font-mono",
+                          (product.stockQuantity || 0) <= (product.lowStockThreshold || 5) ? "text-red-500 font-bold" : ""
+                        )}>
+                          {product.stockQuantity || 0}
+                        </span>
+                        <Button 
+                          variant="outline" 
+                          size="icon" 
+                          className="h-6 w-6"
+                          onClick={() => handleStockUpdate(product.id, product.stockQuantity || 0, 1)}
+                          disabled={!permissions.canUpdate}
+                        >
+                          +
+                        </Button>
+                      </div>
                     </TableCell>
                     <TableCell>{formatPrice(product.price || 0)}</TableCell>
                     <TableCell className="text-right">
@@ -190,9 +264,19 @@ export default function ProductListClient({
                   <h3 className="font-semibold text-gray-900 line-clamp-2 mb-2" title={getLocalized(product.name)}>
                     {getLocalized(product.name)}
                   </h3>
-                  <p className="text-ivy-primary font-bold">
-                    {formatPrice(product.price || 0)}
-                  </p>
+                  <div className="flex justify-between items-center mt-auto">
+                    <p className="text-ivy-primary font-bold">
+                      {formatPrice(product.price || 0)}
+                    </p>
+                    <div className="flex items-center gap-1 text-sm">
+                      <span className={cn(
+                        "font-mono",
+                        (product.stockQuantity || 0) <= (product.lowStockThreshold || 5) ? "text-red-500 font-bold" : "text-gray-500"
+                      )}>
+                        Qty: {product.stockQuantity || 0}
+                      </span>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             ))}

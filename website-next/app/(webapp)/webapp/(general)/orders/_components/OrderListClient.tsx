@@ -193,9 +193,8 @@ function OrderActions({ id, permissions }: { id: string, permissions: any }) {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          {/* TODO: Implement Invoice View */}
-          <Link href="#" className="flex items-center cursor-pointer text-gray-400 pointer-events-none">
-            <FileText className="mr-2 h-4 w-4" /> Invoice (Coming Soon)
+          <Link href={`/webapp/orders/${id}/invoice`} className="flex items-center cursor-pointer">
+            <FileText className="mr-2 h-4 w-4" /> Invoice
           </Link>
         </DropdownMenuItem>
         {permissions.canUpdate && (

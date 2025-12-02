@@ -13,6 +13,34 @@ export async function POST(req: NextRequest) {
 
     const payload = await getPayloadClient();
 
+    // 0. Check Location Type & Settings for Online Booking
+    let meetingPlatform = undefined;
+    let meetingLink = undefined;
+
+    try {
+      const locationDoc = await payload.findByID({
+        collection: 'locations',
+        id: location,
+      });
+
+      if (locationDoc && locationDoc.type === 'virtual') {
+        const integrationSettings = await payload.findGlobal({
+          slug: 'integration-settings',
+        });
+        
+        // @ts-ignore
+        meetingPlatform = integrationSettings.consultationDefaultPlatform || integrationSettings.defaultMeetingPlatform || 'google-meet';
+        
+        // Set generic links (Real links would be generated via API integrations)
+        if (meetingPlatform === 'google-meet') meetingLink = 'https://meet.google.com/';
+        if (meetingPlatform === 'zoom') meetingLink = 'https://zoom.us/join';
+        if (meetingPlatform === 'zalo') meetingLink = 'https://zalo.me/';
+        if (meetingPlatform === 'jitsi') meetingLink = `https://meet.jit.si/IVY-Booking-${Date.now()}`;
+      }
+    } catch (e) {
+      console.warn('Error checking location type:', e);
+    }
+
     // 1. Get Service Duration to calculate endTime
     // Service can be a single ID or an array of IDs
     const serviceIds = Array.isArray(service) ? service : [service];
@@ -51,6 +79,8 @@ export async function POST(req: NextRequest) {
         affiliateCode,
         utm,
         status: 'pending',
+        meetingPlatform,
+        meetingLink,
       },
     });
 
@@ -117,8 +147,8 @@ export async function GET(req: NextRequest) {
         // The original code required start/end for date filtering.
         if (start && end) {
             query.startTime = {
-                greater_than_equal: start,
-                less_than_equal: end,
+                greater_than_equal: new Date(start),
+                less_than_equal: new Date(end),
             };
         }
     }

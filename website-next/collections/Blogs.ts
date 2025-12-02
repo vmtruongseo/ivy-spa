@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload';
+import { triggerAISync } from '@/src/modules/support/hooks/triggerAISync';
 
 const Blogs: CollectionConfig = {
   slug: 'blogs',
@@ -16,6 +17,9 @@ const Blogs: CollectionConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [triggerAISync],
   },
   indexes: [
     {

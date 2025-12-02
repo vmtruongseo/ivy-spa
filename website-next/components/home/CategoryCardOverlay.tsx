@@ -1,149 +1,162 @@
-'use client';
+﻿"use client";
 
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Stethoscope, Activity, Smile, Flower2, User, Heart, Palette, Eye, Gift, Droplets, Zap, LucideIcon } from 'lucide-react';
+import { 
+  ArrowRight, 
+  ChevronRight,
+  Sparkles, 
+  Stethoscope, 
+  Microscope, 
+  Smile, 
+  Brain, 
+  Activity, 
+  Flower2, 
+  Palette, 
+  Eye, 
+  Gift, 
+  Scissors, 
+  Zap,
+  Clock,
+  LucideIcon
+} from 'lucide-react';
 import { ServiceCategory } from '@/types/service';
-import { cn } from '@/lib/utils';
-
-import { useBooking } from '@/components/features/booking/BookingContext';
+import { cn, formatCurrency } from '@/lib/utils';
+import { useCurrency } from '@/components/features/finance/CurrencyContext';
 
 // Map icon strings to Lucide components
 const ICON_MAP: Record<string, LucideIcon> = {
   spa: Sparkles,
   medical_services: Stethoscope,
-  healing: Activity,
+  biotech: Microscope,
   face_retouching_natural: Smile,
+  psychology_alt: Brain,
+  fitness_center: Activity,
   self_improvement: Flower2,
-  accessibility_new: User,
-  hot_tub: Heart,
   brush: Palette,
-  visibility: Eye,
+  remove_red_eye: Eye,
   card_giftcard: Gift,
-  soap: Droplets,
+  content_cut: Scissors,
   flash_on: Zap,
 };
 
 interface CategoryCardOverlayProps {
   category: ServiceCategory;
-  lang?: 'vi' | 'en';
-  className?: string;
-  variant?: 'grid' | 'list';
+  serviceCount?: number;
 }
 
-export function CategoryCardOverlay({ category, lang = 'vi', className, variant = 'grid' }: CategoryCardOverlayProps) {
-  const { openBooking } = useBooking();
+export function CategoryCardOverlay({ 
+  category, 
+  serviceCount = 0
+}: CategoryCardOverlayProps) {
+  const { format } = useCurrency();
   const Icon = ICON_MAP[category.icon] || Sparkles;
 
-  const handleBooking = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    openBooking(undefined, undefined, category.id);
-  };
-
-  if (variant === 'list') {
-    return (
-      <Link 
-        href={`/services/${category.id}`}
-        className={cn("group relative w-full overflow-hidden rounded-xl shadow-lg block bg-white hover:shadow-xl transition-all duration-300", className)}
-      >
-        <div className="flex flex-col md:flex-row h-auto md:h-[200px]">
-          {/* Image Section */}
-          <div className="relative w-full md:w-1/3 h-[200px] md:h-full bg-gray-200 overflow-hidden">
-             <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-300" />
-             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
-             
-             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                <div className="w-12 h-12 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center shadow-lg border border-white/40">
-                  <Icon className="w-6 h-6 text-white" />
-                </div>
-             </div>
-          </div>
-
-          {/* Content Section */}
-          <div className="flex-1 p-6 flex flex-col justify-center">
-            <h3 className="font-playfair text-2xl font-bold text-spa-ink mb-2 group-hover:text-spa-primary transition-colors">
-              {category.name[lang]}
-            </h3>
-            <p className="font-futura text-sm text-gray-600 line-clamp-2 mb-4">
-              {category.description[lang]}
-            </p>
-            <div className="flex items-center gap-4 mt-4">
-              <div className="flex items-center text-sm font-bold text-spa-primary uppercase tracking-wider">
-                Xem Chi Tiết <ArrowRight className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" />
-              </div>
-              <button
-                onClick={handleBooking}
-                className="px-4 py-2 bg-spa-primary text-white text-sm font-medium rounded-full hover:bg-spa-primary/90 transition-colors shadow-md z-10"
-              >
-                Đặt Lịch
-              </button>
-            </div>
-          </div>
-        </div>
-      </Link>
-    );
-  }
+  const categoryUrl = `/services/category/${category.slug || category.id}`;
+  
+  // Determine badge text based on category properties or random logic for demo
+  const showBadge = true; 
+  const badgeText = "Featured"; 
 
   return (
-    <Link 
-      href={`/services/${category.id}`}
-      className={cn("group relative h-[350px] w-full overflow-hidden rounded-xl shadow-lg block", className)}
-    >
-      {/* Background Image - Use a placeholder or category image if available */}
-      {/* Since categories might not have images in the current data, we might need a fallback or map based on ID */}
-      <div className="absolute inset-0 h-full w-full bg-gray-200">
-         {/* Ideally we should have category images. For now, let's use a gradient or pattern if no image */}
-         <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-300" />
-         {/* If we had an image:
-         <Image
-           src={category.image || '/images/placeholder-category.jpg'}
-           alt={category.name[lang]}
-           fill
-           className="object-cover transition-transform duration-700 group-hover:scale-110"
-         />
-         */}
+    <div className="group/card relative h-[400px] w-full overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white">
+      {/* Main Link covering the card (background only) */}
+      <Link 
+        href={categoryUrl} 
+        className="absolute inset-0 z-10" 
+        aria-label={`Xem danh mục ${category.name.vi}`}
+      />
+
+      {/* Background Image */}
+      <div className="absolute inset-0 h-full w-full">
+        <Image
+          src={category.image || 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600&h=400&q=80&fit=crop'}
+          alt={category.name.vi}
+          fill
+          className="object-cover transition-transform duration-700 group-hover/card:scale-110"
+        />
+        {/* Gradient Overlay - Subtle dark gradient for image contrast when not covered */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover/card:opacity-0" />
       </div>
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40" />
-
-      {/* Content Overlay */}
-      <div className="absolute bottom-0 left-0 w-full h-full flex flex-col justify-end p-6 transition-all duration-500">
-        
-        {/* Icon - Centered initially, moves up on hover */}
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-500 group-hover:top-12 group-hover:scale-75">
-          <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center shadow-lg border border-white/30">
-            <Icon className="w-8 h-8 text-white" />
-          </div>
+      {/* Feature Badge */}
+      {showBadge && (
+        <div className="absolute top-4 left-4 z-20 bg-ivy-gold text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+          {badgeText}
         </div>
+      )}
 
-        {/* Text Content - Hidden initially or at bottom, expands up */}
-        <div className="transform translate-y-12 transition-transform duration-500 group-hover:translate-y-0">
-          <h3 className="font-playfair text-2xl font-bold text-white text-center mb-2">
-            {category.name[lang]}
-          </h3>
-          
-          <div className="opacity-0 max-h-0 overflow-hidden transition-all duration-500 group-hover:opacity-100 group-hover:max-h-[200px]">
-            <p className="font-futura text-sm text-gray-200 text-center line-clamp-3 mb-4 px-2">
-              {category.description[lang]}
+      {/* Content Overlay - White Glassmorphism & Expand Effect */}
+      <div className="absolute inset-0 w-full h-full transform transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] translate-y-[calc(100%-100px)] group-hover/card:translate-y-0 z-20 pointer-events-none">
+        <div 
+          className="flex flex-col h-full p-6 text-ivy-ink pointer-events-auto"
+          style={{
+            background: 'rgba(255, 250, 251, 0.75)',
+            backdropFilter: 'blur(24px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+          }}
+        >
+          {/* Always Visible Part (Icon & Title) */}
+          <div className="shrink-0 flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 rounded-full bg-ivy-primary/10 flex items-center justify-center text-ivy-primary shrink-0">
+              <Icon className="w-5 h-5" />
+            </div>
+            <h3 className="font-playfair text-xl font-bold leading-tight group-hover/card:text-2xl transition-all duration-300 text-ivy-ink">
+              {category.name.vi}
+            </h3>
+          </div>
+
+          {/* Expanded Content */}
+          <div className="mt-4 opacity-0 transition-opacity duration-300 delay-100 group-hover/card:opacity-100 flex flex-col h-full overflow-hidden">
+            <p className="line-clamp-2 text-sm text-gray-600 font-futura mb-4 shrink-0">
+              {category.description.vi}
             </p>
-            
-            <div className="flex justify-center gap-3">
-              <span className="inline-flex items-center gap-2 text-sm font-bold text-white uppercase tracking-wider hover:text-spa-primary transition-colors">
-                Khám Phá <ArrowRight className="w-4 h-4" />
-              </span>
-              <button
-                onClick={handleBooking}
-                className="inline-flex items-center text-xs font-bold text-spa-primary bg-white uppercase tracking-wider px-4 py-2 rounded-full hover:bg-spa-primary hover:text-white transition-colors shadow-lg"
+
+            {/* Service List on Hover */}
+            {category.services && category.services.length > 0 && (
+              <div className="flex-1 overflow-y-auto pr-2 space-y-2 mb-4 scrollbar-thin scrollbar-thumb-gray-300">
+                {category.services.slice(0, 5).map((service) => (
+                  <Link 
+                    key={service.id} 
+                    href={`/services/${service.slug || service.id}`}
+                    className="group/item flex items-center justify-between w-full gap-2 p-2 rounded-lg hover:bg-white/50 transition-colors"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <ChevronRight className="w-4 h-4 text-ivy-primary flex-shrink-0" />
+                      <span className="truncate font-medium text-sm text-ivy-ink group-hover/item:text-ivy-primary transition-colors">
+                        {service.name.vi}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-gray-500 shrink-0">
+                      {service.price !== undefined && (
+                        <span className="font-montserrat font-semibold text-ivy-primary">
+                          {service.price === 0 ? 'Liên hệ' : formatCurrency(service.price)}
+                        </span>
+                      )}
+                    </div>
+                  </Link>
+                ))}
+                {category.services.length > 5 && (
+                  <div className="text-xs text-center text-gray-500 italic pt-1">
+                    +{category.services.length - 5} dịch vụ khác
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="mt-auto pt-2">
+              <Link 
+                href={categoryUrl} 
+                className="flex items-center justify-center gap-2 rounded-full bg-ivy-primary py-2.5 text-sm font-medium text-white transition-colors hover:bg-ivy-primary/90 shadow-lg shadow-ivy-primary/30 w-full"
               >
-                Đặt Lịch
-              </button>
+                Xem Chi Tiết
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

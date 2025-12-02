@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import FAQAccordion from '@/components/home/FAQAccordion';
+import FAQFilterableList from '@/components/faq/FAQFilterableList';
 import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
 import { Container } from '@/components/ui/container';
 import ContactSection from '@/components/about/ContactSection';
@@ -40,22 +40,11 @@ export default async function FAQPage() {
     if (docs.length > 0) {
       faqs = docs.map((doc: any) => {
         // Handle answer which might be RichText (object) or string
-        let answerContent: string | React.ReactNode = '';
+        let answerContent = doc.answer;
         
-        if (typeof doc.answer === 'string') {
-          answerContent = doc.answer;
-        } else if (typeof doc.answer === 'object') {
-          // Try to extract plain text from Lexical for now
-          // In a real implementation, we would use a RichText renderer
-          answerContent = extractTextFromLexical(doc.answer);
-          
-          // If extraction failed or empty, provide a fallback
-          if (!answerContent) {
-             answerContent = <p>Nội dung đang được cập nhật.</p>;
-          } else {
-             // Wrap in p tag to ensure it renders nicely in dangerouslySetInnerHTML if it's just text
-             answerContent = `<p>${answerContent}</p>`;
-          }
+        // If empty, provide a fallback
+        if (!answerContent) {
+           answerContent = '<p>Nội dung đang được cập nhật.</p>';
         }
 
         return {
@@ -94,14 +83,7 @@ export default async function FAQPage() {
       <section className="pb-20">
         <Container>
           <div className="max-w-3xl mx-auto">
-            {/* If faqs is empty (fetch failed or no docs), pass undefined to trigger default fallback in component? 
-                Or if we want to show "No FAQs" if fetch returns 0?
-                The requirement is to integrate CMS. If CMS has data, show it.
-                If CMS is empty, maybe show defaults?
-                Let's assume if fetch fails or returns 0, we pass undefined to use defaults for now, 
-                or we can explicitly pass defaults if faqs is empty.
-            */}
-            <FAQAccordion items={faqs.length > 0 ? faqs : undefined} />
+            <FAQFilterableList items={faqs.length > 0 ? faqs : []} />
           </div>
         </Container>
       </section>

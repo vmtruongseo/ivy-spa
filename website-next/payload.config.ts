@@ -38,7 +38,14 @@ import Popups from './src/modules/marketing/collections/Popups'
 import Bookings from './src/modules/service-ops/collections/Bookings'
 import Attendance from './src/modules/service-ops/collections/Attendance'
 import Payrolls from './src/modules/service-ops/collections/Payrolls'
-import KnowledgeBase from './src/modules/ai/collections/KnowledgeBase'
+import LeaveRequests from './src/modules/service-ops/collections/LeaveRequests'
+import KnowledgeBase from './src/modules/support/collections/KnowledgeBase'
+import ChatSessions from './src/modules/support/collections/ChatSessions'
+import ChatMessages from './src/modules/support/collections/ChatMessages'
+import InternalChats from './src/modules/support/collections/InternalChats'
+import ChannelConfigs from './src/modules/support/collections/ChannelConfigs'
+import CannedResponses from './src/modules/support/collections/CannedResponses'
+import SupportSettings from './src/modules/support/globals/SupportSettings'
 import TreatmentRecords from './src/modules/emr/collections/TreatmentRecords'
 import TreatmentCourses from './src/modules/emr/collections/TreatmentCourses'
 import SignedConsents from './src/modules/service-ops/collections/SignedConsents'
@@ -47,6 +54,8 @@ import { TipRecords } from './src/modules/sales/collections/TipRecords'
 import { CommissionSettings } from './src/modules/service-ops/globals/CommissionSettings'
 import { TipSettings } from './src/modules/sales/globals/TipSettings'
 import { PushSubscriptions } from './src/modules/core/collections/PushSubscriptions'
+import { ContactSubmissions } from './collections/ContactSubmissions'
+import { Pages } from './src/modules/content/collections/Pages'
 import { Notifications } from './src/modules/core/collections/Notifications'
 import { Navigation } from './src/modules/core/collections/Navigation'
 import AuditLogs from './src/modules/core/collections/AuditLogs'
@@ -57,6 +66,7 @@ import Suppliers from './collections/Suppliers'
 import InventoryItems from './collections/InventoryItems'
 import StockLevels from './collections/StockLevels'
 import StockMovements from './collections/StockMovements'
+import Partners from './collections/Partners'
 import Expenses from './src/modules/analytics/collections/Expenses'
 import CashDrawers from './collections/CashDrawers'
 import Rosters from './src/modules/service-ops/collections/Rosters'
@@ -67,6 +77,8 @@ import { cleanupOrphanedMediaTask } from './src/modules/core/tasks/cleanupOrphan
 import { sendOrderConfirmationTask } from './src/modules/sales/tasks/sendOrderConfirmationTask'
 import { sendLowStockEmailTask } from './src/modules/sales/tasks/sendLowStockEmailTask'
 import { backupDatabaseTask } from './src/modules/core/tasks/backupDatabaseTask'
+import { syncAIKnowledgeTask } from './src/modules/core/tasks/syncAIKnowledgeTask'
+import { cleanupOldJobsTask } from './src/modules/core/tasks/cleanupOldJobsTask'
 // import { Icon } from './components/payload/Icon'
 import { Logo } from './components/payload/Logo'
 // import BeforeDashboard from './components/payload/BeforeDashboard'
@@ -77,6 +89,11 @@ import ClinicalSettings from './src/modules/emr/globals/ClinicalSettings'
 import FinanceSettings from './src/modules/core/globals/FinanceSettings'
 import IntegrationSettings from './src/modules/integrations/globals/IntegrationSettings'
 import ModuleConfig from './src/modules/core/globals/ModuleConfig'
+import HrSettings from './src/modules/service-ops/globals/HrSettings'
+import InventorySettings from './src/modules/sales/globals/InventorySettings'
+import MarketingSettings from './src/modules/marketing/globals/MarketingSettings'
+import { HomePage } from './src/modules/content/globals/HomePage'
+import { AISettings } from './src/modules/support/globals/AISettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -88,15 +105,12 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
-      graphics: {
-        // Icon: Icon as any,
-        Logo: Logo as any,
-      },
-      // beforeDashboard: [BeforeDashboard as any],
-      // views: {
-      //   Login: {
-      //     Component: Login as any,
-      //   },
+      afterNavLinks: [
+        '/src/modules/support/components/SyncAIButton#default'
+      ],
+      // graphics: {
+      //   Icon: Icon as any,
+      //   Logo: Logo as any,
       // },
     },
   },
@@ -121,6 +135,8 @@ export default buildConfig({
     // Aftercare,
     TreatmentInstructions, // Updated 2025-11-24
     ConsentForms,
+    ContactSubmissions,
+    Pages,
     FAQs,
     Navigation,
     Orders,
@@ -132,9 +148,15 @@ export default buildConfig({
     Bookings,
     Attendance,
     Payrolls,
+    LeaveRequests,
     CommissionRecords,
     TipRecords,
     KnowledgeBase,
+    ChatSessions,
+    ChatMessages,
+    InternalChats,
+    ChannelConfigs,
+    CannedResponses,
     TreatmentRecords,
     TreatmentCourses,
     SignedConsents,
@@ -145,6 +167,7 @@ export default buildConfig({
     InventoryItems,
     StockLevels,
     StockMovements,
+    Partners,
     Expenses,
     CashDrawers,
     Rosters,
@@ -159,6 +182,12 @@ export default buildConfig({
     ModuleConfig,
     CommissionSettings,
     TipSettings,
+    HrSettings,
+    InventorySettings,
+    MarketingSettings,
+    SupportSettings,
+    HomePage,
+    AISettings,
   ],
   jobs: {
     access: {
@@ -175,6 +204,8 @@ export default buildConfig({
       archiveNotificationsTask,
       cleanupOrphanedMediaTask,
       backupDatabaseTask,
+      syncAIKnowledgeTask,
+      cleanupOldJobsTask,
     ],
     deleteJobOnComplete: false, // Keep jobs history for debugging
     jobsCollectionOverrides: ({ defaultJobsCollection }) => {
@@ -241,6 +272,17 @@ export default buildConfig({
   email: nodemailerAdapter({
     defaultFromAddress: 'no-reply@ivybeautyspa.com',
     defaultFromName: 'IVY Beauty & Spa',
+    // Explicitly configure transport to avoid automatic Ethereal account creation
+    skipVerify: true,
+    transport: {
+      host: 'smtp.example.com',
+      port: 587,
+      secure: false,
+      auth: {
+        user: 'user',
+        pass: 'pass',
+      },
+    },
   }),
   sharp,
 })

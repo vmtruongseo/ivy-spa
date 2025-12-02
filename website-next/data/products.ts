@@ -3,6 +3,7 @@ import { Product, ProductCategory } from "@/types/product";
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: "skincare",
+    slug: "skincare",
     name: {
       vi: "Chăm Sóc Da",
       en: "Skincare"
@@ -16,6 +17,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   },
   {
     id: "cosmetics",
+    slug: "cosmetics",
     name: {
       vi: "Mỹ Phẩm",
       en: "Cosmetics"
@@ -29,6 +31,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   },
   {
     id: "supplements",
+    slug: "supplements",
     name: {
       vi: "Thực Phẩm Chức Năng",
       en: "Supplements"
@@ -42,6 +45,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   },
   {
     id: "tools",
+    slug: "tools",
     name: {
       vi: "Dụng Cụ Làm Đẹp",
       en: "Beauty Tools"

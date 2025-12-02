@@ -136,6 +136,27 @@ const Bookings: CollectionConfig = {
       required: true,
     },
     {
+      name: 'meetingLink',
+      type: 'text',
+      admin: {
+        description: 'URL for Online Consultation (Google Meet / Zalo / WebRTC)',
+      },
+    },
+    {
+      name: 'meetingPlatform',
+      type: 'select',
+      options: [
+        { label: 'Internal WebRTC', value: 'internal' },
+        { label: 'Google Meet', value: 'google-meet' },
+        { label: 'Zalo Video', value: 'zalo' },
+        { label: 'Zoom', value: 'zoom' },
+        { label: 'Jitsi Meet', value: 'jitsi' },
+      ],
+      admin: {
+        description: 'Platform used for the online meeting',
+      },
+    },
+    {
       name: 'startTime',
       type: 'date',
       required: true,

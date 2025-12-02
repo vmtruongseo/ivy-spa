@@ -18,6 +18,7 @@ const Campaigns: CollectionConfig = {
       options: [
         { label: 'Email', value: 'email' },
         { label: 'SMS', value: 'sms' },
+        { label: 'Zalo', value: 'zalo' },
         { label: 'Push Notification', value: 'push' },
       ],
       required: true,
@@ -64,8 +65,10 @@ const Campaigns: CollectionConfig = {
       type: 'group',
       fields: [
         { name: 'sentCount', type: 'number', defaultValue: 0 },
+        { name: 'deliveredCount', type: 'number', defaultValue: 0 },
         { name: 'openCount', type: 'number', defaultValue: 0 },
         { name: 'clickCount', type: 'number', defaultValue: 0 },
+        { name: 'failedCount', type: 'number', defaultValue: 0 },
       ],
       admin: {
         readOnly: true,

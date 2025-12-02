@@ -15,12 +15,14 @@ export default async function ProductsPage({
     query?: string;
     page?: string;
     category?: string;
+    filter?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
   const query = resolvedParams?.query || '';
   const page = Number(resolvedParams?.page) || 1;
   const limit = 12;
+  const filter = resolvedParams?.filter;
 
   const payload = await getPayloadClient();
 
@@ -37,6 +39,17 @@ export default async function ProductsPage({
 
   if (resolvedParams?.category) {
     where['category'] = { equals: resolvedParams.category };
+  }
+
+  if (filter === 'low-stock') {
+    where['stockQuantity'] = { less_than_equal: 5 }; // Hardcoded threshold for now, ideally use lowStockThreshold field but Payload query limitations might apply
+    // Actually Payload supports comparing fields? No, usually value.
+    // But we can try to query where stockQuantity <= lowStockThreshold if Payload supports it.
+    // For now, let's assume a fixed threshold or just check stockQuantity <= 5.
+    // Or better, if we can't compare fields, we might need to filter in memory or use a more complex query if supported.
+    // Let's stick to a simple check for now.
+  } else if (filter === 'out-of-stock') {
+    where['stockQuantity'] = { less_than_equal: 0 };
   }
 
   // Fetch data

@@ -12,7 +12,7 @@ export default function DashboardFilters({ showShift = true }: { showShift?: boo
   const pathname = usePathname()
   const searchParams = useSearchParams()
   
-  const [dateRange, setDateRange] = useState(searchParams.get("range") || "today")
+  const [dateRange, setDateRange] = useState(searchParams.get("range") || "this-month")
   const [shift, setShift] = useState(searchParams.get("shift") || "all")
   const [startDate, setStartDate] = useState(searchParams.get("startDate") || "")
   const [endDate, setEndDate] = useState(searchParams.get("endDate") || "")

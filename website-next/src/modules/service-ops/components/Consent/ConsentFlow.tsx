@@ -103,6 +103,30 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
       return;
     }
 
+    // Validate required intake fields
+    if (selectedConsent.intakeFields) {
+        const missingFields = selectedConsent.intakeFields.filter(field => {
+            if (!field.required) return false;
+            const val = intakeValues[field.id];
+            // Check for empty string, null, undefined. 
+            // For boolean, false is a valid value if it's a checkbox, but usually required means "must be checked" or "must be answered"?
+            // Let's assume required text/select must be non-empty.
+            if (field.type === 'boolean') {
+                // If required boolean, maybe it means "must be true" (like "I agree")? 
+                // Or just that it must be present? 
+                // Usually for intake forms, required boolean means "must check this box".
+                return val !== true;
+            }
+            return !val || (typeof val === 'string' && val.trim() === '');
+        });
+
+        if (missingFields.length > 0) {
+            console.log('Missing fields:', missingFields);
+            toast.error(`Please fill in all required fields: ${missingFields.map(f => f.label).join(', ')}`);
+            return;
+        }
+    }
+
     const signatureDataUrl = sigPadRef.current?.getSignature();
     if (!signatureDataUrl) {
         toast.error('Please sign the form');

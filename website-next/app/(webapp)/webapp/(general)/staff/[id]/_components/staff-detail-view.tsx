@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Calendar, Star, DollarSign, Clock, Award, FileText, TrendingUp, ArrowLeft } from "lucide-react";
-import { format } from "date-fns";
+import { format, isValid } from "date-fns";
 import { CreateShiftDialog } from "@/components/admin/staff/CreateShiftDialog";
 import { CreateReviewDialog } from "@/components/admin/staff/CreateReviewDialog";
 
@@ -22,11 +22,29 @@ interface StaffDetailViewProps {
     revenue: number;
     monthBookingsCount: number;
     avgRating: string | number;
+    rebookingRate?: number;
+    avgTicket?: number;
   };
 }
 
+const formatDate = (dateString: string | undefined | null, formatStr: string) => {
+  if (!dateString) return 'N/A';
+  const date = new Date(dateString);
+  return isValid(date) ? format(date, formatStr) : 'Invalid Date';
+};
+
 export default function StaffDetailView({ staff, bookings, reviews, rosters, stats }: StaffDetailViewProps) {
   const router = useRouter();
+
+  const getStaffName = (name: any) => {
+    if (!name) return 'Unknown Staff';
+    if (typeof name === 'string') return name;
+    return name.vi || name.en || 'Unknown Staff';
+  };
+
+  const staffName = getStaffName(staff.name);
+  const staffGrade = staff.staffGrade || staff.commissionConfig?.grade || 'Junior';
+  const staffImage = (staff.image as any)?.url || staff.avatar?.url;
 
   return (
     <div className="space-y-6">
@@ -34,21 +52,21 @@ export default function StaffDetailView({ staff, bookings, reviews, rosters, sta
       <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row items-start gap-8">
         <div className="flex-shrink-0">
             <Avatar className="h-32 w-32 border-4 border-white shadow-md">
-            <AvatarImage src={(staff.image as any)?.url} />
-            <AvatarFallback className="text-2xl">{staff.name?.charAt(0)}</AvatarFallback>
+            <AvatarImage src={staffImage} />
+            <AvatarFallback className="text-2xl">{staffName.charAt(0)}</AvatarFallback>
             </Avatar>
         </div>
         <div className="flex-1 space-y-4 w-full">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-3xl font-playfair font-bold text-gray-900">{staff.name}</h1>
+              <h1 className="text-3xl font-playfair font-bold text-gray-900">{staffName}</h1>
               <div className="flex items-center gap-2 mt-2 flex-wrap">
                 <Badge variant="secondary" className="capitalize">
                   {staff.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ')}
                 </Badge>
-                <Badge variant="outline" className="capitalize border-ivy-primary text-ivy-primary">{staff.staffGrade || 'Junior'}</Badge>
+                <Badge variant="outline" className="capitalize border-ivy-primary text-ivy-primary">{staffGrade}</Badge>
                 <span className="text-gray-500 text-sm flex items-center gap-1 ml-2">
-                  <Clock size={14} /> Joined {staff.createdAt ? format(new Date(staff.createdAt), 'MMM yyyy') : 'N/A'}
+                  <Clock size={14} /> Joined {formatDate(staff.createdAt, 'MMM yyyy')}
                 </span>
               </div>
             </div>
@@ -78,50 +96,63 @@ export default function StaffDetailView({ staff, bookings, reviews, rosters, sta
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         <Card className="border-none shadow-sm">
-          <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-green-100 text-green-600 rounded-lg">
-              <DollarSign size={24} />
+          <CardContent className="p-4 flex items-center gap-3">
+            <div className="p-2 bg-green-100 text-green-600 rounded-lg">
+              <DollarSign size={20} />
             </div>
             <div>
-              <p className="text-sm text-gray-500 font-medium">Revenue (MTD)</p>
-              <h3 className="text-2xl font-bold text-gray-900">
+              <p className="text-xs text-gray-500 font-medium">Revenue</p>
+              <h3 className="text-lg font-bold text-gray-900">
                 {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumSignificantDigits: 3 }).format(stats.revenue)}
               </h3>
             </div>
           </CardContent>
         </Card>
         <Card className="border-none shadow-sm">
-          <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-blue-600 rounded-lg">
-              <Calendar size={24} />
+          <CardContent className="p-4 flex items-center gap-3">
+            <div className="p-2 bg-blue-100 text-blue-600 rounded-lg">
+              <Calendar size={20} />
             </div>
             <div>
-              <p className="text-sm text-gray-500 font-medium">Bookings (MTD)</p>
-              <h3 className="text-2xl font-bold text-gray-900">{stats.monthBookingsCount}</h3>
+              <p className="text-xs text-gray-500 font-medium">Bookings</p>
+              <h3 className="text-lg font-bold text-gray-900">{stats.monthBookingsCount}</h3>
             </div>
           </CardContent>
         </Card>
         <Card className="border-none shadow-sm">
-          <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-yellow-100 text-yellow-600 rounded-lg">
-              <Star size={24} />
+          <CardContent className="p-4 flex items-center gap-3">
+            <div className="p-2 bg-yellow-100 text-yellow-600 rounded-lg">
+              <Star size={20} />
             </div>
             <div>
-              <p className="text-sm text-gray-500 font-medium">Avg Rating</p>
-              <h3 className="text-2xl font-bold text-gray-900">{stats.avgRating}</h3>
+              <p className="text-xs text-gray-500 font-medium">Rating</p>
+              <h3 className="text-lg font-bold text-gray-900">{stats.avgRating}</h3>
             </div>
           </CardContent>
         </Card>
         <Card className="border-none shadow-sm">
-          <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-purple-100 text-purple-600 rounded-lg">
-              <TrendingUp size={24} />
+          <CardContent className="p-4 flex items-center gap-3">
+            <div className="p-2 bg-purple-100 text-purple-600 rounded-lg">
+              <TrendingUp size={20} />
             </div>
             <div>
-              <p className="text-sm text-gray-500 font-medium">Commission</p>
-              <h3 className="text-2xl font-bold text-gray-900">{staff.commissionRate || 0}%</h3>
+              <p className="text-xs text-gray-500 font-medium">Retention</p>
+              <h3 className="text-lg font-bold text-gray-900">{stats.rebookingRate || 0}%</h3>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="border-none shadow-sm">
+          <CardContent className="p-4 flex items-center gap-3">
+            <div className="p-2 bg-orange-100 text-orange-600 rounded-lg">
+              <DollarSign size={20} />
+            </div>
+            <div>
+              <p className="text-xs text-gray-500 font-medium">Avg Ticket</p>
+              <h3 className="text-lg font-bold text-gray-900">
+                {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumSignificantDigits: 3 }).format(stats.avgTicket || 0)}
+              </h3>
             </div>
           </CardContent>
         </Card>
@@ -150,7 +181,7 @@ export default function StaffDetailView({ staff, bookings, reviews, rosters, sta
                         Completed service <span className="text-ivy-primary">{(booking.service as any)?.name?.en || (booking.service as any)?.name?.vi || 'Service'}</span>
                       </p>
                       <p className="text-sm text-gray-500">
-                        For customer {(booking.customer as any)?.name || 'Guest'} • {format(new Date(booking.startTime), 'MMM dd, HH:mm')}
+                        For customer {(booking.customer as any)?.name || 'Guest'} • {formatDate(booking.startTime, 'MMM dd, HH:mm')}
                       </p>
                     </div>
                   </div>
@@ -179,7 +210,7 @@ export default function StaffDetailView({ staff, bookings, reviews, rosters, sta
                         <Calendar size={20} className="text-gray-500" />
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">{format(new Date(roster.date), 'EEEE, MMM dd')}</p>
+                        <p className="font-medium text-gray-900">{formatDate(roster.date, 'EEEE, MMM dd')}</p>
                         <p className="text-sm text-gray-500 capitalize">{roster.shift} Shift</p>
                       </div>
                     </div>
@@ -203,7 +234,7 @@ export default function StaffDetailView({ staff, bookings, reviews, rosters, sta
                   <div className="flex justify-between items-start mb-4">
                     <div>
                       <h3 className="font-bold text-gray-900">{review.period} Review</h3>
-                      <p className="text-sm text-gray-500">Reviewed by {(review.reviewer as any)?.name} on {format(new Date(review.reviewDate), 'MMM dd, yyyy')}</p>
+                      <p className="text-sm text-gray-500">Reviewed by {(review.reviewer as any)?.name} on {formatDate(review.reviewDate, 'MMM dd, yyyy')}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-2xl font-bold text-ivy-primary">{review.overallScore?.toFixed(1)}</span>
@@ -246,7 +277,7 @@ export default function StaffDetailView({ staff, bookings, reviews, rosters, sta
                     <div>
                       <h4 className="font-bold text-gray-900">{cert.name}</h4>
                       <p className="text-sm text-gray-500">{cert.issuingBody}</p>
-                      <p className="text-xs text-gray-400 mt-2">Expires: {format(new Date(cert.expiryDate), 'MMM dd, yyyy')}</p>
+                      <p className="text-xs text-gray-400 mt-2">Expires: {formatDate(cert.expiryDate, 'MMM dd, yyyy')}</p>
                     </div>
                   </div>
                 ))}

@@ -1,6 +1,7 @@
 import { CollectionConfig } from 'payload';
 import { isAdmin } from '@/lib/access';
 import { auditLogAfterChange, auditLogAfterDelete } from '@/src/modules/core/hooks/auditLog';
+import { triggerAISync } from '@/src/modules/support/hooks/triggerAISync';
 
 const Services: CollectionConfig = {
   slug: 'services',
@@ -23,7 +24,7 @@ const Services: CollectionConfig = {
     delete: isAdmin,
   },
   hooks: {
-    afterChange: [auditLogAfterChange],
+    afterChange: [auditLogAfterChange, triggerAISync],
     afterDelete: [auditLogAfterDelete],
   },
   indexes: [
@@ -169,6 +170,58 @@ const Services: CollectionConfig = {
       type: 'checkbox',
       label: 'Popular Service (Best Seller)',
       defaultValue: false,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'process',
+      type: 'array',
+      label: 'Service Process',
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          localized: true,
+          required: true,
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          localized: true,
+        },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+        },
+      ],
+    },
+    {
+      name: 'faqs',
+      type: 'array',
+      label: 'FAQs',
+      fields: [
+        {
+          name: 'question',
+          type: 'text',
+          localized: true,
+          required: true,
+        },
+        {
+          name: 'answer',
+          type: 'textarea',
+          localized: true,
+          required: true,
+        },
+      ],
+    },
+    {
+      name: 'relatedServices',
+      type: 'relationship',
+      relationTo: 'services',
+      hasMany: true,
+      label: 'Related Services',
       admin: {
         position: 'sidebar',
       },

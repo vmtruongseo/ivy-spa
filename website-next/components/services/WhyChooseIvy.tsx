@@ -11,7 +11,7 @@ export function WhyChooseIvy() {
     {
       icon: Cpu,
       title: "Công Nghệ Hiện Đại",
-      description: "Thiết bị nhập khẩu từ Hàn Quốc, Châu Âu: Laser Pico, RF, IPL, AI Skin Analysis. Cập nhật công nghệ mới nhất."
+      description: "Hệ thống máy móc luôn được nâng cấp mới nhất, có xuất xứ rõ ràng và đạt chứng nhận FDA, CE. Công nghệ Laser Pico, RF, IPL tiên tiến."
     },
     {
       icon: Users,
@@ -26,7 +26,7 @@ export function WhyChooseIvy() {
   ];
 
   return (
-    <section className="py-20 bg-spa-highlight/30">
+    <section className="py-20 bg-spa-highlight/30" id="why-choose-us">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="font-playfair text-3xl md:text-4xl font-bold text-spa-ink mb-4">

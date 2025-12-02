@@ -10,6 +10,10 @@ export interface ServiceCategory {
     en: string;
     vi: string;
   };
+  slug: string;
+  isFeatured?: boolean;
+  order?: number;
+  services?: Service[]; // List of services in this category
 }
 
 export interface Service {
@@ -59,5 +63,27 @@ export interface Service {
       vi: string;
     };
   }[];
+  process?: {
+    title: {
+      en: string;
+      vi: string;
+    };
+    description: {
+      en: string;
+      vi: string;
+    };
+    image?: string | { url: string };
+  }[];
+  faqs?: {
+    question: {
+      en: string;
+      vi: string;
+    };
+    answer: {
+      en: string;
+      vi: string;
+    };
+  }[];
+  relatedServices?: string[] | Service[];
   aftercareId?: string;
 }

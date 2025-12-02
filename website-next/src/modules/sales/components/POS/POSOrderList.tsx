@@ -42,11 +42,12 @@ interface Order {
 
 interface POSOrderListProps {
     onResume: (order: Order) => void;
+    searchQuery?: string;
 }
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
-export default function POSOrderList({ onResume }: POSOrderListProps) {
+export default function POSOrderList({ onResume, searchQuery }: POSOrderListProps) {
     const [statusFilter, setStatusFilter] = React.useState<'pending' | 'completed'>('pending');
     const [dateRange, setDateRange] = React.useState<{ start: Date; end: Date }>({
         start: new Date(),
@@ -63,6 +64,19 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
     );
     
     const orders = (ordersData || []).filter(o => o && o.id && typeof o.id === 'string');
+
+    const filteredOrders = React.useMemo(() => {
+        let result = orders;
+        if (searchQuery) {
+            const query = searchQuery.toLowerCase();
+            result = result.filter(o => 
+                o.id.toLowerCase().includes(query) ||
+                o.customerInfo.fullName.toLowerCase().includes(query) ||
+                o.customerInfo.phone.includes(query)
+            );
+        }
+        return result;
+    }, [orders, searchQuery]);
 
     const handleDateFilterChange = (start: Date, end: Date) => {
         setDateRange({ start, end });
@@ -184,13 +198,13 @@ export default function POSOrderList({ onResume }: POSOrderListProps) {
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {isLoading ? (
                     <div className="p-8 text-center text-gray-500">Loading orders...</div>
-                ) : orders?.length === 0 ? (
+                ) : filteredOrders?.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-64 text-gray-500">
                         <ShoppingBag className="w-12 h-12 mb-4 opacity-20" />
                         <p>No orders found for this period.</p>
                     </div>
                 ) : (
-                    orders?.map((order) => (
+                    filteredOrders?.map((order) => (
                         <div 
                             key={order.id}
                             className="bg-white rounded-xl border border-gray-100 p-4 transition-all hover:shadow-md cursor-pointer group"

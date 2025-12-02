@@ -33,8 +33,8 @@ export function ServiceGrid({ services, lang = 'vi' }: ServiceGridProps) {
             className={cn(
               "p-2 rounded-md transition-all",
               viewMode === 'grid' 
-                ? "bg-white shadow-sm text-spa-primary" 
-                : "text-gray-500 hover:text-spa-ink"
+                ? "bg-white shadow-sm text-ivy-primary" 
+                : "text-gray-500 hover:text-ivy-ink"
             )}
             aria-label="Grid View"
           >
@@ -45,8 +45,8 @@ export function ServiceGrid({ services, lang = 'vi' }: ServiceGridProps) {
             className={cn(
               "p-2 rounded-md transition-all",
               viewMode === 'list' 
-                ? "bg-white shadow-sm text-spa-primary" 
-                : "text-gray-500 hover:text-spa-ink"
+                ? "bg-white shadow-sm text-ivy-primary" 
+                : "text-gray-500 hover:text-ivy-ink"
             )}
             aria-label="List View"
           >

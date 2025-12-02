@@ -6,14 +6,30 @@ import Link from "next/link";
 import { ArrowRight, Stethoscope } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const stats = [
-  { number: "8+", label: "Năm Kinh Nghiệm" },
-  { number: "20K+", label: "Khách Hàng Tin Dùng" },
-  { number: "3", label: "Cơ Sở" },
-  { number: "35+", label: "Chuyên Viên" },
+interface AboutSectionProps {
+  data?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    description1?: string;
+    description2?: string;
+    stats?: {
+      value: string;
+      label: string;
+    }[];
+  };
+}
+
+const DEFAULT_STATS = [
+  { value: "8+", label: "Năm Kinh Nghiệm" },
+  { value: "20K+", label: "Khách Hàng Tin Dùng" },
+  { value: "3", label: "Cơ Sở" },
+  { value: "35+", label: "Chuyên Viên" },
 ];
 
-export default function AboutSection() {
+export default function AboutSection({ data }: AboutSectionProps) {
+  const stats = (data?.stats && data.stats.length > 0) ? data.stats : DEFAULT_STATS;
+
   return (
     <section className="py-24 bg-ivy-body dark:bg-ivy-body-dark relative overflow-hidden">
       <div className="container mx-auto px-6 max-w-[1280px]">
@@ -21,37 +37,39 @@ export default function AboutSection() {
           {/* Content Side */}
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-5 py-2 bg-gradient-to-br from-[rgba(10,186,181,0.1)] to-[rgba(10,186,181,0.05)] border border-[rgba(10,186,181,0.2)] rounded-full text-ivy-primary font-montserrat text-sm font-semibold uppercase tracking-widest mb-6">
-              Về Chúng Tôi
+              {data?.badge || "Về Chúng Tôi"}
             </div>
 
             <h2 className="font-playfair text-4xl md:text-5xl font-bold text-ivy-ink dark:text-ivy-ink-dark mb-6 leading-tight">
-              IVY Beauty & Spa
+              {data?.title || "IVY Beauty & Spa"}
               <span className="block mt-2 bg-gradient-to-r from-ivy-primary to-[#089a96] bg-clip-text text-transparent">
-                Điểm Đến Thẩm Mỹ Y Khoa Hàng Đầu
+                {data?.subtitle || "Điểm Đến Thẩm Mỹ Y Khoa Hàng Đầu"}
               </span>
             </h2>
 
             <div className="font-futura text-base leading-relaxed text-gray-600 dark:text-gray-300 space-y-5 mb-10">
               <p>
-                Tại IVY Beauty & Spa, chúng tôi kết hợp tinh hoa dưỡng da phương
-                Đông với công nghệ điều trị tiên tiến nhất từ Bắc Mỹ, nhằm mang
-                đến làn da khỏe đẹp với hiệu quả rõ rệt và bền vững.
+                {data?.description1 || "Tại IVY Beauty & Spa, chúng tôi kết hợp tinh hoa dưỡng da phương Đông với công nghệ điều trị tiên tiến nhất từ Bắc Mỹ, nhằm mang đến làn da khỏe đẹp với hiệu quả rõ rệt và bền vững."}
               </p>
               <p>
-                Mỗi liệu trình tại IVY là sự kết tinh giữa{" "}
-                <strong className="text-ivy-ink dark:text-ivy-primary font-semibold">
-                  chuyên môn vững vàng
-                </strong>
-                ,{" "}
-                <strong className="text-ivy-ink dark:text-ivy-primary font-semibold">
-                  sự tận tâm
-                </strong>{" "}
-                và{" "}
-                <strong className="text-ivy-ink dark:text-ivy-primary font-semibold">
-                  tinh thần tỉ mỉ
-                </strong>{" "}
-                - những giá trị mà chúng tôi gìn giữ trong từng bước chăm sóc
-                làn da của khách hàng.
+                {data?.description2 || (
+                  <>
+                    Mỗi liệu trình tại IVY là sự kết tinh giữa{" "}
+                    <strong className="text-ivy-ink dark:text-ivy-primary font-semibold">
+                      chuyên môn vững vàng
+                    </strong>
+                    ,{" "}
+                    <strong className="text-ivy-ink dark:text-ivy-primary font-semibold">
+                      sự tận tâm
+                    </strong>{" "}
+                    và{" "}
+                    <strong className="text-ivy-ink dark:text-ivy-primary font-semibold">
+                      tinh thần tỉ mỉ
+                    </strong>{" "}
+                    - những giá trị mà chúng tôi gìn giữ trong từng bước chăm sóc
+                    làn da của khách hàng.
+                  </>
+                )}
               </p>
               <div className="p-5 md:p-6 bg-gradient-to-r from-[rgba(10,186,181,0.1)] to-transparent border-l-4 border-ivy-primary rounded-r-xl text-lg font-medium text-ivy-ink dark:text-ivy-ink-dark">
                 Với sự tin yêu của hàng ngàn khách hàng, IVY không chỉ là một
@@ -89,7 +107,7 @@ export default function AboutSection() {
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute bottom-6 left-6 px-6 py-3 bg-white/95 dark:bg-[#1a1d1d]/95 backdrop-blur-md rounded-full font-montserrat font-semibold text-sm text-ivy-ink dark:text-ivy-ink-dark shadow-lg">
-                IVY Team
+                ✨ IVY Team
               </div>
             </div>
 
@@ -107,7 +125,7 @@ export default function AboutSection() {
                   <div className="absolute inset-0 bg-gradient-to-br from-[rgba(10,186,181,0.08)] to-[rgba(191,152,80,0.08)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
 
                   <div className="font-playfair text-4xl md:text-5xl font-bold bg-gradient-to-br from-ivy-primary to-[#089a96] bg-clip-text text-transparent mb-3 drop-shadow-sm">
-                    {stat.number}
+                    {stat.value}
                   </div>
                   <div className="font-montserrat text-xs md:text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-widest">
                     {stat.label}

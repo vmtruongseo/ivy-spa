@@ -37,6 +37,14 @@ export default async function SettingsPage() {
     slug: 'module-config',
   })
 
+  const commissionSettings = await payload.findGlobal({
+    slug: 'commission-settings',
+  })
+
+  const integrationSettings = await payload.findGlobal({
+    slug: 'integration-settings',
+  })
+
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
@@ -51,6 +59,8 @@ export default async function SettingsPage() {
         financeSettings={financeSettings}
         clinicalSettings={clinicalSettings}
         moduleConfig={moduleConfig}
+        commissionSettings={commissionSettings}
+        integrationSettings={integrationSettings}
       />
     </div>
   )

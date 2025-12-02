@@ -9,7 +9,7 @@ const TabsContext = React.createContext<{
 } | null>(null);
 
 interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
-  defaultValue: string;
+  defaultValue?: string;
   value?: string;
   onValueChange?: (value: string) => void;
 }
@@ -17,7 +17,7 @@ interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
 const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
   ({ className, defaultValue, value: controlledValue, onValueChange, children, ...props }, ref) => {
     const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);
-    const value = controlledValue ?? uncontrolledValue;
+    const value = controlledValue ?? uncontrolledValue ?? '';
     
     const handleValueChange = React.useCallback((newValue: string) => {
       if (onValueChange) {

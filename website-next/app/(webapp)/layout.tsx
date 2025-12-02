@@ -8,6 +8,7 @@ import "@/app/print.css";
 import { Providers } from '@/components/providers';
 import { Sidebar } from '@/components/webapp/Sidebar';
 import { Toaster } from "@/components/ui/sonner";
+import { WebappClientOverlays } from '@/components/webapp/WebappClientOverlays';
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -58,6 +59,7 @@ export default async function WebappLayout({
       <body className={`${playfair.variable} ${montserrat.variable} ${futura.variable} antialiased font-sans bg-background text-foreground`}>
         <Providers>
           {children}
+          <WebappClientOverlays />
         </Providers>
       </body>
     </html>

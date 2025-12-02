@@ -86,6 +86,8 @@ export interface Config {
     surveys: Survey;
     'treatment-instructions': TreatmentInstruction;
     'consent-forms': ConsentForm;
+    'contact-submissions': ContactSubmission;
+    pages: Page;
     faqs: Faq;
     navigation: Navigation;
     orders: Order;
@@ -97,9 +99,15 @@ export interface Config {
     bookings: Booking;
     attendance: Attendance;
     payrolls: Payroll;
+    'leave-requests': LeaveRequest;
     'commission-records': CommissionRecord;
     'tip-records': TipRecord;
     'knowledge-base': KnowledgeBase;
+    'chat-sessions': ChatSession;
+    'chat-messages': ChatMessage;
+    'internal-chats': InternalChat;
+    'channel-configs': ChannelConfig;
+    'canned-responses': CannedResponse;
     'treatment-records': TreatmentRecord;
     'treatment-courses': TreatmentCourse;
     'signed-consents': SignedConsent;
@@ -110,6 +118,7 @@ export interface Config {
     'inventory-items': InventoryItem;
     'stock-levels': StockLevel;
     'stock-movements': StockMovement;
+    partners: Partner;
     expenses: Expense;
     'cash-drawers': CashDrawer;
     rosters: Roster;
@@ -141,6 +150,8 @@ export interface Config {
     surveys: SurveysSelect<false> | SurveysSelect<true>;
     'treatment-instructions': TreatmentInstructionsSelect<false> | TreatmentInstructionsSelect<true>;
     'consent-forms': ConsentFormsSelect<false> | ConsentFormsSelect<true>;
+    'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
@@ -152,9 +163,15 @@ export interface Config {
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     attendance: AttendanceSelect<false> | AttendanceSelect<true>;
     payrolls: PayrollsSelect<false> | PayrollsSelect<true>;
+    'leave-requests': LeaveRequestsSelect<false> | LeaveRequestsSelect<true>;
     'commission-records': CommissionRecordsSelect<false> | CommissionRecordsSelect<true>;
     'tip-records': TipRecordsSelect<false> | TipRecordsSelect<true>;
     'knowledge-base': KnowledgeBaseSelect<false> | KnowledgeBaseSelect<true>;
+    'chat-sessions': ChatSessionsSelect<false> | ChatSessionsSelect<true>;
+    'chat-messages': ChatMessagesSelect<false> | ChatMessagesSelect<true>;
+    'internal-chats': InternalChatsSelect<false> | InternalChatsSelect<true>;
+    'channel-configs': ChannelConfigsSelect<false> | ChannelConfigsSelect<true>;
+    'canned-responses': CannedResponsesSelect<false> | CannedResponsesSelect<true>;
     'treatment-records': TreatmentRecordsSelect<false> | TreatmentRecordsSelect<true>;
     'treatment-courses': TreatmentCoursesSelect<false> | TreatmentCoursesSelect<true>;
     'signed-consents': SignedConsentsSelect<false> | SignedConsentsSelect<true>;
@@ -165,6 +182,7 @@ export interface Config {
     'inventory-items': InventoryItemsSelect<false> | InventoryItemsSelect<true>;
     'stock-levels': StockLevelsSelect<false> | StockLevelsSelect<true>;
     'stock-movements': StockMovementsSelect<false> | StockMovementsSelect<true>;
+    partners: PartnersSelect<false> | PartnersSelect<true>;
     expenses: ExpensesSelect<false> | ExpensesSelect<true>;
     'cash-drawers': CashDrawersSelect<false> | CashDrawersSelect<true>;
     rosters: RostersSelect<false> | RostersSelect<true>;
@@ -188,6 +206,11 @@ export interface Config {
     'module-config': ModuleConfig;
     'commission-settings': CommissionSetting;
     'tip-settings': TipSetting;
+    'hr-settings': HrSetting;
+    'inventory-settings': InventorySetting;
+    'marketing-settings': MarketingSetting;
+    'support-settings': SupportSetting;
+    'home-page': HomePage;
   };
   globalsSelect: {
     'general-settings': GeneralSettingsSelect<false> | GeneralSettingsSelect<true>;
@@ -198,6 +221,11 @@ export interface Config {
     'module-config': ModuleConfigSelect<false> | ModuleConfigSelect<true>;
     'commission-settings': CommissionSettingsSelect<false> | CommissionSettingsSelect<true>;
     'tip-settings': TipSettingsSelect<false> | TipSettingsSelect<true>;
+    'hr-settings': HrSettingsSelect<false> | HrSettingsSelect<true>;
+    'inventory-settings': InventorySettingsSelect<false> | InventorySettingsSelect<true>;
+    'marketing-settings': MarketingSettingsSelect<false> | MarketingSettingsSelect<true>;
+    'support-settings': SupportSettingsSelect<false> | SupportSettingsSelect<true>;
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
   };
   locale: 'en' | 'vi';
   user: User & {
@@ -396,6 +424,7 @@ export interface Role {
 export interface Location {
   id: string;
   name: string;
+  type: 'physical' | 'virtual';
   isPrimary?: boolean | null;
   address?: {
     street?: string | null;
@@ -414,6 +443,22 @@ export interface Location {
     lng?: number | null;
   };
   image?: (string | null) | Media;
+  mainImageCaption?: string | null;
+  badge?: string | null;
+  amenities?:
+    | {
+        icon: 'car' | 'wifi' | 'coffee' | 'accessibility' | 'utensils' | 'info';
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  gallery?:
+    | {
+        image: string | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   hours?: {
     monday?: {
       open?: string | null;
@@ -527,6 +572,22 @@ export interface Service {
       }[]
     | null;
   isPopular?: boolean | null;
+  process?:
+    | {
+        title: string;
+        description?: string | null;
+        image?: (string | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  relatedServices?: (string | Service)[] | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -550,6 +611,8 @@ export interface Category {
   imageUrl?: string | null;
   description?: string | null;
   type?: ('service' | 'product' | 'both') | null;
+  isFeatured?: boolean | null;
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -735,6 +798,10 @@ export interface Staff {
    */
   title?: string | null;
   roles: (string | Role)[];
+  /**
+   * Department this staff member belongs to
+   */
+  department?: ('general' | 'sales' | 'support' | 'technical' | 'management') | null;
   bio?: {
     root: {
       type: string;
@@ -773,6 +840,14 @@ export interface Staff {
   image?: (string | null) | Media;
   imageUrl?: string | null;
   /**
+   * Current availability for chat support
+   */
+  chatStatus?: ('online' | 'away' | 'offline') | null;
+  /**
+   * Number of currently assigned active chats
+   */
+  activeChats?: number | null;
+  /**
    * Configure commission rates for this staff member
    */
   commissionConfig?: {
@@ -786,6 +861,18 @@ export interface Staff {
      * If checked, system will use rates defined by staff grade instead of custom rates above
      */
     useGradeRate?: boolean | null;
+  };
+  /**
+   * Salary and banking information
+   */
+  payrollConfig?: {
+    baseSalary?: number | null;
+    hourlyRate?: number | null;
+    bankInfo?: {
+      bankName?: string | null;
+      accountNumber?: string | null;
+      accountHolder?: string | null;
+    };
   };
   specialties?:
     | {
@@ -806,6 +893,15 @@ export interface Staff {
    */
   location?: (string | null) | Location;
   email?: string | null;
+  /**
+   * Banking information for payroll
+   */
+  bankInfo?: {
+    bankName?: string | null;
+    accountName?: string | null;
+    accountNumber?: string | null;
+    branchCode?: string | null;
+  };
   socialLinks?: {
     instagram?: string | null;
     facebook?: string | null;
@@ -1152,6 +1248,14 @@ export interface Booking {
   service: (string | Service)[];
   staff?: (string | null) | Staff;
   location: string | Location;
+  /**
+   * URL for Online Consultation (Google Meet / Zalo / WebRTC)
+   */
+  meetingLink?: string | null;
+  /**
+   * Platform used for the online meeting
+   */
+  meetingPlatform?: ('internal' | 'google-meet' | 'zalo' | 'zoom' | 'jitsi') | null;
   startTime: string;
   endTime: string;
   customer: {
@@ -1242,6 +1346,111 @@ export interface TreatmentInstruction {
    * Specific contact info for complications
    */
   emergencyContact_text?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-submissions".
+ */
+export interface ContactSubmission {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+  location?: (string | null) | Location;
+  service?: (string | null) | Category;
+  status?: ('new' | 'open' | 'pending' | 'contacted' | 'resolved') | null;
+  priority?: ('low' | 'medium' | 'high' | 'urgent') | null;
+  assignedAgent?: (string | null) | Staff;
+  source?: ('contact_form' | 'email') | null;
+  aiAnalysis?: {
+    sentiment?: string | null;
+    suggestedCategory?: string | null;
+  };
+  replies?:
+    | {
+        content: string;
+        sender?: (string | null) | Staff;
+        sentAt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: string;
+  title: string;
+  slug: string;
+  layout?:
+    | (
+        | {
+            heading: string;
+            subheading?: string | null;
+            backgroundImage: string | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'content';
+          }
+        | {
+            heading?: string | null;
+            images?:
+              | {
+                  image: string | Media;
+                  caption?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
+          }
+        | {
+            heading: string;
+            subheading?: string | null;
+            buttonText: string;
+            buttonLink: string;
+            backgroundImage?: (string | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            heading?: string | null;
+            description?: string | null;
+            services: (string | Service)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'serviceGrid';
+          }
+      )[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1395,6 +1604,14 @@ export interface Coupon {
    * The code users enter to apply the coupon (e.g., SAVE10)
    */
   code: string;
+  /**
+   * Public title for the coupon (e.g., New Member Offer)
+   */
+  title?: string | null;
+  /**
+   * Public description for the coupon
+   */
+  description?: string | null;
   type: 'percentage' | 'fixed';
   /**
    * Percentage (0-100) or Fixed Amount
@@ -1462,7 +1679,7 @@ export interface Voucher {
 export interface Campaign {
   id: string;
   name: string;
-  type: 'email' | 'sms' | 'push';
+  type: 'email' | 'sms' | 'zalo' | 'push';
   status?: ('draft' | 'scheduled' | 'sent' | 'failed') | null;
   scheduledAt?: string | null;
   subject?: string | null;
@@ -1470,8 +1687,10 @@ export interface Campaign {
   targetAudience?: ('all' | 'vip' | 'inactive') | null;
   stats?: {
     sentCount?: number | null;
+    deliveredCount?: number | null;
     openCount?: number | null;
     clickCount?: number | null;
+    failedCount?: number | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1519,7 +1738,16 @@ export interface Payroll {
   period: string;
   staff: string | User;
   baseSalary: number;
+  /**
+   * Hourly rate for part-time staff
+   */
+  hourlyRate?: number | null;
+  /**
+   * Total hours worked from Attendance
+   */
+  totalHours?: number | null;
   commissionAmount?: number | null;
+  tipsAmount?: number | null;
   deductions?:
     | {
         reason?: string | null;
@@ -1530,6 +1758,23 @@ export interface Payroll {
   bonus?: number | null;
   totalSalary?: number | null;
   status?: ('draft' | 'approved' | 'paid') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leave-requests".
+ */
+export interface LeaveRequest {
+  id: string;
+  staff: string | User;
+  type: 'annual' | 'sick' | 'unpaid' | 'parental' | 'other';
+  startDate: string;
+  endDate: string;
+  reason: string;
+  status?: ('pending' | 'approved' | 'rejected' | 'cancelled') | null;
+  approver?: (string | null) | User;
+  rejectionReason?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1589,6 +1834,116 @@ export interface KnowledgeBase {
   category?: ('service' | 'pricing' | 'policy' | 'general') | null;
   keywords?: string | null;
   isActive?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chat-sessions".
+ */
+export interface ChatSession {
+  id: string;
+  source: 'web_widget' | 'zalo' | 'facebook' | 'whatsapp' | 'sms' | 'internal';
+  externalId?: string | null;
+  customer?: (string | null) | Customer;
+  participants?: (string | Staff)[] | null;
+  status?: ('active_ai' | 'waiting_agent' | 'active_agent' | 'closed') | null;
+  department?: ('general' | 'medical' | 'booking') | null;
+  assignedAgent?: (string | null) | Staff;
+  priority?: ('low' | 'medium' | 'high') | null;
+  tags?:
+    | {
+        tag?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  rating?: number | null;
+  summary?: string | null;
+  sentiment?: ('Positive' | 'Neutral' | 'Negative') | null;
+  metadata?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chat-messages".
+ */
+export interface ChatMessage {
+  id: string;
+  session?: (string | null) | ChatSession;
+  internalChat?: (string | null) | InternalChat;
+  senderType: 'user' | 'bot' | 'agent' | 'system';
+  senderName?: string | null;
+  content: string;
+  attachments?: (string | Media)[] | null;
+  isInternal?: boolean | null;
+  readAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "internal-chats".
+ */
+export interface InternalChat {
+  id: string;
+  name?: string | null;
+  department?: ('general' | 'sales' | 'support' | 'technical' | 'management') | null;
+  participants: (string | Staff)[];
+  type: 'direct' | 'group' | 'department';
+  lastMessage?: string | null;
+  lastMessageAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "channel-configs".
+ */
+export interface ChannelConfig {
+  id: string;
+  platform?: ('zalo' | 'facebook' | 'whatsapp' | 'sms' | 'telegram' | 'email' | 'other') | null;
+  providerId: string;
+  credentials?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  settings?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  isActive?: boolean | null;
+  webhookUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "canned-responses".
+ */
+export interface CannedResponse {
+  id: string;
+  shortcut?: string | null;
+  content?: string | null;
+  category?: ('greeting' | 'closing' | 'pricing') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1833,6 +2188,23 @@ export interface StockMovement {
   notes?: string | null;
   createdBy?: (string | null) | User;
   approvedBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: string;
+  name: string;
+  logo: string | Media;
+  website?: string | null;
+  description?: string | null;
+  /**
+   * Order for sorting (lower numbers first)
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2149,6 +2521,14 @@ export interface PayloadLockedDocument {
         value: string | ConsentForm;
       } | null)
     | ({
+        relationTo: 'contact-submissions';
+        value: string | ContactSubmission;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: string | Page;
+      } | null)
+    | ({
         relationTo: 'faqs';
         value: string | Faq;
       } | null)
@@ -2193,6 +2573,10 @@ export interface PayloadLockedDocument {
         value: string | Payroll;
       } | null)
     | ({
+        relationTo: 'leave-requests';
+        value: string | LeaveRequest;
+      } | null)
+    | ({
         relationTo: 'commission-records';
         value: string | CommissionRecord;
       } | null)
@@ -2203,6 +2587,26 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'knowledge-base';
         value: string | KnowledgeBase;
+      } | null)
+    | ({
+        relationTo: 'chat-sessions';
+        value: string | ChatSession;
+      } | null)
+    | ({
+        relationTo: 'chat-messages';
+        value: string | ChatMessage;
+      } | null)
+    | ({
+        relationTo: 'internal-chats';
+        value: string | InternalChat;
+      } | null)
+    | ({
+        relationTo: 'channel-configs';
+        value: string | ChannelConfig;
+      } | null)
+    | ({
+        relationTo: 'canned-responses';
+        value: string | CannedResponse;
       } | null)
     | ({
         relationTo: 'treatment-records';
@@ -2243,6 +2647,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'stock-movements';
         value: string | StockMovement;
+      } | null)
+    | ({
+        relationTo: 'partners';
+        value: string | Partner;
       } | null)
     | ({
         relationTo: 'expenses';
@@ -2480,6 +2888,22 @@ export interface ServicesSelect<T extends boolean = true> {
         id?: T;
       };
   isPopular?: T;
+  process?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  relatedServices?: T;
   meta?:
     | T
     | {
@@ -2501,6 +2925,8 @@ export interface CategoriesSelect<T extends boolean = true> {
   imageUrl?: T;
   description?: T;
   type?: T;
+  isFeatured?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2585,6 +3011,7 @@ export interface StaffSelect<T extends boolean = true> {
   name?: T;
   title?: T;
   roles?: T;
+  department?: T;
   bio?: T;
   experience?: T;
   education?: T;
@@ -2608,6 +3035,8 @@ export interface StaffSelect<T extends boolean = true> {
       };
   image?: T;
   imageUrl?: T;
+  chatStatus?: T;
+  activeChats?: T;
   commissionConfig?:
     | T
     | {
@@ -2615,6 +3044,19 @@ export interface StaffSelect<T extends boolean = true> {
         serviceRate?: T;
         productRate?: T;
         useGradeRate?: T;
+      };
+  payrollConfig?:
+    | T
+    | {
+        baseSalary?: T;
+        hourlyRate?: T;
+        bankInfo?:
+          | T
+          | {
+              bankName?: T;
+              accountNumber?: T;
+              accountHolder?: T;
+            };
       };
   specialties?:
     | T
@@ -2626,6 +3068,14 @@ export interface StaffSelect<T extends boolean = true> {
   allowedServices?: T;
   location?: T;
   email?: T;
+  bankInfo?:
+    | T
+    | {
+        bankName?: T;
+        accountName?: T;
+        accountNumber?: T;
+        branchCode?: T;
+      };
   socialLinks?:
     | T
     | {
@@ -2643,6 +3093,7 @@ export interface StaffSelect<T extends boolean = true> {
  */
 export interface LocationsSelect<T extends boolean = true> {
   name?: T;
+  type?: T;
   isPrimary?: T;
   address?:
     | T
@@ -2665,6 +3116,22 @@ export interface LocationsSelect<T extends boolean = true> {
         lng?: T;
       };
   image?: T;
+  mainImageCaption?: T;
+  badge?: T;
+  amenities?:
+    | T
+    | {
+        icon?: T;
+        label?: T;
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
   hours?:
     | T
     | {
@@ -2987,6 +3454,102 @@ export interface ConsentFormsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-submissions_select".
+ */
+export interface ContactSubmissionsSelect<T extends boolean = true> {
+  name?: T;
+  phone?: T;
+  email?: T;
+  message?: T;
+  location?: T;
+  service?: T;
+  status?: T;
+  priority?: T;
+  assignedAgent?: T;
+  source?: T;
+  aiAnalysis?:
+    | T
+    | {
+        sentiment?: T;
+        suggestedCategory?: T;
+      };
+  replies?:
+    | T
+    | {
+        content?: T;
+        sender?: T;
+        sentAt?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              backgroundImage?: T;
+              id?: T;
+              blockName?: T;
+            };
+        content?:
+          | T
+          | {
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              heading?: T;
+              images?:
+                | T
+                | {
+                    image?: T;
+                    caption?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              heading?: T;
+              subheading?: T;
+              buttonText?: T;
+              buttonLink?: T;
+              backgroundImage?: T;
+              id?: T;
+              blockName?: T;
+            };
+        serviceGrid?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              services?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs_select".
  */
 export interface FaqsSelect<T extends boolean = true> {
@@ -3115,6 +3678,8 @@ export interface PurchaseOrdersSelect<T extends boolean = true> {
  */
 export interface CouponsSelect<T extends boolean = true> {
   code?: T;
+  title?: T;
+  description?: T;
   type?: T;
   value?: T;
   minOrderValue?: T;
@@ -3157,8 +3722,10 @@ export interface CampaignsSelect<T extends boolean = true> {
     | T
     | {
         sentCount?: T;
+        deliveredCount?: T;
         openCount?: T;
         clickCount?: T;
+        failedCount?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3199,6 +3766,8 @@ export interface BookingsSelect<T extends boolean = true> {
   service?: T;
   staff?: T;
   location?: T;
+  meetingLink?: T;
+  meetingPlatform?: T;
   startTime?: T;
   endTime?: T;
   customer?:
@@ -3266,7 +3835,10 @@ export interface PayrollsSelect<T extends boolean = true> {
   period?: T;
   staff?: T;
   baseSalary?: T;
+  hourlyRate?: T;
+  totalHours?: T;
   commissionAmount?: T;
+  tipsAmount?: T;
   deductions?:
     | T
     | {
@@ -3277,6 +3849,22 @@ export interface PayrollsSelect<T extends boolean = true> {
   bonus?: T;
   totalSalary?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leave-requests_select".
+ */
+export interface LeaveRequestsSelect<T extends boolean = true> {
+  staff?: T;
+  type?: T;
+  startDate?: T;
+  endDate?: T;
+  reason?: T;
+  status?: T;
+  approver?: T;
+  rejectionReason?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3321,6 +3909,87 @@ export interface KnowledgeBaseSelect<T extends boolean = true> {
   category?: T;
   keywords?: T;
   isActive?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chat-sessions_select".
+ */
+export interface ChatSessionsSelect<T extends boolean = true> {
+  source?: T;
+  externalId?: T;
+  customer?: T;
+  participants?: T;
+  status?: T;
+  department?: T;
+  assignedAgent?: T;
+  priority?: T;
+  tags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  rating?: T;
+  summary?: T;
+  sentiment?: T;
+  metadata?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chat-messages_select".
+ */
+export interface ChatMessagesSelect<T extends boolean = true> {
+  session?: T;
+  internalChat?: T;
+  senderType?: T;
+  senderName?: T;
+  content?: T;
+  attachments?: T;
+  isInternal?: T;
+  readAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "internal-chats_select".
+ */
+export interface InternalChatsSelect<T extends boolean = true> {
+  name?: T;
+  department?: T;
+  participants?: T;
+  type?: T;
+  lastMessage?: T;
+  lastMessageAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "channel-configs_select".
+ */
+export interface ChannelConfigsSelect<T extends boolean = true> {
+  platform?: T;
+  providerId?: T;
+  credentials?: T;
+  settings?: T;
+  isActive?: T;
+  webhookUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "canned-responses_select".
+ */
+export interface CannedResponsesSelect<T extends boolean = true> {
+  shortcut?: T;
+  content?: T;
+  category?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3521,6 +4190,19 @@ export interface StockMovementsSelect<T extends boolean = true> {
   notes?: T;
   createdBy?: T;
   approvedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners_select".
+ */
+export interface PartnersSelect<T extends boolean = true> {
+  name?: T;
+  logo?: T;
+  website?: T;
+  description?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -3864,9 +4546,52 @@ export interface IntegrationSetting {
    * e.g., +1234567890
    */
   twilioFromNumber?: string | null;
+  enableOnlineConsultation?: boolean | null;
+  consultationEnableGoogleMeet?: boolean | null;
+  consultationEnableZoom?: boolean | null;
+  consultationEnableZalo?: boolean | null;
+  consultationEnableJitsi?: boolean | null;
+  consultationEnableInternal?: boolean | null;
+  /**
+   * Platform to use for new online bookings.
+   */
+  consultationDefaultPlatform?: ('google-meet' | 'zoom' | 'zalo' | 'jitsi' | 'internal') | null;
+  zoomApiKey?: string | null;
+  /**
+   * Keep this secret!
+   */
+  zoomApiSecret?: string | null;
+  googleMeetClientId?: string | null;
+  googleMeetClientSecret?: string | null;
+  enableLiveSupportVideo?: boolean | null;
+  supportEnableGoogleMeet?: boolean | null;
+  supportEnableZoom?: boolean | null;
+  supportEnableZalo?: boolean | null;
+  supportEnableJitsi?: boolean | null;
+  supportEnableInternal?: boolean | null;
+  /**
+   * Platform to use for instant support calls.
+   */
+  supportDefaultPlatform?: ('internal' | 'jitsi' | 'zalo' | 'google-meet' | 'zoom') | null;
+  /**
+   * Permanent or Temporary Access Token
+   */
+  whatsappApiToken?: string | null;
+  whatsappPhoneNumberId?: string | null;
+  /**
+   * For Webhook Verification
+   */
+  whatsappVerifyToken?: string | null;
+  zaloOaSecret?: string | null;
+  zaloOaAccessToken?: string | null;
   openaiApiKey?: string | null;
   geminiApiKey?: string | null;
-  aiModel?: ('gpt-4o' | 'gemini-pro') | null;
+  /**
+   * Which service to try first. The other will be used as backup.
+   */
+  primaryAIProvider?: ('openai' | 'gemini') | null;
+  openaiModel?: ('gpt-4o' | 'gpt-4o-mini' | 'gpt-3.5-turbo') | null;
+  geminiModel?: ('gemini-1.5-pro' | 'gemini-1.5-flash' | 'gemini-pro') | null;
   facebookPixelId?: string | null;
   googleAnalyticsId?: string | null;
   updatedAt?: string | null;
@@ -3910,6 +4635,10 @@ export interface ModuleConfig {
    * SMS, Calendar, and Social Media pixels.
    */
   enableIntegrations?: boolean | null;
+  /**
+   * Customer Support Center (Ticketing, Live Chat).
+   */
+  enableSupport?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3952,6 +4681,167 @@ export interface TipSetting {
    * Percentage to deduct from digital tips to cover bank fees.
    */
   digitalTipFee?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hr-settings".
+ */
+export interface HrSetting {
+  id: string;
+  standardWorkHours?: number | null;
+  /**
+   * If enabled, staff can check in from outside the facility location.
+   */
+  allowRemoteCheckin?: boolean | null;
+  /**
+   * Time allowed after shift start before marked as late.
+   */
+  checkinGracePeriod?: number | null;
+  overtimeMultiplier?: number | null;
+  /**
+   * Fallback rate if not set on staff profile.
+   */
+  defaultHourlyRate?: number | null;
+  insuranceDeductionPercent?: number | null;
+  /**
+   * Day of the month when salaries are paid.
+   */
+  payDay?: number | null;
+  payPeriod?: ('weekly' | 'bi-weekly' | 'monthly') | null;
+  currency?: string | null;
+  requireApprovalForLeave?: boolean | null;
+  annualLeaveDays?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inventory-settings".
+ */
+export interface InventorySetting {
+  id: string;
+  /**
+   * Default threshold to trigger low stock alerts if not set on item level.
+   */
+  lowStockThreshold?: number | null;
+  enableAutoReorder?: boolean | null;
+  stockValuationMethod?: ('fifo' | 'lifo' | 'weighted-average') | null;
+  defaultTaxRate?: number | null;
+  requirePOApproval?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "marketing-settings".
+ */
+export interface MarketingSetting {
+  id: string;
+  enableLoyaltyProgram?: boolean | null;
+  pointsPerCurrencyUnit?: number | null;
+  redemptionRate?: number | null;
+  defaultEmailSender?: string | null;
+  smsProvider?: ('manual' | 'twilio' | 'vnpt' | 'viettel') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-settings".
+ */
+export interface SupportSetting {
+  id: string;
+  routingMode?: ('manual_pickup' | 'round_robin' | 'least_busy') | null;
+  maxActiveChatsPerAgent?: number | null;
+  operatingHours?: {
+    enabled?: boolean | null;
+    schedule?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    offlineMessage?: string | null;
+  };
+  slaThresholds?: {
+    firstResponseTime?: number | null;
+    resolutionTime?: number | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: string;
+  heroSlides?:
+    | {
+        type: 'image' | 'video';
+        image?: (string | null) | Media;
+        videoUrl?: string | null;
+        title: string;
+        highlightText?: string | null;
+        description?: string | null;
+        primaryAction?: {
+          label?: string | null;
+          type?: ('link' | 'booking') | null;
+          url?: string | null;
+        };
+        secondaryAction?: {
+          label?: string | null;
+          type?: ('link' | 'booking') | null;
+          url?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  aboutSection?: {
+    badge?: string | null;
+    title?: string | null;
+    subtitle?: string | null;
+    description1?: string | null;
+    description2?: string | null;
+    stats?:
+      | {
+          value?: string | null;
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  coreValues?:
+    | {
+        icon: 'ShieldCheck' | 'Users' | 'Microscope';
+        title?: string | null;
+        description?: string | null;
+        features?:
+          | {
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        isPrimary?: boolean | null;
+        badge?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  faqs?: (string | Faq)[] | null;
+  socialProof?:
+    | {
+        value: string;
+        label: string;
+        sublabel?: string | null;
+        icon?: ('Star' | 'Users' | 'BadgeCheck') | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -4107,6 +4997,22 @@ export interface IntegrationSettingsSelect<T extends boolean = true> {
   twilioAccountSid?: T;
   twilioAuthToken?: T;
   twilioFromNumber?: T;
+  enableOnlineConsultation?: T;
+  enableGoogleMeet?: T;
+  enableZoom?: T;
+  enableZalo?: T;
+  enableJitsi?: T;
+  enableInternal?: T;
+  defaultMeetingPlatform?: T;
+  zoomApiKey?: T;
+  zoomApiSecret?: T;
+  googleMeetClientId?: T;
+  googleMeetClientSecret?: T;
+  whatsappApiToken?: T;
+  whatsappPhoneNumberId?: T;
+  whatsappVerifyToken?: T;
+  zaloOaSecret?: T;
+  zaloOaAccessToken?: T;
   openaiApiKey?: T;
   geminiApiKey?: T;
   aiModel?: T;
@@ -4174,6 +5080,154 @@ export interface TipSettingsSelect<T extends boolean = true> {
         defaultMethod?: T;
       };
   digitalTipFee?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hr-settings_select".
+ */
+export interface HrSettingsSelect<T extends boolean = true> {
+  standardWorkHours?: T;
+  allowRemoteCheckin?: T;
+  checkinGracePeriod?: T;
+  overtimeMultiplier?: T;
+  defaultHourlyRate?: T;
+  insuranceDeductionPercent?: T;
+  payDay?: T;
+  payPeriod?: T;
+  currency?: T;
+  requireApprovalForLeave?: T;
+  annualLeaveDays?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inventory-settings_select".
+ */
+export interface InventorySettingsSelect<T extends boolean = true> {
+  lowStockThreshold?: T;
+  enableAutoReorder?: T;
+  stockValuationMethod?: T;
+  defaultTaxRate?: T;
+  requirePOApproval?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "marketing-settings_select".
+ */
+export interface MarketingSettingsSelect<T extends boolean = true> {
+  enableLoyaltyProgram?: T;
+  pointsPerCurrencyUnit?: T;
+  redemptionRate?: T;
+  defaultEmailSender?: T;
+  smsProvider?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-settings_select".
+ */
+export interface SupportSettingsSelect<T extends boolean = true> {
+  routingMode?: T;
+  maxActiveChatsPerAgent?: T;
+  operatingHours?:
+    | T
+    | {
+        enabled?: T;
+        schedule?: T;
+        offlineMessage?: T;
+      };
+  slaThresholds?:
+    | T
+    | {
+        firstResponseTime?: T;
+        resolutionTime?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  heroSlides?:
+    | T
+    | {
+        type?: T;
+        image?: T;
+        videoUrl?: T;
+        title?: T;
+        highlightText?: T;
+        description?: T;
+        primaryAction?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              url?: T;
+            };
+        secondaryAction?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              url?: T;
+            };
+        id?: T;
+      };
+  aboutSection?:
+    | T
+    | {
+        badge?: T;
+        title?: T;
+        subtitle?: T;
+        description1?: T;
+        description2?: T;
+        stats?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+      };
+  coreValues?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        features?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        isPrimary?: T;
+        badge?: T;
+        id?: T;
+      };
+  faqs?: T;
+  socialProof?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        sublabel?: T;
+        icon?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

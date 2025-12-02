@@ -60,6 +60,14 @@
 
   /* --- ANIMATIONS --- */
   --ease-ivy-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* --- SHADCN UI MAPPINGS --- */
+  --color-primary: var(--color-ivy-primary);
+  --color-primary-foreground: var(--color-ivy-white);
+  --color-input: #E2E8F0;
+  --color-ring: var(--color-ivy-primary);
+  --color-background: var(--color-ivy-body-bg);
+  --color-foreground: var(--color-ivy-ink);
 }
 
 :root {
@@ -162,4 +170,24 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* --- RADIX UI FIXES --- */
+/* Ensure Radix Poppers (Select, Popover, Dropdown) have a background to prevent transparency issues */
+[data-radix-popper-content-wrapper] {
+  z-index: 50 !important;
+}
+
+[data-radix-popper-content-wrapper] > * {
+  background-color: var(--color-ivy-white);
+}
+
+/* Additional safety for other floating elements */
+[data-radix-menu-content],
+[data-radix-select-content],
+[data-radix-dropdown-menu-content],
+[data-radix-popover-content],
+[data-radix-hover-card-content] {
+  background-color: var(--color-ivy-white);
+  z-index: 50;
 }

@@ -4,7 +4,10 @@ import {
   getCustomerStats, 
   getReviewStats, 
   getTreatmentStats, 
-  getMarketingStats 
+  getMarketingStats,
+  getTopServices,
+  getTopProducts,
+  getTopStaff
 } from "@/modules/analytics/actions/stats";
 import { DashboardView } from "@/modules/dashboard/components/DashboardView";
 import DashboardFilters from "@/components/admin/DashboardFilters";
@@ -18,7 +21,7 @@ export default async function WebappDashboard({
   const resolvedSearchParams = await searchParams;
 
   // Parse Date Range
-  const range = typeof resolvedSearchParams.range === 'string' ? resolvedSearchParams.range : 'today';
+  const range = typeof resolvedSearchParams.range === 'string' ? resolvedSearchParams.range : 'this-month';
   const customStart = typeof resolvedSearchParams.startDate === 'string' ? resolvedSearchParams.startDate : undefined;
   const customEnd = typeof resolvedSearchParams.endDate === 'string' ? resolvedSearchParams.endDate : undefined;
 
@@ -33,7 +36,10 @@ export default async function WebappDashboard({
     marketingStats,
     recentBookings,
     recentOrders,
-    financeSettings
+    financeSettings,
+    topServices,
+    topProducts,
+    topStaff
   ] = await Promise.all([
     getRevenueStats(startDate, endDate),
     getCustomerStats(startDate, endDate),
@@ -58,6 +64,9 @@ export default async function WebappDashboard({
     payload.findGlobal({
       slug: "finance-settings",
     }),
+    getTopServices(),
+    getTopProducts(),
+    getTopStaff()
   ]);
 
   // Transform Data for View
@@ -69,6 +78,9 @@ export default async function WebappDashboard({
     reviews: reviewStats,
     treatments: treatmentStats,
     marketing: marketingStats,
+    topServices,
+    topProducts,
+    topStaff,
     currency: financeSettings.currency?.code || 'VND',
     recentActivities: [
       ...recentBookings.docs.map((b: any) => ({

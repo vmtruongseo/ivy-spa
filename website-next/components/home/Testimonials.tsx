@@ -82,7 +82,7 @@ export default function Testimonials({ reviews = [] }: TestimonialsProps) {
 	}, [isAutoPlaying, nextTestimonial]);
 
 	return (
-		<section className="py-20 bg-[#F8F9FA] dark:bg-ivy-body-dark overflow-hidden">
+		<section className="py-20 bg-[#F8F9FA] dark:bg-ivy-body-dark overflow-hidden" id="reviews">
 			<div className="container mx-auto px-6 max-w-[1200px]">
 				{/* Header */}
 				<div className="text-center mb-16">

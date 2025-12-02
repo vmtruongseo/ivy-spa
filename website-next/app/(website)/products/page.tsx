@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { ProductsHero } from '@/components/ecommerce/ProductsHero';
+import { ProductCategoryGrid } from '@/components/ecommerce/ProductCategoryGrid';
 import { ProductsList } from '@/components/ecommerce/ProductsList';
 import { ProductsBreadcrumb } from '@/components/ecommerce/ProductsBreadcrumb';
 import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
@@ -91,6 +92,7 @@ export default async function ProductsPage() {
     if (categoryDocs.length > 0) {
       categories = categoryDocs.map((doc: any) => ({
         id: doc.id,
+        slug: doc.slug || doc.id, // Fallback to ID if slug missing
         name: doc.name,
         icon: doc.icon || 'spa',
         color: '#0ABAB5', // Default color
@@ -107,6 +109,7 @@ export default async function ProductsPage() {
       <div className="h-20 bg-spa-ink" />
       <ProductsBreadcrumb />
       <ProductsHero />
+      <ProductCategoryGrid categories={categories} />
       <ProductsList products={products} categories={categories} />
       <PreFooterCTA />
     </main>

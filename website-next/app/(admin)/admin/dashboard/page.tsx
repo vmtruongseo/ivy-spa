@@ -4,7 +4,9 @@ import { RecentSales } from "@/components/admin/RecentSales";
 import FinancialChart from "@/components/admin/FinancialChart";
 import InventoryStatus from "@/components/admin/InventoryStatus";
 import { getPayloadClient } from "@/lib/payload";
-import { Users, CreditCard, Activity, DollarSign } from "lucide-react";
+import { Users, CreditCard, Activity, DollarSign, Video, Calendar } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export const metadata = {
   title: 'Super Manager Dashboard | IVY Spa',
@@ -12,6 +14,26 @@ export const metadata = {
 
 export default async function AdminDashboard() {
   const payload = await getPayloadClient()
+
+  // Fetch Virtual Location
+  const virtualLocation = await payload.find({
+    collection: 'locations',
+    where: { type: { equals: 'virtual' } },
+    limit: 1,
+  })
+  
+  const virtualLocationId = virtualLocation.docs[0]?.id
+
+  // Fetch Upcoming Online Bookings
+  const onlineBookings = virtualLocationId ? await payload.find({
+    collection: 'bookings',
+    where: { 
+      location: { equals: virtualLocationId },
+      startTime: { greater_than: new Date().toISOString() }
+    },
+    limit: 5,
+    sort: 'startTime',
+  }) : { totalDocs: 0, docs: [] }
 
   // Mock data for Financial Chart (P&L)
   const financialData = [
@@ -100,9 +122,55 @@ export default async function AdminDashboard() {
             </p>
           </CardContent>
         </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Online Consultations</CardTitle>
+            <Video className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{onlineBookings.totalDocs}</div>
+            <p className="text-xs text-muted-foreground">
+              Upcoming sessions
+            </p>
+          </CardContent>
+        </Card>
       </div>
+
+      {/* Online Consultation Quick Actions */}
+      {onlineBookings.docs.length > 0 && (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+          <Card className="col-span-4">
+            <CardHeader>
+              <CardTitle>Upcoming Online Consultations</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-8">
+                {onlineBookings.docs.map((booking: any) => (
+                  <div key={booking.id} className="flex items-center">
+                    <div className="ml-4 space-y-1">
+                      <p className="text-sm font-medium leading-none">{booking.customer?.name || 'Guest'}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {new Date(booking.startTime).toLocaleString()}
+                      </p>
+                    </div>
+                    <div className="ml-auto font-medium">
+                      {booking.meetingLink ? (
+                        <Button size="sm" asChild>
+                          <Link href={booking.meetingLink} target="_blank">Join Meeting</Link>
+                        </Button>
+                      ) : (
+                        <Button size="sm" variant="outline">Generate Link</Button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        {/* Financial Chart - Takes up 4 columns on large screens */}
         <div className="col-span-4">
             <FinancialChart data={financialData} />
         </div>

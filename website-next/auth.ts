@@ -23,7 +23,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
       authorize: async (credentials) => {
         try {
-          console.log('[Auth] Authorize started for:', credentials.email);
           const payload = await getPayloadClient()
           
           // Use payload.login to verify credentials
@@ -35,8 +34,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             },
             depth: 1,
           })
-
-          console.log('[Auth] Payload login success. Token present:', !!result.token);
 
           const user = result.user
 
@@ -58,7 +55,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           }
           return null
         } catch (error) {
-          console.error('[Auth] Authorize error:', error);
           return null
         }
       }
@@ -70,7 +66,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
     async jwt({ token, user, account }) {
       if (user) {
-        console.log('[Auth] JWT Callback: Initial sign in. Adding payloadToken to token.');
         token.id = user.id
         // @ts-ignore
         token.payloadToken = user.payloadToken
@@ -132,8 +127,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           if (token.payloadToken) {
             // @ts-ignore
             session.user.payloadToken = token.payloadToken
-          } else {
-            console.warn('[Auth] Session Callback: Token missing payloadToken');
           }
 
           const payload = await getPayloadClient()
@@ -149,24 +142,35 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                where: { email: { equals: session.user.email } }
              })
              if (docs[0]) {
+               const foundUser = docs[0];
+               const roles = (foundUser.roles || []).map((role: any) => {
+                  if (typeof role === 'string') return role;
+                  return role.slug || role.name || role.id;
+               });
+
                // @ts-ignore
-               session.user.id = docs[0].id
+               session.user.id = foundUser.id
                // @ts-ignore
-               session.user.roles = docs[0].roles || ['customer']
+               session.user.roles = roles
                // @ts-ignore
-               session.user.role = docs[0].roles?.includes('admin') ? 'admin' : 'customer'
+               session.user.role = roles.includes('admin') ? 'admin' : 'customer'
              }
           } else if (user) {
+             const roles = (user.roles || []).map((role: any) => {
+                if (typeof role === 'string') return role;
+                return role.slug || role.name || role.id;
+             });
+
              // @ts-ignore
              session.user.id = user.id
              // @ts-ignore
-             session.user.roles = user.roles || ['customer']
+             session.user.roles = roles
              // @ts-ignore
              session.user.location = user.location
              // @ts-ignore
              session.user.preferences = user.preferences
              // @ts-ignore
-             session.user.role = user.roles?.includes('admin') ? 'admin' : 'customer'
+             session.user.role = roles.includes('admin') ? 'admin' : 'customer'
           }
         } catch (e) {
           console.error('Session callback error:', e)
