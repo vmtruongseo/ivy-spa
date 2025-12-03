@@ -83,8 +83,8 @@ export default function ConsentStatusButton({
         signedConsentsRaw: signedConsents, // Log raw data to see structure
         signedConsentsMapped: signedConsents.map((s: any) => ({ 
             id: s.id, 
-            formRaw: s.form,
-            formId: typeof s.form === 'string' ? s.form : s.form?.id 
+            formRaw: s.template, // Changed from s.form to s.template
+            formId: typeof s.template === 'string' ? s.template : s.template?.id 
         }))
     });
 
@@ -94,13 +94,16 @@ export default function ConsentStatusButton({
         if (!signed) return false;
         
         // Handle case where form might be missing but we want to debug
-        if (!signed.form) {
-             console.warn('Signed consent missing form property:', signed);
+        // The field in SignedConsents collection is 'template', not 'form'
+        const template = signed.template || signed.form; // Fallback to form if template missing (legacy?)
+        
+        if (!template) {
+             console.warn('Signed consent missing template property:', signed);
              return false;
         }
         
-        // Normalize signed.form to ID string
-        const signedFormId = typeof signed.form === 'string' ? signed.form : signed.form.id;
+        // Normalize template to ID string
+        const signedFormId = typeof template === 'string' ? template : template.id;
         
         const isMatch = forms.some((f: any) => {
             if (!f || !f.id) return false;
