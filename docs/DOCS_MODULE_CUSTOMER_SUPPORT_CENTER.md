@@ -14,7 +14,7 @@ It manages:
 
 **Status:** ✅ Phase 4 Completed (Launch Prep & Intelligence)
 
-- **Core:** Chat Widget & AI RAG logic defined.
+- **Core:** Chat Widget (Hybrid Mode) & AI RAG logic defined (Enhanced with Locations & Sitemap).
 - **Internal Chat:** Group & Department messaging for staff collaboration.
 - **Social Integrations:** Zalo OA, Facebook Messenger, SMS (Twilio), WhatsApp (Meta Cloud) adapters implemented.
 - **Unified Inbox:** `AgentInbox` component handles all channel types seamlessly.
@@ -62,9 +62,14 @@ The system utilizes **Retrieval-Augmented Generation (RAG)** to provide context-
 ### 1. Architecture
 - **Model:** OpenAI GPT-4o (via `AIService`).
 - **Context Sources:**
-  - **Services:** Fetches relevant services based on user query.
-  - **Promotions:** Fetches active promotions.
+  - **Services & Products:** Fetches relevant services and products based on user query.
+  - **Promotions & Coupons:** Fetches active promotions and vouchers.
+  - **Locations:** Fetches full branch details (Address, Map, Phone).
+  - **System Pages:** Injects full sitemap for navigation (Booking, Pricing, Contact).
   - **Knowledge Base:** Fetches FAQs and policy documents from `KnowledgeBase` collection.
+- **Prompt Engineering (Strict Rules):**
+  - **Mandatory Linking:** AI *must* provide `[Book Now](/booking)` for booking queries and `[View Pricing](/pricing)` for cost inquiries.
+  - **Context Injection:** "System Pages" section ensures AI knows exactly where to direct users for specific topics.
 - **Process:**
   1. User sends message.
   2. `AIService.getContext(query)` retrieves relevant data from Payload CMS.
@@ -446,7 +451,7 @@ Adhering to `ROLE-PERMISSION-MATRIX.md`, we define specific access rights for th
     *   [x] **Update** `ContactSubmissions` with Support fields (`status`, `priority`, `assignedAgent`).
 *   [x] **AI Service:** Implement `ContextService` (RAG) to fetch Services/Promos.
 *   [x] **API:** Build `/api/chat` for the Web Widget (Guest & Auth modes).
-*   [x] **UI:** Build `ChatWidget.tsx` (Floating Bubble) with basic AI conversation.
+*   [x] **UI:** Build `ChatWidget.tsx` (Hybrid Popup/Sidebar) with smart positioning (avoids Contact Dock).
 *   [x] **Testing:** Verify AI answers questions correctly using "Public Context".
 
 ### 2. Phase 2: Agent Workspace & Live Chat (Weeks 3-4)
@@ -473,6 +478,7 @@ Adhering to `ROLE-PERMISSION-MATRIX.md`, we define specific access rights for th
 *   [x] **Sentiment Analysis:** Use AI to tag tickets as "Positive", "Neutral", "Negative".
 *   [x] **Analytics:** Build "Support Performance" report (Response Time, Resolution Rate).
 *   [x] **Optimization:** Implement Caching for Context Service.
+*   [x] **Context Optimization:** Enhanced AI Knowledge with Locations, Sitemap, and Strict Link Strategy.
 *   [x] **Video Call:** Integrate Jitsi Meet for external support calls.
 
 ## Data Schema & Persistence
