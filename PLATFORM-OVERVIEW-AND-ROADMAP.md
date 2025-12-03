@@ -1,4 +1,4 @@
-# IVY Beauty & Spa - Medical Aesthetics Platform Overview & Roadmap
+# oIVY Beauty & Spa - Medical Aesthetics Platform Overview & Roadmap
 
 **Date:** December 3, 2025
 **Version:** 2.2.1 (Launch Ready)
@@ -10,28 +10,31 @@
 
 The **IVY Beauty & Spa Platform** is a comprehensive, enterprise-grade digital solution designed specifically for the Medical Aesthetics industry. It unifies the customer-facing experience (Website) with powerful backend operations (WebApp) into a single, cohesive ecosystem.
 
-Built on a modern **Modular Monolith Architecture** using **Next.js 14** and **PayloadCMS 3.0**, the platform ensures high performance, scalability, and seamless data synchronization across all modules. It replaces fragmented tools with an all-in-one solution for Booking, POS, CRM, Marketing, and Staff Management.
+Built on a modern **Modular Monolith Architecture** using **Next.js 16** and **PayloadCMS 3.0**, the platform ensures high performance, scalability, and seamless data synchronization across all modules. It replaces fragmented tools with an all-in-one solution for Booking, POS, CRM, Marketing, and Staff Management.
 
 ---
 
 ## 2. Platform Modules & Features
 
 ### A. Customer Experience (The Website)
+
 *A luxury, high-conversion digital storefront.*
 
-| Feature Group | Key Capabilities |
-| :--- | :--- |
-| **Brand Identity** | • **Tiffany Luxury Design System:** Pixel-perfect UI with consistent branding.<br>• **Visual Storytelling:** Hero sliders, Before/After galleries, Video hub.<br>• **Trust Signals:** Certificates carousel, Core value cards, Social proof reviews. |
-| **Smart Booking** | • **5-Step Booking Wizard:** Streamlined flow (Location -> Service -> Staff -> Time -> Info).<br>• **Real-time Availability:** Direct sync with staff schedules.<br>• **Multi-Branch Support:** Seamless switching between locations. |
-| **E-Commerce** | • **Full Product Catalog:** Skincare products with categories, filters, and search.<br>• **Shopping Cart:** Persistent cart with quantity controls.<br>• **Checkout:** Secure flow with guest checkout and order tracking.<br>• **Promotions:** Coupon code application and Gift Voucher purchasing. |
-| **Content Hub** | • **Service Menu:** Detailed pages for 28+ services with pricing and FAQs.<br>• **Beauty Blog:** Educational content to drive SEO and engagement.<br>• **Knowledge Base:** Structured Q&A for treatments and aftercare. |
-| **AI Consultant** | • **IVY Assistant:** 24/7 AI Chatbot for inquiries and navigation.<br>• **Context-Aware:** Knows prices, services, staff, and brand identity.<br>• **Transcript Export:** Customers can download chat history.<br>• **Smart Handoff:** Seamlessly transfers complex queries to human agents. |
-| **Customer Portal** | • **Basic Access:** Order Tracking and Booking History.<br>• **Secure Profile:** View personal details and consent forms. |
+| Feature Group             | Key Capabilities                                                                                                                                                                                                                                                                                                                            |
+| :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Brand Identity**  | •**Tiffany Luxury Design System:** Pixel-perfect UI with consistent branding.`<br>`• **Visual Storytelling:** Hero sliders, Before/After galleries, Video hub.`<br>`• **Trust Signals:** Certificates carousel, Core value cards, Social proof reviews.                                                            |
+| **Smart Booking**   | •**5-Step Booking Wizard:** Streamlined flow (Location -> Service -> Staff -> Time -> Info).`<br>`• **Real-time Availability:** Direct sync with staff schedules.`<br>`• **Multi-Branch Support:** Seamless switching between locations.                                                                           |
+| **E-Commerce**      | •**Full Product Catalog:** Skincare products with categories, filters, and search.`<br>`• **Shopping Cart:** Persistent cart with quantity controls.`<br>`• **Checkout:** Secure flow with guest checkout and order tracking.`<br>`• **Promotions:** Coupon code application and Gift Voucher purchasing. |
+| **Content Hub**     | •**Service Menu:** Detailed pages for 28+ services with pricing and FAQs.`<br>`• **Beauty Blog:** Educational content to drive SEO and engagement.`<br>`• **Knowledge Base:** Structured Q&A for treatments and aftercare.                                                                                         |
+| **AI Consultant**   | •**IVY Assistant:** 24/7 AI Chatbot for inquiries and navigation.`<br>`• **Context-Aware:** Knows prices, services, staff, and brand identity.`<br>`• **Transcript Export:** Customers can download chat history.`<br>`• **Smart Handoff:** Seamlessly transfers complex queries to human agents.         |
+| **Customer Portal** | •**Basic Access:** Order Tracking and Booking History.`<br>`• **Secure Profile:** View personal details and consent forms.                                                                                                                                                                                                  |
 
 ### B. Operations & Management (The WebApp)
+
 *A powerful command center for staff and management.*
 
 #### 1. Service Operations (Booking & Scheduling)
+
 - **Unified Calendar:** Drag-and-drop calendar for managing appointments across all staff/rooms.
 - **Kanban View:** Visual pipeline of bookings (Pending -> Confirmed -> Checked-in -> Completed).
 - **Booking Journey Tracker:** Advanced tracking of "Wait Time", "Turnaround Time", and Per-Service Staff Assignment.
@@ -39,23 +42,27 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 14** and **P
 - **Resource Management:** Room and equipment allocation to prevent double-booking.
 
 #### 2. Sales & POS (Point of Sale)
+
 - **Unified POS Interface:** Sell Services and Products in a single transaction.
 - **Quick Check-in:** QR code scanning for instant customer retrieval.
 - **Flexible Payments:** Support for Split Payments, Gift Cards, and Deposits.
 - **Order Management:** Track order status, print invoices, and manage refunds.
 
 #### 3. CRM (Customer Relationship Management)
+
 - **Customer 360 Profile:** Complete view of history, preferences, and spending.
 - **Beauty Journey:** Visual timeline of treatments and progress photos (Before/After).
 - **Medical Records (EMR):** Secure storage of treatment notes and parameters.
 - **Consent Forms:** Digital e-signatures for medical consent forms (GDPR compliant).
 
 #### 4. Marketing & Loyalty
+
 - **Campaign Manager:** Create and track Coupons and Vouchers.
 - **Automated Notifications:** SMS/Email reminders for appointments and aftercare.
 - **SEO Optimization:** Dynamic sitemaps, `llm.txt` for AI indexing, and structured data.
 
 #### 6. HR & Payroll
+
 - **Staff Management:** Profiles, roles, and permissions (RBAC).
 - **Rostering System:** Shift planning with weekly calendar view.
 - **Leave Management:** Request and approval workflow for time-off.
@@ -65,18 +72,21 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 14** and **P
 - **Attendance:** Check-in/out logging with GPS/Location validation.
 
 #### 7. Customer Support Center
+
 - **Unified Inbox:** Centralized chat from Website, Zalo, Facebook, etc.
 - **Ticket System:** Manage support requests with priority and assignment.
 - **AI Agent Integration:** AI drafts responses and summarizes conversations.
 - **Video Consultation:** WebRTC-based video calls with Screen Sharing, Recording, and Interactive Emojis.
 
 #### 8. System Administration
+
 - **System Status Dashboard:** Real-time monitoring of DB, AI, and API health.
 - **Multi-Location Config:** Centralized management of branch settings.
 - **Role-Based Access Control:** Granular permissions for Admin, Manager, Staff.
 - **Audit Logs:** Track sensitive actions (Price changes, Record unlocking).
 
 #### 9. Inventory Management
+
 - **Product Catalog:** Manage retail and professional products.
 - **Consumables Tracking:** Deduct stock automatically when services are performed.
 - **Purchase Orders:** Full workflow (Draft -> Sent -> Received) for supplier replenishment.
