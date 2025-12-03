@@ -130,14 +130,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         id: catDoc.id,
         slug: catDoc.slug || catDoc.id,
         name: {
-          en: (catDoc.name as any).en || '',
-          vi: (catDoc.name as any).vi || ''
+          en: (catDoc.name as any)?.en || '',
+          vi: (catDoc.name as any)?.vi || ''
         },
         icon: catDoc.icon || 'spa',
         image: (catDoc.imageUrl as string) || '/images/placeholder-category.jpg',
         description: {
-          en: extractTextFromLexical((catDoc.description as any).en),
-          vi: extractTextFromLexical((catDoc.description as any).vi)
+          en: extractTextFromLexical((catDoc.description as any)?.en),
+          vi: extractTextFromLexical((catDoc.description as any)?.vi)
         }
       };
 
@@ -174,15 +174,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           id: doc.id,
           categoryId: category!.id,
           name: {
-            en: doc.name.en,
-            vi: doc.name.vi
+            en: doc.name?.en || '',
+            vi: doc.name?.vi || ''
           },
           image: doc.image?.url || category?.image || '/images/placeholder-service.svg',
           duration: doc.duration,
           price: doc.price,
           description: {
-            en: extractTextFromLexical(doc.description.en),
-            vi: extractTextFromLexical(doc.description.vi)
+            en: extractTextFromLexical(doc.description?.en),
+            vi: extractTextFromLexical(doc.description?.vi)
           },
           slug: doc.slug
         }));
