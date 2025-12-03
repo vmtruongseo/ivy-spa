@@ -173,6 +173,13 @@ export class AIService {
         }
     });
 
+    // 6. Fetch Finance Settings for Currency
+    const financeSettings = await payload.findGlobal({
+        slug: 'finance-settings'
+    }) as any;
+    const currency = financeSettings?.currency || 'CAD';
+    const localeFormat = financeSettings?.locale || 'en-CA';
+
     // --- FORMAT CONTEXT ---
     let context = "--- CONTEXT START ---\n"
     context += "BUSINESS: IVY Beauty & Spa\n"
@@ -207,7 +214,7 @@ export class AIService {
     if (services.docs.length > 0) {
       context += "[Service Menu]\n"
       services.docs.forEach((s: any) => {
-        const price = s.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(s.price) : 'Contact';
+        const price = s.price ? new Intl.NumberFormat(localeFormat, { style: 'currency', currency: currency }).format(s.price) : 'Contact';
         // CRITICAL: Include slug so AI can generate links
         context += `- ${s.name} (Slug: ${s.slug}): ${price}\n`
       })
@@ -365,7 +372,7 @@ export class AIService {
     1. **Context First:** Answer strictly based on the provided [Context] and [Relevant Knowledge Base]. Do not invent prices or services.
     2. **Smart History:** If the user says "Yes", "Ok", "Đúng", refer to the previous message to understand what they are confirming.
     3. **Typo Handling:** Intelligently match typos (e.g., "tri mun" -> "Trị Mụn", "xerf" -> "XERF").
-    4. **Link Strategy:** When mentioning a specific service or product, **ALWAYS** append a link in this format: \`[Xem chi tiết](/dich-vu/slug)\`. The slug is provided in the [Service Menu].
+    4. **Link Strategy:** When mentioning a specific service or product, **ALWAYS** append a link in this format: \`[Xem chi tiết](/services/slug)\`. The slug is provided in the [Service Menu].
     5. **Conversion:** Use Call-to-Action (CTA) sparingly. Do not force a booking request in every response. Only suggest a consultation when the user asks about prices, specific solutions, or availability. Keep the tone helpful, not salesy.
     6. **Formatting:** 
        - Use **Bold** for service names and prices.

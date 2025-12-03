@@ -37,6 +37,9 @@ export async function GET() {
     cms: { status: 'unknown', latency: 0, message: '' },
     openai: { status: 'unknown', latency: 0, message: '' },
     gemini: { status: 'unknown', latency: 0, message: '' },
+    socket: { status: 'unknown', latency: 0, message: '' },
+    zalo: { status: 'unknown', latency: 0, message: '' },
+    facebook: { status: 'unknown', latency: 0, message: '' },
     overall: 'healthy' // healthy, degraded, down
   }
 
@@ -126,13 +129,60 @@ export async function GET() {
     status.gemini = { status: 'down', latency: 0, message: error.message }
   }
 
-  // Determine Overall Status
-  const services = [status.database, status.cms, status.openai, status.gemini]
-  const downs = services.filter(s => s.status === 'down').length
-  const warnings = services.filter(s => s.status === 'warning').length
+  // 4. Check Socket Server
+  try {
+    const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3001'
+    const socketStart = Date.now()
+    // Simple fetch to check if server is reachable (Socket.io usually serves a health check or static file)
+    // Note: Socket.io handshake is complex, here we just check if the HTTP server is up
+    const res = await fetch(socketUrl)
+    if (res.ok || res.status === 404) { // 404 is fine, means server is running but no route
+        status.socket = { status: 'operational', latency: Date.now() - socketStart, message: 'Connected' }
+    } else {
+        status.socket = { status: 'down', latency: 0, message: `HTTP ${res.status}` }
+    }
+  } catch (error: any) {
+    status.socket = { status: 'down', latency: 0, message: 'Unreachable' }
+  }
 
-  if (downs > 0) status.overall = 'down'
-  else if (warnings > 0) status.overall = 'degraded'
+  // 5. Check Zalo Webhook
+  try {
+    const zaloSecret = process.env.ZALO_OA_SECRET_KEY
+    if (!zaloSecret) {
+        status.zalo = { status: 'warning', latency: 0, message: 'Missing Secret Key' }
+    } else {
+        status.zalo = { status: 'operational', latency: 0, message: 'Configured' }
+    }
+  } catch (error: any) {
+    status.zalo = { status: 'down', latency: 0, message: error.message }
+  }
+
+  // 6. Check Facebook Webhook
+  try {
+    const fbToken = process.env.FACEBOOK_ACCESS_TOKEN
+    if (!fbToken) {
+        status.facebook = { status: 'warning', latency: 0, message: 'Missing Access Token' }
+    } else {
+        status.facebook = { status: 'operational', latency: 0, message: 'Configured' }
+    }
+  } catch (error: any) {
+    status.facebook = { status: 'down', latency: 0, message: error.message }
+  }
+
+  // Determine Overall Status
+  // Critical services that affect core functionality
+  const criticalServices = [status.database, status.cms, status.openai, status.gemini, status.socket]
+  // Optional services (Social channels) - their failure shouldn't bring down the "Overall" status
+  const optionalServices = [status.zalo, status.facebook]
+
+  const criticalDowns = criticalServices.filter(s => s.status === 'down').length
+  const criticalWarnings = criticalServices.filter(s => s.status === 'warning').length
+  
+  // Optional services only contribute to warnings, never "down"
+  const optionalDowns = optionalServices.filter(s => s.status === 'down').length
+
+  if (criticalDowns > 0) status.overall = 'down'
+  else if (criticalWarnings > 0 || optionalDowns > 0) status.overall = 'degraded'
   else status.overall = 'healthy'
 
   return NextResponse.json(status)

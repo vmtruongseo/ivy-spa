@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Activity, Database, Server, Cpu, AlertTriangle, CheckCircle, XCircle } from "lucide-react"
+import { Activity, Database, Server, Cpu, AlertTriangle, CheckCircle, XCircle, Zap, MessageCircle, Share2 } from "lucide-react"
 
 interface ServiceStatus {
   status: 'operational' | 'degraded' | 'down' | 'warning' | 'unknown'
@@ -17,6 +17,9 @@ interface SystemStatus {
   cms: ServiceStatus
   openai: ServiceStatus
   gemini: ServiceStatus
+  socket: ServiceStatus
+  zalo: ServiceStatus
+  facebook: ServiceStatus
   overall: 'healthy' | 'degraded' | 'down'
 }
 
@@ -97,6 +100,9 @@ export function SystemStatusTab() {
         <ServiceCard title="CMS API" icon={Server} data={status.cms} />
         <ServiceCard title="OpenAI" icon={Cpu} data={status.openai} />
         <ServiceCard title="Google AI" icon={Cpu} data={status.gemini} />
+        <ServiceCard title="Socket Server" icon={Zap} data={status.socket} />
+        <ServiceCard title="Zalo OA" icon={MessageCircle} data={status.zalo} />
+        <ServiceCard title="Facebook Graph" icon={Share2} data={status.facebook} />
       </div>
 
       <Card>
