@@ -28,6 +28,12 @@ interface PushNotificationContextType {
   markAllAsRead: () => void;
   handleNotificationClick: (notif: Notification) => void;
   fetchNotifications: () => Promise<void>;
+  soundSettings: {
+    enabled: boolean;
+    file: string;
+  };
+  updateSoundSettings: (settings: { enabled: boolean; file: string }) => void;
+  playTestSound: (file: string) => void;
 }
 
 const PushNotificationContext = createContext<PushNotificationContextType | undefined>(undefined);
@@ -53,9 +59,27 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
   const [showInbox, setShowInbox] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(false);
+  const [soundSettings, setSoundSettings] = useState({ enabled: true, file: 'notification.mp3' });
   const notificationsRef = useRef<Notification[]>([]);
   const isInitializedRef = useRef(false);
   const router = useRouter();
+
+  useEffect(() => {
+    // Load sound settings
+    const savedSettings = localStorage.getItem('notification_sound_settings');
+    if (savedSettings) {
+      try {
+        setSoundSettings(JSON.parse(savedSettings));
+      } catch (e) {
+        console.error('Failed to parse sound settings', e);
+      }
+    }
+  }, []);
+
+  const updateSoundSettings = (settings: { enabled: boolean; file: string }) => {
+    setSoundSettings(settings);
+    localStorage.setItem('notification_sound_settings', JSON.stringify(settings));
+  };
 
   useEffect(() => {
     notificationsRef.current = notifications;
@@ -110,13 +134,20 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
     }
   };
 
-  const playNotificationSound = () => {
+  const playNotificationSound = (file?: string) => {
     try {
-      const audio = new Audio('/assets/sounds/notification.mp3');
+      if (!soundSettings.enabled && !file) return;
+      
+      const soundFile = file || soundSettings.file;
+      const audio = new Audio(`/assets/sounds/${soundFile}`);
       audio.play().catch(e => console.log('Audio play failed', e));
     } catch (e) {
       console.error('Error playing sound', e);
     }
+  };
+
+  const playTestSound = (file: string) => {
+    playNotificationSound(file);
   };
 
   const fetchNotifications = React.useCallback(async (isAuto = false) => {
@@ -224,7 +255,10 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
       subscribeToPush,
       markAllAsRead,
       handleNotificationClick,
-      fetchNotifications
+      fetchNotifications,
+      soundSettings,
+      updateSoundSettings,
+      playTestSound
     }}>
       {children}
     </PushNotificationContext.Provider>

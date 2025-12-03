@@ -199,7 +199,9 @@ export class AIService {
     const financeSettings = await payload.findGlobal({
         slug: 'finance-settings'
     }) as any;
-    const currency = financeSettings?.currency || 'CAD';
+    
+    // Fix: currency is a group field { code: 'CAD', symbol: '$' }
+    const currency = financeSettings?.currency?.code || 'CAD';
     const localeFormat = financeSettings?.locale || 'en-CA';
 
     // 10. Fetch Pages (About, Locations, Contact, etc.)

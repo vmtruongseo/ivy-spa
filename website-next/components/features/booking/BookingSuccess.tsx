@@ -89,6 +89,11 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
         if (location.address.full?.vi) return location.address.full.vi;
         // @ts-ignore
         if (location.address.vi) return location.address.vi;
+        
+        // Handle case where full is a direct string (localized string returned as string)
+        // @ts-ignore
+        if (typeof location.address.full === 'string') return location.address.full;
+
         // @ts-ignore
         if (location.address.street) {
             const addr = location.address;

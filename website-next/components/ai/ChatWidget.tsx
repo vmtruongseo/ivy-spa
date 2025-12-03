@@ -54,9 +54,9 @@ export default function ChatWidget() {
             {!isOpen && (
                 <Button 
                     onClick={() => setIsOpen(true)}
-                    className="h-14 w-14 rounded-full bg-ivy-primary hover:bg-ivy-primary/90 shadow-lg"
+                    className="h-14 w-14 rounded-full bg-ivy-primary hover:bg-ivy-primary/90 shadow-lg flex items-center justify-center"
                 >
-                    <MessageCircle size={28} className="text-white" />
+                    <MessageCircle className="h-7 w-7 text-white" />
                 </Button>
             )}
 
