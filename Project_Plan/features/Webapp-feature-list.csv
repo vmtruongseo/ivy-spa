@@ -35,6 +35,6 @@
 28,🆕 Clinical Treatment Records (Internal),"Ghi chép hồ sơ điều trị nội bộ (Medical History, Treatment Notes, Parameters). Bảo mật, chỉ lưu hành nội bộ.","⚠️ INTERNAL ONLY. Staff App Feature.",✅ Integrated (Nov 2025) - EMR Compliance
 29,🆕 System Status Dashboard,"Real-time monitoring of Database, AI Providers, and API Health.",,✅ Integrated (Nov 2025) - /admin/system-status
 30,🆕 Advanced Settings,"Granular configuration for Integrations, AI Models, and Module Toggles.",,✅ Integrated (Nov 2025) - /webapp/settings
-31,🆕 Booking Journey Tracker (Advanced),"Granular tracking of Wait Time, Turnaround Time, and Per-Service Staff Assignment.",,📅 Planned (Q1 2026) - Phase 4.5
+31,🆕 Booking Journey Tracker (Advanced),"Granular tracking of Wait Time, Turnaround Time, and Per-Service Staff Assignment.",,✅ Integrated (Nov 2025) - /dashboard/calendar
 32,🆕 SOP & Automation Workflows,"Smart Task Triggers, Compliance Checklists, and Automated Follow-ups.",,📅 Planned (Q1 2026) - Phase 4.5
 33,🆕 Advanced KPI Dashboard,"Staff Retention, Operational Efficiency Heatmaps, and Financial Forecasting.",,📅 Planned (Q1 2026) - Phase 4.5

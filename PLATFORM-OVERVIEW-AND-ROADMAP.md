@@ -26,6 +26,7 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 14** and **P
 | **E-Commerce** | • **Full Product Catalog:** Skincare products with categories, filters, and search.<br>• **Shopping Cart:** Persistent cart with quantity controls.<br>• **Checkout:** Secure flow with guest checkout and order tracking.<br>• **Promotions:** Coupon code application and Gift Voucher purchasing. |
 | **Content Hub** | • **Service Menu:** Detailed pages for 28+ services with pricing and FAQs.<br>• **Beauty Blog:** Educational content to drive SEO and engagement.<br>• **Knowledge Base:** Structured Q&A for treatments and aftercare. |
 | **AI Consultant** | • **IVY Assistant:** 24/7 AI Chatbot for inquiries and navigation.<br>• **Context-Aware:** Knows prices, services, staff, and brand identity.<br>• **Transcript Export:** Customers can download chat history.<br>• **Smart Handoff:** Seamlessly transfers complex queries to human agents. |
+| **Customer Portal** | • **Basic Access:** Order Tracking and Booking History.<br>• **Secure Profile:** View personal details and consent forms. |
 
 ### B. Operations & Management (The WebApp)
 *A powerful command center for staff and management.*
@@ -33,6 +34,7 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 14** and **P
 #### 1. Service Operations (Booking & Scheduling)
 - **Unified Calendar:** Drag-and-drop calendar for managing appointments across all staff/rooms.
 - **Kanban View:** Visual pipeline of bookings (Pending -> Confirmed -> Checked-in -> Completed).
+- **Booking Journey Tracker:** Advanced tracking of "Wait Time", "Turnaround Time", and Per-Service Staff Assignment.
 - **Staff Rostering:** Manage shifts, time-off, and availability.
 - **Resource Management:** Room and equipment allocation to prevent double-booking.
 
@@ -111,10 +113,10 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 14** and **P
 - **Operational Efficiency:** Room utilization heatmaps and Equipment usage tracking.
 - **Financial Forecasting:** AI-driven revenue predictions based on booking trends.
 
-### Phase 5: Customer Portal (Q2 2026)
+### Phase 5: Customer Portal 2.0 (Q2 2026)
 
 - **Loyalty Program:** Points accumulation and redemption.
-- **Self-Service Dashboard:** View booking history, re-book, and manage memberships.
+- **Self-Service Dashboard:** Advanced re-booking and membership management.
 - **Wallet:** Store prepaid cards and gift vouchers.
 
 ### Phase 6: Native Mobile App (Q3 2026)
