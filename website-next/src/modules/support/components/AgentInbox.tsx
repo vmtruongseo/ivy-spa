@@ -487,7 +487,7 @@ export function AgentInbox() {
 
   const handleStaffClick = async (staffId: string, staffName: string) => {
     try {
-       const res = await fetch('/api/support/internal-chat/start', {
+       const res = await fetch('/api/support/internal/start', {
          method: 'POST',
          headers: { 'Content-Type': 'application/json' },
          body: JSON.stringify({ participantId: staffId })
