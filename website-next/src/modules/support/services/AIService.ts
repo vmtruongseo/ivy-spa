@@ -26,7 +26,14 @@ function getEnvKeyDirectly(keyName: string): string | undefined {
 }
 
   // Helper to get AI Config from Settings or Env
+let configCache: { data: any, timestamp: number } | null = null;
+const CONFIG_TTL = 60000; // 1 minute
+
 async function getAIConfig() {
+  if (configCache && (Date.now() - configCache.timestamp < CONFIG_TTL)) {
+    return configCache.data;
+  }
+
   const payload = await getPayloadClient()
   const settings = await payload.findGlobal({
     slug: 'integration-settings',
@@ -36,7 +43,7 @@ async function getAIConfig() {
   // Smart check to ignore placeholder keys from DB
   let openaiKey = settings.openaiApiKey
   if (!isValidKey(openaiKey)) {
-    console.warn("Invalid OpenAI Key in DB, ignoring:", openaiKey)
+    // console.warn("Invalid OpenAI Key in DB, ignoring:", openaiKey) // Reduce noise
     openaiKey = undefined
   }
   
@@ -80,26 +87,75 @@ async function getAIConfig() {
   const aiStrategy = settings.aiStrategy || 'basic-rag'
   const openaiAssistantId = settings.openaiAssistantId
 
-  console.log("AI Config Loaded:", { 
-    openaiKey: openaiKey ? (openaiKey.substring(0, 8) + '...') : 'MISSING',
-    geminiKey: geminiKey ? (geminiKey.substring(0, 8) + '...') : 'MISSING',
-    primaryProvider,
-    openaiModel,
-    aiStrategy,
-    openaiAssistantId
-  });
+  const config = { openaiKey, geminiKey, primaryProvider, openaiModel, geminiModel, aiStrategy, openaiAssistantId };
+  configCache = { data: config, timestamp: Date.now() };
 
-  return { openaiKey, geminiKey, primaryProvider, openaiModel, geminiModel, aiStrategy, openaiAssistantId }
+  return config;
 }
 
 export class AIService {
   private static cache = new Map<string, { data: string, timestamp: number }>();
   private static CACHE_TTL = 300000; // 5 minutes
 
+  // Chat History Cache
+  private static historyCache = new Map<string, { messages: { role: string, content: string }[], timestamp: number }>();
+  private static HISTORY_TTL = 600000; // 10 minutes
+
+  // Vector Cache (In-Memory)
+  private static vectorCache: { [key: string]: { text: string, embedding: number[] }[] } = {};
+
+  // Static Context Cache (Locale based)
+  private static staticContextCache = new Map<string, { data: string, timestamp: number }>();
+
+  private static updateHistoryCache(sessionId: string, role: string, content: string) {
+    const cached = this.historyCache.get(sessionId);
+    if (cached) {
+      cached.messages.push({ role, content });
+      cached.timestamp = Date.now();
+      if (cached.messages.length > 20) {
+        cached.messages = cached.messages.slice(-20);
+      }
+      this.historyCache.set(sessionId, cached);
+    }
+  }
+
+  private static async getChatHistory(sessionId: string): Promise<{ messages: { role: string, content: string }[], fromCache: boolean }> {
+    const cached = this.historyCache.get(sessionId);
+    if (cached && (Date.now() - cached.timestamp < this.HISTORY_TTL)) {
+      return { messages: [...cached.messages], fromCache: true };
+    }
+
+    const payload = await getPayloadClient();
+    const historyDocs = await payload.find({
+      collection: 'chat-messages',
+      where: {
+        session: { equals: sessionId }
+      },
+      sort: '-createdAt',
+      limit: 10
+    });
+
+    const messages = historyDocs.docs.reverse().map((msg: any) => ({
+      role: msg.senderType === 'user' ? 'user' : 'assistant',
+      content: msg.content
+    }));
+
+    this.historyCache.set(sessionId, { messages, timestamp: Date.now() });
+    return { messages, fromCache: false };
+  }
+
   static async getContext(query: string, locale: string = 'en'): Promise<string> {
-    const cacheKey = `${locale}-${query}`;
-    const cached = this.cache.get(cacheKey);
-    
+    // 1. Get Static Business Context (Cached by Locale)
+    const staticContext = await this.getStaticBusinessContext(locale);
+
+    // 2. Get Dynamic Knowledge Base (Specific to Query)
+    const kbContext = await this.getDynamicKBContext(query, locale);
+
+    return staticContext + kbContext + "--- CONTEXT END ---";
+  }
+
+  private static async getStaticBusinessContext(locale: string): Promise<string> {
+    const cached = this.staticContextCache.get(locale);
     if (cached && (Date.now() - cached.timestamp < this.CACHE_TTL)) {
       return cached.data;
     }
@@ -110,114 +166,85 @@ export class AIService {
     // Instead of relying on fragile keyword matching, we provide a comprehensive 
     // "Snapshot" of the business. The LLM is smart enough to filter this itself.
 
-    // 1. Fetch Key Personnel (Management & Medical Team)
-    // Always available in context so AI knows who runs the place.
-    const staff = await payload.find({
-        collection: 'staff',
-        limit: 20,
-        where: {
-            or: [
-                { department: { equals: 'management' } },
-                { department: { equals: 'technical' } },
-                { title: { contains: 'Founder' } },
-                { title: { contains: 'CEO' } },
-                { title: { contains: 'Director' } },
-                { title: { contains: 'Doctor' } },
-                { title: { contains: 'Bác sĩ' } },
-                { title: { contains: 'Master' } }
-            ]
-        },
-        locale: locale as any
-    });
+    const [staff, services, categories, promotions, products, coupons, blogs, financeSettings, pages, reviews] = await Promise.all([
+        // 1. Fetch Key Personnel
+        payload.find({
+            collection: 'staff',
+            limit: 20,
+            where: {
+                or: [
+                    { department: { equals: 'management' } },
+                    { department: { equals: 'technical' } },
+                    { title: { contains: 'Founder' } },
+                    { title: { contains: 'CEO' } },
+                    { title: { contains: 'Director' } },
+                    { title: { contains: 'Doctor' } },
+                    { title: { contains: 'Bác sĩ' } },
+                    { title: { contains: 'Master' } }
+                ]
+            },
+            locale: locale as any
+        }),
+        // 2. Fetch Service Menu (Top 200)
+        payload.find({
+            collection: 'services',
+            limit: 200,
+            locale: locale as any
+        }),
+        // 3. Fetch Categories
+        payload.find({
+            collection: 'categories',
+            limit: 20,
+            locale: locale as any
+        }),
+        // 4. Fetch Active Promotions
+        payload.find({
+            collection: 'promotions',
+            limit: 10,
+            where: { active: { equals: true } },
+            locale: locale as any
+        }),
+        // 5. Fetch Products
+        payload.find({
+            collection: 'products',
+            limit: 20,
+            locale: locale as any
+        }),
+        // 6. Fetch Coupons
+        payload.find({
+            collection: 'coupons',
+            limit: 10,
+            locale: locale as any
+        }),
+        // 7. Fetch Blog Posts
+        payload.find({
+            collection: 'blogs',
+            limit: 5,
+            sort: '-createdAt',
+            locale: locale as any
+        }),
+        // 8. Fetch Finance Settings
+        payload.findGlobal({
+            slug: 'finance-settings'
+        }) as any,
+        // 9. Fetch Pages
+        payload.find({
+            collection: 'pages',
+            limit: 20,
+            locale: locale as any
+        }),
+        // 10. Fetch Reviews
+        payload.find({
+            collection: 'reviews',
+            limit: 5,
+            sort: '-rating',
+            locale: locale as any
+        })
+    ]);
 
-    // 2. Fetch Service Menu (Top 200)
-    // Provides a full menu view.
-    const services = await payload.find({
-        collection: 'services',
-        limit: 200,
-        locale: locale as any
-    });
-
-    // 3. Fetch Categories
-    const categories = await payload.find({
-        collection: 'categories',
-        limit: 20,
-        locale: locale as any
-    });
-
-    // 4. Fetch Active Promotions
-    const promotions = await payload.find({
-        collection: 'promotions',
-        limit: 10,
-        where: {
-            active: { equals: true }
-        },
-        locale: locale as any
-    });
-
-    // 5. Knowledge Base (Specific Q&A)
-    // We still use keyword search here because KB can be very large.
-    const kb = await payload.find({
-        collection: 'knowledge-base',
-        limit: 5,
-        where: {
-            and: [
-                { isActive: { equals: true } },
-                {
-                    or: [
-                        { question: { contains: query } },
-                        { keywords: { contains: query } }
-                    ]
-                }
-            ]
-        }
-    });
-
-    // 6. Fetch Products (Top Selling / Relevant)
-    const products = await payload.find({
-        collection: 'products',
-        limit: 20,
-        locale: locale as any
-    });
-
-    // 7. Fetch Coupons
-    const coupons = await payload.find({
-        collection: 'coupons',
-        limit: 10,
-        locale: locale as any
-    });
-
-    // 8. Fetch Blog Posts (Beauty Knowledge)
-    const blogs = await payload.find({
-        collection: 'blogs',
-        limit: 5,
-        sort: '-createdAt', // Newest first
-        locale: locale as any
-    });
-
-    // 9. Fetch Finance Settings for Currency
-    const financeSettings = await payload.findGlobal({
-        slug: 'finance-settings'
-    }) as any;
-    
     // Fix: currency is a group field { code: 'CAD', symbol: '$' }
     const currency = financeSettings?.currency?.code || 'CAD';
     const localeFormat = financeSettings?.locale || 'en-CA';
-
-    // 10. Fetch Pages (About, Locations, Contact, etc.)
-    const pages = await payload.find({
-        collection: 'pages',
-        limit: 20,
-        locale: locale as any
-    });
-
-    // 11. Fetch Reviews (Social Proof)
-    const reviews = await payload.find({
-        collection: 'reviews',
-        limit: 5,
-        sort: '-rating', // Best reviews first
-        locale: locale as any
-    });
 
     // --- FORMAT CONTEXT ---
     let context = "--- CONTEXT START ---\n"
@@ -250,7 +277,6 @@ export class AIService {
         context += "[Website Pages / General Info]\n"
         pages.docs.forEach((p: any) => {
             context += `- Page: ${p.title} (Slug: ${p.slug})\n`
-            // We might want to add a summary here if available, or just the title is enough for navigation
         })
         context += "\n"
     }
@@ -316,30 +342,53 @@ export class AIService {
       context += "\n"
     }
 
+    this.staticContextCache.set(locale, { data: context, timestamp: Date.now() });
+    return context;
+  }
+
+  private static async getDynamicKBContext(query: string, locale: string): Promise<string> {
+    const payload = await getPayloadClient();
+    
+    // 5. Knowledge Base (Specific Q&A)
+    const kb = await payload.find({
+        collection: 'knowledge-base',
+        limit: 5,
+        where: {
+            and: [
+                { isActive: { equals: true } },
+                {
+                    or: [
+                        { question: { contains: query } },
+                        { keywords: { contains: query } }
+                    ]
+                }
+            ]
+        }
+    });
+
+    let context = "";
     if (kb.docs.length > 0) {
       context += "[Q&A / Knowledge Base]\n"
       kb.docs.forEach((k: any) => {
         context += `Q: ${k.question}\nA: ${k.answer}\n`
       })
     }
-
-    context += "--- CONTEXT END ---"
-    
-    // Update Cache
-    this.cache.set(cacheKey, { data: context, timestamp: Date.now() });
-    
-    return context
+    return context;
   }
 
   private static async findRelevantChunks(query: string, apiKey: string, provider: 'openai' | 'gemini' = 'openai'): Promise<string> {
     try {
         const fileName = provider === 'gemini' ? 'ivy-vectors-gemini.json' : 'ivy-vectors.json'
-        const vectorPath = path.resolve(process.cwd(), fileName)
-        if (!fs.existsSync(vectorPath)) return ""
+        
+        // Use In-Memory Cache
+        if (!this.vectorCache[fileName]) {
+            const vectorPath = path.resolve(process.cwd(), fileName)
+            if (!fs.existsSync(vectorPath)) return ""
+            const rawData = fs.readFileSync(vectorPath, 'utf-8')
+            this.vectorCache[fileName] = JSON.parse(rawData)
+        }
 
-        const rawData = fs.readFileSync(vectorPath, 'utf-8')
-        const vectors: { text: string, embedding: number[] }[] = JSON.parse(rawData)
-
+        const vectors = this.vectorCache[fileName];
         let queryEmbedding: number[] = []
 
         if (provider === 'openai') {
@@ -649,32 +698,31 @@ export class AIService {
 
   static async generateResponse(session: any, userMessage: string) {
     try {
-      // 1. Fetch Chat History
-      const payload = await getPayloadClient()
-      const historyDocs = await payload.find({
-        collection: 'chat-messages',
-        where: {
-          session: { equals: session.id }
-        },
-        sort: '-createdAt',
-        limit: 10 // Get last 10 messages for context
-      })
+      // 1. Get History (Cache or DB)
+      const { messages: history, fromCache } = await this.getChatHistory(session.id);
 
-      // 2. Format History (Oldest -> Newest)
-      const history = historyDocs.docs.reverse().map((msg: any) => ({
-        role: msg.senderType === 'user' ? 'user' : 'assistant',
-        content: msg.content
-      }))
-
-      // If history is empty (rare), use current message
-      if (history.length === 0) {
-        history.push({ role: 'user', content: userMessage })
+      // 2. Handle Current Message
+      if (fromCache) {
+        // If from cache, we need to append the new message manually
+        history.push({ role: 'user', content: userMessage });
+        this.updateHistoryCache(session.id, 'user', userMessage);
+      } else {
+        // If from DB, it likely already has the message.
+        // Verify if the last message matches. If not, append.
+        const lastMsg = history[history.length - 1];
+        if (!lastMsg || lastMsg.content !== userMessage) {
+          history.push({ role: 'user', content: userMessage });
+          this.updateHistoryCache(session.id, 'user', userMessage);
+        }
       }
 
       // 3. Generate Reply with History
       const aiText = await this.generateReply(history, 'en', session.id)
 
-      // 4. Send Reply
+      // 4. Update Cache with AI Response
+      this.updateHistoryCache(session.id, 'assistant', aiText);
+
+      // 5. Send Reply
       const { ChatService } = await import('./ChatService')
       await ChatService.sendOutboundMessage(session.id, aiText, 'AI_AGENT')
 
