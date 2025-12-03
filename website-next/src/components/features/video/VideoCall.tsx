@@ -14,7 +14,7 @@ interface VideoCallProps {
   userName: string;
 }
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3001';
+const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL;
 
 export function VideoCall({ bookingId, role, userName }: VideoCallProps) {
   const [stream, setStream] = useState<MediaStream | null>(null);

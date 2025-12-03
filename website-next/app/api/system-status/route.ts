@@ -146,7 +146,11 @@ export async function GET() {
   // 4. Check Socket Server
   const checkSocket = async () => {
     try {
-      const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3001'
+      // With custom server, socket runs on the same port as the app
+      const port = process.env.PORT || 3000
+      const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || `http://localhost:${port}`
+      const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || baseUrl
+      
       const socketStart = Date.now()
       // Simple fetch to check if server is reachable (Socket.io usually serves a health check or static file)
       // Note: Socket.io handshake is complex, here we just check if the HTTP server is up

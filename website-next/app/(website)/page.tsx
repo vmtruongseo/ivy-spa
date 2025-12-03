@@ -21,6 +21,7 @@ import { Calendar, Compass } from "lucide-react";
 const mapPayloadToService = (doc: any): Service => {
   const nameVi = typeof doc.name === 'string' ? doc.name : (doc.name?.vi || (typeof doc.title === 'string' ? doc.title : doc.title?.vi) || '');
   const nameEn = typeof doc.name === 'string' ? doc.name : (doc.name?.en || (typeof doc.title === 'string' ? doc.title : doc.title?.en) || '');
+  const getStr = (val: any) => typeof val === 'string' ? val : '';
 
   return {
     id: doc.id,
@@ -33,8 +34,8 @@ const mapPayloadToService = (doc: any): Service => {
     duration: doc.duration || 60,
     price: doc.price || 0,
     description: {
-      vi: doc.description?.vi || doc.description || '',
-      en: doc.description?.en || doc.description || ''
+      vi: doc.description?.vi || getStr(doc.description) || '',
+      en: doc.description?.en || getStr(doc.description) || ''
     },
     slug: doc.slug || doc.id,
     isPopular: doc.isPopular || false
@@ -43,17 +44,18 @@ const mapPayloadToService = (doc: any): Service => {
 
 // Helper to map Payload doc to ServiceCategory
 const mapPayloadToCategory = (doc: any): ServiceCategory => {
+  const getStr = (val: any) => typeof val === 'string' ? val : '';
   return {
     id: doc.id,
     name: {
-      vi: doc.name?.vi || doc.name || '',
-      en: doc.name?.en || doc.name || ''
+      vi: doc.name?.vi || getStr(doc.name) || '',
+      en: doc.name?.en || getStr(doc.name) || ''
     },
     icon: doc.icon || 'sparkles',
     image: doc.image?.url || doc.imageUrl || '',
     description: {
-      vi: doc.description?.vi || doc.description || '',
-      en: doc.description?.en || doc.description || ''
+      vi: doc.description?.vi || getStr(doc.description) || '',
+      en: doc.description?.en || getStr(doc.description) || ''
     },
     slug: doc.slug || doc.id,
     isFeatured: doc.isFeatured || false,

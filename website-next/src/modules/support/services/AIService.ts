@@ -493,6 +493,8 @@ export class AIService {
         }
     }
 
+    const isNewConversation = history.length <= 2;
+
     const systemPrompt = `You are IVY, the AI Consultant for IVY Beauty & Spa (Luxury Medical Aesthetics).
     Your goal is to provide accurate information, suggest relevant treatments, and encourage bookings.
     
@@ -511,7 +513,7 @@ export class AIService {
        - Keep paragraphs short and readable.
     10. **Tone:** Professional, Warm, Welcoming, and Polite.
     11. **Language:** ${locale === 'vi' ? 'Vietnamese' : 'English'}. If the user speaks a different language, reply in that language.
-    12. **New Guests:** If the user seems new, welcome them to "IVY Beauty & Spa - Canada Premier Medical Esthetics & Beauty Destination".
+    ${isNewConversation ? '12. **New Guests:** If the user seems new, welcome them to "IVY Beauty & Spa - Canada Premier Medical Esthetics & Beauty Destination".' : ''}
     
     ${context}`
 
@@ -647,9 +649,32 @@ export class AIService {
 
   static async generateResponse(session: any, userMessage: string) {
     try {
-      const aiText = await this.generateResponseText(userMessage, 'en', session.id)
+      // 1. Fetch Chat History
+      const payload = await getPayloadClient()
+      const historyDocs = await payload.find({
+        collection: 'chat-messages',
+        where: {
+          session: { equals: session.id }
+        },
+        sort: '-createdAt',
+        limit: 10 // Get last 10 messages for context
+      })
 
-      // 3. Send Reply
+      // 2. Format History (Oldest -> Newest)
+      const history = historyDocs.docs.reverse().map((msg: any) => ({
+        role: msg.senderType === 'user' ? 'user' : 'assistant',
+        content: msg.content
+      }))
+
+      // If history is empty (rare), use current message
+      if (history.length === 0) {
+        history.push({ role: 'user', content: userMessage })
+      }
+
+      // 3. Generate Reply with History
+      const aiText = await this.generateReply(history, 'en', session.id)
+
+      // 4. Send Reply
       const { ChatService } = await import('./ChatService')
       await ChatService.sendOutboundMessage(session.id, aiText, 'AI_AGENT')
 

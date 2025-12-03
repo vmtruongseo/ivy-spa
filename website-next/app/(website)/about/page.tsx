@@ -25,16 +25,17 @@ const extractTextFromLexical = (node: any): string => {
 
 // Helper to map Payload doc to Location
 const mapPayloadToLocation = (doc: any): Location => {
+  const getStr = (val: any) => typeof val === 'string' ? val : '';
   return {
     id: doc.id,
     name: {
-      vi: doc.name?.vi || doc.name || '',
-      en: doc.name?.en || doc.name || ''
+      vi: doc.name?.vi || getStr(doc.name) || '',
+      en: doc.name?.en || getStr(doc.name) || ''
     },
     address: {
       full: {
-        vi: doc.address?.full?.vi || doc.address?.full || '',
-        en: doc.address?.full?.en || doc.address?.full || ''
+        vi: doc.address?.full?.vi || getStr(doc.address?.full) || '',
+        en: doc.address?.full?.en || getStr(doc.address?.full) || ''
       }
     },
     phone: doc.phone || '',
@@ -92,20 +93,23 @@ export default async function AboutPage() {
     });
 
     if (staffDocs.length > 0) {
-      staff = staffDocs.map((doc: any) => ({
-        id: doc.id,
-        name: doc.name?.vi || doc.name?.en || doc.name || '',
-        title: doc.title?.vi || doc.title?.en || doc.title || doc.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ') || 'Staff',
-        role: doc.title?.vi || doc.title?.en || doc.title || doc.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ') || 'Staff',
-        avatar: doc.imageUrl || (doc.image?.url ? doc.image.url : '/images/staff/placeholder.jpg'),
-        bio: extractTextFromLexical(doc.bio?.vi) || extractTextFromLexical(doc.bio) || '',
-        specialties: doc.specialties?.map((s: any) => s.specialty?.vi || s.specialty?.en || s.specialty || '') || [],
-        experience: doc.experience?.en || doc.experience?.vi || doc.experience || "",
-        education:
-          doc.education?.en || doc.education?.vi || doc.education || "",
-        quote: doc.quote || '',
-        featured: doc.featured || false,
-      }));
+      staff = staffDocs.map((doc: any) => {
+        const getStr = (val: any) => typeof val === 'string' ? val : '';
+        return {
+          id: doc.id,
+          name: doc.name?.vi || doc.name?.en || getStr(doc.name) || '',
+          title: doc.title?.vi || doc.title?.en || getStr(doc.title) || doc.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ') || 'Staff',
+          role: doc.title?.vi || doc.title?.en || getStr(doc.title) || doc.roles?.map((r: any) => (typeof r === 'string' ? r : r.name)).join(', ') || 'Staff',
+          avatar: doc.imageUrl || (doc.image?.url ? doc.image.url : '/images/staff/placeholder.jpg'),
+          bio: extractTextFromLexical(doc.bio?.vi) || extractTextFromLexical(doc.bio) || '',
+          specialties: doc.specialties?.map((s: any) => s.specialty?.vi || s.specialty?.en || getStr(s.specialty) || '') || [],
+          experience: doc.experience?.en || doc.experience?.vi || getStr(doc.experience) || "",
+          education:
+            doc.education?.en || doc.education?.vi || getStr(doc.education) || "",
+          quote: doc.quote || '',
+          featured: doc.featured || false,
+        };
+      });
     }
 
     // Fetch Locations
