@@ -173,7 +173,11 @@ export function StepLocation({ selectedId, onSelect, locations }: StepLocationPr
                   <p className="text-sm text-gray-500 line-clamp-2">
                     {isVirtual 
                       ? "Tư vấn trực tuyến qua Video Call" 
-                      : (typeof location.address === 'string' ? location.address : location.address?.full?.vi || "Địa chỉ đang cập nhật")
+                      : (typeof location.address === 'string' 
+                          ? location.address 
+                          : (typeof location.address?.full === 'string' 
+                              ? location.address.full 
+                              : location.address?.full?.vi || "Địa chỉ đang cập nhật"))
                     }
                   </p>
                 </div>
