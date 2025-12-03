@@ -16,6 +16,7 @@ console.log('NODE_ENV:', process.env.NODE_ENV);
 console.log('PORT (env):', process.env.PORT);
 console.log('PORT (parsed):', port);
 console.log('Hostname:', hostname);
+console.log('TURBOPACK (env):', process.env.TURBOPACK);
 console.log('----------------------------------------');
 
 // Initialize Next.js
