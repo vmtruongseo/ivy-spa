@@ -73,18 +73,45 @@ export default function ConsentStatusButton({
     const forms = formsData || [];
     const signedConsents = signedData?.docs || [];
 
+    // Debug logs
+    console.log('ConsentStatusButton Debug:', {
+        bookingId,
+        serviceIds,
+        totalRequiredForms: forms.length,
+        totalSignedConsents: signedConsents.length,
+        forms: forms.map((f: any) => ({ id: f.id, title: f.title })),
+        signedConsentsRaw: signedConsents, // Log raw data to see structure
+        signedConsentsMapped: signedConsents.map((s: any) => ({ 
+            id: s.id, 
+            formRaw: s.form,
+            formId: typeof s.form === 'string' ? s.form : s.form?.id 
+        }))
+    });
+
     // Calculate status
     const totalForms = forms.length;
     const signedCount = signedConsents.filter((signed: any) => {
-        if (!signed || !signed.form) return false;
+        if (!signed) return false;
+        
+        // Handle case where form might be missing but we want to debug
+        if (!signed.form) {
+             console.warn('Signed consent missing form property:', signed);
+             return false;
+        }
         
         // Normalize signed.form to ID string
         const signedFormId = typeof signed.form === 'string' ? signed.form : signed.form.id;
         
-        return forms.some((f: any) => {
+        const isMatch = forms.some((f: any) => {
             if (!f || !f.id) return false;
             return f.id === signedFormId;
         });
+        
+        if (!isMatch) {
+            console.log('No match found for signed form:', signedFormId, 'Available forms:', forms.map((f:any) => f.id));
+        }
+        
+        return isMatch;
     }).length;
 
     const isComplete = totalForms > 0 && signedCount >= totalForms;
