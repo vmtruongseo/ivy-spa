@@ -246,10 +246,15 @@ export class AIService {
             sort: '-rating',
             locale: locale as any
         }),
-        // 11. Fetch Locations
+        // 11. Fetch Locations (Physical Only)
         payload.find({
             collection: 'locations',
             limit: 10,
+            where: {
+                type: {
+                    not_equals: 'virtual'
+                }
+            },
             locale: locale as any
         })
     ]);

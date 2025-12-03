@@ -227,6 +227,7 @@ export interface LocationAddress {
 
 export interface Location {
   id: string;
+  type?: 'physical' | 'virtual';
   name: LocalizedString;
   slug?: string;
   address: LocationAddress;

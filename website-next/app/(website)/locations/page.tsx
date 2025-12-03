@@ -47,13 +47,18 @@ export default async function LocationsPage() {
     const payload = await getPayloadClient();
     const { docs } = await payload.find({
       collection: 'locations',
-      sort: 'order'
+      sort: 'order',
+      where: {
+        type: {
+          not_equals: 'virtual'
+        }
+      }
     });
 
     if (docs.length > 0) {
       locations = docs.map(mapPayloadToLocation);
     } else {
-      locations = DUMMY_LOCATIONS.map(l => ({
+      locations = DUMMY_LOCATIONS.filter(l => l.type !== 'virtual').map(l => ({
         id: l.id,
         name: l.name,
         address: {
@@ -74,7 +79,7 @@ export default async function LocationsPage() {
     }
   } catch (e) {
     console.error("Failed to fetch locations", e);
-    locations = DUMMY_LOCATIONS.map(l => ({
+    locations = DUMMY_LOCATIONS.filter(l => l.type !== 'virtual').map(l => ({
       id: l.id,
       name: l.name,
       address: {

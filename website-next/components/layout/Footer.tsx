@@ -39,8 +39,11 @@ interface FooterProps {
 export function Footer({ menuData, locations: propLocations }: FooterProps) {
   const { language, t } = useLanguage();
   const { theme } = useTheme();
-  const [locations, setLocations] = useState<Location[]>(propLocations || []);
-  const [primaryBranch, setPrimaryBranch] = useState<Location | null>(propLocations?.find(l => l.isPrimary) || propLocations?.[0] || null);
+  // Filter out virtual locations
+  const visibleLocations = (propLocations || []).filter(l => l.type !== 'virtual');
+  
+  const [locations, setLocations] = useState<Location[]>(visibleLocations);
+  const [primaryBranch, setPrimaryBranch] = useState<Location | null>(visibleLocations.find(l => l.isPrimary) || visibleLocations[0] || null);
   const [loading, setLoading] = useState(!propLocations?.length);
 
   // Helper to resolve menu items
@@ -91,8 +94,11 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
         if (!response.ok) throw new Error('Failed to load locations');
         const data = await response.json();
         const locs = data.locations || [];
-        setLocations(locs);
-        setPrimaryBranch(locs.find((l: Location) => l.isPrimary) || locs[0]);
+        // Filter out virtual locations
+        const physicalLocs = locs.filter((l: Location) => l.type !== 'virtual');
+        
+        setLocations(physicalLocs);
+        setPrimaryBranch(physicalLocs.find((l: Location) => l.isPrimary) || physicalLocs[0]);
       } catch (error) {
         console.error('Error loading locations:', error);
       } finally {

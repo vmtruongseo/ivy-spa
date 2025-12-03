@@ -52,7 +52,12 @@ export default async function ContactPage() {
     const [locationsRes, categoriesRes] = await Promise.all([
       payload.find({
         collection: 'locations',
-        sort: 'order'
+        sort: 'order',
+        where: {
+          type: {
+            not_equals: 'virtual'
+          }
+        }
       }),
       payload.find({
         collection: 'categories',
@@ -62,7 +67,7 @@ export default async function ContactPage() {
     if (locationsRes.docs.length > 0) {
       locations = locationsRes.docs.map(mapPayloadToLocation);
     } else {
-      locations = DUMMY_LOCATIONS.map(l => ({
+      locations = DUMMY_LOCATIONS.filter(l => l.type !== 'virtual').map(l => ({
         id: l.id,
         name: l.name,
         address: {
@@ -87,7 +92,7 @@ export default async function ContactPage() {
   } catch (e) {
     console.error("Failed to fetch data", e);
     // Fallback in case of error
-    locations = DUMMY_LOCATIONS.map(l => ({
+    locations = DUMMY_LOCATIONS.filter(l => l.type !== 'virtual').map(l => ({
       id: l.id,
       name: l.name,
       address: {

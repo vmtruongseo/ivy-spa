@@ -55,7 +55,7 @@ export default function ChatWidget() {
                 <Card className="w-[calc(100vw-3rem)] sm:w-[350px] h-[500px] max-h-[calc(100vh-10rem)] flex flex-col shadow-xl border-ivy-primary/20 mb-2 animate-in slide-in-from-bottom-10 fade-in duration-300">
                     <CardHeader className="bg-ivy-primary text-white p-4 rounded-t-lg flex flex-row justify-between items-center">
                         <div className="flex items-center gap-2">
-                            <Bot size={20} />
+                            <Bot size={20} color="white" />
                             <span className="font-bold">IVY Assistant</span>
                         </div>
                         <Button 
@@ -64,7 +64,7 @@ export default function ChatWidget() {
                             className="text-white hover:bg-white/20 h-8 w-8"
                             onClick={() => setIsOpen(false)}
                         >
-                            <Minimize2 size={18} />
+                            <Minimize2 size={18} color="white" />
                         </Button>
                     </CardHeader>
                     <CardContent className="flex-1 p-4 overflow-y-auto bg-gray-50" ref={scrollRef}>
@@ -127,9 +127,13 @@ export default function ChatWidget() {
 
             <Button 
                 onClick={() => setIsOpen(!isOpen)}
-                className="h-14 w-14 rounded-full bg-ivy-primary hover:bg-ivy-primary/90 shadow-lg flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+                className="h-14 w-14 rounded-full bg-ivy-primary hover:bg-ivy-primary/90 shadow-lg flex items-center justify-center transition-transform hover:scale-105 active:scale-95 text-white"
             >
-                {isOpen ? <X className="h-7 w-7 text-white" /> : <MessageCircle className="h-7 w-7 text-white" />}
+                {isOpen ? (
+                    <X className="h-7 w-7 text-white" color="white" strokeWidth={2.5} />
+                ) : (
+                    <MessageCircle className="h-7 w-7 text-white" color="white" strokeWidth={2.5} />
+                )}
             </Button>
         </div>
     )
