@@ -33,6 +33,16 @@ export async function GET(
       serviceIds = [typeof s === 'string' ? s : s.id];
     }
 
+    // Extract Customer ID (User ID) correctly
+    let customerId = null;
+    if (booking.customer) {
+        // booking.customer is a Group field, so it's an object
+        const customerGroup = booking.customer as any;
+        if (customerGroup.user) {
+            customerId = typeof customerGroup.user === 'string' ? customerGroup.user : customerGroup.user.id;
+        }
+    }
+
     if (serviceIds.length === 0) {
       return NextResponse.json({ requiredConsents: [] });
     }
@@ -124,7 +134,7 @@ export async function GET(
 
     return NextResponse.json({ 
       bookingId: id,
-      customerId: typeof booking.customer === 'string' ? booking.customer : (booking.customer as any).id,
+      customerId: customerId,
       services: serviceIds,
       consents: results 
     });

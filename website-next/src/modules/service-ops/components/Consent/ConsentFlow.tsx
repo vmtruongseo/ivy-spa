@@ -98,7 +98,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
   };
 
   const handleSign = async () => {
-    if (!selectedConsent || !customerId) {
+    if (!selectedConsent) {
       toast.error('Missing required information');
       return;
     }
