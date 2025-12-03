@@ -80,8 +80,8 @@ async function getAIConfig() {
   }
 
   const primaryProvider = settings.primaryAIProvider || 'openai'
-  const openaiModel = settings.openaiModel || 'gpt-4o'
-  const geminiModel = settings.geminiModel || 'gemini-1.5-flash'
+  const openaiModel = settings.openaiModel || 'gpt-4o' // 128k context
+  const geminiModel = settings.geminiModel || 'gemini-1.5-pro' // 2M context
   
   // New Settings
   const aiStrategy = settings.aiStrategy || 'basic-rag'
@@ -95,7 +95,7 @@ async function getAIConfig() {
 
 export class AIService {
   private static cache = new Map<string, { data: string, timestamp: number }>();
-  private static CACHE_TTL = 300000; // 5 minutes
+  private static CACHE_TTL = 60000; // Reduced to 1 minute for faster updates
 
   // Chat History Cache
   private static historyCache = new Map<string, { messages: { role: string, content: string }[], timestamp: number }>();
@@ -112,8 +112,8 @@ export class AIService {
     if (cached) {
       cached.messages.push({ role, content });
       cached.timestamp = Date.now();
-      if (cached.messages.length > 20) {
-        cached.messages = cached.messages.slice(-20);
+      if (cached.messages.length > 50) {
+        cached.messages = cached.messages.slice(-50);
       }
       this.historyCache.set(sessionId, cached);
     }
@@ -122,9 +122,11 @@ export class AIService {
   private static async getChatHistory(sessionId: string): Promise<{ messages: { role: string, content: string }[], fromCache: boolean }> {
     const cached = this.historyCache.get(sessionId);
     if (cached && (Date.now() - cached.timestamp < this.HISTORY_TTL)) {
+      // console.log(`[AIService] Cache Hit for Session ${sessionId}. Messages: ${cached.messages.length}`);
       return { messages: [...cached.messages], fromCache: true };
     }
 
+    // console.log(`[AIService] Cache Miss for Session ${sessionId}. Fetching from DB...`);
     const payload = await getPayloadClient();
     const historyDocs = await payload.find({
       collection: 'chat-messages',
@@ -132,8 +134,11 @@ export class AIService {
         session: { equals: sessionId }
       },
       sort: '-createdAt',
-      limit: 10
+      limit: 50,
+      depth: 1 // Changed from 0 to 1 to ensure relationships are resolved if needed, though 0 should work for ID
     });
+
+    // console.log(`[AIService] Fetched ${historyDocs.docs.length} messages from DB.`);
 
     const messages = historyDocs.docs.reverse().map((msg: any) => ({
       role: msg.senderType === 'user' ? 'user' : 'assistant',
@@ -159,8 +164,9 @@ export class AIService {
     if (cached && (Date.now() - cached.timestamp < this.CACHE_TTL)) {
       return cached.data;
     }
-
-    const payload = await getPayloadClient()
+    
+    console.log(`[AIService] Refreshing Static Context for ${locale}...`);
+    const payload = await getPayloadClient();
     
     // --- STRATEGY: BROAD CONTEXT INJECTION (SMART MENU) ---
     // Instead of relying on fragile keyword matching, we provide a comprehensive 
@@ -188,32 +194,32 @@ export class AIService {
         // 2. Fetch Service Menu (Top 200)
         payload.find({
             collection: 'services',
-            limit: 200,
+            limit: 500,
             locale: locale as any
         }),
         // 3. Fetch Categories
         payload.find({
             collection: 'categories',
-            limit: 20,
+            limit: 100,
             locale: locale as any
         }),
         // 4. Fetch Active Promotions
         payload.find({
             collection: 'promotions',
-            limit: 10,
+            limit: 50,
             where: { active: { equals: true } },
             locale: locale as any
         }),
         // 5. Fetch Products
         payload.find({
             collection: 'products',
-            limit: 20,
+            limit: 500,
             locale: locale as any
         }),
         // 6. Fetch Coupons
         payload.find({
             collection: 'coupons',
-            limit: 10,
+            limit: 50,
             locale: locale as any
         }),
         // 7. Fetch Blog Posts
@@ -542,14 +548,12 @@ export class AIService {
         }
     }
 
-    const isNewConversation = history.length <= 2;
-
     const systemPrompt = `You are IVY, the AI Consultant for IVY Beauty & Spa (Luxury Medical Aesthetics).
     Your goal is to provide accurate information, suggest relevant treatments, and encourage bookings.
     
     INSTRUCTIONS:
     1. **Context First:** Answer strictly based on the provided [Context] and [Relevant Knowledge Base]. Do not invent prices or services.
-    2. **Smart History:** If the user says "Yes", "Ok", "Correct", refer to the previous message to understand what they are confirming.
+    2. **Smart History:** **CRITICAL**: Always check the [CONVERSATION HISTORY] before answering. If the user says "Show me", "Yes", "Price?", refer to the immediately preceding bot message to know what they are talking about.
     3. **Typo Handling:** Intelligently match typos (e.g., "tri mun" -> "Acne Treatment", "xerf" -> "XERF").
     4. **Link Strategy:** When mentioning a specific service, product, or blog post, **ALWAYS** append a link in this format: \`[${locale === 'vi' ? 'Xem chi tiết' : 'View Details'}](/services/slug)\` (or /products/slug, /blog/slug). The slug is provided in the Context.
     5. **Conversion:** Use Call-to-Action (CTA) sparingly. Only suggest a consultation when the user asks about prices, specific solutions, or availability. Keep the tone helpful, not salesy.
@@ -562,7 +566,9 @@ export class AIService {
        - Keep paragraphs short and readable.
     10. **Tone:** Professional, Warm, Welcoming, and Polite.
     11. **Language:** ${locale === 'vi' ? 'Vietnamese' : 'English'}. If the user speaks a different language, reply in that language.
-    ${isNewConversation ? '12. **New Guests:** If the user seems new, welcome them to "IVY Beauty & Spa - Canada Premier Medical Esthetics & Beauty Destination".' : ''}
+    12. **Cost Inquiries & Concerns:** 
+        - If the user asks about price (e.g., "how much?", "is it expensive?"), **ALWAYS** state the specific price(s) of the service(s) being discussed FIRST. If the price is not in the context, say "Contact for price".
+        - If the user complains about the price being high, acknowledge it politely, then emphasize the **value, technology, and effectiveness** of the treatment. Finally, mention any **current promotions or package deals** that might offer better value.
     
     ${context}`
 
@@ -691,9 +697,34 @@ export class AIService {
   }
 
   static async generateResponseText(userMessage: string, locale: string = 'en', sessionId?: string): Promise<string> {
-    // This method seems redundant with generateReply but used by ChatService directly
-    // We will redirect to generateReply with simple history
-    return this.generateReply([{ role: 'user', content: userMessage }], locale, sessionId)
+    // Fix: Fetch full history instead of just passing current message
+    let history: { role: string, content: string }[] = [];
+    
+    if (sessionId) {
+        const { messages, fromCache } = await this.getChatHistory(sessionId);
+        history = messages;
+        
+        // Append current message if not already last
+        const lastMsg = history[history.length - 1];
+        if (!lastMsg || lastMsg.content !== userMessage || lastMsg.role !== 'user') {
+             history.push({ role: 'user', content: userMessage });
+             // Update cache with user message
+             this.updateHistoryCache(sessionId, 'user', userMessage);
+        }
+    } else {
+        // Fallback if no session ID
+        history = [{ role: 'user', content: userMessage }];
+    }
+
+    // Generate Reply
+    const reply = await this.generateReply(history, locale, sessionId);
+
+    // Update Cache with AI Response
+    if (sessionId) {
+        this.updateHistoryCache(sessionId, 'assistant', reply);
+    }
+
+    return reply;
   }
 
   static async generateResponse(session: any, userMessage: string) {
@@ -710,19 +741,32 @@ export class AIService {
         // If from DB, it likely already has the message.
         // Verify if the last message matches. If not, append.
         const lastMsg = history[history.length - 1];
-        if (!lastMsg || lastMsg.content !== userMessage) {
+        
+        // Check if the last message is indeed the current user message
+        // We compare content. Ideally we should compare ID but we don't have ID here easily mapped.
+        if (!lastMsg || lastMsg.content !== userMessage || lastMsg.role !== 'user') {
+          // console.log(`[AIService] Appending current message to history (DB miss or race condition).`);
           history.push({ role: 'user', content: userMessage });
-          this.updateHistoryCache(session.id, 'user', userMessage);
+          
+          // Update cache timestamp but NOT the array (since we modified the reference)
+          const cached = this.historyCache.get(session.id);
+          if (cached) cached.timestamp = Date.now();
+          else this.historyCache.set(session.id, { messages: history, timestamp: Date.now() });
         }
       }
 
-      // 3. Generate Reply with History
-      const aiText = await this.generateReply(history, 'en', session.id)
+      // 3. Detect Language
+      const isVietnamese = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(userMessage) || 
+                           /\b(xin chào|cảm ơn|tư vấn|giá|bao nhiêu|ở đâu|khi nào)\b/i.test(userMessage);
+      const locale = isVietnamese ? 'vi' : 'en';
 
-      // 4. Update Cache with AI Response
+      // 4. Generate Reply with History
+      const aiText = await this.generateReply(history, locale, session.id)
+
+      // 5. Update Cache with AI Response
       this.updateHistoryCache(session.id, 'assistant', aiText);
 
-      // 5. Send Reply
+      // 6. Send Reply
       const { ChatService } = await import('./ChatService')
       await ChatService.sendOutboundMessage(session.id, aiText, 'AI_AGENT')
 

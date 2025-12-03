@@ -158,7 +158,7 @@ export async function POST(req: NextRequest) {
         // Wait, the user wants "AI continue to chat".
         // So we SHOULD call AI.
         
-        reply = await AIService.generateResponseText(message, locale)
+        reply = await AIService.generateResponseText(message, locale, currentSessionId)
         
         // If the AI reply doesn't ask for phone/name, maybe we append it?
         // Let's trust the AI for now, but we really should have a "handoff mode".
@@ -179,7 +179,7 @@ export async function POST(req: NextRequest) {
             // If already waiting, just let AI reply normally (it will act as support)
             // But we want it to act as a receptionist.
             // Let's just let it be for now, it's better than silence.
-             reply = await AIService.generateResponseText(message, locale)
+             reply = await AIService.generateResponseText(message, locale, currentSessionId)
         }
       }
 
@@ -201,7 +201,7 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    const reply = await AIService.generateResponseText(message, locale)
+    const reply = await AIService.generateResponseText(message, locale, currentSessionId)
 
     // 5. Save AI Response
     await payload.create({
