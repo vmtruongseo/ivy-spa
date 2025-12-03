@@ -1,7 +1,12 @@
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 
-const httpServer = createServer();
+const httpServer = createServer((req, res) => {
+  // Health check endpoint
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Socket Server is running');
+});
+
 const io = new Server(httpServer, {
   cors: {
     origin: "*", // Allow all origins for dev

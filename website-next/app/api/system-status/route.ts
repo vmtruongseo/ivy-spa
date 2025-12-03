@@ -45,129 +45,159 @@ export async function GET() {
 
   console.log('--- System Status Check Initiated ---')
 
+  // Helper for timeout
+  const withTimeout = (promise: Promise<any>, ms: number) => {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), ms))
+    ])
+  }
+
   // 1. Check Database & CMS (Payload)
-  try {
-    const payload = await getPayloadClient()
-    const dbStart = Date.now()
-    // Simple query to check DB connection
-    await payload.findGlobal({ slug: 'finance-settings' })
-    status.database = { status: 'operational', latency: Date.now() - dbStart, message: 'Connected' }
-    status.cms = { status: 'operational', latency: Date.now() - dbStart, message: 'Ready' }
-  } catch (error: any) {
-    status.database = { status: 'down', latency: 0, message: error.message }
-    status.cms = { status: 'degraded', latency: 0, message: 'DB Connection Failed' }
+  const checkDB = async () => {
+    try {
+      const payload = await getPayloadClient()
+      const dbStart = Date.now()
+      // Simple query to check DB connection
+      await withTimeout(payload.findGlobal({ slug: 'finance-settings' }), 5000)
+      status.database = { status: 'operational', latency: Date.now() - dbStart, message: 'Connected' }
+      status.cms = { status: 'operational', latency: Date.now() - dbStart, message: 'Ready' }
+    } catch (error: any) {
+      status.database = { status: 'down', latency: 0, message: error.message }
+      status.cms = { status: 'degraded', latency: 0, message: 'DB Connection Failed' }
+    }
   }
 
   // 2. Check OpenAI
-  try {
-    const payload = await getPayloadClient()
-    const settings = await payload.findGlobal({ slug: 'integration-settings' }) as any
-    
-    let apiKey = settings.openaiApiKey
-    console.log('Raw OpenAI Key from DB:', apiKey ? apiKey.substring(0, 10) + '...' : 'undefined')
+  const checkOpenAI = async () => {
+    try {
+      const payload = await getPayloadClient()
+      const settings = await payload.findGlobal({ slug: 'integration-settings' }) as any
+      
+      let apiKey = settings.openaiApiKey
+      // console.log('Raw OpenAI Key from DB:', apiKey ? apiKey.substring(0, 10) + '...' : 'undefined')
 
-    if (!isValidKey(apiKey)) {
-      console.log('Invalid DB Key, trying env...')
-      apiKey = undefined
-    }
-    
-    if (!apiKey) {
-        const envKey = process.env.OPENAI_API_KEY
-        if (isValidKey(envKey)) {
-            console.log('Using valid OpenAI Key from process.env')
-            apiKey = envKey
-        } else {
-            console.log('Invalid process.env Key, trying .env file directly...')
-            const directKey = getEnvKeyDirectly('OPENAI_API_KEY')
-            if (isValidKey(directKey)) {
-                console.log('Found valid OpenAI Key in .env file')
-                apiKey = directKey
-            }
-        }
-    }
+      if (!isValidKey(apiKey)) {
+        // console.log('Invalid DB Key, trying env...')
+        apiKey = undefined
+      }
+      
+      if (!apiKey) {
+          const envKey = process.env.OPENAI_API_KEY
+          if (isValidKey(envKey)) {
+              // console.log('Using valid OpenAI Key from process.env')
+              apiKey = envKey
+          } else {
+              // console.log('Invalid process.env Key, trying .env file directly...')
+              const directKey = getEnvKeyDirectly('OPENAI_API_KEY')
+              if (isValidKey(directKey)) {
+                  // console.log('Found valid OpenAI Key in .env file')
+                  apiKey = directKey
+              }
+          }
+      }
 
-    if (!apiKey) {
-      console.log('No valid OpenAI Key found anywhere')
-      status.openai = { status: 'warning', latency: 0, message: 'Missing API Key' }
-    } else {
-      console.log('Testing OpenAI with key:', apiKey.substring(0, 5) + '...')
-      const openai = new OpenAI({ apiKey })
-      const aiStart = Date.now()
-      await openai.models.list()
-      status.openai = { status: 'operational', latency: Date.now() - aiStart, message: 'Connected' }
+      if (!apiKey) {
+        // console.log('No valid OpenAI Key found anywhere')
+        status.openai = { status: 'warning', latency: 0, message: 'Missing API Key' }
+      } else {
+        // console.log('Testing OpenAI with key:', apiKey.substring(0, 5) + '...')
+        const openai = new OpenAI({ apiKey })
+        const aiStart = Date.now()
+        await withTimeout(openai.models.list(), 5000)
+        status.openai = { status: 'operational', latency: Date.now() - aiStart, message: 'Connected' }
+      }
+    } catch (error: any) {
+      console.error('OpenAI Check Failed:', error.message)
+      status.openai = { status: 'down', latency: 0, message: error.message }
     }
-  } catch (error: any) {
-    console.error('OpenAI Check Failed:', error.message)
-    status.openai = { status: 'down', latency: 0, message: error.message }
   }
 
   // 3. Check Gemini
-  try {
-    const payload = await getPayloadClient()
-    const settings = await payload.findGlobal({ slug: 'integration-settings' }) as any
-    
-    let apiKey = settings.geminiApiKey
-    if (apiKey && (apiKey.includes('your-api') || apiKey.length < 20)) {
-      apiKey = undefined
-    }
-    apiKey = apiKey || process.env.GEMINI_API_KEY
+  const checkGemini = async () => {
+    try {
+      const payload = await getPayloadClient()
+      const settings = await payload.findGlobal({ slug: 'integration-settings' }) as any
+      
+      let apiKey = settings.geminiApiKey
+      if (apiKey && (apiKey.includes('your-api') || apiKey.length < 20)) {
+        apiKey = undefined
+      }
+      apiKey = apiKey || process.env.GEMINI_API_KEY
 
-    if (!apiKey) {
-      status.gemini = { status: 'warning', latency: 0, message: 'Missing API Key' }
-    } else {
-      const genAI = new GoogleGenAI({ apiKey })
-      // Try gemini-2.5-flash as it is verified to work
-      const aiStart = Date.now()
-      // Simple generation to test
-      await genAI.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: 'ping'
-      })
-      status.gemini = { status: 'operational', latency: Date.now() - aiStart, message: 'Connected' }
+      if (!apiKey) {
+        status.gemini = { status: 'warning', latency: 0, message: 'Missing API Key' }
+      } else {
+        const genAI = new GoogleGenAI({ apiKey })
+        // Try gemini-2.5-flash as it is verified to work
+        const aiStart = Date.now()
+        // Simple generation to test
+        await withTimeout(genAI.models.generateContent({
+          model: 'gemini-2.5-flash',
+          contents: 'ping'
+        }), 5000)
+        status.gemini = { status: 'operational', latency: Date.now() - aiStart, message: 'Connected' }
+      }
+    } catch (error: any) {
+      status.gemini = { status: 'down', latency: 0, message: error.message }
     }
-  } catch (error: any) {
-    status.gemini = { status: 'down', latency: 0, message: error.message }
   }
 
   // 4. Check Socket Server
-  try {
-    const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3001'
-    const socketStart = Date.now()
-    // Simple fetch to check if server is reachable (Socket.io usually serves a health check or static file)
-    // Note: Socket.io handshake is complex, here we just check if the HTTP server is up
-    const res = await fetch(socketUrl)
-    if (res.ok || res.status === 404) { // 404 is fine, means server is running but no route
-        status.socket = { status: 'operational', latency: Date.now() - socketStart, message: 'Connected' }
-    } else {
-        status.socket = { status: 'down', latency: 0, message: `HTTP ${res.status}` }
+  const checkSocket = async () => {
+    try {
+      const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3001'
+      const socketStart = Date.now()
+      // Simple fetch to check if server is reachable (Socket.io usually serves a health check or static file)
+      // Note: Socket.io handshake is complex, here we just check if the HTTP server is up
+      const res = await withTimeout(fetch(socketUrl), 3000)
+      if (res.ok || res.status === 404) { // 404 is fine, means server is running but no route
+          status.socket = { status: 'operational', latency: Date.now() - socketStart, message: 'Connected' }
+      } else {
+          status.socket = { status: 'down', latency: 0, message: `HTTP ${res.status}` }
+      }
+    } catch (error: any) {
+      status.socket = { status: 'down', latency: 0, message: 'Unreachable' }
     }
-  } catch (error: any) {
-    status.socket = { status: 'down', latency: 0, message: 'Unreachable' }
   }
 
   // 5. Check Zalo Webhook
-  try {
-    const zaloSecret = process.env.ZALO_OA_SECRET_KEY
-    if (!zaloSecret) {
-        status.zalo = { status: 'warning', latency: 0, message: 'Missing Secret Key' }
-    } else {
-        status.zalo = { status: 'operational', latency: 0, message: 'Configured' }
+  const checkZalo = async () => {
+    try {
+      const zaloSecret = process.env.ZALO_OA_SECRET_KEY
+      if (!zaloSecret) {
+          status.zalo = { status: 'warning', latency: 0, message: 'Missing Secret Key' }
+      } else {
+          status.zalo = { status: 'operational', latency: 0, message: 'Configured' }
+      }
+    } catch (error: any) {
+      status.zalo = { status: 'down', latency: 0, message: error.message }
     }
-  } catch (error: any) {
-    status.zalo = { status: 'down', latency: 0, message: error.message }
   }
 
   // 6. Check Facebook Webhook
-  try {
-    const fbToken = process.env.FACEBOOK_ACCESS_TOKEN
-    if (!fbToken) {
-        status.facebook = { status: 'warning', latency: 0, message: 'Missing Access Token' }
-    } else {
-        status.facebook = { status: 'operational', latency: 0, message: 'Configured' }
+  const checkFacebook = async () => {
+    try {
+      const fbToken = process.env.FACEBOOK_ACCESS_TOKEN
+      if (!fbToken) {
+          status.facebook = { status: 'warning', latency: 0, message: 'Missing Access Token' }
+      } else {
+          status.facebook = { status: 'operational', latency: 0, message: 'Configured' }
+      }
+    } catch (error: any) {
+      status.facebook = { status: 'down', latency: 0, message: error.message }
     }
-  } catch (error: any) {
-    status.facebook = { status: 'down', latency: 0, message: error.message }
   }
+
+  // Run all checks in parallel
+  await Promise.allSettled([
+    checkDB(),
+    checkOpenAI(),
+    checkGemini(),
+    checkSocket(),
+    checkZalo(),
+    checkFacebook()
+  ])
 
   // Determine Overall Status
   // Critical services that affect core functionality

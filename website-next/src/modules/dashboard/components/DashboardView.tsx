@@ -11,6 +11,7 @@ import { useEffect, useState } from "react"
 import { DollarSign, Users, Calendar, ShoppingBag, Activity, FileText, Star, Megaphone, TrendingUp } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import Link from "next/link"
+import { useSearchParams, useRouter, usePathname } from "next/navigation"
 
 interface DashboardData {
   revenue: any
@@ -30,6 +31,18 @@ interface DashboardData {
 export function DashboardView({ data }: { data: DashboardData }) {
   const { revenue, bookings, orders, customers, reviews, treatments, marketing, topServices, topProducts, topStaff, recentActivities, currency } = data
   const [systemHealth, setSystemHealth] = useState<'healthy' | 'degraded' | 'down' | 'unknown'>('unknown')
+  
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
+  
+  const currentTab = searchParams.get('tab') || 'marketing'
+
+  const handleTabChange = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString())
+    params.set('tab', value)
+    router.push(`${pathname}?${params.toString()}`, { scroll: false })
+  }
 
   useEffect(() => {
     fetch('/api/system-status')
@@ -172,7 +185,7 @@ export function DashboardView({ data }: { data: DashboardData }) {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         {/* Main Content Area (Tabs) */}
         <div className="col-span-4 lg:col-span-5">
-          <Tabs defaultValue="marketing" className="space-y-4">
+          <Tabs value={currentTab} onValueChange={handleTabChange} className="space-y-4">
             <TabsList>
               <TabsTrigger value="marketing">Marketing Funnel</TabsTrigger>
               <TabsTrigger value="bookings">Bookings</TabsTrigger>

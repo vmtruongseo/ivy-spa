@@ -268,6 +268,9 @@ export default buildConfig({
       
       return 'mongodb://localhost:27017/ivyspa-cms';
     })(),
+    connectOptions: {
+      family: 4, // Force IPv4 to avoid issues with IPv6 in some environments (Railway/Atlas)
+    },
   }),
   email: nodemailerAdapter({
     defaultFromAddress: 'no-reply@ivybeautyspa.com',

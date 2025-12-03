@@ -16,6 +16,8 @@ type Args = {
 export const generateMetadata = async ({ params, searchParams }: Args): Promise<Metadata> =>
   generatePageMetadata({ config, params, searchParams })
 
+export const dynamic = 'force-dynamic'
+
 const Page = async ({ params, searchParams }: Args) =>
   RootPage({ config, importMap, params, searchParams })
 
