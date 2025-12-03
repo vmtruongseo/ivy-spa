@@ -22,7 +22,7 @@
 16,Thư viện Mẫu (Theme Template),"Cung cấp Template cho các dịp lễ, ngày kỷ niệm để tạo Email/Voucher/Gift Card điện tử nhanh chóng.",
 17,Quản lý Phản hồi & Danh tiếng,Tự động gửi Feedback Form sau mỗi Booking/dịch vụ để thu thập CSAT nội bộ. Tự động chuyển phản hồi tích cực sang yêu cầu đánh giá công khai (Google/Facebook).,
 18,"Tích hợp các nền tảng, kênh bán hàng","Tích hợp sâu với Website (Wordpress) (Widget Booking), Google Business Profile (đặt lịch qua Google Maps) và Social Media (Booking qua FB/Insta).",
-19,AI Chatbot,Tích hợp chatbot AI hỗ trợ tư vấn,"Chatbot đơn giản, AI API Wraper (phát sinh phí API khi sử dụng)",
+19,AI Customer Support Center,Tích hợp chatbot AI hỗ trợ tư vấn & Unified Inbox,"Chatbot AI (OpenAI/Gemini), Unified Inbox (Zalo/FB/Web), Ticket Management.",✅ Integrated (Nov 2025) - Support Module
 ,Tích hợp Website E-Commerce & Admin,,,
 20,🆕 Unified POS (Services + Products),"Admin panel với UNIFIED screen cho booking services + selling products (không tách riêng). Database schema: UnifiedOrder với OrderItem.type: 'service' | 'product'.","🔴 CRITICAL - Documented in PROJECT-STRUCTURE-ANALYSIS.md Section VII",✅ Integrated (Nov 2025)
 21,🆕 Đồng bộ Product Inventory,"Đồng bộ product catalog từ website (products.json) vào admin panel. Quản lý stock, low inventory alerts.","Phụ thuộc: Website E-Commerce (✅ DONE 98%)",✅ Integrated (Nov 2025)
@@ -33,3 +33,8 @@
 26,🆕 Therapist Scheduling,"Lịch làm việc của therapist với time slots, service assignment, room allocation. Avoid double booking.","Complement với Feature #5 (Quản lý Nhân sự)",✅ Integrated (Nov 2025) - Rosters Collection
 27,🆕 SmartMeal POS Adaptation,"Adapt SmartMeal source code (120+ components) cho IVY Spa admin panel. Reuse 90% codebase, save $20k-$25k development cost.","Reference: SMARTMEAL-ADAPTATION-ANALYSIS (Parts 1-2), Timeline: 2-3 months",✅ Integrated (Nov 2025)
 28,🆕 Clinical Treatment Records (Internal),"Ghi chép hồ sơ điều trị nội bộ (Medical History, Treatment Notes, Parameters). Bảo mật, chỉ lưu hành nội bộ.","⚠️ INTERNAL ONLY. Staff App Feature.",✅ Integrated (Nov 2025) - EMR Compliance
+29,🆕 System Status Dashboard,"Real-time monitoring of Database, AI Providers, and API Health.",,✅ Integrated (Nov 2025) - /admin/system-status
+30,🆕 Advanced Settings,"Granular configuration for Integrations, AI Models, and Module Toggles.",,✅ Integrated (Nov 2025) - /webapp/settings
+31,🆕 Booking Journey Tracker (Advanced),"Granular tracking of Wait Time, Turnaround Time, and Per-Service Staff Assignment.",,📅 Planned (Q1 2026) - Phase 4.5
+32,🆕 SOP & Automation Workflows,"Smart Task Triggers, Compliance Checklists, and Automated Follow-ups.",,📅 Planned (Q1 2026) - Phase 4.5
+33,🆕 Advanced KPI Dashboard,"Staff Retention, Operational Efficiency Heatmaps, and Financial Forecasting.",,📅 Planned (Q1 2026) - Phase 4.5

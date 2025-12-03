@@ -6,6 +6,11 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- **AI:** Enhanced AI Context with Brand Identity (Slogan, Positioning), Static Pages (About, Contact), and Marketing Assets (Products, Coupons, Blogs).
+- **AI:** Added Chat Transcript Export feature (Download as .txt) in the Chat Widget.
+- **AI:** Implemented `llm.txt` route to serve a Markdown summary of the website for external AI agents.
+- **AI:** Persisted OpenAI Thread ID in Chat Sessions to maintain conversation context across requests.
+- **AI:** Improved Agent Name resolution in Chat Service (IVY Assistant vs. System vs. Staff Name).
 - **Settings:** Expanded Webapp Admin Settings (`/webapp/settings`) to include full configuration for Integrations (SMS, Video, AI, Social, Marketing) and Module Toggles (including Customer Support).
 - **AI:** Added System Status Dashboard (`/admin/system-status`) for real-time monitoring of DB, AI, and API health.
 - **AI:** Added "Test Connection" button in CMS Settings for immediate API key verification.

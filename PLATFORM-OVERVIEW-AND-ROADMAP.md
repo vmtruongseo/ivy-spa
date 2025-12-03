@@ -1,0 +1,142 @@
+# IVY Beauty & Spa - Medical Aesthetics Platform Overview & Roadmap
+
+**Date:** December 3, 2025
+**Version:** 2.2.1 (Launch Ready)
+**Prepared For:** Stakeholder Review & Acceptance
+
+---
+
+## 1. Executive Summary
+
+The **IVY Beauty & Spa Platform** is a comprehensive, enterprise-grade digital solution designed specifically for the Medical Aesthetics industry. It unifies the customer-facing experience (Website) with powerful backend operations (WebApp) into a single, cohesive ecosystem.
+
+Built on a modern **Modular Monolith Architecture** using **Next.js 14** and **PayloadCMS 3.0**, the platform ensures high performance, scalability, and seamless data synchronization across all modules. It replaces fragmented tools with an all-in-one solution for Booking, POS, CRM, Marketing, and Staff Management.
+
+---
+
+## 2. Platform Modules & Features
+
+### A. Customer Experience (The Website)
+*A luxury, high-conversion digital storefront.*
+
+| Feature Group | Key Capabilities |
+| :--- | :--- |
+| **Brand Identity** | • **Tiffany Luxury Design System:** Pixel-perfect UI with consistent branding.<br>• **Visual Storytelling:** Hero sliders, Before/After galleries, Video hub.<br>• **Trust Signals:** Certificates carousel, Core value cards, Social proof reviews. |
+| **Smart Booking** | • **5-Step Booking Wizard:** Streamlined flow (Location -> Service -> Staff -> Time -> Info).<br>• **Real-time Availability:** Direct sync with staff schedules.<br>• **Multi-Branch Support:** Seamless switching between locations. |
+| **E-Commerce** | • **Full Product Catalog:** Skincare products with categories, filters, and search.<br>• **Shopping Cart:** Persistent cart with quantity controls.<br>• **Checkout:** Secure flow with guest checkout and order tracking.<br>• **Promotions:** Coupon code application and Gift Voucher purchasing. |
+| **Content Hub** | • **Service Menu:** Detailed pages for 28+ services with pricing and FAQs.<br>• **Beauty Blog:** Educational content to drive SEO and engagement.<br>• **Knowledge Base:** Structured Q&A for treatments and aftercare. |
+| **AI Consultant** | • **IVY Assistant:** 24/7 AI Chatbot for inquiries and navigation.<br>• **Context-Aware:** Knows prices, services, staff, and brand identity.<br>• **Transcript Export:** Customers can download chat history.<br>• **Smart Handoff:** Seamlessly transfers complex queries to human agents. |
+
+### B. Operations & Management (The WebApp)
+*A powerful command center for staff and management.*
+
+#### 1. Service Operations (Booking & Scheduling)
+- **Unified Calendar:** Drag-and-drop calendar for managing appointments across all staff/rooms.
+- **Kanban View:** Visual pipeline of bookings (Pending -> Confirmed -> Checked-in -> Completed).
+- **Staff Rostering:** Manage shifts, time-off, and availability.
+- **Resource Management:** Room and equipment allocation to prevent double-booking.
+
+#### 2. Sales & POS (Point of Sale)
+- **Unified POS Interface:** Sell Services and Products in a single transaction.
+- **Quick Check-in:** QR code scanning for instant customer retrieval.
+- **Flexible Payments:** Support for Split Payments, Gift Cards, and Deposits.
+- **Order Management:** Track order status, print invoices, and manage refunds.
+
+#### 3. CRM (Customer Relationship Management)
+- **Customer 360 Profile:** Complete view of history, preferences, and spending.
+- **Beauty Journey:** Visual timeline of treatments and progress photos (Before/After).
+- **Medical Records (EMR):** Secure storage of treatment notes and parameters.
+- **Consent Forms:** Digital e-signatures for medical consent forms (GDPR compliant).
+
+#### 4. Marketing & Loyalty
+- **Campaign Manager:** Create and track Coupons and Vouchers.
+- **Automated Notifications:** SMS/Email reminders for appointments and aftercare.
+- **SEO Optimization:** Dynamic sitemaps, `llm.txt` for AI indexing, and structured data.
+
+#### 5. Inventory Management
+- **Product Catalog:** Manage retail and professional products.
+- **Stock Tracking:** Real-time inventory levels with low-stock alerts.
+- **Supplier Management:** Track purchase orders and supplier details.
+
+#### 6. HR & Payroll
+- **Staff Management:** Profiles, roles, and permissions (RBAC).
+- **Performance Tracking:** Commission calculation based on services/products sold.
+- **Tips Management:** Track and distribute gratuities.
+- **Attendance:** Check-in/out logging for shifts.
+
+#### 7. Customer Support Center
+- **Unified Inbox:** Centralized chat from Website, Zalo, Facebook, etc.
+- **Ticket System:** Manage support requests with priority and assignment.
+- **AI Agent Integration:** AI drafts responses and summarizes conversations.
+- **Video Consultation:** Integrated video calling for remote consultations.
+
+#### 8. System Administration
+- **System Status Dashboard:** Real-time monitoring of DB, AI, and API health.
+- **Multi-Location Config:** Centralized management of branch settings.
+- **Role-Based Access Control:** Granular permissions for Admin, Manager, Staff.
+
+---
+
+## 3. Technology Stack
+
+- **Frontend:** Next.js 14 (App Router), React, Tailwind CSS, Framer Motion.
+- **Backend:** PayloadCMS 3.0 (Headless CMS), Node.js.
+- **Database:** MongoDB (Scalable, Document-oriented).
+- **AI:** OpenAI (GPT-4o) & Google Gemini (Flash 1.5) Hybrid Strategy.
+- **Infrastructure:** Vercel (Hosting), AWS S3 (Media Storage).
+
+---
+
+## 4. Roadmap for Expansion
+
+### Phase 4.5: Operational Intelligence & Automation (Q1 2026)
+
+*Focus on efficiency, compliance, and granular tracking.*
+
+#### 1. Advanced Booking Journey Tracker
+
+- **Granular Time Tracking:** Measure "Wait Time" (Check-in → Service Start) and "Turnaround Time".
+- **Per-Service Staff Assignment:** Assign different specialists for multi-service bookings (e.g., Facial by Staff A, Massage by Staff B).
+- **Actual vs. Planned Duration:** Analyze service efficiency and optimize scheduling slots.
+
+#### 2. SOP & Automation Workflows
+
+- **Smart Task Triggers:** Auto-assign tasks based on events (e.g., "Room 1 needs cleaning" after Checkout).
+- **Compliance Checklists:** Mandatory SOP steps for staff before/during/after treatments.
+- **Automated Follow-ups:** Trigger personalized care sequences based on treatment outcomes.
+
+#### 3. Advanced KPI & Performance Dashboard
+
+- **Staff Performance:** Retention rate, Re-booking rate, and Customer satisfaction score (CSAT).
+- **Operational Efficiency:** Room utilization heatmaps and Equipment usage tracking.
+- **Financial Forecasting:** AI-driven revenue predictions based on booking trends.
+
+### Phase 5: Customer Portal (Q2 2026)
+
+- **Loyalty Program:** Points accumulation and redemption.
+- **Self-Service Dashboard:** View booking history, re-book, and manage memberships.
+- **Wallet:** Store prepaid cards and gift vouchers.
+
+### Phase 6: Native Mobile App (Q3 2026)
+
+- **iOS & Android App:** Dedicated app for customers.
+- **Push Notifications:** Personalized offers and reminders.
+- **Biometric Login:** FaceID/TouchID for security.
+
+### Phase 7: Advanced Intelligence (Q3 2026)
+
+- **Predictive Analytics:** AI forecasting for revenue and inventory.
+- **Personalized Recommendations:** AI-driven product/service suggestions based on history.
+- **Voice Booking:** Voice-activated booking assistant.
+
+---
+
+## 5. Acceptance & Feedback
+
+This platform is currently in **Version 2.2.1** and is ready for:
+
+1. **User Acceptance Testing (UAT):** Verification of all core flows (Booking, POS, Checkout).
+2. **Content Review:** Validation of service descriptions, prices, and images.
+3. **Operational Training:** Staff onboarding on the WebApp POS and Calendar.
+
+Please review the features listed above and provide feedback on any critical gaps or adjustments needed before the official public launch.

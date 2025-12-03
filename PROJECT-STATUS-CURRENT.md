@@ -1,6 +1,6 @@
 # IVY Beauty & Spa - Project Status Report
 
-**Date:** December 2, 2025 (Current)
+**Date:** December 3, 2025 (Current)
 **Project:** Medical Aesthetics - Full Stack (Website + WebApp PWA)
 **Version:** Website 2.2.1 (Phase 4: Launch Prep & Intelligence) | **TypeScript Migration 100% ✅ COMPLETE**
 
@@ -11,8 +11,19 @@
 
 ## 🚀 Developer Quick Start & Next Steps
 
-### 🆕 Recent Updates (Dec 2)
+### 🆕 Recent Updates (Dec 3)
 
+- **AI Context Enhancement:**
+    - **Brand Identity:** Injected Slogan ("Expert Care. Proven Results"), Positioning, and Business Model into the AI system prompt.
+    - **Static Pages:** AI now indexes `pages` collection (About, Contact, Locations) to answer general questions.
+    - **Marketing Assets:** Added Products (including Free Gifts), Coupons, and Blogs to the AI context window.
+- **Chat Features:**
+    - **Transcript Export:** Added a "Download Transcript" button to the Chat Widget for users to save their conversation history.
+    - **Thread Persistence:** Implemented OpenAI Thread ID persistence in `ChatSession` metadata to maintain context across multiple requests.
+    - **Agent Identity:** Improved logic to resolve and display the correct sender name (IVY Assistant, System, or specific Staff name).
+- **SEO & LLM Optimization:**
+    - **llm.txt:** Created a dynamic `/llm.txt` route that generates a Markdown summary of the entire website for AI crawlers.
+    - **Robots.txt:** Updated to allow indexing of `/llm.txt`.
 - **Settings UI Expansion:** Synchronized Webapp Admin Settings (`/webapp/settings`) with Payload CMS Global Configs. Added comprehensive configuration for:
     - **Customer Support Center:** Enable/Disable toggle.
     - **Integrations:** Detailed setup for SMS (Twilio), Online Consultation (Google Meet, Zoom, Zalo, Jitsi), Live Support, Social Channels (Zalo OA, WhatsApp), AI (OpenAI/Gemini with model selection), and Marketing (Pixel/Analytics).

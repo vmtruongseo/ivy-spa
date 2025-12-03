@@ -97,3 +97,5 @@ FEATURE-12,Customer Portal,Customer API,Customer Backend API,"15+ API endpoints 
 FEATURE-13,Customer Portal,Loyalty System,Points & Rewards Engine,"Calculate points, tier progression, redemption workflow, referral tracking.",⏳ PLANNED v2.2,loyalty-service.ts,🆕 Q2 2026
 FEATURE-14,Customer Portal,Email Service,Transactional Emails,"Welcome email, password reset, appointment reminders, order confirmations.",⏳ PLANNED v2.2,email-service.ts,🆕 Q2 2026
 FEATURE-15,Customer Portal,GDPR Compliance,Data Privacy Features,"Download my data, delete account, cookie consent, privacy settings.",⏳ PLANNED v2.2,gdpr-service.ts,🆕 Q2 2026
+INTEGRATION-05,Integration,AI Chat Widget,AI Chat Widget,"Chat widget with AI Consultant, transcript export, and smart handoff.",✅ DONE Nov 2025,ChatWidget.tsx,🆕 Nov 2025
+FEATURE-16,SEO,LLM Indexing,LLM.txt & Robots.txt,"Dynamic /llm.txt generation for AI crawlers and robots.txt update.",✅ DONE Nov 2025,llm.txt/route.ts,🆕 Nov 2025

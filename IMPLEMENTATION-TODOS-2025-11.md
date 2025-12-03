@@ -302,6 +302,12 @@
   - [x] Settings: Add granular model selection (OpenAI Model vs Gemini Model).
   - [x] Testing: Add "Test Connection" button in CMS Global Settings.
   - [x] Logic: Implement Fallback Service (Primary -> Secondary provider).
+- [x] **AI Context & Features:**
+  - [x] **Context:** Inject Brand Identity, Static Pages, and Marketing Assets (Products, Coupons, Blogs).
+  - [x] **Chat:** Add "Download Transcript" feature.
+  - [x] **SEO:** Create `/llm.txt` and update `robots.txt`.
+  - [x] **Persistence:** Persist OpenAI Thread ID in Chat Sessions.
+  - [x] **Identity:** Resolve Agent Name (IVY Assistant vs Staff).
 - [x] **Build Stability:**
   - [x] Fix: Resolve all TypeScript errors in `IntegrationSettings` and `BookingListClient`.
   - [x] Verify: `npm run build` passes successfully.
