@@ -93,14 +93,6 @@ export function WelcomePopup({ locations = [] }: WelcomePopupProps) {
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[500px] p-0 overflow-hidden bg-white border-none shadow-2xl gap-0">
-        {/* Close Button */}
-        <button 
-          onClick={handleClose}
-          className="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors z-10"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
         {/* Header */}
         <div className="p-8 pb-6 text-center">
           <DialogTitle className="sr-only">Chào Mừng Đến IVY Beauty & Spa</DialogTitle>
