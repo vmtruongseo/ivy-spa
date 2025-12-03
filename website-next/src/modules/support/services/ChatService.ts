@@ -109,12 +109,31 @@ export class ChatService {
     await adapter.sendMessage(session, content)
 
     // 4. Save to DB
+    let senderName = 'Support Agent';
+    if (agentId === 'AI_AGENT') {
+        senderName = 'IVY Assistant';
+    } else if (agentId === 'SYSTEM') {
+        senderName = 'System';
+    } else if (agentId) {
+        try {
+            const staff = await payload.findByID({
+                collection: 'staff',
+                id: agentId
+            });
+            if (staff) {
+                senderName = staff.name;
+            }
+        } catch (e) {
+            // Ignore error, fallback to Support Agent
+        }
+    }
+
     const savedMessage = await payload.create({
       collection: 'chat-messages',
       data: {
         session: sessionId,
         senderType: 'agent',
-        senderName: 'Support Agent', // TODO: Get agent name from agentId
+        senderName: senderName,
         content,
         readAt: new Date().toISOString(),
         isInternal: false

@@ -380,7 +380,7 @@ export class AIService {
     }
   }
 
-  static async generateReply(history: { role: string, content: string }[], locale: string = 'en'): Promise<string> {
+  static async generateReply(history: { role: string, content: string }[], locale: string = 'en', sessionId?: string): Promise<string> {
     const { openaiKey, geminiKey, primaryProvider, openaiModel, geminiModel, aiStrategy, openaiAssistantId } = await getAIConfig()
 
     if (!openaiKey && !geminiKey) {
@@ -392,19 +392,60 @@ export class AIService {
         try {
             console.log("Using OpenAI Assistant Strategy:", openaiAssistantId);
             const openai = new OpenAI({ apiKey: openaiKey });
-            
-            // 1. Create Thread (TODO: Persist Thread ID in ChatSession)
-            // For now, we create a new thread with history for each request (Stateless wrapper around Stateful API)
-            // This is inefficient but safe for v1. Ideally, pass threadId in.
-            const thread = await openai.beta.threads.create({
-                messages: history.map(m => ({
-                    role: m.role === 'user' ? 'user' : 'assistant',
-                    content: m.content
-                })) as any
-            });
+            let threadId: string | undefined;
 
-            // 2. Run Assistant
-            const run = await openai.beta.threads.runs.createAndPoll(thread.id, {
+            // 1. Try to get existing Thread ID from Session
+            if (sessionId) {
+                const payload = await getPayloadClient();
+                const session = await payload.findByID({
+                    collection: 'chat-sessions',
+                    id: sessionId
+                });
+                if (session && session.metadata && (session.metadata as any).openaiThreadId) {
+                    threadId = (session.metadata as any).openaiThreadId;
+                    console.log("Resuming OpenAI Thread:", threadId);
+                }
+            }
+            
+            // 2. Create or Update Thread
+            if (!threadId) {
+                 // Create new thread with full history
+                 const thread = await openai.beta.threads.create({
+                    messages: history.map(m => ({
+                        role: m.role === 'user' ? 'user' : 'assistant',
+                        content: m.content
+                    })) as any
+                });
+                threadId = thread.id;
+
+                // Persist Thread ID
+                if (sessionId) {
+                    const payload = await getPayloadClient();
+                    const session = await payload.findByID({ collection: 'chat-sessions', id: sessionId });
+                    const newMetadata = { ...(session?.metadata as any || {}), openaiThreadId: threadId };
+                    
+                    await payload.update({
+                        collection: 'chat-sessions',
+                        id: sessionId,
+                        data: {
+                            metadata: newMetadata
+                        }
+                    });
+                    console.log("Created and Persisted New OpenAI Thread:", threadId);
+                }
+            } else {
+                // Add only the latest user message to existing thread
+                const lastUserMsg = history[history.length - 1];
+                if (lastUserMsg && lastUserMsg.role === 'user') {
+                    await openai.beta.threads.messages.create(threadId, {
+                        role: 'user',
+                        content: lastUserMsg.content
+                    });
+                }
+            }
+
+            // 3. Run Assistant
+            const run = await openai.beta.threads.runs.createAndPoll(threadId, {
                 assistant_id: openaiAssistantId,
             });
 
@@ -596,15 +637,15 @@ export class AIService {
     }
   }
 
-  static async generateResponseText(userMessage: string, locale: string = 'en'): Promise<string> {
+  static async generateResponseText(userMessage: string, locale: string = 'en', sessionId?: string): Promise<string> {
     // This method seems redundant with generateReply but used by ChatService directly
     // We will redirect to generateReply with simple history
-    return this.generateReply([{ role: 'user', content: userMessage }], locale)
+    return this.generateReply([{ role: 'user', content: userMessage }], locale, sessionId)
   }
 
   static async generateResponse(session: any, userMessage: string) {
     try {
-      const aiText = await this.generateResponseText(userMessage, 'en')
+      const aiText = await this.generateResponseText(userMessage, 'en', session.id)
 
       // 3. Send Reply
       const { ChatService } = await import('./ChatService')
