@@ -3,6 +3,7 @@ nixPkgs = ["nodejs_20"]
 
 [variables]
 NODE_ENV = "production"
+TURBOPACK = "0"
 
 [phases.build]
 cmds = ["npm run build"]
