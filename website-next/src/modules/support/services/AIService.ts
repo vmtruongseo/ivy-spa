@@ -96,7 +96,7 @@ export class AIService {
   private static cache = new Map<string, { data: string, timestamp: number }>();
   private static CACHE_TTL = 300000; // 5 minutes
 
-  static async getContext(query: string, locale: string = 'vi'): Promise<string> {
+  static async getContext(query: string, locale: string = 'en'): Promise<string> {
     const cacheKey = `${locale}-${query}`;
     const cached = this.cache.get(cacheKey);
     
@@ -173,22 +173,63 @@ export class AIService {
         }
     });
 
-    // 6. Fetch Finance Settings for Currency
+    // 6. Fetch Products (Top Selling / Relevant)
+    const products = await payload.find({
+        collection: 'products',
+        limit: 20,
+        locale: locale as any
+    });
+
+    // 7. Fetch Coupons
+    const coupons = await payload.find({
+        collection: 'coupons',
+        limit: 10,
+        locale: locale as any
+    });
+
+    // 8. Fetch Blog Posts (Beauty Knowledge)
+    const blogs = await payload.find({
+        collection: 'blogs',
+        limit: 5,
+        sort: '-createdAt', // Newest first
+        locale: locale as any
+    });
+
+    // 9. Fetch Finance Settings for Currency
     const financeSettings = await payload.findGlobal({
         slug: 'finance-settings'
     }) as any;
     const currency = financeSettings?.currency || 'CAD';
     const localeFormat = financeSettings?.locale || 'en-CA';
 
+    // 10. Fetch Pages (About, Locations, Contact, etc.)
+    const pages = await payload.find({
+        collection: 'pages',
+        limit: 20,
+        locale: locale as any
+    });
+
+    // 11. Fetch Reviews (Social Proof)
+    const reviews = await payload.find({
+        collection: 'reviews',
+        limit: 5,
+        sort: '-rating', // Best reviews first
+        locale: locale as any
+    });
+
     // --- FORMAT CONTEXT ---
     let context = "--- CONTEXT START ---\n"
     context += "BUSINESS: IVY Beauty & Spa\n"
-    context += "INSTRUCTION: You are an intelligent consultant. Use the provided [Key Personnel] and [Service Menu] to answer. If asked about the owner/founder, check the Staff list.\n\n"
+    context += "SLOGAN: Expert Care. Proven Results\n"
+    context += "POSITIONING: Canada Premier Medical Esthetics & Beauty Destination\n"
+    context += "MODEL: Medical - Spa\n"
+    context += "INSTRUCTION: You are an intelligent consultant. Use the provided [Key Personnel], [Service Menu], [Products], [Coupons], [Beauty Blog], and [Pages] to answer. If asked about the owner/founder, check the Staff list and use Ms./Mr. appropriately.\n\n"
 
     if (staff.docs.length > 0) {
         context += "[Key Personnel / Leadership / Doctors]\n"
         staff.docs.forEach((s: any) => {
-            context += `\n--- Staff: ${s.name} ---\n`
+            const genderTitle = s.gender === 'male' ? 'Mr.' : (s.gender === 'female' ? 'Ms.' : '');
+            context += `\n--- Staff: ${genderTitle} ${s.name} ---\n`
             context += `Role: ${s.title || 'Staff'}\n`
             if (s.bio) {
                 // Handle Rich Text Bio if needed, or just simple text
@@ -199,6 +240,23 @@ export class AIService {
                 const certs = s.certifications.map((c:any) => c.certification).filter(Boolean).join(', ');
                 if (certs) context += `Certs: ${certs}\n`
             }
+        })
+        context += "\n"
+    }
+
+    if (pages.docs.length > 0) {
+        context += "[Website Pages / General Info]\n"
+        pages.docs.forEach((p: any) => {
+            context += `- Page: ${p.title} (Slug: ${p.slug})\n`
+            // We might want to add a summary here if available, or just the title is enough for navigation
+        })
+        context += "\n"
+    }
+
+    if (reviews.docs.length > 0) {
+        context += "[Customer Reviews]\n"
+        reviews.docs.forEach((r: any) => {
+            context += `- "${r.content}" - ${r.author} (${r.rating}/5)\n`
         })
         context += "\n"
     }
@@ -217,6 +275,33 @@ export class AIService {
         const price = s.price ? new Intl.NumberFormat(localeFormat, { style: 'currency', currency: currency }).format(s.price) : 'Contact';
         // CRITICAL: Include slug so AI can generate links
         context += `- ${s.name} (Slug: ${s.slug}): ${price}\n`
+      })
+      context += "\n"
+    }
+
+    if (products.docs.length > 0) {
+      context += "[Products]\n"
+      products.docs.forEach((p: any) => {
+        const price = p.price ? new Intl.NumberFormat(localeFormat, { style: 'currency', currency: currency }).format(p.price) : 'Contact';
+        const isFree = p.price === 0;
+        const freeNote = isFree ? " (FREE GIFT - Check conditions)" : "";
+        context += `- ${p.name} (Slug: ${p.slug}): ${price}${freeNote}\n`
+      })
+      context += "\n"
+    }
+
+    if (coupons.docs.length > 0) {
+      context += "[Coupons & Vouchers]\n"
+      coupons.docs.forEach((c: any) => {
+        context += `- ${c.title} (Code: ${c.code}): ${c.description}\n`
+      })
+      context += "\n"
+    }
+
+    if (blogs.docs.length > 0) {
+      context += "[Beauty Blog / Knowledge]\n"
+      blogs.docs.forEach((b: any) => {
+        context += `- ${b.title} (Slug: ${b.slug})\n`
       })
       context += "\n"
     }
@@ -295,11 +380,11 @@ export class AIService {
     }
   }
 
-  static async generateReply(history: { role: string, content: string }[], locale: string = 'vi'): Promise<string> {
+  static async generateReply(history: { role: string, content: string }[], locale: string = 'en'): Promise<string> {
     const { openaiKey, geminiKey, primaryProvider, openaiModel, geminiModel, aiStrategy, openaiAssistantId } = await getAIConfig()
 
     if (!openaiKey && !geminiKey) {
-      return "Xin lỗi, tôi chưa được kết nối với AI (Missing API Keys)."
+      return "Sorry, I am not connected to AI (Missing API Keys)."
     }
 
     // --- STRATEGY: OPENAI ASSISTANTS API ---
@@ -370,16 +455,20 @@ export class AIService {
     
     INSTRUCTIONS:
     1. **Context First:** Answer strictly based on the provided [Context] and [Relevant Knowledge Base]. Do not invent prices or services.
-    2. **Smart History:** If the user says "Yes", "Ok", "Đúng", refer to the previous message to understand what they are confirming.
-    3. **Typo Handling:** Intelligently match typos (e.g., "tri mun" -> "Trị Mụn", "xerf" -> "XERF").
-    4. **Link Strategy:** When mentioning a specific service or product, **ALWAYS** append a link in this format: \`[Xem chi tiết](/services/slug)\`. The slug is provided in the [Service Menu].
-    5. **Conversion:** Use Call-to-Action (CTA) sparingly. Do not force a booking request in every response. Only suggest a consultation when the user asks about prices, specific solutions, or availability. Keep the tone helpful, not salesy.
-    6. **Formatting:** 
-       - Use **Bold** for service names and prices.
+    2. **Smart History:** If the user says "Yes", "Ok", "Correct", refer to the previous message to understand what they are confirming.
+    3. **Typo Handling:** Intelligently match typos (e.g., "tri mun" -> "Acne Treatment", "xerf" -> "XERF").
+    4. **Link Strategy:** When mentioning a specific service, product, or blog post, **ALWAYS** append a link in this format: \`[${locale === 'vi' ? 'Xem chi tiết' : 'View Details'}](/services/slug)\` (or /products/slug, /blog/slug). The slug is provided in the Context.
+    5. **Conversion:** Use Call-to-Action (CTA) sparingly. Only suggest a consultation when the user asks about prices, specific solutions, or availability. Keep the tone helpful, not salesy.
+    6. **Gift Suggestions:** If the user asks for gifts or free items, check [Products] for items with price 0 (marked as FREE GIFT) or [Coupons]. **ALWAYS** mention the conditions required to receive the gift.
+    7. **Beauty Knowledge:** Use [Beauty Blog / Knowledge] to answer educational questions about skincare and beauty trends.
+    8. **Benefits over Tech:** Focus on the **benefits** and **results** of the service/product. Only explain the technology if the user explicitly asks for it.
+    9. **Formatting:** 
+       - Use **Bold** for service names, product names, and prices.
        - Use Bullet points for lists of benefits or steps.
        - Keep paragraphs short and readable.
-    7. **Tone:** Professional, Warm, Welcoming, and Polite.
-    8. **Language:** ${locale === 'vi' ? 'Vietnamese' : 'English'}.
+    10. **Tone:** Professional, Warm, Welcoming, and Polite.
+    11. **Language:** ${locale === 'vi' ? 'Vietnamese' : 'English'}. If the user speaks a different language, reply in that language.
+    12. **New Guests:** If the user seems new, welcome them to "IVY Beauty & Spa - Canada Premier Medical Esthetics & Beauty Destination".
     
     ${context}`
 
@@ -507,7 +596,7 @@ export class AIService {
     }
   }
 
-  static async generateResponseText(userMessage: string, locale: string = 'vi'): Promise<string> {
+  static async generateResponseText(userMessage: string, locale: string = 'en'): Promise<string> {
     // This method seems redundant with generateReply but used by ChatService directly
     // We will redirect to generateReply with simple history
     return this.generateReply([{ role: 'user', content: userMessage }], locale)
@@ -515,7 +604,7 @@ export class AIService {
 
   static async generateResponse(session: any, userMessage: string) {
     try {
-      const aiText = await this.generateResponseText(userMessage, 'vi')
+      const aiText = await this.generateResponseText(userMessage, 'en')
 
       // 3. Send Reply
       const { ChatService } = await import('./ChatService')

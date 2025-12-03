@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { MessageSquare, X, Send, Loader2, Minimize2, Phone, Video, Users } from 'lucide-react'
+import { MessageSquare, X, Send, Loader2, Minimize2, Phone, Video, Users, Download } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import ReactMarkdown from 'react-markdown'
@@ -182,6 +182,19 @@ export function ChatWidget() {
       handleSendMessage(msg);
   }
 
+  const handleExportTranscript = () => {
+    const transcript = messages.map(m => `[${m.timestamp.toLocaleString()}] ${m.sender === 'user' ? 'You' : 'IVY'}: ${m.content}`).join('\n\n')
+    const blob = new Blob([transcript], { type: 'text/plain' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `ivy-chat-transcript-${new Date().toISOString().split('T')[0]}.txt`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }
+
   return (
     <div className="fixed bottom-6 right-6 lg:right-28 z-50 flex flex-col items-end">
       <AnimatePresence>
@@ -215,6 +228,13 @@ export function ChatWidget() {
                       </button>
                   </div>
                 )}
+                <button 
+                  onClick={handleExportTranscript}
+                  className="p-1.5 hover:bg-white/20 rounded-full transition-colors"
+                  title="Export Transcript"
+                >
+                  <Download size={16} />
+                </button>
                 <button 
                   onClick={() => setIsOpen(false)}
                   className="p-1 hover:bg-white/20 rounded-full transition-colors"

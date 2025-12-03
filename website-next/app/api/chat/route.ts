@@ -5,7 +5,7 @@ import { getPayloadClient } from '@/lib/payload'
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { message, sessionId, visitorId, locale = 'vi' } = body
+    const { message, sessionId, visitorId, locale = 'en' } = body
 
     if (!message) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 })
