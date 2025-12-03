@@ -75,12 +75,17 @@ export default function ConsentStatusButton({
 
     // Calculate status
     const totalForms = forms.length;
-    const signedCount = signedConsents.filter((signed: any) => 
-        signed && signed.form && forms.some((f: any) => 
-            (f && f.id && signed.form.id && f.id === signed.form.id) || 
-            (f && f.id && f.id === signed.form)
-        )
-    ).length;
+    const signedCount = signedConsents.filter((signed: any) => {
+        if (!signed || !signed.form) return false;
+        
+        // Normalize signed.form to ID string
+        const signedFormId = typeof signed.form === 'string' ? signed.form : signed.form.id;
+        
+        return forms.some((f: any) => {
+            if (!f || !f.id) return false;
+            return f.id === signedFormId;
+        });
+    }).length;
 
     const isComplete = totalForms > 0 && signedCount >= totalForms;
     const isPartial = signedCount > 0 && signedCount < totalForms;

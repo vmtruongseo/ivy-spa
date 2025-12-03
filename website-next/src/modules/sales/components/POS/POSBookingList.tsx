@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import useSWR from 'swr';
+import useSWR, { useSWRConfig } from 'swr';
 import { format, startOfDay, endOfDay } from 'date-fns';
 import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin, FileText, RefreshCw, Kanban } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -72,6 +72,7 @@ interface POSBookingListProps {
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 export default function POSBookingList({ onCheckIn, searchQuery }: POSBookingListProps) {
+    const { mutate: globalMutate } = useSWRConfig();
     // State for date filter
     const [dateRange, setDateRange] = React.useState<{ start: Date; end: Date }>({
         start: startOfDay(new Date()),
@@ -542,7 +543,13 @@ export default function POSBookingList({ onCheckIn, searchQuery }: POSBookingLis
         <div className="h-full flex flex-col bg-gray-50/50">
             <CheckInModal 
                 isOpen={checkInModalOpen}
-                onClose={() => setCheckInModalOpen(false)}
+                onClose={() => {
+                    setCheckInModalOpen(false);
+                    if (selectedBooking?.id) {
+                        // Revalidate signed consents for this booking
+                        globalMutate(`/api/signed-consents?bookingId=${selectedBooking.id}`);
+                    }
+                }}
                 bookingId={selectedBooking?.id || ''}
                 onCheckIn={handleConfirmCheckIn}
             />

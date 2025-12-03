@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import useSWR from 'swr';
+import useSWR, { useSWRConfig } from 'swr';
 import { format, parseISO, startOfDay, endOfDay, subDays, addDays } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { Search, Filter, ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, User, MapPin, Phone, Mail, MessageCircle, MoreHorizontal, Send } from 'lucide-react';
@@ -66,6 +66,7 @@ interface Location {
 }
 
 export default function BookingList() {
+  const { mutate: globalMutate } = useSWRConfig();
   const [dateRange, setDateRange] = useState({
     start: subDays(new Date(), 7),
     end: addDays(new Date(), 7)
@@ -436,7 +437,13 @@ export default function BookingList() {
 
       <CheckInModal 
         isOpen={checkInModalOpen} 
-        onClose={() => setCheckInModalOpen(false)} 
+        onClose={() => {
+            setCheckInModalOpen(false);
+            if (checkInBooking?.id) {
+                // Revalidate signed consents for this booking
+                globalMutate(`/api/signed-consents?bookingId=${checkInBooking.id}`);
+            }
+        }} 
         bookingId={checkInBooking?.id || ''}
         onCheckIn={handleConfirmCheckIn}
       />
