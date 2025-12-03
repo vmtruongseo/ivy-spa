@@ -282,12 +282,12 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
                   <div className="flex-1">
                     <h4 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
                       {location.name[language]}
-                      {location.isPrimary && (
+{/*                       {location.isPrimary && (
                         <span className="text-ivy-gold text-sm ml-2 font-normal">
                           {language === 'vi' ? '(Chính)' : '(Main)'}
                         </span>
                       )}
-                    </h4>
+ */}                    </h4>
                     <p className="font-montserrat text-sm text-ivy-text-secondary/70 dark:text-white/60 leading-relaxed">
                       {location.address.full[language]}
                     </p>

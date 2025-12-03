@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { getPayloadClient } from '@/lib/payload'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ivybeautyandspa.ca/'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ivybeautyandspa.ca'
   const payload = await getPayloadClient()
 
   // Static pages
