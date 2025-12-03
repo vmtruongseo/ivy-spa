@@ -31,6 +31,10 @@
   - [x] Connect `StepService` to `useSWR('/api/services')`.
   - [x] Connect `StepDateTime` to `/api/booking/slots`.
   - [x] Connect Submit to `/api/bookings`.
+- [x] **Admin UI:** Enhance Booking Management (`/webapp/bookings`).
+  - [x] **Kanban View:** Visualize bookings by status columns.
+  - [x] **Staff View:** Group bookings by assigned staff member.
+  - [x] **View Switcher:** Toggle between Table, Kanban, and Staff views.
 
 ### 3. POS System (Staff-side)
 
@@ -194,8 +198,22 @@
   - [x] Added `viewport` export to `app/(website)/layout.tsx`.
 - [ ] **Performance:**
   - [ ] Run Lighthouse Audit.
-- [ ] **Deployment:**
-  - [ ] Configure `.env.production`.
+
+### 17. Support Center Enhancements (Internal Chat & External Support)
+
+- [x] **Internal Chat:**
+  - [x] **Schema:** Updated `InternalChats` with `type` (direct, group, department) and `department` fields.
+  - [x] **Staff:** Added `department` field to `Staff` collection.
+  - [x] **API:** Created `/api/support/internal-chat/group` for creating group/department chats.
+  - [x] **UI:** Updated `AgentInbox` to support Group/Department chat creation and filtering.
+  - [x] **Logic:** Implemented department-based access (Users in same department see department chats).
+- [x] **External Integrations (Zalo & Email):**
+  - [x] **Zalo:** Implemented `ZaloAdapter` and Webhook Receiver (`/api/webhooks/zalo`).
+  - [x] **Email:** Implemented Ticket Reply API (`/api/support/tickets/reply`) using `payload.sendEmail`.
+  - [x] **UI:** Updated `AgentInbox` to support replying to Contact Tickets via Email.
+  - [x] **Data:** Updated `ContactSubmissions` to track reply history.
+- [x] **Deployment:**
+  - [x] Configure `.env.production`.
   - [ ] Deploy to Vercel.
 
 ### 17. Admin Detail Pages (Next Phase)
@@ -274,6 +292,19 @@
 - [x] **Commission & Tips Logic:**
   - [x] Unit Tests: `tests/unit/commission-tips.test.ts` (7/7 Passed).
   - [x] Build Verification: `npm run build` (Passed).
+
+### 14. AI & System Health (New)
+
+- [x] **System Status Dashboard:**
+  - [x] UI: Create `/admin/system-status` page.
+  - [x] Logic: Real-time checks for DB Latency, OpenAI, Gemini, and Internal API.
+- [x] **AI Configuration:**
+  - [x] Settings: Add granular model selection (OpenAI Model vs Gemini Model).
+  - [x] Testing: Add "Test Connection" button in CMS Global Settings.
+  - [x] Logic: Implement Fallback Service (Primary -> Secondary provider).
+- [x] **Build Stability:**
+  - [x] Fix: Resolve all TypeScript errors in `IntegrationSettings` and `BookingListClient`.
+  - [x] Verify: `npm run build` passes successfully.
 
 **Post-Deployment:**
 

@@ -71,3 +71,20 @@
 - [x] **Service Ops:** Bookings, Staff, Services.
 - [x] **Sales:** Orders, POS UI.
 - [x] **CRM:** Customers, Beauty Journeys.
+
+## 🩺 MODULE: SERVICE OPS (Online Consultation)
+
+**Goal:** Enable remote video consultations via the Booking System.
+
+- [x] **Schema:** Update `Locations` collection.
+    - [x] Add `type: 'physical' | 'virtual'`.
+    - [x] Create "Online" location document.
+- [x] **Schema:** Update `Bookings` collection.
+    - [x] Add `meetingLink` (string).
+    - [x] Add `meetingPlatform` (enum).
+- [x] **UI:** Update `StepLocation.tsx`.
+    - [x] Add "Online Consultation" card.
+    - [x] Handle selection logic (set locationId to Online).
+- [x] **UI:** Update `AgentInbox.tsx`.
+    - [x] Add "Start Video Call" action for Online Bookings.
+

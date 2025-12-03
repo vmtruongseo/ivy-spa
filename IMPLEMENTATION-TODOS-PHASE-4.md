@@ -1,11 +1,12 @@
-# IMPLEMENTATION TODOS - PHASE 4 (LAUNCH PREP)
+# IMPLEMENTATION TODOS - PHASE 4 (LAUNCH PREP & INTELLIGENCE)
 
-**Focus:** Content Entry, Frontend Integration, & Deployment
+**Focus:** Content Entry, Frontend Integration, Deployment, & Advanced Support Features
 **Status:** Active
 **Start Date:** November 26, 2025
 
 > 📚 **Reference Documentation:**
 > - **Architecture:** `Project_Plan/analysis/MASTER-ARCHITECTURE-AND-REFACTORING-PLAN.md`
+> - **Support Module:** `docs/DOCS_MODULE_AI_CHATBOT.md`
 > - **Status:** `PROJECT-STATUS-CURRENT.md`
 
 ---
@@ -30,6 +31,18 @@
 - [x] **Team:** Audit content (User verified import).
 - [x] **SEO:** Configure `seoPlugin` in `payload.config.ts` with global defaults.
 
+## 🤖 MODULE: CUSTOMER SUPPORT (Omnichannel & Intelligence)
+
+**Goal:** Complete Zalo integration and advanced analytics.
+
+- [x] **Zalo Integration:**
+    - [x] **Webhook:** Create `/api/webhooks/zalo` to receive messages.
+    - [x] **Adapter:** Implement `ZaloAdapter` to normalize messages.
+    - [x] **Mapping:** Map Zalo User ID to `ChatSession`.
+- [x] **Unified View:** Verify Zalo messages appear in `AgentInbox`.
+- [x] **Journey Tracker:** Inject Chat Summaries into Customer Timeline.
+- [x] **Analytics:** Build "Support Performance" report (Response Time, Resolution Rate).
+
 ## 🧪 TESTING & QA
 
 **Goal:** Bug-free experience for launch.
@@ -43,11 +56,11 @@
 
 **Goal:** Live on Vercel.
 
-- [ ] **Environment:** Verify `.env.production` variables.
-    - [ ] `MONGODB_URI`
-    - [ ] `PAYLOAD_SECRET`
-    - [ ] `NEXT_PUBLIC_SERVER_URL`
-- [ ] **Build:** Run `npm run build` one last time.
+- [x] **Environment:** Verify `.env.production` variables.
+    - [x] `MONGODB_URI`
+    - [x] `PAYLOAD_SECRET`
+    - [x] `NEXT_PUBLIC_SERVER_URL`
+- [x] **Build:** Run `npm run build` one last time.
 - [ ] **Database:** Ensure MongoDB Atlas IP whitelist includes Vercel.
 
 ---

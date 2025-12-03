@@ -45,6 +45,19 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 - `docs/ROLE-PERMISSION-MATRIX.md` (Full Matrix)
 - `src/modules/core/access/registry.ts` (Permission Registry)
 
+## 💰 CURRENCY & LOCALIZATION STANDARDS
+
+**NEVER hardcode currency codes (CAD, VND, USD) or symbols.**
+
+**Rules:**
+
+1.  **Source of Truth:** Always fetch currency settings from `FinanceSettings` (Global).
+2.  **Dynamic Formatting:** Use `Intl.NumberFormat` with the configured locale and currency.
+3.  **No Hardcoded Strings:** Do not use strings like "VND", "CAD", or "$" in UI components.
+4.  **Implementation:**
+    *   **Server Side:** Fetch `finance-settings` global.
+    *   **Client Side:** Use a hook (e.g., `useCurrency()`) or pass settings as props.
+
 ## ✅ BEFORE YOU CODE CHECKLIST
 
 **Always perform these checks before generating a single line of code:**

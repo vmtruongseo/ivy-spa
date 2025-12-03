@@ -96,6 +96,10 @@
         {
             "filePath": "docs\\RBAC-ARCHITECTURE-DESIGN.md",
             "group": "Default"
+        },
+        {
+            "filePath": "website-next\\AUDIT-ALL-PAGE-UI-DESIGN.md",
+            "group": "Default"
         }
     ],
     "favorites.sortOrder": "DESC"

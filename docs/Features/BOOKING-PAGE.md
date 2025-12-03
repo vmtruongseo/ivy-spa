@@ -52,6 +52,12 @@ Website-TypeScript/
 - Selected services summary with total price
 - Validation: Require ≥1 service to proceed
 
+**Special Mode: Online Consultation**
+If the user selects the "Online Consultation" location in Step 0 (Location Selection):
+- The service list is filtered to show ONLY remote-compatible services (e.g., "Skin Analysis", "Follow-up").
+- The UI displays a "Video Call" icon badge on these services.
+- The confirmation step will show "Meeting Link" delivery instead of "Branch Address".
+
 **UI Elements:**
 ```html
 <!-- Service Card -->

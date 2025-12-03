@@ -86,3 +86,14 @@ Tracks the lifecycle of the booking.
 *   **UI:**
     *   Update `CheckInModal` to list services individually.
     *   Dropdown for "Staff" next to each service.
+
+### D. Online Consultation Tracking
+*   **Objective:** Track the lifecycle of virtual appointments.
+*   **Metrics:**
+    *   **Join Rate:** % of users who join the video call.
+    *   **No-Show (Online):** Users who booked but didn't join.
+    *   **Tech Issues:** Flag bookings where connection failed (short duration < 1min).
+*   **Data:**
+    *   `meetingPlatform`: 'internal' | 'google-meet' | 'zalo'.
+    *   `meetingLink`: URL sent to user.
+

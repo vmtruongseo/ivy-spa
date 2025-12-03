@@ -95,6 +95,18 @@ sequenceDiagram
     3. Process Payment -> Update Order Status (`PATCH /api/orders`)
     4. Award Points -> Send Receipt
 
+### 5. Online Consultation Flow (Virtual)
+- **User:** Customer / Consultant
+- **Interface:** Website (`/booking`) / Agent Inbox (`/webapp/support/inbox`)
+- **Modules:** `Service Ops` (Bookings), `Support` (Video Call)
+- **Flow:**
+    1. **Booking:** Customer selects "Online Consultation" location -> Books slot.
+    2. **Confirmation:** System generates Meeting Link -> Sends via Email/Zalo.
+    3. **Consultation:**
+        *   Customer clicks link -> Joins Waiting Room.
+        *   Consultant opens Agent Inbox -> Clicks "Start Video Call".
+    4. **Completion:** Consultant adds notes -> Marks Booking "Completed".
+
 ## 🧩 Module & Role Mapping
 
 | Phase                 | System Module                            | Primary User                         | Key Actions                                                                                                        | Data State                                                          | Status                 |

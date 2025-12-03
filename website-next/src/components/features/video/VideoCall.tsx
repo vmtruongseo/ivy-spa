@@ -438,7 +438,7 @@ export function VideoCall({ bookingId, role, userName }: VideoCallProps) {
       {/* Controls */}
       <div className="fixed bottom-8 left-1/2 -translate-x-1/2 flex gap-3 items-center bg-white/90 backdrop-blur-md p-3 rounded-full shadow-2xl border border-gray-100 z-40 transition-all hover:scale-105">
         <Button 
-            variant={micOn ? "secondary" : "destructive"} 
+            variant={micOn ? "secondary" : "default"} 
             size="icon" 
             onClick={toggleMic} 
             className={`rounded-full w-12 h-12 transition-colors ${micOn ? 'bg-gray-100 hover:bg-gray-200 text-gray-700' : 'bg-red-500 hover:bg-red-600 text-white'}`}
@@ -447,7 +447,7 @@ export function VideoCall({ bookingId, role, userName }: VideoCallProps) {
         </Button>
         
         <Button 
-            variant={cameraOn ? "secondary" : "destructive"} 
+            variant={cameraOn ? "secondary" : "default"} 
             size="icon" 
             onClick={toggleCamera} 
             className={`rounded-full w-12 h-12 transition-colors ${cameraOn ? 'bg-gray-100 hover:bg-gray-200 text-gray-700' : 'bg-red-500 hover:bg-red-600 text-white'}`}
@@ -543,7 +543,7 @@ export function VideoCall({ bookingId, role, userName }: VideoCallProps) {
 
         {isCallAccepted && (
             <Button 
-                variant="destructive" 
+                variant="default" 
                 size="icon" 
                 onClick={leaveCall} 
                 className="rounded-full w-12 h-12 bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/30"

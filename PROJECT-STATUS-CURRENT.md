@@ -1,8 +1,8 @@
 # IVY Beauty & Spa - Project Status Report
 
-**Date:** November 28, 2025 (Current)
+**Date:** December 2, 2025 (Current)
 **Project:** Medical Aesthetics - Full Stack (Website + WebApp PWA)
-**Version:** Website 2.1.1 (Phase 3: Inventory & Marketing) | **TypeScript Migration 100% ✅ COMPLETE**
+**Version:** Website 2.2.1 (Phase 4: Launch Prep & Intelligence) | **TypeScript Migration 100% ✅ COMPLETE**
 
 > ℹ️ **Note:** This file is the **Single Source of Truth** for the current project status.
 > For detailed November status, see `Project_Plan/PROJECT-STATUS-2025-11.md`.
@@ -11,18 +11,50 @@
 
 ## 🚀 Developer Quick Start & Next Steps
 
-### 🆕 Recent Updates (Nov 28)
+### 🆕 Recent Updates (Dec 2)
 
-- **POS System:** Added customer search to quickly find and attach existing customers to orders.
-- **CRM Sync:** Implemented automatic synchronization of guest checkout data from Orders to the Customer list.
-- **Navigation:** Added "Orders" to the Webapp Sidebar.
-- **Commission & Tips:** Fully separated Commission (Payroll) and Tips (Cash Flow) modules.
-- **Staff View:** Implemented "My Earnings" page for staff to view their own commissions and tips.
-- **Maintenance:** Fixed build errors and synced with team updates (GitLab).
+- **Settings UI Expansion:** Synchronized Webapp Admin Settings (`/webapp/settings`) with Payload CMS Global Configs. Added comprehensive configuration for:
+    - **Customer Support Center:** Enable/Disable toggle.
+    - **Integrations:** Detailed setup for SMS (Twilio), Online Consultation (Google Meet, Zoom, Zalo, Jitsi), Live Support, Social Channels (Zalo OA, WhatsApp), AI (OpenAI/Gemini with model selection), and Marketing (Pixel/Analytics).
+- **AI System Status:** Implemented a dedicated dashboard (`/admin/system-status`) to monitor Database Latency, AI Provider Connectivity (OpenAI/Gemini), and API Health in real-time.
+- **Granular AI Config:** Refactored `IntegrationSettings` to allow specific model selection per provider (e.g., GPT-4o for OpenAI, Gemini 1.5 Flash for Google) with a fallback mechanism.
+- **AI Testing:** Added a "Test Connection" button directly in the CMS Settings to verify API keys and model availability without needing to run a separate script.
+- **Build Stability:** Fixed all TypeScript build errors related to `lucide-react` icons and Payload CMS component types. Verified `npm run build` passes successfully.
+- **Support Module:** Completed Zalo Integration (Webhook & Adapter) and Unified Inbox. Implemented Ticket Resolution and Assignment logic.
+- **Online Consultation:** Verified implementation of Virtual Locations, Meeting Links, and Video Call UI.
+- **Support Optimization:** Implemented in-memory caching for AI Service context retrieval and added real-time message polling (3s interval) to Agent Inbox for improved responsiveness.
+- **Video Call Enhancements:**
+    - **Branding:** Redesigned Video Call UI (`/webapp/call/[id]`) to match IVY Spa branding (Tiffany Blue, White, Ink Black).
+    - **Interactive Emojis:** Added floating emoji reactions with real-time synchronization via Socket.io.
+    - **Recording:** Implemented client-side recording (Video+Audio or Audio Only) with quality selection and dynamic codec support (VP9/VP8).
+    - **Chat:** Fixed real-time chat within the video call interface.
+- **Marketing UI:** Completed Coupons and Gift Vouchers management UI (`/webapp/marketing/coupons`, `/webapp/marketing/vouchers`).
+- **Customer 360:** Integrated Chat History into Customer Profile View with AI Summaries and Sentiment Analysis.
+- **Knowledge Base:** Integrated Knowledge Base into AI RAG context for more accurate answers.
+- **Sentiment Analysis:** Automated sentiment tagging for both Chat Sessions and Contact Tickets.
+- **Zalo Integration:** Implemented Webhook Receiver for Zalo OA to handle incoming messages.
+- **Email Integration:** Enabled Staff to reply to Contact Tickets directly from Agent Inbox (sends email + updates history).
+- **Analytics:** Added Support Performance Dashboard (Ticket Resolution, Response Times).
+- **Deployment:** Created `DEPLOYMENT-GUIDE.md` and verified production build.
+- **Bug Fixes:** Resolved `AgentInbox` key warning and `CampaignList` TypeScript errors. Resolved TypeScript build errors in Analytics module. Fixed POS Quick Check-in initialization error. Fixed POS Bookings tab "No bookings found" issue by clearing search query on tab switch, correcting date range initialization, and ensuring robust API date filtering.
+- **Refactoring:** Centralized location logic in `lib/booking-utils.ts` and updated `WelcomePopup` and `StepLocation`.
+- **UI/UX:** Added icons to Agent Inbox badges and fixed Welcome Popup location rendering.
+- **Documentation:** Renamed AI Chatbot docs to Customer Support Center to reflect broader scope.
+- **Build:** Verified production build (`npm run build`) passes with all recent changes.
 
-### 🎯 Immediate Priorities (Phase 3: Inventory & Marketing)
+### 🎯 Immediate Priorities (Phase 4: Launch Prep)
 
-#### 1. Commission & Tips Separation (Financial Accuracy)
+#### 1. Final Deployment
+
+**Goal:** Go live on Vercel.
+
+- [x] **Build:** Verify production build (`npm run build`).
+- [x] **Environment:** Configure production variables.
+- [ ] **Performance:** Run Lighthouse Audit.
+- [ ] **Infrastructure:** Whitelist Vercel IP in MongoDB Atlas.
+- [ ] **Release:** Push to Vercel.
+
+#### 2. Post-Launch Monitoring
 
 **Goal:** Ensure Tips are not counted as Revenue and are tracked separately for payout.
 

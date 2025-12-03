@@ -79,6 +79,18 @@ Hiện tại `website-next/components/features/booking` đang là giao diện t�
   ```
 * **Xử lý:** Tạo Booking status `Pending`. Gửi Email/Zalo xác nhận cho khách.
 
+### Bước 4: Triển Khai Online Consultation (Virtual Booking)
+
+* **Mục tiêu:** Cho phép khách đặt lịch tư vấn từ xa qua Video Call.
+* **Cấu hình:**
+  * Tạo Location mới: `slug: 'online'`, `type: 'virtual'`.
+  * Tạo Service mới: "Tư vấn da liễu Online" (chỉ active tại location Online).
+* **Luồng xử lý:**
+  1. Khách chọn Location "Online".
+  2. Hệ thống lọc Service phù hợp.
+  3. Khi Booking Confirmed -> Hệ thống sinh `meetingLink` (Google Meet hoặc Internal WebRTC).
+  4. Email xác nhận chứa Link thay vì địa chỉ Spa.
+
 ---
 
 ## 3. Triển Khai Order/POS Module (Staff-side)
