@@ -172,7 +172,7 @@ export class AIService {
     // Instead of relying on fragile keyword matching, we provide a comprehensive 
     // "Snapshot" of the business. The LLM is smart enough to filter this itself.
 
-    const [staff, services, categories, promotions, products, coupons, blogs, financeSettings, pages, reviews] = await Promise.all([
+    const [staff, services, categories, promotions, products, coupons, blogs, financeSettings, pages, reviews, locations] = await Promise.all([
         // 1. Fetch Key Personnel
         payload.find({
             collection: 'staff',
@@ -245,6 +245,12 @@ export class AIService {
             limit: 5,
             sort: '-rating',
             locale: locale as any
+        }),
+        // 11. Fetch Locations
+        payload.find({
+            collection: 'locations',
+            limit: 10,
+            locale: locale as any
         })
     ]);
 
@@ -258,7 +264,33 @@ export class AIService {
     context += "SLOGAN: Expert Care. Proven Results\n"
     context += "POSITIONING: Canada Premier Medical Esthetics & Beauty Destination\n"
     context += "MODEL: Medical - Spa\n"
-    context += "INSTRUCTION: You are an intelligent consultant. Use the provided [Key Personnel], [Service Menu], [Products], [Coupons], [Beauty Blog], and [Pages] to answer. If asked about the owner/founder, check the Staff list and use Ms./Mr. appropriately.\n\n"
+    context += "INSTRUCTION: You are an intelligent consultant. Use the provided [Key Personnel], [Service Menu], [Products], [Coupons], [Beauty Blog], and [Pages] to answer. If asked about the owner/founder, check the Staff list and use Ms./Mr. appropriately.\n"
+    context += "IMPORTANT: When mentioning a topic that has a dedicated page (e.g., Booking, Contact, Pricing), ALWAYS provide the link from [System Pages & Navigation].\n\n"
+
+    // --- SYSTEM PAGES (Hardcoded Sitemap) ---
+    context += "[System Pages & Navigation]\n"
+    const systemPages = [
+        { path: '/booking', desc: 'Book an appointment online' },
+        { path: '/booking-guide', desc: 'Guide on how to book an appointment' },
+        { path: '/services', desc: 'Full Service Menu' },
+        { path: '/products', desc: 'Shop Skincare Products' },
+        { path: '/promotions', desc: 'Current Deals & Offers' },
+        { path: '/about', desc: 'About IVY Beauty & Spa' },
+        { path: '/contact', desc: 'Contact Us (Phone, Email, Location)' },
+        { path: '/locations', desc: 'Our Branches' },
+        { path: '/team', desc: 'Our Team of Experts' },
+        { path: '/gallery', desc: 'Before & After Gallery' },
+        { path: '/reviews', desc: 'Customer Reviews' },
+        { path: '/faq', desc: 'Frequently Asked Questions' },
+        { path: '/pricing', desc: 'Price List' },
+        { path: '/legal/privacy-policy', desc: 'Privacy Policy' },
+        { path: '/legal/terms', desc: 'Terms of Service' },
+        { path: '/beauty-journeys', desc: 'Customer Transformation Stories' }
+    ];
+    systemPages.forEach(p => {
+        context += `- Link: [${p.desc}](${p.path})\n`
+    })
+    context += "\n"
 
     if (staff.docs.length > 0) {
         context += "[Key Personnel / Leadership / Doctors]\n"
@@ -291,6 +323,24 @@ export class AIService {
         context += "[Customer Reviews]\n"
         reviews.docs.forEach((r: any) => {
             context += `- "${r.content}" - ${r.author} (${r.rating}/5)\n`
+        })
+        context += "\n"
+    }
+
+    if (locations.docs.length > 0) {
+        context += "[Locations / Branches]\n"
+        locations.docs.forEach((l: any) => {
+            let addressStr = 'Address not available';
+            if (l.address) {
+                if (l.address.full) {
+                    addressStr = l.address.full;
+                } else {
+                    const parts = [l.address.street, l.address.city, l.address.province].filter(Boolean);
+                    if (parts.length > 0) addressStr = parts.join(', ');
+                }
+            }
+            context += `- ${l.name}: ${addressStr}. Phone: ${l.phone || 'N/A'}\n`
+            if (l.mapUrl) context += `  Map: ${l.mapUrl}\n`
         })
         context += "\n"
     }
@@ -555,7 +605,11 @@ export class AIService {
     1. **Context First:** Answer strictly based on the provided [Context] and [Relevant Knowledge Base]. Do not invent prices or services.
     2. **Smart History:** **CRITICAL**: Always check the [CONVERSATION HISTORY] before answering. If the user says "Show me", "Yes", "Price?", refer to the immediately preceding bot message to know what they are talking about.
     3. **Typo Handling:** Intelligently match typos (e.g., "tri mun" -> "Acne Treatment", "xerf" -> "XERF").
-    4. **Link Strategy:** When mentioning a specific service, product, or blog post, **ALWAYS** append a link in this format: \`[${locale === 'vi' ? 'Xem chi tiết' : 'View Details'}](/services/slug)\` (or /products/slug, /blog/slug). The slug is provided in the Context.
+    4. **Link Strategy:** 
+       - When mentioning a specific service, product, or blog post, **ALWAYS** append a link in this format: \`[${locale === 'vi' ? 'Xem chi tiết' : 'View Details'}](/services/slug)\` (or /products/slug, /blog/slug). The slug is provided in the Context.
+       - **MANDATORY:** If the user asks about **Booking/Appointments**, you MUST include: \`[${locale === 'vi' ? 'Đặt lịch ngay' : 'Book Now'}](/booking)\`.
+       - **MANDATORY:** If the user asks about **Pricing/Cost**, you MUST include: \`[${locale === 'vi' ? 'Xem bảng giá' : 'View Pricing'}](/pricing)\`.
+       - For other topics (Contact, About, Policies), use the links from [System Pages & Navigation].
     5. **Conversion:** Use Call-to-Action (CTA) sparingly. Only suggest a consultation when the user asks about prices, specific solutions, or availability. Keep the tone helpful, not salesy.
     6. **Gift Suggestions:** If the user asks for gifts or free items, check [Products] for items with price 0 (marked as FREE GIFT) or [Coupons]. **ALWAYS** mention the conditions required to receive the gift.
     7. **Beauty Knowledge:** Use [Beauty Blog / Knowledge] to answer educational questions about skincare and beauty trends.

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { MessageSquare, X, Send, Loader2, Minimize2, Phone, Video, Users, Download } from 'lucide-react'
+import { MessageSquare, X, Send, Loader2, Minimize2, Maximize2, Phone, Video, Users, Download } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import ReactMarkdown from 'react-markdown'
@@ -32,6 +32,15 @@ export function ChatWidget() {
   // Queue & Availability State
   const [queuePosition, setQueuePosition] = useState<number>(0)
   const [isAgentAvailable, setIsAgentAvailable] = useState<boolean>(false)
+  const [isMobile, setIsMobile] = useState(false)
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024)
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
@@ -196,18 +205,27 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 lg:right-28 z-50 flex flex-col items-end">
+    <>
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="mb-4 w-[350px] sm:w-[400px] h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden"
+            className={cn(
+              "fixed z-[10000] bg-white shadow-2xl overflow-hidden flex flex-col transition-all duration-300 ease-in-out",
+              // Mobile: Always Full Screen
+              isMobile ? "inset-0 w-full h-full rounded-none" : (
+                // Desktop: Toggle between Sidebar and Popup
+                isExpanded 
+                  ? "top-0 right-0 bottom-0 w-[400px] h-full rounded-l-2xl border-l border-gray-200" // Sidebar
+                  : "bottom-24 right-28 w-[380px] h-[600px] rounded-2xl border border-gray-200" // Popup (Larger & Moved up)
+              )
+            )}
           >
             {/* Header */}
-            <div className="bg-[#0ABAB5] p-4 flex items-center justify-between text-white">
+            <div className="bg-[#0ABAB5] p-4 flex items-center justify-between text-white shrink-0">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
                   <MessageSquare size={18} />
@@ -235,11 +253,24 @@ export function ChatWidget() {
                 >
                   <Download size={16} />
                 </button>
+                
+                {/* Expand/Collapse Button (Desktop Only) */}
+                {!isMobile && (
+                  <button 
+                    onClick={() => setIsExpanded(!isExpanded)}
+                    className="p-1.5 hover:bg-white/20 rounded-full transition-colors"
+                    title={isExpanded ? "Collapse" : "Expand"}
+                  >
+                    {isExpanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+                  </button>
+                )}
+
                 <button 
                   onClick={() => setIsOpen(false)}
                   className="p-1 hover:bg-white/20 rounded-full transition-colors"
+                  title="Close"
                 >
-                  <Minimize2 size={18} />
+                  <X size={18} />
                 </button>
               </div>
             </div>
@@ -247,7 +278,7 @@ export function ChatWidget() {
 
             {/* Queue Notification */}
             {queuePosition > 0 && (
-              <div className="bg-yellow-50 p-2 text-xs text-yellow-700 flex items-center justify-center gap-2 border-b border-yellow-100">
+              <div className="bg-yellow-50 p-2 text-xs text-yellow-700 flex items-center justify-center gap-2 border-b border-yellow-100 shrink-0">
                 <Users size={12} />
                 <span>Bạn đang ở vị trí <b>#{queuePosition}</b> trong hàng đợi.</span>
               </div>
@@ -320,7 +351,7 @@ export function ChatWidget() {
             </div>
 
             {/* Input */}
-            <div className="p-3 bg-white border-t border-gray-100">
+            <div className="p-3 bg-white border-t border-gray-100 shrink-0">
               <div className="flex items-center gap-2 bg-gray-50 rounded-full px-4 py-2 border border-gray-200 focus-within:border-[#0ABAB5] focus-within:ring-1 focus-within:ring-[#0ABAB5] transition-all">
                 <input
                   type="text"
@@ -348,14 +379,21 @@ export function ChatWidget() {
       </AnimatePresence>
 
       {/* Toggle Button */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 bg-[#0ABAB5] rounded-full shadow-lg flex items-center justify-center text-white hover:bg-[#08908d] transition-colors"
-      >
-        {isOpen ? <X size={24} /> : <MessageSquare size={24} />}
-      </motion.button>
-    </div>
+      <AnimatePresence>
+        {!isOpen && (
+          <motion.button
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setIsOpen(true)}
+            className="fixed bottom-6 right-28 z-[10000] w-14 h-14 bg-[#0ABAB5] rounded-full shadow-lg flex items-center justify-center text-white hover:bg-[#08908d] transition-colors"
+          >
+            <MessageSquare size={24} />
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
