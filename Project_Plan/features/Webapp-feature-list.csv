@@ -37,4 +37,8 @@
 30,🆕 Advanced Settings,"Granular configuration for Integrations, AI Models, and Module Toggles.",,✅ Integrated (Nov 2025) - /webapp/settings
 31,🆕 Booking Journey Tracker (Advanced),"Granular tracking of Wait Time, Turnaround Time, and Per-Service Staff Assignment.",,✅ Integrated (Nov 2025) - /dashboard/calendar
 32,🆕 SOP & Automation Workflows,"Smart Task Triggers, Compliance Checklists, and Automated Follow-ups.",,📅 Planned (Q1 2026) - Phase 4.5
-33,🆕 Advanced KPI Dashboard,"Staff Retention, Operational Efficiency Heatmaps, and Financial Forecasting.",,📅 Planned (Q1 2026) - Phase 4.5
+34,🆕 Commission System (Advanced),"Grade-based rates (Junior/Senior), Auto-calculation, and Exclusions.",,✅ Integrated (Nov 2025) - /webapp/hr/commissions
+35,🆕 Tips Management,"Cash vs Digital Tip tracking, Payout management, and Digital Fee deduction.",,✅ Integrated (Nov 2025) - /webapp/finance/tips
+36,🆕 Leave Management,"Staff Leave Requests, Approval Workflow, and Calendar Integration.",,✅ Integrated (Nov 2025) - /webapp/hr/leave
+37,🆕 Purchase Orders,"Supplier Management, PO Workflow (Draft->Received), and Stock Auto-update.",,✅ Integrated (Nov 2025) - /webapp/inventory/purchase-orders
+38,🆕 Video Consultation (Advanced),"WebRTC, Screen Sharing, Recording, and Interactive Emojis.",,✅ Integrated (Nov 2025) - /webapp/call/[id]

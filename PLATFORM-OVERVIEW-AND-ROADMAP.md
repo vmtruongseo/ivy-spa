@@ -55,27 +55,32 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 14** and **P
 - **Automated Notifications:** SMS/Email reminders for appointments and aftercare.
 - **SEO Optimization:** Dynamic sitemaps, `llm.txt` for AI indexing, and structured data.
 
-#### 5. Inventory Management
-- **Product Catalog:** Manage retail and professional products.
-- **Stock Tracking:** Real-time inventory levels with low-stock alerts.
-- **Supplier Management:** Track purchase orders and supplier details.
-
 #### 6. HR & Payroll
 - **Staff Management:** Profiles, roles, and permissions (RBAC).
-- **Performance Tracking:** Commission calculation based on services/products sold.
-- **Tips Management:** Track and distribute gratuities.
-- **Attendance:** Check-in/out logging for shifts.
+- **Rostering System:** Shift planning with weekly calendar view.
+- **Leave Management:** Request and approval workflow for time-off.
+- **Payroll Engine:** Auto-calculate Base Salary + Commissions + Tips - Deductions.
+- **Performance Tracking:** Commission calculation based on services/products sold (Grade-based rates).
+- **Tips Management:** Separate tracking for Cash vs. Digital tips with Payout logic.
+- **Attendance:** Check-in/out logging with GPS/Location validation.
 
 #### 7. Customer Support Center
 - **Unified Inbox:** Centralized chat from Website, Zalo, Facebook, etc.
 - **Ticket System:** Manage support requests with priority and assignment.
 - **AI Agent Integration:** AI drafts responses and summarizes conversations.
-- **Video Consultation:** Integrated video calling for remote consultations.
+- **Video Consultation:** WebRTC-based video calls with Screen Sharing, Recording, and Interactive Emojis.
 
 #### 8. System Administration
 - **System Status Dashboard:** Real-time monitoring of DB, AI, and API health.
 - **Multi-Location Config:** Centralized management of branch settings.
 - **Role-Based Access Control:** Granular permissions for Admin, Manager, Staff.
+- **Audit Logs:** Track sensitive actions (Price changes, Record unlocking).
+
+#### 9. Inventory Management
+- **Product Catalog:** Manage retail and professional products.
+- **Consumables Tracking:** Deduct stock automatically when services are performed.
+- **Purchase Orders:** Full workflow (Draft -> Sent -> Received) for supplier replenishment.
+- **Stock Tracking:** Real-time inventory levels with low-stock alerts.
 
 ---
 
