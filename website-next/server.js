@@ -7,11 +7,20 @@ const dev = process.env.NODE_ENV !== 'production';
 const hostname = '0.0.0.0';
 const port = parseInt(process.env.PORT || '3000', 10);
 
+console.log('----------------------------------------');
+console.log('Starting Custom Server');
+console.log('NODE_ENV:', process.env.NODE_ENV);
+console.log('PORT (env):', process.env.PORT);
+console.log('PORT (parsed):', port);
+console.log('Hostname:', hostname);
+console.log('----------------------------------------');
+
 // Initialize Next.js
 const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
 
 app.prepare().then(() => {
+  console.log('Next.js app prepared. Creating HTTP server...');
   const httpServer = createServer(async (req, res) => {
     try {
       const parsedUrl = parse(req.url, true);
@@ -94,7 +103,11 @@ app.prepare().then(() => {
     });
   });
 
-  httpServer.listen(port, hostname, () => {
+  httpServer.listen(port, hostname, (err) => {
+    if (err) throw err;
     console.log(`> Ready on http://${hostname}:${port}`);
   });
+}).catch(err => {
+  console.error('Error during app.prepare():', err);
+  process.exit(1);
 });
