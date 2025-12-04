@@ -236,21 +236,22 @@ export class AssistantSyncService {
         })
         
         // For simplicity in this v1, we'll just create a new Vector Store and attach it
-        const vectorStore = await openai.beta.vectorStores.create({
+        // TODO: Re-enable after upgrading openai SDK to version with vectorStores API
+        /* const vectorStore = await openai.beta.vectorStores.create({
             name: "IVY Spa Knowledge Base",
         });
         
         await openai.beta.vectorStores.files.createAndPoll(vectorStore.id, {
             file_id: file.id
-        });
+        }); */
 
-        await openai.beta.assistants.update(assistantId, {
+        /* await openai.beta.assistants.update(assistantId, {
             tool_resources: {
                 file_search: {
                     vector_store_ids: [vectorStore.id]
                 }
             }
-        });
+        }); */
 
     } else {
         // Create New
@@ -261,6 +262,7 @@ export class AssistantSyncService {
             tools: [{ type: "file_search" }],
         });
         
+        /* TODO: Re-enable after upgrading openai SDK
         const vectorStore = await openai.beta.vectorStores.create({
             name: "IVY Spa Knowledge Base",
         });
@@ -275,7 +277,7 @@ export class AssistantSyncService {
                     vector_store_ids: [vectorStore.id]
                 }
             }
-        });
+        }); */
 
         assistantId = assistant.id;
     }

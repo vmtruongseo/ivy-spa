@@ -298,7 +298,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
             isCollapsed ? "p-2" : "p-4"
         )}>
           {/* Role Switcher - Only in Dev & Expanded */}
-          {!isCollapsed && process.env.NODE_ENV === 'development' && (
+          {!isCollapsed && (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'production') && (
             <RoleSwitcher />
           )}
 

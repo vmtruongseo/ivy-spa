@@ -13,6 +13,9 @@ const withBundleAnalyzer = bundleAnalyzer({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  // CRITICAL: Skip error page prerendering to avoid Payload UI bugs
+  skipTrailingSlashRedirect: true,
+  trailingSlash: false,
   logging: {
     fetches: {
       fullUrl: true,
