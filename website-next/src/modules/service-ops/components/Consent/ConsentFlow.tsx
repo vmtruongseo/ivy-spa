@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
-import { Loader2, CheckCircle, FileText } from 'lucide-react';
+import { Loader2, CheckCircle, FileText, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ConsentForm {
   id: string;
@@ -89,9 +89,11 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
       const data = await res.json();
       setConsents(data.consents);
       setCustomerId(data.customerId);
+      return data.consents;
     } catch (error) {
       console.error(error);
       toast.error('Failed to load consent forms');
+      return [];
     } finally {
       setLoading(false);
     }
@@ -156,9 +158,40 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
 
       toast.success('Consent signed successfully');
       
-      // Refresh list and go back
-      await fetchConsents();
-      setSelectedConsent(null);
+      // Refresh list and auto-advance
+      const updatedConsents = await fetchConsents();
+      
+      // Find current index in the updated list (by ID)
+      const currentIdx = updatedConsents.findIndex((c: ConsentForm) => c.id === selectedConsent.id);
+      
+      // Try to find next unsigned form
+      let nextForm = null;
+      
+      // 1. Look forward
+      for (let i = currentIdx + 1; i < updatedConsents.length; i++) {
+          if (!updatedConsents[i].isSigned) {
+              nextForm = updatedConsents[i];
+              break;
+          }
+      }
+      
+      // 2. If none forward, look backward (start from 0)
+      if (!nextForm) {
+          for (let i = 0; i < currentIdx; i++) {
+              if (!updatedConsents[i].isSigned) {
+                  nextForm = updatedConsents[i];
+                  break;
+              }
+          }
+      }
+
+      if (nextForm) {
+          setSelectedConsent(nextForm);
+          toast.info(`Next form: ${nextForm.title}`);
+      } else {
+          setSelectedConsent(null);
+          toast.success("All forms completed!");
+      }
 
     } catch (error) {
       console.error(error);
@@ -177,12 +210,35 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
   }
 
   if (selectedConsent) {
+    const currentIndex = consents.findIndex(c => c.id === selectedConsent.id);
+    const hasPrev = currentIndex > 0;
+    const hasNext = currentIndex < consents.length - 1;
+
     return (
       <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center justify-between">
           <Button variant="ghost" onClick={() => setSelectedConsent(null)} className="pl-0 hover:pl-2 transition-all">
-            Back to List
+            <ChevronLeft className="w-4 h-4 mr-1" /> Back to List
           </Button>
+
+          <div className="flex gap-2">
+             <Button 
+                variant="outline" 
+                size="sm"
+                disabled={!hasPrev}
+                onClick={() => setSelectedConsent(consents[currentIndex - 1])}
+             >
+                <ChevronLeft className="w-4 h-4 mr-1" /> Previous
+             </Button>
+             <Button 
+                variant="outline" 
+                size="sm"
+                disabled={!hasNext}
+                onClick={() => setSelectedConsent(consents[currentIndex + 1])}
+             >
+                Next <ChevronRight className="w-4 h-4 ml-1" />
+             </Button>
+          </div>
         </div>
 
         <Card className="border-none shadow-lg">

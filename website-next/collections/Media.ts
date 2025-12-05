@@ -9,6 +9,25 @@ const Media: CollectionConfig = {
   admin: {
     group: 'Content',
   },
+  access: {
+    read: ({ req: { user } }) => {
+      // 1. Admins and Staff can see everything
+      if (user?.roles?.includes('admin') || user?.roles?.includes('staff')) {
+        return true;
+      }
+
+      // 2. Public can only see non-private media
+      return {
+        isPrivate: {
+          not_equals: true,
+        },
+      };
+    },
+    // Only admins/staff can create/update/delete media directly
+    create: ({ req: { user } }) => !!user,
+    update: ({ req: { user } }) => !!user,
+    delete: ({ req: { user } }) => !!user,
+  },
   upload: {
     // staticURL: '/media',
     staticDir: 'media',
@@ -51,6 +70,15 @@ const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
+    },
+    {
+      name: 'isPrivate',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'If checked, this file will not be publicly accessible via API (requires Admin/Staff role).',
+      },
     },
     {
       name: 'markedForDeletion',

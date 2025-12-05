@@ -35,6 +35,7 @@ import {
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import BookingDetailsCard from '@/modules/service-ops/components/Shared/BookingDetailsCard';
 import CheckInModal from '@/modules/service-ops/components/Dashboard/CheckInModal';
+import { ConsentFlow } from "@/modules/service-ops/components/Consent/ConsentFlow";
 import ConsentStatusButton from '@/modules/sales/components/POS/ConsentStatusButton';
 import Pagination from '@/components/admin/Pagination';
 import BookingKanban from './BookingKanban';
@@ -94,6 +95,7 @@ export default function BookingListClient({
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [checkInModalOpen, setCheckInModalOpen] = useState(false);
   const [checkInBooking, setCheckInBooking] = useState<Booking | null>(null);
+  const [quickSignBooking, setQuickSignBooking] = useState<Booking | null>(null);
 
   // URL State Helpers
   const createQueryString = (name: string, value: string) => {
@@ -452,7 +454,7 @@ export default function BookingListClient({
                                 })()}
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    handleCheckInClick(booking);
+                                    setQuickSignBooking(booking);
                                 }}
                             />
                             <DropdownMenu>
@@ -554,6 +556,31 @@ export default function BookingListClient({
             onClose={() => setSelectedBooking(null)}
             onGoToPOS={() => window.open('/pos', '_blank')}
           />
+        </DialogContent>
+      </Dialog>
+
+      {/* Quick Sign Modal */}
+      <Dialog open={!!quickSignBooking} onOpenChange={(open) => !open && setQuickSignBooking(null)}>
+        <DialogContent className="sm:max-w-[800px] bg-white h-[80vh] flex flex-col">
+          <DialogHeader>
+            <DialogTitle className="font-playfair text-xl">Consent Forms</DialogTitle>
+            <DialogDescription>
+              {quickSignBooking?.customer?.name || 'Guest'} - #{quickSignBooking?.id.slice(-6).toUpperCase()}
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="flex-1 overflow-y-auto p-4">
+             {quickSignBooking && (
+                <ConsentFlow 
+                    bookingId={quickSignBooking.id} 
+                    customer={quickSignBooking.customer} 
+                />
+             )}
+          </div>
+
+          <div className="flex justify-end pt-4 border-t mt-2">
+            <Button variant="outline" onClick={() => setQuickSignBooking(null)}>Close</Button>
+          </div>
         </DialogContent>
       </Dialog>
 

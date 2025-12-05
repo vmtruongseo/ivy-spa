@@ -1437,7 +1437,7 @@
         "vi": "Chăm Sóc Toàn Thân",
         "en": "Body Care"
       },
-      "image": "/assets/images/services/body-care.jpg",
+      "image": "/assets/images/services/body-care.svg",
       "icon": "spa",
       "duration": 60,
       "price": 0,
@@ -1490,7 +1490,7 @@
         "vi": "Massage Toàn Thân",
         "en": "Full Body Massage"
       },
-      "image": "/assets/images/services/massage-body.jpg",
+      "image": "/assets/images/services/massage-body.svg",
       "icon": "self_improvement",
       "duration": 60,
       "price": 0,
@@ -1543,7 +1543,7 @@
         "vi": "Massage Mặt",
         "en": "Facial Massage"
       },
-      "image": "/assets/images/services/massage-mat.jpg",
+      "image": "/assets/images/services/massage-mat.svg",
       "icon": "face_retouching_natural",
       "duration": 60,
       "price": 0,
@@ -1596,7 +1596,7 @@
         "vi": "Massage Thái",
         "en": "Thai Massage"
       },
-      "image": "/assets/images/services/massage-thai.jpg",
+      "image": "/assets/images/services/massage-thai.svg",
       "icon": "fitness_center",
       "duration": 60,
       "price": 0,
@@ -1649,7 +1649,7 @@
         "vi": "Tẩy Tế Bào Chết & Làm Sáng Toàn Thân",
         "en": "Full Body Whitening Scrub"
       },
-      "image": "/assets/images/services/tam-trang.jpg",
+      "image": "/assets/images/services/tam-trang.svg",
       "icon": "water_drop",
       "duration": 120,
       "price": 667,
@@ -1738,7 +1738,7 @@
         "vi": "Giảm Mỡ & Săn Cơ Vùng Bụng",
         "en": "Belly Contouring"
       },
-      "image": "/assets/images/services/giam-mo.jpg",
+      "image": "/assets/images/services/giam-mo.svg",
       "icon": "monitor_weight",
       "duration": 90,
       "price": 160,
@@ -1826,7 +1826,7 @@
         "vi": "Chăm Sóc Toàn Diện",
         "en": "Complete Body Care"
       },
-      "image": "/assets/images/services/cham-soc-toan-than.jpg",
+      "image": "/assets/images/services/cham-soc-toan-than.svg",
       "icon": "favorite",
       "duration": 60,
       "price": 0,
@@ -1879,7 +1879,7 @@
         "vi": "Chăm Sóc Da Mặt",
         "en": "Facial Care"
       },
-      "image": "/assets/images/services/facial-care.jpg",
+      "image": "/assets/images/services/facial-care.svg",
       "icon": "face",
       "duration": 60,
       "price": 0,
@@ -1932,7 +1932,7 @@
         "vi": "Điều Trị Da",
         "en": "Skin Treatment"
       },
-      "image": "/assets/images/services/skin-treatment.jpg",
+      "image": "/assets/images/services/skin-treatment.svg",
       "icon": "healing",
       "duration": 60,
       "price": 0,
@@ -1985,7 +1985,7 @@
         "vi": "Chăm Sóc Mụn",
         "en": "Acne Care"
       },
-      "image": "/assets/images/services/cham-soc-mun.jpg",
+      "image": "/assets/images/services/cham-soc-mun.svg",
       "icon": "auto_fix_high",
       "duration": 60,
       "price": 0,
@@ -2038,7 +2038,7 @@
         "vi": "Chăm Sóc Lão Hóa",
         "en": "Anti-Aging Care"
       },
-      "image": "/assets/images/services/cham-soc-lao-hoa.jpg",
+      "image": "/assets/images/services/cham-soc-lao-hoa.svg",
       "icon": "face_retouching_natural",
       "duration": 60,
       "price": 0,
@@ -2091,7 +2091,7 @@
         "vi": "Oxy LED",
         "en": "Oxy LED Therapy"
       },
-      "image": "/assets/images/services/oxy-led.jpg",
+      "image": "/assets/images/services/oxy-led.svg",
       "icon": "lightbulb",
       "duration": 60,
       "price": 0,
@@ -2144,7 +2144,7 @@
         "vi": "Laser Pico",
         "en": "Pico Laser"
       },
-      "image": "/assets/images/services/laser-pico.jpg",
+      "image": "/assets/images/services/laser-pico.svg",
       "icon": "flash_on",
       "duration": 60,
       "price": 0,
@@ -2198,7 +2198,7 @@
         "vi": "IPL Sạc Tố",
         "en": "IPL Pigmentation Treatment"
       },
-      "image": "/assets/images/services/ipl-sac-to.jpg",
+      "image": "/assets/images/services/ipl-sac-to.svg",
       "icon": "wb_sunny",
       "duration": 60,
       "price": 0,
@@ -2251,7 +2251,7 @@
         "vi": "Triệt Lông",
         "en": "Hair Removal"
       },
-      "image": "/assets/images/services/triet-long.jpg",
+      "image": "/assets/images/services/triet-long.svg",
       "icon": "content_cut",
       "duration": 60,
       "price": 0,
@@ -2304,7 +2304,7 @@
         "vi": "Xóa Xăm Cũ",
         "en": "Tattoo Removal"
       },
-      "image": "/assets/images/services/xoa-xam-cu.jpg",
+      "image": "/assets/images/services/xoa-xam-cu.svg",
       "icon": "delete_forever",
       "duration": 60,
       "price": 0,
@@ -2357,7 +2357,7 @@
         "vi": "Nối Mi",
         "en": "Eyelash Extensions"
       },
-      "image": "/assets/images/services/lash-extensions.jpg",
+      "image": "/assets/images/services/lash-extensions.svg",
       "icon": "visibility",
       "duration": 60,
       "price": 0,
@@ -2410,7 +2410,7 @@
         "vi": "Nối Mi Classic - Full Set",
         "en": "Classic Lash Extensions - Full Set"
       },
-      "image": "/assets/images/services/noi-mi-classic.jpg",
+      "image": "/assets/images/services/noi-mi-classic.svg",
       "icon": "remove_red_eye",
       "duration": 120,
       "price": 100,
@@ -2463,7 +2463,7 @@
         "vi": "Nối Mi Volume - Full Set",
         "en": "Volume Lash Extensions - Full Set"
       },
-      "image": "/assets/images/services/noi-mi-volume.jpg",
+      "image": "/assets/images/services/noi-mi-volume.svg",
       "icon": "visibility",
       "duration": 150,
       "price": 120,
@@ -2516,7 +2516,7 @@
         "vi": "Nối Mi Hybrid",
         "en": "Hybrid Lash Extensions"
       },
-      "image": "/assets/images/services/noi-mi-hybrid.jpg",
+      "image": "/assets/images/services/noi-mi-hybrid.svg",
       "icon": "auto_awesome",
       "duration": 60,
       "price": 0,
@@ -2569,7 +2569,7 @@
         "vi": "Nối Mi 3D",
         "en": "3D Lash Extensions"
       },
-      "image": "/assets/images/services/noi-mi-3d.jpg",
+      "image": "/assets/images/services/noi-mi-3d.svg",
       "icon": "view_in_ar",
       "duration": 60,
       "price": 0,
@@ -2622,7 +2622,7 @@
         "vi": "Nối Mi 4D",
         "en": "4D Lash Extensions"
       },
-      "image": "/assets/images/services/noi-mi-4d.jpg",
+      "image": "/assets/images/services/noi-mi-4d.svg",
       "icon": "view_in_ar",
       "duration": 60,
       "price": 0,
@@ -2675,7 +2675,7 @@
         "vi": "Nối Mi Mega Volume - Full Set",
         "en": "Mega Volume Lash Extensions - Full Set"
       },
-      "image": "/assets/images/services/noi-mi-5d.jpg",
+      "image": "/assets/images/services/noi-mi-5d.svg",
       "icon": "view_in_ar",
       "duration": 180,
       "price": 150,
@@ -2728,7 +2728,7 @@
         "vi": "Nhuộm Mi",
         "en": "Lash Tint"
       },
-      "image": "/assets/images/services/nhuom-mi.jpg",
+      "image": "/assets/images/services/nhuom-mi.svg",
       "icon": "palette",
       "duration": 30,
       "price": 40,
@@ -2781,7 +2781,7 @@
         "vi": "Uốn Mi Tự Nhiên (Lash Lift)",
         "en": "Lash Lift"
       },
-      "image": "/assets/images/services/duong-mi.jpg",
+      "image": "/assets/images/services/duong-mi.svg",
       "icon": "favorite_border",
       "duration": 50,
       "price": 60,
@@ -2834,7 +2834,7 @@
         "vi": "Phun Mày Ombre Shading",
         "en": "Ombre Shading Brows"
       },
-      "image": "/assets/images/services/phun-may-6d.jpg",
+      "image": "/assets/images/services/phun-may-6d.svg",
       "icon": "brush",
       "duration": 120,
       "price": 500,
@@ -2923,7 +2923,7 @@
         "vi": "Phun Mày Nano",
         "en": "Nano Brows"
       },
-      "image": "/assets/images/services/phun-may-nano.jpg",
+      "image": "/assets/images/services/phun-may-nano.svg",
       "icon": "blur_on",
       "duration": 60,
       "price": 0,
@@ -2976,7 +2976,7 @@
         "vi": "Phun Mí Digital",
         "en": "Digital Eyeliner"
       },
-      "image": "/assets/images/services/phun-mi-digital.jpg",
+      "image": "/assets/images/services/phun-mi-digital.svg",
       "icon": "create",
       "duration": 90,
       "price": 400,
@@ -3030,7 +3030,7 @@
         "vi": "Phun Môi Collagen",
         "en": "Collagen Lip Tattoo"
       },
-      "image": "/assets/images/services/phun-moi-collagen.jpg",
+      "image": "/assets/images/services/phun-moi-collagen.svg",
       "icon": "water_drop",
       "duration": 120,
       "price": 450,

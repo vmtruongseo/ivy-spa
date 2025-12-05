@@ -68,6 +68,7 @@ const ConsentForms: CollectionConfig = {
           options: [
             { label: 'Text (Short)', value: 'text' },
             { label: 'Text (Long)', value: 'textarea' },
+            { label: 'Date', value: 'date' },
             { label: 'Yes/No', value: 'boolean' },
             { label: 'Checkbox', value: 'checkbox' },
             { label: 'Dropdown (Select)', value: 'select' },

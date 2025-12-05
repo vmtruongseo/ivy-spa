@@ -109,14 +109,16 @@ const ImageWithFallback = ({ item }: { item: POSItem }) => {
         if (item.type === 'service') {
             // Cast to Service type expected by getServiceImage
             // We construct a minimal Service object
+            // CRITICAL: Pass image as null to force getServiceImage to return the category/icon fallback
+            // instead of returning the broken service image again.
             const serviceObj: any = {
-                image: item.image,
+                image: null, 
                 categoryId: item.category
             };
             return getServiceImage(serviceObj, item.originalCategory);
         } else {
             const productObj: any = {
-                image: item.image
+                image: null
             };
             return getProductImage(productObj, item.originalCategory);
         }

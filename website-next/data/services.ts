@@ -208,7 +208,7 @@ export const SERVICES: Service[] = [
       "en": "Skin Analysis by Medical Esthetician",
       "vi": "Phân Tích Da Bởi Chuyên Gia Y Khoa"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/skin-analysis.svg",
     "duration": 30,
     "price": 0,
     "description": {
@@ -242,7 +242,7 @@ export const SERVICES: Service[] = [
       "en": "Ivy's Signature Facial",
       "vi": "Ivy's Standard Facial"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/ivy-signature-facial.svg",
     "duration": 90,
     "price": 125,
     "description": {
@@ -292,7 +292,7 @@ export const SERVICES: Service[] = [
       "en": "Lift & Tone Facial",
       "vi": "Lift & Tone Facial"
     },
-    "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/lift-tone-facial.svg",
     "duration": 90,
     "price": 250,
     "description": {
@@ -308,7 +308,7 @@ export const SERVICES: Service[] = [
       "en": "Detox CO₂ Facial",
       "vi": "Detox CO₂ Facial"
     },
-    "image": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/detox-co2-facial.svg",
     "duration": 90,
     "price": 190,
     "description": {
@@ -323,7 +323,7 @@ export const SERVICES: Service[] = [
       "en": "Snow White Brightening Facial",
       "vi": "Snow White Brightening Facial"
     },
-    "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/snow-white-facial.svg",
     "duration": 90,
     "price": 250,
     "description": {
@@ -338,7 +338,7 @@ export const SERVICES: Service[] = [
       "en": "HydraFacial",
       "vi": "HydraFacial"
     },
-    "image": "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/hydrafacial.svg",
     "duration": 90,
     "price": 250,
     "description": {
@@ -378,7 +378,7 @@ export const SERVICES: Service[] = [
       "en": "Nano Diamond Silk Facial",
       "vi": "Nano Diamond Silk Facial"
     },
-    "image": "https://images.unsplash.com/photo-1596178060810-4dd9470d40d9?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/nano-diamond-facial.svg",
     "duration": 90,
     "price": 250,
     "description": {
@@ -393,7 +393,7 @@ export const SERVICES: Service[] = [
       "en": "24K Pure Gold Facial",
       "vi": "24K Pure Gold Facial"
     },
-    "image": "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/24k-gold-facial.svg",
     "duration": 90,
     "price": 290,
     "description": {
@@ -409,7 +409,7 @@ export const SERVICES: Service[] = [
       "en": "Eye Collagen Treatment",
       "vi": "Eye Collagen Treatment"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/eye-collagen.svg",
     "duration": 60,
     "price": 100,
     "description": {
@@ -424,7 +424,7 @@ export const SERVICES: Service[] = [
       "en": "Back Facial",
       "vi": "Back Facial"
     },
-    "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/back-facial.svg",
     "duration": 90,
     "price": 350,
     "description": {
@@ -439,7 +439,7 @@ export const SERVICES: Service[] = [
       "en": "Skin Detox",
       "vi": "Thải Độc Da Chuyên Sâu"
     },
-    "image": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/skin-detox.svg",
     "duration": 60,
     "price": 500,
     "description": {
@@ -454,7 +454,7 @@ export const SERVICES: Service[] = [
       "en": "Skin Renewal Treatment",
       "vi": "Tái Tạo Làn Da Toàn Diện"
     },
-    "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/skin-renewal.svg",
     "duration": 90,
     "price": 800,
     "description": {
@@ -469,7 +469,7 @@ export const SERVICES: Service[] = [
       "en": "VIP Whitening Program",
       "vi": "Liệu Trình Trắng Sáng Da VIP"
     },
-    "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/vip-whitening.svg",
     "duration": 90,
     "price": 1800,
     "description": {
@@ -484,7 +484,7 @@ export const SERVICES: Service[] = [
       "en": "Melasma & Freckles Solution",
       "vi": "Điều Trị Nám & Tàn Nhang Chuyên Sâu"
     },
-    "image": "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/melasma-treatment.svg",
     "duration": 90,
     "price": 2000,
     "description": {
@@ -499,7 +499,7 @@ export const SERVICES: Service[] = [
       "en": "Skin Tag & Mole Removal",
       "vi": "Loại Bỏ Mụn Thịt / Nốt Ruồi"
     },
-    "image": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/skin-tag-removal.svg",
     "duration": 30,
     "price": 50,
     "description": {
@@ -514,7 +514,7 @@ export const SERVICES: Service[] = [
       "en": "The Ivy Signature Package",
       "vi": "Gói Điều Trị Y Khoa Cao Cấp Ivy Signature"
     },
-    "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/ivy-signature-package.svg",
     "duration": 0,
     "price": 5000,
     "description": {
@@ -529,7 +529,7 @@ export const SERVICES: Service[] = [
       "en": "Acne Scars & Blemish Revision",
       "vi": "Xoá Sẹo Mụn & Làm Đều Màu Da"
     },
-    "image": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/acne-scar-treatment.svg",
     "duration": 60,
     "price": 200,
     "description": {
@@ -569,7 +569,7 @@ export const SERVICES: Service[] = [
       "en": "Back Acne & Folliculitis Solution",
       "vi": "Điều Trị Mụn Lưng & Viêm Nang Lông"
     },
-    "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/back-acne-treatment.svg",
     "duration": 90,
     "price": 2500,
     "description": {
@@ -607,7 +607,7 @@ export const SERVICES: Service[] = [
       "en": "XERF Skin Lifting – The Future of Non-Invasive Rejuvenation",
       "vi": "XERF – Giải Pháp Nâng Cơ Không Xâm Lấn Hàng Đầu"
     },
-    "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/xerf-skin-lifting.svg",
     "duration": 90,
     "price": 2000,
     "description": {
@@ -622,7 +622,7 @@ export const SERVICES: Service[] = [
       "en": "IVY Oriental Head Spa",
       "vi": "IVY Oriental Head Spa"
     },
-    "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/oriental-head-spa.svg",
     "duration": 90,
     "price": 110,
     "description": {
@@ -637,7 +637,7 @@ export const SERVICES: Service[] = [
       "en": "Full Body Scrub & Whitening",
       "vi": "Tẩy Tế Bào Chết & Dưỡng Trắng Toàn Thân"
     },
-    "image": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/body-scrub-whitening.svg",
     "duration": 90,
     "price": 2000,
     "description": {
@@ -652,7 +652,7 @@ export const SERVICES: Service[] = [
       "en": "Underarm Odor & Brightening Therapy",
       "vi": "Liệu Pháp Khử Mùi & Làm Sáng Vùng Dưới Cánh Tay"
     },
-    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/underarm-treatment.svg",
     "duration": 60,
     "price": 1200,
     "description": {
@@ -667,7 +667,7 @@ export const SERVICES: Service[] = [
       "en": "Keratosis Pilaris Smoothing Treatment",
       "vi": "Điều Trị Viêm Nang Lông & Dày Sừng Nang Lông"
     },
-    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/keratosis-pilaris.svg",
     "duration": 60,
     "price": 2000,
     "description": {
@@ -682,7 +682,7 @@ export const SERVICES: Service[] = [
       "en": "Hot Stone Body Massage - 30 min",
       "vi": "Massage Đá Nóng Toàn Thân - 30 phút"
     },
-    "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/hot-stone-massage-30.svg",
     "duration": 30,
     "price": 60,
     "description": {
@@ -697,7 +697,7 @@ export const SERVICES: Service[] = [
       "en": "Hot Stone Body Massage - 60 min",
       "vi": "Massage Đá Nóng Toàn Thân - 60 phút"
     },
-    "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/hot-stone-massage-60.svg",
     "duration": 60,
     "price": 100,
     "description": {
@@ -712,7 +712,7 @@ export const SERVICES: Service[] = [
       "en": "Hot Stone Body Massage - 90 min",
       "vi": "Massage Đá Nóng Toàn Thân - 90 phút"
     },
-    "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/hot-stone-massage-90.svg",
     "duration": 90,
     "price": 140,
     "description": {
@@ -727,7 +727,7 @@ export const SERVICES: Service[] = [
       "en": "Hot Stone Body Massage - 120 min",
       "vi": "Massage Đá Nóng Toàn Thân - 120 phút"
     },
-    "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/hot-stone-massage-120.svg",
     "duration": 120,
     "price": 180,
     "description": {
@@ -742,7 +742,7 @@ export const SERVICES: Service[] = [
       "en": "Herbal Foot Massage - 30 min",
       "vi": "Massage Chân Thảo Dược - 30 phút"
     },
-    "image": "https://images.unsplash.com/photo-1598662779094-110c2bad80b5?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/foot-massage-30.svg",
     "duration": 30,
     "price": 60,
     "description": {
@@ -757,7 +757,7 @@ export const SERVICES: Service[] = [
       "en": "Herbal Foot Massage - 60 min",
       "vi": "Massage Chân Thảo Dược - 60 phút"
     },
-    "image": "https://images.unsplash.com/photo-1598662779094-110c2bad80b5?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/foot-massage-60.svg",
     "duration": 60,
     "price": 100,
     "description": {
@@ -772,7 +772,7 @@ export const SERVICES: Service[] = [
       "en": "Downsize Belly Sculpting Massage",
       "vi": "Massage Tạo Dáng Vùng Bụng"
     },
-    "image": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/belly-massage.svg",
     "duration": 60,
     "price": 160,
     "description": {
@@ -787,7 +787,7 @@ export const SERVICES: Service[] = [
       "en": "Ombre Shading Brows",
       "vi": "Chân Mày Ombre Shading"
     },
-    "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/pmu-brows-ombre.svg",
     "duration": 120,
     "price": 500,
     "description": {
@@ -826,7 +826,7 @@ export const SERVICES: Service[] = [
       "en": "Brows Correction",
       "vi": "Sửa Dáng/Màu Chân Mày"
     },
-    "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/pmu-brows-correction.svg",
     "duration": 120,
     "price": 600,
     "description": {
@@ -841,7 +841,7 @@ export const SERVICES: Service[] = [
       "en": "Combo Laser Removal & Correction",
       "vi": "Xoá + Chỉnh Sửa Chân Mày"
     },
-    "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/pmu-brows-removal.svg",
     "duration": 0,
     "price": 0,
     "description": {
@@ -856,7 +856,7 @@ export const SERVICES: Service[] = [
       "en": "Lip Tint / Shading",
       "vi": "Phun Môi Tự Nhiên"
     },
-    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/pmu-lips.svg",
     "duration": 120,
     "price": 650,
     "description": {
@@ -872,7 +872,7 @@ export const SERVICES: Service[] = [
       "en": "Top Eyeliner",
       "vi": "Mí Trên"
     },
-    "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/pmu-eyeliner-top.svg",
     "duration": 90,
     "price": 500,
     "description": {
@@ -888,7 +888,7 @@ export const SERVICES: Service[] = [
       "en": "Bottom Eyeliner",
       "vi": "Mí Dưới"
     },
-    "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/pmu-eyeliner-bottom.svg",
     "duration": 60,
     "price": 350,
     "description": {
@@ -903,7 +903,7 @@ export const SERVICES: Service[] = [
       "en": "Classic Lashes",
       "vi": "Nối Mi Classic"
     },
-    "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/lash-classic.svg",
     "duration": 90,
     "price": 120,
     "description": {
@@ -919,7 +919,7 @@ export const SERVICES: Service[] = [
       "en": "Volume Lashes",
       "vi": "Nối Mi Volume"
     },
-    "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/lash-volume.svg",
     "duration": 120,
     "price": 170,
     "description": {
@@ -934,7 +934,7 @@ export const SERVICES: Service[] = [
       "en": "Mega Volume Lashes",
       "vi": "Nối Mi Mega Volume"
     },
-    "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/lash-mega-volume.svg",
     "duration": 150,
     "price": 200,
     "description": {
@@ -949,7 +949,7 @@ export const SERVICES: Service[] = [
       "en": "Lash Removal",
       "vi": "Tháo Mi"
     },
-    "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/lash-removal.svg",
     "duration": 30,
     "price": 25,
     "description": {
@@ -964,7 +964,7 @@ export const SERVICES: Service[] = [
       "en": "Breeze (Gió)",
       "vi": "Gió (Breeze)"
     },
-    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/package-breeze.svg",
     "duration": 120,
     "price": 190,
     "description": {
@@ -979,7 +979,7 @@ export const SERVICES: Service[] = [
       "en": "Blossom (Hoa)",
       "vi": "Hoa (Blossom)"
     },
-    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/package-blossom.svg",
     "duration": 120,
     "price": 190,
     "description": {
@@ -994,7 +994,7 @@ export const SERVICES: Service[] = [
       "en": "Wave (Sóng)",
       "vi": "Sóng (Wave)"
     },
-    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/package-wave.svg",
     "duration": 120,
     "price": 190,
     "description": {
@@ -1009,7 +1009,7 @@ export const SERVICES: Service[] = [
       "en": "Cloud (Mây)",
       "vi": "Mây (Cloud)"
     },
-    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/package-cloud.svg",
     "duration": 120,
     "price": 190,
     "description": {
@@ -1024,7 +1024,7 @@ export const SERVICES: Service[] = [
       "en": "Stream (Suối) - Best Seller",
       "vi": "Suối (Stream) - Khách Yêu Thích Nhất"
     },
-    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/package-stream.svg",
     "duration": 180,
     "price": 280,
     "description": {
@@ -1039,7 +1039,7 @@ export const SERVICES: Service[] = [
       "en": "Flora (Hoa nở)",
       "vi": "Hoa Nở (Flora)"
     },
-    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/package-flora.svg",
     "duration": 240,
     "price": 360,
     "description": {
@@ -1054,7 +1054,7 @@ export const SERVICES: Service[] = [
       "en": "Eyebrows",
       "vi": "Chân mày"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-eyebrows.svg",
     "duration": 15,
     "price": 15
   },
@@ -1065,7 +1065,7 @@ export const SERVICES: Service[] = [
       "en": "Upper Lip",
       "vi": "Mé môi"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-upper-lip.svg",
     "duration": 10,
     "price": 12
   },
@@ -1076,7 +1076,7 @@ export const SERVICES: Service[] = [
       "en": "Chin",
       "vi": "Cằm"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-chin.svg",
     "duration": 10,
     "price": 12
   },
@@ -1087,7 +1087,7 @@ export const SERVICES: Service[] = [
       "en": "Full Legs",
       "vi": "Chân (cả)"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-full-legs.svg",
     "duration": 45,
     "price": 60
   },
@@ -1098,7 +1098,7 @@ export const SERVICES: Service[] = [
       "en": "Half Legs",
       "vi": "Chân (nửa)"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-half-legs.svg",
     "duration": 30,
     "price": 35
   },
@@ -1109,7 +1109,7 @@ export const SERVICES: Service[] = [
       "en": "Full Arms",
       "vi": "Tay (cả)"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-full-arms.svg",
     "duration": 30,
     "price": 40
   },
@@ -1120,7 +1120,7 @@ export const SERVICES: Service[] = [
       "en": "Half Arms",
       "vi": "Tay (nửa)"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-half-arms.svg",
     "duration": 20,
     "price": 30
   },
@@ -1131,7 +1131,7 @@ export const SERVICES: Service[] = [
       "en": "Underarms",
       "vi": "Nách"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-underarms.svg",
     "duration": 15,
     "price": 20
   },
@@ -1142,7 +1142,7 @@ export const SERVICES: Service[] = [
       "en": "Full Face",
       "vi": "Toàn mặt"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-full-face.svg",
     "duration": 30,
     "price": 45
   },
@@ -1153,7 +1153,7 @@ export const SERVICES: Service[] = [
       "en": "Brazilian",
       "vi": "Vùng bikini"
     },
-    "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/wax-brazilian.svg",
     "duration": 30,
     "price": 60,
     "description": {
@@ -1168,7 +1168,7 @@ export const SERVICES: Service[] = [
       "en": "Lips",
       "vi": "Môi"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-lips.svg",
     "duration": 20,
     "price": 65
   },
@@ -1179,7 +1179,7 @@ export const SERVICES: Service[] = [
       "en": "Chin",
       "vi": "Cằm"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-chin.svg",
     "duration": 20,
     "price": 70
   },
@@ -1190,7 +1190,7 @@ export const SERVICES: Service[] = [
       "en": "Full Face",
       "vi": "Toàn mặt"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-full-face.svg",
     "duration": 40,
     "price": 130
   },
@@ -1201,7 +1201,7 @@ export const SERVICES: Service[] = [
       "en": "Underarms",
       "vi": "Nách"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-underarms.svg",
     "duration": 20,
     "price": 70,
     "slug": "laser-underarms",
@@ -1236,7 +1236,7 @@ export const SERVICES: Service[] = [
       "en": "Full Arms",
       "vi": "Tay (cả)"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-full-arms.svg",
     "duration": 60,
     "price": 200
   },
@@ -1247,7 +1247,7 @@ export const SERVICES: Service[] = [
       "en": "Chest",
       "vi": "Ngực"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-chest.svg",
     "duration": 45,
     "price": 210
   },
@@ -1258,7 +1258,7 @@ export const SERVICES: Service[] = [
       "en": "Bikini Line",
       "vi": "Viền bikini"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-bikini.svg",
     "duration": 30,
     "price": 80
   },
@@ -1269,7 +1269,7 @@ export const SERVICES: Service[] = [
       "en": "Full Legs",
       "vi": "Chân (cả)"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-full-legs.svg",
     "duration": 90,
     "price": 290
   },
@@ -1280,7 +1280,7 @@ export const SERVICES: Service[] = [
       "en": "Full Body",
       "vi": "Toàn thân"
     },
-    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+    "image": "/assets/images/services/laser-full-body.svg",
     "duration": 180,
     "price": 780,
     "description": {
@@ -1295,7 +1295,7 @@ export const SERVICES: Service[] = [
       "vi": "Chăm Sóc Toàn Thân",
       "en": "Body Care"
     },
-    "image": "/assets/images/services/body-care.jpg",
+    "image": "/assets/images/services/body-care.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1347,7 +1347,7 @@ export const SERVICES: Service[] = [
       "vi": "Massage Toàn Thân",
       "en": "Full Body Massage"
     },
-    "image": "/assets/images/services/massage-body.jpg",
+    "image": "/assets/images/services/massage-body.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1399,7 +1399,7 @@ export const SERVICES: Service[] = [
       "vi": "Massage Mặt",
       "en": "Facial Massage"
     },
-    "image": "/assets/images/services/massage-mat.jpg",
+    "image": "/assets/images/services/massage-mat.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1451,7 +1451,7 @@ export const SERVICES: Service[] = [
       "vi": "Massage Thái",
       "en": "Thai Massage"
     },
-    "image": "/assets/images/services/massage-thai.jpg",
+    "image": "/assets/images/services/massage-thai.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1503,7 +1503,7 @@ export const SERVICES: Service[] = [
       "vi": "Tẩy Tế Bào Chết & Làm Sáng Toàn Thân",
       "en": "Full Body Whitening Scrub"
     },
-    "image": "/assets/images/services/tam-trang.jpg",
+    "image": "/assets/images/services/tam-trang.svg",
     "duration": 120,
     "price": 667,
     "description": {
@@ -1590,7 +1590,7 @@ export const SERVICES: Service[] = [
       "vi": "Giảm Mỡ & Săn Cơ Vùng Bụng",
       "en": "Belly Contouring"
     },
-    "image": "/assets/images/services/giam-mo.jpg",
+    "image": "/assets/images/services/giam-mo.svg",
     "duration": 90,
     "price": 160,
     "description": {
@@ -1677,7 +1677,7 @@ export const SERVICES: Service[] = [
       "vi": "Chăm Sóc Toàn Diện",
       "en": "Complete Body Care"
     },
-    "image": "/assets/images/services/cham-soc-toan-than.jpg",
+    "image": "/assets/images/services/cham-soc-toan-than.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1729,7 +1729,7 @@ export const SERVICES: Service[] = [
       "vi": "Chăm Sóc Da Mặt",
       "en": "Facial Care"
     },
-    "image": "/assets/images/services/facial-care.jpg",
+    "image": "/assets/images/services/facial-care.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1781,7 +1781,7 @@ export const SERVICES: Service[] = [
       "vi": "Điều Trị Da",
       "en": "Skin Treatment"
     },
-    "image": "/assets/images/services/skin-treatment.jpg",
+    "image": "/assets/images/services/skin-treatment.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1833,7 +1833,7 @@ export const SERVICES: Service[] = [
       "vi": "Chăm Sóc Mụn",
       "en": "Acne Care"
     },
-    "image": "/assets/images/services/cham-soc-mun.jpg",
+    "image": "/assets/images/services/cham-soc-mun.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1885,7 +1885,7 @@ export const SERVICES: Service[] = [
       "vi": "Chăm Sóc Lão Hóa",
       "en": "Anti-Aging Care"
     },
-    "image": "/assets/images/services/cham-soc-lao-hoa.jpg",
+    "image": "/assets/images/services/cham-soc-lao-hoa.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1937,7 +1937,7 @@ export const SERVICES: Service[] = [
       "vi": "Oxy LED",
       "en": "Oxy LED Therapy"
     },
-    "image": "/assets/images/services/oxy-led.jpg",
+    "image": "/assets/images/services/oxy-led.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -1989,7 +1989,7 @@ export const SERVICES: Service[] = [
       "vi": "Laser Pico",
       "en": "Pico Laser"
     },
-    "image": "/assets/images/services/laser-pico.jpg",
+    "image": "/assets/images/services/laser-pico.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2042,7 +2042,7 @@ export const SERVICES: Service[] = [
       "vi": "IPL Sạc Tố",
       "en": "IPL Pigmentation Treatment"
     },
-    "image": "/assets/images/services/ipl-sac-to.jpg",
+    "image": "/assets/images/services/ipl-sac-to.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2094,7 +2094,7 @@ export const SERVICES: Service[] = [
       "vi": "Triệt Lông",
       "en": "Hair Removal"
     },
-    "image": "/assets/images/services/triet-long.jpg",
+    "image": "/assets/images/services/triet-long.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2146,7 +2146,7 @@ export const SERVICES: Service[] = [
       "vi": "Xóa Xăm Cũ",
       "en": "Tattoo Removal"
     },
-    "image": "/assets/images/services/xoa-xam-cu.jpg",
+    "image": "/assets/images/services/xoa-xam-cu.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2198,7 +2198,7 @@ export const SERVICES: Service[] = [
       "vi": "Nối Mi",
       "en": "Eyelash Extensions"
     },
-    "image": "/assets/images/services/lash-extensions.jpg",
+    "image": "/assets/images/services/lash-extensions.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2250,7 +2250,7 @@ export const SERVICES: Service[] = [
       "vi": "Nối Mi Classic - Full Set",
       "en": "Classic Lash Extensions - Full Set"
     },
-    "image": "/assets/images/services/noi-mi-classic.jpg",
+    "image": "/assets/images/services/noi-mi-classic.svg",
     "duration": 120,
     "price": 100,
     "description": {
@@ -2302,7 +2302,7 @@ export const SERVICES: Service[] = [
       "vi": "Nối Mi Volume - Full Set",
       "en": "Volume Lash Extensions - Full Set"
     },
-    "image": "/assets/images/services/noi-mi-volume.jpg",
+    "image": "/assets/images/services/noi-mi-volume.svg",
     "duration": 150,
     "price": 120,
     "description": {
@@ -2354,7 +2354,7 @@ export const SERVICES: Service[] = [
       "vi": "Nối Mi Hybrid",
       "en": "Hybrid Lash Extensions"
     },
-    "image": "/assets/images/services/noi-mi-hybrid.jpg",
+    "image": "/assets/images/services/noi-mi-hybrid.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2406,7 +2406,7 @@ export const SERVICES: Service[] = [
       "vi": "Nối Mi 3D",
       "en": "3D Lash Extensions"
     },
-    "image": "/assets/images/services/noi-mi-3d.jpg",
+    "image": "/assets/images/services/noi-mi-3d.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2458,7 +2458,7 @@ export const SERVICES: Service[] = [
       "vi": "Nối Mi 4D",
       "en": "4D Lash Extensions"
     },
-    "image": "/assets/images/services/noi-mi-4d.jpg",
+    "image": "/assets/images/services/noi-mi-4d.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2510,7 +2510,7 @@ export const SERVICES: Service[] = [
       "vi": "Nối Mi Mega Volume - Full Set",
       "en": "Mega Volume Lash Extensions - Full Set"
     },
-    "image": "/assets/images/services/noi-mi-5d.jpg",
+    "image": "/assets/images/services/noi-mi-5d.svg",
     "duration": 180,
     "price": 150,
     "description": {
@@ -2562,7 +2562,7 @@ export const SERVICES: Service[] = [
       "vi": "Nhuộm Mi",
       "en": "Lash Tint"
     },
-    "image": "/assets/images/services/nhuom-mi.jpg",
+    "image": "/assets/images/services/nhuom-mi.svg",
     "duration": 30,
     "price": 40,
     "description": {
@@ -2614,7 +2614,7 @@ export const SERVICES: Service[] = [
       "vi": "Uốn Mi Tự Nhiên (Lash Lift)",
       "en": "Lash Lift"
     },
-    "image": "/assets/images/services/duong-mi.jpg",
+    "image": "/assets/images/services/duong-mi.svg",
     "duration": 50,
     "price": 60,
     "description": {
@@ -2666,7 +2666,7 @@ export const SERVICES: Service[] = [
       "vi": "Phun Mày Ombre Shading",
       "en": "Ombre Shading Brows"
     },
-    "image": "/assets/images/services/phun-may-6d.jpg",
+    "image": "/assets/images/services/phun-may-6d.svg",
     "duration": 120,
     "price": 500,
     "description": {
@@ -2753,7 +2753,7 @@ export const SERVICES: Service[] = [
       "vi": "Phun Mày Nano",
       "en": "Nano Brows"
     },
-    "image": "/assets/images/services/phun-may-nano.jpg",
+    "image": "/assets/images/services/phun-may-nano.svg",
     "duration": 60,
     "price": 0,
     "description": {
@@ -2805,7 +2805,7 @@ export const SERVICES: Service[] = [
       "vi": "Phun Mí Digital",
       "en": "Digital Eyeliner"
     },
-    "image": "/assets/images/services/phun-mi-digital.jpg",
+    "image": "/assets/images/services/phun-mi-digital.svg",
     "duration": 90,
     "price": 400,
     "description": {
@@ -2857,7 +2857,7 @@ export const SERVICES: Service[] = [
       "vi": "Phun Môi Collagen",
       "en": "Collagen Lip Tattoo"
     },
-    "image": "/assets/images/services/phun-moi-collagen.jpg",
+    "image": "/assets/images/services/phun-moi-collagen.svg",
     "duration": 120,
     "price": 450,
     "description": {

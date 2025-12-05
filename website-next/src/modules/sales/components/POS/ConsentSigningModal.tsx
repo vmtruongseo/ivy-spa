@@ -77,6 +77,11 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign, cus
                 value = customerData.phone;
             } else if (mapTo === 'email' || label.includes('email')) {
                 value = customerData.email;
+            } else if (mapTo === 'dob' || label.includes('dob') || label.includes('birth') || label.includes('sinh')) {
+                // Ensure date format YYYY-MM-DD for input type="date"
+                if (customerData.dob) {
+                    value = new Date(customerData.dob).toISOString().split('T')[0];
+                }
             }
 
             if (value) {
@@ -203,6 +208,15 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign, cus
                                                     onChange={(e) => handleAnswerChange(key, e.target.value)}
                                                     placeholder={field.label.toLowerCase().includes('date') ? '' : "Enter your answer"}
                                                     className="border-0 border-b border-gray-300 rounded-none focus-visible:ring-0 focus-visible:border-ivy-primary px-0 bg-transparent shadow-none placeholder:text-gray-400 font-futura"
+                                                />
+                                            )}
+
+                                            {field.type === 'date' && (
+                                                <Input 
+                                                    type="date"
+                                                    value={answers[key] || ''}
+                                                    onChange={(e) => handleAnswerChange(key, e.target.value)}
+                                                    className="border-0 border-b border-gray-300 rounded-none focus-visible:ring-0 focus-visible:border-ivy-primary px-0 bg-transparent shadow-none font-futura"
                                                 />
                                             )}
 

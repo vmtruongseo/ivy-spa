@@ -155,9 +155,33 @@ const SignedConsents: CollectionConfig = {
       required: true, // The visual signature (PNG/SVG)
     },
     {
+      name: 'signatureHash',
+      type: 'text',
+      admin: {
+        readOnly: true,
+        description: 'SHA-256 hash of the signature image for integrity verification.',
+      }
+    },
+    {
       name: 'signedAt',
       type: 'date',
       required: true,
+    },
+    {
+      name: 'ipAddress',
+      type: 'text',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      }
+    },
+    {
+      name: 'userAgent',
+      type: 'text',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      }
     }
   ]
 }

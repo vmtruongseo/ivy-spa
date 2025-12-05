@@ -1,5 +1,6 @@
 import { getPayloadClient } from '@/lib/payload';
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,16 +13,24 @@ export async function POST(req: NextRequest) {
 
     const payload = await getPayloadClient();
 
+    // Capture Audit Metadata
+    const ip = req.headers.get('x-forwarded-for') || (req as any).ip || 'unknown';
+    const userAgent = req.headers.get('user-agent') || 'unknown';
+
     // 1. Upload Signature Image
     // Convert base64 to buffer
     const base64Data = signatureData.replace(/^data:image\/\w+;base64,/, '');
     const buffer = Buffer.from(base64Data, 'base64');
 
+    // Calculate SHA-256 Hash for Integrity
+    const hash = crypto.createHash('sha256').update(buffer).digest('hex');
+
     const media = await payload.create({
       collection: 'media',
       data: {
         alt: `Signature for Booking ${bookingId}`,
-      },
+        isPrivate: true, // Secure the signature image
+      } as any, // Cast to any to bypass type check if types aren't regenerated yet
       file: {
         data: buffer,
         mimetype: 'image/png',
@@ -42,8 +51,11 @@ export async function POST(req: NextRequest) {
         template: formId,
         contentSnapshot: form.content,
         signature: media.id,
+        signatureHash: hash,
         signedAt: new Date().toISOString(),
         medicalHistoryAnswers: answers,
+        ipAddress: ip,
+        userAgent: userAgent,
     };
 
     if (customerId) {

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "hydrafacial",
+    "categoryId": "facial",
+    "name": {
+      "vi": "HydraFacial",
+      "en": "HydraFacial"
+    },
+    "image": "/assets/images/services/hydrafacial.jpg",
+    "duration": 90,
+    "price": 250,
+    "description": {
+      "vi": "Liệu trình đa bước với công nghệ Vortex hiện đại. Tẩy tế bào chết nhẹ nhàng, hút sạch bã nhờn và dưỡng ẩm sâu cho làn da tức thì mịn mướt, sáng khoẻ.",
+      "en": "A multi-step, high-performance facial using advanced Vortex technology. Gently exfoliates, extracts impurities, and delivers intense hydration for instantly smoother, glowing skin."
+    },
+    "slug": "hydrafacial",
+    "highlights": [
+      {
+        "icon": "water_drop",
+        "text": {
+          "vi": "Cấp ẩm sâu",
+          "en": "Deep Hydration"
+        },
+        "description": {
+          "vi": "Giữ ẩm 24h cho làn da mềm mịn",
+          "en": "24-hour moisture for soft skin"
+        }
+      },
+      {
+        "icon": "spa",
+        "text": {
+          "vi": "Làm sạch sâu",
+          "en": "Deep Cleansing"
+        },
+        "description": {
+          "vi": "Loại bỏ bã nhờn và tạp chất",
+          "en": "Removes impurities and excess oil"
+        }
+      },
+      {
+        "icon": "verified",
+        "text": {
+          "vi": "Không đau",
+          "en": "Painless"
+        },
+        "description": {
+          "vi": "Quy trình nhẹ nhàng không gây khó chịu",
+          "en": "Gentle process no discomfort"
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "question": {
+          "vi": "Liệu trình này có đau không?",
+          "en": "Is this treatment painful?"
+        },
+        "answer": {
+          "vi": "Không, liệu trình hoàn toàn không đau.",
+          "en": "No, the treatment is completely painless."
+        }
+      },
+      {
+        "question": {
+          "vi": "Bao lâu thì thấy kết quả?",
+          "en": "How long until I see results?"
+        },
+        "answer": {
+          "vi": "Ngay sau buổi đầu tiên.",
+          "en": "Immediately after first session."
+        }
+      },
+      {
+        "question": {
+          "vi": "Có tác dụng phụ không?",
+          "en": "Are there any side effects?"
+        },
+        "answer": {
+          "vi": "Không có tác dụng phụ nghiêm trọng.",
+          "en": "No serious side effects."
+        }
+      }
+    ]
+  }
+]

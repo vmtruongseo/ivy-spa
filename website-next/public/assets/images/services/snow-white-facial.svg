@@ -1,0 +1,22 @@
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-snow-white-facial" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0ABAB5;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#0ABAB5;stop-opacity:0.35" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grad-snow-white-facial)"/>
+  <rect width="1200" height="800" fill="#FFFAFB" opacity="0.85"/>
+  
+  <!-- Logo/Brand -->
+  <text x="600" y="350" text-anchor="middle" font-family="Playfair Display, serif" font-size="56" fill="#0ABAB5" font-weight="700">IVY Beauty &amp; Spa</text>
+  
+  <!-- Service Name -->
+  <text x="600" y="430" text-anchor="middle" font-family="Futura, sans-serif" font-size="36" fill="#2B2C28" font-weight="400">Snow White Facial</text>
+  
+  <!-- Decorative Line -->
+  <line x1="400" y1="460" x2="800" y2="460" stroke="#BF9850" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Placeholder Text -->
+  <text x="600" y="520" text-anchor="middle" font-family="Futura, sans-serif" font-size="18" fill="#2B2C28" opacity="0.4">Professional Service Image Coming Soon</text>
+</svg>
