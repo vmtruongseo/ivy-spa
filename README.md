@@ -1,8 +1,8 @@
 # IVY Beauty & Spa - Platform Documentation
 
-**Project:** IVY Beauty & Spa - Comprehensive Management Platform & Website
-**Version:** 2.0.0 (Platform Strategy)
-**Last Updated:** November 21, 2025
+**Project:** IVY Beauty & Spa - Comprehensive Management Platform & Website  
+**Version:** 3.0.0 (Next.js Platform)  
+**Last Updated:** December 5, 2025
 
 ---
 
@@ -12,22 +12,87 @@ This repository contains the complete source code and documentation for the IVY 
 
 ### 🚀 Quick Links
 
-* **[Project Plan &amp; Status](Project_Plan/README.md)** - Start here for project overview.
-* **[System Architecture](Project_Plan/architecture/SYSTEM-ARCHITECTURE-v2.md)** - Technical design and structure.
-* **[Business Strategy](Project_Plan/architecture/BUSINESS-STRATEGY-DIRECTION.md)** - Growth strategy and vision.
-* **[Scalable Model Analysis](Project_Plan/architecture/SCALABLE-BUSINESS-MODEL-ANALYSIS.md)** - SaaS/Productized Service model.
-* **[WebApp Feature List](Project_Plan/features/Webapp-feature-list.csv)** - Detailed operational features.
-* **[Website Feature List](Project_Plan/features/Website-feature-list.csv)** - Public website components and pages.
+* **[Project Status](PROJECT-STATUS-CURRENT.md)** - Current implementation status and recent updates
+* **[Project Plan & Roadmap](Project_Plan/README.md)** - Complete project overview and planning
+* **[System Architecture](Project_Plan/architecture/SYSTEM-ARCHITECTURE-v2.md)** - Technical design and structure
+* **[Business Strategy](Project_Plan/architecture/BUSINESS-STRATEGY-DIRECTION.md)** - Growth strategy and vision
+* **[AI Function Calling Roadmap](website-next/AI-FUNCTION-CALLING-ROADMAP.md)** - AI Assistant features and testing guide
+* **[Implementation Todos](IMPLEMENTATION-TODOS-2025-11.md)** - Current development tasks
 
-### 🖥️ UI Interfaces
+### 🖥️ UI Interfaces (Updated Dec 2025)
 
 | User Group | Interface | URL | Description |
 | :--- | :--- | :--- | :--- |
-| **Customers** | **Public Website** | [http://localhost:3000](http://localhost:3000) | Main website for browsing services and booking. |
-| **Customers** | **Customer Portal** | [http://localhost:3000/account](http://localhost:3000/account) | Manage bookings, orders, and profile. |
-| **Staff** | **POS System** | [http://localhost:3000/pos](http://localhost:3000/pos) | Point of Sale for check-in, orders, and payments. |
-| **Staff** | **Staff Dashboard** | [http://localhost:3000/dashboard](http://localhost:3000/dashboard) | Personal schedule and performance metrics. |
-| **Admin** | **Admin Panel** | [http://localhost:3000/admin](http://localhost:3000/admin) | System configuration, CMS, and reporting. |
+| **Customers** | **Public Website** | [http://localhost:3000](http://localhost:3000) | Main website for browsing services, products, and booking |
+| **Customers** | **Customer Portal** | [http://localhost:3000/account](http://localhost:3000/account) | Manage bookings, orders, loyalty points, and profile |
+| **Staff** | **WebApp Dashboard** | [http://localhost:3000/webapp/dashboard](http://localhost:3000/webapp/dashboard) | Unified dashboard for all staff roles |
+| **Staff** | **POS System** | [http://localhost:3000/webapp/pos](http://localhost:3000/webapp/pos) | Point of Sale for check-in, orders, and payments |
+| **Staff** | **AI Chat Assistant** | [http://localhost:3000/webapp/ai/chat](http://localhost:3000/webapp/ai/chat) | AI-powered assistant with 18 function calling capabilities |
+| **Manager** | **Reports & Analytics** | [http://localhost:3000/webapp/reports/analytics](http://localhost:3000/webapp/reports/analytics) | Revenue, performance, and retention analytics |
+| **Admin** | **Payload CMS** | [http://localhost:3000/admin](http://localhost:3000/admin) | Content management, system configuration, and data management |
+| **Admin** | **Settings** | [http://localhost:3000/webapp/settings](http://localhost:3000/webapp/settings) | AI Assistant, modules, roles, and system settings |
+
+### 🎯 WebApp Menu Structure (RBAC-Based)
+
+**Operations (All Staff):**
+- Dashboard - Personal schedule and metrics
+- Calendar - Bookings calendar view
+- Customers - Customer management
+- AI Chat - AI Assistant with real-time data access
+
+**Service Operations (Managers, Receptionists):**
+- POS - Point of Sale system
+- Bookings - Appointment management
+- Orders - Sales and transaction management
+- Check-in - Quick customer check-in
+- My Tasks - Staff task assignments (Doctor, Nurse, Therapist)
+- My Attendance - Clock in/out tracking
+
+**Business Management (Managers, Admins):**
+- Reports - Analytics dashboard
+- Staff & HR - Employee management and payroll
+- Inventory - Stock and purchase orders
+- Finance - Revenue and expense tracking
+- Commission - Staff commission calculations
+- Tip Payouts - Gratuity distribution
+- Marketing - Coupons, vouchers, campaigns
+
+**AI & Automation (Managers, Admins):**
+- AI Chat - Conversational AI with function calling
+- Provider Health - AI model status monitoring
+- Vector Store - Knowledge base sync management
+- Test Failover - AI provider failover testing
+- Cost Tracking - AI usage and budget monitoring
+- Audit Logs - AI function call history
+
+**Support Center (All Staff):**
+- Inbox - Unified customer support inbox
+- Kanban - Ticket management board
+
+**System (Admins Only):**
+- Settings - System configuration
+- Modules - Feature toggle management
+- Roles - Permission matrix
+
+---
+
+## 🏗️ Project Structure
+
+### Active Development
+
+| Directory | Description | Status |
+| :--- | :--- | :--- |
+| **`website-next/`** | **Main Platform** (Next.js 15 + Payload CMS 3.0) | ✅ **ACTIVE** |
+| **`Project_Plan/`** | **Documentation Center** - Plans, specs, and analysis | ✅ Active |
+| **`docs/`** | **Implementation Guides** - Component docs and fixes | ✅ Active |
+
+### Legacy/Reference
+
+| Directory | Description | Status |
+| :--- | :--- | :--- |
+| **`Website/`** | TypeScript migration (HTML → TS) | ⚠️ Reference Only |
+| **`Website_old/`** | Original HTML/JS codebase | 📦 Archived |
+| **`smartmeal-source/`** | SmartMeal POS reference | 📦 Archived |
 
 ---
 
@@ -41,25 +106,14 @@ This repository contains the complete source code and documentation for the IVY 
 
 ---
 
-## 📂 Key Directories
-
-| Directory                                | Description                                                                           |
-| :--------------------------------------- | :------------------------------------------------------------------------------------ |
-| **`Website/`**                   | **Public Website Source Code** (HTML/JS/CSS). The customer-facing interface.    |
-| **`Project_Plan/`**              | **Documentation Center**. Contains all plans, specs, and analysis.              |
-| **`Project_Plan/architecture/`** | **Technical Specs**. System design, API specs, database schema.                 |
-| **`Project_Plan/features/`**     | **Feature Lists**. Detailed breakdown of Website and WebApp features.           |
-| **`docs/`**                      | **Implementation Details**. Specific guides for components, fixes, and updates. |
-
----
-
 ## 🌟 Strategic Vision
 
 We are transitioning from a single-project outsourcing model to a **Scalable Productized Service Platform**:
 
-1. **The Core:** A robust, multi-tenant platform (Payload CMS + Next.js).
-2. **The Service:** "Growth Partner" model - providing not just software but operational and marketing solutions.
-3. **The Ecosystem:** Connecting Operations, Marketing, and External Partners (Ads, Payments, Logistics).
+1. **The Core:** A robust, multi-tenant platform (Payload CMS + Next.js 15)
+2. **The Service:** "Growth Partner" model - providing not just software but operational and marketing solutions
+3. **The Ecosystem:** Connecting Operations, Marketing, and External Partners (Ads, Payments, Logistics)
+4. **AI Integration:** Function calling system with 18 operational functions (bookings, inventory, analytics)
 
 ---
 
@@ -67,37 +121,131 @@ We are transitioning from a single-project outsourcing model to a **Scalable Pro
 
 ### Prerequisites
 
-* Node.js v18+
+* Node.js v20.18.0+ (LTS)
+* MongoDB 6.0+ (local or Atlas)
 * Git
 * VS Code (Recommended)
+
+### Quick Start (Next.js Platform)
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/vmtruong/ivy-spa-platform.git
+   cd ivy-spa-platform/website-next
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment:**
+   ```bash
+   # Copy environment template
+   cp .env.example .env.local
+   
+   # Edit .env.local with your credentials:
+   # - DATABASE_URI (MongoDB connection string)
+   # - OPENAI_API_KEY (for AI Assistant)
+   # - GEMINI_API_KEY (optional, for AI failover)
+   # - PAYLOAD_SECRET (generate with: openssl rand -base64 32)
+   ```
+
+4. **Seed initial data (optional):**
+   ```bash
+   # Seed test users, locations, services
+   npm run payload -- seed
+   ```
+
+5. **Run development server:**
+   ```bash
+   npm run dev
+   ```
+
+6. **Access the platform:**
+   * **Public Website:** [http://localhost:3000](http://localhost:3000)
+   * **WebApp Dashboard:** [http://localhost:3000/webapp/dashboard](http://localhost:3000/webapp/dashboard)
+   * **Payload Admin:** [http://localhost:3000/admin](http://localhost:3000/admin)
+
+### Build for Production
+
+```bash
+# Build Next.js production bundle
+npm run build
+
+# Start production server
+npm start
+```
+
+### Testing AI Functions
+
+```bash
+# Test all 18 AI function calling capabilities
+node test-all-functions.mjs
+```
+
+See [AI-FUNCTION-CALLING-ROADMAP.md](website-next/AI-FUNCTION-CALLING-ROADMAP.md) for complete testing guide.
 
 ### Local Notification Testing (HTTPS)
 
 To test Push Notifications on a local network (e.g., mobile device), you must enable "Insecure origins treated as secure" in Chrome:
 
-1.  Go to `chrome://flags/#unsafely-treat-insecure-origin-as-secure` on your mobile device.
-2.  Enable the flag.
-3.  Add your local IP address to the text box: `http://192.168.x.x:3000` (Replace `x.x` with your actual IP).
-4.  Relaunch Chrome.
+1. Go to `chrome://flags/#unsafely-treat-insecure-origin-as-secure` on your mobile device
+2. Enable the flag
+3. Add your local IP address to the text box: `http://192.168.x.x:3000`
+4. Relaunch Chrome
+
+---
+
+## 🎯 Recent Updates (December 2025)
+
+### ✅ AI Function Calling - Production Ready
+* **18 Functions Implemented:** All phases complete (Business Metrics, Customer Queries, Inventory, Staff Operations, Analytics, Bookings)
+* **100% Test Pass Rate:** 24/24 comprehensive tests passing
+* **Performance:** Average 6.5s response time with real database queries
+* **Bug Fixes:** All 6 critical bugs resolved (date queries, stock management, debug messages)
+* **Documentation:** Complete testing guide and roadmap available
+
+### ✅ Next.js 15 Migration Complete
+* **Framework:** Upgraded to Next.js 15 + Turbopack
+* **Payload CMS:** Integrated Payload 3.0 for content management
+* **TypeScript:** Full type safety across codebase
+* **Railway Deployment:** Nixpacks configuration optimized
+
+### ✅ Modular Architecture
+* **8 Modules:** Core, Service Ops, Sales, CRM, Content, Marketing, Analytics, Support
+* **RBAC:** Role-based access control with permission matrix
+* **Scalability:** Multi-tenant ready with location-based data scoping
+
+---
+
+### 📖 Key Documentation
 
 ### Getting Started
+* [Copilot Instructions](.github/copilot-instructions.md) - AI coding rules and conventions
+* [Design System](.cursorrules) - UI/UX standards and Tiffany luxury style guide
+* [Project Status](PROJECT-STATUS-CURRENT.md) - Latest implementation status
+* **[WebApp Feature List](Project_Plan/features/Webapp-feature-list.csv)** - Detailed operational features
+* **[Website Feature List](Project_Plan/features/Website-feature-list.csv)** - Public website components and pages
 
-1.  **Clone the repository:**
-   ```bash
-   git clone https://github.com/vmtruong/ivy-spa-platform.git
-   ```
-2. **Explore the Website:**
-   * Navigate to `Website/` folder.
-   * Open `home.html` with Live Server.
-3. **Read the Guidelines:**
-   * [Copilot Instructions](.github/copilot-instructions.md) - AI coding rules.
-   * [Design System](.cursorrules) - UI/UX standards.
+### Technical Guides
+* [AI Function Calling Roadmap](website-next/AI-FUNCTION-CALLING-ROADMAP.md) - AI features and testing
+* [AI System Architecture](docs/AI-SYSTEM-ARCHITECTURE.md) - AI components and data flow
+* [Modular Architecture](docs/DOCS_ARCHITECTURE_MODULAR_MONOLITH.md) - Module organization
+* [Role Permission Matrix](docs/ROLE-PERMISSION-MATRIX.md) - RBAC documentation
+
+### Module Documentation
+* [AI Assistant Module](docs/DOCS_MODULE_AI_ASSISTANT.md)
+* [Customer Support Center](docs/DOCS_MODULE_CUSTOMER_SUPPORT_CENTER.md)
+* [Analytics Module](docs/DOCS_MODULE_ANALYTICS.md)
+* [Commission Module](docs/DOCS_MODULE_COMMISSION.md)
+* [Inventory Module](docs/DOCS_MODULE_INVENTORY.md)
 
 ---
 
 ## 🤝 Contribution
 
-* **Branching:** Use `feature/feature-name` or `fix/bug-name`.
+* **Branching:** Use `feature/feature-name` or `fix/bug-name`
 * **Commits:** Follow conventional commits (e.g., `feat: add booking modal`, `fix: header overlap`).
 * **Pull Requests:** Require review before merging to `main`.
 
