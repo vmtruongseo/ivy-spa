@@ -131,6 +131,15 @@ const Products: CollectionConfig = {
       },
     },
     {
+      name: 'expiryDate',
+      type: 'date',
+      label: 'Expiry Date',
+      admin: {
+        position: 'sidebar',
+        description: 'Optional: Track product expiration',
+      },
+    },
+    {
       name: 'image',
       type: 'upload',
       relationTo: 'media',

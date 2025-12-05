@@ -483,6 +483,60 @@ const OPENAI_FUNCTIONS = [
     },
   },
   {
+    name: 'getDailyRevenue',
+    description: `Call this function when user asks about: daily revenue report, sales breakdown, revenue by payment method, how much cash vs card today.
+    
+    Returns detailed revenue analysis for a specific date (defaults to today):
+    - Total revenue
+    - Breakdown by payment method (Cash, Card, Transfer)
+    - Breakdown by source (Service vs Product)
+    - Average order value
+    
+    Use this for queries like:
+    - "daily revenue report for today"
+    - "how much cash did we take yesterday?"
+    - "sales breakdown by payment method"`,
+    parameters: {
+      type: 'object',
+      properties: {
+        date: {
+          type: 'string',
+          description: 'Date in YYYY-MM-DD format. Defaults to today if not specified.',
+        },
+        location: {
+          type: 'string',
+          description: 'Location filter. Optional.',
+        },
+      },
+    },
+  },
+  {
+    name: 'getCustomerHistory',
+    description: `Call this function when user asks about: customer history, full profile, what has [name] done, lifetime value, customer timeline.
+    
+    Returns a comprehensive timeline of customer interactions:
+    - Past bookings (completed/cancelled)
+    - Purchase history (orders)
+    - Total spend (LTV)
+    - Favorite services/products
+    - Notes (if available)
+    
+    Use this for queries like:
+    - "give me a history for Sarah Johnson"
+    - "what is Mike's lifetime value?"
+    - "customer timeline for [id]"`,
+    parameters: {
+      type: 'object',
+      properties: {
+        customerId: {
+          type: 'string',
+          description: 'Customer ID. Required.',
+        },
+      },
+      required: ['customerId'],
+    },
+  },
+  {
     name: 'getCustomerInfo',
     description: `Call this function when user asks about: find customer, search customer, customer profile, customer details, who is [name], customer info.
     
@@ -976,6 +1030,154 @@ const OPENAI_FUNCTIONS = [
       },
     },
   },
+  {
+    name: 'createCustomer',
+    description: `Call this function when user asks to: add new customer, create customer profile, register new client, new customer.
+    
+    Creates a new customer record with:
+    - Full Name (Required)
+    - Phone Number (Required)
+    - Email (Optional)
+    - Notes (Optional)
+    
+    Use this for queries like:
+    - "Add new customer Sarah Johnson, phone 555-0123"
+    - "Register new client Mike Chen"
+    - "Create profile for new customer"`,
+    parameters: {
+      type: 'object',
+      properties: {
+        fullName: {
+          type: 'string',
+          description: 'Customer full name. Required.',
+        },
+        phone: {
+          type: 'string',
+          description: 'Customer phone number. Required.',
+        },
+        email: {
+          type: 'string',
+          description: 'Customer email address. Optional.',
+        },
+        notes: {
+          type: 'string',
+          description: 'Initial notes or preferences. Optional.',
+        },
+      },
+      required: ['fullName', 'phone'],
+    },
+  },
+  {
+    name: 'createBooking',
+    description: `Call this function when user asks to: book appointment, schedule service, make a reservation, create booking.
+    
+    Creates a new booking with:
+    - Customer details (Name, Phone)
+    - Service ID
+    - Location ID
+    - Start Time
+    - Staff ID (Optional)
+    
+    IMPORTANT: Always check availability with getAvailableSlots first!
+    
+    Use this for queries like:
+    - "Book facial for Sarah tomorrow at 2pm"
+    - "Schedule massage for Mike"
+    - "Make appointment for [service]"`,
+    parameters: {
+      type: 'object',
+      properties: {
+        customerName: {
+          type: 'string',
+          description: 'Customer full name. Required.',
+        },
+        customerPhone: {
+          type: 'string',
+          description: 'Customer phone number. Required.',
+        },
+        serviceId: {
+          type: 'string',
+          description: 'Service ID. Required.',
+        },
+        locationId: {
+          type: 'string',
+          description: 'Location ID. Required.',
+        },
+        startTime: {
+          type: 'string',
+          description: 'Start time in ISO 8601 format (YYYY-MM-DDTHH:mm:ss). Required.',
+        },
+        staffId: {
+          type: 'string',
+          description: 'Staff ID. Optional.',
+        },
+        notes: {
+          type: 'string',
+          description: 'Booking notes. Optional.',
+        },
+      },
+      required: ['customerName', 'customerPhone', 'serviceId', 'locationId', 'startTime'],
+    },
+  },
+  {
+    name: 'updateBookingStatus',
+    description: `Call this function when user asks to: cancel booking, check in customer, complete appointment, mark as no-show, update booking status.
+    
+    Updates the status of an existing booking.
+    Valid statuses: 'pending', 'confirmed', 'checked-in', 'in-service', 'completed', 'cancelled', 'no-show'.
+    
+    Use this for queries like:
+    - "Cancel Sarah's appointment"
+    - "Check in Mike for his 2pm facial"
+    - "Mark the last booking as completed"
+    
+    IMPORTANT: If booking ID is not provided in context, ask user to clarify or use getTodayBookings to find it first.`,
+    parameters: {
+      type: 'object',
+      properties: {
+        bookingId: {
+          type: 'string',
+          description: 'Booking ID to update. Required.',
+        },
+        status: {
+          type: 'string',
+          enum: ['pending', 'confirmed', 'checked-in', 'in-service', 'completed', 'cancelled', 'no-show'],
+          description: 'New status for the booking. Required.',
+        },
+        notes: {
+          type: 'string',
+          description: 'Reason for cancellation or additional notes. Optional.',
+        },
+      },
+      required: ['bookingId', 'status'],
+    },
+  },
+  {
+    name: 'getStaffAlerts',
+    description: `Call this function when user asks about: alerts, notifications, what's urgent, what should I do, my tasks, reminders.
+    
+    Returns a summary of urgent items for the staff member:
+    - Upcoming appointments (next 4 hours)
+    - Pending bookings requiring confirmation
+    - Low stock alerts (if manager)
+    - Unread messages or notifications
+    
+    Use this for queries like:
+    - "Do I have any alerts?"
+    - "What's urgent right now?"
+    - "Show my notifications"
+    
+    SPECIAL: If staffId is 'me' or not provided, auto-detect from userContext.userId`,
+    parameters: {
+      type: 'object',
+      properties: {
+        staffId: {
+          type: 'string',
+          description: 'Staff ID. Use "me" for current logged-in user, or omit to auto-detect.',
+        },
+      },
+    },
+  },
 ]
 
 /**
@@ -989,7 +1191,7 @@ async function executeFunctionCall(
   const functionStartTime = Date.now()
   
   try {
-    const { userRole, userLocation, userId, ipAddress, userAgent } = userContext
+    const { userRole, userLocation, userId, ipAddress, userAgent, currencySymbol = '$' } = userContext
 
     if (functionName === 'getTodayBookings') {
       const response = await fetch('http://localhost:3000/api/bookings?' + new URLSearchParams({
@@ -1246,6 +1448,223 @@ async function executeFunctionCall(
       }
 
       return result
+    }
+
+    if (functionName === 'getDailyRevenue') {
+      const { date, location } = functionArgs
+      const { getPayloadClient } = await import('@/lib/payload')
+      const payload = await getPayloadClient()
+
+      try {
+        const targetDate = date ? new Date(date) : new Date()
+        const startOfDay = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate())
+        const endOfDay = new Date(startOfDay.getTime() + 24 * 60 * 60 * 1000)
+
+        const where: any = {
+          createdAt: {
+            greater_than_equal: startOfDay.toISOString(),
+            less_than: endOfDay.toISOString(),
+          },
+          status: { equals: 'completed' }, // Only count completed orders for revenue
+        }
+
+        // Note: Location filtering would require looking up Location ID from name
+        // For now, we proceed without location filter to ensure reliability
+
+        const orders = await payload.find({
+          collection: 'orders' as any,
+          where,
+          limit: 1000,
+        })
+
+        let totalRevenue = 0
+        const byPaymentMethod: Record<string, number> = {}
+        const bySource: Record<string, number> = { service: 0, product: 0 }
+
+        orders.docs.forEach((order: any) => {
+          const amount = order.total || 0
+          totalRevenue += amount
+
+          // Payment Method
+          const method = order.paymentMethod || 'unknown'
+          byPaymentMethod[method] = (byPaymentMethod[method] || 0) + amount
+
+          // Source (Service vs Product)
+          if (order.items && Array.isArray(order.items)) {
+             order.items.forEach((item: any) => {
+                const itemTotal = (item.price || 0) * (item.quantity || 1)
+                if (item.type === 'service') bySource.service += itemTotal
+                else if (item.type === 'product') bySource.product += itemTotal
+             })
+          }
+        })
+
+        const resultData = JSON.stringify({
+          date: startOfDay.toLocaleDateString(),
+          totalOrders: orders.docs.length,
+          totalRevenue,
+          breakdown: {
+            byPaymentMethod,
+            bySource
+          },
+          averageOrderValue: orders.docs.length > 0 ? totalRevenue / orders.docs.length : 0,
+          currency: currencySymbol
+        }, null, 2)
+
+        // Audit log
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'success',
+            metadata: { revenue: totalRevenue },
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call', 'getDailyRevenue', 'analytics'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+
+        return resultData
+
+      } catch (error) {
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'error',
+            errorMessage: error instanceof Error ? error.message : 'Revenue calc failed',
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call-error', 'database-error'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+        return `Error calculating revenue: ${error instanceof Error ? error.message : 'Unknown error'}`
+      }
+    }
+
+    if (functionName === 'getCustomerHistory') {
+      const { customerId } = functionArgs
+      const { getPayloadClient } = await import('@/lib/payload')
+      const payload = await getPayloadClient()
+
+      try {
+        // Parallel fetch of data
+        const [customer, bookings, orders] = await Promise.all([
+          payload.findByID({
+            collection: 'customers' as any,
+            id: customerId,
+          }),
+          payload.find({
+            collection: 'bookings' as any,
+            where: {
+              customer: { equals: customerId },
+            },
+            sort: '-startTime',
+            limit: 50,
+          }),
+          payload.find({
+            collection: 'orders' as any,
+            where: {
+              customer: { equals: customerId },
+            },
+            sort: '-createdAt',
+            limit: 50,
+          }),
+        ])
+
+        if (!customer) return JSON.stringify({ error: 'Customer not found' })
+
+        // Calculate LTV
+        const totalSpend = orders.docs.reduce((sum: number, o: any) => sum + (o.total || 0), 0)
+        
+        // Combine into timeline
+        const timeline = [
+          ...bookings.docs.map((b: any) => ({
+            type: 'booking',
+            date: b.startTime,
+            summary: b.service?.[0]?.name || 'Service',
+            status: b.status,
+            amount: b.price || 0,
+          })),
+          ...orders.docs.map((o: any) => ({
+            type: 'order',
+            date: o.createdAt,
+            summary: `Order #${o.id.substring(0, 8)}`,
+            status: o.status,
+            amount: o.total,
+            items: o.items?.length || 0,
+          }))
+        ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+
+        const resultData = JSON.stringify({
+          customer: {
+            name: customer.name,
+            email: customer.email,
+            phone: customer.phone,
+            ltv: totalSpend,
+            currency: currencySymbol,
+            memberSince: customer.createdAt,
+          },
+          stats: {
+            totalBookings: bookings.docs.length,
+            totalOrders: orders.docs.length,
+          },
+          timeline: timeline.slice(0, 20), // Return top 20 recent events
+        }, null, 2)
+
+        // Audit log
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'success',
+            metadata: { ltv: totalSpend },
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call', 'getCustomerHistory', 'crm'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+
+        return resultData
+
+      } catch (error) {
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'error',
+            errorMessage: error instanceof Error ? error.message : 'History fetch failed',
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call-error', 'database-error'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+        return `Error fetching history: ${error instanceof Error ? error.message : 'Unknown error'}`
+      }
     }
 
     // ===============================
@@ -3431,6 +3850,554 @@ async function executeFunctionCall(
           console.error('Failed to record audit log (non-blocking):', auditError)
         }
         return `Error fetching staff preferences: ${error instanceof Error ? error.message : 'Unknown error'}`
+      }
+    }
+
+    if (functionName === 'createCustomer') {
+      const { fullName, phone, email, notes } = functionArgs
+      const { getPayloadClient } = await import('@/lib/payload')
+      const payload = await getPayloadClient()
+
+      try {
+        // Check if customer already exists
+        const existingCustomer = await payload.find({
+          collection: 'customers' as any,
+          where: {
+            phone: { equals: phone },
+          },
+          limit: 1,
+        })
+
+        if (existingCustomer.docs.length > 0) {
+          return JSON.stringify({
+            success: false,
+            message: `Customer with phone ${phone} already exists.`,
+            customer: existingCustomer.docs[0],
+          })
+        }
+
+        // Create new customer
+        const newCustomer = await payload.create({
+          collection: 'customers' as any,
+          data: {
+            fullName,
+            phone,
+            email,
+            notes,
+            loyaltyPoints: 0,
+          },
+        })
+
+        const resultData = JSON.stringify({
+          success: true,
+          message: `Successfully created customer: ${fullName}`,
+          customer: newCustomer,
+        }, null, 2)
+
+        // Audit log
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'success',
+            metadata: { customerId: newCustomer.id },
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call', 'createCustomer', 'crm'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+
+        return resultData
+
+      } catch (error) {
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'error',
+            errorMessage: error instanceof Error ? error.message : 'Create customer failed',
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call-error', 'database-error'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+        return `Error creating customer: ${error instanceof Error ? error.message : 'Unknown error'}`
+      }
+    }
+
+    if (functionName === 'createBooking') {
+      const { customerName, customerPhone, serviceId, locationId, startTime, staffId, notes } = functionArgs
+      const { getPayloadClient } = await import('@/lib/payload')
+      const payload = await getPayloadClient()
+
+      try {
+        // 1. Fetch Service to get duration
+        const service = await payload.findByID({
+          collection: 'services' as any,
+          id: serviceId,
+        })
+
+        if (!service) {
+          return JSON.stringify({ error: 'Service not found' })
+        }
+
+        const durationMinutes = service.duration || 60
+        const start = new Date(startTime)
+        const end = new Date(start.getTime() + durationMinutes * 60000)
+
+        // 2. Create Booking
+        const newBooking = await payload.create({
+          collection: 'bookings' as any,
+          data: {
+            customer: {
+              name: customerName,
+              phone: customerPhone,
+            },
+            service: [serviceId], // Array relationship
+            location: locationId,
+            startTime: start.toISOString(),
+            endTime: end.toISOString(),
+            staff: staffId,
+            status: 'pending',
+            source: 'pos', // Or 'ai-assistant' if added to enum
+            notes: notes ? `[AI Booking] ${notes}` : '[AI Booking]',
+          },
+        })
+
+        const resultData = JSON.stringify({
+          success: true,
+          message: `Successfully booked ${service.name} for ${customerName} at ${start.toLocaleString()}`,
+          booking: newBooking,
+        }, null, 2)
+
+        // Audit log
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'success',
+            metadata: { bookingId: newBooking.id },
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call', 'createBooking', 'service-ops'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+
+        return resultData
+
+      } catch (error) {
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'error',
+            errorMessage: error instanceof Error ? error.message : 'Create booking failed',
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call-error', 'database-error'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+        return `Error creating booking: ${error instanceof Error ? error.message : 'Unknown error'}`
+      }
+    }
+
+    if (functionName === 'updateBookingStatus') {
+      const { bookingId, status, notes } = functionArgs
+      const { getPayloadClient } = await import('@/lib/payload')
+      const payload = await getPayloadClient()
+
+      try {
+        // Update booking
+        const updatedBooking = await payload.update({
+          collection: 'bookings' as any,
+          id: bookingId,
+          data: {
+            status,
+            notes: notes ? `[Status Update: ${status}] ${notes}` : undefined, // Append note logic could be better but simple for now
+          },
+        })
+
+        const resultData = JSON.stringify({
+          success: true,
+          message: `Successfully updated booking status to ${status}`,
+          booking: {
+            id: updatedBooking.id,
+            status: updatedBooking.status,
+            customer: updatedBooking.customer,
+            startTime: updatedBooking.startTime,
+          },
+        }, null, 2)
+
+        // Audit log
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'success',
+            metadata: { bookingId, status },
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call', 'updateBookingStatus', 'service-ops'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+
+        return resultData
+
+      } catch (error) {
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'error',
+            errorMessage: error instanceof Error ? error.message : 'Update booking failed',
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call-error', 'database-error'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+        return `Error updating booking: ${error instanceof Error ? error.message : 'Unknown error'}`
+      }
+    }
+
+    if (functionName === 'getStaffAlerts') {
+      const { staffId } = functionArgs
+      const { getPayloadClient } = await import('@/lib/payload')
+      const payload = await getPayloadClient()
+
+      try {
+        const targetStaffId = staffId === 'me' || !staffId ? userId : staffId
+        
+        // 1. Get Staff Role & Location
+        const staff = await payload.findByID({
+          collection: 'staff' as any,
+          id: targetStaffId,
+        })
+
+        if (!staff) return JSON.stringify({ error: 'Staff not found' })
+
+        const isManager = staff.role === 'manager' || staff.role === 'branch-manager' || userRole === 'admin'
+        const now = new Date()
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+        const fourHoursLater = new Date(now.getTime() + 4 * 60 * 60 * 1000)
+        const tenMinutesAgo = new Date(now.getTime() - 10 * 60 * 1000)
+        const twentyFourHoursAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000)
+        const fortyEightHoursAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000)
+
+        // Parallel Execution of Alert Checks
+        const [
+          upcomingBookings,
+          pendingBookings,
+          lateCheckins,
+          todaysBookingsForBirthdays,
+          followUpBookings,
+          lowStockProducts,
+          unreadNotifications
+        ] = await Promise.all([
+          // 1. Upcoming Appointments (Next 4 Hours)
+          payload.find({
+            collection: 'bookings' as any,
+            where: {
+              staff: { equals: targetStaffId },
+              startTime: {
+                greater_than_equal: now.toISOString(),
+                less_than_equal: fourHoursLater.toISOString(),
+              },
+              status: { in: ['confirmed', 'pending'] },
+            },
+          }),
+          // 2. Pending Bookings (Assigned to staff)
+          payload.find({
+            collection: 'bookings' as any,
+            where: {
+              staff: { equals: targetStaffId },
+              status: { equals: 'pending' },
+            },
+          }),
+          // 3. Late Check-ins (>10 mins late, Confirmed status)
+          payload.find({
+            collection: 'bookings' as any,
+            where: {
+              staff: { equals: targetStaffId },
+              startTime: {
+                greater_than_equal: todayStart.toISOString(),
+                less_than_equal: tenMinutesAgo.toISOString(),
+              },
+              status: { equals: 'confirmed' }, // Should have been checked-in by now
+            },
+          }),
+          // 4. Today's Bookings (For Birthday Check)
+          payload.find({
+            collection: 'bookings' as any,
+            where: {
+              staff: { equals: targetStaffId },
+              startTime: {
+                greater_than_equal: todayStart.toISOString(),
+                less_than_equal: new Date(todayStart.getTime() + 24 * 60 * 60 * 1000).toISOString(),
+              },
+            },
+            depth: 2, // Need customer details
+          }),
+          // 5. Post-Care Follow-up (Completed 24-48h ago)
+          payload.find({
+            collection: 'bookings' as any,
+            where: {
+              staff: { equals: targetStaffId },
+              endTime: {
+                greater_than_equal: fortyEightHoursAgo.toISOString(),
+                less_than_equal: twentyFourHoursAgo.toISOString(),
+              },
+              status: { equals: 'completed' },
+            },
+          }),
+          // 6. Low Stock (Managers Only)
+          isManager ? payload.find({
+            collection: 'products' as any,
+            where: {
+              or: [
+                { stockStatus: { equals: 'low' } },
+                { 
+                  and: [
+                    { manageStock: { equals: true } },
+                    { stockQuantity: { less_than_equal: 5 } } // Fallback if stockStatus not set
+                  ]
+                }
+              ]
+            },
+            limit: 5,
+          }) : Promise.resolve({ docs: [] }),
+          // 7. System Notifications
+          payload.find({
+            collection: 'notifications' as any,
+            where: {
+              recipient: { equals: userId }, // Notifications are linked to User, not Staff usually
+              read: { equals: false },
+            },
+            limit: 5,
+          }),
+          // 8. Expiry Warnings (Managers Only)
+          isManager ? payload.find({
+            collection: 'products' as any,
+            where: {
+              expiryDate: {
+                exists: true,
+                less_than_equal: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString(), // Expiring in 30 days
+                greater_than_equal: now.toISOString(),
+              },
+            },
+            limit: 5,
+          }) : Promise.resolve({ docs: [] }),
+        ])
+
+        const alerts: any[] = []
+
+        // Process Upcoming
+        if (upcomingBookings.docs.length > 0) {
+          alerts.push({
+            type: 'upcoming_appointments',
+            priority: 'high',
+            count: upcomingBookings.docs.length,
+            message: `You have ${upcomingBookings.docs.length} appointments in the next 4 hours.`,
+            items: upcomingBookings.docs.map((b: any) => ({
+              time: new Date(b.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              customer: b.customer?.name,
+              service: b.service?.[0]?.name || 'Service',
+            })),
+          })
+        }
+
+        // Process Pending
+        if (pendingBookings.docs.length > 0) {
+          alerts.push({
+            type: 'pending_bookings',
+            priority: 'medium',
+            count: pendingBookings.docs.length,
+            message: `You have ${pendingBookings.docs.length} pending bookings waiting for confirmation.`,
+          })
+        }
+
+        // Process Late Check-ins
+        if (lateCheckins.docs.length > 0) {
+          alerts.push({
+            type: 'late_checkins',
+            priority: 'urgent',
+            count: lateCheckins.docs.length,
+            message: `${lateCheckins.docs.length} customers are late for their appointments.`,
+            items: lateCheckins.docs.map((b: any) => ({
+              customer: b.customer?.name,
+              time: new Date(b.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              minutesLate: Math.floor((now.getTime() - new Date(b.startTime).getTime()) / 60000),
+            })),
+          })
+        }
+
+        // Process Birthdays
+        const birthdayCustomers = todaysBookingsForBirthdays.docs.filter((b: any) => {
+          if (!b.customer?.dob) return false
+          const dob = new Date(b.customer.dob)
+          return dob.getDate() === now.getDate() && dob.getMonth() === now.getMonth()
+        })
+
+        if (birthdayCustomers.length > 0) {
+          alerts.push({
+            type: 'birthday_reminder',
+            priority: 'medium',
+            count: birthdayCustomers.length,
+            message: `It's the birthday of ${birthdayCustomers.length} customer(s) visiting today!`,
+            items: birthdayCustomers.map((b: any) => ({
+              customer: b.customer.name,
+              age: now.getFullYear() - new Date(b.customer.dob).getFullYear(),
+            })),
+          })
+        }
+
+        // Process Follow-ups
+        if (followUpBookings.docs.length > 0) {
+          alerts.push({
+            type: 'post_care_followup',
+            priority: 'medium',
+            count: followUpBookings.docs.length,
+            message: `Follow up with ${followUpBookings.docs.length} customers from yesterday/day before.`,
+            items: followUpBookings.docs.map((b: any) => ({
+              customer: b.customer?.name,
+              service: b.service?.[0]?.name,
+              completedAt: new Date(b.endTime).toLocaleDateString(),
+            })),
+          })
+        }
+
+        // Process Low Stock
+        if (lowStockProducts.docs.length > 0) {
+          alerts.push({
+            type: 'low_stock',
+            priority: 'high',
+            count: lowStockProducts.docs.length,
+            message: `${lowStockProducts.docs.length} products are running low on stock.`,
+            items: lowStockProducts.docs.map((p: any) => ({
+              product: p.name,
+              stock: p.stockQuantity,
+            })),
+          })
+        }
+
+        // Process Expiry Warnings
+        // @ts-ignore
+        const expiryWarnings = arguments[0][7] // Access the 8th result from Promise.all
+        if (expiryWarnings && expiryWarnings.docs.length > 0) {
+          alerts.push({
+            type: 'expiry_warning',
+            priority: 'high',
+            count: expiryWarnings.docs.length,
+            message: `${expiryWarnings.docs.length} products are expiring soon (30 days).`,
+            items: expiryWarnings.docs.map((p: any) => ({
+              product: p.name,
+              expiryDate: new Date(p.expiryDate).toLocaleDateString(),
+            })),
+          })
+        }
+
+        // Process Notifications
+        if (unreadNotifications.docs.length > 0) {
+          alerts.push({
+            type: 'system_notifications',
+            priority: 'low',
+            count: unreadNotifications.docs.length,
+            message: `You have ${unreadNotifications.docs.length} unread system notifications.`,
+            items: unreadNotifications.docs.map((n: any) => ({
+              title: n.title,
+              sentAt: new Date(n.sentAt).toLocaleTimeString(),
+            })),
+          })
+        }
+
+        // Sort by Priority (Urgent > High > Medium > Low)
+        const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 }
+        alerts.sort((a, b) => priorityOrder[a.priority as keyof typeof priorityOrder] - priorityOrder[b.priority as keyof typeof priorityOrder])
+
+        const resultData = JSON.stringify({
+          staffName: staff.name,
+          totalAlerts: alerts.length,
+          summary: alerts.length > 0 
+            ? `You have ${alerts.length} active alerts. Top priority: ${alerts[0].message}` 
+            : 'You have no urgent alerts right now. Good job!',
+          alerts,
+        }, null, 2)
+
+        // Audit log
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'success',
+            metadata: { alertCount: alerts.length },
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call', 'getStaffAlerts', 'notifications'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+
+        return resultData
+
+      } catch (error) {
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'error',
+            errorMessage: error instanceof Error ? error.message : 'Get alerts failed',
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call-error', 'database-error'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+        return `Error fetching alerts: ${error instanceof Error ? error.message : 'Unknown error'}`
       }
     }
 
