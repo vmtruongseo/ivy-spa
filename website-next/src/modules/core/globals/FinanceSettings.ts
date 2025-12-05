@@ -30,7 +30,32 @@ const FinanceSettings: GlobalConfig = {
           label: 'Currency Symbol',
           defaultValue: '$',
         },
+        {
+          name: 'decimalPlaces',
+          type: 'number',
+          label: 'Decimal Places',
+          defaultValue: 0,
+          min: 0,
+          max: 4,
+          admin: {
+            description: 'Number of decimal places for currency display (0-4). Default: 0 for VND, 2 for CAD/USD',
+          },
+        },
       ],
+    },
+    {
+      name: 'locale',
+      type: 'select',
+      label: 'Locale (Number Format)',
+      defaultValue: 'en-CA',
+      options: [
+        { label: 'English (Canada) - en-CA', value: 'en-CA' },
+        { label: 'English (US) - en-US', value: 'en-US' },
+        { label: 'Vietnamese - vi-VN', value: 'vi-VN' },
+      ],
+      admin: {
+        description: 'Controls number formatting, date format, and thousand/decimal separators',
+      },
     },
     {
       name: 'tax',

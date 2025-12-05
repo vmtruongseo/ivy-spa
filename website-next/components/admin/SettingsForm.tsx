@@ -78,6 +78,8 @@ export function SettingsForm({
   const [financeData, setFinanceData] = useState({
     currencyCode: financeSettings?.currency?.code || 'CAD',
     currencySymbol: financeSettings?.currency?.symbol || '$',
+    decimalPlaces: financeSettings?.currency?.decimalPlaces ?? 0,
+    locale: financeSettings?.locale || 'en-CA',
     enableTax: financeSettings?.tax?.enableTax ?? true,
     taxName: financeSettings?.tax?.taxName || 'HST',
     taxRate: financeSettings?.tax?.taxRate || 13,
@@ -487,21 +489,78 @@ export function SettingsForm({
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid gap-2">
-                <Label htmlFor="currencyCode">Currency Code</Label>
-                <Input 
-                  id="currencyCode" 
-                  value={financeData.currencyCode} 
-                  onChange={(e) => setFinanceData({...financeData, currencyCode: e.target.value})} 
-                />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="currencySymbol">Currency Symbol</Label>
-                <Input 
-                  id="currencySymbol" 
-                  value={financeData.currencySymbol} 
-                  onChange={(e) => setFinanceData({...financeData, currencySymbol: e.target.value})} 
-                />
+              <div className="border-b pb-4 mb-4">
+                <h3 className="text-lg font-medium mb-4">Currency Settings</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="currencyCode">Currency Code</Label>
+                    <Select 
+                      value={financeData.currencyCode} 
+                      onValueChange={(value) => setFinanceData({...financeData, currencyCode: value})}
+                    >
+                      <SelectTrigger id="currencyCode">
+                        <SelectValue placeholder="Select currency" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="CAD">Canadian Dollar (CAD)</SelectItem>
+                        <SelectItem value="USD">US Dollar (USD)</SelectItem>
+                        <SelectItem value="VND">Vietnamese Dong (VND)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="currencySymbol">Currency Symbol</Label>
+                    <Input 
+                      id="currencySymbol" 
+                      value={financeData.currencySymbol} 
+                      onChange={(e) => setFinanceData({...financeData, currencySymbol: e.target.value})} 
+                      placeholder="$, ₫, etc."
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 mt-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="decimalPlaces">Decimal Places</Label>
+                    <Select 
+                      value={String(financeData.decimalPlaces)} 
+                      onValueChange={(value) => setFinanceData({...financeData, decimalPlaces: Number(value)})}
+                    >
+                      <SelectTrigger id="decimalPlaces">
+                        <SelectValue placeholder="Select decimals" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="0">0 (e.g., 1,000 ₫)</SelectItem>
+                        <SelectItem value="1">1 (e.g., $100.5)</SelectItem>
+                        <SelectItem value="2">2 (e.g., $100.50)</SelectItem>
+                        <SelectItem value="3">3 (e.g., $100.500)</SelectItem>
+                        <SelectItem value="4">4 (e.g., $100.5000)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-gray-500">
+                      VND: 0 decimals, CAD/USD: 2 decimals recommended
+                    </p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="locale">Locale (Number Format)</Label>
+                    <Select 
+                      value={financeData.locale} 
+                      onValueChange={(value) => setFinanceData({...financeData, locale: value})}
+                    >
+                      <SelectTrigger id="locale">
+                        <SelectValue placeholder="Select locale" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="en-CA">English (Canada)</SelectItem>
+                        <SelectItem value="en-US">English (US)</SelectItem>
+                        <SelectItem value="vi-VN">Vietnamese</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-gray-500">
+                      Controls thousand separator: en-CA uses "," (1,000), vi-VN uses "." (1.000)
+                    </p>
+                  </div>
+                </div>
               </div>
               
               <div className="flex items-center space-x-2 pt-4">

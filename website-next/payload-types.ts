@@ -4507,7 +4507,12 @@ export interface FinanceSetting {
   currency?: {
     code?: ('CAD' | 'USD' | 'VND') | null;
     symbol?: string | null;
+    decimalPlaces?: number | null;
   };
+  /**
+   * Controls number formatting, date format, and thousand/decimal separators
+   */
+  locale?: ('en-CA' | 'en-US' | 'vi-VN') | null;
   tax?: {
     enableTax?: boolean | null;
     /**
@@ -4969,7 +4974,9 @@ export interface FinanceSettingsSelect<T extends boolean = true> {
     | {
         code?: T;
         symbol?: T;
+        decimalPlaces?: T;
       };
+  locale?: T;
   tax?:
     | T
     | {

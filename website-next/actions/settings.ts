@@ -77,7 +77,9 @@ export async function updateFinanceSettings(data: any) {
         currency: {
           code: data.currencyCode,
           symbol: data.currencySymbol,
+          decimalPlaces: Number(data.decimalPlaces),
         },
+        locale: data.locale,
         tax: {
           enableTax: data.enableTax === 'on' || data.enableTax === true,
           taxName: data.taxName,
