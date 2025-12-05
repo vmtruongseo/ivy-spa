@@ -1,9 +1,14 @@
 [phases.setup]
-nixPkgs = ["nodejs_20"]
+nixPkgs = ["nodejs_20", "libatomic"]
+nixLibs = ["libatomic"]
 
 [variables]
 NODE_ENV = "production"
 TURBOPACK = "0"
+NIXPACKS_NO_MUSL = "1"
+
+[phases.install]
+cmds = ["npm ci --legacy-peer-deps"]
 
 [phases.build]
 cmds = ["npm run build"]
