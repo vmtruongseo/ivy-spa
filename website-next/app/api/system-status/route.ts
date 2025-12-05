@@ -2,7 +2,7 @@
 import { NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
 import OpenAI from 'openai'
-import { GoogleGenAI } from '@google/genai'
+import { GoogleGenerativeAI as GoogleGenAI } from '@google/generative-ai'
 import fs from 'fs'
 import path from 'path'
 import dotenv from 'dotenv'
@@ -128,14 +128,12 @@ export async function GET() {
       if (!apiKey) {
         status.gemini = { status: 'warning', latency: 0, message: 'Missing API Key' }
       } else {
-        const genAI = new GoogleGenAI({ apiKey })
+        const genAI = new GoogleGenAI(apiKey)
         // Try gemini-2.5-flash as it is verified to work
         const aiStart = Date.now()
         // Simple generation to test
-        await withTimeout(genAI.models.generateContent({
-          model: 'gemini-2.5-flash',
-          contents: 'ping'
-        }), 5000)
+        const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
+        await withTimeout(model.generateContent('ping'), 5000)
         status.gemini = { status: 'operational', latency: Date.now() - aiStart, message: 'Connected' }
       }
     } catch (error: any) {

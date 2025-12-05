@@ -2,11 +2,75 @@ import { createServer } from 'http';
 import { parse } from 'url';
 import next from 'next';
 import { Server } from 'socket.io';
+import { config } from 'dotenv';
+import { resolve, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+// Get current directory in ESM
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// CRITICAL: Load .env files in Next.js priority order
+// 1. .env.local (highest priority)
+// 2. .env.development (if NODE_ENV=development)
+// 3. .env (base)
+const isDev = process.env.NODE_ENV !== 'production';
+const envFiles = [
+  '.env.local',
+  isDev ? '.env.development' : '.env.production',
+  '.env'
+];
+
+console.log('Loading environment files from:', __dirname);
+let envLoaded = false;
+
+// Strategy: Load base files first (no override), then override files (with override)
+// Priority: .env.local > .env.development > .env
+const baseFiles = ['.env', isDev ? '.env.development' : '.env.production'];
+const overrideFiles = ['.env.local'];
+
+// Load base files (no override - first come, first serve)
+baseFiles.forEach(file => {
+  const envPath = resolve(__dirname, file);
+  try {
+    const result = config({ path: envPath, override: false });
+    if (!result.error) {
+      console.log(`✅ Loaded (base): ${file}`);
+      if (!envLoaded) envLoaded = true;
+    }
+  } catch (e) {
+    // File doesn't exist, skip
+  }
+});
+
+// Load override files (WITH override - highest priority)
+overrideFiles.forEach(file => {
+  const envPath = resolve(__dirname, file);
+  try {
+    const result = config({ path: envPath, override: true });
+    if (!result.error) {
+      console.log(`✅ Loaded (OVERRIDE): ${file}`);
+      if (!envLoaded) envLoaded = true;
+    }
+  } catch (e) {
+    // File doesn't exist, skip
+  }
+});
+
+if (!envLoaded) {
+  console.warn('⚠️ No .env files found, using process.env only');
+}
+
+// Verify environment variables loaded
+console.log('\n🔑 Environment Variables Check:');
+console.log('  OPENAI_API_KEY:', process.env.OPENAI_API_KEY ? `${process.env.OPENAI_API_KEY.substring(0, 20)}... (${process.env.OPENAI_API_KEY.length} chars)` : '❌ NOT FOUND');
+console.log('  GEMINI_API_KEY:', process.env.GEMINI_API_KEY ? `${process.env.GEMINI_API_KEY.substring(0, 20)}... (${process.env.GEMINI_API_KEY.length} chars)` : '❌ NOT FOUND');
+console.log('----------------------------------------\n');
 
 // Force disable Turbopack for Payload compatibility
 process.env.TURBOPACK = '0';
 
-const dev = process.env.NODE_ENV !== 'production';
+const dev = isDev; // Use the isDev variable defined earlier
 const hostname = '0.0.0.0';
 const port = parseInt(process.env.PORT || '3000', 10);
 

@@ -1,6 +1,6 @@
 
 import OpenAI from 'openai'
-import { GoogleGenAI } from '@google/genai'
+import { GoogleGenerativeAI as GoogleGenAI } from '@google/generative-ai'
 import dotenv from 'dotenv'
 import path from 'path'
 
@@ -37,18 +37,16 @@ async function verifyKeys() {
 
   // Test Gemini
   if (geminiKey) {
-    const genAI = new GoogleGenAI({ apiKey: geminiKey })
+    const genAI = new GoogleGenAI(geminiKey)
     try {
       const modelsToTry = ["gemini-2.5-flash", "gemini-2.5-pro"]
       
       for (const modelName of modelsToTry) {
         try {
             console.log(`Testing Gemini (${modelName})...`)
-            const result = await genAI.models.generateContent({
-              model: modelName,
-              contents: "Hello"
-            })
-            console.log(`Gemini Success (${modelName}):`, result.text)
+            const model = genAI.getGenerativeModel({ model: modelName })
+            const result = await model.generateContent("Hello")
+            console.log(`Gemini Success (${modelName}):`, result.response.text())
             break; // Stop if success
         } catch (e: any) {
             console.error(`Gemini Failed (${modelName}):`, e.message) 

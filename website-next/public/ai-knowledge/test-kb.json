@@ -1,0 +1,15 @@
+{
+  "collections": [
+    {
+      "name": "test-services",
+      "documents": [
+        {
+          "id": "test-1",
+          "title": "Test Service",
+          "content": "This is a test service for VectorStoreManager integration testing."
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2025-12-04T05:13:14.137Z"
+}

@@ -58,7 +58,6 @@ import { ContactSubmissions } from './collections/ContactSubmissions'
 import { Pages } from './src/modules/content/collections/Pages'
 import { Notifications } from './src/modules/core/collections/Notifications'
 import { Navigation } from './src/modules/core/collections/Navigation'
-import AuditLogs from './src/modules/core/collections/AuditLogs'
 import { Roles } from './src/modules/core/collections/Roles'
 import NotificationSettings from './collections/NotificationSettings'
 import GeneralSettings from './collections/GeneralSettings'
@@ -94,6 +93,9 @@ import InventorySettings from './src/modules/sales/globals/InventorySettings'
 import MarketingSettings from './src/modules/marketing/globals/MarketingSettings'
 import { HomePage } from './src/modules/content/globals/HomePage'
 import { AISettings } from './src/modules/support/globals/AISettings'
+import { AssistantSyncHistory } from './src/modules/support/collections/AssistantSyncHistory'
+import { AICostMetrics } from './src/modules/support/collections/AICostMetrics'
+import { AuditLog } from './src/modules/support/collections/AuditLog'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -157,12 +159,14 @@ export default buildConfig({
     InternalChats,
     ChannelConfigs,
     CannedResponses,
+    AssistantSyncHistory, // Phase 2: AI Configuration Management
+    AICostMetrics, // Phase 6: AI Cost Tracking & Analytics
+    AuditLog, // Phase 6: Audit Logging (Replaced old AuditLogs collection)
     TreatmentRecords,
     TreatmentCourses,
     SignedConsents,
     PushSubscriptions,
     Notifications,
-    AuditLogs,
     Suppliers,
     InventoryItems,
     StockLevels,

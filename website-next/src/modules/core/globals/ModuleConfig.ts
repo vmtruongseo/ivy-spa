@@ -93,6 +93,15 @@ const ModuleConfig: GlobalConfig = {
               },
             },
             {
+              name: 'enableAiAssistant',
+              type: 'checkbox',
+              label: 'Enable AI Assistant & Automation',
+              defaultValue: true,
+              admin: {
+                description: 'AI Assistant, Provider Health Monitoring, Vector Store, and Failover Testing.',
+              },
+            },
+            {
               name: 'enableAnalytics',
               type: 'checkbox',
               label: 'Enable Advanced Analytics',

@@ -58,6 +58,51 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
     *   **Server Side:** Fetch `finance-settings` global.
     *   **Client Side:** Use a hook (e.g., `useCurrency()`) or pass settings as props.
 
+## 🚨 TERMINAL & DEV SERVER SAFETY RULES - CRITICAL
+
+**NEVER terminate or overwrite commands on terminals running dev servers!**
+
+### VS Code on Windows Terminal Rules:
+
+1. **Identify Server Terminals:**
+   - ✅ ALWAYS check `get_terminal_output` to see which terminals are running servers
+   - ✅ Look for processes with `npm run dev`, `node server.js`, or specific PIDs
+   - ❌ NEVER run commands on terminals showing `> Ready on http://...`
+
+2. **Creating New Terminals:**
+   - ✅ ALWAYS use `run_in_terminal` with `isBackground: false` for one-off commands
+   - ✅ Create NEW terminal for long-running tasks (don't reuse server terminal)
+   - ❌ NEVER run background processes on existing server terminals
+
+3. **Server Restart Protocol:**
+   - ✅ Step 1: Kill ALL Node processes: `Get-Process | Where-Object { $_.ProcessName -eq 'node' } | Stop-Process -Force`
+   - ✅ Step 2: Wait 3 seconds: `Start-Sleep -Seconds 3`
+   - ✅ Step 3: Start in NEW terminal: `run_in_terminal` with `isBackground: true`
+   - ❌ NEVER restart server on terminal where server is already running
+
+4. **Environment Variable Updates:**
+   - ✅ Update `.env` or `.env.local` files directly
+   - ✅ Kill all Node processes to clear memory cache
+   - ✅ Start fresh server to load new environment
+   - ❌ NEVER assume env changes apply without restart
+
+5. **Common Mistake to Avoid:**
+   ```powershell
+   # ❌ WRONG - This will terminate running server!
+   # (On terminal ID where server is running)
+   npm run dev  
+   
+   # ✅ CORRECT - Kill processes first, then start in new terminal
+   Get-Process node | Stop-Process -Force
+   Start-Sleep -Seconds 3
+   # Then use run_in_terminal with isBackground: true
+   ```
+
+**Symptoms of This Mistake:**
+- Server logs show "Terminate batch job (Y/N)?"
+- Commands get corrupted with escape sequences like `\x3b`
+- Server stops responding after command execution
+
 ## ✅ BEFORE YOU CODE CHECKLIST
 
 **Always perform these checks before generating a single line of code:**
@@ -67,6 +112,7 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 3. **Design Check:** Review `.cursorrules` for color/font constraints.
 4. **File Check:** Verify you are editing `assets/js/src/` (Source), NOT `assets/js/dist/` (Output).
 5. **Role Check:** "Am I acting as a Designer, Developer, or QA right now?" (Switch if needed).
+6. **Terminal Check:** Identify which terminal is running the dev server (NEVER run commands there!).
 
 ## ✅ DEFINITION OF DONE (DoD) - CRITICAL
 

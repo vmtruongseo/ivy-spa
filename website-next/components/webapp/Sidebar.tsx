@@ -28,7 +28,14 @@ import {
   BarChart,
   Clock,
   MessageSquare,
-  Ticket
+  Ticket,
+  Bot,
+  Activity,
+  Database,
+  Zap,
+  History,
+  MessageSquareMore,
+  Search
 } from "lucide-react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import PushNotificationBell from "@/components/PushNotificationBell"
@@ -95,6 +102,17 @@ const MENU_ITEMS: MenuSection[] = [
     ]
   },
   {
+    title: "AI & Automation",
+    items: [
+      { label: "AI Chat", href: "/webapp/ai/chat", icon: Bot, roles: ['all'], module: 'enableAiAssistant' },
+      { label: "Provider Health", href: "/webapp/ai/provider-dashboard", icon: Activity, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
+      { label: "AI Settings", href: "/webapp/settings/ai-assistant", icon: Settings, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
+      { label: "Vector Store", href: "/webapp/ai/vector-store", icon: Database, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
+      { label: "Test Failover", href: "/webapp/ai/test-failover", icon: Zap, roles: ['admin', 'super-admin'], module: 'enableAiAssistant' },
+      { label: "Sync History", href: "/webapp/ai/sync-history", icon: History, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
+    ]
+  },
+  {
     title: "Support",
     items: [
       { label: "Inbox", href: "/webapp/support/inbox", icon: MessageSquare, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
@@ -119,7 +137,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
   const { isCollapsed, toggleSidebar, isMobileOpen, closeMobileSidebar } = useSidebar()
   
   // State for collapsible sections
-  const [openSections, setOpenSections] = useState<string[]>(["Operations", "Management", "System"])
+  const [openSections, setOpenSections] = useState<string[]>(["Operations", "Management", "AI & Automation", "Support", "System"])
 
   const toggleSection = (title: string) => {
     setOpenSections(prev => 
