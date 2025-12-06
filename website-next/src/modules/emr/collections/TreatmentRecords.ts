@@ -33,6 +33,33 @@ const TreatmentRecords: CollectionConfig = {
   hooks: {
     beforeChange: [
       async ({ data, req, operation, originalDoc }) => {
+        // 1. Snapshot Medical History on Create
+        if (operation === 'create' && data.customer) {
+          try {
+            const customerId = typeof data.customer === 'object' ? data.customer.id : data.customer;
+            const customer = await req.payload.findByID({
+              collection: 'customers',
+              id: customerId,
+            });
+
+            if (customer && customer.medicalHistory) {
+              const mh = customer.medicalHistory;
+              const snapshot = [
+                mh.allergies ? `Allergies: ${mh.allergies}` : null,
+                mh.medications ? `Meds: ${mh.medications}` : null,
+                mh.conditions ? `Conditions: ${mh.conditions}` : null,
+                mh.contraindications ? `Contraindications: ${Array.isArray(mh.contraindications) ? mh.contraindications.join(', ') : mh.contraindications}` : null,
+                mh.notes ? `Notes: ${mh.notes}` : null,
+              ].filter(Boolean).join('\n');
+
+              data.medicalHistorySnapshot = snapshot || 'No significant medical history recorded.';
+            }
+          } catch (error) {
+            console.error('Error creating medical history snapshot:', error);
+            // Don't block creation, just log
+          }
+        }
+
         if (operation === 'update') {
           const user = req.user;
           // Allow admins to bypass the lock

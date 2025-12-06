@@ -28,14 +28,19 @@ Manages clinical data, treatment plans, and medical compliance.
 
 ## Data Schema
 - **Collection**: `TreatmentRecords`
-    - `booking`
-    - `diagnosis`, `treatmentDetails`
-    - `images`
-    - `signedByTherapist`, `signedAt`, `isLocked`
+    - `booking`: Link to the appointment.
+    - `customer`, `staff`: Linked entities.
+    - `diagnosis`, `treatmentDetails`: Clinical notes (SOAP).
+    - `parameters`: Device settings (Machine, Energy, Spot Size).
+    - `consumablesUsed`: Inventory tracking linked to treatment.
+    - `images`: Before/After photos with captions.
+    - `medicalHistorySnapshot`: Frozen copy of patient's history at time of treatment.
+    - `signedByTherapist`, `signedAt`, `isLocked`: Compliance fields.
 - **Collection**: `TreatmentCourses`
     - `customer`
     - `service`
     - `totalSessions`, `completedSessions`
+    - `status`: Planned, Active, Completed.
 - **Global**: `ClinicalSettings`
     - `enableRecordLocking`
     - `lockAfterHours`

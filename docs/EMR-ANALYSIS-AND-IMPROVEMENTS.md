@@ -27,38 +27,25 @@ The current EMR system is **Basic** and primarily focused on **Intake & Complian
     *   **Compliance:** Checks for `SignedConsents` with `mediaConsentScope: 'marketing'` before allowing `isPublic: true`.
     *   **Limitation:** Loosely coupled with actual clinical treatment data.
 
-## 2. Identified Gaps
+## 2. Identified Gaps & Implementation Status
 
-| Feature | Current Status | Risk / Impact |
+| Feature | Current Status | Implementation Notes |
 | :--- | :--- | :--- |
-| **Clinical Notes (SOAP)** | ❌ Missing | Providers rely on unstructured "Notes" or memory. No legal record of *exact* treatment parameters (e.g., Laser Fluence, Shot Count). |
-| **Treatment Logs** | ❌ Missing | Cannot track which specific batch of Botox was used (Safety/Recall risk). |
-| **Face Mapping** | ❌ Missing | No visual record of injection sites or specific problem areas. |
-| **Prescriptions** | ❌ Missing | No structured way to issue or track home-care product prescriptions. |
-| **History Versioning** | ⚠️ Weak | Overwriting/Appending text fields makes it hard to see *when* a medical condition changed. |
+| **Clinical Notes (SOAP)** | ✅ Implemented | Available in `TreatmentRecords` (diagnosis, treatmentDetails). |
+| **Treatment Logs** | ✅ Implemented | `parameters` field tracks device settings (Fluence, Shot Count). |
+| **Consumables Tracking** | ✅ Implemented | `consumablesUsed` links to Inventory. |
+| **History Versioning** | ✅ Implemented | Payload Versions enabled (`maxPerDoc: 50`). |
+| **Face Mapping** | ❌ Missing | Pending UI implementation (Canvas component). |
+| **Prescriptions** | ❌ Missing | No structured way to issue home-care product prescriptions. |
 
 ## 3. Proposed Improvements (Phase 4 Implementation)
 
-### 3.1. New Collection: `ClinicalRecords` (Treatment Notes)
+### 3.1. Refinement: `TreatmentRecords` (Formerly ClinicalRecords)
 
-Create a dedicated collection for clinical documentation of each visit.
+The collection `TreatmentRecords` has been implemented and covers most requirements.
 
-*   **Location:** `src/modules/emr/collections/ClinicalRecords.ts` (New Module: `emr` or inside `service-ops`)
-*   **Fields:**
-    *   `booking`: Relationship to `bookings`.
-    *   `customer`: Relationship to `customers`.
-    *   `provider`: Relationship to `users` (Staff).
-    *   `date`: Datetime.
-    *   **SOAP Structure:**
-        *   `subjective`: Patient's stated concerns/pain level.
-        *   `objective`: Provider's observations (redness, swelling).
-        *   `assessment`: Diagnosis / Skin Analysis.
-        *   `plan`: Treatment performed.
-    *   **Treatment Specifics (Array/Blocks):**
-        *   *Laser:* Machine Name, Wavelength, Fluence (J/cm²), Pulse Width (ms), Spot Size, Shot Count.
-        *   *Injectable:* Product Name, Batch #, Units/Volume, Injection Depth.
-        *   *Facial:* Products used, Mask type, Peel strength.
-    *   **Post-Care:** Instructions given, Next visit recommendation.
+*   **Location:** `src/modules/emr/collections/TreatmentRecords.ts`
+*   **Action:** Ensure `medicalHistorySnapshot` is automatically populated via hooks to provide a safety context for every treatment.
 
 ### 3.2. Enhanced Medical History Tracking
 
