@@ -17,7 +17,14 @@ const Products: CollectionConfig = {
     },
   },
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => {
+      if (user) return true; // Authenticated users (staff) can see all
+      return {
+        isInternal: {
+          not_equals: true,
+        },
+      };
+    },
     create: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
     update: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
     delete: isAdmin,
@@ -50,6 +57,16 @@ const Products: CollectionConfig = {
       unique: true,
       admin: {
         position: 'sidebar',
+      },
+    },
+    {
+      name: 'isInternal',
+      type: 'checkbox',
+      label: 'Internal Product (Not Public)',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'If checked, this product (e.g., Medicine) will NOT appear on the public website.',
       },
     },
     {

@@ -1,5 +1,6 @@
 import { CollectionConfig, APIError } from 'payload';
 import { canReadMedicalRecords, isAdmin } from '@/lib/access';
+import { checkContraindications } from '@/src/modules/service-ops/hooks/checkContraindications';
 
 const TreatmentRecords: CollectionConfig = {
   slug: 'treatment-records',
@@ -32,6 +33,7 @@ const TreatmentRecords: CollectionConfig = {
   },
   hooks: {
     beforeChange: [
+      checkContraindications,
       async ({ data, req, operation, originalDoc }) => {
         // 1. Snapshot Medical History on Create
         if (operation === 'create' && data.customer) {
@@ -209,6 +211,34 @@ const TreatmentRecords: CollectionConfig = {
         {
           name: 'quantity',
           type: 'number',
+        },
+      ],
+    },
+    {
+      name: 'prescriptions',
+      type: 'array',
+      label: 'Home Care Prescriptions',
+      fields: [
+        {
+          name: 'product',
+          type: 'relationship',
+          relationTo: 'products',
+          required: true,
+        },
+        {
+          name: 'dosage',
+          type: 'text',
+          label: 'Dosage (e.g., Apply twice daily)',
+          required: true,
+        },
+        {
+          name: 'duration',
+          type: 'text',
+          label: 'Duration (e.g., 7 days)',
+        },
+        {
+          name: 'notes',
+          type: 'textarea',
         },
       ],
     },

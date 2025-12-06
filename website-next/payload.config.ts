@@ -9,7 +9,8 @@ import { fileURLToPath } from 'url'
 
 import Users from './collections/Users'
 import Media from './collections/Media'
-import Services from './collections/Services'
+// import Services from './collections/Services' // Moved to Modular
+import Services from './src/modules/service-ops/collections/Services'
 import Categories from './collections/Categories'
 import Products from './src/modules/sales/collections/Products'
 import Reviews from './src/modules/content/collections/Reviews'

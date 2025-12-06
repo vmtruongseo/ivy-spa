@@ -4,6 +4,7 @@ import { sendBookingNotifications } from '../hooks/sendBookingNotifications';
 import { updateStatusHistory } from '../hooks/updateStatusHistory';
 import { deductConsumablesOnBooking } from '../hooks/deductConsumablesOnBooking';
 import { syncCustomerFromBooking } from '../hooks/syncCustomerFromBooking';
+import { checkContraindications } from '../hooks/checkContraindications';
 import { populateAuthors } from '../../core/hooks/populateAuthors';
 import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
 
@@ -25,7 +26,7 @@ const Bookings: CollectionConfig = {
     delete: isAdmin,
   },
   hooks: {
-    beforeChange: [updateStatusHistory, populateAuthors],
+    beforeChange: [updateStatusHistory, populateAuthors, checkContraindications],
     afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking, syncCustomerFromBooking],
   },
   indexes: [
