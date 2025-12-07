@@ -31,6 +31,29 @@ const ModuleConfig: GlobalConfig = {
           ],
         },
         {
+          label: 'Service Ops',
+          fields: [
+            {
+              name: 'defaultPackageValidity',
+              type: 'number',
+              label: 'Default Package Validity (Days)',
+              defaultValue: 365,
+              admin: {
+                description: 'Default expiration days for new packages.',
+              },
+            },
+            {
+              name: 'autoCompletePackage',
+              type: 'checkbox',
+              label: 'Auto-Complete Packages',
+              defaultValue: true,
+              admin: {
+                description: 'Automatically mark package as "Completed" when sessions reach 0.',
+              },
+            },
+          ],
+        },
+        {
           label: 'Core Modules',
           fields: [
             {

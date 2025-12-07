@@ -3,9 +3,10 @@
 import React, { useState } from 'react';
 import { Service } from '@/payload-types';
 import { Button } from "@/components/ui/button";
-import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye } from "lucide-react";
+import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Sparkles } from "lucide-react";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import ItemImage from "@/components/ui/item-image";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,6 +28,7 @@ import Link from 'next/link';
 import SearchInput from "@/components/admin/SearchInput";
 import Pagination from "@/components/admin/Pagination";
 import { useRouter } from 'next/navigation';
+import ServiceCreateDialog from './service-create-dialog';
 
 interface ServiceListClientProps {
   data: Service[];
@@ -87,10 +89,7 @@ export default function ServiceListClient({
           </div>
           
           {permissions.canCreate && (
-            <Button size="sm" className="gap-2 bg-ivy-primary hover:bg-ivy-primary/90 text-white" onClick={() => router.push('/admin/collections/services/create')}>
-              <Plus size={16} />
-              <span className="hidden sm:inline">Create Service</span>
-            </Button>
+            <ServiceCreateDialog />
           )}
         </div>
       </div>
@@ -119,20 +118,12 @@ export default function ServiceListClient({
                 {data.map((service) => (
                   <TableRow key={service.id}>
                     <TableCell>
-                      <div className="relative w-12 h-12 rounded-md overflow-hidden bg-gray-100">
-                        {service.image && typeof service.image === 'object' && service.image.url ? (
-                          <Image 
-                            src={service.image.url} 
-                            alt={getLocalized(service.name)} 
-                            fill 
-                            className="object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-gray-300">
-                            <LayoutGrid size={20} />
-                          </div>
-                        )}
-                      </div>
+                      <ItemImage 
+                        image={service.image as any} 
+                        alt={getLocalized(service.name)} 
+                        className="w-12 h-12 rounded-md"
+                        fallbackIcon={Sparkles}
+                      />
                     </TableCell>
                     <TableCell className="font-medium">
                       {getLocalized(service.name)}
@@ -158,19 +149,13 @@ export default function ServiceListClient({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {data.map((service) => (
               <Card key={service.id} className="overflow-hidden hover:shadow-md transition-shadow flex flex-col">
-                <div className="relative aspect-[4/3] bg-gray-100">
-                  {service.image && typeof service.image === 'object' && service.image.url ? (
-                    <Image 
-                      src={service.image.url} 
-                      alt={getLocalized(service.name)} 
-                      fill 
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-300">
-                      <LayoutGrid size={32} />
-                    </div>
-                  )}
+                <div className="relative">
+                  <ItemImage 
+                    image={service.image as any} 
+                    alt={getLocalized(service.name)} 
+                    className="aspect-[4/3] w-full"
+                    fallbackIcon={Sparkles}
+                  />
                   <div className="absolute top-2 right-2">
                     <ServiceActions id={service.id} permissions={permissions} variant="ghost" />
                   </div>
@@ -225,7 +210,7 @@ function ServiceActions({ id, permissions, variant = "ghost" }: { id: string, pe
         </DropdownMenuItem>
         {permissions.canUpdate && (
           <DropdownMenuItem asChild>
-            <Link href={`/admin/collections/services/${id}`} className="flex items-center cursor-pointer">
+            <Link href={`/webapp/services/${id}/edit`} className="flex items-center cursor-pointer">
               <Edit className="mr-2 h-4 w-4" /> Edit
             </Link>
           </DropdownMenuItem>

@@ -9,6 +9,7 @@ import { ArrowLeft, Calendar, Clock, MapPin } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import BookingEditDialog from './booking-edit-dialog';
 
 interface BookingDetailViewProps {
   booking: Booking;
@@ -52,6 +53,7 @@ export default function BookingDetailView({ booking }: BookingDetailViewProps) {
           </div>
         </div>
         <div className="flex gap-2 items-center">
+           <BookingEditDialog booking={booking} />
            <BookingStatusSelector 
              bookingId={booking.id} 
              currentStatus={booking.status as any} 

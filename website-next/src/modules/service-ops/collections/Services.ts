@@ -19,8 +19,8 @@ const Services: CollectionConfig = {
   },
   access: {
     read: ({ req: { user } }) => {
-      // If internal, only allow staff/admin
-      // If public, allow everyone
+      if (user) return true;
+      
       return {
         or: [
           {
@@ -33,8 +33,6 @@ const Services: CollectionConfig = {
               exists: false,
             },
           },
-          ...(user ? [{}] : []), // If user exists (authenticated), allow reading everything? Or check roles?
-          // Better: If user is staff, allow reading internal.
         ],
       }
     },
@@ -84,6 +82,19 @@ const Services: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: 'If checked, this service will NOT appear on the public website.',
+      },
+    },
+    {
+      name: 'classification',
+      type: 'select',
+      required: true,
+      defaultValue: 'wellness',
+      options: [
+        { label: 'Wellness (Spa/Relax)', value: 'wellness' },
+        { label: 'Clinical (Medical/Treatment)', value: 'clinical' },
+      ],
+      admin: {
+        description: 'Clinical services require EMR & Consent Forms. Wellness services are simplified.',
       },
     },
     {

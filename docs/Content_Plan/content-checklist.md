@@ -1,8 +1,8 @@
 # IVY BEAUTY & SPA - CONTENT FILL CHECKLIST
 
-**Generated:** January 12, 2025 (Updated)  
-**Total Pages:** 98 Services + 7 Main Pages = 105+  
-**Languages:** Vietnamese (VI) + English (EN)  
+**Generated:** January 12, 2025 (Updated)
+**Total Pages:** 98 Services + 7 Main Pages = 105+
+**Languages:** Vietnamese (VI) + English (EN)
 **Status Legend:** ❌ Not Started | 🟡 In Progress | ✅ Completed
 
 ---
@@ -10,6 +10,7 @@
 ## 📚 DOCUMENTATION & TEMPLATES
 
 ### ✅ Hệ Thống Hướng Dẫn Đã Hoàn Thành
+
 - ✅ **CONTENT-SUBMISSION-GUIDE.md** - Hướng dẫn chi tiết 800+ dòng
 - ✅ **SERVICE-CONTENT-TEMPLATE.csv** - Template 60+ fields
 - ✅ **FAQ-CONTENT-TEMPLATE.csv** - Template FAQ với ví dụ mẫu
@@ -17,6 +18,7 @@
 - ✅ **SERVICE-DATA-COMPLIANCE-REPORT.md** - Báo cáo data quality
 
 ### 📖 Đọc Trước Khi Bắt Đầu
+
 1. **CONTENT-SUBMISSION-GUIDE.md** (30-45 phút) - BẮT BUỘC
 2. **SERVICE-CONTENT-TEMPLATE.csv** - Download và mở Excel
 3. **FAQ-CONTENT-TEMPLATE.csv** - Download để tham khảo
@@ -26,15 +28,16 @@
 
 ## 📊 PROGRESS SUMMARY
 
-| Category | Total | Not Started | In Progress | Completed | Priority |
-|----------|-------|-------------|-------------|-----------|----------|
-| **Main Pages** | 7 | 7 | 0 | 0 | 🔴 Critical |
-| **Service Pages - Phase 1** | 20 | 20 | 0 | 0 | 🔴 Critical |
-| **Service Pages - Phase 2** | 40 | 40 | 0 | 0 | 🟡 High |
-| **Service Pages - Phase 3** | 38 | 38 | 0 | 0 | 🟢 Medium |
-| **TOTAL** | **105** | **105** | **0** | **0** | - |
+| Category                          | Total         | Not Started   | In Progress | Completed   | Priority    |
+| --------------------------------- | ------------- | ------------- | ----------- | ----------- | ----------- |
+| **Main Pages**              | 7             | 7             | 0           | 0           | 🔴 Critical |
+| **Service Pages - Phase 1** | 20            | 20            | 0           | 0           | 🔴 Critical |
+| **Service Pages - Phase 2** | 40            | 40            | 0           | 0           | 🟡 High     |
+| **Service Pages - Phase 3** | 38            | 38            | 0           | 0           | 🟢 Medium   |
+| **TOTAL**                   | **105** | **105** | **0** | **0** | -           |
 
 ### 📈 Data Quality Score (Current)
+
 ```
 Overall:         85/100 ⚠️
 Core Info:       95/100 ✅
@@ -47,6 +50,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ```
 
 ### 🎯 Content Needed (Total)
+
 - **FAQs:** 550 questions (5-7 per service × 98)
 - **Benefits:** 400 items (3-5 per service × 98)
 - **Descriptions:** 196 texts (short + full × 98)
@@ -57,14 +61,17 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 🚀 3-PHASE ROADMAP
 
 ### 📌 PHASE 1 - CRITICAL (Week 1-2)
+
 **Goal:** 20 dịch vụ phổ biến nhất + Main pages
 
 **Services Priority:**
+
 - 10 Professional Facials ⭐
 - 5 Medical Skin Treatments ⭐
 - 5 Permanent Makeup ⭐
 
 **Deliverables:**
+
 - 20 complete service entries
 - 100-140 FAQs (5-7 per service)
 - 60-100 Benefits (3-5 per service)
@@ -74,15 +81,18 @@ FAQ:              0/100 ❌ (0/98 services have)
 **Target Date:** _____________
 
 ### 📌 PHASE 2 - HIGH PRIORITY (Week 3-6)
+
 **Goal:** 40 dịch vụ tiếp theo
 
 **Services Priority:**
+
 - 10 Body Treatments
 - 10 Relaxation Massage
 - 10 Eyelash Extensions
 - 10 Waxing
 
 **Deliverables:**
+
 - 40 complete service entries
 - 200-280 FAQs
 - 120-200 Benefits
@@ -91,15 +101,18 @@ FAQ:              0/100 ❌ (0/98 services have)
 **Target Date:** _____________
 
 ### 📌 PHASE 3 - MEDIUM PRIORITY (Week 7-12)
+
 **Goal:** 38 dịch vụ còn lại
 
 **Services Priority:**
+
 - 15 Laser Hair Removal
 - 10 Value Packages
 - 5 Advanced Treatments
 - 8 Remaining services
 
 **Deliverables:**
+
 - 38 complete service entries
 - 190-266 FAQs
 - 114-190 Benefits
@@ -114,27 +127,33 @@ FAQ:              0/100 ❌ (0/98 services have)
 ### ✅ Required Fields (BẮT BUỘC)
 
 #### 1. Core Information
+
 - [ ] Service ID (slug format, lowercase, dashes)
 - [ ] Service Name (VI + EN)
 - [ ] Category ID (select from 12 categories)
 
 #### 2. Description
+
 - [ ] Short Description (50-80 chars, VI + EN)
 - [ ] Full Description (150-300 chars, VI + EN)
 
 #### 3. Pricing
+
 - [ ] Price Type (single/range/package)
 - [ ] Base Price ($CAD)
 - [ ] Display Format (VI + EN)
 
 #### 4. Duration
+
 - [ ] Duration (minutes)
 
 #### 5. Images
+
 - [ ] Hero Image (1200×600px, <200KB)
 - [ ] Hero Image Alt Text (VI + EN)
 
 #### 6. Benefits (3-5 items)
+
 - [ ] Benefit 1: Icon + Title + Description (VI + EN)
 - [ ] Benefit 2: Icon + Title + Description (VI + EN)
 - [ ] Benefit 3: Icon + Title + Description (VI + EN)
@@ -142,6 +161,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - [ ] Benefit 5: Icon + Title + Description (VI + EN) - Optional
 
 #### 7. FAQ (5-7 questions)
+
 - [ ] FAQ 1: Có đau không? / Is it painful?
 - [ ] FAQ 2: Bao lâu thấy kết quả? / How long for results?
 - [ ] FAQ 3: Có tác dụng phụ không? / Any side effects?
@@ -151,24 +171,28 @@ FAQ:              0/100 ❌ (0/98 services have)
 - [ ] FAQ 7: Service-specific question (VI + EN) - Optional
 
 #### 8. SEO
+
 - [ ] Meta Title (50-60 chars, VI + EN)
 - [ ] Meta Description (150-160 chars, VI + EN)
 
 ### ⚠️ Recommended Fields (NÊN CÓ)
 
 #### 9. Gallery Images
+
 - [ ] Gallery Image 1 (800×600px, equipment/facility/process)
 - [ ] Gallery Image 2 (800×600px)
 - [ ] Gallery Image 3 (800×600px)
 - [ ] Image Captions (VI + EN)
 
 #### 10. Before/After Images
+
 - [ ] Before/After Pair 1 (600×600px each)
 - [ ] Before/After Pair 2 (600×600px each)
 - [ ] Before/After Pair 3 (600×600px each)
 - [ ] Captions with dates (VI + EN)
 
 #### 11. Highlights (3-4 items)
+
 - [ ] Highlight 1: Icon + Text (2-4 words, VI + EN)
 - [ ] Highlight 2: Icon + Text (VI + EN)
 - [ ] Highlight 3: Icon + Text (VI + EN)
@@ -177,22 +201,27 @@ FAQ:              0/100 ❌ (0/98 services have)
 ### ❌ Optional Fields (TÙY CHỌN)
 
 #### 12. Process Steps (4-6 steps)
+
 - [ ] Step 1: Number + Title + Description + Duration
 - [ ] Step 2-6: (Optional)
 
 #### 13. Technology
+
 - [ ] Technology Name (VI + EN)
 - [ ] Manufacturer
 - [ ] Certifications (array)
 - [ ] Tech Description (VI + EN)
 
 #### 14. Contraindications
+
 - [ ] List of contraindications (VI + EN array)
 
 #### 15. Aftercare
+
 - [ ] Aftercare instructions (VI + EN array)
 
 #### 16. Metadata
+
 - [ ] Sessions (if package)
 - [ ] Sessions Included
 - [ ] Session Note (VI + EN)
@@ -204,24 +233,28 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 💡 CONTENT WRITING GUIDELINES
 
 ### Tone of Voice - ✅ DO
+
 - **Chuyên nghiệp nhưng gần gũi** - Professional but approachable
-- **Tập trung vào lợi ích** - Benefit-focused  
+- **Tập trung vào lợi ích** - Benefit-focused
 - **Dùng động từ mạnh** - Strong verbs
 - **Tạo hình ảnh** - Paint a picture
 
 ### Tone of Voice - ❌ DON'T
+
 - **Quá kỹ thuật** - Too technical
 - **Quá hứa** - Over-promise
 - **So sánh tiêu cực** - Negative comparisons
 - **Từ ngữ y khoa phức tạp** - Complex medical terms
 
 ### Image Requirements
+
 - **Hero:** 1200×600px, < 200KB, JPG/WebP
 - **Gallery:** 800×600px, 3-5 ảnh per service
 - **Before/After:** 600×600px, 3-5 cặp per service
 - **Quality:** Sáng đủ, nét, chuyên nghiệp, có watermark logo IVY
 
 ### FAQ Structure
+
 - **5 Common Questions:** Dùng cho MỌI dịch vụ (pain, results, side effects, contraindications, preparation)
 - **2-3 Specific Questions:** Riêng cho từng dịch vụ (technology, comparison, use cases)
 - **Length:** 50-150 từ mỗi câu trả lời
@@ -234,6 +267,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ### PROFESSIONAL FACIALS (10 services)
 
 #### 1. Skin Analysis (FREE)
+
 - **ID:** `skin-analysis`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -242,6 +276,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 2. Ivy's Signature Facial ⭐
+
 - **ID:** `ivy-signature-facial`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -251,6 +286,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 3. HydraFacial ⭐⭐⭐
+
 - **ID:** `hydrafacial`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical (BEST SELLER)
@@ -261,6 +297,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 4. Lift & Tone Facial
+
 - **ID:** `lift-tone-facial`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -270,6 +307,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 5. Detox CO₂ Facial
+
 - **ID:** `detox-co2-facial`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -279,6 +317,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 6. Snow White Brightening Facial
+
 - **ID:** `snow-white-facial`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -288,6 +327,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 7. Nano Diamond Silk Facial
+
 - **ID:** `nano-diamond-silk`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -297,6 +337,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 8. 24K Pure Gold Facial
+
 - **ID:** `24k-gold-facial`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -306,6 +347,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 9. Eye Collagen Treatment
+
 - **ID:** `eye-collagen-treatment`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -315,6 +357,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 10. Back Facial
+
 - **ID:** `back-facial`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -326,6 +369,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ### MEDICAL SKIN TREATMENTS (5 services)
 
 #### 11. Skin Detox
+
 - **ID:** `skin-detox`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -335,6 +379,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 12. Skin Renewal Treatment
+
 - **ID:** `skin-renewal`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -344,6 +389,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 13. VIP Whitening Program
+
 - **ID:** `vip-whitening`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -353,6 +399,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 14. Melasma & Freckles Solution
+
 - **ID:** `melasma-freckles`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -362,6 +409,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 15. Ivy Signature Package
+
 - **ID:** `ivy-signature-package`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -373,6 +421,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ### PERMANENT MAKEUP (5 services)
 
 #### 16. Ombre Shading Brows ⭐
+
 - **ID:** `phun-may-ombre`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical (POPULAR)
@@ -382,6 +431,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 17. Collagen Lip Tattoo ⭐
+
 - **ID:** `phun-moi-collagen`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical (POPULAR)
@@ -392,6 +442,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 18. Laser Removal & Correction
+
 - **ID:** `xoa-xam-cu`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -401,6 +452,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 19. Brows Correction
+
 - **ID:** `brows-correction`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -410,6 +462,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Deadline:** _____________
 
 #### 20. Eyeliner (Top)
+
 - **ID:** `phun-mi-digital`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -423,6 +476,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 💆 SERVICE PAGES - PHASE 2 (40 Services - HIGH PRIORITY)
 
 ### BODY TREATMENTS (10 services)
+
 - Full Body Whitening Scrub
 - Underarm Odor & Brightening
 - Arms Folliculitis Treatment
@@ -431,6 +485,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - (+ 5 more services)
 
 ### RELAXATION MASSAGE (10 services)
+
 - Herbal & Hot Stone Massage ⭐
 - Full Body Massage
 - Foot Reflexology
@@ -440,6 +495,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 **Example:** See FAQ-CONTENT-TEMPLATE.csv for Massage Body example
 
 ### EYELASH EXTENSIONS (10 services)
+
 - Mega Volume Full Set
 - Volume Full Set
 - Classic Full Set
@@ -451,6 +507,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - (+ 2 more services)
 
 ### WAXING (10 services)
+
 - Full Body Waxing
 - Brazilian Waxing
 - Bikini Waxing
@@ -465,6 +522,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 💆 SERVICE PAGES - PHASE 3 (38 Services - MEDIUM PRIORITY)
 
 ### LASER HAIR REMOVAL (15 services)
+
 - Face Laser
 - Full Body Laser
 - Bikini Laser
@@ -472,18 +530,21 @@ FAQ:              0/100 ❌ (0/98 services have)
 - (+ 11 more services)
 
 ### VALUE PACKAGES (10 services)
+
 - Bridal Package
 - Monthly Care Package
 - Seasonal Package
 - (+ 7 more services)
 
 ### ADVANCED TREATMENTS (5 services)
+
 - Acne Scar Treatment
 - Back Acne & Folliculitis
 - XERF Skin Lifting
 - (+ 2 more services)
 
 ### OTHER (8 services)
+
 - Head Spa
 - Various specialized treatments
 
@@ -492,6 +553,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 🏠 MAIN PAGES (7 pages)
 
 ### 1. Homepage
+
 - **URL:** `/` (VI), `/en/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -515,6 +577,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 2. About IVY BEAUTY AND SPA
+
 - **URL:** `/about/` (VI), `/en/about/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -541,6 +604,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 3. Services Hub
+
 - **URL:** `/services/` (VI), `/en/services/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -563,6 +627,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 4. Reviews Hub
+
 - **URL:** `/reviews/` (VI), `/en/reviews/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -583,6 +648,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 5. Blog Hub
+
 - **URL:** `/blog/` (VI), `/en/blog/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -602,6 +668,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 6. Video Hub
+
 - **URL:** `/videos/` (VI), `/en/videos/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -621,6 +688,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 7. Contact / Booking
+
 - **URL:** `/contact/` (VI), `/en/contact/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -644,6 +712,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 8. Sitemap Page
+
 - **URL:** `/sitemap/` (VI), `/en/sitemap/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Low
@@ -662,6 +731,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 💆 SERVICE PAGES - CATEGORY 1: CHĂM SÓC DA MẶT (4 pages)
 
 ### 1.1. Nâng cơ với Microcurrent & RF
+
 - **URL:** `/services/facial-care/microcurrent-rf-lifting/` (VI), `/en/services/facial-care/microcurrent-rf-lifting/` (EN)
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -691,6 +761,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 1.2. Tăng sinh Collagen liệu trình vàng 24K
+
 - **URL:** `/services/facial-care/24k-gold-collagen/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -720,6 +791,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 1.3. Tái tạo sợi Collagen Nano Diamond Silk
+
 - **URL:** `/services/facial-care/nano-diamond-silk/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -749,6 +821,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 1.4. Loại bỏ tạp chất & cấp ẩm công nghệ xoáy hút
+
 - **URL:** `/services/facial-care/hydra-vortex/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -780,6 +853,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 💆 SERVICE PAGES - CATEGORY 2: CHĂM SÓC & ĐIỀU TRỊ DA (3 pages)
 
 ### 2.1. Skin Tightening Treatment – Salmon PDRN 8%
+
 - **URL:** `/services/skin-treatment/salmon-pdrn/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -809,6 +883,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 2.2. Whitening Treatment – Collagen & Vitamin C
+
 - **URL:** `/services/skin-treatment/whitening-collagen-vitamin-c/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -838,6 +913,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 2.3. Pick Me Up Treatment – Nano Needling phục hồi
+
 - **URL:** `/services/skin-treatment/nano-needling/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -869,6 +945,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 🧘 SERVICE PAGES - CATEGORY 3: CHĂM SÓC CƠ THỂ (4 pages)
 
 ### 3.1. Full Body Whitening Scrub
+
 - **URL:** `/services/body-care/full-body-whitening-scrub/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -879,7 +956,7 @@ FAQ:              0/100 ❌ (0/98 services have)
   - [ ] Service overview
   - [ ] Key benefits
   - [ ] Treatment process
-  - [ ] Products used
+  - [ ] Technology/products used
   - [ ] Who is this for
   - [ ] Duration & frequency
   - [ ] Expected results
@@ -898,6 +975,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 3.2. Armpit Odor & Darkening Treatment
+
 - **URL:** `/services/body-care/armpit-treatment/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -926,6 +1004,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 3.3. Arms Folliculitis Treatment
+
 - **URL:** `/services/body-care/arms-folliculitis/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -954,6 +1033,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 3.4. Back Acne & Folliculitis Treatment
+
 - **URL:** `/services/body-care/back-acne/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -984,6 +1064,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 💋 SERVICE PAGES - CATEGORY 4: PHUN XĂM THẨM MỸ (6 pages)
 
 ### 4.1. Ombre Shading Brows
+
 - **URL:** `/services/permanent-makeup/ombre-shading-brows/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -1015,6 +1096,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 4.2. Xóa màu Laser & chỉnh sửa dáng mày
+
 - **URL:** `/services/permanent-makeup/laser-removal/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1044,6 +1126,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 4.3. Brows Correction
+
 - **URL:** `/services/permanent-makeup/brows-correction/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1071,6 +1154,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 4.4. Lip Tattoo – Phun môi tự nhiên
+
 - **URL:** `/services/permanent-makeup/lip-tattoo/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -1102,6 +1186,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 4.5. Eyeliner – Phun mí trên
+
 - **URL:** `/services/permanent-makeup/eyeliner-top/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1131,6 +1216,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 4.6. Bottom Eyeliner – Phun mí dưới
+
 - **URL:** `/services/permanent-makeup/eyeliner-bottom/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1162,6 +1248,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 🧖 SERVICE PAGES - CATEGORY 5: LIỆU PHÁP THƯ GIÃN (3 pages)
 
 ### 5.1. Massage thảo dược & đá nóng
+
 - **URL:** `/services/relaxation/herbal-hot-stone-massage/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1191,6 +1278,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 5.2. Gội đầu dưỡng sinh
+
 - **URL:** `/services/relaxation/head-spa/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1220,6 +1308,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 5.3. Belly Contouring – Giảm mỡ & săn cơ
+
 - **URL:** `/services/relaxation/belly-contouring/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1251,6 +1340,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 👁️ SERVICE PAGES - CATEGORY 6: NỐI MI (8 pages)
 
 ### 6.1. Mega Volume Full Set
+
 - **URL:** `/services/lash-extensions/mega-volume-full/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -1280,6 +1370,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 6.2. Re-fill Mega Volume
+
 - **URL:** `/services/lash-extensions/mega-volume-refill/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1302,6 +1393,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 6.3. Volume Full Set
+
 - **URL:** `/services/lash-extensions/volume-full/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -1331,6 +1423,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 6.4. Classic Full Set
+
 - **URL:** `/services/lash-extensions/classic-full/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -1360,6 +1453,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 6.5. Re-fill Volume
+
 - **URL:** `/services/lash-extensions/volume-refill/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1382,6 +1476,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 6.6. Re-fill Classic
+
 - **URL:** `/services/lash-extensions/classic-refill/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1404,6 +1499,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 6.7. Lash Tint – Nhuộm mi
+
 - **URL:** `/services/lash-extensions/lash-tint/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1429,6 +1525,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 6.8. Lash Lift – Uốn mi tự nhiên
+
 - **URL:** `/services/lash-extensions/lash-lift/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1456,6 +1553,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## ⭐ REVIEW PAGES (5 pages)
 
 ### 1. Permanent Makeup Reviews
+
 - **URL:** `/reviews/permanent-makeup/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1472,6 +1570,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 2. Facial Care Reviews
+
 - **URL:** `/reviews/facial-care/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1488,6 +1587,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 3. Skin Treatment Reviews
+
 - **URL:** `/reviews/skin-treatment/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1504,6 +1604,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 4. Anti-Aging Reviews
+
 - **URL:** `/reviews/anti-aging/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1520,6 +1621,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 5. Before/After Gallery
+
 - **URL:** `/reviews/before-after/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -1542,6 +1644,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 📰 BLOG CATEGORY PAGES (3 pages)
 
 ### 1. Tin tức – Sự kiện (News & Events)
+
 - **URL:** `/blog/news-events/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1561,6 +1664,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 2. Ưu đãi mới nhất (Latest Promotions)
+
 - **URL:** `/blog/promotions/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -1580,6 +1684,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ---
 
 ### 3. Kiến thức làm đẹp (Beauty Knowledge)
+
 - **URL:** `/blog/beauty-knowledge/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1608,16 +1713,19 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 📞 SUPPORT & RESOURCES
 
 ### Technical Support
+
 - **Email:** tech@ivybeautyspa.ca
 - **Phone:** [PHONE NUMBER]
 - **Issues:** Template không mở, file lỗi, format sai
 
 ### Content Questions
-- **Email:** content@ivybeautyspa.ca  
+
+- **Email:** content@ivybeautyspa.ca
 - **Phone:** [PHONE NUMBER]
 - **Issues:** Không biết viết gì, tone chưa đúng, cần review
 
 ### Image Submission
+
 - **Upload:** [Google Drive Link]
 - **Email:** images@ivybeautyspa.ca
 - **Format:** [service-id]-hero.jpg, [service-id]-gallery-1.jpg, etc.
@@ -1627,6 +1735,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## ✅ FINAL CHECKLIST
 
 ### Before Starting
+
 - [ ] Đã đọc CONTENT-SUBMISSION-GUIDE.md (30-45 phút)
 - [ ] Đã tải SERVICE-CONTENT-TEMPLATE.csv
 - [ ] Đã tải FAQ-CONTENT-TEMPLATE.csv
@@ -1634,6 +1743,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - [ ] Đã chuẩn bị danh sách dịch vụ ưu tiên
 
 ### Per Service Completed
+
 - [ ] Core fields đầy đủ (ID, Name, Category, Price, Duration)
 - [ ] Short description 50-80 chars (VI + EN)
 - [ ] Full description 150-300 chars (VI + EN)
@@ -1646,6 +1756,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - [ ] Đã review lại 1 lần
 
 ### Before Submission
+
 - [ ] Tất cả trường ✅ đã điền
 - [ ] Format CSV UTF-8 đúng
 - [ ] File name: [service-id]-content.csv
@@ -1658,6 +1769,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 🎯 EXPECTED OUTCOMES
 
 ### After Phase 1 (Week 1-2)
+
 - ✅ 20 dịch vụ phổ biến nhất có content đầy đủ
 - ✅ 100-140 FAQs chất lượng cao
 - ✅ 60-100 Benefits hấp dẫn
@@ -1665,12 +1777,14 @@ FAQ:              0/100 ❌ (0/98 services have)
 - ✅ Website có thể launch với 20% services
 
 ### After Phase 2 (Week 3-6)
+
 - ✅ 60 dịch vụ có content đầy đủ (61% total)
 - ✅ 300+ FAQs
 - ✅ 200+ Benefits
 - ✅ SEO tốt cho 60 service pages
 
 ### After Phase 3 (Week 7-12)
+
 - ✅ 98 dịch vụ có content đầy đủ (100%)
 - ✅ 550 FAQs
 - ✅ 400 Benefits
@@ -1682,6 +1796,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 ## 📊 TRACKING METRICS
 
 ### Quality Metrics
+
 - **Completeness:** ___% fields được điền
 - **Accuracy:** Giá/thời gian đúng với thực tế
 - **Language Quality:** Không lỗi chính tả/grammar
@@ -1689,6 +1804,7 @@ FAQ:              0/100 ❌ (0/98 services have)
 - **Engagement:** Length và depth của descriptions
 
 ### Progress Metrics
+
 - **Services Completed:** ___/98
 - **FAQs Written:** ___/550
 - **Benefits Created:** ___/400
@@ -1697,9 +1813,9 @@ FAQ:              0/100 ❌ (0/98 services have)
 
 ---
 
-**📅 Last Updated:** January 12, 2025  
-**📝 Version:** 2.0 (Updated with new template system)  
-**👤 Team:** IVY BEAUTY & SPA Content Team  
+**📅 Last Updated:** January 12, 2025
+**📝 Version:** 2.0 (Updated with new template system)
+**👤 Team:** IVY BEAUTY & SPA Content Team
 **📧 Contact:** content@ivybeautyspa.ca
 
 ---
@@ -1707,12 +1823,14 @@ FAQ:              0/100 ❌ (0/98 services have)
 **🙏 CẢM ƠN QUÝ KHÁCH ĐÃ HỢP TÁC!**
 
 Please refer to:
+
 - **CONTENT-SUBMISSION-GUIDE.md** for detailed instructions
 - **SERVICE-CONTENT-TEMPLATE.csv** for data entry
 - **FAQ-CONTENT-TEMPLATE.csv** for FAQ examples
 - **CONTENT-TEMPLATES-SUMMARY.md** for quick reference
 
 ### 1. Shorts / Reels
+
 - **URL:** `/videos/shorts/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1732,6 +1850,7 @@ Please refer to:
 ---
 
 ### 2. Long-form / YouTube
+
 - **URL:** `/videos/youtube/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1754,6 +1873,7 @@ Please refer to:
 ## ⚖️ LEGAL & POLICY PAGES (4 pages)
 
 ### 1. Privacy Policy
+
 - **URL:** `/privacy-policy/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical (Legal requirement)
@@ -1777,6 +1897,7 @@ Please refer to:
 ---
 
 ### 2. Terms of Service
+
 - **URL:** `/terms-of-service/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical (Legal requirement)
@@ -1800,6 +1921,7 @@ Please refer to:
 ---
 
 ### 3. Customer Care / Support
+
 - **URL:** `/customer-care/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟡 High
@@ -1819,6 +1941,7 @@ Please refer to:
 ---
 
 ### 4. Cookie Policy
+
 - **URL:** `/cookie-policy/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical (Legal requirement)
@@ -1840,6 +1963,7 @@ Please refer to:
 ## 🔧 OTHER PAGES (3 pages)
 
 ### 1. 404 Error Page
+
 - **URL:** `/404/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1857,6 +1981,7 @@ Please refer to:
 ---
 
 ### 2. Thank You Page (Booking Confirmation)
+
 - **URL:** `/thank-you/`
 - **Status:** ❌ Not Started
 - **Priority:** 🔴 Critical
@@ -1874,6 +1999,7 @@ Please refer to:
 ---
 
 ### 3. Search Results Page
+
 - **URL:** `/search/`
 - **Status:** ❌ Not Started
 - **Priority:** 🟢 Medium
@@ -1891,6 +2017,7 @@ Please refer to:
 ## 📋 CONTENT TEMPLATES & STANDARDS
 
 ### Service Page Template (Standard Structure)
+
 All service pages should follow this structure:
 
 ```
@@ -1963,6 +2090,7 @@ All service pages should follow this structure:
 ## 🎯 CONTENT WRITING GUIDELINES
 
 ### Tone & Voice
+
 - **Professional yet approachable:** Medical credibility + friendly service
 - **Bilingual balance:** Equal quality in VI and EN (not direct translation)
 - **Client-focused:** Benefits over features
@@ -1970,6 +2098,7 @@ All service pages should follow this structure:
 - **Compliant:** Health Canada regulations, PIPEDA, no false claims
 
 ### SEO Requirements
+
 - **Primary keyword** in title, H1, first paragraph, meta description
 - **Secondary keywords** naturally throughout content
 - **Internal links:** 3-5 links to related services/pages
@@ -1979,6 +2108,7 @@ All service pages should follow this structure:
 - **Meta description:** 150-160 characters, includes CTA
 
 ### Keyword Research Needed For:
+
 - [ ] Each service category
 - [ ] Each individual service
 - [ ] Location-based keywords (Toronto, Vancouver, Canada)
@@ -1991,17 +2121,17 @@ All service pages should follow this structure:
 
 ### Image Specifications
 
-| Image Type | Dimensions | Format | Quality | Quantity Needed |
-|------------|------------|--------|---------|-----------------|
-| **Hero banners** | 1920×1080px | WebP + JPG | High | 35+ |
-| **Before/After** | 1200×800px | WebP + JPG | Very High | 150-200 pairs |
-| **Service thumbnails** | 600×400px | WebP + JPG | Medium-High | 28 |
-| **Team photos** | 800×800px | WebP + JPG | High | 5-10 |
-| **Facility photos** | 1200×800px | WebP + JPG | High | 20-30 |
-| **Technology/Device** | 1000×1000px | WebP + JPG | High | 15-20 |
-| **Blog featured** | 1200×630px | WebP + JPG | Medium-High | 20-30 |
-| **Video thumbnails** | 1280×720px | WebP + JPG | Medium | 30-40 |
-| **Social sharing (OG)** | 1200×630px | JPG | Medium | 53 (one per page) |
+| Image Type                    | Dimensions   | Format     | Quality     | Quantity Needed   |
+| ----------------------------- | ------------ | ---------- | ----------- | ----------------- |
+| **Hero banners**        | 1920×1080px | WebP + JPG | High        | 35+               |
+| **Before/After**        | 1200×800px  | WebP + JPG | Very High   | 150-200 pairs     |
+| **Service thumbnails**  | 600×400px   | WebP + JPG | Medium-High | 28                |
+| **Team photos**         | 800×800px   | WebP + JPG | High        | 5-10              |
+| **Facility photos**     | 1200×800px  | WebP + JPG | High        | 20-30             |
+| **Technology/Device**   | 1000×1000px | WebP + JPG | High        | 15-20             |
+| **Blog featured**       | 1200×630px  | WebP + JPG | Medium-High | 20-30             |
+| **Video thumbnails**    | 1280×720px  | WebP + JPG | Medium      | 30-40             |
+| **Social sharing (OG)** | 1200×630px  | JPG        | Medium      | 53 (one per page) |
 
 **Total Images Needed:** 500+ professional photos
 
@@ -2010,6 +2140,7 @@ All service pages should follow this structure:
 ## ✅ CONTENT DELIVERY CHECKLIST
 
 ### Before Writing Starts
+
 - [ ] Keyword research completed (all services)
 - [ ] Competitor analysis (5 similar spas)
 - [ ] Brand voice guide finalized
@@ -2020,6 +2151,7 @@ All service pages should follow this structure:
 - [ ] Legal review process established
 
 ### During Content Creation
+
 - [ ] Weekly content review meetings
 - [ ] Progress tracking (this document)
 - [ ] SEO optimization on-the-fly
@@ -2030,6 +2162,7 @@ All service pages should follow this structure:
 - [ ] Translation quality assurance
 
 ### Before Launch
+
 - [ ] All 53+ pages completed
 - [ ] All translations finalized
 - [ ] All images optimized & uploaded
@@ -2046,26 +2179,31 @@ All service pages should follow this structure:
 ## 📅 RECOMMENDED TIMELINE
 
 ### Phase 1: Foundation (Weeks 1-2)
+
 - Main pages (8 pages)
 - Legal pages (4 pages)
 - Content templates & guidelines
 
 ### Phase 2: Core Services (Weeks 3-5)
+
 - Category 1: Chăm sóc da mặt (4 pages)
 - Category 2: Chăm sóc & điều trị da (3 pages)
 - Category 4: Phun xăm thẩm mỹ (6 pages) - Priority for photos
 
 ### Phase 3: Secondary Services (Weeks 6-7)
+
 - Category 3: Chăm sóc cơ thể (4 pages)
 - Category 5: Liệu pháp thư giãn (3 pages)
 - Category 6: Nối mi (8 pages)
 
 ### Phase 4: Content Hubs (Weeks 8-9)
+
 - Review pages (5 pages)
 - Blog categories + 10-15 initial posts
 - Video categories + 20-30 initial videos
 
 ### Phase 5: Polish & Launch (Weeks 10-12)
+
 - Translation QA
 - Legal review & approval
 - SEO optimization
@@ -2079,6 +2217,7 @@ All service pages should follow this structure:
 ## 👥 TEAM ROLES & RESPONSIBILITIES
 
 ### Content Team
+
 - **Content Lead:** Overall strategy, quality control
 - **VI Copywriter:** Vietnamese content creation
 - **EN Copywriter:** English content creation
@@ -2088,17 +2227,20 @@ All service pages should follow this structure:
 - **Proofreader (EN):** Quality assurance
 
 ### Visual Team
+
 - **Photographer:** Before/after, facility, team, service photos
 - **Photo Editor:** Retouching, optimization, watermarking
 - **Videographer:** Service demos, testimonials, facility tours
 - **Video Editor:** Editing, subtitles, thumbnails
 
 ### Technical Team
+
 - **Web Developer:** CMS setup, page templates
 - **SEO Technical:** Metadata, schema, site speed
 - **QA Tester:** Cross-browser, mobile, accessibility
 
 ### Legal & Compliance
+
 - **Legal Counsel:** Review all legal pages, consent forms
 - **Privacy Officer:** PIPEDA compliance
 - **Compliance Manager:** Health Canada regulations
@@ -2125,6 +2267,7 @@ Track these metrics as content is published:
 ## 💡 NOTES & TIPS
 
 ### Content Best Practices
+
 1. **Start with high-priority pages:** Homepage, top 5 services, legal pages
 2. **Batch similar content:** All service pages in one category together
 3. **Review as you go:** Don't wait until the end for QA
@@ -2135,6 +2278,7 @@ Track these metrics as content is published:
 8. **Call-to-action:** Every page should guide users to book or contact
 
 ### Common Pitfalls to Avoid
+
 - ❌ Generic stock photos (use real facility/client photos)
 - ❌ Copy-paste from competitors (original content only)
 - ❌ Missing translations (every page must be bilingual)
@@ -2147,9 +2291,9 @@ Track these metrics as content is published:
 
 ---
 
-**Document Version:** 1.0  
-**Last Updated:** October 29, 2025  
-**Next Review:** [Set date when content creation starts]  
+**Document Version:** 1.0
+**Last Updated:** October 29, 2025
+**Next Review:** [Set date when content creation starts]
 **Maintained By:** Content Team Lead
 
 ---
@@ -2157,6 +2301,7 @@ Track these metrics as content is published:
 ## 🎯 QUICK ACTION ITEMS
 
 ### This Week
+
 1. [ ] Assign team roles
 2. [ ] Schedule photography sessions
 3. [ ] Begin keyword research
@@ -2164,6 +2309,7 @@ Track these metrics as content is published:
 5. [ ] Select translation vendor
 
 ### Next Week
+
 1. [ ] Complete legal pages
 2. [ ] Write homepage content
 3. [ ] Start top 5 service pages
@@ -2171,6 +2317,7 @@ Track these metrics as content is published:
 5. [ ] Setup content review process
 
 ### This Month
+
 1. [ ] Complete all main pages (8)
 2. [ ] Complete all legal pages (4)
 3. [ ] Complete 50% of service pages (14/28)

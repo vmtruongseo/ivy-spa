@@ -1,78 +1,96 @@
 # EMR (Electronic Medical Records) Analysis & Improvement Plan
 
-**Date:** November 2025
-**Status:** Draft / Analysis
-**Module:** `src/modules/crm` & `src/modules/service-ops`
+**Date:** December 6, 2025
+**Status:** Active / Phase 4 Planning
+**Architecture:** Modular Monolith
+**Modules Involved:** 
+- `src/modules/emr` (Clinical Records)
+- `src/modules/crm` (Medical History)
+- `src/modules/service-ops` (Services, Bookings)
+- `src/modules/sales` (Products/Inventory)
 
 ## 1. Current State Analysis
 
-The current EMR system is **Basic** and primarily focused on **Intake & Compliance** rather than **Clinical Management**.
+The EMR system has evolved from a basic intake system to a functional clinical management tool.
 
-### Existing Components:
+### Implemented Components:
 
-1.  **Customer Medical History (`src/modules/crm/collections/Customers.ts`)**
-    *   **Structure:** A `medicalHistory` group field within the Customer document.
-    *   **Fields:** Allergies, Medications, Conditions, Surgeries, Skincare Routine, Lifestyle, Contraindications (Enum), Skin Type (Fitzpatrick).
-    *   **Security:** Field-level access control (Read/Update) restricted to `doctor`, `nurse`, `admin`, `manager`.
-    *   **Limitation:** It is a **static snapshot**. It does not easily track changes over time (e.g., "Patient stopped taking Accutane on [Date]").
+1.  **Treatment Records (`src/modules/emr/collections/TreatmentRecords.ts`)**
+    *   **Status:** ✅ Operational
+    *   **Features:** SOAP Notes, Device Parameters, Consumables Tracking, Before/After Photos.
+    *   **Compliance:** Record Locking (24h), Digital Signatures, Version History.
+    *   **Safety:** Automatic `medicalHistorySnapshot` captures patient state at time of treatment.
 
-2.  **Consent Synchronization (`src/modules/service-ops/collections/SignedConsents.ts`)**
-    *   **Mechanism:** A `beforeChange` hook (`syncMedicalHistory`) parses answers from signed consent forms.
-    *   **Logic:** It appends new information to the Customer's `medicalHistory` (e.g., `[New]: Answer`).
-    *   **Benefit:** Automates data entry from iPad/Web forms.
-    *   **Limitation:** The "Append" logic can lead to messy, unstructured text fields over time.
+2.  **Treatment Courses (`src/modules/emr/collections/TreatmentCourses.ts`)**
+    *   **Status:** ✅ Operational
+    *   **Features:** Tracking multi-session treatment plans (e.g., "Acne Protocol - 6 Sessions").
 
-3.  **Beauty Journeys (`src/modules/crm/collections/BeautyJourneys.ts`)**
-    *   **Purpose:** Visual tracking of progress (Before/After photos).
-    *   **Compliance:** Checks for `SignedConsents` with `mediaConsentScope: 'marketing'` before allowing `isPublic: true`.
-    *   **Limitation:** Loosely coupled with actual clinical treatment data.
+3.  **Consent Synchronization (`src/modules/service-ops/collections/SignedConsents.ts`)**
+    *   **Status:** ✅ Operational
+    *   **Features:** Auto-syncs answers from signed forms to Customer Medical History.
 
-## 2. Identified Gaps & Implementation Status
+## 2. Identified Gaps & Risks
 
-| Feature | Current Status | Implementation Notes |
+| Feature | Gap Description | Risk Level |
 | :--- | :--- | :--- |
-| **Clinical Notes (SOAP)** | ✅ Implemented | Available in `TreatmentRecords` (diagnosis, treatmentDetails). |
-| **Treatment Logs** | ✅ Implemented | `parameters` field tracks device settings (Fluence, Shot Count). |
-| **Consumables Tracking** | ✅ Implemented | `consumablesUsed` links to Inventory. |
-| **History Versioning** | ✅ Implemented | Payload Versions enabled (`maxPerDoc: 50`). |
-| **Face Mapping** | ❌ Missing | Pending UI implementation (Canvas component). |
-| **Prescriptions** | ❌ Missing | No structured way to issue home-care product prescriptions. |
+| **Safety Alerts** | No automated check between Patient Medical History (e.g., Pregnancy) and Service Contraindications (e.g., Laser). | 🔴 **CRITICAL** |
+| **Prescriptions** | No structured way to prescribe home-care products. Therapists use free-text notes. | 🟡 High |
+| **Face Mapping** | Injectors rely on text descriptions ("Forehead, 20 units") instead of visual mapping. | 🟢 Medium |
+| **Architecture** | `Services` collection is currently in root `collections/` instead of `src/modules/service-ops`. | 🟢 Low (Tech Debt) |
 
-## 3. Proposed Improvements (Phase 4 Implementation)
+## 3. Improvement Plan (Phase 4)
 
-### 3.1. Refinement: `TreatmentRecords` (Formerly ClinicalRecords)
+### 3.1. Safety: Contraindication Alerts (Blocking Warnings)
 
-The collection `TreatmentRecords` has been implemented and covers most requirements.
+**Objective:** Prevent dangerous treatments by cross-referencing CRM data with Service definitions.
 
-*   **Location:** `src/modules/emr/collections/TreatmentRecords.ts`
-*   **Action:** Ensure `medicalHistorySnapshot` is automatically populated via hooks to provide a safety context for every treatment.
+*   **Architecture:** Cross-Module Logic (`CRM` ↔ `Service-Ops`).
+*   **Implementation Steps:**
+    1.  **Update `Services` Schema:**
+        *   Move `Services` to `src/modules/service-ops/collections/Services.ts` (Refactor).
+        *   Add `contraindications` field (Select/Array) matching `Customer.medicalHistory.contraindications`.
+    2.  **Implement Safety Hook:**
+        *   **Location:** `src/modules/service-ops/hooks/checkContraindications.ts`.
+        *   **Trigger:** `Bookings` (beforeChange) and `TreatmentRecords` (beforeChange).
+        *   **Logic:**
+            *   Fetch `Customer.medicalHistory.contraindications`.
+            *   Fetch `Service.contraindications`.
+            *   **Intersection Check:** If match found (e.g., "Pregnancy"), throw `ValidationError` blocking the action.
 
-### 3.2. Enhanced Medical History Tracking
+### 3.2. Clinical: Digital Prescriptions (Home Care)
 
-*   **Action:** Refactor `syncMedicalHistory` in `SignedConsents.ts`.
-*   **Improvement:** Instead of just appending text, consider a `MedicalHistoryLog` collection to track *updates* with timestamps.
-*   **Immediate Fix:** Improve the string appending logic to include dates (e.g., `[2025-11-27]: Stopped Accutane`).
+**Objective:** Formalize home-care advice and link it to inventory for up-selling.
 
-### 3.3. Face Mapping (Future UI)
+*   **Architecture:** `EMR` → `Sales` (Inventory).
+*   **Implementation Steps:**
+    1.  **Update `TreatmentRecords` Schema:**
+        *   Add `prescriptions` field (Array).
+        *   Fields: `product` (Relation to `products`), `dosage` (Text), `duration` (Text), `notes` (Text).
+    2.  **Customer App Integration:**
+        *   Expose prescriptions via API for the Customer Mobile App ("My Care" section).
 
-*   **Concept:** A canvas component in the Admin Dashboard.
-*   **Function:** Allow providers to draw points/lines on a generic face template.
-*   **Storage:** Save as a Base64 image or JSON coordinates attached to the `ClinicalRecord`.
+### 3.3. UI: Face Mapping (Canvas)
 
-### 3.4. Prescription / Home Care Advice
+**Objective:** Precise documentation for injectables (Botox/Filler).
 
-*   **Integration:** Link `ClinicalRecords` to `Products` (Inventory).
-*   **Feature:** "Recommended Products" list in the Clinical Record, which can be emailed to the customer or pushed to their App.
+*   **Implementation Steps:**
+    1.  **Admin UI:** Create a custom Payload Field Component (`FaceMapField`).
+    2.  **Function:** Canvas overlay on a generic face template.
+    3.  **Storage:** Save as Base64 image in `images` array with `type: 'face-map'`.
 
-## 4. Implementation Plan
+## 4. Implementation Roadmap
 
-1.  **Define Schema:** Create `ClinicalRecords` collection in Payload CMS.
-2.  **Migrate Access:** Ensure strict RBAC (Doctors/Nurses/Admins ONLY).
-3.  **UI Integration:** Add a "Clinical Note" tab to the **Booking Detail View** in the Admin Dashboard.
-4.  **Linkage:** Show past `ClinicalRecords` in the **Customer Profile 360** view.
+| Task | Module | Effort | Priority |
+| :--- | :--- | :--- | :--- |
+| **1. Refactor Services to Module** | `service-ops` | Low | 🟢 Tech Debt |
+| **2. Add Contraindications to Services** | `service-ops` | Low | 🔴 Critical |
+| **3. Implement Safety Hook** | `service-ops` | Medium | 🔴 Critical |
+| **4. Add Prescriptions to Records** | `emr` | Low | 🟡 High |
+| **5. Develop Face Map UI** | `emr` | High | 🟢 Future |
 
-## 5. Next Steps
+## 5. Next Actions
 
-1.  Approve the `ClinicalRecords` schema structure.
-2.  Implement the collection in `src/modules/service-ops`.
-3.  Update `CustomerProfile360` to fetch and display these records.
+1.  **Approve** this plan.
+2.  **Execute Task 1 & 2:** Move `Services` collection and add `contraindications` field.
+3.  **Execute Task 3:** Implement the safety hook.
+

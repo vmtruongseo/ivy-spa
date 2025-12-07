@@ -18,6 +18,10 @@
 - [x] **Collection:** Create `src/modules/service-ops/collections/Bookings.ts`.
   - [x] Define Status: `pending`, `confirmed`, `checked-in`, `completed`, `cancelled`.
   - [x] Define Fields: `service`, `staff`, `customer`, `startTime`, `endTime`.
+- [x] **Collection:** Create `src/modules/service-ops/collections/Packages.ts`.
+  - [x] Define Fields: `items` (polymorphic), `validityDays`, `isOutcomeBased`.
+  - [x] **UI:** Create Package Builder (`/webapp/services/packages/create`).
+  - [x] **UI:** Create Package List (`/webapp/services/packages`).
 - [x] **Collection:** Create `src/modules/sales/collections/Orders.ts`.
   - [x] **CRITICAL:** Support mixed items (`type: 'service' | 'product'`).
   - [x] Link to `Bookings` (optional).
@@ -66,6 +70,8 @@
   - [x] State: Block "Checked In" status until forms are signed.
   - [x] **Assign Staff:** Select therapist during check-in.
   - [x] **Visibility:** Add `BookingJourneyTracker` to POS.
+  - [x] **Compliance:** Implement E-Signature Audit Trail (IP/UserAgent).
+  - [x] **Security:** Secure signature images (Access Control).
 - [x] **Aftercare System:**
   - [x] UI: Add "Aftercare" button in Order History / Checkout success.
   - [x] Logic: Fetch `Aftercare` doc linked to the service.
@@ -232,6 +238,18 @@
   - [x] **Search Integration:** Verify Global Search results link to correct `/webapp/.../[id]` pages (No 404s).
   - [x] **Cross-Linking:** Verify links from List Pages -> Detail Pages work.
 
+### 18. EMR Safety & Prescriptions (Medical Compliance)
+
+- [x] **Safety:**
+  - [x] **Schema:** Added `contraindications` to `Services` and `isInternal` flag.
+  - [x] **Logic:** Implemented `checkContraindications` hook for `Bookings` and `TreatmentRecords`.
+  - [x] **Validation:** Blocks booking/treatment if patient has conflicting medical history.
+- [x] **Prescriptions:**
+  - [x] **Schema:** Added `prescriptions` array to `TreatmentRecords`.
+  - [x] **Products:** Added `isInternal` flag to `Products` for medical-only items.
+- [x] **Access Control:**
+  - [x] **Logic:** Updated `Services` and `Products` access control to hide internal items from public API.
+
 ---
 
 ## ✅ COMPLETED (November)
@@ -316,3 +334,16 @@
 
 - [ ] **Smoke Test:** Log in, view dashboard, create a test booking.
 - [ ] **Logs:** Check server logs for any startup errors.
+
+### 17. Treatment Packages (New Feature)
+
+- [x] **Backend:**
+  - [x] **Schema:** Update `Services` (isOutcomeBased, isCombo).
+  - [x] **Schema:** Update `TreatmentCourses` (payoutStatus, redeem endpoint).
+  - [x] **Logic:** Implement `createPackageOnOrder` hook.
+- [x] **Admin UI:**
+  - [x] **Builder:** Create `PackageBuilder` component.
+  - [x] **Config:** Register view in `payload.config.ts`.
+- [x] **Customer UI:**
+  - [x] **Profile:** Update `CustomerProfileView` to display packages.
+  - [x] **Redemption:** Create `RedeemSessionModal`.

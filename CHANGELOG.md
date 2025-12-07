@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added - Treatment Packages Edit & Infrastructure Fixes (Dec 7, 2025)
+
+- **Feature:** Edit Package functionality (`/webapp/services/packages/[id]/edit`).
+  - Reused `PackageBuilder` component with `isEditing` mode.
+  - Implemented `updatePackage` server action for atomic updates.
+- **Fix:** Next.js 15 Breaking Change - `params` prop in Page components is now a Promise.
+  - Updated dynamic routes to `await params` before accessing `id`.
+- **Infrastructure:** Socket.io Server Configuration.
+  - Fixed `NEXT_PUBLIC_SOCKET_URL` mismatch in `.env`.
+  - Validated Custom Server (`server.js`) integration on port 3000.
+
 ### ✅ PRODUCTION READY - AI Function Calling All Bugs Fixed (Dec 5, 2025) 🎊
 
 - **AI Function Calling:** ALL 6 CRITICAL BUGS RESOLVED - 100% Production Ready

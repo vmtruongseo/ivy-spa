@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Edit, Clock, DollarSign, Tag, CheckCircle } from 'lucide-react';
 import { RichText } from '@/components/ui/RichText';
 import Image from 'next/image';
+import ServiceEditDialog from './service-edit-dialog';
 
 interface ServiceDetailViewProps {
   service: Service;
@@ -39,8 +40,9 @@ export default function ServiceDetailView({ service }: ServiceDetailViewProps) {
           </div>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => router.push(`/admin/collections/services/${service.id}`)}>
-            <Edit className="mr-2 h-4 w-4" /> Edit in CMS
+          <ServiceEditDialog service={service} />
+          <Button variant="outline" onClick={() => router.push(`/webapp/services/${service.id}/edit`)}>
+            <Edit className="mr-2 h-4 w-4" /> Full Editor
           </Button>
         </div>
       </div>

@@ -45,12 +45,12 @@ export const calculateCommissionOnOrder: CollectionAfterChangeHook = async ({
              // @ts-ignore
             const gradeSetting = settings.gradeRates?.find(g => g.grade === staffConfig.grade);
             if (gradeSetting) {
-                if (item.type === 'service') rate = gradeSetting.serviceRate;
+                if (item.type === 'service' || item.type === 'package') rate = gradeSetting.serviceRate;
                 else if (item.type === 'product') rate = gradeSetting.productRate;
             }
         } 
         // Priority 2: Staff Specific Rate (if defined)
-        else if (staffConfig.serviceRate !== undefined && staffConfig.serviceRate !== null && item.type === 'service') {
+        else if (staffConfig.serviceRate !== undefined && staffConfig.serviceRate !== null && (item.type === 'service' || item.type === 'package')) {
             rate = staffConfig.serviceRate;
         } else if (staffConfig.productRate !== undefined && staffConfig.productRate !== null && item.type === 'product') {
             rate = staffConfig.productRate;
@@ -58,7 +58,7 @@ export const calculateCommissionOnOrder: CollectionAfterChangeHook = async ({
         // Priority 3: Global Default Rate
         else {
              // @ts-ignore
-            if (item.type === 'service') rate = settings.defaultServiceRate || 0;
+            if (item.type === 'service' || item.type === 'package') rate = settings.defaultServiceRate || 0;
              // @ts-ignore
             else if (item.type === 'product') rate = settings.defaultProductRate || 0;
         }

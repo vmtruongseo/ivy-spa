@@ -18,7 +18,9 @@ export const syncCustomerFromOrder: CollectionAfterChangeHook = async ({
         });
 
         // If the order doesn't have the customer link yet, update it
-        if (customer && (!doc.customer || doc.customer !== customer.id)) {
+        const currentCustomerId = typeof doc.customer === 'object' && doc.customer ? doc.customer.id : doc.customer;
+
+        if (customer && (!currentCustomerId || currentCustomerId !== customer.id)) {
           await payload.update({
             collection: 'orders',
             id: doc.id,

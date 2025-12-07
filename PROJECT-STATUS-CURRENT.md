@@ -11,7 +11,37 @@
 
 ## 🚀 Developer Quick Start & Next Steps
 
+### 🆕 Recent Updates (Dec 7, 2025)
+
+- **📦 TREATMENT PACKAGES SYSTEM - EDIT FEATURE COMPLETE:**
+    - **Status:** ✅ COMPLETE
+    - **Implementation:** Created `packages/[id]/edit` page reusing `PackageBuilder` component.
+    - **Backend:** Added `updatePackage` server action with localization support (vi/en).
+    - **Fix:** Resolved Next.js 15 async `params` compatibility issues across dynamic routes.
+
+- **🔧 INFRASTRUCTURE & SOCKET SERVER STABILIZATION:**
+    - **Status:** ✅ FIXED
+    - **Configuration:** Aligned `NEXT_PUBLIC_SOCKET_URL` with Custom Server port (3000).
+    - **Architecture:** Verified single-port architecture (Next.js + Socket.io) in `server.js`.
+    - **Stability:** Resolved process locking issues during dev server startup.
+
 ### 🆕 Recent Updates (Dec 5, 2025)
+
+- **📦 TREATMENT PACKAGES SYSTEM - COMPLETE:**
+    - **Backend:**
+        - Updated `Services` collection with `isOutcomeBased`, `isCombo`.
+        - Updated `TreatmentCourses` with `payoutStatus` and redemption logic.
+        - Implemented `createPackageOnOrder` hook for auto-creation.
+    - **Admin UI:**
+        - Created `PackageBuilder` for easy package creation.
+    - **Customer UI:**
+        - Updated `CustomerProfileView` to show packages.
+        - Implemented `RedeemSessionModal` for self-service redemption.
+    - **Status:** ✅ Implemented & Verified (Build Passed).
+    - **Known Issue:** `generate:types` fails due to CSS import in `react-image-crop` (Tooling issue, code is valid).
+    - **Testing:**
+        - Created `docs/TEST-PHASE-CHECKLIST.md` for manual QA.
+        - Created `src/scripts/test-treatment-packages.ts` for automated logic verification.
 
 - **🎊 AI FUNCTION CALLING - ALL CRITICAL BUGS FIXED! PRODUCTION READY! 🎉**
     - **Status:** ✅ 100% PRODUCTION READY - All 6 Critical Bugs Resolved

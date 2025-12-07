@@ -21,7 +21,7 @@ import {
   History,
   Bell
 } from 'lucide-react'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../../../../../components/ui/collapsible'
 
 interface Message {
   role: 'user' | 'assistant' | 'system'

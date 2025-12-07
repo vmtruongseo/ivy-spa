@@ -35,7 +35,10 @@ import {
   Zap,
   History,
   MessageSquareMore,
-  Search
+  Search,
+  Sparkles,
+  Tag,
+  Layers
 } from "lucide-react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import PushNotificationBell from "@/components/PushNotificationBell"
@@ -90,6 +93,14 @@ const MENU_ITEMS: MenuSection[] = [
     ]
   },
   {
+    title: "Catalog",
+    items: [
+      { label: "Services", href: "/webapp/services", icon: Sparkles, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Products", href: "/webapp/products", icon: Tag, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Packages", href: "/webapp/services/packages", icon: Layers, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+    ]
+  },
+  {
     title: "Management",
     items: [
       { label: "Customers", href: "/webapp/customers", icon: Users, roles: ['all'] },
@@ -137,7 +148,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
   const { isCollapsed, toggleSidebar, isMobileOpen, closeMobileSidebar } = useSidebar()
   
   // State for collapsible sections
-  const [openSections, setOpenSections] = useState<string[]>(["Operations", "Management", "AI & Automation", "Support", "System"])
+  const [openSections, setOpenSections] = useState<string[]>(["Catalog", "Operations", "Management", "AI & Automation", "Support", "System"])
 
   const toggleSection = (title: string) => {
     setOpenSections(prev => 

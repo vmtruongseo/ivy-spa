@@ -11,6 +11,7 @@ import Users from './collections/Users'
 import Media from './collections/Media'
 // import Services from './collections/Services' // Moved to Modular
 import Services from './src/modules/service-ops/collections/Services'
+import Packages from './src/modules/service-ops/collections/Packages'
 import Categories from './collections/Categories'
 import Products from './src/modules/sales/collections/Products'
 import Reviews from './src/modules/content/collections/Reviews'
@@ -111,6 +112,12 @@ export default buildConfig({
       afterNavLinks: [
         '/src/modules/support/components/SyncAIButton#default'
       ],
+      views: {
+        PackageBuilder: {
+          Component: '/src/modules/service-ops/components/PackageBuilder#default',
+          path: '/packages/create',
+        },
+      },
       // graphics: {
       //   Icon: Icon as any,
       //   Logo: Logo as any,
@@ -122,6 +129,7 @@ export default buildConfig({
     Roles,
     Media,
     Services,
+    Packages,
     Categories,
     Products,
     Reviews,

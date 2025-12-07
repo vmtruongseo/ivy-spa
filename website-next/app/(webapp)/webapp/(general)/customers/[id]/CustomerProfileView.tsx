@@ -18,6 +18,8 @@ import { formatCurrency } from "@/lib/utils";
 import { BookingActions } from "./BookingActions";
 import { OrderActions } from "./OrderActions";
 import { CourseActions } from "./CourseActions";
+import { RedeemSessionModal } from "./RedeemSessionModal";
+import CustomerEditDialog from "./_components/customer-edit-dialog";
 
 interface CustomerProfileViewProps {
   id: string;
@@ -156,6 +158,7 @@ export default function CustomerProfileView({
           </div>
         </div>
         <div className="flex gap-3">
+            {crmCustomer && <CustomerEditDialog customer={crmCustomer} />}
             {/* Quick Actions */}
             {customer.phone && (
                 <>
@@ -313,7 +316,7 @@ export default function CustomerProfileView({
                     value="courses" 
                     className="rounded-none border-b-2 border-transparent data-[state=active]:border-ivy-primary data-[state=active]:text-ivy-primary data-[state=active]:bg-transparent px-4 md:px-8 py-4 font-playfair text-base transition-all hover:text-ivy-primary/80 whitespace-nowrap"
                 >
-                    Plans
+                    Packages
                 </TabsTrigger>
                 <TabsTrigger 
                     value="gallery" 
@@ -608,8 +611,14 @@ export default function CustomerProfileView({
                         <p className="text-gray-500">No treatment courses found matching your search.</p>
                     </div>
                   ) : (
-                    filteredTreatmentCourses.map((course) => (
-                      <Card key={course.id} className="border-none shadow-sm bg-white overflow-hidden">
+                    filteredTreatmentCourses.map((course) => {
+                      const isUnlimited = course.policy === 'unlimited';
+                      const isClinical = course.classification === 'clinical';
+                      const remaining = isUnlimited ? 9999 : (course.totalSessions - course.completedSessions);
+                      const progress = isUnlimited ? 100 : Math.min((course.completedSessions / course.totalSessions) * 100, 100);
+
+                      return (
+                      <Card key={course.id} className="border-none shadow-sm bg-white overflow-hidden mb-4">
                         <CardHeader className="bg-gray-50/50 border-b border-gray-100 pb-4">
                           <div className="flex justify-between items-start">
                             <div>
@@ -625,55 +634,53 @@ export default function CustomerProfileView({
                                   {course.status?.toUpperCase()}
                                 </Badge>
                                 <span>•</span>
-                                <span>Started {format(new Date(course.startDate), 'dd MMM yyyy')}</span>
+                                <span>Exp: {course.endDate ? format(new Date(course.endDate), 'dd MMM yyyy') : 'Never'}</span>
                               </div>
                             </div>
                             <div className="text-right flex items-center gap-4">
-                              <div>
-                                <p className="text-2xl font-bold text-ivy-primary font-montserrat">
-                                    {course.completedSessions} <span className="text-sm text-gray-400 font-normal">/ {course.totalSessions}</span>
-                                </p>
-                                <p className="text-xs text-gray-400 uppercase tracking-wider">Sessions</p>
-                              </div>
-                              <CourseActions courseId={course.id} status={course.status} />
+                              {isUnlimited ? (
+                                <Badge className="bg-blue-100 text-blue-800 text-lg px-3 py-1 border-blue-200">∞ Unlimited</Badge>
+                              ) : (
+                                <div>
+                                  <p className="text-3xl font-bold text-ivy-primary font-montserrat">
+                                      {remaining} <span className="text-sm text-gray-400 font-normal">Left</span>
+                                  </p>
+                                </div>
+                              )}
                             </div>
                           </div>
                         </CardHeader>
                         <CardContent className="pt-6">
-                          {/* Progress Bar */}
-                          <div className="w-full bg-gray-100 rounded-full h-2.5 mb-6">
-                            <div 
-                              className="bg-ivy-primary h-2.5 rounded-full transition-all duration-500" 
-                              style={{ width: `${(course.completedSessions / course.totalSessions) * 100}%` }}
-                            ></div>
-                          </div>
-
-                          {/* Schedule Grid */}
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {course.schedule?.map((session: any, index: number) => (
-                              <div key={index} className={`
-                                p-3 rounded-lg border flex items-center gap-3
-                                ${session.status === 'completed' ? 'bg-green-50 border-green-100' : 
-                                  session.status === 'cancelled' ? 'bg-red-50 border-red-100' : 
-                                  'bg-white border-gray-100'}
-                              `}>
-                                {session.status === 'completed' ? (
-                                  <CheckCircle2 className="w-5 h-5 text-green-600" />
-                                ) : (
-                                  <Circle className="w-5 h-5 text-gray-300" />
-                                )}
-                                <div>
-                                  <p className="text-sm font-bold text-gray-900 font-montserrat">Session {index + 1}</p>
-                                  <p className="text-xs text-gray-500 font-futura">
-                                    {session.date ? format(new Date(session.date), 'dd MMM') : 'TBD'}
-                                  </p>
+                          {/* Progress Bar - Only for Clinical or Fixed Packages to show usage history */}
+                          {!isUnlimited && (
+                            <div className="mb-6">
+                                <div className="flex justify-between text-xs text-gray-500 mb-1">
+                                    <span>Progress</span>
+                                    <span>{course.completedSessions} / {course.totalSessions} used</span>
                                 </div>
-                              </div>
-                            ))}
+                                <div className="w-full bg-gray-100 rounded-full h-2.5">
+                                    <div 
+                                    className="bg-ivy-primary h-2.5 rounded-full transition-all duration-500" 
+                                    style={{ width: `${progress}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+                          )}
+
+                          <div className="flex justify-end gap-3">
+                             <Button variant="outline" size="sm">History</Button>
+                             <RedeemSessionModal 
+                                courseId={course.id}
+                                courseTitle={course.title || course.service?.name?.vi || 'Package'}
+                                remainingSessions={remaining}
+                                isUnlimited={isUnlimited}
+                                trigger={<Button className="bg-ivy-primary text-white hover:bg-ivy-primary/90">Sử Dụng (Redeem)</Button>}
+                             />
+                             <CourseActions courseId={course.id} status={course.status} />
                           </div>
                         </CardContent>
                       </Card>
-                    ))
+                    )})
                   )}
                 </div>
               )}

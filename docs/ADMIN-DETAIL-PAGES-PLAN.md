@@ -51,6 +51,14 @@ We have built **Custom Admin Detail Pages** within the `website-next` applicatio
     *   `webapp/orders/[id]`
     *   `webapp/staff/[id]` (To be verified)
 
+### Phase 4: Treatment Packages (Enhanced Service UI) ⏳
+*   **Context:** Packages are a special type of Service (`type: 'package'`).
+*   **Current Status:** Basic Service details are visible. Package-specific config (Sessions, Validity, Combo Items) is hidden in WebApp.
+*   **Requirements:**
+    *   **Detail View:** Show `packageConfig` (Session Count, Validity, Policy).
+    *   **Edit Dialog:** Allow editing `sessionCount`, `validityDays`.
+    *   **Visual Indicator:** Badge for "Package" vs "Single Session".
+
 ---
 
 ## 4. 🛠️ Technical Specifications

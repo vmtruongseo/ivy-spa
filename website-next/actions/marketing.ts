@@ -85,3 +85,43 @@ export async function createVoucher(formData: FormData) {
     return { error: "Failed to create voucher. Collection might not exist." };
   }
 }
+
+export async function updateCoupon(id: string, data: any) {
+  const session = await auth();
+  if (!session?.user) return { error: "Unauthorized" };
+  const payload = await getPayloadClient();
+
+  try {
+    await payload.update({
+      collection: 'coupons',
+      id,
+      data,
+    });
+    revalidatePath("/webapp/marketing");
+    revalidatePath(`/webapp/marketing/coupons/${id}/edit`);
+    return { success: true };
+  } catch (error) {
+    console.error("Error updating coupon:", error);
+    return { error: "Failed to update coupon" };
+  }
+}
+
+export async function updateBlog(id: string, data: any) {
+  const session = await auth();
+  if (!session?.user) return { error: "Unauthorized" };
+  const payload = await getPayloadClient();
+
+  try {
+    await payload.update({
+      collection: 'blogs',
+      id,
+      data,
+    });
+    revalidatePath("/webapp/marketing");
+    revalidatePath(`/webapp/marketing/blogs/${id}/edit`);
+    return { success: true };
+  } catch (error) {
+    console.error("Error updating blog:", error);
+    return { error: "Failed to update blog" };
+  }
+}

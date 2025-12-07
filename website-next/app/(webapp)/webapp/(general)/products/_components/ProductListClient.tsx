@@ -7,6 +7,7 @@ import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Package, Filt
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import ItemImage from "@/components/ui/item-image";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,6 +31,7 @@ import Pagination from "@/components/admin/Pagination";
 import { useRouter } from 'next/navigation';
 import { updateProductStock } from '@/actions/inventory';
 import { toast } from "sonner";
+import ProductCreateDialog from './product-create-dialog';
 
 interface ProductListClientProps {
   data: Product[];
@@ -131,10 +133,7 @@ export default function ProductListClient({
           </div>
           
           {permissions.canCreate && (
-            <Button size="sm" className="gap-2 bg-ivy-primary hover:bg-ivy-primary/90 text-white" onClick={() => router.push('/admin/collections/products/create')}>
-              <Plus size={16} />
-              <span className="hidden sm:inline">Create Product</span>
-            </Button>
+            <ProductCreateDialog />
           )}
         </div>
       </div>
@@ -164,20 +163,12 @@ export default function ProductListClient({
                 {data.map((product) => (
                   <TableRow key={product.id}>
                     <TableCell>
-                      <div className="relative w-12 h-12 rounded-md overflow-hidden bg-gray-100">
-                        {product.image && typeof product.image === 'object' && product.image.url ? (
-                          <Image 
-                            src={product.image.url} 
-                            alt={getLocalized(product.name)} 
-                            fill 
-                            className="object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-gray-300">
-                            <Package size={20} />
-                          </div>
-                        )}
-                      </div>
+                      <ItemImage 
+                        image={product.image as any} 
+                        alt={getLocalized(product.name)} 
+                        className="w-12 h-12 rounded-md"
+                        fallbackIcon={Package}
+                      />
                     </TableCell>
                     <TableCell className="font-medium">
                       {getLocalized(product.name)}
@@ -233,19 +224,13 @@ export default function ProductListClient({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {data.map((product) => (
               <Card key={product.id} className="overflow-hidden hover:shadow-md transition-shadow flex flex-col">
-                <div className="relative aspect-square bg-gray-100">
-                  {product.image && typeof product.image === 'object' && product.image.url ? (
-                    <Image 
-                      src={product.image.url} 
-                      alt={getLocalized(product.name)} 
-                      fill 
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-300">
-                      <Package size={32} />
-                    </div>
-                  )}
+                <div className="relative">
+                  <ItemImage 
+                    image={product.image as any} 
+                    alt={getLocalized(product.name)} 
+                    className="aspect-square w-full"
+                    fallbackIcon={Package}
+                  />
                   <div className="absolute top-2 right-2">
                     <ProductActions id={product.id} permissions={permissions} variant="ghost" />
                   </div>
@@ -310,7 +295,7 @@ function ProductActions({ id, permissions, variant = "ghost" }: { id: string, pe
         </DropdownMenuItem>
         {permissions.canUpdate && (
           <DropdownMenuItem asChild>
-            <Link href={`/admin/collections/products/${id}`} className="flex items-center cursor-pointer">
+            <Link href={`/webapp/products/${id}/edit`} className="flex items-center cursor-pointer">
               <Edit className="mr-2 h-4 w-4" /> Edit
             </Link>
           </DropdownMenuItem>

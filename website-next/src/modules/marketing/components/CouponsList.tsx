@@ -7,11 +7,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Plus, Trash2 } from "lucide-react"
+import { Plus, Trash2, Edit } from "lucide-react"
 import { createCoupon, deleteCoupon } from "@/actions/marketing"
 import { formatCurrency } from "@/lib/utils"
 import { format } from "date-fns"
 import { toast } from "sonner"
+import Link from "next/link"
 
 export default function CouponsList({ initialData }: { initialData: any[] }) {
   const [open, setOpen] = useState(false)
@@ -124,7 +125,12 @@ export default function CouponsList({ initialData }: { initialData: any[] }) {
                     <td className="px-6 py-4 text-gray-600">
                       {coupon.usedCount || 0} / {coupon.usageLimit === 0 ? '∞' : coupon.usageLimit}
                     </td>
-                    <td className="px-6 py-4 text-right">
+                    <td className="px-6 py-4 text-right space-x-2">
+                      <Button variant="ghost" size="icon" asChild>
+                        <Link href={`/webapp/marketing/coupons/${coupon.id}/edit`}>
+                          <Edit size={16} className="text-gray-500" />
+                        </Link>
+                      </Button>
                       <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-600 hover:bg-red-50" onClick={() => handleDelete(coupon.id)}>
                         <Trash2 size={16} />
                       </Button>

@@ -6,6 +6,7 @@ import { syncCustomerFromOrder } from '../hooks/syncCustomerFromOrder';
 import { calculateCommissionOnOrder } from '../../service-ops/hooks/calculateCommissionOnOrder';
 import { voidCommissionOnCancel } from '../../service-ops/hooks/voidCommissionOnCancel';
 import { extractTipOnOrder } from '../hooks/extractTipOnOrder';
+import { createPackageOnOrder } from '@/modules/sales/hooks/createPackageOnOrder';
 import { populateAuthors } from '../../core/hooks/populateAuthors';
 import { canReadOrders, isAdmin } from '@/lib/access';
 
@@ -13,7 +14,7 @@ const Orders: CollectionConfig = {
   slug: 'orders',
   hooks: {
     beforeChange: [populateAuthors],
-    afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation, syncCustomerFromOrder, calculateCommissionOnOrder, voidCommissionOnCancel, extractTipOnOrder],
+    afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation, syncCustomerFromOrder, calculateCommissionOnOrder, voidCommissionOnCancel, extractTipOnOrder, createPackageOnOrder],
   },
   indexes: [
     {
@@ -79,6 +80,7 @@ const Orders: CollectionConfig = {
           options: [
             { label: 'Service', value: 'service' },
             { label: 'Product', value: 'product' },
+            { label: 'Package', value: 'package' },
           ],
           required: true,
         },
@@ -96,6 +98,14 @@ const Orders: CollectionConfig = {
           relationTo: 'services',
           admin: {
             condition: (data, siblingData) => siblingData?.type === 'service',
+          },
+        },
+        {
+          name: 'package',
+          type: 'relationship',
+          relationTo: 'packages' as any,
+          admin: {
+            condition: (data, siblingData) => siblingData?.type === 'package',
           },
         },
         {

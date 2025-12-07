@@ -140,7 +140,7 @@ function BlogActions({ id, slug }: { id: string, slug?: string }) {
           </DropdownMenuItem>
         )}
         <DropdownMenuItem asChild>
-          <Link href={`/admin/collections/blogs/${id}`} className="flex items-center cursor-pointer">
+          <Link href={`/webapp/marketing/blogs/${id}/edit`} className="flex items-center cursor-pointer">
             <Edit className="mr-2 h-4 w-4" /> Edit
           </Link>
         </DropdownMenuItem>

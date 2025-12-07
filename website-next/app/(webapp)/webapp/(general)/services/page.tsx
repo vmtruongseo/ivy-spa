@@ -15,6 +15,7 @@ export default async function ServicesPage({
     query?: string;
     page?: string;
     category?: string;
+    type?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
@@ -36,6 +37,10 @@ export default async function ServicesPage({
 
   if (resolvedParams?.category) {
     where['category'] = { equals: resolvedParams.category };
+  }
+
+  if (resolvedParams?.type) {
+    where['type'] = { equals: resolvedParams.type };
   }
 
   // Fetch data

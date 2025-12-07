@@ -1345,3 +1345,57 @@ All function calls are logged in the `audit-logs` collection. After testing, ver
 **Last Updated:** December 5, 2025  
 **Status:** ✅ Phase 1-3 Complete | Testing Phase Active  
 **Next Review:** After testing completion + Phase 4 planning
+
+##  Phase 8: Actionable Functions (Started Dec 6, 2025)
+
+###  Implemented Functions (2 Total)
+
+1.  **createCustomer(fullName, phone, email, notes)**
+   - Creates new customer profile
+   - Checks for duplicates by phone number
+   - Returns success message and new customer data
+
+2.  **createBooking(customerName, customerPhone, serviceId, locationId, startTime, staffId)**
+   - Creates new booking
+   - Auto-calculates end time based on service duration
+   - Sets status to 'pending'
+   - Logs source as 'pos' (or 'ai-assistant')
+
+###  Next Steps
+- Test these functions manually
+- Implement Proactive Notifications
+
+
+3.  **updateBookingStatus(bookingId, status, notes)**
+   - Updates booking status (confirm, cancel, check-in)
+   - Appends notes to booking record
+   - Returns updated booking details
+
+4.  **getStaffAlerts(staffId)**
+   - Proactive notification system
+   - Checks upcoming appointments (next 4 hours)
+   - Checks pending bookings requiring action
+   - Returns prioritized alert list
+
+
+###  Phase 8 Checklist: Proactive Notifications
+
+- [x] **Refactor getStaffAlerts**: Modularize logic for parallel execution
+- [x] **Service Ops Alerts**:
+    - [x] Upcoming Appointments (High Priority)
+    - [x] Pending Confirmations (Medium Priority)
+    - [x] Late Check-ins (>10 mins late) (Urgent)
+- [x] **CRM Alerts**:
+    - [x] Birthday Reminders (Customers visiting today)
+    - [x] Post-Care Follow-ups (24-48h after treatment)
+- [x] **Inventory Alerts (Managers)**:
+    - [x] Low Stock Warnings
+    - [ ] Expiry Warnings (if data available)
+- [x] **System Alerts**:
+    - [x] Unread System Notifications
+
+### Phase 8: Analytics & CRM Expansion
+
+- [x] **Implement `getDailyRevenue`** (Analytics)
+- [x] **Implement `getCustomerHistory`** (CRM)
+

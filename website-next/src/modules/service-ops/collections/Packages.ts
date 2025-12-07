@@ -1,0 +1,111 @@
+import { CollectionConfig } from 'payload';
+import { isAdmin, isStaff } from '@/lib/access';
+
+const isManager = isAdmin; // Fallback or define specific logic if needed
+
+const Packages: CollectionConfig = {
+  slug: 'packages',
+  admin: {
+    useAsTitle: 'name',
+    group: 'Service Ops',
+    defaultColumns: ['name', 'price', 'validityDays', 'isActive'],
+    description: 'Bundle of services sold together (e.g., "10 Sessions Acne Treatment")',
+  },
+  access: {
+    read: isStaff,
+    create: isManager,
+    update: isManager,
+    delete: isAdmin,
+  },
+  fields: [
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      localized: true,
+    },
+    {
+      name: 'description',
+      type: 'textarea',
+      localized: true,
+    },
+    {
+      name: 'price',
+      type: 'number',
+      required: true,
+      min: 0,
+    },
+    {
+      name: 'originalPrice',
+      type: 'number',
+      min: 0,
+      admin: {
+        description: 'Original price before bundle discount (for display only)',
+      },
+    },
+    {
+      name: 'validityDays',
+      type: 'number',
+      defaultValue: 365,
+      admin: {
+        description: 'Number of days this package is valid after purchase',
+      },
+    },
+    {
+      name: 'isOutcomeBased',
+      type: 'checkbox',
+      label: 'Outcome Based (Cam kết hiệu quả)',
+      defaultValue: false,
+      admin: {
+        description: 'If checked, this package is tracked by result (e.g., "Acne Free") rather than just session count.',
+      },
+    },
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Package Items',
+      required: true,
+      minRows: 1,
+      fields: [
+        {
+          name: 'item',
+          type: 'relationship',
+          relationTo: ['services', 'products'],
+          required: true,
+        },
+        {
+          name: 'quantity',
+          type: 'number',
+          required: true,
+          min: 1,
+          defaultValue: 1,
+        },
+        {
+          name: 'unitPriceOverride',
+          type: 'number',
+          admin: {
+            description: 'Override the service/product unit price for this package (optional calculation base)',
+          },
+        },
+      ],
+    },
+    {
+      name: 'policy',
+      type: 'richText',
+      label: 'Package Policy',
+      admin: {
+        description: 'Terms and conditions specific to this package',
+      },
+    },
+    {
+      name: 'isActive',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+  ],
+};
+
+export default Packages;

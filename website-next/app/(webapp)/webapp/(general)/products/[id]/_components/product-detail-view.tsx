@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Edit, DollarSign, Tag, Package, Barcode } from 'lucide-react';
 import { RichText } from '@/components/ui/RichText';
 import Image from 'next/image';
+import ProductEditDialog from './product-edit-dialog';
 
 interface ProductDetailViewProps {
   product: Product;
@@ -41,8 +42,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
           </div>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => router.push(`/admin/collections/products/${product.id}`)}>
-            <Edit className="mr-2 h-4 w-4" /> Edit in CMS
+          <ProductEditDialog product={product} />
+          <Button variant="outline" onClick={() => router.push(`/webapp/products/${product.id}/edit`)}>
+            <Edit className="mr-2 h-4 w-4" /> Full Editor
           </Button>
         </div>
       </div>
