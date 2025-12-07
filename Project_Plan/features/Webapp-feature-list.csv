@@ -42,3 +42,6 @@
 36,🆕 Leave Management,"Staff Leave Requests, Approval Workflow, and Calendar Integration.",,✅ Integrated (Nov 2025) - /webapp/hr/leave
 37,🆕 Purchase Orders,"Supplier Management, PO Workflow (Draft->Received), and Stock Auto-update.",,✅ Integrated (Nov 2025) - /webapp/inventory/purchase-orders
 38,🆕 Video Consultation (Advanced),"WebRTC, Screen Sharing, Recording, and Interactive Emojis.",,✅ Integrated (Nov 2025) - /webapp/call/[id]
+39,🆕 Treatment Packages Management,"Comprehensive UI for creating/editing Treatment Packages (Sessions, Validity, Price) with Bilingual Support.",,✅ Integrated (Dec 2025) - /webapp/services/packages
+40,🆕 Real-time Socket Infrastructure,"Unified Socket.io + Next.js Custom Server (Port 3000) for high-performance real-time features.",,✅ Integrated (Dec 2025) - Infrastructure
+41,🆕 AI Function Calling (Inventory & CRM),"AI Agent capability to query real-time Inventory and Customer data via function calling.",,✅ Integrated (Dec 2025) - AI Module

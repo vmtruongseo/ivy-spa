@@ -99,3 +99,4 @@ FEATURE-14,Customer Portal,Email Service,Transactional Emails,"Welcome email, pa
 FEATURE-15,Customer Portal,GDPR Compliance,Data Privacy Features,"Download my data, delete account, cookie consent, privacy settings.",⏳ PLANNED v2.2,gdpr-service.ts,🆕 Q2 2026
 INTEGRATION-05,Integration,AI Chat Widget,AI Chat Widget,"Chat widget with AI Consultant, transcript export, and smart handoff.",✅ DONE Nov 2025,ChatWidget.tsx,🆕 Nov 2025
 FEATURE-16,SEO,LLM Indexing,LLM.txt & Robots.txt,"Dynamic /llm.txt generation for AI crawlers and robots.txt update.",✅ DONE Nov 2025,llm.txt/route.ts,🆕 Nov 2025
+FEATURE-17,Infrastructure,Nâng cấp Next.js 15,Next.js 15 Core Upgrade,"Cập nhật tương thích hoàn toàn Next.js 15 (Async Params, Server Actions) cho hiệu năng và ổn định.",6,✅ DONE Dec 2025,🆕 Dec 2025
