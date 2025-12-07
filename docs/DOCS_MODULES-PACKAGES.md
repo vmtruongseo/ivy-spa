@@ -278,13 +278,38 @@ We are adapting the UX patterns from **SmartMeal** (Meal Plans) to **IVY Spa** (
 
 ---
 
-## 7. Implementation Status
+## 8. Full Integration Plan (Dec 2025)
 
-| Feature                       | Status     | Notes                                           |
-| :---------------------------- | :--------- | :---------------------------------------------- |
-| **Backend Schema**      | 🔄 Update  | Switching to Dedicated `Packages` collection. |
-| **Sales Logic**         | 🔄 Update  | Need to update hook for new schema.             |
-| **Redemption Logic**    | 🔄 Update  | Need to update deduction logic.                 |
-| **Frontend (Admin)**    | ⏳ Pending | Need to build Package Editor.                   |
-| **Frontend (Customer)** | ⏳ Pending | Need "My Packages" view.                        |
-| **NFC Integration**     | 📅 Planned | Scheduled for Phase 5 (Hardware).               |
+> 📄 **Detailed Plan:** See `docs/IMPLEMENTATION-PLAN-PACKAGES-FULL.md` for the step-by-step execution guide.
+
+### A. Strategic Analysis & Requirements
+
+To maximize revenue and ensure operational smoothness, we are implementing a comprehensive integration strategy that covers Public Sales, Booking Redemption, and POS Operations.
+
+#### 1. Public UI & Sales (Revenue Generation)
+*   **Dedicated Component:** A specialized `PackageCard` will be created to distinguish packages from standard services. It will highlight "Savings" and "Total Sessions".
+*   **Placement Strategy:**
+    *   **Homepage:** "Featured Packages" carousel.
+    *   **Service Menu:** Interleaved with relevant services (e.g., "Acne Treatment" category shows "10x Acne Combo").
+    *   **Cart:** Upsell suggestions.
+*   **Buying Flow:** Packages are treated as "Products" in the cart. Checkout creates a `TreatmentCourse` wallet for the user.
+
+#### 2. Booking Wizard (Context Aware Redemption)
+*   **Logged-in User:** Automatically detect active packages in the wallet. Show "Redeem Package (3/10 left)" as a payment option.
+*   **Guest (Walk-in/Online):**
+    *   **Scenario:** A customer has a package but isn't logged in.
+    *   **Solution:** "I have a Package" option -> Enter Phone -> Verify OTP -> Redeem.
+*   **Guest (New):** Standard booking flow with "Buy Package" upsell.
+
+#### 3. POS & Operations (Staff Efficiency)
+*   **Unified Flow:** Staff can "Sell Package" and "Redeem Session" from the same POS screen.
+*   **Walk-in Handling:** If a walk-in customer buys a package, the system auto-creates a profile (Phone required) and immediately redeems the first session if needed.
+
+#### 4. Configuration (Admin Settings)
+*   **Complexity Hiding:** All complex rules (Validity, Sharing Policy, Auto-activation) are moved to `/webapp/settings/packages` to keep the frontend simple.
+
+### B. Next Steps
+1.  **Frontend:** Implement `PackageCard` and `PackageDetail` page.
+2.  **Booking:** Update Booking Wizard with "Redeem" logic.
+3.  **POS:** Integrate Wallet view into Customer Profile on POS.
+
