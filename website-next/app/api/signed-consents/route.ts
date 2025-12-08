@@ -49,7 +49,9 @@ export async function POST(req: NextRequest) {
     const consentData: any = {
         booking: bookingId,
         template: formId,
+        templateVersion: form.version, // Save the version
         contentSnapshot: form.content,
+        intakeFieldsSnapshot: form.intakeFields, // Snapshot the questions structure
         signature: media.id,
         signatureHash: hash,
         signedAt: new Date().toISOString(),

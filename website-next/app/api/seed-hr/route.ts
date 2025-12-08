@@ -50,6 +50,26 @@ export async function GET() {
     
     const locationId = locationQuery.docs.length > 0 ? locationQuery.docs[0].id : null
 
+    // 1.3 Get a payment method
+    const paymentMethodQuery = await payload.find({
+      collection: 'payment-methods',
+      limit: 1,
+    })
+    let paymentMethodId = paymentMethodQuery.docs.length > 0 ? paymentMethodQuery.docs[0].id : null
+
+    if (!paymentMethodId) {
+        const newPaymentMethod = await payload.create({
+            collection: 'payment-methods',
+            data: {
+                name: 'Cash',
+                code: 'cash',
+                type: 'offline',
+                isActive: true,
+            }
+        })
+        paymentMethodId = newPaymentMethod.id
+    }
+
     // 2. Seed Attendance (Last 7 days) - REQUIRES USER ID
     const today = new Date()
     const attendanceDocs = []
@@ -166,6 +186,7 @@ export async function GET() {
           data: {
             status: 'completed',
             location: locationId,
+            paymentMethod: paymentMethodId,
             total: 500,
             customerInfo: {
               fullName: 'Seed Customer',

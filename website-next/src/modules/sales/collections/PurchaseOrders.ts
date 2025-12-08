@@ -1,7 +1,11 @@
 import { CollectionConfig } from 'payload';
+import { receiveStockOnPO } from '../hooks/receiveStockOnPO';
 
 const PurchaseOrders: CollectionConfig = {
   slug: 'purchase-orders',
+  hooks: {
+    afterChange: [receiveStockOnPO],
+  },
   admin: {
     group: 'Sales',
     useAsTitle: 'poNumber',
@@ -40,7 +44,7 @@ const PurchaseOrders: CollectionConfig = {
         {
           name: 'item',
           type: 'relationship',
-          relationTo: 'inventory-items',
+          relationTo: 'products',
           required: true,
         },
         {

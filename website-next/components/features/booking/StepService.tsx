@@ -33,6 +33,9 @@ interface StepServiceProps {
   initialCategoryId?: string;
   companionCount?: number;
   onCompanionChange?: (count: number) => void;
+  redemptionMode?: boolean;
+  packageId?: string;
+  onRedeemClick?: () => void;
 }
 
 export function StepService({ 
@@ -42,7 +45,10 @@ export function StepService({
   categories, 
   initialCategoryId,
   companionCount = 0,
-  onCompanionChange
+  onCompanionChange,
+  redemptionMode,
+  packageId,
+  onRedeemClick
 }: StepServiceProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>(initialCategoryId || "all");
@@ -135,6 +141,17 @@ export function StepService({
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10 bg-white"
             />
+          </div>
+
+          {/* Redeem Package Option */}
+          <div className="flex justify-end">
+              <button 
+                  onClick={onRedeemClick}
+                  className="text-sm text-ivy-primary font-medium hover:underline flex items-center gap-1"
+              >
+                  <Gift className="w-4 h-4" />
+                  Bạn có gói liệu trình? Sử dụng ngay
+              </button>
           </div>
 
           <div className="relative">

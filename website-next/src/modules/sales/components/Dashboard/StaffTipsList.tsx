@@ -3,9 +3,17 @@
 import React, { useState } from 'react';
 import useSWR from 'swr';
 import { format } from 'date-fns';
-import { DollarSign, User, Calendar } from 'lucide-react';
+import { DollarSign, User, Calendar, MoreHorizontal, FileText } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
@@ -79,6 +87,7 @@ export default function StaffTipsList() {
                                 <th className="p-4 whitespace-nowrap">Staff Member</th>
                                 <th className="p-4 whitespace-nowrap">Customer</th>
                                 <th className="p-4 whitespace-nowrap text-right">Tip Amount</th>
+                                <th className="p-4 whitespace-nowrap text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100">
@@ -110,6 +119,23 @@ export default function StaffTipsList() {
                                         </td>
                                         <td className="p-4 text-right font-bold text-[#0ABAB5] font-montserrat">
                                             +${tip.amount.toFixed(2)}
+                                        </td>
+                                        <td className="p-4 text-right">
+                                            <DropdownMenu>
+                                                <DropdownMenuTrigger asChild>
+                                                    <Button variant="ghost" className="h-8 w-8 p-0">
+                                                        <span className="sr-only">Open menu</span>
+                                                        <MoreHorizontal className="h-4 w-4" />
+                                                    </Button>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent align="end">
+                                                    <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                                    <DropdownMenuItem onClick={() => window.open(`/admin/collections/orders/${tip.orderId}`, '_blank')} className="cursor-pointer">
+                                                        <FileText className="mr-2 h-4 w-4" />
+                                                        Full Edit Order (CMS)
+                                                    </DropdownMenuItem>
+                                                </DropdownMenuContent>
+                                            </DropdownMenu>
                                         </td>
                                     </tr>
                                 ))

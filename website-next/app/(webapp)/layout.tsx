@@ -6,7 +6,6 @@ import localFont from "next/font/local";
 import "@/app/globals.css";
 import "@/app/print.css";
 import { Providers } from '@/components/providers';
-import { Sidebar } from '@/components/webapp/Sidebar';
 import { Toaster } from "@/components/ui/sonner";
 import { WebappClientOverlays } from '@/components/webapp/WebappClientOverlays';
 

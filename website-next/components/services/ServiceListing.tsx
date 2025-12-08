@@ -177,9 +177,9 @@ export const ServiceListing: React.FC<ServiceListingProps> = ({ initialServices,
                   )}
                 >
                   <div className="relative w-10 h-10 mb-1">
-                    {cat.imageUrl ? (
+                    {cat.image && typeof cat.image === 'object' && cat.image.url ? (
                       <Image 
-                        src={cat.imageUrl} 
+                        src={cat.image.url} 
                         alt={cat.name}
                         fill
                         className="object-contain"

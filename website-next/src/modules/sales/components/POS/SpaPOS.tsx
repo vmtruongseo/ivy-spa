@@ -5,7 +5,7 @@ import * as LucideIcons from 'lucide-react';
 import { 
     Search, ShoppingCart, Plus, Minus, Trash2, CreditCard, User, Filter, Grid, List, X, 
     CalendarDays, ChevronDown, ChevronUp, ShoppingBag, PauseCircle,
-    Sparkles, Activity, Scissors, Palette, Droplets, Heart, LayoutGrid, SprayCan, Flower2, Gem, Home
+    Sparkles, Activity, Scissors, Palette, Droplets, Heart, LayoutGrid, SprayCan, Flower2, Gem, Home, Wallet
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -15,6 +15,7 @@ import POSBookingList from './POSBookingList';
 import POSOrderList from './POSOrderList';
 import QuickCheckIn from './QuickCheckIn';
 import PaymentModal from './PaymentModal';
+import CustomerWalletModal from './CustomerWalletModal';
 import { useRouter, useSearchParams } from 'next/navigation';
 import PushNotificationBell from '@/components/PushNotificationBell';
 import { useSession } from 'next-auth/react';
@@ -22,7 +23,7 @@ import { useSession } from 'next-auth/react';
 import { getServiceImage, getProductImage } from '@/lib/image-fallback';
 
 // --- Types ---
-type ItemType = 'service' | 'product';
+type ItemType = 'service' | 'product' | 'package';
 type TabType = 'menu' | 'bookings' | 'orders' | 'checkin';
 
 interface POSItem {
@@ -36,6 +37,11 @@ interface POSItem {
     duration?: number; // For services (minutes)
     stock?: number;    // For products
     originalCategory?: any; // For fallback logic
+    // Package/Wallet specific
+    isRedemption?: boolean;
+    sourcePackageId?: string;
+    items?: { item: string, total: number }[]; // For package definitions
+    maxQuantity?: number;
 }
 
 interface CartItem extends POSItem {
@@ -58,6 +64,7 @@ interface ApiCategory {
 }
 
 interface CustomerInfo {
+    id?: string;
     fullName: string;
     phone: string;
     email?: string;
@@ -80,6 +87,7 @@ const MOCK_CATEGORIES: Category[] = [
     { id: 'massage', name: 'Massage', type: 'service' },
     { id: 'nails', name: 'Nails', type: 'service' },
     { id: 'hair', name: 'Hair Care', type: 'service' },
+    { id: 'packages', name: 'Packages', type: 'package' },
     { id: 'skincare', name: 'Skincare', type: 'product' },
     { id: 'cosmetics', name: 'Cosmetics', type: 'product' },
     { id: 'wellness', name: 'Wellness', type: 'product' },
@@ -150,7 +158,7 @@ export default function SpaPOS() {
     };
 
     const { data: fetchedItems, error, isLoading } = useSWR<POSItem[]>('/api/pos/items', fetcher);
-    const { data: apiCategoriesData } = useSWR<any>('/api/categories?limit=100', fetcher);
+    const { data: apiCategoriesData } = useSWR<any>('/api/categories?limit=100&locale=vi', fetcher);
     const { data: staffData } = useSWR<any>('/api/staff?limit=100', fetcher);
     const { data: locationsData } = useSWR<any>('/api/locations?limit=1', fetcher); // Fallback location
     
@@ -159,9 +167,10 @@ export default function SpaPOS() {
     const [cart, setCart] = useState<CartItem[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
-    const [selectedType, setSelectedType] = useState<'all' | 'service' | 'product'>('all');
+    const [selectedType, setSelectedType] = useState<'all' | 'service' | 'product' | 'package'>('all');
     const [customerInfo, setCustomerInfo] = useState<CustomerInfo>({ fullName: 'Walk-in Customer', phone: '0000000000' });
     const [showCustomerModal, setShowCustomerModal] = useState(false);
+    const [showWalletModal, setShowWalletModal] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
     const [isCheckingOut, setIsCheckingOut] = useState(false);
     const [isCartOpen, setIsCartOpen] = useState(false); // Mobile cart toggle
@@ -300,7 +309,10 @@ export default function SpaPOS() {
             id: cat.id,
             name: cat.name,
             type: cat.types.size > 1 ? 'all' : Array.from(cat.types)[0] as ItemType | 'all',
-            icon: iconMap.get(cat.name)
+            icon: iconMap.get(cat.name) || 
+                  (cat.name === 'Packages' ? 'Package' : 
+                   cat.name === 'Service' ? 'Sparkles' : 
+                   cat.name === 'Product' ? 'ShoppingBag' : undefined)
         }));
         
         return [
@@ -341,14 +353,16 @@ export default function SpaPOS() {
     // Handlers
     const addToCart = (item: POSItem & { staffId?: string }) => {
         setCart(prev => {
-            // If item has specific staff assigned, treat as unique item? 
-            // For now, let's assume same item ID merges, but we might overwrite staffId if not careful.
-            // Actually, if we want to support same service with different staff, we might need a composite key or just add as new line.
-            // But for simplicity, let's just add.
-            
-            const existing = prev.find(i => i.id === item.id);
+            // Redemption items are always unique entries to track source package
+            if (item.isRedemption) {
+                 // Generate a unique ID for the cart entry to avoid collisions
+                 const uniqueId = `redeem-${item.id}-${Date.now()}`;
+                 return [...prev, { ...item, id: uniqueId, quantity: 1, staffId: item.staffId }];
+            }
+
+            const existing = prev.find(i => i.id === item.id && !i.isRedemption);
             if (existing) {
-                return prev.map(i => i.id === item.id ? { ...i, quantity: i.quantity + 1, staffId: item.staffId || i.staffId } : i);
+                return prev.map(i => i.id === item.id && !i.isRedemption ? { ...i, quantity: i.quantity + 1, staffId: item.staffId || i.staffId } : i);
             }
             return [...prev, { ...item, quantity: 1, staffId: item.staffId }];
         });
@@ -360,6 +374,10 @@ export default function SpaPOS() {
             return prev.map(item => {
                 if (item.id === itemId) {
                     const newQty = item.quantity + delta;
+                    if (item.maxQuantity && newQty > item.maxQuantity) {
+                        toast.error(`Max quantity is ${item.maxQuantity}`);
+                        return item;
+                    }
                     return newQty > 0 ? { ...item, quantity: newQty } : item;
                 }
                 return item;
@@ -513,10 +531,12 @@ export default function SpaPOS() {
             const orderData = {
                 items: cart.map(item => ({
                     type: item.type,
-                    [item.type]: item.id, // product: id OR service: id
+                    [item.type]: item.isRedemption ? (item.id.startsWith('redeem-') ? item.id.split('-')[1] : item.id) : item.id,
                     quantity: item.quantity,
                     price: item.price,
-                    staff: item.staffId // Add staff if selected
+                    staff: item.staffId, // Add staff if selected
+                    isRedemption: item.isRedemption,
+                    sourcePackage: item.sourcePackageId
                 })),
                 customerInfo: customerInfo,
                 total: paymentData.finalTotal,
@@ -576,10 +596,12 @@ export default function SpaPOS() {
             const orderData = {
                 items: cart.map(item => ({
                     type: item.type,
-                    [item.type]: item.id, // product: id OR service: id
+                    [item.type]: item.isRedemption ? (item.id.startsWith('redeem-') ? item.id.split('-')[1] : item.id) : item.id,
                     quantity: item.quantity,
                     price: item.price,
-                    staff: item.staffId // Add staff if selected
+                    staff: item.staffId, // Add staff if selected
+                    isRedemption: item.isRedemption,
+                    sourcePackage: item.sourcePackageId
                 })),
                 customerInfo: customerInfo,
                 total: cartTotal,
@@ -813,6 +835,12 @@ export default function SpaPOS() {
                             >
                                 Products
                             </button>
+                            <button 
+                                onClick={() => setSelectedType('package')}
+                                className={cn("px-3 py-1.5 rounded-md text-xs font-medium transition-all", selectedType === 'package' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
+                            >
+                                Packages
+                            </button>
                         </div>
                     )}
                     <PushNotificationBell />
@@ -973,12 +1001,23 @@ export default function SpaPOS() {
                             <p className="text-xs text-gray-500">{customerInfo.phone}</p>
                         </div>
                     </div>
-                    <button 
-                        onClick={() => setShowCustomerModal(true)}
-                        className="text-[#0ABAB5] text-sm font-medium hover:underline"
-                    >
-                        Change
-                    </button>
+                    <div className="flex items-center gap-2">
+                        {customerInfo.id && (
+                            <button 
+                                onClick={() => setShowWalletModal(true)}
+                                className="p-2 text-[#0ABAB5] hover:bg-[#0ABAB5]/10 rounded-full transition-colors"
+                                title="My Wallet"
+                            >
+                                <Wallet className="w-5 h-5" />
+                            </button>
+                        )}
+                        <button 
+                            onClick={() => setShowCustomerModal(true)}
+                            className="text-[#0ABAB5] text-sm font-medium hover:underline"
+                        >
+                            Change
+                        </button>
+                    </div>
                 </div>
 
                 {/* Cart Items */}
@@ -996,7 +1035,14 @@ export default function SpaPOS() {
                                 </div>
                                 <div className="flex-1 flex flex-col justify-between">
                                     <div className="flex justify-between items-start">
-                                        <h4 className="font-medium text-gray-900 line-clamp-1">{item.name}</h4>
+                                        <div className="flex flex-col">
+                                            <h4 className="font-medium text-gray-900 line-clamp-1">{item.name}</h4>
+                                            {item.isRedemption && (
+                                                <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded-full w-fit mt-0.5">
+                                                    Redeemed
+                                                </span>
+                                            )}
+                                        </div>
                                         <button onClick={() => removeFromCart(item.id)} className="text-gray-400 hover:text-red-500">
                                             <Trash2 className="w-4 h-4" />
                                         </button>
@@ -1156,6 +1202,13 @@ export default function SpaPOS() {
                 customerName={customerInfo.fullName}
                 defaultStaffId={defaultStaffId}
                 involvedStaffIds={involvedStaffIds}
+            />
+
+            <CustomerWalletModal
+                isOpen={showWalletModal}
+                onClose={() => setShowWalletModal(false)}
+                customerId={customerInfo.id || ''}
+                onRedeem={addToCart}
             />
         </div>
     );

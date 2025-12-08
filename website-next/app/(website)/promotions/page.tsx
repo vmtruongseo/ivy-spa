@@ -7,6 +7,7 @@ import { Calendar, Clock, Gift } from 'lucide-react';
 import Image from 'next/image';
 import { getPayloadClient } from '@/lib/payload';
 import { Promotion } from '@/types/promotion';
+import { Coupon, MarketingTemplate, Media } from '@/payload-types';
 
 export const metadata: Metadata = {
   title: 'Ưu Đãi & Khuyến Mãi | IVY Beauty & Spa',
@@ -43,39 +44,56 @@ const DEFAULT_PROMOTIONS: Promotion[] = [
   }
 ];
 
-// Helper to map Payload doc to Promotion
-const mapPayloadToPromotion = (doc: any): Promotion => {
+// Helper to map Payload Coupon to Promotion
+const mapCouponToPromotion = (doc: Coupon): Promotion => {
   let discountDisplay = '';
-  if (doc.discountType === 'percentage') {
-    discountDisplay = `${doc.discountValue}%`;
-  } else if (doc.discountType === 'fixed') {
-    discountDisplay = `${doc.discountValue?.toLocaleString('vi-VN')}đ`;
-  } else {
-    discountDisplay = doc.discount || '';
+  if (doc.type === 'percentage') {
+    discountDisplay = `${doc.value}%`;
+  } else if (doc.type === 'fixed') {
+    discountDisplay = `${doc.value?.toLocaleString('vi-VN')}đ`;
   }
 
   let validUntilDisplay = '';
   if (doc.endDate) {
     const date = new Date(doc.endDate);
     validUntilDisplay = date.toLocaleDateString('vi-VN');
-  } else {
-    validUntilDisplay = doc.validUntil || '';
+  }
+
+  // Extract image from template
+  let imageUrl = '';
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const presentation = (doc as any).presentation;
+  
+  if (presentation?.template && typeof presentation.template === 'object') {
+    const template = presentation.template as MarketingTemplate;
+    if (template.design?.backgroundImage && typeof template.design.backgroundImage === 'object') {
+      imageUrl = (template.design.backgroundImage as Media).url || '';
+    }
+  }
+  
+  // Fallback image if no template image
+  if (!imageUrl) {
+    imageUrl = "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80";
   }
 
   return {
     id: doc.id,
     title: {
-      vi: doc.title?.vi || doc.title || '',
-      en: doc.title?.en || doc.title || ''
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      vi: (doc.title as any)?.vi || (doc.title as any)?.en || (typeof doc.title === 'string' ? doc.title : 'Ưu đãi đặc biệt'),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      en: (doc.title as any)?.en || (doc.title as any)?.vi || (typeof doc.title === 'string' ? doc.title : 'Special Offer')
     },
     description: {
-      vi: doc.description?.vi || doc.description || '',
-      en: doc.description?.en || doc.description || ''
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      vi: (doc.description as any)?.vi || (doc.description as any)?.en || (typeof doc.description === 'string' ? doc.description : ''),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      en: (doc.description as any)?.en || (doc.description as any)?.vi || (typeof doc.description === 'string' ? doc.description : '')
     },
     discount: discountDisplay,
     validUntil: validUntilDisplay,
-    image: doc.image?.url || doc.imageUrl || '',
-    code: doc.code || ''
+    image: imageUrl,
+    code: doc.code
   };
 };
 
@@ -84,16 +102,29 @@ export default async function PromotionsPage() {
 
   try {
     const payload = await getPayloadClient();
-    const { docs } = await payload.find({
-      collection: 'promotions',
-      sort: '-validUntil'
+    
+    // Fetch active coupons
+    const { docs: coupons } = await payload.find({
+      collection: 'coupons',
+      where: {
+        isActive: {
+          equals: true
+        },
+        isPublic: {
+          equals: true
+        },
+        // Optional: Filter by endDate > now
+        // endDate: { greater_than: new Date().toISOString() }
+      },
+      depth: 2, // To get template and media
+      sort: '-endDate'
     });
 
-    if (docs.length > 0) {
-      promotions = docs.map(mapPayloadToPromotion);
+    if (coupons.length > 0) {
+      promotions = coupons.map(mapCouponToPromotion);
     }
   } catch (e) {
-    console.error("Failed to fetch promotions", e);
+    console.error("Failed to fetch coupons", e);
   }
 
   const displayPromotions = promotions.length > 0 ? promotions : DEFAULT_PROMOTIONS;

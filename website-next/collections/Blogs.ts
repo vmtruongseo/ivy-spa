@@ -70,7 +70,7 @@ const Blogs: CollectionConfig = {
     {
       name: 'category',
       type: 'relationship',
-      relationTo: 'blog-categories',
+      relationTo: 'categories',
       hasMany: true, // blog.json has "category" as string, but usually posts can have multiple. Let's check json.
     },
     {

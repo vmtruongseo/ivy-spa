@@ -30,6 +30,30 @@ const Packages: CollectionConfig = {
       localized: true,
     },
     {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description: 'Main package image (Thumbnail)',
+      },
+    },
+    {
+      name: 'gallery',
+      type: 'array',
+      label: 'Image Gallery',
+      admin: {
+        description: 'Additional images for the package detail page',
+      },
+      fields: [
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+        },
+      ],
+    },
+    {
       name: 'price',
       type: 'number',
       required: true,

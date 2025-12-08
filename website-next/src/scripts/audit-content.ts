@@ -29,7 +29,7 @@ async function audit() {
 
   // 2. Blogs
   const blogs = await payload.find({
-    collection: 'blogs',
+    collection: 'posts',
     limit: 1000,
   })
 

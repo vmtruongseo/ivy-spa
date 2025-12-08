@@ -1,5 +1,4 @@
 import { GlobalConfig } from 'payload'
-import { TestAIButton } from '../components/TestAIButton'
 
 const IntegrationSettings: GlobalConfig = {
   slug: 'integration-settings',
@@ -335,7 +334,7 @@ const IntegrationSettings: GlobalConfig = {
               type: 'ui',
               admin: {
                 components: {
-                  Field: TestAIButton as any,
+                  Field: '/src/modules/integrations/components/TestAIButton#TestAIButton',
                 },
               },
             },

@@ -39,7 +39,7 @@ const pruneImages = async () => {
     });
 
     // 4. Check Blogs
-    const blogs = await payload.find({ collection: 'blogs', limit: 1000, pagination: false });
+    const blogs = await payload.find({ collection: 'posts', limit: 1000, pagination: false });
     blogs.docs.forEach((doc: any) => {
       if (doc.heroImage) markUsed(doc.heroImage);
       // Note: Images in RichText are harder to detect without parsing JSON

@@ -132,7 +132,7 @@ export default async function PricingPage() {
       services = serviceDocs.map((doc: any) => {
         const categoryId = typeof doc.category === 'object' ? doc.category?.id : doc.category;
         const categoryDoc = categoryDocs.find((c: any) => c.id === categoryId);
-        const categoryImage = categoryDoc?.imageUrl || '';
+        const categoryImage = (categoryDoc?.image && typeof categoryDoc.image === 'object' ? categoryDoc.image.url : '') || '';
         
         // Ensure image is never empty
         const imageUrl = doc.image?.url || doc.imageUrl || categoryImage || '/images/placeholder-service.svg';

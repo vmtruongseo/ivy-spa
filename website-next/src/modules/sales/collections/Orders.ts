@@ -7,6 +7,8 @@ import { calculateCommissionOnOrder } from '../../service-ops/hooks/calculateCom
 import { voidCommissionOnCancel } from '../../service-ops/hooks/voidCommissionOnCancel';
 import { extractTipOnOrder } from '../hooks/extractTipOnOrder';
 import { createPackageOnOrder } from '@/modules/sales/hooks/createPackageOnOrder';
+import { createVoucherOnOrder } from '@/modules/sales/hooks/createVoucherOnOrder';
+import { deductPackageOnOrder } from '@/modules/sales/hooks/deductPackageOnOrder';
 import { populateAuthors } from '../../core/hooks/populateAuthors';
 import { canReadOrders, isAdmin } from '@/lib/access';
 
@@ -14,7 +16,7 @@ const Orders: CollectionConfig = {
   slug: 'orders',
   hooks: {
     beforeChange: [populateAuthors],
-    afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation, syncCustomerFromOrder, calculateCommissionOnOrder, voidCommissionOnCancel, extractTipOnOrder, createPackageOnOrder],
+    afterChange: [deductStockOnOrder, awardPointsOnOrder, sendOrderConfirmation, syncCustomerFromOrder, calculateCommissionOnOrder, voidCommissionOnCancel, extractTipOnOrder, createPackageOnOrder, createVoucherOnOrder, deductPackageOnOrder],
   },
   indexes: [
     {
@@ -126,6 +128,23 @@ const Orders: CollectionConfig = {
           relationTo: 'staff',
           required: false,
         },
+        {
+          name: 'isRedemption',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: {
+            description: 'Is this item redeemed from a package?',
+          }
+        },
+        {
+          name: 'sourcePackage',
+          type: 'relationship',
+          relationTo: 'treatment-courses',
+          admin: {
+            condition: (data, siblingData) => siblingData?.isRedemption,
+            description: 'The customer wallet/package this was redeemed from',
+          }
+        },
       ],
     },
     {
@@ -214,13 +233,25 @@ const Orders: CollectionConfig = {
       ],
     },
     {
+      name: 'notes',
+      type: 'textarea',
+      label: 'Order Notes',
+    },
+    {
       name: 'paymentMethod',
-      type: 'select',
-      options: [
-        { label: 'Cash', value: 'cash' },
-        { label: 'Credit Card', value: 'credit_card' },
-        { label: 'Bank Transfer', value: 'bank_transfer' },
-      ],
+      type: 'relationship',
+      relationTo: 'payment-methods',
+      required: true,
+    },
+    {
+      name: 'shippingMethod',
+      type: 'relationship',
+      relationTo: 'shipping-methods',
+    },
+    {
+      name: 'shippingFee',
+      type: 'number',
+      defaultValue: 0,
     },
     {
       name: 'location',

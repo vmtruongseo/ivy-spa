@@ -71,7 +71,8 @@ export default async function ManagerDashboard() {
   
   const lowStockCount = stockLevels.filter(sl => {
     const qty = sl.quantity || 0;
-    const min = sl.minThreshold || 0;
+    // @ts-ignore
+    const min = (typeof sl.item === 'object' && sl.item?.lowStockThreshold) ? sl.item.lowStockThreshold : 0;
     return qty < min;
   }).length;
 

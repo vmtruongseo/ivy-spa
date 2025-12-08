@@ -8,39 +8,43 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 import Users from './collections/Users'
-import Media from './collections/Media'
+import Media from './src/modules/content/collections/Media'
 // import Services from './collections/Services' // Moved to Modular
 import Services from './src/modules/service-ops/collections/Services'
 import Packages from './src/modules/service-ops/collections/Packages'
-import Categories from './collections/Categories'
+import Categories from './src/modules/content/collections/Categories'
 import Products from './src/modules/sales/collections/Products'
 import Reviews from './src/modules/content/collections/Reviews'
 import Staff from './collections/Staff'
 import Locations from './src/modules/core/collections/Locations'
-import Blogs from './collections/Blogs'
-import BlogCategories from './collections/BlogCategories'
-import Videos from './collections/Videos'
-import Galleries from './collections/Galleries'
-import Promotions from './collections/Promotions'
+import Posts from './src/modules/content/collections/Posts'
+// import BlogCategories from './collections/BlogCategories' // Replaced by Categories
+import Videos from './src/modules/content/collections/Videos'
+import Galleries from './src/modules/content/collections/Galleries'
+import Promotions from './src/modules/marketing/collections/Promotions'
 // import BeautyJourneys from './collections/BeautyJourneys' // Replaced by Modular BeautyJourneys
 import BeautyJourneys from './src/modules/crm/collections/BeautyJourneys'
 import Customers from './src/modules/crm/collections/Customers'
 import Surveys from './src/modules/crm/collections/Surveys'
 // import Aftercare from './collections/Aftercare' // Replaced by TreatmentInstructions
 import TreatmentInstructions from './collections/TreatmentInstructions'
-import ConsentForms from './collections/ConsentForms'
-import FAQs from './collections/FAQs'
+import ConsentForms from './src/modules/service-ops/collections/ConsentForms'
+import FAQs from './src/modules/content/collections/FAQs'
 // import Orders from './collections/Orders' // Replaced by Modular Orders
 import Orders from './src/modules/sales/collections/Orders'
 import PurchaseOrders from './src/modules/sales/collections/PurchaseOrders'
 import Coupons from './src/modules/marketing/collections/Coupons'
 import Vouchers from './src/modules/marketing/collections/Vouchers'
 import Campaigns from './src/modules/marketing/collections/Campaigns'
+import CampaignLogs from './src/modules/marketing/collections/CampaignLogs'
 import Popups from './src/modules/marketing/collections/Popups'
+import MarketingTemplates from './src/modules/marketing/collections/MarketingTemplates'
 import Bookings from './src/modules/service-ops/collections/Bookings'
 import Attendance from './src/modules/service-ops/collections/Attendance'
 import Payrolls from './src/modules/service-ops/collections/Payrolls'
 import LeaveRequests from './src/modules/service-ops/collections/LeaveRequests'
+import PaymentMethods from './src/modules/sales/collections/PaymentMethods'
+import ShippingMethods from './src/modules/sales/collections/ShippingMethods'
 import KnowledgeBase from './src/modules/support/collections/KnowledgeBase'
 import ChatSessions from './src/modules/support/collections/ChatSessions'
 import ChatMessages from './src/modules/support/collections/ChatMessages'
@@ -63,13 +67,13 @@ import { Navigation } from './src/modules/core/collections/Navigation'
 import { Roles } from './src/modules/core/collections/Roles'
 import NotificationSettings from './collections/NotificationSettings'
 import GeneralSettings from './collections/GeneralSettings'
-import Suppliers from './collections/Suppliers'
-import InventoryItems from './collections/InventoryItems'
-import StockLevels from './collections/StockLevels'
-import StockMovements from './collections/StockMovements'
+import Suppliers from './src/modules/sales/collections/Suppliers'
+// import InventoryItems from './collections/InventoryItems'
+import StockLevels from './src/modules/sales/collections/StockLevels'
+import StockMovements from './src/modules/sales/collections/StockMovements'
 import Partners from './collections/Partners'
 import Expenses from './src/modules/analytics/collections/Expenses'
-import CashDrawers from './collections/CashDrawers'
+import CashDrawers from './src/modules/sales/collections/CashDrawers'
 import Rosters from './src/modules/service-ops/collections/Rosters'
 import PerformanceReviews from './collections/PerformanceReviews'
 import { sendBookingEmailTask } from './src/modules/service-ops/tasks/sendBookingEmailTask'
@@ -99,10 +103,21 @@ import { AssistantSyncHistory } from './src/modules/support/collections/Assistan
 import { AICostMetrics } from './src/modules/support/collections/AICostMetrics'
 import { AuditLog } from './src/modules/support/collections/AuditLog'
 
+// New Collections
+import Rooms from './src/modules/service-ops/collections/Rooms'
+import Memberships from './src/modules/crm/collections/Memberships'
+import LoyaltyPoints from './src/modules/crm/collections/LoyaltyPoints'
+import Prescriptions from './src/modules/emr/collections/Prescriptions'
+import Invoices from './src/modules/sales/collections/Invoices'
+import Payments from './src/modules/sales/collections/Payments'
+import Transactions from './src/modules/sales/collections/Transactions'
+import Tickets from './src/modules/support/collections/Tickets'
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
+  cookiePrefix: 'ivy-spa',
   admin: {
     user: Users.slug,
     importMap: {
@@ -135,8 +150,7 @@ export default buildConfig({
     Reviews,
     Staff,
     Locations,
-    Blogs,
-    BlogCategories,
+    Posts,
     Videos,
     Galleries,
     Promotions,
@@ -155,11 +169,15 @@ export default buildConfig({
     Coupons,
     Vouchers,
     Campaigns,
+    CampaignLogs,
     Popups,
+    MarketingTemplates,
     Bookings,
     Attendance,
     Payrolls,
     LeaveRequests,
+    PaymentMethods,
+    ShippingMethods,
     CommissionRecords,
     TipRecords,
     KnowledgeBase,
@@ -177,7 +195,7 @@ export default buildConfig({
     PushSubscriptions,
     Notifications,
     Suppliers,
-    InventoryItems,
+    // InventoryItems, // Removed
     StockLevels,
     StockMovements,
     Partners,
@@ -185,6 +203,15 @@ export default buildConfig({
     CashDrawers,
     Rosters,
     PerformanceReviews,
+    // New Collections
+    Rooms,
+    Memberships,
+    LoyaltyPoints,
+    Prescriptions,
+    Invoices,
+    Payments,
+    Transactions,
+    Tickets,
   ],
   globals: [
     GeneralSettings,
@@ -237,7 +264,7 @@ export default buildConfig({
   },
   plugins: [
     seoPlugin({
-      collections: ['services', 'products', 'blogs', 'promotions', 'beauty-journeys'],
+      collections: ['services', 'products', 'posts', 'promotions', 'beauty-journeys'],
       uploadsCollection: 'media',
       generateTitle: ({ doc }: any) => `IVY Beauty & Spa - ${doc?.title?.value || doc?.name?.value || doc?.title || doc?.name || 'Page'}`,
       generateDescription: ({ doc }: any) => doc?.excerpt?.value || doc?.description?.value || doc?.excerpt || doc?.description || '',

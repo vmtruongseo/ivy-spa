@@ -45,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogPosts: MetadataRoute.Sitemap = []
   try {
     const { docs: blogDocs } = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       limit: 1000,
       select: { slug: true, updatedAt: true },
     })

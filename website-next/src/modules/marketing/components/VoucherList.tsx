@@ -2,8 +2,16 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Gift, Calendar } from "lucide-react"
+import { Gift, Calendar, MoreHorizontal, FileText } from "lucide-react"
 import { format } from "date-fns"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 export function VoucherList({ vouchers }: { vouchers: any[] }) {
     return (
@@ -12,7 +20,24 @@ export function VoucherList({ vouchers }: { vouchers: any[] }) {
                 <Card key={voucher.id} className="bg-white border-ivy-primary/20">
                     <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
                         <CardTitle className="text-lg font-mono">{voucher.code}</CardTitle>
-                        <Gift className="h-4 w-4 text-ivy-primary" />
+                        <div className="flex items-center gap-2">
+                            <Gift className="h-4 w-4 text-ivy-primary" />
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" className="h-6 w-6 p-0">
+                                        <span className="sr-only">Open menu</span>
+                                        <MoreHorizontal className="h-4 w-4" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                    <DropdownMenuItem onClick={() => window.open(`/admin/collections/vouchers/${voucher.id}`, '_blank')} className="cursor-pointer">
+                                        <FileText className="mr-2 h-4 w-4" />
+                                        Full Edit (CMS)
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </div>
                     </CardHeader>
                     <CardContent>
                         <div className="flex justify-between items-baseline mb-4">

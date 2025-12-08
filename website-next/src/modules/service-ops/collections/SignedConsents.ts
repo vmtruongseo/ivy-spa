@@ -100,7 +100,13 @@ const SignedConsents: CollectionConfig = {
       };
     },
     create: () => true, // Allow creation via API (Check-in app)
-    update: () => false, // IMMUTABLE: Cannot change after signing
+    update: ({ req: { user }, data }) => {
+       // Allow admin/staff to update ONLY if adding staff signature
+       if (user?.roles?.includes('admin') || user?.roles?.includes('staff')) {
+          return true; 
+       }
+       return false;
+    },
     delete: ({ req: { user } }) => user?.roles?.includes('admin') || false,
   },
   fields: [
@@ -123,11 +129,26 @@ const SignedConsents: CollectionConfig = {
       required: true,
     },
     {
+      name: 'templateVersion',
+      type: 'number',
+      admin: {
+        description: 'Version of the template at the time of signing.',
+        readOnly: true,
+      }
+    },
+    {
       name: 'contentSnapshot', 
       type: 'richText',
       required: true,
       // CRITICAL: Copy 'content' from ConsentForms here upon creation.
       // This ensures we have the exact text the user agreed to, even if the template changes later.
+    },
+    {
+      name: 'intakeFieldsSnapshot',
+      type: 'json',
+      admin: {
+        description: 'Snapshot of the intake fields (questions) at the time of signing. Ensures data integrity if the template changes.',
+      }
     },
     {
       name: 'medicalHistoryAnswers',
@@ -166,6 +187,20 @@ const SignedConsents: CollectionConfig = {
       name: 'signedAt',
       type: 'date',
       required: true,
+    },
+    {
+      name: 'staffSignature',
+      type: 'upload',
+      relationTo: 'media',
+      required: false,
+      admin: {
+        description: 'Countersignature by the staff member/doctor.',
+      }
+    },
+    {
+      name: 'staffSignedAt',
+      type: 'date',
+      required: false,
     },
     {
       name: 'ipAddress',

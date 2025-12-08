@@ -63,7 +63,23 @@ export const calculateCommissionOnOrder: CollectionAfterChangeHook = async ({
             else if (item.type === 'product') rate = settings.defaultProductRate || 0;
         }
 
-        const commissionAmount = (item.price * item.quantity * rate) / 100;
+        let saleValue = item.price * item.quantity;
+
+        // Handle Redemption (Price is 0, but commission should be based on service value)
+        if (item.isRedemption && item.price === 0 && item.type === 'service') {
+            const serviceId = typeof item.service === 'object' ? item.service.id : item.service;
+            if (serviceId) {
+                const service = await payload.findByID({
+                    collection: 'services',
+                    id: serviceId,
+                });
+                if (service && service.price) {
+                    saleValue = service.price * item.quantity;
+                }
+            }
+        }
+
+        const commissionAmount = (saleValue * rate) / 100;
 
         if (commissionAmount > 0) {
           await payload.create({
@@ -75,7 +91,7 @@ export const calculateCommissionOnOrder: CollectionAfterChangeHook = async ({
               type: item.type,
               amount: commissionAmount,
               rateUsed: rate,
-              saleValue: item.price * item.quantity,
+              saleValue: saleValue,
               status: 'pending',
             },
           });

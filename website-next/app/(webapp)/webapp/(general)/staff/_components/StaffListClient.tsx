@@ -157,8 +157,8 @@ export default function StaffListClient({
                             <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleViewDetails(staff.id); }}>
                               <User className="w-4 h-4 mr-2" /> View Profile
                             </DropdownMenuItem>
-                            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); router.push(`/admin/collections/staff/${staff.id}`); }}>
-                              <Edit className="w-4 h-4 mr-2" /> Edit in CMS
+                            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/staff/${staff.id}`, '_blank'); }}>
+                              <Edit className="w-4 h-4 mr-2" /> Full Edit (CMS)
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>

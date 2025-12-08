@@ -210,7 +210,7 @@ const Services: CollectionConfig = {
         {
           name: 'item',
           type: 'relationship',
-          relationTo: 'inventory-items',
+          relationTo: 'products',
           required: true,
         },
         {

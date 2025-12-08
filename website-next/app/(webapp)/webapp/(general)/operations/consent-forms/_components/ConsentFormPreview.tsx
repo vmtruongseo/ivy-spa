@@ -1,0 +1,51 @@
+'use client';
+
+import React from 'react';
+import { ConsentForm } from '@/payload-types';
+import { ConsentDocumentLayout } from '@/modules/service-ops/components/Consent/ConsentDocumentLayout';
+import { Button } from '@/components/ui/button';
+import { Edit, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
+
+interface ConsentFormPreviewProps {
+  form: ConsentForm;
+}
+
+export default function ConsentFormPreview({ form }: ConsentFormPreviewProps) {
+  return (
+    <div className="space-y-4 h-full flex flex-col">
+      <div className="flex items-center justify-between border-b pb-4 shrink-0">
+        <div className="flex items-center gap-4">
+            <h2 className="text-xl font-bold text-gray-900">Preview</h2>
+            <div className="flex gap-2">
+                <Link href={`/webapp/operations/consent-forms/${form.id}`}>
+                    <Button variant="outline" size="sm">
+                        <Edit className="h-4 w-4 mr-2" />
+                        Quick Edit
+                    </Button>
+                </Link>
+                <Link href={`/admin/collections/consent-forms/${form.id}`} target="_blank">
+                    <Button variant="outline" size="sm">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Full Edit (CMS)
+                    </Button>
+                </Link>
+            </div>
+        </div>
+      </div>
+
+      <div className="bg-gray-100 p-8 rounded-lg overflow-y-auto flex-1">
+        <ConsentDocumentLayout 
+            title={form.title}
+            content={form.content}
+            intakeFields={form.intakeFields || []}
+            answers={{}}
+            version={form.version}
+            isSigning={false}
+            isSigned={false}
+            className="shadow-lg min-h-full"
+        />
+      </div>
+    </div>
+  );
+}

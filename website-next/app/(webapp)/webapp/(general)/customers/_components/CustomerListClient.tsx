@@ -155,6 +155,9 @@ export default function CustomerListClient({
                             <DropdownMenuItem onClick={(e) => { e.stopPropagation(); router.push(`/webapp/bookings?query=${customer.phone}`); }}>
                               <History className="w-4 h-4 mr-2" /> Booking History
                             </DropdownMenuItem>
+                            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/customers/${customer.id}`, '_blank'); }}>
+                              <Edit className="w-4 h-4 mr-2" /> Full Edit (CMS)
+                            </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </td>

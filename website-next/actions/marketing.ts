@@ -113,7 +113,7 @@ export async function updateBlog(id: string, data: any) {
 
   try {
     await payload.update({
-      collection: 'blogs',
+      collection: 'posts',
       id,
       data,
     });

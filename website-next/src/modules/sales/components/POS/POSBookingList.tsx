@@ -3,7 +3,7 @@
 import React from 'react';
 import useSWR, { useSWRConfig } from 'swr';
 import { format, startOfDay, endOfDay } from 'date-fns';
-import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin, FileText, RefreshCw, Kanban } from 'lucide-react';
+import { Calendar, Clock, User, CheckCircle, ArrowRight, LayoutGrid, List, Filter, MapPin, FileText, RefreshCw, Kanban, MoreHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -15,6 +15,13 @@ import BookingJourneyTracker from './BookingJourneyTracker';
 import DateRangeFilter from './DateRangeFilter';
 import ConsentStatusButton from './ConsentStatusButton';
 import BookingKanban from '@/app/(webapp)/webapp/(general)/bookings/_components/BookingKanban';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 interface Staff {
     id: string;
@@ -358,7 +365,7 @@ export default function POSBookingList({ onCheckIn, searchQuery }: POSBookingLis
                     currentStatus={booking.status}
                     onStatusChange={() => mutate()}
                 />
-                <div className="ml-2">
+                <div className="ml-2 flex items-center gap-1">
                         <ConsentStatusButton
                         bookingId={booking.id}
                         serviceId={(() => {
@@ -377,6 +384,21 @@ export default function POSBookingList({ onCheckIn, searchQuery }: POSBookingLis
                             handleCheckInClick(booking);
                         }}
                     />
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" className="h-8 w-8 p-0 rounded-full" onClick={(e) => e.stopPropagation()}>
+                                <span className="sr-only">Open menu</span>
+                                <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/bookings/${booking.id}`, '_blank'); }} className="cursor-pointer">
+                                <FileText className="mr-2 h-4 w-4" />
+                                Full Edit (CMS)
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                 </div>
             </div>
 

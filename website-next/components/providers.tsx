@@ -13,8 +13,9 @@ import { Toaster } from "sonner";
 import { PushNotificationProvider } from "@/contexts/PushNotificationContext";
 import { UIProvider } from "@/components/providers/UIContext";
 import { CurrencyProvider } from "@/components/features/finance/CurrencyContext";
+import { AuthSync } from "@/components/auth/AuthSync";
 
-export function Providers({ 
+export function Providers({  
   children,
   financeSettings
 }: { 
@@ -23,6 +24,7 @@ export function Providers({
 }) {
   return (
     <SessionProvider>
+      <AuthSync />
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
         <LanguageProvider>
           <CurrencyProvider initialSettings={financeSettings}>

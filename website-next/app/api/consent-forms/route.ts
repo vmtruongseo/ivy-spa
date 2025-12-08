@@ -13,10 +13,18 @@ export async function GET(req: NextRequest) {
     const payload = await getPayloadClient();
 
     // 1. Fetch the service to get its category
-    const service = await payload.findByID({
-      collection: 'services',
-      id: serviceId,
-    });
+    let service;
+    try {
+      service = await payload.findByID({
+        collection: 'services',
+        id: serviceId,
+      });
+    } catch (error) {
+      console.warn(`Service not found: ${serviceId}`);
+      // If service not found, return empty list or 404? 
+      // Returning empty list is safer for UI to not crash
+      return NextResponse.json([]);
+    }
 
     const categoryId = typeof service.category === 'object' ? service.category?.id : service.category;
 

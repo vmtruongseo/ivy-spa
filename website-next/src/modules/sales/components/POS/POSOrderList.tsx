@@ -3,13 +3,20 @@
 import React from 'react';
 import useSWR from 'swr';
 import { format } from 'date-fns';
-import { ShoppingBag, Clock, User, ArrowRight, DollarSign, Send, CheckCircle, MapPin } from 'lucide-react';
+import { ShoppingBag, Clock, User, ArrowRight, DollarSign, Send, CheckCircle, MapPin, MoreHorizontal, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import DateRangeFilter from './DateRangeFilter';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 interface OrderItem {
     type: 'service' | 'product';
@@ -247,7 +254,7 @@ export default function POSOrderList({ onResume, searchQuery }: POSOrderListProp
                                     <DollarSign className="w-4 h-4 text-[#0ABAB5]" />
                                     {formatCurrency(order.total)}
                                 </div>
-                                <div className="flex gap-2">
+                                <div className="flex gap-2 items-center">
                                     {order.status === 'completed' && (
                                         <Button 
                                             size="sm" 
@@ -259,6 +266,21 @@ export default function POSOrderList({ onResume, searchQuery }: POSOrderListProp
                                             Aftercare
                                         </Button>
                                     )}
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button variant="ghost" className="h-8 w-8 p-0 rounded-full" onClick={(e) => e.stopPropagation()}>
+                                                <span className="sr-only">Open menu</span>
+                                                <MoreHorizontal className="h-4 w-4" />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/orders/${order.id}`, '_blank'); }} className="cursor-pointer">
+                                                <FileText className="mr-2 h-4 w-4" />
+                                                Full Edit (CMS)
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
                                     <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#0ABAB5] group-hover:text-white transition-colors">
                                         <ArrowRight className="w-4 h-4" />
                                     </div>

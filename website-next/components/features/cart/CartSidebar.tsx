@@ -6,9 +6,21 @@ import { useCart } from './CartContext';
 import { cn } from '@/lib/utils';
 import { DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
+import { useRouter } from 'next/navigation';
 
 export function CartSidebar() {
-  const { items, isOpen, closeCart, removeItem, total } = useCart();
+  const { items, isOpen, closeCart, removeItem, updateQuantity, total } = useCart();
+  const router = useRouter();
+
+  const handleCheckout = () => {
+    closeCart();
+    router.push('/checkout');
+  };
+
+  const handleViewCart = () => {
+    closeCart();
+    router.push('/cart');
+  };
 
   return (
     <>
@@ -87,15 +99,35 @@ export function CartSidebar() {
                     <p className="text-ivy-primary font-bold mt-1">
                       {item.price.toLocaleString('vi-VN')} VNĐ
                     </p>
+                    
+                    {/* Package Items Display */}
+                    {item.type === 'package' && item.includedItems && item.includedItems.length > 0 && (
+                      <div className="mt-2 text-xs text-gray-500 bg-gray-50 p-2 rounded border border-gray-100">
+                        <p className="font-medium mb-1 text-gray-700">Bao gồm:</p>
+                        <ul className="list-disc list-inside space-y-0.5">
+                          {item.includedItems.map((subItem, idx) => (
+                            <li key={idx} className="line-clamp-1">
+                              {subItem.quantity}x {subItem.name}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                   
                   <div className="flex items-center gap-3 mt-2">
                     <div className="flex items-center border border-gray-200 rounded-md bg-white">
-                      <button className="p-1.5 hover:bg-gray-50 text-gray-500 hover:text-ivy-primary transition-colors">
+                      <button 
+                        onClick={() => updateQuantity(item.id, -1)}
+                        className="p-1.5 hover:bg-gray-50 text-gray-500 hover:text-ivy-primary transition-colors"
+                      >
                         <Minus className="w-3 h-3" />
                       </button>
                       <span className="text-sm font-medium w-8 text-center">{item.quantity}</span>
-                      <button className="p-1.5 hover:bg-gray-50 text-gray-500 hover:text-ivy-primary transition-colors">
+                      <button 
+                        onClick={() => updateQuantity(item.id, 1)}
+                        className="p-1.5 hover:bg-gray-50 text-gray-500 hover:text-ivy-primary transition-colors"
+                      >
                         <Plus className="w-3 h-3" />
                       </button>
                     </div>
@@ -124,12 +156,15 @@ export function CartSidebar() {
               <Button 
                 variant="outline" 
                 className="h-12 border-gray-200 hover:border-ivy-primary hover:text-ivy-primary"
-                onClick={closeCart}
+                onClick={handleViewCart}
               >
                 <ShoppingBag className="w-4 h-4 mr-2" />
                 Xem Giỏ Hàng
               </Button>
-              <Button className="h-12 bg-ivy-primary hover:bg-ivy-primary-hover text-white shadow-lg shadow-ivy-primary/20">
+              <Button 
+                className="h-12 bg-ivy-primary hover:bg-ivy-primary-hover text-white shadow-lg shadow-ivy-primary/20"
+                onClick={handleCheckout}
+              >
                 <CreditCard className="w-4 h-4 mr-2" />
                 Thanh Toán
               </Button>

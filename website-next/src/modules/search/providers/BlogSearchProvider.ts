@@ -36,7 +36,7 @@ export class BlogSearchProvider implements SearchProvider {
     };
 
     const results = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       where,
       limit,
       page,

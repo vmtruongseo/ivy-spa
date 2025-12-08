@@ -4,9 +4,17 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Plus, FileText, Calendar } from "lucide-react"
+import { Plus, FileText, Calendar, MoreHorizontal, Eye } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { format } from "date-fns"
+import Link from "next/link"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 export default function PurchaseOrderList({ initialData }: { initialData: any[] }) {
   return (
@@ -56,7 +64,27 @@ export default function PurchaseOrderList({ initialData }: { initialData: any[] 
                       {po.expectedDate ? format(new Date(po.expectedDate), 'dd/MM/yyyy') : '-'}
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <Button variant="ghost" size="sm">View</Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" className="h-8 w-8 p-0">
+                            <span className="sr-only">Open menu</span>
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                          <DropdownMenuItem asChild>
+                            <Link href={`/webapp/inventory/purchase-orders/${po.id}`} className="flex items-center cursor-pointer">
+                              <Eye className="mr-2 h-4 w-4" />
+                              View Details
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => window.open(`/admin/collections/purchase-orders/${po.id}`, '_blank')} className="cursor-pointer">
+                            <FileText className="mr-2 h-4 w-4" />
+                            Full Edit (CMS)
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </td>
                   </tr>
                 ))

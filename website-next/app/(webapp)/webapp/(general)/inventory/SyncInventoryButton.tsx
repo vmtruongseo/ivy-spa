@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
-import { syncProductsToInventory } from "./actions";
+import { ensureStockLevels } from "./actions";
 import { toast } from "sonner";
 
 export default function SyncInventoryButton() {
@@ -12,11 +12,11 @@ export default function SyncInventoryButton() {
   const handleSync = async () => {
     setLoading(true);
     try {
-      const result = await syncProductsToInventory();
+      const result = await ensureStockLevels();
       if (result.success) {
         toast.success(result.message);
       } else {
-        toast.error(result.message);
+        toast.error(result.message || 'Failed to sync');
       }
     } catch (error) {
       toast.error('An error occurred during sync.');

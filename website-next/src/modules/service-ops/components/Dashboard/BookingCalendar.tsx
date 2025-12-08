@@ -353,22 +353,23 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
             title="Chế độ xem theo nhân viên"
           >
             <Users className="w-4 h-4" />
-            <span className="hidden sm:inline">Staff View (All)</span>
+            <span className="hidden sm:inline">Group by Staff</span>
           </button>
 
           <button
             onClick={() => {
                if (session?.user?.email) {
-                   // Find staff by email (assuming email matches)
-                   // In a real app, user object should have a 'staffId' or similar
                    const staff = staffList.find((s: any) => s.email === session.user?.email);
                    
                    if (staff) {
-                       setStaffFilter([staff.id]);
-                       setIsStaffView(true); // Or false if you want standard view filtered by staff
-                       setView('week'); // Usually personal calendar is weekly
+                       const isMyCalendar = staffFilter.length === 1 && staffFilter[0] === staff.id;
+                       if (isMyCalendar) {
+                           setStaffFilter([]); // Clear filter
+                       } else {
+                           setStaffFilter([staff.id]);
+                           if (view === 'month') setView('week');
+                       }
                    } else {
-                       // Fallback: if no staff found, maybe show alert
                        alert("Could not find a staff profile linked to your account.");
                    }
                } else {
@@ -376,7 +377,10 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
                }
             }}
             className={cn(
-              "ml-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 border bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
+              "ml-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 border",
+              (session?.user?.email && staffList.find((s: any) => s.email === session.user?.email && staffFilter.length === 1 && staffFilter[0] === s.id))
+                ? "bg-blue-50 text-blue-700 border-blue-200"
+                : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
             )}
             title="Lịch cá nhân"
           >

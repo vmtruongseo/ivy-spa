@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Button } from '@payloadcms/ui';
 import { useConfig } from '@payloadcms/ui';

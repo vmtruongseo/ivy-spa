@@ -9,7 +9,7 @@ const BookingModal = dynamic(() => import('@/components/features/booking/Booking
 });
 
 interface BookingContextType {
-  openBooking: (locationId?: string, serviceId?: string, categoryId?: string) => void;
+  openBooking: (locationId?: string, serviceId?: string, categoryId?: string, packageId?: string) => void;
   closeBooking: () => void;
 }
 
@@ -21,8 +21,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [initialLocationId, setInitialLocationId] = useState<string | undefined>(undefined);
   const [initialServiceId, setInitialServiceId] = useState<string | undefined>(undefined);
   const [initialCategoryId, setInitialCategoryId] = useState<string | undefined>(undefined);
+  const [initialPackageId, setInitialPackageId] = useState<string | undefined>(undefined);
 
-  const openBooking = (locationId?: string, serviceId?: string, categoryId?: string) => {
+  const openBooking = (locationId?: string, serviceId?: string, categoryId?: string, packageId?: string) => {
     // Try to get params from URL if not provided
     // Only use URL category if no specific service is selected (to avoid filtering out the selected service)
     const urlCategory = searchParams?.get('category');
@@ -32,16 +33,18 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const urlService = searchParams?.get('service');
     const finalServiceId = serviceId || urlService || undefined;
 
-    console.log("BookingContext: openBooking called with:", { locationId, serviceId, categoryId });
+    console.log("BookingContext: openBooking called with:", { locationId, serviceId, categoryId, packageId });
     console.log("BookingContext: Resolved params:", { 
       locationId, 
       serviceId: finalServiceId, 
-      categoryId: finalCategoryId 
+      categoryId: finalCategoryId,
+      packageId
     });
 
     setInitialLocationId(locationId);
     setInitialServiceId(finalServiceId);
     setInitialCategoryId(finalCategoryId);
+    setInitialPackageId(packageId);
     setIsOpen(true);
   };
 
@@ -52,6 +55,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       setInitialLocationId(undefined);
       setInitialServiceId(undefined);
       setInitialCategoryId(undefined);
+      setInitialPackageId(undefined);
     }, 300);
   };
 
@@ -64,6 +68,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         initialLocationId={initialLocationId}
         initialServiceId={initialServiceId}
         initialCategoryId={initialCategoryId}
+        initialPackageId={initialPackageId}
       />
     </BookingContext.Provider>
   );

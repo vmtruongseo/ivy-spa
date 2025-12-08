@@ -57,6 +57,9 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
     const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
     const staffList = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
 
+    const { data: paymentMethodsData } = useSWR('/api/payment-methods?limit=100', fetcher);
+    const paymentMethods = paymentMethodsData?.docs || [];
+
     useEffect(() => {
         if (isOpen && defaultStaffId) {
             setSelectedStaff(defaultStaffId);
@@ -93,8 +96,16 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
             }
         }
 
+        // Resolve Payment Method ID
+        const selectedMethodObj = paymentMethods.find((pm: any) => pm.code === paymentMethod);
+        const methodId = selectedMethodObj ? selectedMethodObj.id : paymentMethod;
+
+        if (!selectedMethodObj) {
+            console.warn(`Payment method '${paymentMethod}' not found in database. Sending code instead.`);
+        }
+
         onConfirm({
-            paymentMethod,
+            paymentMethod: methodId,
             tips,
             totalTip: tipAmount,
             tipMethod, // Pass global tip method too if needed

@@ -1,10 +1,17 @@
 import { CollectionConfig } from 'payload';
+import { isAdmin, isStaff } from '@/lib/access';
 
 const Vouchers: CollectionConfig = {
   slug: 'vouchers',
   admin: {
     group: 'Marketing',
     useAsTitle: 'code',
+  },
+  access: {
+    read: isStaff,
+    create: isStaff,
+    update: isStaff,
+    delete: isAdmin,
   },
   fields: [
     {

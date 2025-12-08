@@ -41,6 +41,14 @@ const TreatmentCourses: CollectionConfig = {
         if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
         try {
+          let itemId: string | undefined;
+          try {
+            const body = await (req as any).json();
+            itemId = body.itemId;
+          } catch (e) {
+            // No body or invalid json, ignore
+          }
+
           const course = await payload.findByID({
             collection: 'treatment-courses',
             id,
@@ -51,21 +59,56 @@ const TreatmentCourses: CollectionConfig = {
 
           const policy = (course as any).policy;
           const isUnlimited = policy === 'unlimited';
-          if (!isUnlimited && (course.completedSessions || 0) >= (course.totalSessions || 0)) {
-            return Response.json({ error: 'No sessions remaining' }, { status: 400 });
+
+          // Handle Item Deduction
+          let updatedItems = (course as any).items || [];
+          let itemRemaining = 0;
+          let itemName = 'Session';
+          
+          if (itemId && updatedItems.length > 0) {
+             const itemIndex = updatedItems.findIndex((i: any) => (typeof i.item === 'object' ? i.item.id : i.item) === itemId);
+             if (itemIndex === -1) return Response.json({ error: 'Item not found in package' }, { status: 404 });
+             
+             if (!isUnlimited && updatedItems[itemIndex].remaining <= 0) {
+                 return Response.json({ error: 'No sessions remaining for this item' }, { status: 400 });
+             }
+             
+             if (!isUnlimited) {
+                 updatedItems[itemIndex].remaining -= 1;
+                 itemRemaining = updatedItems[itemIndex].remaining;
+             } else {
+                 itemRemaining = 9999;
+             }
+             itemName = typeof updatedItems[itemIndex].item === 'object' ? (updatedItems[itemIndex].item as any).name : 'Item';
+          } else {
+             // Fallback to legacy logic
+              if (!isUnlimited && (course.completedSessions || 0) >= (course.totalSessions || 0)) {
+                return Response.json({ error: 'No sessions remaining' }, { status: 400 });
+              }
+              itemRemaining = isUnlimited ? 9999 : ((course.totalSessions || 0) - (course.completedSessions || 0) - 1);
           }
 
           // Update Course
           const newCompleted = (course.completedSessions || 0) + 1;
-          const isFinished = !isUnlimited && newCompleted >= (course.totalSessions || 0);
+          
+          // Check if all items are finished
+          let allFinished = false;
+          if (!isUnlimited) {
+              if (updatedItems.length > 0) {
+                  allFinished = updatedItems.every((i: any) => i.remaining <= 0);
+              } else {
+                  allFinished = newCompleted >= (course.totalSessions || 0);
+              }
+          }
 
           await payload.update({
             collection: 'treatment-courses',
             id,
             data: {
               completedSessions: newCompleted,
-              status: isFinished ? 'completed' : 'active',
-            },
+              items: updatedItems,
+              status: allFinished ? 'completed' : 'active',
+            } as any,
           });
 
           // Create Treatment Record (History)
@@ -73,17 +116,16 @@ const TreatmentCourses: CollectionConfig = {
             collection: 'treatment-records',
             data: {
               customer: typeof course.customer === 'object' ? course.customer.id : course.customer,
-              service: typeof course.service === 'object' ? (course.service as any).id : course.service as string,
               staff: user.id,
               date: new Date().toISOString(),
-              notes: `Redeemed session ${newCompleted}/${isUnlimited ? '∞' : course.totalSessions}`,
+              notes: `Redeemed ${itemName}. Total used: ${newCompleted}. Remaining: ${itemRemaining}`,
               status: 'completed',
               diagnosis: 'Routine Session',
               treatment: 'Standard Protocol',
             } as any,
           });
 
-          return Response.json({ success: true, remaining: isUnlimited ? 9999 : (course.totalSessions - newCompleted) });
+          return Response.json({ success: true, remaining: itemRemaining });
         } catch (error) {
           console.error(error);
           return Response.json({ error: 'Internal Server Error' }, { status: 500 });
@@ -199,6 +241,40 @@ const TreatmentCourses: CollectionConfig = {
       name: 'endDate',
       type: 'date',
       label: 'Expected End Date',
+    },
+    {
+      name: 'package',
+      type: 'relationship',
+      relationTo: 'packages' as any,
+      label: 'Source Package',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Package Items',
+      fields: [
+        {
+          name: 'item',
+          type: 'relationship',
+          relationTo: ['services', 'products'],
+          required: true,
+        },
+        {
+          name: 'total',
+          type: 'number',
+          required: true,
+          min: 1,
+        },
+        {
+          name: 'remaining',
+          type: 'number',
+          required: true,
+          min: 0,
+        },
+      ],
     },
     {
       type: 'row',

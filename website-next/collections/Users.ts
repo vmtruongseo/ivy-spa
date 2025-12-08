@@ -85,6 +85,31 @@ const Users: CollectionConfig = {
           ],
           defaultValue: 'en',
         },
+        {
+          name: 'communicationChannel',
+          type: 'select',
+          label: 'Preferred Communication Channel',
+          options: [
+            { label: 'Email', value: 'email' },
+            { label: 'SMS', value: 'sms' },
+            { label: 'Zalo', value: 'zalo' },
+            { label: 'Push Notification', value: 'push' },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'communicationStats',
+      type: 'group',
+      admin: {
+        readOnly: true,
+        description: 'System tracked engagement stats',
+      },
+      fields: [
+        { name: 'lastEmailOpen', type: 'date' },
+        { name: 'lastPushClick', type: 'date' },
+        { name: 'emailOpenRate', type: 'number' },
+        { name: 'pushClickRate', type: 'number' },
       ],
     },
     {

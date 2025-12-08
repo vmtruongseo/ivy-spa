@@ -224,7 +224,7 @@ export class AIService {
         }),
         // 7. Fetch Blog Posts
         payload.find({
-            collection: 'blogs',
+            collection: 'posts',
             limit: 5,
             sort: '-createdAt',
             locale: locale as any

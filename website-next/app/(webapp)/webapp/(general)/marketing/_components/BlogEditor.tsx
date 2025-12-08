@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { updateBlog } from '@/actions/marketing';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { Blog, Category } from '@/payload-types';
+import { Post, Category } from '@/payload-types';
 import { ArrowLeft, Save, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -29,7 +29,7 @@ const blogSchema = z.object({
 type BlogFormValues = z.infer<typeof blogSchema>;
 
 interface BlogEditorProps {
-  blog: Blog;
+  blog: Post;
   categories: Category[];
 }
 
@@ -47,9 +47,9 @@ export default function BlogEditor({ blog, categories }: BlogEditorProps) {
     defaultValues: {
       title: getInitialValue(blog.title),
       slug: blog.slug || '',
-      category: Array.isArray(blog.category) && blog.category.length > 0 
-        ? (typeof blog.category[0] === 'object' ? blog.category[0]?.id : blog.category[0]) 
-        : (typeof blog.category === 'string' ? blog.category : ''),
+      category: Array.isArray(blog.categories) && blog.categories.length > 0 
+        ? (typeof blog.categories[0] === 'object' ? blog.categories[0]?.id : blog.categories[0])
+        : (typeof blog.categories === 'string' ? blog.categories : ''),
       excerpt: getInitialValue(blog.excerpt),
     },
   });

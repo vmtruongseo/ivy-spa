@@ -206,7 +206,7 @@ const TreatmentRecords: CollectionConfig = {
         {
           name: 'item',
           type: 'relationship',
-          relationTo: 'inventory-items',
+          relationTo: 'products',
         },
         {
           name: 'quantity',

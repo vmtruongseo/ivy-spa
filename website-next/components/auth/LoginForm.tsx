@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
 import Link from "next/link"
+import { syncPayloadSession } from "@/actions/auth-sync"
 
 const DEMO_USERS = [
   { label: 'Admin', email: 'admin@ivyspa.com', role: 'admin' },
@@ -48,6 +49,9 @@ export function LoginForm() {
         toast.error("Invalid email or password")
       } else {
         toast.success("Logged in successfully")
+        
+        // Sync Payload Cookie
+        await syncPayloadSession()
         
         // Check session to determine redirect
         const session = await getSession()

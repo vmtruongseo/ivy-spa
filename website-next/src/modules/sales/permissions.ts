@@ -7,4 +7,10 @@ export const SALES_PERMISSIONS = {
   REFUND_APPROVE: 'sales:refund:approve',
   TIPS_READ: 'sales:tips:read',
   TIPS_MANAGE: 'sales:tips:manage',
+  INVOICES_READ: 'sales:invoices:read',
+  INVOICES_MANAGE: 'sales:invoices:manage',
+  PAYMENTS_READ: 'sales:payments:read',
+  PAYMENTS_MANAGE: 'sales:payments:manage',
+  CASHDRAWERS_READ: 'sales:cashdrawers:read',
+  CASHDRAWERS_MANAGE: 'sales:cashdrawers:manage',
 } as const;

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { Service, Category, Media, InventoryItem } from '@/payload-types';
+import { Service, Category, Media, Product } from '@/payload-types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -142,7 +142,7 @@ export default function ServiceDetailView({ service }: ServiceDetailViewProps) {
               <CardContent>
                  <ul className="space-y-2">
                   {service.consumables?.map((item, index) => {
-                     const itemName = typeof item.item === 'object' && item.item ? (item.item as InventoryItem).name : 'Unknown Item';
+                     const itemName = typeof item.item === 'object' && item.item ? (item.item as Product).name : 'Unknown Item';
                      return (
                         <li key={index} className="flex justify-between text-sm">
                           <span>{itemName}</span>

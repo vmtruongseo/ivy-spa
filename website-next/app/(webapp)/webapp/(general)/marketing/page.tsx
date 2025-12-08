@@ -5,9 +5,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Ticket, Gift, Megaphone, FileText } from "lucide-react";
 import CouponsList from "@/modules/marketing/components/CouponsList";
 import GiftVouchersList from "@/modules/marketing/components/GiftVouchersList";
+import { CampaignList } from "@/modules/marketing/components/CampaignList";
 import BlogList from './_components/BlogList';
 import Link from 'next/link';
-import { Blog } from '@/payload-types';
+import { Post, Campaign } from '@/payload-types';
 
 export const metadata = {
   title: 'Marketing | IVY Webapp',
@@ -31,7 +32,7 @@ export default async function MarketingPage({
   const payload = await getPayloadClient();
 
   // Fetch Blogs (Only if tab is blogs or undefined)
-  let blogsData: { docs: Blog[], totalPages: number } = { docs: [], totalPages: 0 };
+  let blogsData: { docs: Post[], totalPages: number } = { docs: [], totalPages: 0 };
   if (tab === 'blogs') {
     const where: any = {};
     if (query) {
@@ -41,7 +42,7 @@ export default async function MarketingPage({
       ];
     }
     const result = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       where,
       page,
       limit,
@@ -76,6 +77,21 @@ export default async function MarketingPage({
         vouchers = docs;
     } catch (e) {
         console.log("Vouchers collection not found or empty");
+    }
+  }
+
+  // Fetch Campaigns
+  let campaigns: Campaign[] = [];
+  if (tab === 'campaigns') {
+    try {
+        const { docs } = await payload.find({
+          collection: 'campaigns',
+          limit: 100,
+          sort: '-createdAt',
+        });
+        campaigns = docs;
+    } catch (e) {
+        console.log("Campaigns collection not found or empty");
     }
   }
 
@@ -119,11 +135,7 @@ export default async function MarketingPage({
         </TabsContent>
 
         <TabsContent value="campaigns">
-            <Card>
-                <CardContent className="p-6 text-center text-gray-500">
-                    Campaign management coming soon.
-                </CardContent>
-            </Card>
+            <CampaignList campaigns={campaigns} />
         </TabsContent>
       </Tabs>
     </div>

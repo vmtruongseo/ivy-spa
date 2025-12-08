@@ -1,10 +1,24 @@
 import { CollectionConfig } from 'payload';
+import { isAdmin, isBranchManager } from '@/lib/access';
 
 const Coupons: CollectionConfig = {
   slug: 'coupons',
   admin: {
     group: 'Marketing',
     useAsTitle: 'code',
+  },
+  access: {
+    read: ({ req: { user } }) => {
+      if (user) return true; // Staff/Admin can see all
+      return {
+        isPublic: {
+          equals: true,
+        },
+      };
+    },
+    create: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
+    update: async (args) => (await isAdmin(args)) || (await isBranchManager(args)),
+    delete: isAdmin,
   },
   indexes: [
     {
@@ -89,7 +103,55 @@ const Coupons: CollectionConfig = {
       name: 'isActive',
       type: 'checkbox',
       defaultValue: true,
-    }
+    },
+    {
+      name: 'isPublic',
+      type: 'checkbox',
+      label: 'Public Coupon',
+      defaultValue: true,
+      admin: {
+        description: 'If checked, this coupon will be listed on the public Promotions page.',
+      },
+    },
+    {
+      name: 'presentation',
+      type: 'group',
+      fields: [
+        {
+          name: 'template',
+          type: 'relationship',
+          relationTo: 'marketing-templates',
+        },
+        {
+          name: 'displayLocations',
+          type: 'select',
+          hasMany: true,
+          options: [
+            { label: 'POS', value: 'pos' },
+            { label: 'Website Home', value: 'web_home' },
+            { label: 'Website Checkout', value: 'web_checkout' },
+          ],
+        },
+        {
+          name: 'isFeatured',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: {
+            description: 'Show in Hero/Carousel sections',
+          },
+        },
+        {
+          name: 'notificationTrigger',
+          type: 'select',
+          options: [
+            { label: 'None', value: 'none' },
+            { label: 'On Login', value: 'on_login' },
+            { label: 'Near Expiry', value: 'near_expiry' },
+          ],
+          defaultValue: 'none',
+        },
+      ],
+    },
   ],
 };
 

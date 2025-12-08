@@ -8,6 +8,7 @@ import SearchInput from "@/components/admin/SearchInput";
 import InventoryActions from "@/modules/sales/components/Inventory/InventoryActions";
 import QuickStockAdjust from "@/modules/sales/components/Inventory/QuickStockAdjust";
 import InventoryFilters from "@/modules/sales/components/Inventory/InventoryFilters";
+import InventoryItemActions from "@/modules/sales/components/Inventory/InventoryItemActions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DashboardFilters from "@/components/admin/DashboardFilters";
 import Pagination from "@/components/admin/Pagination";
@@ -67,7 +68,7 @@ export default async function InventoryPage({
   });
 
   const { docs: allItems } = await payload.find({
-    collection: 'inventory-items',
+    collection: 'products',
     limit: 1000,
     sort: 'name',
   });
@@ -100,7 +101,7 @@ export default async function InventoryPage({
     }
 
     const { docs: items } = await payload.find({
-      collection: 'inventory-items',
+      collection: 'products',
       where: itemWhere,
       limit: 1000,
     });
@@ -251,7 +252,7 @@ export default async function InventoryPage({
                           )}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right">
-                          {/* Actions placeholder */}
+                          <InventoryItemActions stockId={stock.id} />
                         </td>
                       </tr>
                     )})

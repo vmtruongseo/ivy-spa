@@ -3,13 +3,20 @@
 import React, { useState } from 'react';
 import useSWR from 'swr';
 import { format } from 'date-fns';
-import { DollarSign, User, CheckCircle, Clock, XCircle } from 'lucide-react';
+import { DollarSign, User, CheckCircle, Clock, XCircle, MoreHorizontal, FileText } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { useSession } from 'next-auth/react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const createFetcher = (token?: string) => async (url: string) => {
     const headers: Record<string, string> = {
@@ -242,16 +249,27 @@ export default function CommissionList({ staffId, readOnly = false }: Commission
                                         </td>
                                         {!readOnly && (
                                             <td className="p-4 text-right">
-                                                {c.status === 'pending' && (
-                                                    <Button 
-                                                        size="sm" 
-                                                        variant="ghost" 
-                                                        className="text-green-600 hover:text-green-700 hover:bg-green-50"
-                                                        onClick={() => handleApprove(c.id)}
-                                                    >
-                                                        Approve
-                                                    </Button>
-                                                )}
+                                                <DropdownMenu>
+                                                    <DropdownMenuTrigger asChild>
+                                                        <Button variant="ghost" className="h-8 w-8 p-0">
+                                                            <span className="sr-only">Open menu</span>
+                                                            <MoreHorizontal className="h-4 w-4" />
+                                                        </Button>
+                                                    </DropdownMenuTrigger>
+                                                    <DropdownMenuContent align="end">
+                                                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                                        {c.status === 'pending' && (
+                                                            <DropdownMenuItem onClick={() => handleApprove(c.id)} className="text-green-600 cursor-pointer">
+                                                                <CheckCircle className="mr-2 h-4 w-4" />
+                                                                Approve
+                                                            </DropdownMenuItem>
+                                                        )}
+                                                        <DropdownMenuItem onClick={() => window.open(`/admin/collections/commission-records/${c.id}`, '_blank')} className="cursor-pointer">
+                                                            <FileText className="mr-2 h-4 w-4" />
+                                                            Full Edit (CMS)
+                                                        </DropdownMenuItem>
+                                                    </DropdownMenuContent>
+                                                </DropdownMenu>
                                             </td>
                                         )}
                                     </tr>

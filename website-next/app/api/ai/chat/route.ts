@@ -2355,12 +2355,12 @@ async function executeFunctionCall(
 
         // Check if linked to inventory item for multi-location stock
         let stockByLocation = null
-        if (product.inventoryItem && typeof product.inventoryItem === 'string') {
+        if (product.manageStock) {
           try {
             const stockLevels = await payload.find({
               collection: 'stock-levels',
               where: {
-                item: { equals: product.inventoryItem },
+                item: { equals: product.id },
               },
               limit: 50,
             })
@@ -4455,8 +4455,13 @@ async function executeFunctionCall(
  */
 function buildSystemPrompt(userContext: any, includeFunctions: boolean = false): string {
   const { language = 'en', currency = 'CAD', currencySymbol = '$', userRole = 'Staff', userLocation = 'Canada' } = userContext
+  
+  const currentDate = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const currentTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
   const basePrompt = `You are an AI Workflow Assistant for IVY Beauty & Spa INTERNAL STAFF (NOT for customers).
+
+📅 CURRENT TIME: ${currentDate} at ${currentTime}
 
 🎯 YOUR ROLE:
 - Support INTERNAL STAFF (admin, managers, receptionists, therapists) with daily operations
@@ -4767,7 +4772,12 @@ async function callGemini(
   // Build context-aware system prompt
   const { language = 'en', currency = 'CAD', currencySymbol = '$', userRole = 'Staff', userLocation = 'Canada' } = userContext
 
+  const currentDate = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const currentTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
   const systemPrompt = `You are IVY Beauty & Spa's AI Assistant - helping our staff in ${userLocation}.
+
+📅 CURRENT TIME: ${currentDate} at ${currentTime}
 
 👤 USER CONTEXT:
 • Role: ${userRole}
@@ -4875,7 +4885,12 @@ async function callCustomAPI(
   // Build context-aware system prompt
   const { language = 'en', currency = 'CAD', currencySymbol = '$', userRole = 'Staff', userLocation = 'Canada' } = userContext
 
+  const currentDate = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const currentTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
   const systemPrompt = `You are IVY Beauty & Spa's AI Assistant - helping our staff in ${userLocation}.
+
+📅 CURRENT TIME: ${currentDate} at ${currentTime}
 
 👤 USER CONTEXT:
 • Role: ${userRole}

@@ -15,6 +15,11 @@ export default async function EditCouponPage({ params }: { params: Promise<{ id:
     id,
   });
 
+  const templates = await payload.find({
+    collection: 'marketing-templates',
+    limit: 100,
+  });
+
   if (!coupon) {
     notFound();
   }
@@ -28,7 +33,7 @@ export default async function EditCouponPage({ params }: { params: Promise<{ id:
         </p>
       </div>
       
-      <CouponEditor coupon={coupon} />
+      <CouponEditor coupon={coupon} templates={templates.docs} />
     </div>
   );
 }

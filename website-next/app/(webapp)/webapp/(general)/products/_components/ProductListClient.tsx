@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Product } from '@/payload-types';
 import { Button } from "@/components/ui/button";
-import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Package, Filter } from "lucide-react";
+import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Package, Filter, ArrowUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -84,6 +84,12 @@ export default function ProductListClient({
     router.push(`${window.location.pathname}?${params.toString()}`);
   };
 
+  const handleSortChange = (sort: string) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set('sort', sort);
+    router.push(`${window.location.pathname}?${params.toString()}`);
+  };
+
   return (
     <div className="space-y-6 h-full flex flex-col">
       {/* Control Bar */}
@@ -92,7 +98,7 @@ export default function ProductListClient({
           <SearchInput placeholder="Search products (Name, SKU)..." />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon">
+              <Button variant="outline" size="icon" title="Filter">
                 <Filter size={16} />
               </Button>
             </DropdownMenuTrigger>
@@ -108,6 +114,23 @@ export default function ProductListClient({
               <DropdownMenuItem onClick={() => handleFilterChange('out-of-stock')}>
                 Out of Stock
               </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" title="Sort">
+                <ArrowUpDown size={16} />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => handleSortChange('-createdAt')}>Newest First</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSortChange('createdAt')}>Oldest First</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSortChange('name')}>Name A-Z</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSortChange('price')}>Price Low-High</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSortChange('-price')}>Price High-Low</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -294,11 +317,18 @@ function ProductActions({ id, permissions, variant = "ghost" }: { id: string, pe
           </Link>
         </DropdownMenuItem>
         {permissions.canUpdate && (
-          <DropdownMenuItem asChild>
-            <Link href={`/webapp/products/${id}/edit`} className="flex items-center cursor-pointer">
-              <Edit className="mr-2 h-4 w-4" /> Edit
-            </Link>
-          </DropdownMenuItem>
+          <>
+            <DropdownMenuItem asChild>
+              <Link href={`/webapp/products/${id}/edit`} className="flex items-center cursor-pointer">
+                <Edit className="mr-2 h-4 w-4" /> Quick Edit
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href={`/admin/collections/products/${id}`} target="_blank" className="flex items-center cursor-pointer">
+                <Package className="mr-2 h-4 w-4" /> Full Edit (CMS)
+              </Link>
+            </DropdownMenuItem>
+          </>
         )}
         {permissions.canDelete && (
           <>

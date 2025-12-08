@@ -29,8 +29,10 @@ const Campaigns: CollectionConfig = {
       options: [
         { label: 'Draft', value: 'draft' },
         { label: 'Scheduled', value: 'scheduled' },
+        { label: 'Processing', value: 'processing' },
         { label: 'Sent', value: 'sent' },
         { label: 'Failed', value: 'failed' },
+        { label: 'Cancelled', value: 'cancelled' },
       ],
       defaultValue: 'draft',
     },
@@ -46,9 +48,25 @@ const Campaigns: CollectionConfig = {
       },
     },
     {
+      name: 'template',
+      type: 'relationship',
+      relationTo: 'marketing-templates',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'content',
       type: 'textarea',
       required: true,
+    },
+    {
+      name: 'link',
+      type: 'text',
+      label: 'Action Link (URL)',
+      admin: {
+        description: 'URL to open when user clicks the notification',
+      },
     },
     {
       name: 'targetAudience',
@@ -57,8 +75,42 @@ const Campaigns: CollectionConfig = {
         { label: 'All Customers', value: 'all' },
         { label: 'VIP Members', value: 'vip' },
         { label: 'Inactive (>30 days)', value: 'inactive' },
+        { label: 'Manual Selection', value: 'manual' },
       ],
       defaultValue: 'all',
+    },
+    {
+      name: 'manualList',
+      type: 'relationship',
+      relationTo: 'customers',
+      hasMany: true,
+      admin: {
+        condition: (data) => data.targetAudience === 'manual',
+      },
+    },
+    {
+      name: 'smartChannel',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        description: 'If enabled, system picks the best channel based on user preference and history',
+      },
+    },
+    {
+      name: 'attachedCoupon',
+      type: 'relationship',
+      relationTo: 'coupons',
+    },
+    {
+      name: 'trigger',
+      type: 'select',
+      options: [
+        { label: 'Manual', value: 'manual' },
+        { label: 'Birthday', value: 'birthday' },
+        { label: 'Post Service', value: 'post_service' },
+        { label: 'Inactive (30 days)', value: 'inactive_30_days' },
+      ],
+      defaultValue: 'manual',
     },
     {
       name: 'stats',

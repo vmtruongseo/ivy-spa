@@ -18,8 +18,8 @@ export async function GET(req: NextRequest) {
         duration: true,
         image: true,
         imageUrl: true,
-        isBestSeller: true,
-        isPopular: true,
+        // isBestSeller: true, // Removed as not in schema
+        // isPopular: true, // Removed as not in schema
       },
     });
 
@@ -37,6 +37,20 @@ export async function GET(req: NextRequest) {
         image: true,
         bestseller: true,
         featured: true,
+      },
+    });
+
+    // Fetch Packages
+    const packages = await payload.find({
+      collection: 'packages' as any,
+      limit: 1000,
+      locale: 'vi',
+      depth: 1,
+      select: {
+        name: true,
+        price: true,
+        items: true,
+        image: true,
       },
     });
 
@@ -78,6 +92,20 @@ export async function GET(req: NextRequest) {
           isBestSeller: doc.bestseller || doc.featured || false
         };
       }),
+      ...packages.docs.map((doc: any) => ({
+        id: doc.id,
+        name: doc.name,
+        price: doc.price,
+        category: 'package',
+        categoryName: 'Packages',
+        type: 'package',
+        image: doc.image?.url || null,
+        items: doc.items?.map((i: any) => ({
+            item: typeof i.item === 'string' ? i.item : i.item.id,
+            total: i.quantity
+        })),
+        isBestSeller: false
+      })),
     ];
 
     // Sort by Best Seller (true first)

@@ -77,7 +77,7 @@ export const Navigation: CollectionConfig = {
         {
           name: 'reference',
           type: 'relationship',
-          relationTo: ['services', 'blogs', 'promotions'],
+          relationTo: ['services', 'posts', 'promotions'],
           admin: {
             condition: (_, siblingData) => siblingData?.type === 'reference',
           },
@@ -116,7 +116,7 @@ export const Navigation: CollectionConfig = {
             {
               name: 'reference',
               type: 'relationship',
-              relationTo: ['services', 'blogs', 'promotions'],
+              relationTo: ['services', 'posts', 'promotions'],
               admin: {
                 condition: (_, siblingData) => siblingData?.type === 'reference',
               },

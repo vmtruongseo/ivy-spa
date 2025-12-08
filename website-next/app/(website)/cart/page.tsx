@@ -93,9 +93,24 @@ export default function CartPage() {
                           <Link href={`/products/${item.id}`} className="font-medium text-ivy-text-primary hover:text-ivy-primary transition-colors line-clamp-2 mb-1">
                             {item.name}
                           </Link>
+                          
+                          {/* Package Items Display */}
+                          {item.type === 'package' && item.includedItems && item.includedItems.length > 0 && (
+                            <div className="mt-1 text-xs text-gray-500 bg-gray-50 p-2 rounded border border-gray-100 w-fit">
+                              <p className="font-medium mb-1 text-gray-700">Bao gồm:</p>
+                              <ul className="list-disc list-inside space-y-0.5">
+                                {item.includedItems.map((subItem, idx) => (
+                                  <li key={idx} className="line-clamp-1">
+                                    {subItem.quantity}x {subItem.name}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
                           <button 
                             onClick={() => removeItem(item.id)}
-                            className="text-sm text-red-400 hover:text-red-600 flex items-center gap-1 w-fit md:hidden"
+                            className="text-sm text-red-400 hover:text-red-600 flex items-center gap-1 w-fit md:hidden mt-2"
                           >
                             <Trash2 className="w-3 h-3" /> Xóa
                           </button>

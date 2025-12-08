@@ -3,10 +3,17 @@
 import React from 'react';
 import { ConsentForm } from '@/payload-types';
 import { Button } from "@/components/ui/button";
-import { Edit, FileText } from "lucide-react";
+import { Edit, FileText, MoreHorizontal, Sparkles } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from 'next/link';
 import { format } from 'date-fns';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 interface ConsentFormsListProps {
   data: ConsentForm[];
@@ -33,11 +40,27 @@ export default function ConsentFormsList({ data }: ConsentFormsListProps) {
                   <div className="p-2 bg-blue-50 rounded-lg text-blue-600">
                     <FileText size={24} />
                   </div>
-                  <Button variant="ghost" size="icon" asChild>
-                    <Link href={`/webapp/operations/consent-forms/${form.id}/edit`}>
-                      <Edit size={16} className="text-gray-500" />
-                    </Link>
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="h-8 w-8 p-0">
+                        <span className="sr-only">Open menu</span>
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuItem asChild>
+                        <Link href={`/webapp/operations/consent-forms/${form.id}/edit`} className="flex items-center cursor-pointer">
+                          <Sparkles className="mr-2 h-4 w-4" />
+                          Quick Edit
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => window.open(`/admin/collections/consent-forms/${form.id}`, '_blank')} className="cursor-pointer">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Full Edit (CMS)
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
                 
                 <h3 className="font-semibold text-gray-900 mb-2 line-clamp-1" title={getLocalized(form.title)}>

@@ -59,7 +59,7 @@ export async function generateStaticParams() {
   try {
     const payload = await getPayloadClient();
     const { docs } = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       limit: 100,
       select: { slug: true },
     });
@@ -85,7 +85,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   try {
     const payload = await getPayloadClient();
     const { docs } = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       where: {
         slug: {
           equals: slug,
@@ -131,7 +131,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   try {
     const payload = await getPayloadClient();
     const { docs } = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       where: {
         slug: {
           equals: slug,

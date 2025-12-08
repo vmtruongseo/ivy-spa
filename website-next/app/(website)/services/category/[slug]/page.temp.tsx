@@ -135,7 +135,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           vi: (catDoc.name as any).vi || ''
         },
         icon: catDoc.icon || 'spa',
-        image: (catDoc.imageUrl as string) || '/images/placeholder-category.jpg',
+        image: (catDoc.image && typeof catDoc.image === 'object' ? catDoc.image.url : '') || '/images/placeholder-category.jpg',
         description: {
           en: extractTextFromLexical((catDoc.description as any).en),
           vi: extractTextFromLexical((catDoc.description as any).vi)

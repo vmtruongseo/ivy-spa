@@ -11,6 +11,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
+import StaffBookingCard from './StaffBookingCard';
+
 interface Booking {
     id: string;
     customer: {
@@ -67,6 +69,7 @@ export default function StaffServiceDashboard() {
             toast.error('Error starting service');
         }
     };
+
 
     const handleCompleteService = async (booking: Booking) => {
         // Open modal to add notes before completing
@@ -142,25 +145,11 @@ export default function StaffServiceDashboard() {
                         </div>
                     ) : (
                         waitingList.map(booking => (
-                            <div key={booking.id} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                <div className="space-y-2">
-                                    <div className="flex items-center gap-3">
-                                        <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">Checked In</Badge>
-                                        <span className="text-sm text-gray-500 flex items-center gap-1">
-                                            <Clock className="w-4 h-4" />
-                                            {format(new Date(booking.startTime), 'HH:mm')}
-                                        </span>
-                                    </div>
-                                    <h3 className="text-lg font-bold text-gray-900">{booking.customer.name}</h3>
-                                    <p className="text-gray-600">{getServiceName(booking.service)}</p>
-                                </div>
-                                <Button 
-                                    className="bg-ivy-primary hover:bg-ivy-primary/90 text-white gap-2 w-full md:w-auto"
-                                    onClick={() => handleStartService(booking)}
-                                >
-                                    <Play className="w-4 h-4" /> Start Service
-                                </Button>
-                            </div>
+                            <StaffBookingCard 
+                                key={booking.id} 
+                                booking={booking} 
+                                onStart={handleStartService} 
+                            />
                         ))
                     )
                 ) : (

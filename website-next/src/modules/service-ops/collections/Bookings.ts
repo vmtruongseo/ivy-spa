@@ -3,6 +3,7 @@ import { sendBookingEmails } from '../hooks/sendBookingEmails';
 import { sendBookingNotifications } from '../hooks/sendBookingNotifications';
 import { updateStatusHistory } from '../hooks/updateStatusHistory';
 import { deductConsumablesOnBooking } from '../hooks/deductConsumablesOnBooking';
+import { deductPackageSession } from '../hooks/deductPackageSession';
 import { syncCustomerFromBooking } from '../hooks/syncCustomerFromBooking';
 import { checkContraindications } from '../hooks/checkContraindications';
 import { populateAuthors } from '../../core/hooks/populateAuthors';
@@ -27,7 +28,7 @@ const Bookings: CollectionConfig = {
   },
   hooks: {
     beforeChange: [updateStatusHistory, populateAuthors, checkContraindications],
-    afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking, syncCustomerFromBooking],
+    afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking, deductPackageSession, syncCustomerFromBooking],
   },
   indexes: [
     {
@@ -75,6 +76,25 @@ const Bookings: CollectionConfig = {
       ],
       admin: {
         position: 'sidebar',
+      },
+    },
+    {
+      name: 'redemptionMode',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Is Package Redemption',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'package',
+      type: 'relationship',
+      relationTo: 'treatment-courses',
+      label: 'Redeemed Package',
+      admin: {
+        position: 'sidebar',
+        condition: (data) => data.redemptionMode,
       },
     },
     {

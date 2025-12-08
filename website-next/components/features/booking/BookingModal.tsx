@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, ChevronLeft, ChevronRight, MapPin, Calendar, User, CheckCircle2 } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, MapPin, Calendar, User, CheckCircle2, Gift } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useSession } from "next-auth/react";
 import { BookingData, BookingStep } from "@/types/booking";
 import { LOCATIONS } from "@/data/locations";
 import { SERVICES, CATEGORIES } from "@/data/services";
@@ -20,8 +21,7 @@ import { StepContact } from "./StepContact";
 import { BookingSuccess } from "./BookingSuccess";
 import { BookingSteps } from "./BookingSteps";
 import { BookingSummary } from "./BookingSummary";
-import { Gift } from "lucide-react";
-import { useSession } from "next-auth/react";
+import { RedemptionForm } from "./RedemptionForm";
 
 const STEPS = [
   { id: 1, title: "Chọn Chi Nhánh", icon: MapPin },
@@ -36,17 +36,18 @@ interface BookingModalProps {
   initialLocationId?: string;
   initialServiceId?: string;
   initialCategoryId?: string;
+  initialPackageId?: string;
   onSuccess?: () => void;
 }
 
-export function BookingModal({ isOpen, onClose, initialLocationId, initialServiceId, initialCategoryId, onSuccess }: BookingModalProps) {
+export function BookingModal({ isOpen, onClose, initialLocationId, initialServiceId, initialCategoryId, initialPackageId, onSuccess }: BookingModalProps) {
   const { data: session } = useSession();
 
   useEffect(() => {
     if (isOpen) {
-      console.log("BookingModal: Opened with props:", { initialLocationId, initialServiceId, initialCategoryId });
+      console.log("BookingModal: Opened with props:", { initialLocationId, initialServiceId, initialCategoryId, initialPackageId });
     }
-  }, [isOpen, initialLocationId, initialServiceId, initialCategoryId]);
+  }, [isOpen, initialLocationId, initialServiceId, initialCategoryId, initialPackageId]);
 
   const [step, setStep] = useState<BookingStep>(1);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -74,7 +75,11 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
     email: "",
     note: "",
     isFirstTime: true,
+    packageId: initialPackageId,
+    redemptionMode: !!initialPackageId,
   });
+
+  const [showRedemption, setShowRedemption] = useState(false);
 
   // Load data from DB
   useEffect(() => {
@@ -169,6 +174,9 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
                 endTime: new Date(`${formatDateForInput(data.date)}T${calculateEndTime(data.time, 60)}:00`).toISOString(), // Estimate end time
                 status: 'pending',
                 notes: data.note,
+                // Package Redemption Fields
+                packageId: data.packageId,
+                redemptionMode: data.redemptionMode,
             }),
         });
 
@@ -342,13 +350,32 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
                         />
                       )}
                       {step === 2 && (
-                        <StepService
-                          selectedIds={data.serviceIds}
-                          onSelect={(ids: string[]) => updateData({ serviceIds: ids })}
-                          services={dbData.services}
-                          categories={dbData.categories}
-                          initialCategoryId={initialCategoryId}
-                        />
+                        showRedemption ? (
+                            <RedemptionForm 
+                                onBack={() => setShowRedemption(false)}
+                                onSelectPackage={(packageId, packageName) => {
+                                    updateData({ 
+                                        packageId, 
+                                        redemptionMode: true,
+                                        // Optionally clear serviceIds or set a dummy one if needed
+                                        serviceIds: [] 
+                                    });
+                                    setShowRedemption(false);
+                                    toast.success(`Đã chọn gói: ${packageName}`);
+                                    // Move to next step
+                                    setTimeout(() => handleNext(), 500);
+                                }}
+                            />
+                        ) : (
+                            <StepService
+                                selectedIds={data.serviceIds}
+                                onSelect={(ids: string[]) => updateData({ serviceIds: ids })}
+                                services={dbData.services}
+                                categories={dbData.categories}
+                                initialCategoryId={initialCategoryId}
+                                onRedeemClick={() => setShowRedemption(true)}
+                            />
+                        )
                       )}
                       {step === 3 && (
                         <StepDateTime

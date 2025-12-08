@@ -14,6 +14,8 @@ export interface BookingData {
   userId?: string;
   meetingPlatform?: 'internal' | 'google-meet' | 'zalo' | 'zoom' | 'jitsi';
   meetingLink?: string;
+  packageId?: string;
+  redemptionMode?: boolean;
 }
 
 export type BookingStep = 1 | 2 | 3 | 4 | 5;

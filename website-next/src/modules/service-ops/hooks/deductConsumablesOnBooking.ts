@@ -55,7 +55,6 @@ export const deductConsumablesOnBooking: CollectionAfterChangeHook = async ({ do
                                     location: locationId,
                                     item: inventoryItemId,
                                     quantity: -quantityToDeduct,
-                                    minThreshold: 10,
                                 },
                             });
                         }

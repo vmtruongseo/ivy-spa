@@ -90,6 +90,18 @@ export const isBranchManager: Access = async ({ req: { user, payload } }) => {
   return roles.includes('branch-manager');
 };
 
+export const isAdminOrManager: Access = async ({ req: { user, payload } }) => {
+  if (!user) return false;
+  const roles = await getRoleSlugs(user, payload);
+  return roles.includes('super-admin') || roles.includes('admin') || roles.includes('super-manager') || roles.includes('branch-manager');
+};
+
+export const isMedicalStaff: Access = async ({ req: { user, payload } }) => {
+  if (!user) return false;
+  const roles = await getRoleSlugs(user, payload);
+  return roles.includes('doctor') || roles.includes('nurse') || roles.includes('therapist');
+};
+
 export const isAuthenticated: Access = ({ req: { user } }) => {
   return Boolean(user);
 };

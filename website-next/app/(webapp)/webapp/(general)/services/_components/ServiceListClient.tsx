@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Service } from '@/payload-types';
 import { Button } from "@/components/ui/button";
-import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Sparkles } from "lucide-react";
+import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Sparkles, Filter, ArrowUpDown } from "lucide-react";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import ItemImage from "@/components/ui/item-image";
@@ -27,7 +27,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SearchInput from "@/components/admin/SearchInput";
 import Pagination from "@/components/admin/Pagination";
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import ServiceCreateDialog from './service-create-dialog';
 
 interface ServiceListClientProps {
@@ -49,6 +49,24 @@ export default function ServiceListClient({
 }: ServiceListClientProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const handleSort = (sort: string) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('sort', sort);
+    router.push(`${window.location.pathname}?${params.toString()}`);
+  };
+
+  const handleFilter = (key: string, value: string) => {
+    const params = new URLSearchParams(searchParams);
+    if (value === 'all') {
+      params.delete(key);
+    } else {
+      params.set(key, value);
+    }
+    params.set('page', '1');
+    router.push(`${window.location.pathname}?${params.toString()}`);
+  };
 
   // Helper to get localized string
   const getLocalized = (field: any) => {
@@ -66,6 +84,38 @@ export default function ServiceListClient({
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-md">
           <SearchInput placeholder="Search services..." />
+          
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" title="Filter">
+                <Filter size={16} />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => handleFilter('status', 'all')}>All Status</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleFilter('status', 'active')}>Active</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleFilter('status', 'inactive')}>Inactive</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" title="Sort">
+                <ArrowUpDown size={16} />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => handleSort('-createdAt')}>Newest First</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSort('createdAt')}>Oldest First</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSort('name')}>Name A-Z</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSort('price')}>Price Low-High</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSort('-price')}>Price High-Low</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
         
         <div className="flex gap-2 items-center">
@@ -209,11 +259,18 @@ function ServiceActions({ id, permissions, variant = "ghost" }: { id: string, pe
           </Link>
         </DropdownMenuItem>
         {permissions.canUpdate && (
-          <DropdownMenuItem asChild>
-            <Link href={`/webapp/services/${id}/edit`} className="flex items-center cursor-pointer">
-              <Edit className="mr-2 h-4 w-4" /> Edit
-            </Link>
-          </DropdownMenuItem>
+          <>
+            <DropdownMenuItem asChild>
+              <Link href={`/webapp/services/${id}/edit`} className="flex items-center cursor-pointer">
+                <Edit className="mr-2 h-4 w-4" /> Quick Edit
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href={`/admin/collections/services/${id}`} target="_blank" className="flex items-center cursor-pointer">
+                <Sparkles className="mr-2 h-4 w-4" /> Full Edit (CMS)
+              </Link>
+            </DropdownMenuItem>
+          </>
         )}
         {permissions.canDelete && (
           <>

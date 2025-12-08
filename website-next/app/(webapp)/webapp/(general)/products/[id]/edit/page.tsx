@@ -37,7 +37,10 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
       </div>
       
       <ProductEditor 
-        product={product} 
+        product={{
+          ...product,
+          unit: product.unit || undefined,
+        }} 
         categories={categories}
       />
     </div>

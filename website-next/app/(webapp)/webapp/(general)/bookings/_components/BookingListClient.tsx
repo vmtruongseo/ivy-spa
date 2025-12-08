@@ -38,6 +38,7 @@ import CheckInModal from '@/modules/service-ops/components/Dashboard/CheckInModa
 import { ConsentFlow } from "@/modules/service-ops/components/Consent/ConsentFlow";
 import ConsentStatusButton from '@/modules/sales/components/POS/ConsentStatusButton';
 import Pagination from '@/components/admin/Pagination';
+import SearchInput from '@/components/admin/SearchInput';
 import BookingKanban from './BookingKanban';
 import BookingStaffView from './BookingStaffView';
 
@@ -246,14 +247,8 @@ export default function BookingListClient({
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <div className="relative flex-1 sm:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <Input 
-              placeholder="Search bookings..." 
-              defaultValue={searchParams.get('query') || ''}
-              onChange={(e) => handleSearch(e.target.value)}
-              className="pl-9"
-            />
+          <div className="w-full sm:w-64">
+            <SearchInput placeholder="Search bookings..." />
           </div>
           
           {/* Date Navigation */}
@@ -466,6 +461,9 @@ export default function BookingListClient({
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}>
                                   View Details
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/bookings/${booking.id}`, '_blank'); }}>
+                                  Full Edit (CMS)
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/pos`, '_blank'); }}>
                                   Go to POS

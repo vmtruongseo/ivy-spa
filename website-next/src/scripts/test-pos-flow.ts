@@ -20,30 +20,12 @@ async function testPOSFlow() {
     console.log(`✅ Step 1: Found Product "${product.name}" (ID: ${product.id})`)
 
     // 2. Setup Stock for Testing
-    // The system requires: Product -> InventoryItem -> StockLevel (at Location)
+    // The system requires: Product -> StockLevel (at Location)
     
-    // 2a. Create Inventory Item
-    const inventoryItem = await payload.create({
-      collection: 'inventory-items',
-      data: {
-        name: `Stock for ${product.name}`,
-        sku: `TEST-SKU-${Date.now()}`,
-        unit: 'pcs',
-        type: 'retail',
-      },
-    })
-    console.log(`✅ Step 2a: Created Inventory Item (ID: ${inventoryItem.id})`)
-
-    // 2b. Link to Product
-    product = await payload.update({
-      collection: 'products',
-      id: product.id,
-      data: {
-        manageStock: true,
-        inventoryItem: inventoryItem.id,
-      },
-    })
-    console.log(`✅ Step 2b: Linked Inventory Item to Product`)
+    // 2a. Ensure Product has stock management enabled (if applicable)
+    // Note: In new system, all products can have stock levels.
+    
+    console.log(`✅ Step 2: Using Product directly for stock (ID: ${product.id})`)
 
     // 3. Get a Location
     const locations = await payload.find({
@@ -60,7 +42,7 @@ async function testPOSFlow() {
         where: {
             and: [
                 { location: { equals: location.id } },
-                { item: { equals: inventoryItem.id } }
+                { item: { equals: product.id } }
             ]
         }
     })
@@ -76,9 +58,8 @@ async function testPOSFlow() {
             collection: 'stock-levels',
             data: {
                 location: location.id,
-                item: inventoryItem.id,
+                item: product.id,
                 quantity: initialStock,
-                minThreshold: 10,
             }
         })
     }
@@ -117,7 +98,7 @@ async function testPOSFlow() {
         where: {
             and: [
                 { location: { equals: location.id } },
-                { item: { equals: inventoryItem.id } }
+                { item: { equals: product.id } }
             ]
         }
     })

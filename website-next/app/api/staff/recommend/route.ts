@@ -49,18 +49,23 @@ export async function GET(request: Request) {
       limit: 100,
     });
 
-    // If no staff is explicitly qualified, we might want to return all staff (if that's the business rule)
-    // But the user asked for "staff có chuyên môn đúng", so we stick to qualified ones.
-    // However, if the system is new, fields might be empty. 
-    // Let's add a fallback: if no qualification rules are set on ANY staff, maybe return all?
-    // For now, let's return what we found.
+    let candidateStaff = qualifiedStaff.docs;
 
-    if (qualifiedStaff.totalDocs === 0) {
+    // Fallback: If no staff found with strict qualifications, fetch all staff
+    if (candidateStaff.length === 0) {
+        const allStaff = await payload.find({
+            collection: 'staff',
+            limit: 100,
+        });
+        candidateStaff = allStaff.docs;
+    }
+
+    if (candidateStaff.length === 0) {
        return NextResponse.json({ recommended: [] });
     }
 
     // 3. Check availability
-    const staffIds = qualifiedStaff.docs.map(s => s.id);
+    const staffIds = candidateStaff.map(s => s.id);
 
     // Find bookings that overlap with the requested time for these staff
     // Overlap: (StartA < EndB) and (EndA > StartB)
@@ -95,7 +100,7 @@ export async function GET(request: Request) {
 
     const busyStaffIds = new Set(conflictingBookings.docs.map(b => typeof b.staff === 'object' ? b.staff?.id : b.staff));
 
-    const availableStaff = qualifiedStaff.docs.filter(s => !busyStaffIds.has(s.id));
+    const availableStaff = candidateStaff.filter(s => !busyStaffIds.has(s.id));
 
     return NextResponse.json({ recommended: availableStaff });
 

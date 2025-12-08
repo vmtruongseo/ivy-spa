@@ -36,11 +36,12 @@ export default async function ServicesPage() {
   let services: Service[] = SERVICES;
   let categories: ServiceCategory[] = CATEGORIES;
   let reviews: Review[] = [];
+  let packages: any[] = [];
 
   try {
     const payload = await getPayloadClient();
 
-    const [serviceDocsResult, categoryDocsResult, reviewDocsResult] = await Promise.all([
+    const [serviceDocsResult, categoryDocsResult, reviewDocsResult, packageDocsResult] = await Promise.all([
       // Fetch Services
       payload.find({
         collection: 'services',
@@ -80,12 +81,21 @@ export default async function ServicesPage() {
             equals: 'approved',
           },
         },
+      }),
+      // Fetch Packages
+      payload.find({
+        collection: 'packages' as any,
+        limit: 100,
+        where: {
+            isActive: { equals: true }
+        }
       })
     ]);
 
     const serviceDocs = serviceDocsResult.docs;
     const categoryDocs = categoryDocsResult.docs;
     const reviewDocs = reviewDocsResult.docs;
+    const packageDocs = packageDocsResult.docs;
 
     if (serviceDocs.length > 0) {
       services = serviceDocs.map((doc: any) => {
@@ -159,6 +169,10 @@ export default async function ServicesPage() {
         helpful: 0,
       }));
     }
+
+    if (packageDocs.length > 0) {
+        packages = packageDocs;
+    }
   } catch (error) {
     console.error('Failed to fetch data from Payload:', error);
     // Fallback to static data is already set
@@ -169,7 +183,7 @@ export default async function ServicesPage() {
       <BestSellerServices services={services} categories={categories} />
       <ServicesHero />
       <Suspense fallback={<div className="py-12 text-center">Loading services...</div>}>
-        <ServicesTabs services={services} categories={categories} />
+        <ServicesTabs services={services} categories={categories} packages={packages} />
       </Suspense>
       <WhyChooseIvy />
       <Testimonials reviews={reviews.length > 0 ? reviews : undefined} />

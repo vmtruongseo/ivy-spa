@@ -2,6 +2,7 @@ import HeroSlider from "@/components/home/HeroSlider";
 import CoreValues from "@/components/home/CoreValues";
 import AboutSection from "@/components/home/AboutSection";
 import BestSellerServices from "@/components/home/BestSellerServices";
+import FeaturedPackages from "@/components/home/FeaturedPackages";
 import ServiceMatrix from "@/components/home/ServiceMatrix";
 import CertificatesCarousel from "@/components/home/CertificatesCarousel";
 import Testimonials from "@/components/home/Testimonials";
@@ -260,7 +261,7 @@ export default async function Home() {
       }),
       // Fetch Latest Blog Posts
       payload.find({
-        collection: 'blogs',
+        collection: 'posts',
         limit: 3,
         sort: '-publishedDate'
       }),
@@ -326,6 +327,7 @@ export default async function Home() {
       <CoreValues data={homeData?.coreValues ? { features: mapPayloadToFeatures(homeData.coreValues) } : undefined} />
       <AboutSection data={mapPayloadToAbout(homeData?.aboutSection)} />
       <BestSellerServices services={services} categories={categories} />
+      <FeaturedPackages />
       <ServiceMatrix categories={categories} />
       <CertificatesCarousel />
       <FAQAccordion items={mapPayloadToFAQ(homeData?.faqs)} />

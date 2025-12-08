@@ -19,7 +19,7 @@ export default async function BlogPage() {
 
     // Fetch Posts
     const { docs: postDocs } = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       depth: 2,
       limit: 100,
       locale: 'all',
@@ -27,7 +27,7 @@ export default async function BlogPage() {
 
     // Fetch Categories
     const { docs: categoryDocs } = await payload.find({
-      collection: 'blog-categories',
+      collection: 'categories',
       depth: 1,
       limit: 100,
       locale: 'all',

@@ -125,7 +125,11 @@ export default function OrderDetailView({ order }: OrderDetailViewProps) {
                  <span className="text-muted-foreground flex items-center gap-2">
                    <CreditCard className="h-4 w-4" /> Method
                  </span>
-                 <span className="capitalize">{order.paymentMethod || 'N/A'}</span>
+                 <span className="capitalize">
+                    {typeof order.paymentMethod === 'object' && order.paymentMethod !== null
+                      ? (order.paymentMethod as any).name 
+                      : order.paymentMethod || 'N/A'}
+                 </span>
                </div>
              </CardContent>
            </Card>

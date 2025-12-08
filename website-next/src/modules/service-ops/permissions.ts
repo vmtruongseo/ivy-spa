@@ -7,4 +7,8 @@ export const SERVICE_OPS_PERMISSIONS = {
   SCHEDULE_VIEW_OWN: 'service:schedule:view_own',
   COMMISSION_READ: 'service:commission:read',
   COMMISSION_MANAGE: 'service:commission:manage',
+  ROOMS_READ: 'service:rooms:read',
+  ROOMS_MANAGE: 'service:rooms:manage',
+  CONSENT_FORMS_READ: 'service:consent_forms:read',
+  CONSENT_FORMS_MANAGE: 'service:consent_forms:manage',
 } as const;

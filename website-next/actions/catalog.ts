@@ -132,3 +132,67 @@ export async function createProduct(data: any) {
     return { success: false, error: "Failed to create product" };
   }
 }
+
+export async function updateCategory(id: string, data: any) {
+  const session = await auth();
+  if (!session?.user) {
+    throw new Error("Unauthorized");
+  }
+
+  const payload = await getPayloadClient();
+  const currentUser = await payload.findByID({
+    collection: 'users',
+    id: session.user.id,
+    depth: 1,
+  });
+
+  if (!checkPermission(currentUser, 'catalog:categories:update')) {
+    throw new Error("Permission denied");
+  }
+
+  try {
+    await payload.update({
+      collection: 'categories',
+      id,
+      data,
+    });
+
+    revalidatePath(`/webapp/catalog/categories/${id}`);
+    revalidatePath('/webapp/catalog/categories');
+    return { success: true };
+  } catch (error) {
+    console.error("Error updating category:", error);
+    return { success: false, error: "Failed to update category" };
+  }
+}
+
+export async function createCategory(data: any) {
+  const session = await auth();
+  if (!session?.user) {
+    throw new Error("Unauthorized");
+  }
+
+  const payload = await getPayloadClient();
+  const currentUser = await payload.findByID({
+    collection: 'users',
+    id: session.user.id,
+    depth: 1,
+  });
+
+  if (!checkPermission(currentUser, 'catalog:categories:create')) {
+    throw new Error("Permission denied");
+  }
+
+  try {
+    const newCategory = await payload.create({
+      collection: 'categories',
+      data,
+    });
+
+    revalidatePath('/webapp/catalog/categories');
+    return { success: true, id: newCategory.id };
+  } catch (error) {
+    console.error("Error creating category:", error);
+    return { success: false, error: "Failed to create category" };
+  }
+}

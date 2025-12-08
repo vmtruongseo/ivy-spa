@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { RichTextRenderer } from './RichTextRenderer';
 import { SignaturePad, SignaturePadRef } from '@/components/ui/signature-pad';
 import { IntakeFields } from './IntakeFields';
+import { ConsentDocumentLayout } from './ConsentDocumentLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -14,6 +15,7 @@ interface ConsentForm {
   id: string;
   title: string;
   content: any;
+  version?: number;
   isSigned: boolean;
   signedDate: string | null;
   intakeFields?: any[];
@@ -241,49 +243,39 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
           </div>
         </div>
 
-        <Card className="border-none shadow-lg">
-          <CardHeader className="bg-gray-50 border-b">
-            <CardTitle className="font-playfair text-2xl text-ivy-text">
-              {selectedConsent.title}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-8">
-            <div className="prose max-w-none mb-8 font-futura">
-              <RichTextRenderer content={selectedConsent.content} />
-            </div>
-
-            {/* Intake Fields */}
-            {selectedConsent.intakeFields && selectedConsent.intakeFields.length > 0 && (
-                <IntakeFields 
-                    fields={selectedConsent.intakeFields} 
-                    values={intakeValues}
-                    onChange={(id, val) => setIntakeValues(prev => ({ ...prev, [id]: val }))}
-                    readOnly={selectedConsent.isSigned}
-                    prefilledFields={prefilledFields}
-                />
-            )}
-
-            <div className="border-t pt-8">
-              <h3 className="text-lg font-bold font-montserrat mb-4">Signature</h3>
-              {selectedConsent.isSigned ? (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4 flex items-center text-green-800">
-                  <CheckCircle className="h-5 w-5 mr-2" />
-                  This form was signed on {new Date(selectedConsent.signedDate!).toLocaleDateString()}
-                </div>
-              ) : (
-                <div className="space-y-4">
-                    <SignaturePad ref={sigPadRef} />
-                    <div className="flex justify-end gap-2">
-                        <Button variant="outline" onClick={() => setSelectedConsent(null)}>Cancel</Button>
-                        <Button onClick={handleSign} disabled={isSigning}>
-                            {isSigning ? 'Saving...' : 'Confirm & Sign'}
-                        </Button>
-                    </div>
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
+        <div className="bg-white shadow-lg rounded-lg overflow-hidden">
+          <ConsentDocumentLayout
+            ref={sigPadRef}
+            title={selectedConsent.title}
+            content={selectedConsent.content}
+            intakeFields={selectedConsent.intakeFields || []}
+            answers={intakeValues}
+            onAnswerChange={(id, val) => setIntakeValues(prev => ({ ...prev, [id]: val }))}
+            version={selectedConsent.version}
+            isSigning={!selectedConsent.isSigned}
+            isSigned={selectedConsent.isSigned}
+            signature={undefined} // We rely on isSigned for the placeholder if URL is missing
+            customerName={customer?.name || 'Client'}
+            date={selectedConsent.signedDate || new Date().toISOString()}
+            className="border-none shadow-none"
+          />
+          
+          {!selectedConsent.isSigned && (
+             <div className="p-8 bg-gray-50 border-t flex justify-end gap-4">
+                <Button variant="outline" onClick={() => setSelectedConsent(null)}>Cancel</Button>
+                <Button onClick={handleSign} disabled={isSigning} className="min-w-[150px]">
+                    {isSigning ? (
+                        <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Saving...
+                        </>
+                    ) : (
+                        'Confirm & Sign'
+                    )}
+                </Button>
+             </div>
+          )}
+        </div>
       </div>
     );
   }

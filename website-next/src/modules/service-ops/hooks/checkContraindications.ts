@@ -124,7 +124,7 @@ export const checkContraindications: CollectionBeforeChangeHook = async ({
         const conditionsArray = Array.isArray(patientConditions) ? patientConditions : [patientConditions];
         const contraindicationsArray = Array.isArray(serviceContraindications) ? serviceContraindications : [serviceContraindications];
 
-        const conflicts = conditionsArray.filter((c: string) => contraindicationsArray.includes(c));
+        const conflicts = conditionsArray.filter((c: string) => contraindicationsArray.includes(c as any));
 
         if (conflicts.length > 0) {
             const conflictNames = conflicts.map((c: string) => c.replace('_', ' ').toUpperCase()).join(', ');

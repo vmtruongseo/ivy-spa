@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     const payload = await getPayloadClient();
     const body = await req.json();
 
-    const { items, customerInfo, total, booking, location, source, affiliateCode, utm } = body;
+    const { items, customerInfo, total, booking, location, source, affiliateCode, utm, paymentMethod } = body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: 'Items are required' }, { status: 400 });
@@ -80,6 +80,33 @@ export async function POST(req: NextRequest) {
         }
     }
 
+    // Map payment method
+    let finalPaymentMethod = paymentMethod;
+
+    // If paymentMethod is a legacy string (cash, banking), look up the corresponding PaymentMethod ID
+    if (typeof paymentMethod === 'string' && !paymentMethod.match(/^[0-9a-fA-F]{24}$/)) {
+        let typeToFind = 'cod'; // Default to COD for 'cash'
+        if (paymentMethod === 'banking') typeToFind = 'bank_transfer';
+        
+        const methods = await payload.find({
+            collection: 'payment-methods',
+            where: {
+                type: { equals: typeToFind },
+                enabled: { equals: true }
+            },
+            limit: 1,
+        });
+
+        if (methods.docs.length > 0) {
+            finalPaymentMethod = methods.docs[0].id;
+        } else {
+            // If no payment method found, we can't proceed with a relationship field
+            // However, for bootstrapping, we might want to allow it or fail gracefully
+            console.warn(`Payment method '${paymentMethod}' not found in database. Order creation might fail.`);
+            // We'll let it fail at the payload.create step if validation enforces it
+        }
+    }
+
     // Create the order
     const order = await payload.create({
       collection: 'orders',
@@ -89,10 +116,14 @@ export async function POST(req: NextRequest) {
         source: source || 'customer',
         affiliateCode,
         utm,
+        paymentMethod: finalPaymentMethod,
+        shippingMethod: body.shippingMethod, // Pass shipping method if present
+        notes: customerInfo.note,
         items: items.map((item: any) => ({
           type: item.type,
           service: item.type === 'service' ? item.id : undefined,
           product: item.type === 'product' ? item.id : undefined,
+          package: item.type === 'package' ? item.id : undefined,
           quantity: item.quantity,
           price: item.price,
         })),
@@ -104,7 +135,7 @@ export async function POST(req: NextRequest) {
           address: customerInfo.address,
         },
         booking: booking, // Link to booking
-      },
+      } as any,
     });
 
     // If booking ID is present, update booking status to 'completed'

@@ -14,7 +14,7 @@ export default async function EditBlogPage({ params }: { params: Promise<{ id: s
   const payload = await getPayloadClient();
 
   const blog = await payload.findByID({
-    collection: 'blogs',
+    collection: 'posts',
     id,
     depth: 1,
   });

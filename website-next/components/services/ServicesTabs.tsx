@@ -3,30 +3,36 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LayoutGrid, Search, Banknote } from 'lucide-react';
+import { LayoutGrid, Search, Banknote, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ServiceCategoriesGrid } from './ServiceCategoriesGrid';
 import { ServiceSearchFilter } from './ServiceSearchFilter';
 import { PricingTable } from './PricingTable';
+import { PackageCard } from '@/components/packages/PackageCard';
 import { Service, ServiceCategory } from '@/types/service';
+import { Package } from '@/src/types/package-shim';
 
-type Tab = 'categories' | 'search' | 'pricing';
+type Tab = 'categories' | 'search' | 'pricing' | 'packages';
 
 interface ServicesTabsProps {
   services?: Service[];
   categories?: ServiceCategory[];
+  packages?: Package[];
 }
 
-export function ServicesTabs({ services, categories }: ServicesTabsProps) {
+export function ServicesTabs({ services, categories, packages = [] }: ServicesTabsProps) {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category');
+  const tabParam = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState<Tab>('categories');
 
   useEffect(() => {
     if (categoryParam) {
       setActiveTab('search');
+    } else if (tabParam === 'packages') {
+      setActiveTab('packages');
     }
-  }, [categoryParam]);
+  }, [categoryParam, tabParam]);
 
   return (
     <section className="py-12 bg-white" id="service-categories">
@@ -70,6 +76,19 @@ export function ServicesTabs({ services, categories }: ServicesTabsProps) {
           >
             <Banknote className={cn("w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", activeTab === 'pricing' ? "scale-105" : "group-hover:scale-110")} />
             Bảng Giá
+          </button>
+          
+          <button
+            onClick={() => setActiveTab('packages')}
+            className={cn(
+              "services-tab relative flex-1 min-w-[180px] flex items-center justify-center gap-2.5 px-6 py-4 text-[15px] font-montserrat font-semibold rounded-xl overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              activeTab === 'packages'
+                ? "active bg-gradient-to-br from-ivy-primary to-[#088C88] text-white shadow-[0_4px_16px_rgba(10,186,181,0.25)] scale-[1.02]"
+                : "bg-transparent text-ivy-ink/60 hover:bg-ivy-primary/5 hover:text-ivy-primary"
+            )}
+          >
+            <Sparkles className={cn("w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", activeTab === 'packages' ? "scale-105" : "group-hover:scale-110")} />
+            Gói Liệu Trình
           </button>
         </div>
 
@@ -126,6 +145,29 @@ export function ServicesTabs({ services, categories }: ServicesTabsProps) {
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
                 <PricingTable services={services} categories={categories} />
+              </motion.div>
+            )}
+            {activeTab === 'packages' && (
+              <motion.div
+                key="packages"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {packages.length > 0 ? (
+                        packages.map((pkg) => (
+                            <div key={pkg.id} className="h-full">
+                                <PackageCard pkg={pkg} />
+                            </div>
+                        ))
+                    ) : (
+                        <div className="col-span-3 text-center py-20 text-gray-500">
+                            Hiện chưa có gói liệu trình nào.
+                        </div>
+                    )}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>

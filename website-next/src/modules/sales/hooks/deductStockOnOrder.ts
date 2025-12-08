@@ -2,18 +2,15 @@ import { CollectionAfterChangeHook, Payload } from 'payload';
 
 async function deductProductStock(payload: Payload, locationId: string, productId: string, quantityToDeduct: number) {
     try {
-        // 1. Get Product to find linked InventoryItem
+        // 1. Get Product
         const product = await payload.findByID({
             collection: 'products',
             id: productId,
         });
 
-        if (!product.inventoryItem) {
-            payload.logger.warn(`Product ${product.name} has no linked Inventory Item. Skipping stock deduction.`);
+        if (!product.manageStock) {
             return;
         }
-
-        const inventoryItemId = typeof product.inventoryItem === 'object' ? product.inventoryItem.id : product.inventoryItem;
 
         // 2. Find StockLevel for this Location + Item
         const { docs: stockLevels } = await payload.find({
@@ -21,7 +18,7 @@ async function deductProductStock(payload: Payload, locationId: string, productI
             where: {
                 and: [
                     { location: { equals: locationId } },
-                    { item: { equals: inventoryItemId } }
+                    { item: { equals: productId } }
                 ]
             },
             limit: 1,
@@ -41,8 +38,9 @@ async function deductProductStock(payload: Payload, locationId: string, productI
             });
 
             // Check Low Stock
-            if (stockLevel.minThreshold && newQuantity < stockLevel.minThreshold) {
-                payload.logger.warn(`Low stock alert for item ${inventoryItemId} at location ${locationId}`);
+            const threshold = product.lowStockThreshold || 0;
+            if (newQuantity < threshold) {
+                payload.logger.warn(`Low stock alert for product ${product.name} at location ${locationId}`);
             }
 
         } else {
@@ -51,9 +49,9 @@ async function deductProductStock(payload: Payload, locationId: string, productI
                 collection: 'stock-levels',
                 data: {
                     location: locationId,
-                    item: inventoryItemId,
+                    item: productId,
                     quantity: -quantityToDeduct,
-                    minThreshold: 10,
+                    status: 'out-of-stock',
                 },
             });
         }

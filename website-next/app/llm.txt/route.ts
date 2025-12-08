@@ -41,7 +41,7 @@ export async function GET() {
   content += `## Blog Posts (Knowledge Base)\n`
   try {
     const blogs = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       limit: 50,
       sort: '-createdAt',
       select: { title: true, slug: true, excerpt: true },

@@ -357,7 +357,7 @@ export default function PackageBuilder({ services, products, categories, initial
             </CardContent>
             <div className="p-6 pt-0">
                 <Button type="submit" className="w-full bg-ivy-primary hover:bg-ivy-primary/90" disabled={isLoading}>
-                    {isLoading ? "Creating..." : "Create Package"}
+                    {isLoading ? (isEditing ? "Updating..." : "Creating...") : (isEditing ? "Update Package" : "Create Package")}
                 </Button>
             </div>
           </Card>

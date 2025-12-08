@@ -5,7 +5,7 @@ import { auth } from '@/auth';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { service, startTime, customer, location, notes, source, affiliateCode, utm } = body;
+    const { service, startTime, customer, location, notes, source, affiliateCode, utm, packageId, redemptionMode } = body;
 
     if (!service || !startTime || !customer || !location) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -81,7 +81,9 @@ export async function POST(req: NextRequest) {
         status: 'pending',
         meetingPlatform,
         meetingLink,
-      },
+        redemptionMode: !!redemptionMode,
+        package: packageId,
+      } as any,
     });
 
     return NextResponse.json(booking, { status: 201 });

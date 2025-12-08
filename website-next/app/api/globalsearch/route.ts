@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { headers } from 'next/headers';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { searchEngine } from '@/modules/search/core/SearchEngine';
@@ -41,7 +42,7 @@ export const GET = async (req: NextRequest) => {
 
     // 2. Authenticate
     const payload = await getPayload({ config });
-    const { user } = await payload.auth({ headers: req.headers });
+    const { user } = await payload.auth({ headers: await headers() });
 
     // 3. Security Check: Admin context requires user
     if (context === 'admin' && !user) {

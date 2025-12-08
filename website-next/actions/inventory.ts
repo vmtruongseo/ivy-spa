@@ -18,14 +18,18 @@ export async function createInventoryItem(formData: FormData) {
 
   try {
     await payload.create({
-      collection: 'inventory-items',
+      collection: 'products',
       data: {
-        name,
+        name: { en: name, vi: name } as any,
+        slug: sku ? `${sku.toLowerCase()}` : name.toLowerCase().replace(/ /g, '-'),
         sku,
         type,
         unit,
         costPrice,
-      },
+        price: 0,
+        inStock: false,
+        stockQuantity: 0,
+      } as any,
     });
     revalidatePath("/admin/inventory");
     return { success: true };
@@ -163,35 +167,40 @@ export async function importInventoryItems(items: any[]) {
     try {
       // Check if item exists by SKU
       const existing = await payload.find({
-        collection: 'inventory-items',
+        collection: 'products',
         where: { sku: { equals: item.sku } },
       });
 
       if (existing.totalDocs > 0) {
         // Update
         await payload.update({
-          collection: 'inventory-items',
+          collection: 'products',
           id: existing.docs[0].id,
           data: {
-            name: item.name,
+            name: { en: item.name, vi: item.name } as any,
             type: item.type,
             unit: item.unit,
             costPrice: Number(item.costPrice),
-            minThreshold: Number(item.minThreshold),
+            lowStockThreshold: Number(item.minThreshold),
           },
         });
       } else {
         // Create
         await payload.create({
-          collection: 'inventory-items',
+          collection: 'products',
           data: {
-            name: item.name,
+            name: { en: item.name, vi: item.name } as any,
             sku: item.sku,
+            slug: item.sku ? `${item.sku.toLowerCase()}` : item.name.toLowerCase().replace(/ /g, '-'),
             type: item.type || 'retail',
             unit: item.unit || 'pcs',
             costPrice: Number(item.costPrice) || 0,
-            minThreshold: Number(item.minThreshold) || 10,
-          },
+            lowStockThreshold: Number(item.minThreshold) || 10,
+            price: 0, // Default price
+            inStock: false,
+            stockQuantity: 0,
+            manageStock: true,
+          } as any,
         });
       }
       successCount++;

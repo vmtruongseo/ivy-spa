@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
     if (includedCollections.includes('blogs')) {
       try {
         const blogs = await payload.find({
-          collection: 'blogs',
+          collection: 'posts',
           limit: 200,
         })
         

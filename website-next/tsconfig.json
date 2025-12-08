@@ -30,6 +30,9 @@
       ],
       "@payload-config": [
         "./payload.config.ts"
+      ],
+      "react-image-crop/dist/ReactCrop.css": [
+        "./src/mocks/empty.css"
       ]
     }
   },

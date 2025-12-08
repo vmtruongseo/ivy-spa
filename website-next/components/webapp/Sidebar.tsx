@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
@@ -38,7 +38,33 @@ import {
   Search,
   Sparkles,
   Tag,
-  Layers
+  Layers,
+  FileText,
+  Truck,
+  Image as ImageIcon,
+  Video,
+  GalleryHorizontal,
+  HelpCircle,
+  Handshake,
+  ClipboardCheck,
+  Mail,
+  Receipt,
+  Box,
+  CalendarOff,
+  FileSignature,
+  GanttChart,
+  Star,
+  MapPin,
+  FileQuestion,
+  BookOpen,
+  MessageCircle,
+  Crown,
+  CreditCard,
+  ArrowLeftRight,
+  Pill,
+  CalendarClock,
+  DoorOpen,
+  Gift
 } from "lucide-react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import PushNotificationBell from "@/components/PushNotificationBell"
@@ -76,7 +102,8 @@ const MENU_ITEMS: MenuSection[] = [
   {
     items: [
       { label: "Dashboard", href: "/webapp/dashboard", icon: LayoutDashboard, roles: ['all'], exact: true },
-      { label: "Reports", href: "/webapp/reports/analytics", icon: BarChart, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAnalytics' },
+      { label: "Analytics", href: "/webapp/reports/analytics", icon: BarChart, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAnalytics' },
+      { label: "Daily Report", href: "/webapp/reports/daily", icon: FileText, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAnalytics' },
       { label: "Calendar", href: "/webapp/calendar", icon: Calendar, roles: ['all'] },
     ]
   },
@@ -87,29 +114,75 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Bookings", href: "/webapp/bookings", icon: List, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "Orders", href: "/webapp/orders", icon: ClipboardList, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "Check-in", href: "/webapp/checkin/quick", icon: UserCheck, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
+      { label: "Rooms", href: "/webapp/operations/rooms", icon: DoorOpen, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Signed Consents", href: "/webapp/operations/signed-consents", icon: FileSignature, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Consent Forms", href: "/webapp/operations/consent-forms", icon: FileText, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+    ]
+  },
+  {
+    title: "CRM & EMR",
+    items: [
+      { label: "Customers", href: "/webapp/customers", icon: Users, roles: ['all'] },
+      { label: "Memberships", href: "/webapp/crm/memberships", icon: Crown, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Loyalty Points", href: "/webapp/crm/loyalty", icon: Star, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Beauty Journeys", href: "/webapp/crm/beauty-journeys", icon: Sparkles, roles: ['doctor', 'nurse', 'therapist', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Treatment Records", href: "/webapp/emr/records", icon: Activity, roles: ['doctor', 'nurse', 'therapist', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Treatment Courses", href: "/webapp/emr/courses", icon: GanttChart, roles: ['doctor', 'nurse', 'therapist', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Prescriptions", href: "/webapp/emr/prescriptions", icon: Pill, roles: ['doctor', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Surveys", href: "/webapp/crm/surveys", icon: ClipboardCheck, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+    ]
+  },
+  {
+    title: "Catalog & Content",
+    items: [
+      { label: "Services", href: "/webapp/services", icon: Sparkles, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Products", href: "/webapp/products", icon: Tag, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Packages", href: "/webapp/services/packages", icon: Layers, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Categories", href: "/webapp/catalog/categories", icon: List, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Blogs", href: "/webapp/content/blogs", icon: BookOpen, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Media", href: "/webapp/content/media", icon: ImageIcon, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Videos", href: "/webapp/content/videos", icon: Video, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Galleries", href: "/webapp/content/galleries", icon: GalleryHorizontal, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "FAQs", href: "/webapp/content/faqs", icon: HelpCircle, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+    ]
+  },
+  {
+    title: "Marketing",
+    items: [
+      { label: "Overview", href: "/webapp/marketing", icon: Megaphone, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Reviews", href: "/webapp/marketing/reviews", icon: Star, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Promotions", href: "/webapp/marketing/promotions", icon: Tag, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Coupons", href: "/webapp/marketing/coupons", icon: Ticket, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Vouchers", href: "/webapp/marketing/vouchers", icon: Gift, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Campaigns", href: "/webapp/marketing/campaigns", icon: Mail, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Popups", href: "/webapp/marketing/popups", icon: MessageSquareMore, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+    ]
+  },
+  {
+    title: "Staff & HR",
+    items: [
+      { label: "Staff List", href: "/webapp/staff", icon: Users, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
+      { label: "Shifts", href: "/webapp/staff/shifts", icon: CalendarClock, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
+      { label: "Attendance", href: "/webapp/staff/attendance-manager", icon: Clock, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
+      { label: "Leave Requests", href: "/webapp/staff/leave-requests", icon: CalendarOff, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
       { label: "My Attendance", href: "/webapp/staff/attendance", icon: Clock, roles: ['doctor', 'nurse', 'therapist', 'staff', 'receptionist', 'branch-manager', 'super-manager', 'admin', 'super-admin'], module: 'enableHr' },
       { label: "My Tasks", href: "/webapp/my-tasks", icon: ClipboardList, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
       { label: "My Earnings", href: "/webapp/my-earnings", icon: Coins, roles: ['doctor', 'nurse', 'therapist', 'staff'] },
     ]
   },
   {
-    title: "Catalog",
+    title: "Finance & Inventory",
     items: [
-      { label: "Services", href: "/webapp/services", icon: Sparkles, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
-      { label: "Products", href: "/webapp/products", icon: Tag, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
-      { label: "Packages", href: "/webapp/services/packages", icon: Layers, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
-    ]
-  },
-  {
-    title: "Management",
-    items: [
-      { label: "Customers", href: "/webapp/customers", icon: Users, roles: ['all'] },
-      { label: "Staff & HR", href: "/webapp/staff", icon: BadgeCheck, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
-      { label: "Inventory", href: "/webapp/inventory", icon: Package, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableInventory' },
       { label: "Finance", href: "/webapp/finance", icon: DollarSign, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Invoices", href: "/webapp/finance/invoices", icon: FileText, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Payments", href: "/webapp/finance/payments", icon: CreditCard, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Transactions", href: "/webapp/finance/transactions", icon: ArrowLeftRight, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Inventory", href: "/webapp/inventory", icon: Package, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableInventory' },
+      { label: "Purchase Orders", href: "/webapp/inventory/purchase-orders", icon: Truck, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableInventory' },
+      { label: "Expenses", href: "/webapp/finance/expenses", icon: Receipt, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Cash Drawers", href: "/webapp/finance/cash-drawers", icon: Box, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Commission", href: "/webapp/commission", icon: Coins, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableHr' },
       { label: "Tip Payouts", href: "/webapp/tips", icon: Coins, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
-      { label: "Marketing", href: "/webapp/marketing", icon: Megaphone, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
     ]
   },
   {
@@ -119,6 +192,8 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Provider Health", href: "/webapp/ai/provider-dashboard", icon: Activity, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
       { label: "AI Settings", href: "/webapp/settings/ai-assistant", icon: Settings, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
       { label: "Vector Store", href: "/webapp/ai/vector-store", icon: Database, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
+      { label: "Knowledge Base", href: "/webapp/ai/knowledge-base", icon: BookOpen, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
+      { label: "Cost Metrics", href: "/webapp/ai/costs", icon: DollarSign, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
       { label: "Test Failover", href: "/webapp/ai/test-failover", icon: Zap, roles: ['admin', 'super-admin'], module: 'enableAiAssistant' },
       { label: "Sync History", href: "/webapp/ai/sync-history", icon: History, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
     ]
@@ -128,6 +203,9 @@ const MENU_ITEMS: MenuSection[] = [
     items: [
       { label: "Inbox", href: "/webapp/support/inbox", icon: MessageSquare, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
       { label: "Tickets", href: "/webapp/support/kanban", icon: Ticket, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
+      { label: "Chat Sessions", href: "/webapp/support/sessions", icon: MessageCircle, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
+      { label: "Canned Responses", href: "/webapp/support/canned-responses", icon: MessageSquareMore, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
+      { label: "Channel Configs", href: "/webapp/support/channels", icon: Settings, roles: ['super-manager', 'admin', 'super-admin'] },
     ]
   },
   {
@@ -135,6 +213,7 @@ const MENU_ITEMS: MenuSection[] = [
     items: [
       { label: "Users", href: "/webapp/users", icon: UserCog, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Roles", href: "/webapp/settings/roles", icon: BadgeCheck, roles: ['super-manager', 'admin', 'super-admin'] },
+      { label: "Locations", href: "/webapp/settings/locations", icon: MapPin, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Modules", href: "/webapp/modules", icon: Package, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Preferences", href: "/webapp/preferences", icon: User, roles: ['all'] },
       { label: "Settings", href: "/webapp/settings", icon: Settings, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
@@ -147,15 +226,23 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
   const { t } = useLanguage()
   const { isCollapsed, toggleSidebar, isMobileOpen, closeMobileSidebar } = useSidebar()
   
-  // State for collapsible sections
-  const [openSections, setOpenSections] = useState<string[]>(["Catalog", "Operations", "Management", "AI & Automation", "Support", "System"])
+  // State for collapsible sections - Accordion mode
+  const [openSection, setOpenSection] = useState<string | null>(null)
+
+  // Initialize and sync with pathname
+  useEffect(() => {
+    const activeSection = MENU_ITEMS.find(section => 
+      section.title && section.items.some(item => 
+        item.exact ? pathname === item.href : pathname.startsWith(item.href)
+      )
+    )
+    if (activeSection?.title) {
+      setOpenSection(activeSection.title)
+    }
+  }, [pathname])
 
   const toggleSection = (title: string) => {
-    setOpenSections(prev => 
-      prev.includes(title) 
-        ? prev.filter(t => t !== title)
-        : [...prev, title]
-    )
+    setOpenSection(prev => prev === title ? null : title)
   }
 
   const hasRole = (requiredRoles: string[]) => {
@@ -236,7 +323,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
               const visibleItems = section.items.filter(item => hasRole(item.roles) && isModuleEnabled(item.module))
               if (visibleItems.length === 0) return null
 
-              const isSectionOpen = !section.title || openSections.includes(section.title)
+              const isSectionOpen = !section.title || openSection === section.title
 
               return (
                 <div key={i} className="space-y-2">

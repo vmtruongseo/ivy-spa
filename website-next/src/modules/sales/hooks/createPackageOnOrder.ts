@@ -1,5 +1,4 @@
 import { CollectionAfterChangeHook } from 'payload';
-import { createCourseFromOrder } from '../../emr/services/packageService';
 
 export const createPackageOnOrder: CollectionAfterChangeHook = async ({
   doc, // The full order document
@@ -27,49 +26,54 @@ export const createPackageOnOrder: CollectionAfterChangeHook = async ({
            if (!pkg) continue;
 
            const customerId = typeof doc.customer === 'object' ? doc.customer.id : doc.customer;
+           // If no customer (e.g. walk-in without profile), we can't create a wallet.
+           // POS should enforce customer selection for package sales.
            if (!customerId) {
-             console.warn(`Order ${doc.id} has no customer attached. Skipping package creation.`);
+             payload.logger.warn(`Order ${doc.id} has no customer attached. Skipping package creation.`);
              continue;
            }
 
            const orderQty = item.quantity || 1;
            
-           // Calculate End Date
-           const validityDays = pkg.validityDays || 365;
-           const endDate = new Date();
-           endDate.setDate(endDate.getDate() + validityDays);
+           // Create separate course for each quantity unit
+           for (let i = 0; i < orderQty; i++) {
+               const validityDays = pkg.validityDays || 365;
+               const endDate = new Date();
+               endDate.setDate(endDate.getDate() + validityDays);
 
-           // Loop through package items
-           if (pkg.items && Array.isArray(pkg.items)) {
-             for (const pkgItem of pkg.items) {
-               // Only create courses for SERVICES
-               if (pkgItem.item && pkgItem.item.relationTo === 'services') {
-                 const serviceId = typeof pkgItem.item.value === 'object' ? pkgItem.item.value.id : pkgItem.item.value;
-                 const service = await payload.findByID({ collection: 'services', id: serviceId });
-                 
-                 const totalSessions = (pkgItem.quantity || 1) * orderQty;
-                 
-                 await createCourseFromOrder({
-                   payload,
-                   customerId,
-                   serviceId: serviceId,
-                   orderId: doc.id,
-                   sessionCount: totalSessions,
-                   classification: (service as any).classification || 'wellness',
-                   title: `${pkg.name} - ${service.name}`,
-                   policy: 'fixed',
-                   isOutcomeBased: pkg.isOutcomeBased,
-                   payoutStatus: pkg.isOutcomeBased ? 'held' : 'released',
-                   endDate: endDate.toISOString(),
-                 });
-               }
-             }
+               const courseItems = pkg.items?.map((pi: any) => ({
+                   item: pi.item,
+                   total: pi.quantity,
+                   remaining: pi.quantity
+               })) || [];
+
+               const totalSessions = courseItems.reduce((sum: number, i: any) => sum + i.total, 0);
+
+               await payload.create({
+                   collection: 'treatment-courses',
+                   data: {
+                       title: `${pkg.name} - ${new Date().toLocaleDateString('vi-VN')}`,
+                       customer: customerId,
+                       package: packageId,
+                       status: 'active',
+                       startDate: new Date().toISOString(),
+                       endDate: endDate.toISOString(),
+                       items: courseItems,
+                       totalSessions: totalSessions,
+                       completedSessions: 0,
+                       policy: 'fixed',
+                       notes: `Purchased via Order #${doc.id}`
+                   } as any
+               });
+               
+               payload.logger.info(`Created Treatment Course for package ${pkg.name} (Order ${doc.id})`);
            }
         }
       }
     }
   } catch (error) {
-    console.error('Error creating package from order:', error);
+    payload.logger.error(`Error creating package on order: ${error}`);
   }
+
   return doc;
 };

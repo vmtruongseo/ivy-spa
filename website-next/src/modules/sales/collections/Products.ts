@@ -51,6 +51,49 @@ const Products: CollectionConfig = {
       localized: true,
     },
     {
+      name: 'type',
+      type: 'select',
+      options: [
+        { label: 'Retail Product', value: 'retail' },
+        { label: 'Consumable', value: 'consumable' },
+        { label: 'Asset/Equipment', value: 'asset' },
+        { label: 'Gift Card', value: 'gift_card' },
+      ],
+      defaultValue: 'retail',
+      required: true,
+    },
+    {
+      name: 'voucherConfig',
+      type: 'group',
+      label: 'Gift Card Configuration',
+      admin: {
+        condition: (data) => data.type === 'gift_card',
+      },
+      fields: [
+        {
+          name: 'value',
+          type: 'number',
+          required: true,
+          label: 'Voucher Value',
+          admin: {
+            description: 'The actual value of the voucher (can be different from price)',
+          },
+        },
+        {
+          name: 'validityDays',
+          type: 'number',
+          defaultValue: 365,
+          label: 'Validity (Days)',
+        },
+        {
+          name: 'template',
+          type: 'relationship',
+          relationTo: 'marketing-templates',
+          label: 'Design Template',
+        },
+      ],
+    },
+    {
       name: 'slug',
       type: 'text',
       required: true,
@@ -84,6 +127,30 @@ const Products: CollectionConfig = {
       },
     },
     {
+      name: 'unit',
+      type: 'select',
+      options: [
+        { label: 'Pieces (pcs)', value: 'pcs' },
+        { label: 'Milliliters (ml)', value: 'ml' },
+        { label: 'Grams (g)', value: 'g' },
+        { label: 'Box', value: 'box' },
+        { label: 'Set', value: 'set' },
+      ],
+      defaultValue: 'pcs',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'costPrice',
+      type: 'number',
+      label: 'Cost Price (COGS)',
+      admin: {
+        position: 'sidebar',
+        description: 'Cost to purchase this item',
+      },
+    },
+    {
       name: 'category',
       type: 'relationship',
       relationTo: 'categories', // Assuming product categories might share or be separate. For now linking to categories.
@@ -112,6 +179,8 @@ const Products: CollectionConfig = {
         },
       ],
     },
+    /* 
+    // Legacy field - removed in favor of direct stock management on Product
     {
       name: 'inventoryItem',
       type: 'relationship',
@@ -120,7 +189,8 @@ const Products: CollectionConfig = {
         position: 'sidebar',
         description: 'Link to inventory item for stock tracking',
       },
-    },
+    }, 
+    */
     {
       name: 'manageStock',
       type: 'checkbox',

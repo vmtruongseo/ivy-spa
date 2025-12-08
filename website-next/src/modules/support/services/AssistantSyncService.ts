@@ -187,7 +187,7 @@ export class AssistantSyncService {
 
     // 9. Fetch Blogs (Articles)
     const blogs = await payload.find({
-      collection: 'blogs',
+      collection: 'posts',
       limit: 200,
       locale: 'vi'
     })

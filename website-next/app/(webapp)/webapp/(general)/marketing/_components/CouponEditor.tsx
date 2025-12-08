@@ -14,7 +14,7 @@ import { Switch } from '@/components/ui/switch';
 import { updateCoupon } from '@/actions/marketing';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { Coupon } from '@/payload-types';
+import { Coupon, MarketingTemplate } from '@/payload-types';
 import { ArrowLeft, Save, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -29,15 +29,17 @@ const couponSchema = z.object({
   endDate: z.string().optional(),
   usageLimit: z.coerce.number().optional(),
   isActive: z.boolean().optional(),
+  template: z.string().optional(),
 });
 
 type CouponFormValues = z.infer<typeof couponSchema>;
 
 interface CouponEditorProps {
   coupon: Coupon;
+  templates: MarketingTemplate[];
 }
 
-export default function CouponEditor({ coupon }: CouponEditorProps) {
+export default function CouponEditor({ coupon, templates }: CouponEditorProps) {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -59,13 +61,21 @@ export default function CouponEditor({ coupon }: CouponEditorProps) {
       endDate: coupon.endDate ? new Date(coupon.endDate).toISOString().split('T')[0] : '',
       usageLimit: coupon.usageLimit || 0,
       isActive: coupon.isActive || false,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      template: ((coupon as any).presentation?.template as MarketingTemplate)?.id || ((coupon as any).presentation?.template as string) || '',
     },
   });
 
   const onSubmit = async (data: CouponFormValues) => {
     setIsLoading(true);
     try {
-      const result = await updateCoupon(coupon.id, data);
+      const payload = {
+        ...data,
+        presentation: {
+          template: data.template || null,
+        }
+      };
+      const result = await updateCoupon(coupon.id, payload);
       
       if (result.success) {
         toast.success("Coupon updated successfully");
@@ -117,6 +127,37 @@ export default function CouponEditor({ coupon }: CouponEditorProps) {
                 <Label htmlFor="description">Description</Label>
                 <Textarea id="description" {...register("description")} placeholder="Terms and conditions..." />
                 {errors.description && <p className="text-sm text-red-500">{errors.description.message}</p>}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Appearance</CardTitle>
+              <CardDescription>Select a visual style for this coupon.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                <Label htmlFor="template">Template</Label>
+                <Controller
+                  control={control}
+                  name="template"
+                  render={({ field }) => (
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a template" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="none">None</SelectItem>
+                        {templates.map((template) => (
+                          <SelectItem key={template.id} value={template.id}>
+                            {template.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
               </div>
             </CardContent>
           </Card>
