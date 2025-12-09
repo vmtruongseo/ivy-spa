@@ -14,7 +14,7 @@ import { updateProduct } from '@/actions/catalog';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { Product, Category } from '@/payload-types';
-import { ArrowLeft, Save, Loader2 } from 'lucide-react';
+import { ArrowLeft, Save, Loader2, Eye } from 'lucide-react';
 import Link from 'next/link';
 
 const productSchema = z.object({
@@ -83,10 +83,20 @@ export default function ProductEditor({ product, categories }: ProductEditorProp
         <Link href="/webapp/products" className="flex items-center text-gray-500 hover:text-gray-900">
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to Products
         </Link>
-        <Button type="submit" disabled={isLoading} className="bg-ivy-primary hover:bg-ivy-primary/90">
-          {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-          Save Changes
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => window.open(`/products/${product.slug || product.id}`, '_blank')}
+          >
+            <Eye className="mr-2 h-4 w-4" />
+            Preview
+          </Button>
+          <Button type="submit" disabled={isLoading} className="bg-ivy-primary hover:bg-ivy-primary/90">
+            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+            Save Changes
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

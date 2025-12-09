@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { Search, Filter, MoreVertical, Phone, Video, Star, Send, Paperclip, Smile, CheckCircle2, Clock, AlertCircle, MessageSquare, Ticket, Mail, Facebook, MessageCircle, Plus, Trash2 } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { Search, Filter, MoreVertical, Phone, Video, Star, Send, Paperclip, Smile, CheckCircle2, Clock, AlertCircle, MessageSquare, Ticket, Mail, Facebook, MessageCircle, Plus, Trash2, Mic, MicOff } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import qs from 'qs'
@@ -71,6 +71,49 @@ export function AgentInbox() {
   const [newCannedShortcut, setNewCannedShortcut] = useState('')
   const [newCannedContent, setNewCannedContent] = useState('')
   const [isCreatingCanned, setIsCreatingCanned] = useState(false)
+  
+  // Voice Input
+  const [isListening, setIsListening] = useState(false)
+  const recognitionRef = useRef<any>(null)
+
+  const toggleVoiceInput = () => {
+    if (typeof window !== 'undefined' && !('webkitSpeechRecognition' in window)) {
+      toast.error("Trình duyệt không hỗ trợ voice input");
+      return;
+    }
+
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+    } else {
+      const recognition = new (window as any).webkitSpeechRecognition();
+      recognition.lang = 'vi-VN';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        setIsListening(true);
+        toast.info("Đang nghe...");
+      };
+      
+      recognition.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        setReplyText(prev => prev + (prev ? ' ' : '') + transcript);
+      };
+
+      recognition.onerror = (event: any) => {
+        console.error(event.error);
+        setIsListening(false);
+      };
+
+      recognition.onend = () => {
+        setIsListening(false);
+      };
+
+      recognitionRef.current = recognition;
+      recognition.start();
+    }
+  };
 
   const selectedSession = selectedSessionId 
     ? (sessions.find(s => s.id === selectedSessionId) || internalChats.find(s => s.id === selectedSessionId))
@@ -972,6 +1015,13 @@ export function AgentInbox() {
                   className="flex-1 bg-transparent border-none focus:ring-0 p-2 text-sm text-gray-800 resize-none max-h-32"
                   rows={1}
                 />
+                <button 
+                  onClick={toggleVoiceInput}
+                  className={cn("p-2 transition-colors rounded-full", isListening ? "text-red-500 bg-red-50 animate-pulse" : "text-gray-400 hover:text-gray-600")}
+                  title="Voice Input"
+                >
+                  {isListening ? <MicOff size={20} /> : <Mic size={20} />}
+                </button>
                 <button className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
                   <Smile size={20} />
                 </button>

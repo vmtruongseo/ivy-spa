@@ -19,6 +19,8 @@ import CustomerWalletModal from './CustomerWalletModal';
 import { useRouter, useSearchParams } from 'next/navigation';
 import PushNotificationBell from '@/components/PushNotificationBell';
 import { useSession } from 'next-auth/react';
+import { LanguageSwitcher } from '@/components/ui/language-switcher';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 import { getServiceImage, getProductImage } from '@/lib/image-fallback';
 
@@ -843,7 +845,11 @@ export default function SpaPOS() {
                             </button>
                         </div>
                     )}
-                    <PushNotificationBell />
+                    <div className="flex items-center gap-2">
+                        <LanguageSwitcher />
+                        <ThemeToggle />
+                        <PushNotificationBell />
+                    </div>
                 </header>
 
                 {/* Content Area */}

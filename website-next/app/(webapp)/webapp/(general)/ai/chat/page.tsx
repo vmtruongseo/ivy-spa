@@ -170,246 +170,221 @@ export default function AIChatPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 max-w-5xl">
-      {/* Header */}
-      <div className="mb-6">
+    <div className="h-[calc(100vh-4rem)] p-4 max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6">
+      {/* Left Column: Chat Interface (3/4) */}
+      <div className="lg:col-span-3 flex flex-col gap-4 h-full">
+        {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold flex items-center gap-2">
-              <Bot className="h-8 w-8 text-primary" />
-              AI Assistant Chat
+            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+              <Sparkles className="h-6 w-6 text-primary" />
+              AI Assistant
             </h1>
-            <p className="text-muted-foreground mt-1">
-              Trò chuyện với AI để tra cứu thông tin và soạn thảo phản hồi khách hàng
-            </p>
+            <p className="text-muted-foreground">Trợ lý ảo thông minh hỗ trợ quản lý vận hành</p>
           </div>
-          <Button onClick={handleClearChat} variant="outline" size="sm">
+          <Button variant="outline" size="sm" onClick={() => setMessages([])}>
             <RefreshCw className="h-4 w-4 mr-2" />
-            Reset Chat
+            Làm mới
           </Button>
         </div>
-      </div>
 
-      {/* Quick Actions / Suggested Questions */}
-      <Card className="mb-6">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-medium flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" />
-            Gợi ý câu hỏi
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {SUGGESTED_QUESTIONS.map((group, idx) => (
-              <div key={idx}>
-                <h3 className="text-xs font-semibold text-muted-foreground mb-2 flex items-center gap-1">
-                  {group.icon} {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.questions.map((q, qIdx) => (
-                    <Button
-                      key={qIdx}
-                      variant="outline"
-                      size="sm"
-                      className="text-xs h-8 bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
-                      onClick={() => setInput(q)}
-                    >
-                      {q}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+        {/* Chat Messages */}
+        <Card className="flex-1 overflow-hidden flex flex-col shadow-sm border-muted">
+          <CardContent className="p-0 flex-1 flex flex-col">
+            <div className="flex-1 overflow-y-auto p-4 space-y-6 custom-scrollbar">
+              {messages.map((message, index) => {
+                // Render Thinking Process
+                if (message.isThinking && message.steps) {
+                  return (
+                    <div key={index} className="flex gap-3 justify-start w-full">
+                      <div className="flex-shrink-0 mt-1">
+                        <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
+                          <Brain className="h-4 w-4 text-muted-foreground" />
+                        </div>
+                      </div>
+                      <div className="max-w-[85%] w-full">
+                        <Collapsible defaultOpen={true}>
+                          <CollapsibleTrigger asChild>
+                            <Button variant="ghost" size="sm" className="p-0 h-auto hover:bg-transparent text-muted-foreground flex items-center gap-1 mb-2">
+                              <span className="text-xs font-medium">Thinking Process ({message.steps.length} steps)</span>
+                              <ChevronDown className="h-3 w-3" />
+                            </Button>
+                          </CollapsibleTrigger>
+                          <CollapsibleContent>
+                            <div className="bg-muted/50 rounded-md p-3 space-y-2 text-xs font-mono text-muted-foreground border border-border/50">
+                              {message.steps.map((step, sIdx) => (
+                                <div key={sIdx} className="flex gap-2 items-start">
+                                  <span className="opacity-50">{sIdx + 1}.</span>
+                                  <span className="whitespace-pre-wrap">{step}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </CollapsibleContent>
+                        </Collapsible>
+                      </div>
+                    </div>
+                  )
+                }
 
-      {/* Chat Messages */}
-      <Card className="mb-6 border-none shadow-none bg-transparent">
-        <CardContent className="p-0">
-          <div className="h-[600px] overflow-y-auto pr-4 space-y-6 custom-scrollbar">
-            {messages.map((message, index) => {
-              // Render Thinking Process
-              if (message.isThinking && message.steps) {
+                // Render Normal Messages
                 return (
-                  <div key={index} className="flex gap-3 justify-start w-full">
-                    <div className="flex-shrink-0 mt-1">
-                      <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
-                        <Brain className="h-4 w-4 text-muted-foreground" />
-                      </div>
-                    </div>
-                    <div className="max-w-[85%] w-full">
-                      <Collapsible defaultOpen={true}>
-                        <CollapsibleTrigger asChild>
-                          <Button variant="ghost" size="sm" className="p-0 h-auto hover:bg-transparent text-muted-foreground flex items-center gap-1 mb-2">
-                            <span className="text-xs font-medium">Thinking Process ({message.steps.length} steps)</span>
-                            <ChevronDown className="h-3 w-3" />
-                          </Button>
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          <div className="bg-muted/50 rounded-md p-3 space-y-2 text-xs font-mono text-muted-foreground border border-border/50">
-                            {message.steps.map((step, sIdx) => (
-                              <div key={sIdx} className="flex gap-2 items-start">
-                                <span className="opacity-50">{sIdx + 1}.</span>
-                                <span className="whitespace-pre-wrap">{step}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </CollapsibleContent>
-                      </Collapsible>
-                    </div>
-                  </div>
-                )
-              }
-
-              // Render Normal Messages
-              return (
-                <div
-                  key={index}
-                  className={`flex gap-3 ${
-                    message.role === 'user' ? 'justify-end' : 'justify-start'
-                  }`}
-                >
-                  {message.role === 'assistant' && (
-                    <div className="flex-shrink-0 mt-1">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shadow-sm">
-                        <Bot className="h-5 w-5 text-primary" />
-                      </div>
-                    </div>
-                  )}
-
                   <div
-                    className={`max-w-[80%] rounded-2xl px-5 py-3 shadow-sm ${
-                      message.role === 'user'
-                        ? 'bg-primary text-primary-foreground rounded-tr-none'
-                        : 'bg-card border border-border/50 rounded-tl-none'
+                    key={index}
+                    className={`flex gap-3 ${
+                      message.role === 'user' ? 'justify-end' : 'justify-start'
                     }`}
                   >
-                    <div className="text-sm leading-relaxed whitespace-pre-wrap markdown-content">
-                      {message.content}
-                    </div>
-                    <span className={`text-[10px] mt-1 block ${
-                      message.role === 'user' ? 'text-primary-foreground/70' : 'text-muted-foreground'
-                    }`}>
-                      {message.timestamp.toLocaleTimeString('vi-VN', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </span>
-                  </div>
-
-                  {message.role === 'user' && (
-                    <div className="flex-shrink-0 mt-1">
-                      <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
-                        <User className="h-5 w-5 text-primary-foreground" />
+                    {message.role === 'assistant' && (
+                      <div className="flex-shrink-0 mt-1">
+                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shadow-sm">
+                          <Bot className="h-5 w-5 text-primary" />
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </div>
-              )
-            })}
+                    )}
 
-            {isLoading && (
-              <div className="flex gap-3 justify-start animate-pulse">
-                <div className="flex-shrink-0">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Bot className="h-5 w-5 text-primary" />
+                    <div
+                      className={`max-w-[80%] rounded-2xl px-5 py-3 shadow-sm ${
+                        message.role === 'user'
+                          ? 'bg-primary text-primary-foreground rounded-tr-none'
+                          : 'bg-card border border-border/50 rounded-tl-none'
+                      }`}
+                    >
+                      <div className="text-sm leading-relaxed whitespace-pre-wrap markdown-content">
+                        {message.content}
+                      </div>
+                      <span className={`text-[10px] mt-1 block ${
+                        message.role === 'user' ? 'text-primary-foreground/70' : 'text-muted-foreground'
+                      }`}>
+                        {message.timestamp.toLocaleTimeString('vi-VN', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                    </div>
+
+                    {message.role === 'user' && (
+                      <div className="flex-shrink-0 mt-1">
+                        <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                          <User className="h-5 w-5 text-primary-foreground" />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+
+              {isLoading && (
+                <div className="flex gap-3 justify-start animate-pulse">
+                  <div className="flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                      <Bot className="h-5 w-5 text-primary" />
+                    </div>
+                  </div>
+                  <div className="bg-muted/50 rounded-2xl rounded-tl-none px-5 py-3 flex items-center gap-3">
+                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                    <span className="text-sm text-muted-foreground">AI đang phân tích dữ liệu...</span>
                   </div>
                 </div>
-                <div className="bg-muted/50 rounded-2xl rounded-tl-none px-5 py-3 flex items-center gap-3">
-                  <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                  <span className="text-sm text-muted-foreground">AI đang phân tích dữ liệu...</span>
-                </div>
-              </div>
-            )}
-
-            <div ref={messagesEndRef} />
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Error Alert */}
-      {error && (
-        <Alert variant="destructive" className="mb-6">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
-
-      {/* Input Area */}
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex gap-3">
-            <Textarea
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="Nhập câu hỏi của bạn... (Enter để gửi, Shift+Enter để xuống dòng)"
-              className="min-h-[80px] resize-none"
-              disabled={isLoading}
-            />
-            <Button
-              onClick={handleSend}
-              disabled={!input.trim() || isLoading}
-              size="lg"
-              className="self-end"
-            >
-              {isLoading ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
-              ) : (
-                <Send className="h-5 w-5" />
               )}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
 
-      {/* Info Section */}
-      <Card className="mt-6 bg-muted/30">
-        <CardHeader>
-          <CardTitle className="text-sm font-medium flex items-center gap-2">
-            <MessageSquare className="h-4 w-4" />
-            Hướng Dẫn Sử Dụng (Cập nhật Phase 8)
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-muted-foreground">
-            <div>
-              <p className="font-semibold text-foreground mb-2">🤖 Khả năng mới:</p>
-              <ul className="space-y-2">
-                <li className="flex items-start gap-2">
-                  <BarChart3 className="h-4 w-4 mt-0.5 text-primary" />
-                  <span><strong>Phân tích doanh thu:</strong> Hỏi về doanh thu hôm nay, chi tiết tiền mặt/thẻ, hoặc so sánh với hôm qua.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <History className="h-4 w-4 mt-0.5 text-primary" />
-                  <span><strong>Lịch sử khách hàng 360:</strong> Xem toàn bộ lịch sử đặt hẹn, mua hàng và tổng chi tiêu (LTV) của khách.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Bell className="h-4 w-4 mt-0.5 text-primary" />
-                  <span><strong>Cảnh báo thông minh:</strong> Phát hiện khách đến muộn, nhắc sinh nhật, và cảnh báo tồn kho thấp.</span>
-                </li>
-              </ul>
+              <div ref={messagesEndRef} />
             </div>
-            <div>
-              <p className="font-semibold text-foreground mb-2">💡 Mẹo đặt câu hỏi:</p>
-              <ul className="list-disc list-inside space-y-1 ml-1">
-                <li>"Doanh thu hôm nay thế nào?"</li>
-                <li>"Tìm khách hàng Nguyễn Văn A và xem lịch sử"</li>
-                <li>"Kiểm tra xem có ai check-in muộn không"</li>
-                <li>"Soạn tin nhắn chúc mừng sinh nhật cho khách hàng hôm nay"</li>
-              </ul>
-              <div className="mt-4 bg-background p-3 rounded-md border border-border/50">
-                <Badge variant="secondary" className="mr-2 text-xs">
-                  Lưu ý
-                </Badge>
-                <span className="text-xs">
-                  AI có thể mất 3-5 giây để phân tích dữ liệu phức tạp. Vui lòng kiên nhẫn khi thấy biểu tượng "Thinking Process".
+          </CardContent>
+        </Card>
+
+        {/* Error Alert */}
+        {error && (
+          <Alert variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
+
+        {/* Input Area */}
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex gap-3">
+              <Textarea
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Nhập câu hỏi của bạn... (Enter để gửi, Shift+Enter để xuống dòng)"
+                className="min-h-[80px] resize-none"
+                disabled={isLoading}
+              />
+              <Button
+                onClick={handleSend}
+                disabled={!input.trim() || isLoading}
+                size="lg"
+                className="self-end"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <Send className="h-5 w-5" />
+                )}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Right Column: Sidebar (1/4) */}
+      <div className="hidden lg:flex flex-col gap-4 h-full overflow-y-auto">
+        {/* Suggested Questions */}
+        <Card className="flex-1 flex flex-col">
+          <CardHeader>
+            <CardTitle className="text-sm font-medium flex items-center gap-2">
+              <MessageSquare className="h-4 w-4" />
+              Gợi ý câu hỏi
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex-1 overflow-y-auto custom-scrollbar pr-2">
+            <div className="space-y-6">
+              {SUGGESTED_QUESTIONS.map((group, idx) => (
+                <div key={idx}>
+                  <h3 className="text-xs font-semibold text-muted-foreground mb-2 flex items-center gap-1">
+                    {group.icon} {group.category}
+                  </h3>
+                  <div className="flex flex-col gap-2">
+                    {group.questions.map((q, qIdx) => (
+                      <Button
+                        key={qIdx}
+                        variant="outline"
+                        size="sm"
+                        className="text-xs h-auto py-2 justify-start text-left whitespace-normal bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+                        onClick={() => setInput(q)}
+                      >
+                        {q}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Instructions */}
+        <Card className="bg-muted/30">
+          <CardHeader>
+            <CardTitle className="text-sm font-medium flex items-center gap-2">
+              <Bot className="h-4 w-4" />
+              Hướng Dẫn
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-xs text-muted-foreground space-y-2">
+              <p><strong>Phân tích:</strong> Hỏi về doanh thu, khách hàng, tồn kho.</p>
+              <p><strong>Cảnh báo:</strong> Kiểm tra khách muộn, sinh nhật.</p>
+              <div className="mt-2 bg-background p-2 rounded border border-border/50">
+                <span className="block text-[10px] italic">
+                  AI có thể mất 3-5s để suy nghĩ.
                 </span>
               </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   )
 }

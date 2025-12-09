@@ -19,13 +19,22 @@ export default async function BlogsPage({
   const limit = 10;
   const payload = await getPayloadClient();
 
+  // Debug: Check total count first
+  const totalCount = await payload.count({ collection: 'posts' });
+  console.log('DEBUG: Total posts in DB:', totalCount);
+
   const posts = await payload.find({
     collection: 'posts',
     limit,
     page,
     depth: 1,
     sort: '-publishedDate',
+    overrideAccess: true,
+    locale: 'en',
   });
+
+  console.log('BlogsPage posts count:', posts.totalDocs);
+  console.log('BlogsPage docs length:', posts.docs.length);
 
   return (
     <div className="space-y-6">
@@ -39,7 +48,7 @@ export default async function BlogsPage({
       />
 
       <BlogList 
-        data={posts.docs}
+        data={posts.docs || []}
         totalPages={posts.totalPages}
         currentPage={posts.page || 1}
       />

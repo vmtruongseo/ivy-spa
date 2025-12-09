@@ -17,7 +17,7 @@ import { useRouter } from 'next/navigation';
 import { ConsentForm } from '@/payload-types';
 import { ArrowLeft, Save, Loader2, Plus, Trash2, X } from 'lucide-react';
 import Link from 'next/link';
-import LexicalEditor from './LexicalEditor';
+import LexicalEditor from '@/components/editor/LexicalEditor';
 
 const consentFormSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -193,7 +193,7 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
                   name="description"
                   render={({ field }) => (
                     <LexicalEditor 
-                      initialJSON={field.value} 
+                      initialValue={field.value} 
                       onChange={(editorState) => {
                         editorState.read(() => {
                           field.onChange(editorState.toJSON());
@@ -212,7 +212,7 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
                   name="content"
                   render={({ field }) => (
                     <LexicalEditor 
-                      initialJSON={field.value} 
+                      initialValue={field.value} 
                       onChange={(editorState) => {
                         editorState.read(() => {
                           field.onChange(editorState.toJSON());

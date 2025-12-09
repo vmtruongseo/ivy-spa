@@ -53,7 +53,10 @@ export default function BlogList({
     router.push(`?${params.toString()}`);
   };
 
-  if (!data || data.length === 0) {
+  // Ensure data is an array
+  const safeData = Array.isArray(data) ? data : [];
+
+  if (safeData.length === 0) {
     return (
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
@@ -64,7 +67,10 @@ export default function BlogList({
         <div className="text-center py-12 bg-gray-50 rounded-lg border border-dashed border-gray-200">
           <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-medium text-gray-900">No posts found</h3>
-          <p className="text-gray-500">Get started by creating a new blog post.</p>
+          <p className="text-gray-500 mb-4">Get started by creating a new blog post.</p>
+          <Link href="/webapp/content/blogs/new">
+            <Button>Create New Post</Button>
+          </Link>
         </div>
       </div>
     );
@@ -125,7 +131,7 @@ export default function BlogList({
 
       {viewMode === 'grid' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data.map((post) => (
+          {safeData.map((post) => (
             <div key={post.id} className="group relative">
               <Link href={`/webapp/content/blogs/${post.id}`}>
                 <Card className="h-full hover:shadow-md transition-shadow cursor-pointer">
@@ -134,7 +140,7 @@ export default function BlogList({
                       <div className="flex items-center gap-2">
                         <FileText className="w-5 h-5 text-ivy-primary" />
                         <span className="font-medium text-gray-900 line-clamp-1" title={(post.title as any)?.en || (post.title as any)?.vi || post.title}>
-                          {(post.title as any)?.en || (post.title as any)?.vi || post.title}
+                          {(post.title as any)?.en || (post.title as any)?.vi || post.title || 'Untitled Post'}
                         </span>
                       </div>
                       <Badge variant={post.status === 'published' ? 'default' : 'secondary'}>
@@ -212,11 +218,11 @@ export default function BlogList({
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {data.map((post) => (
+                {safeData.map((post) => (
                   <TableRow key={post.id}>
                     <TableCell className="font-medium">
                       <Link href={`/webapp/content/blogs/${post.id}`} className="hover:underline">
-                        {(post.title as any)?.en || (post.title as any)?.vi || post.title}
+                        {(post.title as any)?.en || (post.title as any)?.vi || post.title || 'Untitled Post'}
                       </Link>
                     </TableCell>
                     <TableCell>

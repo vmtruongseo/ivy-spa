@@ -144,6 +144,7 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Videos", href: "/webapp/content/videos", icon: Video, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Galleries", href: "/webapp/content/galleries", icon: GalleryHorizontal, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "FAQs", href: "/webapp/content/faqs", icon: HelpCircle, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Partners", href: "/webapp/content/partners", icon: Handshake, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
     ]
   },
   {
@@ -332,7 +333,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
                       onClick={() => toggleSection(section.title!)}
                       className="w-full flex items-center justify-between px-4 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider hover:text-gray-700 dark:hover:text-gray-300 transition-colors group"
                     >
-                      <span>{t(section.title)}</span>
+                      <span suppressHydrationWarning>{t(section.title)}</span>
                       {isSectionOpen ? (
                         <ChevronDown className="h-3 w-3 text-gray-400 group-hover:text-gray-600" />
                       ) : (
@@ -371,7 +372,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
                                 </Link>
                               </TooltipTrigger>
                               <TooltipContent side="right">
-                                {t(item.label)}
+                                <span suppressHydrationWarning>{t(item.label)}</span>
                               </TooltipContent>
                             </Tooltip>
                           </TooltipProvider>
@@ -397,7 +398,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
                           )}
                         >
                           <Icon className="h-5 w-5" />
-                          <span>{t(item.label)}</span>
+                          <span suppressHydrationWarning>{t(item.label)}</span>
                         </Link>
                       )
                     })}

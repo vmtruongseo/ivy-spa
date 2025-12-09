@@ -9,14 +9,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { createPost, updatePost } from '@/actions/content';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { createPost, updatePost, createCategory } from '@/actions/content';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { Post, Category, User } from '@/payload-types';
-import { ArrowLeft, Save, Loader2 } from 'lucide-react';
+import { ArrowLeft, Save, Loader2, X, Plus, Check, ChevronsUpDown } from 'lucide-react';
 import Link from 'next/link';
-import LexicalEditor from './LexicalEditor';
+import LexicalEditor from '@/components/editor/LexicalEditor';
+import { cn } from '@/lib/utils';
 
 const blogSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -26,7 +30,13 @@ const blogSchema = z.object({
   status: z.enum(['draft', 'published']).optional(),
   author: z.string().optional(),
   categories: z.array(z.string()).optional(),
+  tags: z.array(z.string()).optional(),
   publishedDate: z.string().optional(),
+  meta: z.object({
+    title: z.string().optional(),
+    description: z.string().optional(),
+    image: z.any().optional(),
+  }).optional(),
 });
 
 type BlogValues = z.infer<typeof blogSchema>;
@@ -51,16 +61,45 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
       status: post?.status || 'draft',
       author: typeof post?.author === 'object' ? post?.author?.id : post?.author || undefined,
       categories: post?.categories?.map(c => typeof c === 'object' ? c.id : c) || [],
+      tags: post?.tags?.map(t => t.tag).filter((t): t is string => typeof t === 'string') || [],
       publishedDate: post?.publishedDate ? new Date(post.publishedDate).toISOString().split('T')[0] : undefined,
+      meta: {
+        title: post?.meta?.title || '',
+        description: post?.meta?.description || '',
+      }
     }
   });
+
+  const [tagInput, setTagInput] = useState('');
+  const [openCategory, setOpenCategory] = useState(false);
+  const [categoriesList, setCategoriesList] = useState(categories);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const handleAddTag = (e: React.KeyboardEvent<HTMLInputElement> | React.MouseEvent) => {
+    if (e.type === 'keydown' && (e as React.KeyboardEvent).key !== 'Enter') return;
+    e.preventDefault();
+    
+    const tag = tagInput.trim();
+    if (!tag) return;
+
+    const currentTags = form.getValues('tags') || [];
+    if (!currentTags.includes(tag)) {
+      form.setValue('tags', [...currentTags, tag]);
+    }
+    setTagInput('');
+  };
+
+  const removeTag = (tagToRemove: string) => {
+    const currentTags = form.getValues('tags') || [];
+    form.setValue('tags', currentTags.filter(tag => tag !== tagToRemove));
+  };
 
   const onSubmit = async (data: BlogValues) => {
     setIsSaving(true);
     try {
       const payload = {
         ...data,
-        // Ensure content is passed correctly
+        tags: data.tags?.map(tag => ({ tag })) || [],
       };
 
       let result;
@@ -97,6 +136,14 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
           </h1>
         </div>
         <div className="flex items-center gap-2">
+          {post?.slug && (
+            <Button variant="outline" asChild>
+              <a href={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer">
+                <ChevronsUpDown className="w-4 h-4 mr-2" />
+                Preview
+              </a>
+            </Button>
+          )}
           <Button type="submit" disabled={isSaving}>
             {isSaving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
             Save
@@ -106,50 +153,116 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Content</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label>Title</Label>
-                <Input {...form.register('title')} placeholder="Post title" />
-                {form.formState.errors.title && (
-                  <p className="text-sm text-red-500">{form.formState.errors.title.message}</p>
-                )}
-              </div>
-              
-              <div className="space-y-2">
-                <Label>Slug</Label>
-                <Input {...form.register('slug')} placeholder="post-slug" />
-                 {form.formState.errors.slug && (
-                  <p className="text-sm text-red-500">{form.formState.errors.slug.message}</p>
-                )}
-              </div>
+          <Tabs defaultValue="content" className="w-full">
+            <TabsList className="grid w-full grid-cols-2 mb-4">
+              <TabsTrigger value="content">Content</TabsTrigger>
+              <TabsTrigger value="seo">SEO</TabsTrigger>
+            </TabsList>
 
-              <div className="space-y-2">
-                <Label>Excerpt</Label>
-                <Textarea {...form.register('excerpt')} placeholder="Short summary..." />
-              </div>
+            <TabsContent value="content">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Content</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label>Title</Label>
+                    <Input {...form.register('title')} placeholder="Post title" />
+                    {form.formState.errors.title && (
+                      <p className="text-sm text-red-500">{form.formState.errors.title.message}</p>
+                    )}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label>Slug</Label>
+                    <Input {...form.register('slug')} placeholder="post-slug" />
+                    {form.formState.errors.slug && (
+                      <p className="text-sm text-red-500">{form.formState.errors.slug.message}</p>
+                    )}
+                  </div>
 
-              <div className="space-y-2">
-                <Label>Body</Label>
-                <Controller
-                  control={form.control}
-                  name="content"
-                  render={({ field }) => (
-                    <LexicalEditor 
-                      initialJSON={field.value}
-                      onChange={(editorState) => {
-                        const json = editorState.toJSON();
-                        field.onChange(json);
-                      }}
+                  <div className="space-y-2">
+                    <Label>Excerpt</Label>
+                    <Textarea {...form.register('excerpt')} placeholder="Short summary..." />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Body</Label>
+                    <Controller
+                      control={form.control}
+                      name="content"
+                      render={({ field }) => (
+                        <LexicalEditor 
+                          initialValue={field.value}
+                          onChange={(editorState) => {
+                            const json = editorState.toJSON();
+                            field.onChange(json);
+                          }}
+                        />
+                      )}
                     />
-                  )}
-                />
-              </div>
-            </CardContent>
-          </Card>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="seo">
+              <Card>
+                <CardHeader>
+                  <CardTitle>SEO Settings</CardTitle>
+                  <CardDescription>Manage meta title and description for search engines.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="space-y-2">
+                    <Label>Meta Title</Label>
+                    <div className="flex justify-between text-xs text-muted-foreground">
+                      <span>Recommended length: 50-60 characters</span>
+                      <span className={cn(
+                        (form.watch('meta.title')?.length || 0) > 60 ? "text-red-500" : "text-green-500"
+                      )}>
+                        {form.watch('meta.title')?.length || 0} characters
+                      </span>
+                    </div>
+                    <Input {...form.register('meta.title')} placeholder="SEO Title" />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Meta Description</Label>
+                    <div className="flex justify-between text-xs text-muted-foreground">
+                      <span>Recommended length: 150-160 characters</span>
+                      <span className={cn(
+                        (form.watch('meta.description')?.length || 0) > 160 ? "text-red-500" : "text-green-500"
+                      )}>
+                        {form.watch('meta.description')?.length || 0} characters
+                      </span>
+                    </div>
+                    <Textarea {...form.register('meta.description')} placeholder="SEO Description" />
+                  </div>
+
+                  <div className="mt-6 p-4 border rounded-lg bg-white">
+                    <Label className="mb-2 block">Google Search Preview</Label>
+                    <div className="max-w-[600px] font-arial">
+                      <div className="flex items-center gap-2 mb-1">
+                        <div className="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center text-xs">
+                          IVY
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-sm text-[#202124]">IVY Beauty & Spa</span>
+                          <span className="text-xs text-[#5f6368]">{process.env.NEXT_PUBLIC_SERVER_URL}/blog/{form.watch('slug') || 'post-slug'}</span>
+                        </div>
+                      </div>
+                      <h3 className="text-xl text-[#1a0dab] hover:underline cursor-pointer truncate">
+                        {form.watch('meta.title') || form.watch('title') || 'Post Title'}
+                      </h3>
+                      <p className="text-sm text-[#4d5156] line-clamp-2">
+                        {form.watch('meta.description') || form.watch('excerpt') || 'Please enter a meta description to see how it will look in search results.'}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
         </div>
 
         <div className="space-y-6">
@@ -206,27 +319,130 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
 
               <div className="space-y-2">
                 <Label>Categories</Label>
-                 <Controller
-                  control={form.control}
-                  name="categories"
-                  render={({ field }) => (
-                    <Select 
-                        onValueChange={(val) => field.onChange([val])} 
-                        defaultValue={field.value?.[0]}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select category" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {categories.map(cat => (
-                          <SelectItem key={cat.id} value={cat.id}>
-                            {typeof cat.name === 'string' ? cat.name : (cat.name as any)?.en || cat.id}
-                          </SelectItem>
+                <div className="flex gap-2">
+                  <Controller
+                    control={form.control}
+                    name="categories"
+                    render={({ field }) => (
+                      <Popover open={openCategory} onOpenChange={setOpenCategory}>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant="outline"
+                            role="combobox"
+                            aria-expanded={openCategory}
+                            className="w-full justify-between"
+                          >
+                            {field.value?.[0]
+                              ? categoriesList.find((category) => category.id === field.value?.[0])?.name 
+                                ? (typeof categoriesList.find((category) => category.id === field.value?.[0])?.name === 'string' 
+                                  ? categoriesList.find((category) => category.id === field.value?.[0])?.name 
+                                  : (categoriesList.find((category) => category.id === field.value?.[0])?.name as any)?.en)
+                                : "Select category..."
+                              : "Select category..."}
+                            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-full p-0">
+                          <Command>
+                            <CommandInput placeholder="Search category..." onValueChange={setSearchTerm} />
+                            <CommandList>
+                              <CommandEmpty>
+                                <div className="p-2">
+                                  <p className="text-sm text-muted-foreground mb-2">No category found.</p>
+                                  <Button 
+                                    variant="outline" 
+                                    size="sm" 
+                                    className="w-full"
+                                    onClick={async () => {
+                                      if (!searchTerm) return;
+                                      const res = await createCategory(searchTerm);
+                                      if (res.success && res.data) {
+                                        setCategoriesList([...categoriesList, res.data as Category]);
+                                        field.onChange([res.data.id]);
+                                        setOpenCategory(false);
+                                        toast.success(`Category "${searchTerm}" created`);
+                                      } else {
+                                        toast.error('Failed to create category');
+                                      }
+                                    }}
+                                  >
+                                    Create "{searchTerm}"
+                                  </Button>
+                                </div>
+                              </CommandEmpty>
+                              <CommandGroup>
+                                {categoriesList.map((category) => (
+                                  <CommandItem
+                                    key={category.id}
+                                    value={typeof category.name === 'string' ? category.name : (category.name as any)?.en || category.id}
+                                    onSelect={() => {
+                                      field.onChange([category.id]);
+                                      setOpenCategory(false);
+                                    }}
+                                  >
+                                    <Check
+                                      className={cn(
+                                        "mr-2 h-4 w-4",
+                                        field.value?.[0] === category.id ? "opacity-100" : "opacity-0"
+                                      )}
+                                    />
+                                    {typeof category.name === 'string' ? category.name : (category.name as any)?.en}
+                                  </CommandItem>
+                                ))}
+                              </CommandGroup>
+                            </CommandList>
+                          </Command>
+                        </PopoverContent>
+                      </Popover>
+                    )}
+                  />
+                  <Button 
+                    type="button" 
+                    size="icon" 
+                    variant="outline" 
+                    onClick={() => setOpenCategory(true)}
+                    title="Add Category"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label>Tags</Label>
+                <div className="flex gap-2">
+                  <Input 
+                    value={tagInput}
+                    onChange={(e) => setTagInput(e.target.value)}
+                    onKeyDown={handleAddTag}
+                    placeholder="Add a tag..."
+                  />
+                  <Button type="button" size="icon" variant="outline" onClick={handleAddTag}>
+                    <Plus className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="flex flex-wrap gap-2 mt-2">
+                  <Controller
+                    control={form.control}
+                    name="tags"
+                    render={({ field }) => (
+                      <>
+                        {field.value?.map((tag, index) => (
+                          <div key={index} className="flex items-center gap-1 bg-secondary text-secondary-foreground px-2 py-1 rounded-md text-sm">
+                            <span>{tag}</span>
+                            <button 
+                              type="button" 
+                              onClick={() => removeTag(tag)}
+                              className="hover:text-destructive"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </div>
                         ))}
-                      </SelectContent>
-                    </Select>
-                  )}
-                />
+                      </>
+                    )}
+                  />
+                </div>
               </div>
             </CardContent>
           </Card>
