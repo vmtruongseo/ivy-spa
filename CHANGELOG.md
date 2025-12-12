@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed - Service Menu Update (Dec 12, 2025)
+
+- **Data:** Full refresh of Services and Categories.
+  - Deleted all existing services and service categories.
+  - Imported new list from `service-newest-2025-12-12.md`.
+  - Updated pricing and structure.
+
+### Added - Consent Form & Calendar Enhancements (Dec 12, 2025)
+
+- **Feature:** Consent Form "Related Categories" Configuration.
+  - Added `relatedCategories` field to Consent Form Editor.
+  - Implemented `MultiCategorySelect` component.
+- **Feature:** Booking Calendar Redesign (Mangomint Style).
+  - Updated `BookingCalendar` with pastel background colors and status icons.
+  - Added Status Key legend for quick reference.
+  - Fixed TypeScript build errors in calendar component.
+
 ### Added - Consent Form Configuration (Dec 12, 2025)
 
 - **Feature:** Consent Form "Related Services" Configuration.

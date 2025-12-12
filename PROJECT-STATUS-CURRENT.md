@@ -11,6 +11,34 @@
 
 ## 🚀 Developer Quick Start & Next Steps
 
+### 🆕 Recent Updates (Dec 12, 2025) - Service Menu Update
+
+- **📋 SERVICE MENU REFRESH:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Full update of Services and Categories based on `service-newest-2025-12-12.md`.
+    - **Implementation:**
+        - **Script:** Created and executed `scripts/update-services-dec-12.ts`.
+        - **Data:** Deleted old services/categories and re-seeded with 100% accuracy from the provided list.
+        - **Localization:** Populated both English and Vietnamese names (using English as fallback for VI).
+        - **Slugs:** Generated unique slugs by appending category slug to service slug where necessary.
+    - **Outcome:** The database now reflects the latest service menu and pricing.
+
+### 🆕 Recent Updates (Dec 12, 2025) - Consent Form & Calendar Enhancements
+
+- **📝 CONSENT FORM & CALENDAR:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Enhanced Consent Form targeting and redesigned Booking Calendar.
+    - **Implementation:**
+        - **Consent Forms:**
+            - Added "Related Categories" multi-select to `ConsentFormEditor`.
+            - Created `MultiCategorySelect` component.
+            - Updated `actions/catalog.ts` with `getCategoriesList`.
+        - **Booking Calendar:**
+            - Redesigned calendar view to match Mangomint style (pastel colors, status icons).
+            - Added visual status indicators (Check-in, Confirmed, etc.) with a legend key.
+            - Improved visual hierarchy and readability.
+    - **Outcome:** More granular control over consent form triggers and a more professional, easier-to-read calendar interface.
+
 ### 🆕 Recent Updates (Dec 12, 2025) - Consent Form Enhancements
 
 - **📝 CONSENT FORM CONFIGURATION:**
