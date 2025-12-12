@@ -1,4 +1,4 @@
-import { CollectionConfig } from 'payload';
+﻿import { CollectionConfig } from 'payload';
 import { isAdmin, isAdminOrManager } from '@/lib/access';
 
 const ConsentForms: CollectionConfig = {
@@ -163,13 +163,14 @@ const ConsentForms: CollectionConfig = {
             vi: 'Tùy chọn (Cho danh sách)',
           },
           admin: {
-            condition: (data, siblingData) => siblingData.type === 'select',
+            condition: (data, siblingData) => ['select', 'checkbox'].includes(siblingData.type),
           },
           fields: [
             {
               name: 'label',
               type: 'text',
               required: true,
+              localized: true,
               label: {
                 en: 'Label',
                 vi: 'Nhãn',
@@ -213,8 +214,27 @@ const ConsentForms: CollectionConfig = {
             vi: 'Bắt buộc',
           },
         },
+        {          name: 'disabled',
+          type: 'checkbox',
+          defaultValue: false,
+          label: {
+            en: 'Disabled (Read Only)',
+            vi: 'Vô hiệu hóa (Chỉ đọc)',
+          },
+        },
         {
-          name: 'mapToProfile',
+          name: 'isInternal',
+          type: 'checkbox',
+          defaultValue: false,
+          label: {
+            en: 'Internal (Staff Only)',
+            vi: 'Nội bộ (Chỉ nhân viên)',
+          },
+          admin: {
+            description: 'If checked, this field will not be visible to the customer.',
+          },
+        },
+        {          name: 'mapToProfile',
           type: 'text',
           admin: {
             description: 'Key in Customer Profile to update (e.g., "allergies", "skinType")',
@@ -237,6 +257,30 @@ const ConsentForms: CollectionConfig = {
       label: {
         en: 'Version',
         vi: 'Phiên bản',
+      },
+    },
+    {
+      name: 'validityPeriod',
+      type: 'number',
+      label: {
+        en: 'Validity Period (Days)',
+        vi: 'Thời hạn hiệu lực (Ngày)',
+      },
+      admin: {
+        description: 'How many days the signature is valid for. Leave empty for indefinite.',
+      },
+    },
+    {
+      name: 'requiredSignatures',
+      type: 'select',
+      options: [
+        { label: 'Client Only', value: 'client' },
+        { label: 'Client & Staff', value: 'both' },
+      ],
+      defaultValue: 'client',
+      label: {
+        en: 'Required Signatures',
+        vi: 'Chữ ký bắt buộc',
       },
     },
     {

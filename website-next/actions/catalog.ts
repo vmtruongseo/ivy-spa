@@ -222,3 +222,29 @@ export async function getServicesList() {
     return [];
   }
 }
+
+export async function getCategoriesList() {
+  const session = await auth();
+  if (!session?.user) {
+    throw new Error("Unauthorized");
+  }
+
+  const payload = await getPayloadClient();
+  
+  try {
+    const categories = await payload.find({
+      collection: 'categories',
+      limit: 1000,
+      pagination: false,
+      sort: 'title',
+    });
+
+    return categories.docs.map((category: any) => ({
+      id: category.id,
+      name: category.title,
+    }));
+  } catch (error) {
+    console.error("Error fetching categories list:", error);
+    return [];
+  }
+}

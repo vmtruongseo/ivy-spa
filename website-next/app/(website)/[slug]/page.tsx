@@ -2,7 +2,7 @@ import React from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPayloadClient } from '@/lib/payload';
-import { RenderBlocks } from '@/components/blocks/RenderBlocks';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 interface PageProps {
   params: Promise<{
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         equals: slug,
       },
     },
-    locale: 'all',
+    locale: 'vi',
   });
 
   if (!docs.length) {
@@ -33,8 +33,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const page = docs[0];
 
   return {
-    title: `${(page.title as any).vi} | IVY Beauty & Spa`,
-    description: `IVY Beauty & Spa - ${(page.title as any).vi}`,
+    title: `${page.title} | IVY Beauty & Spa`,
+    description: `IVY Beauty & Spa - ${page.title}`,
   };
 }
 
@@ -61,7 +61,7 @@ export default async function DynamicPage({ params }: PageProps) {
         equals: slug,
       },
     },
-    locale: 'all',
+    locale: 'vi',
   });
 
   if (!docs.length) {
@@ -72,7 +72,7 @@ export default async function DynamicPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-white pt-20">
-      <RenderBlocks blocks={page.layout as any[]} />
+      <RenderBlocks layout={page.layout as any[]} />
     </main>
   );
 }

@@ -75,14 +75,41 @@ export async function GET(
       },
     });
 
-    // 4. Check which ones are already signed
-    const signedConsents = await payload.find({
-      collection: 'signed-consents',
-      where: {
+    // 4. Check which ones are already signed by this customer
+    // We need to find signed consents for this customer AND for the required templates.
+    const requiredFormIds = consentForms.docs.map((doc) => doc.id);
+    
+    let signedConsentsQuery: any = {
+      and: [
+        {
+          template: {
+            in: requiredFormIds,
+          },
+        },
+      ],
+    };
+
+    if (customerId) {
+      // If we have a customer ID, check all their signed consents
+      signedConsentsQuery.and.push({
+        customer: {
+          equals: customerId,
+        },
+      });
+    } else {
+      // If no customer ID (guest?), fallback to checking just this booking
+      signedConsentsQuery.and.push({
         booking: {
           equals: id,
         },
-      },
+      });
+    }
+
+    const signedConsents = await payload.find({
+      collection: 'signed-consents',
+      where: signedConsentsQuery,
+      limit: 100,
+      sort: '-signedAt', // Get latest first
     });
 
     const signedTemplateIds = signedConsents.docs.map((doc: any) => 
@@ -122,21 +149,57 @@ export async function GET(
     };
 
     // 5. Map results to include status
-    const results = consentForms.docs.map((form) => ({
-      ...form,
-      content: replacePlaceholders(form.content, replacements),
-      isSigned: signedTemplateIds.includes(form.id),
-      signedDate: signedConsents.docs.find((s: any) => {
+    const results = consentForms.docs.map((form) => {
+      // Find the LATEST signed consent for this form
+      const signedInstance = signedConsents.docs.find((s: any) => {
         const tId = typeof s.template === 'string' ? s.template : s.template.id;
         return tId === form.id;
-      })?.signedAt || null,
-    }));
+      });
+
+      let isSigned = false;
+      let signedDate = null;
+
+      if (signedInstance) {
+        const signedAt = new Date(signedInstance.signedAt || signedInstance.createdAt);
+        const validityDays = form.validityPeriod;
+
+        if (!validityDays) {
+          // No expiration -> Valid forever
+          isSigned = true;
+        } else {
+          const expirationDate = new Date(signedAt.getTime() + validityDays * 24 * 60 * 60 * 1000);
+          if (expirationDate > new Date()) {
+            isSigned = true;
+          }
+        }
+        
+        if (isSigned) {
+          signedDate = signedInstance.signedAt || signedInstance.createdAt;
+        }
+      }
+
+      return {
+        ...form,
+        content: replacePlaceholders(form.content, replacements),
+        isSigned: isSigned,
+        signedDate: signedDate,
+      };
+    });
+
+    // Fetch clinical settings
+    const clinicalSettings = await payload.findGlobal({
+        slug: 'clinical-settings',
+    });
+    const enableTherapistSignature = clinicalSettings?.emrCompliance?.enableTherapistSignature ?? false;
 
     return NextResponse.json({ 
       bookingId: id,
       customerId: customerId,
       services: serviceIds,
-      consents: results 
+      consents: results,
+      settings: {
+        enableTherapistSignature
+      }
     });
 
   } catch (error) {

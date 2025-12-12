@@ -1,0 +1,58 @@
+export const REVIEW_SUMMARY = {
+  average: 4.9,
+  total: 2458,
+  breakdown: {
+    5: 2200,
+    4: 200,
+    3: 50,
+    2: 5,
+    1: 3,
+  },
+};
+
+export const REVIEWS = [
+  {
+    id: '1',
+    author: 'Nguyễn Thị Mai',
+    avatar: '/images/avatars/mai.jpg',
+    rating: 5,
+    date: '2 ngày trước',
+    content: 'Dịch vụ rất tốt, nhân viên nhiệt tình. Mình làm liệu trình trị mụn thấy hiệu quả rõ rệt sau 3 buổi. Không gian spa cũng rất thư giãn, mùi tinh dầu dễ chịu.',
+    platform: 'google',
+    likes: 12,
+    images: [],
+  },
+  {
+    id: '2',
+    author: 'Tran Minh Tuan',
+    avatar: '/images/avatars/tuan.jpg',
+    rating: 5,
+    date: '1 tuần trước',
+    content: 'Đã trải nghiệm dịch vụ massage body đá nóng tại đây. Kỹ thuật viên tay nghề cao, lực vừa phải. Sẽ quay lại ủng hộ dài dài.',
+    platform: 'facebook',
+    likes: 8,
+    images: [],
+  },
+  {
+    id: '3',
+    author: 'Le Thu Ha',
+    avatar: '/images/avatars/ha.jpg',
+    rating: 4,
+    date: '2 tuần trước',
+    content: 'Spa đẹp, sạch sẽ. Tuy nhiên hôm mình đến hơi đông nên phải chờ khoảng 15 phút dù đã đặt lịch trước. Bù lại nhân viên lễ tân rất nice, mời trà và bánh trong lúc chờ.',
+    platform: 'google',
+    likes: 5,
+    images: [],
+  },
+  {
+    id: '4',
+    author: 'Pham Thanh Hang',
+    avatar: '/images/avatars/hang.jpg',
+    rating: 5,
+    date: '1 tháng trước',
+    content: 'Mình làm gói tắm trắng phi thuyền, da bật tone ngay lần đầu. Rất ưng ý!',
+    platform: 'facebook',
+    likes: 24,
+    images: ['/images/reviews/review-1.jpg', '/images/reviews/review-2.jpg'],
+  },
+];

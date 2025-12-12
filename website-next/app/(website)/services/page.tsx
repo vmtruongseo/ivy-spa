@@ -12,6 +12,7 @@ import { getServiceImage } from '@/lib/image-fallback';
 import { Service, ServiceCategory } from '@/types/service';
 import { Review } from '@/types/review';
 import { SERVICES, CATEGORIES } from '@/data/services';
+import { RenderBlocks } from "@/modules/content/components/RenderBlocks";
 
 // Helper to extract text from Lexical JSON
 const extractTextFromLexical = (node: any): string => {
@@ -33,14 +34,43 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch Services Page from 'Pages' collection
+  let servicesPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'services',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      servicesPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching services page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (servicesPage && servicesPage.layout && servicesPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen bg-spa-body">
+        <RenderBlocks layout={servicesPage.layout} />
+      </main>
+    );
+  }
+
+  // 2. Fallback to Hardcoded Layout
   let services: Service[] = SERVICES;
   let categories: ServiceCategory[] = CATEGORIES;
   let reviews: Review[] = [];
   let packages: any[] = [];
 
   try {
-    const payload = await getPayloadClient();
-
     const [serviceDocsResult, categoryDocsResult, reviewDocsResult, packageDocsResult] = await Promise.all([
       // Fetch Services
       payload.find({
@@ -180,8 +210,8 @@ export default async function ServicesPage() {
 
   return (
     <main className="min-h-screen bg-spa-body">
-      <BestSellerServices services={services} categories={categories} />
       <ServicesHero />
+      <BestSellerServices services={services} categories={categories} />
       <Suspense fallback={<div className="py-12 text-center">Loading services...</div>}>
         <ServicesTabs services={services} categories={categories} packages={packages} />
       </Suspense>

@@ -96,8 +96,8 @@ export function ServiceSearchFilter({
   const filteredServices = useMemo(() => {
     let result = services.filter(service => {
       const matchesSearch = 
-        service.name.vi.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        service.name.en.toLowerCase().includes(searchQuery.toLowerCase());
+        (service.name?.vi?.toLowerCase() || '').includes(searchQuery.toLowerCase()) ||
+        (service.name?.en?.toLowerCase() || '').includes(searchQuery.toLowerCase());
       
       const matchesCategory = selectedCategory === 'all' || service.categoryId === selectedCategory;
 
@@ -177,7 +177,7 @@ export function ServiceSearchFilter({
               <button
                 onClick={() => setIsFilterExpanded(!isFilterExpanded)}
                 className={cn(
-                  "flex items-center justify-between gap-3 px-5 py-2.5 rounded-lg border transition-all w-full md:w-[280px] h-11 bg-white",
+                  "hidden md:flex items-center justify-between gap-3 px-5 py-2.5 rounded-lg border transition-all w-full md:w-[280px] h-11 bg-white",
                   isFilterExpanded 
                     ? "border-spa-primary bg-spa-primary/5 text-spa-primary" 
                     : "border-gray-200 hover:border-spa-primary/50 text-spa-ink"
@@ -194,6 +194,37 @@ export function ServiceSearchFilter({
             )}
           </div>
         </div>
+
+        {/* Mobile Category Pills - Horizontal Scroll */}
+        {!hideCategoryFilter && (
+          <div className="md:hidden mt-4 w-full overflow-x-auto no-scrollbar flex gap-2 pb-1 -mx-4 px-4">
+            <button
+              onClick={() => setSelectedCategory('all')}
+              className={cn(
+                "flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition-all whitespace-nowrap",
+                selectedCategory === 'all'
+                  ? "bg-ivy-primary text-white border-ivy-primary"
+                  : "bg-white text-gray-600 border-gray-200"
+              )}
+            >
+              Tất cả
+            </button>
+            {availableCategories.map(cat => (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={cn(
+                  "flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition-all whitespace-nowrap",
+                  selectedCategory === cat.id
+                    ? "bg-ivy-primary text-white border-ivy-primary"
+                    : "bg-white text-gray-600 border-gray-200"
+                )}
+              >
+                {cat.name.vi}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Expanded Category Grid */}
         {isFilterExpanded && !hideCategoryFilter && (

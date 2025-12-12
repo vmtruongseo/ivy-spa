@@ -5,9 +5,12 @@ import { ConsentForm } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Pagination from "@/components/admin/Pagination";
-import { FileText, CheckCircle, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye, Trash2, Edit } from 'lucide-react';
+import { FileText, CheckCircle, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye, Trash2, Edit, CheckSquare, XSquare } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from "@/components/ui/checkbox";
+import { toast } from "sonner";
+import { bulkDeleteConsentForms, bulkUpdateStatusConsentForms } from "@/actions/consent-forms";
 import {
   Table,
   TableBody,
@@ -44,6 +47,8 @@ export default function ConsentFormList({
   const searchParams = useSearchParams();
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [selectedForm, setSelectedForm] = useState<ConsentForm | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [isBulkActionLoading, setIsBulkActionLoading] = useState(false);
 
   const handleStatusFilter = (status: string | null) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -54,6 +59,52 @@ export default function ConsentFormList({
     }
     params.set('page', '1');
     router.push(`?${params.toString()}`);
+  };
+
+  const handleSelectAll = (checked: boolean) => {
+    if (checked) {
+      setSelectedIds(new Set(data.map(item => item.id)));
+    } else {
+      setSelectedIds(new Set());
+    }
+  };
+
+  const handleSelectOne = (id: string, checked: boolean) => {
+    const newSelected = new Set(selectedIds);
+    if (checked) {
+      newSelected.add(id);
+    } else {
+      newSelected.delete(id);
+    }
+    setSelectedIds(newSelected);
+  };
+
+  const handleBulkDelete = async () => {
+    if (!confirm('Are you sure you want to delete the selected templates? This action cannot be undone.')) return;
+    
+    setIsBulkActionLoading(true);
+    const result = await bulkDeleteConsentForms(Array.from(selectedIds));
+    setIsBulkActionLoading(false);
+
+    if (result.success) {
+      toast.success('Templates deleted successfully');
+      setSelectedIds(new Set());
+    } else {
+      toast.error('Failed to delete templates');
+    }
+  };
+
+  const handleBulkStatusUpdate = async (isActive: boolean) => {
+    setIsBulkActionLoading(true);
+    const result = await bulkUpdateStatusConsentForms(Array.from(selectedIds), isActive);
+    setIsBulkActionLoading(false);
+
+    if (result.success) {
+      toast.success(`Templates ${isActive ? 'activated' : 'deactivated'} successfully`);
+      setSelectedIds(new Set());
+    } else {
+      toast.error('Failed to update templates status');
+    }
   };
 
   if (!data || data.length === 0) {
@@ -143,15 +194,69 @@ export default function ConsentFormList({
         </div>
       </div>
 
+      {/* Bulk Actions Bar */}
+      {selectedIds.size > 0 && (
+        <div className="flex items-center justify-between bg-ivy-primary/10 p-4 rounded-lg border border-ivy-primary/20 animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-center gap-2">
+            <span className="font-medium text-ivy-primary">{selectedIds.size} selected</span>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => setSelectedIds(new Set())}
+              className="text-xs text-gray-500 hover:text-gray-700"
+            >
+              Clear selection
+            </Button>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => handleBulkStatusUpdate(true)}
+              disabled={isBulkActionLoading}
+              className="bg-white"
+            >
+              <CheckSquare className="w-4 h-4 mr-2 text-green-600" />
+              Activate
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => handleBulkStatusUpdate(false)}
+              disabled={isBulkActionLoading}
+              className="bg-white"
+            >
+              <XSquare className="w-4 h-4 mr-2 text-gray-500" />
+              Deactivate
+            </Button>
+            <Button 
+              variant="destructive" 
+              size="sm" 
+              onClick={handleBulkDelete}
+              disabled={isBulkActionLoading}
+            >
+              <Trash2 className="w-4 h-4 mr-2" />
+              Delete
+            </Button>
+          </div>
+        </div>
+      )}
+
       {viewMode === 'grid' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {data.map((form) => (
-            <Card key={form.id} className="hover:shadow-md transition-shadow">
+            <Card key={form.id} className={`hover:shadow-md transition-shadow ${selectedIds.has(form.id) ? 'ring-2 ring-ivy-primary border-ivy-primary' : ''}`}>
               <CardHeader className="pb-2">
                 <div className="flex justify-between items-start">
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-ivy-primary" />
-                    <CardTitle className="text-base">{form.title}</CardTitle>
+                  <div className="flex items-center gap-3">
+                    <Checkbox 
+                      checked={selectedIds.has(form.id)}
+                      onCheckedChange={(checked) => handleSelectOne(form.id, checked as boolean)}
+                    />
+                    <div className="flex items-center gap-2">
+                      <FileText className="w-5 h-5 text-ivy-primary" />
+                      <CardTitle className="text-base">{form.title}</CardTitle>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={form.isActive ? 'default' : 'secondary'}>
@@ -207,6 +312,12 @@ export default function ConsentFormList({
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[50px]">
+                  <Checkbox 
+                    checked={selectedIds.size === data.length && data.length > 0}
+                    onCheckedChange={(checked) => handleSelectAll(checked as boolean)}
+                  />
+                </TableHead>
                 <TableHead>Title</TableHead>
                 <TableHead>Version</TableHead>
                 <TableHead>Category</TableHead>
@@ -216,7 +327,13 @@ export default function ConsentFormList({
             </TableHeader>
             <TableBody>
               {data.map((form) => (
-                <TableRow key={form.id}>
+                <TableRow key={form.id} className={selectedIds.has(form.id) ? 'bg-ivy-primary/5' : ''}>
+                  <TableCell>
+                    <Checkbox 
+                      checked={selectedIds.has(form.id)}
+                      onCheckedChange={(checked) => handleSelectOne(form.id, checked as boolean)}
+                    />
+                  </TableCell>
                   <TableCell className="font-medium">
                     <div className="flex items-center gap-2">
                       <FileText className="w-4 h-4 text-ivy-primary" />

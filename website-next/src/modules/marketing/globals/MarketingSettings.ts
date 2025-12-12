@@ -63,6 +63,26 @@ const MarketingSettings: GlobalConfig = {
             },
           ],
         },
+        {
+          label: 'Tracking & Integrations',
+          fields: [
+            {
+              name: 'fbPixelId',
+              type: 'text',
+              label: 'Facebook Pixel ID',
+            },
+            {
+              name: 'googleAnalyticsId',
+              type: 'text',
+              label: 'Google Analytics ID (G-XXXXXXXXXX)',
+            },
+            {
+              name: 'gtmId',
+              type: 'text',
+              label: 'Google Tag Manager ID (GTM-XXXXXXX)',
+            },
+          ],
+        },
       ],
     },
   ],

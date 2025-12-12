@@ -1,11 +1,12 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { MessageSquare, X, Send, Loader2, Minimize2, Maximize2, Phone, Video, Users, Download } from 'lucide-react'
+import { MessageSquare, X, Send, Loader2, Minimize2, Maximize2, Phone, Video, Users, Download, Mic, MicOff } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { useAIVoice } from '@/hooks/use-ai-voice'
 
 interface Message {
   id: string
@@ -34,6 +35,31 @@ export function ChatWidget() {
   const [isAgentAvailable, setIsAgentAvailable] = useState<boolean>(false)
   const [isMobile, setIsMobile] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
+
+  // Voice Integration
+  const { 
+    isListening, 
+    isSpeaking, 
+    handsFreeMode, 
+    setHandsFreeMode, 
+    transcript, 
+    toggleListening, 
+    speak, 
+    stopSpeaking 
+  } = useAIVoice((text) => {
+      setInputValue(text);
+      if (handsFreeMode) {
+          // Auto-send in hands-free mode
+          setTimeout(() => handleSendMessage(text), 1000);
+      }
+  });
+
+  // Sync transcript to input while listening
+  useEffect(() => {
+    if (isListening) {
+        setInputValue(transcript);
+    }
+  }, [transcript, isListening]);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 1024)
@@ -162,6 +188,10 @@ export function ChatWidget() {
           timestamp: new Date()
         }
         setMessages(prev => [...prev, botMessage])
+        
+        if (handsFreeMode) {
+            speak(data.reply.replace(/[*#]/g, ''))
+        }
       }
     } catch (error) {
       console.error('Chat Error:', error)
@@ -236,6 +266,13 @@ export function ChatWidget() {
                 </div>
               </div>
               <div className="flex items-center gap-1">
+                <button 
+                  onClick={() => setHandsFreeMode(!handsFreeMode)}
+                  className={cn("p-1.5 hover:bg-white/20 rounded-full transition-colors", handsFreeMode && "bg-white/20")}
+                  title={handsFreeMode ? "Disable Hands-free" : "Enable Hands-free"}
+                >
+                  {handsFreeMode ? <Mic size={16} /> : <MicOff size={16} />}
+                </button>
                 {isAgentAvailable && (
                   <div className="flex gap-1 mr-2">
                       <button onClick={() => requestCall('voice')} className="p-1.5 hover:bg-white/20 rounded-full transition-colors" title="Call Support">
@@ -363,6 +400,16 @@ export function ChatWidget() {
                   disabled={isLoading}
                 />
                 <button
+                  onClick={toggleListening}
+                  className={cn(
+                    "p-1.5 rounded-full transition-colors",
+                    isListening ? "bg-red-100 text-red-500" : "hover:bg-gray-200 text-gray-500"
+                  )}
+                  title={isListening ? "Stop Listening" : "Start Listening"}
+                >
+                  {isListening ? <Loader2 className="animate-spin" size={18} /> : <Mic size={18} />}
+                </button>
+                <button
                   onClick={() => handleSendMessage()}
                   disabled={!inputValue.trim() || isLoading}
                   className="p-1.5 bg-[#0ABAB5] text-white rounded-full disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#08908d] transition-colors"
@@ -388,7 +435,12 @@ export function ChatWidget() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-28 z-[10000] w-14 h-14 bg-[#0ABAB5] rounded-full shadow-lg flex items-center justify-center text-white hover:bg-[#08908d] transition-colors"
+            className={cn(
+              "fixed z-[10000] w-14 h-14 bg-[#0ABAB5] rounded-full shadow-lg flex items-center justify-center text-white hover:bg-[#08908d] transition-colors",
+              "left-5 lg:left-auto lg:right-28", // Mobile: Left, Desktop: Right (near contact)
+              "bottom-24 lg:bottom-6", // Responsive bottom (higher on mobile to clear nav)
+              "pb-[env(safe-area-inset-bottom)]" // Safe area
+            )}
           >
             <MessageSquare size={24} />
           </motion.button>

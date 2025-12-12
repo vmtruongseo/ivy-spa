@@ -19,9 +19,17 @@ import {
   ChevronUp,
   BarChart3,
   History,
-  Bell
+  Bell,
+  Mic,
+  MicOff,
+  Volume2,
+  VolumeX
 } from 'lucide-react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../../../../../components/ui/collapsible'
+import { Switch } from "@/components/ui/switch"
+import { Label } from "@/components/ui/label"
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 interface Message {
   role: 'user' | 'assistant' | 'system'
@@ -70,6 +78,8 @@ const SUGGESTED_QUESTIONS = [
   }
 ]
 
+import { useAIVoice } from '@/hooks/use-ai-voice'
+
 export default function AIChatPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -82,7 +92,7 @@ export default function AIChatPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
-
+  
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }
@@ -91,65 +101,93 @@ export default function AIChatPage() {
     scrollToBottom()
   }, [messages])
 
-  const handleSend = async () => {
-    if (!input.trim() || isLoading) return
-
-    const userMessage: Message = {
-      role: 'user',
-      content: input,
-      timestamp: new Date(),
-    }
-
-    setMessages((prev) => [...prev, userMessage])
-    setInput('')
-    setIsLoading(true)
-    setError(null)
-
-    try {
-      const response = await fetch('/api/ai/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: input,
-          conversationHistory: messages.slice(-10), // Last 10 messages for context
-          enableThinking: true, // Always enable thinking for better transparency
-        }),
-      })
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-
-      const data = await response.json()
-
-      const newMessages: Message[] = []
-
-      // Group intermediate steps into a single "Thinking" block
-      if (data.conversationSteps && Array.isArray(data.conversationSteps) && data.conversationSteps.length > 0) {
-        newMessages.push({
-          role: 'system',
-          content: 'Thinking Process',
-          timestamp: new Date(),
-          isThinking: true,
-          steps: data.conversationSteps.map((step: any) => step.content)
-        })
-      }
-
-      // Add final AI response
-      newMessages.push({
-        role: 'assistant',
-        content: data.response || 'Xin lỗi, tôi không thể trả lời lúc này.',
+  const handleSendWithText = async (text: string) => {
+      if (!text.trim() || isLoading) return
+      
+      // Logic duplicated from handleSend but with explicit text
+      const userMessage: Message = {
+        role: 'user',
+        content: text,
         timestamp: new Date(),
-      })
+      }
+      setMessages(prev => [...prev, userMessage])
+      setInput('')
+      setIsLoading(true)
+      setError(null)
 
-      setMessages((prev) => [...prev, ...newMessages])
-    } catch (err: any) {
-      console.error('AI Chat error:', err)
-      setError('Không thể kết nối với AI. Vui lòng thử lại.')
-    } finally {
-      setIsLoading(false)
-    }
+      try {
+        const response = await fetch('/api/ai/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: text,
+              history: messages.map(m => ({ role: m.role, content: m.content })),
+              enableThinking: true // Default to thinking for better answers
+            }),
+        })
+
+        if (!response.ok) throw new Error('Failed to send message')
+
+        const data = await response.json()
+        
+        if (!data.success) {
+            throw new Error(data.error || 'Failed to get response from AI')
+        }
+
+        const assistantMessage: Message = {
+            role: 'assistant',
+            content: data.response,
+            timestamp: new Date(),
+            isThinking: data.isThinking,
+            steps: data.steps
+        }
+
+        setMessages(prev => [...prev, assistantMessage])
+        
+        // Auto-speak response if hands-free or enabled
+        if (handsFreeMode) {
+            // Strip markdown/thinking for speech
+            const cleanText = data.response.replace(/[*#]/g, '')
+            speak(cleanText)
+        }
+
+      } catch (err) {
+        setError('Failed to send message. Please try again.')
+        console.error(err)
+      } finally {
+        setIsLoading(false)
+      }
   }
+
+  // Voice State
+  const { 
+    isListening, 
+    isSpeaking, 
+    handsFreeMode, 
+    setHandsFreeMode, 
+    transcript, 
+    toggleListening, 
+    speak, 
+    stopSpeaking 
+  } = useAIVoice((text) => {
+      setInput(text);
+      if (handsFreeMode) {
+          setTimeout(() => handleSendWithText(text), 1000);
+      }
+  });
+
+  // Sync transcript to input while listening
+  useEffect(() => {
+    if (isListening) {
+        setInput(transcript);
+    }
+  }, [transcript, isListening]);
+
+  const handleSend = async () => {
+    handleSendWithText(input)
+  }
+
+
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -182,10 +220,23 @@ export default function AIChatPage() {
             </h1>
             <p className="text-muted-foreground">Trợ lý ảo thông minh hỗ trợ quản lý vận hành</p>
           </div>
-          <Button variant="outline" size="sm" onClick={() => setMessages([])}>
-            <RefreshCw className="h-4 w-4 mr-2" />
-            Làm mới
-          </Button>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 mr-4">
+                <Switch 
+                    id="hands-free" 
+                    checked={handsFreeMode}
+                    onCheckedChange={setHandsFreeMode}
+                />
+                <Label htmlFor="hands-free" className="cursor-pointer flex items-center gap-1">
+                    {handsFreeMode ? <Mic className="h-4 w-4 text-green-500" /> : <MicOff className="h-4 w-4" />}
+                    Hands-free
+                </Label>
+            </div>
+            <Button variant="outline" size="sm" onClick={handleClearChat}>
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Làm mới
+            </Button>
+          </div>
         </div>
 
         {/* Chat Messages */}
@@ -249,8 +300,36 @@ export default function AIChatPage() {
                           : 'bg-card border border-border/50 rounded-tl-none'
                       }`}
                     >
-                      <div className="text-sm leading-relaxed whitespace-pre-wrap markdown-content">
-                        {message.content}
+                      <div className="text-sm leading-relaxed markdown-content">
+                        <ReactMarkdown 
+                          remarkPlugins={[remarkGfm]}
+                          components={{
+                            p: ({node, ...props}) => <p className="mb-2 last:mb-0" {...props} />,
+                            ul: ({node, ...props}) => <ul className="list-disc pl-4 mb-2 space-y-1" {...props} />,
+                            ol: ({node, ...props}) => <ol className="list-decimal pl-4 mb-2 space-y-1" {...props} />,
+                            li: ({node, ...props}) => <li className="mb-1" {...props} />,
+                            h1: ({node, ...props}) => <h1 className="text-lg font-bold mb-2 mt-4" {...props} />,
+                            h2: ({node, ...props}) => <h2 className="text-base font-bold mb-2 mt-3" {...props} />,
+                            h3: ({node, ...props}) => <h3 className="text-sm font-bold mb-1 mt-2" {...props} />,
+                            blockquote: ({node, ...props}) => <blockquote className="border-l-2 border-primary/50 pl-4 italic my-2 text-muted-foreground" {...props} />,
+                            code: ({node, inline, className, children, ...props}: any) => {
+                              return inline ? (
+                                <code className="bg-muted px-1 py-0.5 rounded text-xs font-mono" {...props}>{children}</code>
+                              ) : (
+                                <pre className="bg-muted p-2 rounded-md text-xs font-mono overflow-x-auto my-2">
+                                  <code {...props}>{children}</code>
+                                </pre>
+                              )
+                            },
+                            table: ({node, ...props}) => <div className="overflow-x-auto my-2"><table className="min-w-full divide-y divide-border border rounded-md text-xs" {...props} /></div>,
+                            thead: ({node, ...props}) => <thead className="bg-muted/50" {...props} />,
+                            th: ({node, ...props}) => <th className="px-3 py-2 text-left font-medium text-muted-foreground" {...props} />,
+                            td: ({node, ...props}) => <td className="px-3 py-2 border-t border-border/50" {...props} />,
+                            a: ({node, ...props}) => <a className="text-primary underline hover:text-primary/80" target="_blank" rel="noopener noreferrer" {...props} />,
+                          }}
+                        >
+                          {message.content}
+                        </ReactMarkdown>
                       </div>
                       <span className={`text-[10px] mt-1 block ${
                         message.role === 'user' ? 'text-primary-foreground/70' : 'text-muted-foreground'
@@ -311,6 +390,15 @@ export default function AIChatPage() {
                 className="min-h-[80px] resize-none"
                 disabled={isLoading}
               />
+              <Button
+                onClick={toggleListening}
+                variant={isListening ? "destructive" : "secondary"}
+                size="icon"
+                className={isListening ? "animate-pulse" : ""}
+                title={isListening ? "Stop Listening" : "Start Voice Input"}
+              >
+                {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+              </Button>
               <Button
                 onClick={handleSend}
                 disabled={!input.trim() || isLoading}

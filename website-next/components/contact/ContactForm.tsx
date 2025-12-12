@@ -121,7 +121,7 @@ export default function ContactForm({ locations = [], categories = [] }: Contact
               <SelectContent>
                 {locations.map((loc) => (
                   <SelectItem key={loc.id} value={loc.id}>
-                    {loc.name.vi}
+                    {typeof loc.name === 'string' ? loc.name : loc.name?.vi}
                   </SelectItem>
                 ))}
               </SelectContent>

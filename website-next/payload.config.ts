@@ -27,7 +27,7 @@ import BeautyJourneys from './src/modules/crm/collections/BeautyJourneys'
 import Customers from './src/modules/crm/collections/Customers'
 import Surveys from './src/modules/crm/collections/Surveys'
 // import Aftercare from './collections/Aftercare' // Replaced by TreatmentInstructions
-import TreatmentInstructions from './collections/TreatmentInstructions'
+import Instructions from './src/modules/content/collections/Instructions'
 import ConsentForms from './src/modules/service-ops/collections/ConsentForms'
 import FAQs from './src/modules/content/collections/FAQs'
 // import Orders from './collections/Orders' // Replaced by Modular Orders
@@ -48,6 +48,7 @@ import ShippingMethods from './src/modules/sales/collections/ShippingMethods'
 import KnowledgeBase from './src/modules/support/collections/KnowledgeBase'
 import ChatSessions from './src/modules/support/collections/ChatSessions'
 import ChatMessages from './src/modules/support/collections/ChatMessages'
+import { CookieConsentLogs } from './collections/CookieConsentLogs'
 import InternalChats from './src/modules/support/collections/InternalChats'
 import ChannelConfigs from './src/modules/support/collections/ChannelConfigs'
 import CannedResponses from './src/modules/support/collections/CannedResponses'
@@ -62,7 +63,9 @@ import { TipSettings } from './src/modules/sales/globals/TipSettings'
 import { PushSubscriptions } from './src/modules/core/collections/PushSubscriptions'
 import { ContactSubmissions } from './collections/ContactSubmissions'
 import { Pages } from './src/modules/content/collections/Pages'
+import { Blocks } from './src/modules/content/collections/Blocks'
 import { Notifications } from './src/modules/core/collections/Notifications'
+import { ConsentLogs } from './src/modules/core/collections/ConsentLogs'
 import { Navigation } from './src/modules/core/collections/Navigation'
 import { Roles } from './src/modules/core/collections/Roles'
 import NotificationSettings from './collections/NotificationSettings'
@@ -158,10 +161,11 @@ export default buildConfig({
     Customers,
     Surveys,
     // Aftercare,
-    TreatmentInstructions, // Updated 2025-11-24
+    Instructions, // Updated 2025-12-09
     ConsentForms,
     ContactSubmissions,
     Pages,
+    Blocks,
     FAQs,
     Navigation,
     Orders,
@@ -183,6 +187,7 @@ export default buildConfig({
     KnowledgeBase,
     ChatSessions,
     ChatMessages,
+    CookieConsentLogs,
     InternalChats,
     ChannelConfigs,
     CannedResponses,
@@ -194,6 +199,7 @@ export default buildConfig({
     SignedConsents,
     PushSubscriptions,
     Notifications,
+    ConsentLogs,
     Suppliers,
     // InventoryItems, // Removed
     StockLevels,

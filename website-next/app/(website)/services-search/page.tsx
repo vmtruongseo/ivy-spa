@@ -5,6 +5,7 @@ import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
 import { getPayloadClient } from '@/lib/payload';
 import { Service, ServiceCategory } from '@/types/service';
 import { SERVICES, CATEGORIES } from '@/data/services';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 // Helper to extract text from Lexical JSON (reused)
 const extractTextFromLexical = (node: any): string => {
@@ -26,12 +27,40 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesSearchPage() {
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch Services Search Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'services-search',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching services-search page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
+
   let services: Service[] = SERVICES;
   let categories: ServiceCategory[] = CATEGORIES;
 
   try {
-    const payload = await getPayloadClient();
-
     const [serviceDocsResult, categoryDocsResult] = await Promise.all([
       // Fetch Services
       payload.find({

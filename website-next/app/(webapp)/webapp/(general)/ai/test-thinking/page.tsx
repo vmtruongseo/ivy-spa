@@ -262,7 +262,7 @@ export default function TestThinkingPage() {
                   {enableThinking && (
                     <Badge className="bg-purple-500 hover:bg-purple-600">
                       <Brain className="w-3 h-3 mr-1" />
-                      o1-preview
+                      GPT-5.2 / o1
                     </Badge>
                   )}
                 </div>

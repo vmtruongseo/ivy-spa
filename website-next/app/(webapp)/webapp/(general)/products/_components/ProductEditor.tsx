@@ -13,9 +13,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { updateProduct } from '@/actions/catalog';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { Product, Category } from '@/payload-types';
+import { Product, Category, Media } from '@/payload-types';
 import { ArrowLeft, Save, Loader2, Eye } from 'lucide-react';
 import Link from 'next/link';
+import MediaPicker from '@/app/(webapp)/webapp/(general)/content/media/_components/MediaPicker';
+import AddToHomeSlider from '@/components/admin/AddToHomeSlider';
+import Image from 'next/image';
+import LexicalEditor from '@/components/editor/LexicalEditor';
 
 const productSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -26,6 +30,7 @@ const productSchema = z.object({
   stockQuantity: z.coerce.number().min(0),
   lowStockThreshold: z.coerce.number().min(0),
   unit: z.enum(['pcs', 'ml', 'g', 'box', 'set']).optional(),
+  image: z.any().optional(),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -44,7 +49,7 @@ export default function ProductEditor({ product, categories }: ProductEditorProp
     return field?.vi || field?.en || '';
   };
 
-  const { register, control, handleSubmit, formState: { errors } } = useForm<ProductFormValues>({
+  const { register, control, handleSubmit, watch, formState: { errors } } = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
     defaultValues: {
       name: getInitialValue(product.name),
@@ -55,13 +60,22 @@ export default function ProductEditor({ product, categories }: ProductEditorProp
       stockQuantity: product.stockQuantity || 0,
       lowStockThreshold: product.lowStockThreshold || 5,
       unit: product.unit || 'pcs',
+      image: product.image,
     },
   });
+
+  const watchedImage = watch('image');
+  const watchedName = watch('name');
+  const watchedDescription = watch('description');
 
   const onSubmit = async (data: ProductFormValues) => {
     setIsLoading(true);
     try {
-      const result = await updateProduct(product.id, data);
+      const payload = {
+        ...data,
+        image: typeof data.image === 'object' ? (data.image as any)?.id : data.image,
+      };
+      const result = await updateProduct(product.id, payload);
       
       if (result.success) {
         toast.success("Product updated successfully");
@@ -123,7 +137,20 @@ export default function ProductEditor({ product, categories }: ProductEditorProp
 
               <div className="space-y-2">
                 <Label htmlFor="description">Description</Label>
-                <Textarea id="description" {...register("description")} className="min-h-[150px]" />
+                <Controller
+                  control={control}
+                  name="description"
+                  render={({ field }) => (
+                    <div className="border rounded-md min-h-[200px]">
+                      <LexicalEditor
+                        initialValue={field.value}
+                        onChange={(editorState) => {
+                          field.onChange(editorState);
+                        }}
+                      />
+                    </div>
+                  )}
+                />
                 {errors.description && <p className="text-sm text-red-500">{errors.description.message}</p>}
               </div>
             </CardContent>
@@ -177,6 +204,16 @@ export default function ProductEditor({ product, categories }: ProductEditorProp
               </div>
             </CardContent>
           </Card>
+
+          {/* Add to Home Slider Section */}
+          <AddToHomeSlider
+            title={watchedName || ''}
+            description={watchedDescription || ''}
+            image={watchedImage}
+            link={`/products/${product.slug || product.id}`}
+            label="Shop Now"
+            disabled={false}
+          />
         </div>
 
         {/* Right Column: Categorization */}
@@ -204,6 +241,30 @@ export default function ProductEditor({ product, categories }: ProductEditorProp
                     </Select>
                   )}
                 />
+              </div>
+
+              <div className="space-y-2">
+                <Label>Product Image</Label>
+                <Controller
+                  control={control}
+                  name="image"
+                  render={({ field }) => (
+                    <MediaPicker
+                      value={field.value}
+                      onSelect={field.onChange}
+                    />
+                  )}
+                />
+                {watchedImage && (typeof watchedImage !== 'string' ? (watchedImage as Media).url : null) && (
+                  <div className="relative w-full h-48 border rounded bg-gray-50 mt-2 overflow-hidden">
+                    <Image
+                      src={(watchedImage as Media).url || ''}
+                      alt="Preview"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>

@@ -25,6 +25,15 @@ const Packages: CollectionConfig = {
       localized: true,
     },
     {
+      name: 'slug',
+      type: 'text',
+      unique: true,
+      index: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'description',
       type: 'textarea',
       localized: true,

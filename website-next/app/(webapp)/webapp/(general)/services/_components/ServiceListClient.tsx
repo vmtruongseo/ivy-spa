@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Service } from '@/payload-types';
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { toast } from "sonner";
 import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Sparkles, Filter, ArrowUpDown } from "lucide-react";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -29,6 +31,7 @@ import SearchInput from "@/components/admin/SearchInput";
 import Pagination from "@/components/admin/Pagination";
 import { useRouter, useSearchParams } from 'next/navigation';
 import ServiceCreateDialog from './service-create-dialog';
+import { bulkDeleteServices } from '../actions';
 
 interface ServiceListClientProps {
   data: Service[];
@@ -48,8 +51,42 @@ export default function ServiceListClient({
   permissions 
 }: ServiceListClientProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const router = useRouter();
   const searchParams = useSearchParams();
+
+  const toggleSelectAll = () => {
+    if (selectedIds.length === data.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(data.map(s => s.id));
+    }
+  };
+
+  const toggleSelectOne = (id: string) => {
+    if (selectedIds.includes(id)) {
+      setSelectedIds(prev => prev.filter(item => item !== id));
+    } else {
+      setSelectedIds(prev => [...prev, id]);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (!confirm(`Are you sure you want to delete ${selectedIds.length} services?`)) return;
+    
+    try {
+      const result = await bulkDeleteServices(selectedIds);
+      if (result.success) {
+        toast.success(`Deleted ${selectedIds.length} services`);
+        setSelectedIds([]);
+        router.refresh();
+      } else {
+        toast.error("Failed to delete services");
+      }
+    } catch (error) {
+      toast.error("An error occurred");
+    }
+  };
 
   const handleSort = (sort: string) => {
     const params = new URLSearchParams(searchParams);
@@ -80,6 +117,31 @@ export default function ServiceListClient({
 
   return (
     <div className="space-y-6 h-full flex flex-col">
+      {/* Bulk Actions Bar */}
+      {selectedIds.length > 0 && (
+        <div className="bg-ivy-primary/10 border border-ivy-primary/20 p-4 rounded-lg flex items-center justify-between animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-center gap-3">
+            <Badge variant="default" className="bg-ivy-primary text-white hover:bg-ivy-primary">
+              {selectedIds.length} Selected
+            </Badge>
+            <span className="text-sm text-gray-600">
+              Apply actions to selected services
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="destructive" 
+              size="sm"
+              onClick={handleBulkDelete}
+              className="gap-2"
+            >
+              <Trash className="w-4 h-4" />
+              Delete Selected
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* 1. Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-md">
@@ -156,6 +218,12 @@ export default function ServiceListClient({
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-[50px]">
+                    <Checkbox 
+                      checked={selectedIds.length === data.length && data.length > 0}
+                      onCheckedChange={toggleSelectAll}
+                    />
+                  </TableHead>
                   <TableHead className="w-[80px]">Image</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Category</TableHead>
@@ -167,6 +235,12 @@ export default function ServiceListClient({
               <TableBody>
                 {data.map((service) => (
                   <TableRow key={service.id}>
+                    <TableCell onClick={(e) => e.stopPropagation()}>
+                      <Checkbox 
+                        checked={selectedIds.includes(service.id)}
+                        onCheckedChange={() => toggleSelectOne(service.id)}
+                      />
+                    </TableCell>
                     <TableCell>
                       <ItemImage 
                         image={service.image as any} 

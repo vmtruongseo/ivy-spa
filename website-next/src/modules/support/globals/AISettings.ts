@@ -147,7 +147,7 @@ export const AISettings: GlobalConfig = {
           label: 'Enable Multi-Step Thinking by Default',
           defaultValue: false,
           admin: {
-            description: '🤔 Use OpenAI o1-preview or enhanced Gemini mode for complex reasoning. ⚠️ Cost: 3-5x more expensive per query.',
+            description: '🤔 Use GPT-5.2 (Agentic) or o1 (Reasoning) for complex tasks. ⚠️ Cost: Higher than standard models.',
           },
         },
         {

@@ -865,4 +865,94 @@ export class AIService {
       return 'general';
     }
   }
+
+  /**
+   * Generate generic content (for Writer/SEO)
+   */
+  static async generateContent(prompt: string, systemPrompt: string = "You are a helpful AI assistant."): Promise<string> {
+    const { openaiKey, geminiKey, primaryProvider, openaiModel, geminiModel } = await getAIConfig();
+
+    // Try Primary Provider First
+    if (primaryProvider === 'openai' && openaiKey) {
+      try {
+        const openai = new OpenAI({ apiKey: openaiKey });
+        const completion = await openai.chat.completions.create({
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: prompt }
+          ],
+          model: openaiModel,
+        });
+        return completion.choices[0].message.content || "";
+      } catch (e) {
+        console.error("OpenAI Content Generation Error:", e);
+        // Fallback to Gemini will happen below if key exists
+      }
+    }
+
+    // Fallback or Primary Gemini
+    if (geminiKey) {
+      try {
+        const googleAI = new GoogleGenAI({ apiKey: geminiKey });
+        
+        const result = await googleAI.models.generateContent({
+            model: geminiModel,
+            contents: [
+                { role: 'user', parts: [{ text: systemPrompt + "\n\n" + prompt }] }
+            ]
+        });
+        return result.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      } catch (e) {
+        console.error("Gemini Content Generation Error:", e);
+      }
+    }
+
+    return "Failed to generate content. Please check AI configuration.";
+  }
+
+  /**
+   * Suggest internal links based on content
+   */
+  static async suggestInternalLinks(content: string, locale: string = 'en'): Promise<any[]> {
+    const payload = await getPayloadClient();
+    
+    // Fetch potential link targets (limit to recent/popular)
+    const [services, blogs, products] = await Promise.all([
+        payload.find({ collection: 'services', limit: 20, locale: locale as any }), // Top services
+        payload.find({ collection: 'posts', limit: 20, sort: '-publishedDate', locale: locale as any }), // Recent blogs
+        payload.find({ collection: 'products', limit: 20, locale: locale as any }), // Top products
+    ]);
+
+    let candidates = "AVAILABLE LINKS:\n";
+    services.docs.forEach((d: any) => candidates += `- Service: ${d.name} (URL: /services/${d.slug})\n`);
+    blogs.docs.forEach((d: any) => candidates += `- Blog: ${d.title} (URL: /blog/${d.slug})\n`);
+    products.docs.forEach((d: any) => candidates += `- Product: ${d.name} (URL: /products/${d.slug})\n`);
+
+    const prompt = `
+    Analyze the provided content and suggest 3-5 relevant internal links from the "AVAILABLE LINKS" list.
+    
+    Rules:
+    1. Only suggest links that are highly relevant to the content topics.
+    2. Suggest natural "anchor text" that could be used in the article.
+    3. Return ONLY a JSON array. No markdown formatting.
+    
+    Format: [{"text": "anchor text", "url": "/url", "reason": "explanation"}]
+
+    CONTENT:
+    ${content.substring(0, 3000)}
+
+    ${candidates}
+    `;
+
+    const response = await this.generateContent(prompt, "You are an SEO expert. Return only raw JSON array.");
+    
+    try {
+        // Clean response (remove markdown code blocks if any)
+        const cleanJson = response.replace(/```json/g, '').replace(/```/g, '').trim();
+        return JSON.parse(cleanJson);
+    } catch (e) {
+        console.error("Failed to parse internal links JSON:", e);
+        return [];
+    }
+  }
 }

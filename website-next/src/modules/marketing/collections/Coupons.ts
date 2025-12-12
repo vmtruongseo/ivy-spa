@@ -52,6 +52,14 @@ const Coupons: CollectionConfig = {
       },
     },
     {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description: 'Image for marketing purposes (e.g. Home Slider)',
+      },
+    },
+    {
       name: 'type',
       type: 'select',
       options: [

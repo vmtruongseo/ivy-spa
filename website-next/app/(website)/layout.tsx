@@ -17,6 +17,7 @@ import { ChatWidget } from '@/src/modules/support/components/ChatWidget';
 import { getNavigation } from '@/src/modules/core/api/getNavigation';
 import { getLocations } from '@/src/modules/core/api/getLocations';
 import { getFinanceSettings } from '@/src/modules/core/api/getFinanceSettings';
+import { getPayloadClient } from "@/lib/payload";
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -92,13 +93,15 @@ export default async function WebsiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [headerNav, footer1, footer2, footer3, locations, financeSettings] = await Promise.all([
+  const payload = await getPayloadClient();
+  const [headerNav, footer1, footer2, footer3, locations, financeSettings, marketingSettings] = await Promise.all([
     getNavigation('header'),
     getNavigation('footer-1'),
     getNavigation('footer-2'),
     getNavigation('footer-3'),
     getLocations(),
     getFinanceSettings(),
+    payload.findGlobal({ slug: 'marketing-settings' }),
   ]);
 
   return (
@@ -127,7 +130,7 @@ export default async function WebsiteLayout({
             />
             <MobileBottomNav />
             <QuickContactDock />
-            <ClientOverlays locations={locations} />
+            <ClientOverlays locations={locations} marketingSettings={marketingSettings} />
             <InstallPrompt />
             <ChatWidget />
           </div>

@@ -23,19 +23,50 @@ const extractTextFromLexical = (node: any): string => {
   return '';
 };
 
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
+
 export const metadata: Metadata = {
   title: 'Bảng Giá Dịch Vụ | IVY Beauty & Spa',
   description: 'Bảng giá chi tiết các dịch vụ chăm sóc da, điều trị, phun xăm và spa tại IVY Beauty & Spa. Cam kết minh bạch, không phát sinh chi phí.',
 };
 
 export default async function PricingPage() {
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch Pricing Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'pricing',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching pricing page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
+
+  // Fallback to hardcoded logic
   let services: Service[] = SERVICES;
   let categories: ServiceCategory[] = CATEGORIES;
   let promotions: PromotionItem[] = [];
 
   try {
-    const payload = await getPayloadClient();
-
     const [serviceDocsResult, categoryDocsResult, couponDocsResult, giftCardDocsResult] = await Promise.all([
       // Fetch Services
       payload.find({

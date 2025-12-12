@@ -8,7 +8,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Checkbox } from '@/components/ui/checkbox';
+import { Checkbox } from "@/components/ui/checkbox";
+import AddToHomeSlider from '@/components/admin/AddToHomeSlider';
+import MediaPicker from '@/app/(webapp)/webapp/(general)/content/media/_components/MediaPicker';
+import Image from "next/image";
+import { Media } from "@/payload-types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Trash, Plus, Check, ChevronsUpDown } from 'lucide-react';
 import { createPackage, updatePackage } from '@/actions/service-ops';
@@ -30,6 +34,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import LexicalEditor from '@/components/editor/LexicalEditor';
 
 // Schema definition
 const packageSchema = z.object({
@@ -39,6 +44,7 @@ const packageSchema = z.object({
   description: z.string().optional(),
   validityDays: z.coerce.number().min(1),
   isOutcomeBased: z.boolean(),
+  image: z.any().optional(), // Add image field
   items: z.array(z.object({
     type: z.enum(['service', 'product']),
     id: z.string().min(1, "Item is required"),
@@ -70,6 +76,7 @@ export default function PackageBuilder({ services, products, categories, initial
       description: typeof initialData.description === 'object' ? (initialData.description.en || initialData.description.vi || '') : initialData.description,
       validityDays: initialData.validityDays,
       isOutcomeBased: initialData.isOutcomeBased,
+      image: initialData.image,
       items: initialData.items?.map((item: any) => ({
         type: item.item.relationTo === 'services' ? 'service' : 'product',
         id: typeof item.item.value === 'object' ? item.item.value.id : item.item.value,
@@ -93,6 +100,21 @@ export default function PackageBuilder({ services, products, categories, initial
   const watchedItems = useWatch({
     control,
     name: "items",
+  });
+
+  const watchedImage = useWatch({
+    control,
+    name: "image",
+  });
+
+  const watchedName = useWatch({
+    control,
+    name: "name",
+  });
+
+  const watchedDescription = useWatch({
+    control,
+    name: "description",
   });
 
   useEffect(() => {
@@ -121,6 +143,7 @@ export default function PackageBuilder({ services, products, categories, initial
         originalPrice: data.originalPrice,
         validityDays: data.validityDays,
         isOutcomeBased: data.isOutcomeBased,
+        image: typeof data.image === 'object' && data.image !== null ? (data.image as Media).id : data.image,
         items: data.items.map(item => ({
           item: {
             relationTo: item.type === 'service' ? 'services' : 'products',
@@ -176,7 +199,20 @@ export default function PackageBuilder({ services, products, categories, initial
 
               <div className="space-y-2">
                 <Label htmlFor="description">Description</Label>
-                <Textarea id="description" {...register("description")} placeholder="Describe what's included..." />
+                <Controller
+                  control={control}
+                  name="description"
+                  render={({ field }) => (
+                    <div className="border rounded-md min-h-[200px]">
+                      <LexicalEditor
+                        initialValue={field.value}
+                        onChange={(editorState) => {
+                          field.onChange(editorState);
+                        }}
+                      />
+                    </div>
+                  )}
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -320,6 +356,21 @@ export default function PackageBuilder({ services, products, categories, initial
               {errors.items && <p className="text-sm text-red-500">{errors.items.message}</p>}
             </CardContent>
           </Card>
+
+          {/* Add to Home Slider Section */}
+          <AddToHomeSlider
+            title={watchedName || ''}
+            description={watchedDescription || ''}
+            image={watchedImage}
+            link={`/packages/${initialData?.id}`}
+            label="View Package"
+            disabled={!isEditing}
+          />
+          {!isEditing && (
+            <p className="text-xs text-muted-foreground ml-1">
+              Save the package first to add it to the Home Slider.
+            </p>
+          )}
         </div>
 
         {/* Right Column: Configuration */}
@@ -329,6 +380,30 @@ export default function PackageBuilder({ services, products, categories, initial
               <CardTitle>Configuration</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label>Package Image</Label>
+                <Controller
+                  control={control}
+                  name="image"
+                  render={({ field }) => (
+                    <MediaPicker
+                      value={field.value}
+                      onSelect={field.onChange}
+                    />
+                  )}
+                />
+                {watchedImage && (typeof watchedImage !== 'string' ? (watchedImage as Media).url : null) && (
+                  <div className="relative w-full h-48 border rounded bg-gray-50 mt-2 overflow-hidden">
+                    <Image
+                      src={(watchedImage as Media).url || ''}
+                      alt="Preview"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+              </div>
+
               <div className="space-y-2">
                 <Label>Validity (Days)</Label>
                 <Input type="number" {...register("validityDays")} />

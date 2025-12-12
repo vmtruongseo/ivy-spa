@@ -4,11 +4,17 @@ import React from "react";
 import { MessageCircle, Facebook, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function ContactAlternative() {
+interface ContactAlternativeProps {
+  title?: string;
+}
+
+export default function ContactAlternative({ 
+  title = "Kênh Hỗ Trợ Khác" 
+}: ContactAlternativeProps) {
   return (
     <section className="py-16 bg-ivy-primary/5">
       <div className="container mx-auto px-6 text-center">
-        <h2 className="font-playfair text-3xl font-bold text-ivy-ink mb-8">Kênh Hỗ Trợ Khác</h2>
+        <h2 className="font-playfair text-3xl font-bold text-ivy-ink mb-8">{title}</h2>
         <div className="flex flex-wrap justify-center gap-6">
           <Button variant="outline" className="h-14 px-8 gap-3 bg-white hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200">
             <Facebook className="w-6 h-6" />

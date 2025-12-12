@@ -21,7 +21,7 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
 
   if (!promotion) notFound();
 
-  const title = (promotion.title as any)?.en || (typeof promotion.title === 'string' ? promotion.title : 'Untitled');
+  const title = promotion.title || 'Untitled';
 
   return (
     <div className="space-y-6">
@@ -31,7 +31,7 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
         backHref="/webapp/marketing/promotions"
         action={{
           label: "Edit Promotion",
-          href: `/webapp/marketing/promotions/${id}/edit` // Placeholder
+          href: `/webapp/marketing/promotions/${id}/edit`
         }}
       />
 

@@ -60,6 +60,12 @@ const Locations: CollectionConfig = {
       type: 'email',
     },
     {
+      name: 'openingHours',
+      type: 'text',
+      localized: true,
+      label: 'Opening Hours (Summary)',
+    },
+    {
       name: 'mapUrl',
       type: 'text',
     },

@@ -34,7 +34,7 @@ export default function ConsentFormPreview({ form }: ConsentFormPreviewProps) {
         </div>
       </div>
 
-      <div className="bg-gray-100 p-8 rounded-lg overflow-y-auto flex-1">
+      <div className="bg-gray-100 p-2 md:p-8 rounded-lg overflow-y-auto flex-1">
         <ConsentDocumentLayout 
             title={form.title}
             content={form.content}

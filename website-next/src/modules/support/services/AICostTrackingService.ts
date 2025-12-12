@@ -18,11 +18,22 @@ import { getPayloadClient } from '@/lib/payload'
  * Updated: Dec 2025
  */
 const PRICING_RATES = {
-  // OpenAI
-  'gpt-4o': { input: 0.0025, output: 0.010, per1k: 0.004 }, // Average
+  // OpenAI - GPT-5 Series (Latest Dec 2025)
+  'gpt-5.2': { input: 0.005, output: 0.020, per1k: 0.010 }, // Best for coding & agents
+  'gpt-5.2-pro': { input: 0.010, output: 0.040, per1k: 0.020 }, // High precision
+  'gpt-5.1': { input: 0.003, output: 0.012, per1k: 0.006 }, // Reasoning
+  'gpt-5': { input: 0.003, output: 0.012, per1k: 0.006 }, // Previous generation
+  'gpt-5-mini': { input: 0.00015, output: 0.0006, per1k: 0.0004 }, // Cost efficient
+  
+  // OpenAI - GPT-4 Series
+  'gpt-4.1': { input: 0.002, output: 0.008, per1k: 0.004 }, // Smartest non-reasoning
+  'gpt-4o': { input: 0.0025, output: 0.010, per1k: 0.004 }, // Legacy flagship
   'gpt-4o-mini': { input: 0.00015, output: 0.0006, per1k: 0.0004 },
-  'o1-preview': { input: 0.015, output: 0.060, per1k: 0.025 }, // Thinking mode
+  
+  // Reasoning Models
+  'o1': { input: 0.015, output: 0.060, per1k: 0.025 }, 
   'o1-mini': { input: 0.003, output: 0.012, per1k: 0.006 },
+  'o3-mini': { input: 0.0011, output: 0.0044, per1k: 0.002 },
 
   // Google Gemini
   'gemini-2.0-flash-exp': { input: 0, output: 0, per1k: 0 }, // Free tier

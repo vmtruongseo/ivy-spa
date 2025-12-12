@@ -13,7 +13,7 @@ export const CTABlock = ({ block }: { block: any }) => {
 
   return (
     <section className="relative py-20 text-white overflow-hidden">
-      {backgroundImage ? (
+      {backgroundImage && typeof backgroundImage === 'object' && 'url' in backgroundImage ? (
         <div className="absolute inset-0 z-0">
           <Image
             src={backgroundImage.url}

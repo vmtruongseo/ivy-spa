@@ -13,6 +13,8 @@ const buttonVariants = cva(
           "bg-ivy-primary text-ivy-ink border border-ivy-primary hover:bg-ivy-primary-dark hover:border-ivy-primary-dark hover:-translate-y-0.5 hover:shadow-ivy-md",
         secondary:
           "bg-ivy-primary-light text-ivy-primary border border-ivy-primary-light hover:bg-ivy-primary-subtle hover:border-ivy-primary",
+        destructive:
+          "bg-ivy-error text-white border border-ivy-error hover:bg-red-600 hover:border-red-600 hover:-translate-y-0.5 hover:shadow-ivy-md",
         outline:
           "bg-transparent text-ivy-primary border border-[rgba(10,186,181,0.3)] hover:bg-ivy-primary hover:text-ivy-ink hover:border-ivy-primary",
         ghost:

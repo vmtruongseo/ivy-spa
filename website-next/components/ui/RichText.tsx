@@ -91,11 +91,15 @@ const serializeLexical = (node: any): React.ReactNode => {
       return text;
 
     case 'link':
+    case 'autolink':
        return (
         <Link key={Math.random()} href={node.fields?.url || '#'} target={node.fields?.newTab ? '_blank' : undefined} className="text-ivy-primary hover:underline font-medium">
            {node.children?.map((child: any, i: number) => <React.Fragment key={i}>{serializeLexical(child)}</React.Fragment>)}
         </Link>
        );
+
+    case 'linebreak':
+      return <br key={Math.random()} />;
     
     case 'upload':
       // Handle image uploads if fields exist

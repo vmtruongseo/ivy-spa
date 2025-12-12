@@ -9,9 +9,15 @@ import { cn } from "@/lib/utils";
 
 interface ContactLocationsProps {
   locations?: Location[];
+  title?: string;
+  description?: string;
 }
 
-export default function ContactLocations({ locations = [] }: ContactLocationsProps) {
+export default function ContactLocations({ 
+  locations = [],
+  title = "{count} Chi Nhánh Tại Canada",
+  description = "Tất cả chi nhánh đều được trang bị cơ sở vật chất hiện đại và đội ngũ chuyên gia giàu kinh nghiệm."
+}: ContactLocationsProps) {
   const { openBooking } = useBooking();
 
   if (locations.length === 0) {
@@ -26,10 +32,10 @@ export default function ContactLocations({ locations = [] }: ContactLocationsPro
     <div className="space-y-8" id="branch-locations">
       <div>
         <h2 className="font-playfair text-3xl font-bold text-ivy-ink mb-3">
-          {locations.length} Chi Nhánh Tại Canada
+          {title.replace('{count}', locations.length.toString())}
         </h2>
         <p className="text-gray-600 font-futura">
-          Tất cả chi nhánh đều được trang bị cơ sở vật chất hiện đại và đội ngũ chuyên gia giàu kinh nghiệm.
+          {description}
         </p>
       </div>
 
@@ -47,13 +53,13 @@ export default function ContactLocations({ locations = [] }: ContactLocationsPro
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
               <div className="space-y-4 flex-1">
                 <h3 className="font-playfair text-xl font-bold text-ivy-ink">
-                  IVY Beauty & Spa - {loc.name.vi}
+                  IVY Beauty & Spa - {typeof loc.name === 'string' ? loc.name : loc.name?.vi}
                 </h3>
 
                 <div className="space-y-3 font-futura text-sm text-gray-600">
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-ivy-primary flex-shrink-0 mt-0.5" />
-                    <span>{loc.address.full.vi}</span>
+                    <span>{typeof loc.address?.full === 'string' ? loc.address.full : loc.address?.full?.vi}</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Phone className="w-5 h-5 text-ivy-primary flex-shrink-0" />
@@ -61,7 +67,7 @@ export default function ContactLocations({ locations = [] }: ContactLocationsPro
                   </div>
                   <div className="flex items-start gap-3">
                     <Clock className="w-5 h-5 text-ivy-primary flex-shrink-0 mt-0.5" />
-                    <span>{loc.hours?.vi}</span>
+                    <span>{typeof loc.hours === 'string' ? loc.hours : loc.hours?.vi}</span>
                   </div>
                 </div>
               </div>

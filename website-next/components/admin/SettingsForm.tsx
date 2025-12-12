@@ -158,6 +158,7 @@ export function SettingsForm({
     enableAnalytics: moduleConfig?.enableAnalytics ?? false,
     enableIntegrations: moduleConfig?.enableIntegrations ?? false,
     enableSupport: moduleConfig?.enableSupport ?? false,
+    enableJourneyTracker: moduleConfig?.enableJourneyTracker ?? true,
     facilityType: moduleConfig?.facilityType || 'spa',
   })
 
@@ -729,6 +730,22 @@ export function SettingsForm({
                   <Switch 
                     checked={moduleData.enableEmr}
                     onCheckedChange={(checked) => setModuleData({...moduleData, enableEmr: checked})}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between space-x-2 border p-4 rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <Activity className="h-6 w-6 text-purple-500" />
+                    <div className="space-y-0.5">
+                      <Label className="text-base">Journey Tracker</Label>
+                      <div className="text-sm text-muted-foreground">
+                        Show Wait Time, Turnaround Time in Booking Details.
+                      </div>
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={moduleData.enableJourneyTracker}
+                    onCheckedChange={(checked) => setModuleData({...moduleData, enableJourneyTracker: checked})}
                   />
                 </div>
               </div>

@@ -35,11 +35,11 @@ export function StickyBookingBar({ serviceName, price, serviceId }: StickyBookin
   return (
     <div 
       className={cn(
-        "fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] z-50 transition-transform duration-300 transform",
+        "fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] z-50 transition-transform duration-300 transform pb-[env(safe-area-inset-bottom)]",
         isVisible ? "translate-y-0" : "translate-y-full"
       )}
     >
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <div className="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
         <div className="hidden md:block">
           <h3 className="font-playfair font-bold text-spa-ink text-lg">{serviceName}</h3>
           <p className="text-spa-primary font-bold">{format(price)}</p>

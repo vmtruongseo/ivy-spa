@@ -13,11 +13,11 @@ export async function GET(req: NextRequest) {
     const payload = await getPayloadClient();
 
     const aftercare = await payload.find({
-      collection: 'treatment-instructions',
+      collection: 'instructions',
       where: {
         and: [
-          { service: { equals: serviceId } },
-          { type: { equals: 'after-care' } },
+          { relatedServices: { equals: serviceId } },
+          { type: { equals: 'post-treatment' } },
         ],
       },
     });

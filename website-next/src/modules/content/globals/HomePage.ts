@@ -8,6 +8,15 @@ export const HomePage: GlobalConfig = {
   },
   fields: [
     {
+      name: 'title',
+      type: 'text',
+      label: 'Page Title',
+      localized: true,
+      admin: {
+        description: 'The title of the page (used for SEO and browser tab)',
+      },
+    },
+    {
       name: 'heroSlides',
       type: 'array',
       label: 'Hero Slider',
@@ -28,6 +37,16 @@ export const HomePage: GlobalConfig = {
           name: 'image',
           type: 'upload',
           relationTo: 'media',
+          localized: true,
+          admin: {
+            condition: (_, siblingData) => siblingData?.type === 'image',
+          },
+        },
+        {
+          name: 'imageUrl',
+          type: 'text',
+          label: 'External Image URL (Optional)',
+          localized: true,
           admin: {
             condition: (_, siblingData) => siblingData?.type === 'image',
           },
@@ -36,6 +55,7 @@ export const HomePage: GlobalConfig = {
           name: 'videoUrl',
           type: 'text',
           label: 'Video URL (Local or External)',
+          localized: true,
           admin: {
             condition: (_, siblingData) => siblingData?.type === 'video',
           },
@@ -43,8 +63,8 @@ export const HomePage: GlobalConfig = {
         {
           name: 'title',
           type: 'text',
-          localized: true,
           required: true,
+          localized: true,
         },
         {
           name: 'highlightText',
@@ -78,6 +98,7 @@ export const HomePage: GlobalConfig = {
             {
               name: 'url',
               type: 'text',
+              localized: true,
               admin: {
                 condition: (_, siblingData) => siblingData?.type === 'link',
               },
@@ -105,6 +126,7 @@ export const HomePage: GlobalConfig = {
             {
               name: 'url',
               type: 'text',
+              localized: true,
               admin: {
                 condition: (_, siblingData) => siblingData?.type === 'link',
               },

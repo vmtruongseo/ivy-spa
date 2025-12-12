@@ -24,9 +24,9 @@ export async function GET() {
 
       // Check if instructions already exist
       const existing = await payload.find({
-        collection: 'treatment-instructions',
+        collection: 'instructions',
         where: {
-          service: { equals: service.id },
+          relatedServices: { equals: service.id },
         },
       });
 
@@ -41,53 +41,81 @@ export async function GET() {
       // Create Pre-Treatment (English first)
       try {
         const pre = await payload.create({
-          collection: 'treatment-instructions',
+          collection: 'instructions',
           data: {
             title: `Pre-Treatment Guide: ${serviceNameEn}`,
             type: 'pre-treatment',
-            service: [service.id],
-            description_text: 'Please arrive 15 minutes early. Avoid alcohol 24 hours before treatment.',
-            // description: {
-            //     root: {
-            //     type: 'root',
-            //     children: [
-            //         {
-            //         type: 'paragraph',
-            //         children: [
-            //             {
-            //             type: 'text',
-            //             detail: 0,
-            //             format: 0,
-            //             mode: 'normal',
-            //             style: '',
-            //             text: 'Please arrive 15 minutes early. Avoid alcohol 24 hours before treatment.',
-            //             version: 1,
-            //             },
-            //         ],
-            //         direction: 'ltr',
-            //         format: '',
-            //         indent: 0,
-            //         textFormat: 0,
-            //         version: 1,
-            //         },
-            //     ],
-            //     direction: 'ltr',
-            //     format: '',
-            //     indent: 0,
-            //     version: 1,
-            //     },
-            // },
+            relatedServices: [service.id],
+            content: {
+                root: {
+                type: 'root',
+                children: [
+                    {
+                    type: 'paragraph',
+                    children: [
+                        {
+                        type: 'text',
+                        detail: 0,
+                        format: 0,
+                        mode: 'normal',
+                        style: '',
+                        text: 'Please arrive 15 minutes early. Avoid alcohol 24 hours before treatment.',
+                        version: 1,
+                        },
+                    ],
+                    direction: 'ltr',
+                    format: '',
+                    indent: 0,
+                    textFormat: 0,
+                    version: 1,
+                    },
+                ],
+                direction: 'ltr',
+                format: '',
+                indent: 0,
+                version: 1,
+                },
+            },
           },
           locale: 'en',
         });
 
         // Update with Vietnamese
         await payload.update({
-          collection: 'treatment-instructions',
+          collection: 'instructions',
           id: pre.id,
           data: {
             title: `Hướng dẫn trước điều trị: ${serviceNameVi}`,
-            description_text: 'Vui lòng đến sớm 15 phút. Tránh uống rượu bia 24 giờ trước khi điều trị.',
+            content: {
+                root: {
+                type: 'root',
+                children: [
+                    {
+                    type: 'paragraph',
+                    children: [
+                        {
+                        type: 'text',
+                        detail: 0,
+                        format: 0,
+                        mode: 'normal',
+                        style: '',
+                        text: 'Vui lòng đến sớm 15 phút. Tránh uống rượu bia 24 giờ trước khi điều trị.',
+                        version: 1,
+                        },
+                    ],
+                    direction: 'ltr',
+                    format: '',
+                    indent: 0,
+                    textFormat: 0,
+                    version: 1,
+                    },
+                ],
+                direction: 'ltr',
+                format: '',
+                indent: 0,
+                version: 1,
+                },
+            },
             // description: {
             //     root: {
             //     type: 'root',
@@ -147,12 +175,41 @@ export async function GET() {
       // Create After-Care (English first)
       try {
         const post = await payload.create({
-          collection: 'treatment-instructions',
+          collection: 'instructions',
           data: {
             title: `Aftercare Guide: ${serviceNameEn}`,
-            type: 'after-care',
-            service: [service.id],
-            description_text: 'Keep the area clean and dry. Avoid direct sunlight for 48 hours.',
+            type: 'post-treatment',
+            relatedServices: [service.id],
+            content: {
+                root: {
+                type: 'root',
+                children: [
+                    {
+                    type: 'paragraph',
+                    children: [
+                        {
+                        type: 'text',
+                        detail: 0,
+                        format: 0,
+                        mode: 'normal',
+                        style: '',
+                        text: 'Keep the area clean and dry. Avoid direct sunlight for 48 hours.',
+                        version: 1,
+                        },
+                    ],
+                    direction: 'ltr',
+                    format: '',
+                    indent: 0,
+                    textFormat: 0,
+                    version: 1,
+                    },
+                ],
+                direction: 'ltr',
+                format: '',
+                indent: 0,
+                version: 1,
+                },
+            },
             // description: {
             //     root: {
             //     type: 'root',
@@ -189,11 +246,40 @@ export async function GET() {
 
         // Update with Vietnamese
         await payload.update({
-          collection: 'treatment-instructions',
+          collection: 'instructions',
           id: post.id,
           data: {
             title: `Hướng dẫn chăm sóc sau điều trị: ${serviceNameVi}`,
-            description_text: 'Giữ vùng điều trị sạch sẽ và khô ráo. Tránh ánh nắng trực tiếp trong 48 giờ.',
+            content: {
+                root: {
+                type: 'root',
+                children: [
+                    {
+                    type: 'paragraph',
+                    children: [
+                        {
+                        type: 'text',
+                        detail: 0,
+                        format: 0,
+                        mode: 'normal',
+                        style: '',
+                        text: 'Giữ vùng điều trị sạch sẽ và khô ráo. Tránh ánh nắng trực tiếp trong 48 giờ.',
+                        version: 1,
+                        },
+                    ],
+                    direction: 'ltr',
+                    format: '',
+                    indent: 0,
+                    textFormat: 0,
+                    version: 1,
+                    },
+                ],
+                direction: 'ltr',
+                format: '',
+                indent: 0,
+                version: 1,
+                },
+            },
             // description: {
             //     root: {
             //     type: 'root',

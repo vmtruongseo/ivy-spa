@@ -14,9 +14,12 @@ import { Switch } from '@/components/ui/switch';
 import { updateCoupon } from '@/actions/marketing';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { Coupon, MarketingTemplate } from '@/payload-types';
+import { Coupon, MarketingTemplate, Media } from '@/payload-types';
 import { ArrowLeft, Save, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import MediaPicker from '@/app/(webapp)/webapp/(general)/content/media/_components/MediaPicker';
+import AddToHomeSlider from '@/components/admin/AddToHomeSlider';
+import Image from 'next/image';
 
 const couponSchema = z.object({
   code: z.string().min(1, "Code is required"),
@@ -30,6 +33,7 @@ const couponSchema = z.object({
   usageLimit: z.coerce.number().optional(),
   isActive: z.boolean().optional(),
   template: z.string().optional(),
+  image: z.any().optional(),
 });
 
 type CouponFormValues = z.infer<typeof couponSchema>;
@@ -48,7 +52,7 @@ export default function CouponEditor({ coupon, templates }: CouponEditorProps) {
     return field?.vi || field?.en || '';
   };
 
-  const { register, control, handleSubmit, formState: { errors } } = useForm<CouponFormValues>({
+  const { register, control, handleSubmit, watch, formState: { errors } } = useForm<CouponFormValues>({
     resolver: zodResolver(couponSchema),
     defaultValues: {
       code: coupon.code,
@@ -63,14 +67,20 @@ export default function CouponEditor({ coupon, templates }: CouponEditorProps) {
       isActive: coupon.isActive || false,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       template: ((coupon as any).presentation?.template as MarketingTemplate)?.id || ((coupon as any).presentation?.template as string) || '',
+      image: (coupon as any).image,
     },
   });
+
+  const watchedImage = watch('image');
+  const watchedTitle = watch('title');
+  const watchedDescription = watch('description');
 
   const onSubmit = async (data: CouponFormValues) => {
     setIsLoading(true);
     try {
       const payload = {
         ...data,
+        image: typeof data.image === 'object' ? data.image?.id : data.image,
         presentation: {
           template: data.template || null,
         }
@@ -136,7 +146,7 @@ export default function CouponEditor({ coupon, templates }: CouponEditorProps) {
               <CardTitle>Appearance</CardTitle>
               <CardDescription>Select a visual style for this coupon.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="template">Template</Label>
                 <Controller
@@ -159,8 +169,42 @@ export default function CouponEditor({ coupon, templates }: CouponEditorProps) {
                   )}
                 />
               </div>
+
+              <div className="space-y-2">
+                <Label>Marketing Image</Label>
+                <Controller
+                  control={control}
+                  name="image"
+                  render={({ field }) => (
+                    <MediaPicker
+                      value={field.value}
+                      onSelect={field.onChange}
+                    />
+                  )}
+                />
+                {watchedImage && (typeof watchedImage !== 'string' ? (watchedImage as Media).url : null) && (
+                  <div className="relative w-full h-48 border rounded bg-gray-50 mt-2 overflow-hidden">
+                    <Image
+                      src={(watchedImage as Media).url || ''}
+                      alt="Preview"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+              </div>
             </CardContent>
           </Card>
+
+          {/* Add to Home Slider Section */}
+          <AddToHomeSlider
+            title={watchedTitle || ''}
+            description={watchedDescription || ''}
+            image={watchedImage}
+            link={`/coupons/${coupon.id}`}
+            label="Get Coupon"
+            disabled={false}
+          />
 
           <Card>
             <CardHeader>

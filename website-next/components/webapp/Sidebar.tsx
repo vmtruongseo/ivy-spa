@@ -6,6 +6,8 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import {
+  LayoutTemplate,
+  File,
   LayoutDashboard,
   Calendar,
   ShoppingBag,
@@ -64,7 +66,8 @@ import {
   Pill,
   CalendarClock,
   DoorOpen,
-  Gift
+  Gift,
+  ShieldCheck
 } from "lucide-react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import PushNotificationBell from "@/components/PushNotificationBell"
@@ -91,6 +94,7 @@ type MenuItem = {
   roles: string[]
   exact?: boolean
   module?: string
+  pinned?: boolean
 }
 
 type MenuSection = {
@@ -101,10 +105,10 @@ type MenuSection = {
 const MENU_ITEMS: MenuSection[] = [
   {
     items: [
+      { label: "Calendar", href: "/webapp/calendar", icon: Calendar, roles: ['all'], pinned: true },
       { label: "Dashboard", href: "/webapp/dashboard", icon: LayoutDashboard, roles: ['all'], exact: true },
       { label: "Analytics", href: "/webapp/reports/analytics", icon: BarChart, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAnalytics' },
       { label: "Daily Report", href: "/webapp/reports/daily", icon: FileText, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAnalytics' },
-      { label: "Calendar", href: "/webapp/calendar", icon: Calendar, roles: ['all'] },
     ]
   },
   {
@@ -145,6 +149,16 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Galleries", href: "/webapp/content/galleries", icon: GalleryHorizontal, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "FAQs", href: "/webapp/content/faqs", icon: HelpCircle, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Partners", href: "/webapp/content/partners", icon: Handshake, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+    ]
+  },
+  {
+    title: "Website Management",
+    items: [
+      { label: "Home Slider", href: "/webapp/content/home-slider", icon: LayoutTemplate, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Pages", href: "/webapp/content/pages", icon: File, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Blocks", href: "/webapp/content/blocks", icon: Box, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Menus", href: "/webapp/content/menus", icon: Menu, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Cookie Consent", href: "/webapp/settings/cookies", icon: ShieldCheck, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
     ]
   },
   {
@@ -214,7 +228,7 @@ const MENU_ITEMS: MenuSection[] = [
     items: [
       { label: "Users", href: "/webapp/users", icon: UserCog, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Roles", href: "/webapp/settings/roles", icon: BadgeCheck, roles: ['super-manager', 'admin', 'super-admin'] },
-      { label: "Locations", href: "/webapp/settings/locations", icon: MapPin, roles: ['super-manager', 'admin', 'super-admin'] },
+      { label: "Locations", href: "/webapp/locations", icon: MapPin, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Modules", href: "/webapp/modules", icon: Package, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Preferences", href: "/webapp/preferences", icon: User, roles: ['all'] },
       { label: "Settings", href: "/webapp/settings", icon: Settings, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
@@ -226,6 +240,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
   const pathname = usePathname()
   const { t } = useLanguage()
   const { isCollapsed, toggleSidebar, isMobileOpen, closeMobileSidebar } = useSidebar()
+  const [isHovered, setIsHovered] = useState(false)
   
   // State for collapsible sections - Accordion mode
   const [openSection, setOpenSection] = useState<string | null>(null)
@@ -276,17 +291,20 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
         />
       )}
 
-      <aside className={cn(
+      <aside 
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className={cn(
         "fixed md:sticky top-0 z-50 h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col transition-all duration-300",
-        isCollapsed ? "w-16" : "w-64",
+        (isCollapsed && !isHovered) ? "w-16" : "w-64",
         isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
       )}>
         {/* Header / Logo */}
         <div className={cn(
           "h-16 flex items-center border-b border-gray-200 dark:border-gray-800",
-          isCollapsed ? "justify-center px-2" : "justify-between px-6"
+          (isCollapsed && !isHovered) ? "justify-center px-2" : "justify-between px-6"
         )}>
-           {!isCollapsed ? (
+           {(!isCollapsed || isHovered) ? (
              <div className="relative h-10 w-32">
                 <Image 
                   src="/assets/images/logo.svg" 
@@ -311,7 +329,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
            <Button 
              variant="ghost" 
              size="icon" 
-             className={cn("hidden md:flex h-8 w-8", isCollapsed && "w-full")}
+             className={cn("hidden md:flex h-8 w-8", (isCollapsed && !isHovered) && "w-full")}
              onClick={toggleSidebar}
            >
              {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -328,7 +346,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
 
               return (
                 <div key={i} className="space-y-2">
-                  {section.title && !isCollapsed && (
+                  {section.title && (!isCollapsed || isHovered) && (
                     <button 
                       onClick={() => toggleSection(section.title!)}
                       className="w-full flex items-center justify-between px-4 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider hover:text-gray-700 dark:hover:text-gray-300 transition-colors group"
@@ -341,11 +359,11 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
                       )}
                     </button>
                   )}
-                  {section.title && isCollapsed && (
+                  {section.title && (isCollapsed && !isHovered) && (
                      <div className="h-px bg-gray-200 dark:bg-gray-800 mx-2 my-2" />
                   )}
                   
-                  {(isSectionOpen || isCollapsed) && (
+                  {(isSectionOpen || (isCollapsed && !isHovered)) && (
                   <div className="space-y-1">
                     {visibleItems.map((item) => {
                       const isActive = item.exact 
@@ -354,7 +372,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
                       
                       const Icon = item.icon
 
-                      if (isCollapsed) {
+                      if (isCollapsed && !isHovered) {
                         return (
                           <TooltipProvider key={item.href}>
                             <Tooltip delayDuration={0}>
@@ -412,14 +430,14 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
 
         <div className={cn(
             "border-t border-gray-200 dark:border-gray-800 space-y-4",
-            isCollapsed ? "p-2" : "p-4"
+            (isCollapsed && !isHovered) ? "p-2" : "p-4"
         )}>
           {/* Role Switcher - Only in Dev & Expanded */}
-          {!isCollapsed && (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'production') && (
+          {(!isCollapsed || isHovered) && (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'production') && (
             <RoleSwitcher />
           )}
 
-          <div className={cn("flex items-center gap-2", isCollapsed ? "flex-col" : "justify-between")}>
+          <div className={cn("flex items-center gap-2", (isCollapsed && !isHovered) ? "flex-col" : "justify-between")}>
              <ThemeToggle />
              <LanguageSwitcher />
              <PushNotificationBell />

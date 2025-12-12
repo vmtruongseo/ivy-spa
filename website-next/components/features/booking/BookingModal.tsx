@@ -37,17 +37,39 @@ interface BookingModalProps {
   initialServiceId?: string;
   initialCategoryId?: string;
   initialPackageId?: string;
+  initialDate?: Date | null;
+  initialTime?: string;
+  initialStaffId?: string;
   onSuccess?: () => void;
 }
 
-export function BookingModal({ isOpen, onClose, initialLocationId, initialServiceId, initialCategoryId, initialPackageId, onSuccess }: BookingModalProps) {
+export function BookingModal({ 
+  isOpen, 
+  onClose, 
+  initialLocationId, 
+  initialServiceId, 
+  initialCategoryId, 
+  initialPackageId, 
+  initialDate,
+  initialTime,
+  initialStaffId,
+  onSuccess 
+}: BookingModalProps) {
   const { data: session } = useSession();
 
   useEffect(() => {
     if (isOpen) {
-      console.log("BookingModal: Opened with props:", { initialLocationId, initialServiceId, initialCategoryId, initialPackageId });
+      console.log("BookingModal: Opened with props:", { 
+        initialLocationId, 
+        initialServiceId, 
+        initialCategoryId, 
+        initialPackageId,
+        initialDate,
+        initialTime,
+        initialStaffId
+      });
     }
-  }, [isOpen, initialLocationId, initialServiceId, initialCategoryId, initialPackageId]);
+  }, [isOpen, initialLocationId, initialServiceId, initialCategoryId, initialPackageId, initialDate, initialTime, initialStaffId]);
 
   const [step, setStep] = useState<BookingStep>(1);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -67,9 +89,9 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
   const [data, setData] = useState<BookingData>({
     locationId: initialLocationId || "",
     serviceIds: initialServiceId ? [initialServiceId] : [],
-    staffId: "",
-    date: null,
-    time: "",
+    staffId: initialStaffId || "",
+    date: initialDate || null,
+    time: initialTime || "",
     name: "",
     phone: "",
     email: "",
@@ -135,19 +157,32 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
   // Reset state when modal opens
   useEffect(() => {
     if (isOpen) {
-      setStep(1);
+      // If we have date/time/staff, jump to step 3 (Date & Time) or 2 (Service) depending on what's missing
+      // But usually we want to start from step 1 or 2.
+      // If date/time is provided, maybe we should still let user pick service first?
+      // Let's stick to step 1 for now, or maybe step 2 if location is set.
+      
+      let startStep: BookingStep = 1;
+      if (initialLocationId) startStep = 2;
+      // If we have date/time/staff (Quick Create), we might want to jump to Service selection (Step 2)
+      // because Location is likely implied or we can default it.
+      
+      setStep(startStep);
       setIsSuccess(false);
       setData((prev) => ({
         ...prev,
         locationId: initialLocationId || prev.locationId,
         serviceIds: initialServiceId ? [initialServiceId] : prev.serviceIds,
+        staffId: initialStaffId || prev.staffId,
+        date: initialDate || prev.date,
+        time: initialTime || prev.time,
         // Pre-fill user data if logged in
         name: session?.user?.name || prev.name,
         email: session?.user?.email || prev.email,
         userId: session?.user?.id || undefined,
       }));
     }
-  }, [isOpen, initialLocationId, initialServiceId, initialCategoryId, session]);
+  }, [isOpen, initialLocationId, initialServiceId, initialCategoryId, initialDate, initialTime, initialStaffId, session]);
 
   const handleNext = async () => {
     if (step < 4) {
@@ -270,48 +305,60 @@ export function BookingModal({ isOpen, onClose, initialLocationId, initialServic
             className="relative w-full max-w-7xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50 shrink-0">
-              <h2 className="text-2xl font-playfair font-bold text-gray-900">Đặt Lịch Hẹn</h2>
-              <button
-                onClick={onClose}
-                className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500"
-              >
-                <X className="w-6 h-6" />
-              </button>
+            <div className="flex flex-col px-6 py-4 border-b border-gray-100 bg-gray-50/50 shrink-0 gap-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-playfair font-bold text-gray-900">Đặt Lịch Hẹn</h2>
+                <button
+                  onClick={onClose}
+                  className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              {/* Simple Steps Indicator */}
+              {!isSuccess && (
+                <div className="flex items-center justify-between w-full max-w-3xl mx-auto relative">
+                  {/* Connecting Line */}
+                  <div className="absolute top-4 left-0 w-full h-0.5 bg-gray-200 -z-0">
+                    <div 
+                        className="h-full bg-ivy-primary transition-all duration-300"
+                        style={{ width: `${((step - 1) / (STEPS.length - 1)) * 100}%` }}
+                    />
+                  </div>
+
+                  {STEPS.map((s) => (
+                    <div key={s.id} className="flex flex-col items-center relative z-10 group cursor-pointer" onClick={() => {
+                        // Allow clicking to go back to previous steps
+                        if (s.id < step) setStep(s.id as BookingStep);
+                    }}>
+                      <div className={cn(
+                        "w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 border-2",
+                        step >= s.id 
+                          ? "bg-ivy-primary text-white border-ivy-primary shadow-md scale-110" 
+                          : "bg-white text-gray-400 border-gray-200"
+                      )}>
+                        {step > s.id ? <CheckCircle2 className="w-5 h-5" /> : s.id}
+                      </div>
+                      <span className={cn(
+                        "text-[10px] mt-1 font-medium transition-colors duration-300 hidden sm:block bg-gray-50/50 px-1 rounded",
+                        step >= s.id ? "text-ivy-primary font-bold" : "text-gray-400"
+                      )}>
+                        {s.title}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Progress Bar (Mobile Only) */}
-            {!isSuccess && (
-              <div className="lg:hidden px-6 py-4 bg-white border-b border-gray-100">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-montserrat font-semibold text-ivy-primary">
-                    Bước {step}: {STEPS[step - 1].title}
-                  </span>
-                  <span className="text-xs font-medium text-gray-400">
-                    {step} / {STEPS.length}
-                  </span>
-                </div>
-                <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full bg-ivy-primary"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(step / STEPS.length) * 100}%` }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
-              </div>
-            )}
-
+            {/* Progress Bar (Mobile Only) - REMOVED as we have header steps now */}
+            
             {/* Body */}
             <div className="flex-1 overflow-hidden bg-gray-50/30 flex flex-col lg:flex-row">
               
-              {/* Left Sidebar - Steps (Desktop Only) */}
-              {!isSuccess && (
-                <div className="hidden lg:block w-[280px] border-r border-gray-100 bg-white p-6 overflow-y-auto shrink-0">
-                  <BookingSteps currentStep={step} />
-                </div>
-              )}
-
+              {/* Left Sidebar - Steps (Desktop Only) - REMOVED to simplify */}
+              
               {/* Main Content */}
               <div className="flex-1 overflow-y-auto p-4 md:p-6 transition-all duration-300">
                 <AnimatePresence mode="wait">

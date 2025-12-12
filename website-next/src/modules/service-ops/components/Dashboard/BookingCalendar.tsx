@@ -5,11 +5,15 @@ import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import useSWR from 'swr';
 import { 
   format, startOfWeek, addDays, isSameDay, parseISO, startOfDay, endOfDay, 
-  addWeeks, subWeeks, addHours, isWithinInterval,
+  addWeeks, subWeeks, addHours, addMinutes, isWithinInterval,
   startOfMonth, endOfMonth, addMonths, subMonths, eachDayOfInterval, endOfWeek
 } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, User, MapPin, Sun, Sunset, Moon, X, Plus, Phone, Mail, MessageCircle, List, Users } from 'lucide-react';
+import { 
+  ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, User, MapPin, 
+  Sun, Sunset, Moon, X, Plus, Phone, Mail, MessageCircle, List, Users,
+  CheckCircle2, UserCheck, PlayCircle, CheckCheck, XCircle, Ghost, HelpCircle
+} from 'lucide-react';
 import { cn, getLocalizedName } from '@/lib/utils';
 import {
   Dialog,
@@ -30,6 +34,7 @@ import {
 } from "@/components/ui/select";
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import { BookingModal } from '@/components/features/booking/BookingModal';
+import { QuickBookingDialog } from './QuickBookingDialog';
 import BookingDetailsCard from '@/modules/service-ops/components/Shared/BookingDetailsCard';
 import { useSession } from "next-auth/react";
 import { MultiStaffSelect } from "@/components/ui/multi-staff-select";
@@ -57,6 +62,7 @@ interface Booking {
   id: string;
   startTime: string;
   endTime: string;
+  duration?: number;
   service: {
     name: string;
     duration: number;
@@ -98,24 +104,36 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
   // Initialize state from URL params
   const initialDate = searchParams.get('date') ? parseISO(searchParams.get('date')!) : new Date();
   const paramView = searchParams.get('view');
-  const initialView = (paramView === 'staff' ? 'day' : (paramView as 'day' | 'week' | 'month')) || 'week';
+  const initialView = (paramView === 'staff' ? 'day' : (paramView === 'month' ? 'month' : (paramView as 'day' | 'week' | 'month'))) || 'week';
   const initialLocation = searchParams.get('location') || 'all';
   const initialShift = (searchParams.get('shift') as ShiftType) || 'all';
-  const initialStaffMode = searchParams.get('mode') === 'staff' || paramView === 'staff';
+  const initialStaffMode = searchParams.get('mode') ? searchParams.get('mode') === 'staff' : true;
   const initialStaffFilter = searchParams.get('staff') ? searchParams.get('staff')!.split(',') : [];
+  const initialShowFilters = searchParams.get('showFilters') === 'true';
 
   const [currentDate, setCurrentDate] = useState(initialDate);
-  const [view, setView] = useState<'day' | 'week' | 'month'>(initialView);
+  const [view, setView] = useState<'day' | 'week' | 'month'>(initialView as 'day' | 'week' | 'month');
   const [isStaffView, setIsStaffView] = useState(initialStaffMode);
+  const [showFilters, setShowFilters] = useState(initialShowFilters);
   const [staffFilter, setStaffFilter] = useState<string[]>(initialStaffFilter);
   const [shift, setShift] = useState<ShiftType>(initialShift);
   const [locationFilter, setLocationFilter] = useState<string>(initialLocation);
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
+  const [quickBooking, setQuickBooking] = useState<{ isOpen: boolean, date?: Date, time?: string, staffId?: string } | null>(null);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  // Sync state with URL params
+  useEffect(() => {
+    const show = searchParams.get('showFilters') === 'true';
+    if (show !== showFilters) setShowFilters(show);
+    
+    const loc = searchParams.get('location') || 'all';
+    if (loc !== locationFilter) setLocationFilter(loc);
+  }, [searchParams]);
   
   // RBAC: Filter Staff List
   const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
@@ -136,16 +154,22 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
   }
 
   const { data: locationsData } = useSWR('/api/locations?limit=100', fetcher);
-  let locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
+
+  let locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || [])
+    .filter((l: any) => l && (l.id || l._id))
+    .map((l: any) => ({ ...l, id: l.id || l._id }));
 
   // RBAC: Filter Locations
   // If user is branch manager or staff, they might be restricted to their location
   // For now, we assume 'location' field in user object handles this, or we restrict based on role
   if (!canViewAllLocations(userRoles) && session?.user?.location) {
      // Assuming session.user.location is an ID or object with ID
-     const userLocationId = typeof session.user.location === 'string' ? session.user.location : session.user.location?.id;
+     const userLocationId = typeof session.user.location === 'string' ? session.user.location : (session.user.location?.id || (session.user.location as any)?._id);
      if (userLocationId) {
-        locationsList = locationsList.filter(l => l.id === userLocationId);
+        const filtered = locationsList.filter(l => l.id === userLocationId);
+        if (filtered.length > 0) {
+            locationsList = filtered;
+        }
      }
   }
 
@@ -200,6 +224,11 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
         .filter(b => staffFilter.length === 0 || (b.staff?.id && staffFilter.includes(b.staff.id)))
     : undefined;
 
+  // Upcoming bookings for the right sidebar
+  const upcomingBookings = (bookings || [])
+    .filter(b => new Date(b.startTime) > new Date())
+    .sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime());
+
   const handleStatusUpdate = async (status: string) => {
     if (!selectedBooking) return;
     
@@ -248,6 +277,20 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
     mutate(); // Refresh calendar
     // Do not close modal here, let BookingModal show success screen
     // setIsBookingModalOpen(false); 
+    if (quickBooking) {
+        // If it was a quick booking, we might want to close the quick booking state
+        // But BookingModal handles its own close via onClose prop which we will wire up
+    }
+  };
+
+  const handleCellClick = (day: Date, hour: number, minute: number, staffId?: string) => {
+    const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+    setQuickBooking({
+        isOpen: true,
+        date: day,
+        time: timeString,
+        staffId: staffId
+    });
   };
 
   // Navigation
@@ -265,16 +308,20 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
 
   const today = () => setCurrentDate(new Date());
 
-  // Generate Time Slots based on Shift
-  const getHours = () => {
-    switch (shift) {
-      case 'morning': return [8, 9, 10, 11, 12];
-      case 'afternoon': return [12, 13, 14, 15, 16, 17];
-      case 'evening': return [17, 18, 19, 20, 21];
-      default: return Array.from({ length: 14 }, (_, i) => i + 8); // 8-21
+  // Generate Time Slots based on Shift (15 min intervals)
+  const getTimeSlots = () => {
+    const slots = [];
+    const startHour = shift === 'afternoon' ? 12 : (shift === 'evening' ? 17 : 8);
+    const endHour = shift === 'morning' ? 12 : (shift === 'afternoon' ? 17 : 21);
+    
+    for (let h = startHour; h < endHour; h++) {
+      for (let m = 0; m < 60; m += 15) {
+        slots.push({ hour: h, minute: m, label: `${h}:${m.toString().padStart(2, '0')}` });
+      }
     }
+    return slots;
   };
-  const hours = getHours();
+  const timeSlots = getTimeSlots();
   
   // Generate Days
   const days = view === 'month'
@@ -283,14 +330,16 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
       ? Array.from({ length: 7 }, (_, i) => addDays(startDate, i))
       : [currentDate];
 
-  const getBookingsForCell = (day: Date, hour: number) => {
+  const getBookingsForCell = (day: Date, hour: number, minute: number) => {
     if (!bookings) return [];
-    const cellStart = addHours(startOfDay(day), hour);
-    const cellEnd = addHours(cellStart, 1);
+    const cellStart = addMinutes(addHours(startOfDay(day), hour), minute);
+    const cellEnd = addMinutes(cellStart, 15);
 
     return bookings.filter(b => {
-      const bookingStart = parseISO(b.startTime);
-      return isWithinInterval(bookingStart, { start: cellStart, end: new Date(cellEnd.getTime() - 1) });
+        const bookingStart = parseISO(b.startTime);
+        // Check if booking starts in this cell OR overlaps significantly
+        // For now, just check if it starts in this cell to avoid duplicates
+        return isWithinInterval(bookingStart, { start: cellStart, end: new Date(cellEnd.getTime() - 1) });
     });
   };
 
@@ -301,185 +350,159 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'confirmed': return 'bg-green-100 text-green-800 border-green-200';
-      case 'pending': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'completed': return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'cancelled': return 'bg-red-100 text-red-800 border-red-200';
-      case 'no-show': return 'bg-gray-200 text-gray-600 border-gray-300';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'confirmed': return 'bg-[#E6F4EA] text-[#1E4620] border-[#CEEAD6] border-l-4 border-l-[#1E4620]';
+      case 'pending': return 'bg-[#FEF7E0] text-[#5C3B00] border-[#FEEFC3] border-l-4 border-l-[#F9A825]';
+      case 'checked-in': return 'bg-[#F3E8FD] text-[#4A148C] border-[#E1BEE7] border-l-4 border-l-[#7B1FA2]';
+      case 'processing': return 'bg-[#E3F2FD] text-[#0D47A1] border-[#BBDEFB] border-l-4 border-l-[#1565C0]';
+      case 'completed': return 'bg-[#F5F5F5] text-[#616161] border-[#E0E0E0] border-l-4 border-l-[#757575]';
+      case 'cancelled': return 'bg-[#FFEBEE] text-[#B71C1C] border-[#FFCDD2] border-l-4 border-l-[#C62828] opacity-75';
+      case 'no-show': return 'bg-gray-800 text-white border-gray-900 border-l-4 border-l-black opacity-75';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200 border-l-4 border-l-gray-400';
+    }
+  };
+
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case 'confirmed': return <CheckCircle2 className="w-3 h-3" />;
+      case 'pending': return <HelpCircle className="w-3 h-3" />;
+      case 'checked-in': return <UserCheck className="w-3 h-3" />;
+      case 'processing': return <PlayCircle className="w-3 h-3" />;
+      case 'completed': return <CheckCheck className="w-3 h-3" />;
+      case 'cancelled': return <XCircle className="w-3 h-3" />;
+      case 'no-show': return <Ghost className="w-3 h-3" />;
+      default: return <Clock className="w-3 h-3" />;
+    }
+  };
+
+  const getStatusLabel = (status: string) => {
+    switch (status) {
+      case 'confirmed': return 'Confirmed';
+      case 'pending': return 'Pending';
+      case 'checked-in': return 'Checked In';
+      case 'processing': return 'Processing';
+      case 'completed': return 'Completed';
+      case 'cancelled': return 'Cancelled';
+      case 'no-show': return 'No Show';
+      default: return status;
     }
   };
 
     const visibleStaff = staffList.filter((s: any) => staffFilter.length === 0 || staffFilter.includes(s.id));
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="flex h-full bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0">
       {/* Header */}
-      <div className="p-4 border-b border-gray-200 flex items-center justify-between bg-white">
-        <div className="flex items-center gap-4">
-          <h2 className="text-xl font-bold text-gray-900 font-playfair">
-            {format(currentDate, 'MMMM yyyy', { locale: vi })}
-          </h2>
-          <div className="flex items-center bg-gray-100 rounded-lg p-1">
-            <button 
-              onClick={() => setView('day')}
-              className={cn("px-3 py-1 rounded-md text-sm font-medium transition-colors", view === 'day' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
-            >
-              Ngày
-            </button>
-            <button 
-              onClick={() => setView('week')}
-              className={cn("px-3 py-1 rounded-md text-sm font-medium transition-colors", view === 'week' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
-            >
-              Tuần
-            </button>
-            <button 
-              onClick={() => setView('month')}
-              className={cn("px-3 py-1 rounded-md text-sm font-medium transition-colors", view === 'month' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
-            >
-              Tháng
-            </button>
-          </div>
+      <div className="p-4 border-b border-gray-200 flex flex-col gap-4 bg-white">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            {/* Left: Title & Nav */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full lg:w-auto">
+                <h2 className="text-xl font-bold text-gray-900 font-playfair min-w-[200px]">
+                    {format(currentDate, 'MMMM yyyy', { locale: vi })}
+                </h2>
+                <div className="flex items-center gap-1 bg-gray-50 rounded-lg p-0.5 border border-gray-200 w-full sm:w-auto justify-between sm:justify-start">
+                    <button onClick={prevPeriod} className="p-1.5 hover:bg-white hover:shadow-sm rounded-md text-gray-600 transition-all">
+                        <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button onClick={today} className="px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-white hover:shadow-sm rounded-md transition-all flex-1 sm:flex-none text-center">
+                        Today
+                    </button>
+                    <button onClick={nextPeriod} className="p-1.5 hover:bg-white hover:shadow-sm rounded-md text-gray-600 transition-all">
+                        <ChevronRight className="w-4 h-4" />
+                    </button>
+                </div>
+            </div>
 
-          {/* Staff View Toggle */}
-          <button 
-            onClick={() => setIsStaffView(!isStaffView)}
-            className={cn(
-              "ml-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 border",
-              isStaffView 
-                ? "bg-ivy-primary/10 text-ivy-primary border-ivy-primary/20" 
-                : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
-            )}
-            title="Chế độ xem theo nhân viên"
-          >
-            <Users className="w-4 h-4" />
-            <span className="hidden sm:inline">Group by Staff</span>
-          </button>
+            {/* Right: Actions */}
+            <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                 {/* Location Filter - Moved Outside */}
+                <div className="w-full sm:w-[180px]">
+                    <Select value={locationFilter} onValueChange={setLocationFilter}>
+                        <SelectTrigger className="w-full h-9 bg-white">
+                        <MapPin className="w-4 h-4 mr-2 text-gray-400" />
+                        <SelectValue placeholder="All Locations" />
+                        </SelectTrigger>
+                        <SelectContent>
+                        <SelectItem value="all">All Locations</SelectItem>
+                        {locationsList.map(loc => (
+                            <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
+                        ))}
+                        </SelectContent>
+                    </Select>
+                </div>
 
-          <button
-            onClick={() => {
-               if (session?.user?.email) {
-                   const staff = staffList.find((s: any) => s.email === session.user?.email);
-                   
-                   if (staff) {
-                       const isMyCalendar = staffFilter.length === 1 && staffFilter[0] === staff.id;
-                       if (isMyCalendar) {
-                           setStaffFilter([]); // Clear filter
-                       } else {
-                           setStaffFilter([staff.id]);
-                           if (view === 'month') setView('week');
-                       }
-                   } else {
-                       alert("Could not find a staff profile linked to your account.");
-                   }
-               } else {
-                   alert("Please log in to view your calendar.");
-               }
-            }}
-            className={cn(
-              "ml-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 border",
-              (session?.user?.email && staffList.find((s: any) => s.email === session.user?.email && staffFilter.length === 1 && staffFilter[0] === s.id))
-                ? "bg-blue-50 text-blue-700 border-blue-200"
-                : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
-            )}
-            title="Lịch cá nhân"
-          >
-            <User className="w-4 h-4" />
-            <span className="hidden sm:inline">My Calendar</span>
-          </button>
+                 {/* View Switcher - Removed Month */}
+                <div className="flex items-center bg-gray-100 rounded-lg p-1 flex-1 sm:flex-none justify-center">
+                    {['day', 'week'].map((v) => (
+                        <button 
+                        key={v}
+                        onClick={() => setView(v as any)}
+                        className={cn(
+                            "px-3 py-1.5 rounded-md text-sm font-medium transition-all capitalize flex-1 sm:flex-none text-center", 
+                            view === v ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900"
+                        )}
+                        >
+                        {v === 'day' ? 'Ngày' : 'Tuần'}
+                        </button>
+                    ))}
+                </div>
+            </div>
         </div>
-        
-        <div className="flex items-center gap-2">
-          {/* Staff Filter */}
-          <div className="w-[250px] mr-2">
-            <MultiStaffSelect 
-              staff={staffList} 
-              selected={staffFilter} 
-              onChange={setStaffFilter} 
-              placeholder="Filter Staff"
-            />
-          </div>
 
-          {/* Location Filter */}
-          <Select value={locationFilter} onValueChange={setLocationFilter}>
-            <SelectTrigger className="w-[150px] h-9 mr-2">
-              <MapPin className="w-4 h-4 mr-2 text-gray-400" />
-              <SelectValue placeholder="All Locations" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Locations</SelectItem>
-              {locationsList.map(loc => (
-                  <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        {/* Collapsible Filters */}
+        {showFilters && (
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200 animate-in slide-in-from-top-2">
+                {/* Staff View Toggle */}
+                <div className="flex items-center gap-2 border-b md:border-b-0 md:border-r border-gray-200 pb-2 md:pb-0 md:pr-4 w-full md:w-auto">
+                    <span className="text-xs font-medium text-gray-500 whitespace-nowrap">View Mode:</span>
+                    <button 
+                        onClick={() => setIsStaffView(!isStaffView)}
+                        className={cn(
+                        "px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 border w-full md:w-auto justify-center",
+                        isStaffView 
+                            ? "bg-ivy-primary/10 text-ivy-primary border-ivy-primary/20" 
+                            : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
+                        )}
+                    >
+                        <Users className="w-4 h-4" />
+                        <span>Staff View</span>
+                    </button>
+                </div>
 
-          {/* Shift Filter */}
-          <div className="flex items-center bg-gray-100 rounded-lg p-1 mr-2">
-            <button 
-              onClick={() => setShift('all')}
-              className={cn(
-                "px-2 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-1",
-                shift === 'all' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900"
-              )}
-              title="Cả ngày"
-            >
-              All
-            </button>
-            <button 
-              onClick={() => setShift('morning')}
-              className={cn(
-                "px-2 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-1",
-                shift === 'morning' ? "bg-orange-50 text-orange-700 shadow-sm ring-1 ring-orange-200" : "text-gray-500 hover:text-gray-900"
-              )}
-              title="Sáng (8:00 - 12:00)"
-            >
-              <Sun className="w-3 h-3" />
-              Sáng
-            </button>
-            <button 
-              onClick={() => setShift('afternoon')}
-              className={cn(
-                "px-2 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-1",
-                shift === 'afternoon' ? "bg-yellow-50 text-yellow-700 shadow-sm ring-1 ring-yellow-200" : "text-gray-500 hover:text-gray-900"
-              )}
-              title="Chiều (12:00 - 17:00)"
-            >
-              <Sunset className="w-3 h-3" />
-              Chiều
-            </button>
-            <button 
-              onClick={() => setShift('evening')}
-              className={cn(
-                "px-2 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-1",
-                shift === 'evening' ? "bg-indigo-50 text-indigo-700 shadow-sm ring-1 ring-indigo-200" : "text-gray-500 hover:text-gray-900"
-              )}
-              title="Tối (17:00 - 21:00)"
-            >
-              <Moon className="w-3 h-3" />
-              Tối
-            </button>
-          </div>
+                {/* Staff Filter */}
+                <div className="w-full md:w-[250px]">
+                    <MultiStaffSelect 
+                    staff={staffList} 
+                    selected={staffFilter} 
+                    onChange={setStaffFilter} 
+                    placeholder="Filter Staff"
+                    />
+                </div>
 
-          <button onClick={today} className="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg border border-gray-200">
-            Hôm nay
-          </button>
-          <div className="flex items-center gap-1">
-            <button onClick={prevPeriod} className="p-2 hover:bg-gray-100 rounded-lg text-gray-600">
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button onClick={nextPeriod} className="p-2 hover:bg-gray-100 rounded-lg text-gray-600">
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Calendar Grid */}
-      <div className="flex-1 overflow-auto">
+                {/* Shift Filter */}
+                <div className="flex items-center bg-white rounded-lg p-1 border border-gray-200 w-full md:w-auto overflow-x-auto">
+                    {['all', 'morning', 'afternoon', 'evening'].map((s) => (
+                        <button 
+                            key={s}
+                            onClick={() => setShift(s as any)}
+                            className={cn(
+                                "px-2 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-1 capitalize whitespace-nowrap flex-1 md:flex-none justify-center",
+                                shift === s ? "bg-gray-100 text-gray-900 font-bold" : "text-gray-500 hover:text-gray-900"
+                            )}
+                        >
+                            {s === 'all' ? 'All Day' : s}
+                        </button>
+                    ))}
+                </div>
+            </div>
+        )}
+      </div>      {/* Calendar Grid */}
+      <div className="flex-1 overflow-hidden flex flex-col relative">
+        <div className="flex-1 overflow-auto relative">
         {isStaffView ? (
           // Staff View
-          <div className="min-w-[800px]">
+          <div className="min-w-[800px] h-full">
             {/* Staff Header */}
             <div className="grid grid-cols-[60px_1fr] border-b border-gray-200 sticky top-0 bg-white z-10">
               <div className="p-4 border-r border-gray-200 bg-gray-50"></div>
@@ -500,11 +523,18 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
             <div className="grid grid-cols-[60px_1fr]">
               {/* Time Column */}
               <div className="border-r border-gray-200 bg-gray-50">
-                {hours.map(hour => (
-                  <div key={hour} className="h-24 border-b border-gray-200 text-xs text-gray-500 text-center pt-2 relative">
-                    <span className="-top-2 relative bg-gray-50 px-1">
-                      {hour}:00
-                    </span>
+                {timeSlots.map((slot) => (
+                  <div key={`${slot.hour}-${slot.minute}`} className="h-12 border-b border-gray-200 text-xs text-gray-500 text-center pt-1 relative">
+                    {slot.minute === 0 && (
+                        <span className="-top-2 relative bg-gray-50 px-1 font-medium">
+                        {slot.hour}:00
+                        </span>
+                    )}
+                    {slot.minute !== 0 && (
+                        <span className="hidden group-hover:inline-block text-[10px] text-gray-400">
+                            {slot.minute}
+                        </span>
+                    )}
                   </div>
                 ))}
               </div>
@@ -518,46 +548,45 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
                 )}
                 {visibleStaff.map((staff: any) => (
                   <div key={staff.id} className="border-r border-gray-200 last:border-r-0 relative">
-                    {hours.map(hour => {
-                      // Filter bookings for this staff and hour
-                      const cellBookings = (bookings || []).filter(b => {
-                        const bookingStart = parseISO(b.startTime);
-                        const cellStart = addHours(startOfDay(currentDate), hour);
-                        const cellEnd = addHours(cellStart, 1);
-                        const isTimeMatch = isWithinInterval(bookingStart, { start: cellStart, end: new Date(cellEnd.getTime() - 1) });
-                        const isStaffMatch = b.staff?.id === staff.id;
-                        return isTimeMatch && isStaffMatch;
-                      });
+                    {timeSlots.map((slot) => {
+                      const cellBookings = getBookingsForCell(currentDate, slot.hour, slot.minute).filter(b => b.staff?.id === staff.id);
 
                       return (
-                        <div key={hour} className="h-24 border-b border-gray-200 p-1 relative group hover:bg-gray-50 transition-colors">
-                          {cellBookings.map(booking => (
-                            <div 
-                              key={booking.id}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedBooking(booking);
-                              }}
-                              className={cn(
-                                "absolute left-1 right-1 p-2 rounded-md border text-xs shadow-sm cursor-pointer hover:shadow-md transition-all z-10 hover:opacity-90",
-                                getStatusColor(booking.status)
-                              )}
-                              style={{
-                                top: '4px',
-                                height: 'calc(100% - 8px)'
-                              }}
-                            >
-                              <div className="font-bold truncate">{getLocalizedName(booking.service) || 'Service'}</div>
-                              <div className="flex items-center gap-1 mt-1 opacity-90">
-                                <User className="w-3 h-3" />
-                                <span className="truncate">{getLocalizedName(booking.customer) || 'Guest'}</span>
-                              </div>
-                              <div className="flex items-center gap-1 mt-0.5 opacity-75">
-                                <Clock className="w-3 h-3" />
-                                <span>{format(parseISO(booking.startTime), 'HH:mm')}</span>
-                              </div>
-                            </div>
-                          ))}
+                        <div 
+                            key={`${slot.hour}-${slot.minute}`} 
+                            className="h-12 border-b border-gray-200 p-1 relative group hover:bg-gray-50 transition-colors cursor-pointer"
+                            onClick={() => handleCellClick(currentDate, slot.hour, slot.minute, staff.id)}
+                        >
+                          {cellBookings.map(booking => {
+                            const duration = booking.duration || 60;
+                            const heightPx = (duration / 15) * 48 - 4;
+                            return (
+                                <div 
+                                key={booking.id}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedBooking(booking);
+                                }}
+                                className={cn(
+                                    "absolute left-1 right-1 p-1 rounded-md border text-[10px] shadow-sm cursor-pointer hover:shadow-md transition-all z-10 hover:opacity-90 overflow-hidden",
+                                    getStatusColor(booking.status)
+                                )}
+                                style={{
+                                    top: '2px',
+                                    height: `${heightPx}px`,
+                                    zIndex: 20
+                                }}
+                                >
+                                <div className="flex items-center gap-1 mb-0.5">
+                                    {getStatusIcon(booking.status)}
+                                    <div className="font-bold truncate leading-tight flex-1">{getLocalizedName(booking.service) || 'Service'}</div>
+                                </div>
+                                <div className="flex items-center gap-1 opacity-90 truncate">
+                                    <span className="truncate">{getLocalizedName(booking.customer) || 'Guest'}</span>
+                                </div>
+                                </div>
+                            );
+                          })}
                         </div>
                       );
                     })}
@@ -578,73 +607,9 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
               </div>
             </div>
           </div>
-        ) : view === 'month' ? (
-          // Month View
-          <div className="h-full flex flex-col">
-            {/* Days Header */}
-            <div className="grid grid-cols-7 border-b border-gray-200 bg-gray-50">
-              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => (
-                <div key={day} className="p-2 text-center text-xs font-medium text-gray-500 uppercase">
-                  {day}
-                </div>
-              ))}
-            </div>
-            
-            {/* Month Grid */}
-            <div className="flex-1 grid grid-cols-7 grid-rows-5">
-              {days.map(day => {
-                const dayBookings = getBookingsForDay(day);
-                const isCurrentMonth = day.getMonth() === currentDate.getMonth();
-                
-                return (
-                  <div 
-                    key={day.toISOString()} 
-                    className={cn(
-                      "border-r border-b border-gray-200 p-2 min-h-[100px] relative group hover:bg-gray-50 transition-colors",
-                      !isCurrentMonth && "bg-gray-50/50 text-gray-400",
-                      isSameDay(day, new Date()) && "bg-blue-50/30"
-                    )}
-                  >
-                    <div className="flex justify-between items-start mb-1">
-                      <span className={cn(
-                        "text-sm font-medium w-6 h-6 flex items-center justify-center rounded-full",
-                        isSameDay(day, new Date()) ? "bg-blue-600 text-white" : "text-gray-700"
-                      )}>
-                        {format(day, 'd')}
-                      </span>
-                      {dayBookings.length > 0 && (
-                        <span className="text-xs font-medium text-gray-500">
-                          {dayBookings.length}
-                        </span>
-                      )}
-                    </div>
-                    
-                    <div className="space-y-1 overflow-y-auto max-h-[80px]">
-                      {dayBookings.map(booking => (
-                        <div 
-                          key={booking.id}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedBooking(booking);
-                          }}
-                          className={cn(
-                            "text-[10px] p-1 rounded border truncate cursor-pointer hover:opacity-80",
-                            getStatusColor(booking.status)
-                          )}
-                        >
-                          <span className="font-bold mr-1">{format(parseISO(booking.startTime), 'HH:mm')}</span>
-                          {getLocalizedName(booking.customer) || 'Guest'}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         ) : (
           // Day/Week View
-          <div className="min-w-[800px]">
+          <div className="min-w-[800px] h-full">
             {/* Days Header */}
             <div className="grid grid-cols-[60px_1fr] border-b border-gray-200 sticky top-0 bg-white z-10">
               <div className="p-4 border-r border-gray-200 bg-gray-50"></div>
@@ -675,11 +640,18 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
             <div className="grid grid-cols-[60px_1fr]">
               {/* Time Column */}
               <div className="border-r border-gray-200 bg-gray-50">
-                {hours.map(hour => (
-                  <div key={hour} className="h-24 border-b border-gray-200 text-xs text-gray-500 text-center pt-2 relative">
-                    <span className="-top-2 relative bg-gray-50 px-1">
-                      {hour}:00
-                    </span>
+                {timeSlots.map((slot) => (
+                  <div key={`${slot.hour}-${slot.minute}`} className="h-12 border-b border-gray-200 text-xs text-gray-500 text-center pt-1 relative">
+                    {slot.minute === 0 && (
+                        <span className="-top-2 relative bg-gray-50 px-1 font-medium">
+                        {slot.hour}:00
+                        </span>
+                    )}
+                    {slot.minute !== 0 && (
+                        <span className="hidden group-hover:inline-block text-[10px] text-gray-400">
+                            {slot.minute}
+                        </span>
+                    )}
                   </div>
                 ))}
               </div>
@@ -688,43 +660,50 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
               <div className={cn("grid", view === 'week' ? "grid-cols-7" : "grid-cols-1")}>
                 {days.map(day => (
                   <div key={day.toISOString()} className="border-r border-gray-200 last:border-r-0 relative">
-                    {hours.map(hour => {
-                      const cellBookings = getBookingsForCell(day, hour);
+                    {timeSlots.map((slot) => {
+                      const cellBookings = getBookingsForCell(day, slot.hour, slot.minute);
                       return (
-                        <div key={hour} className="h-24 border-b border-gray-200 p-1 relative group hover:bg-gray-50 transition-colors">
-                          {cellBookings.map(booking => (
-                            <div 
-                              key={booking.id}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedBooking(booking);
-                              }}
-                              className={cn(
-                                "absolute left-1 right-1 p-2 rounded-md border text-xs shadow-sm cursor-pointer hover:shadow-md transition-all z-10 hover:opacity-90",
-                                getStatusColor(booking.status)
-                              )}
-                              style={{
-                                top: '4px',
-                                height: 'calc(100% - 8px)' // Simplified height for now
-                              }}
-                            >
-                              <div className="font-bold truncate">{getLocalizedName(booking.service) || 'Service'}</div>
-                              <div className="flex items-center gap-1 mt-1 opacity-90">
-                                <User className="w-3 h-3" />
-                                <span className="truncate">{getLocalizedName(booking.customer) || 'Guest'}</span>
-                              </div>
-                              <div className="flex items-center gap-1 mt-0.5 opacity-75">
-                                <Clock className="w-3 h-3" />
-                                <span>{format(parseISO(booking.startTime), 'HH:mm')}</span>
-                              </div>
-                              {booking.location && (
-                                <div className="flex items-center gap-1 mt-0.5 opacity-75">
-                                    <MapPin className="w-3 h-3" />
-                                    <span className="truncate">{typeof booking.location === 'string' ? 'Loc' : booking.location.name}</span>
+                        <div 
+                            key={`${slot.hour}-${slot.minute}`} 
+                            className="h-12 border-b border-gray-200 p-1 relative group hover:bg-gray-50 transition-colors cursor-pointer"
+                            onClick={() => handleCellClick(day, slot.hour, slot.minute)}
+                        >
+                          {cellBookings.map(booking => {
+                            const duration = booking.duration || 60;
+                            const heightPx = (duration / 15) * 48 - 4;
+                            return (
+                                <div 
+                                key={booking.id}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedBooking(booking);
+                                }}
+                                className={cn(
+                                    "absolute left-1 right-1 p-1 rounded-md border text-[10px] shadow-sm cursor-pointer hover:shadow-md transition-all z-10 hover:opacity-90 overflow-hidden",
+                                    getStatusColor(booking.status)
+                                )}
+                                style={{
+                                    top: '2px',
+                                    height: `${heightPx}px`,
+                                    zIndex: 20
+                                }}
+                                >
+                                <div className="flex items-center gap-1 mb-0.5">
+                                    {getStatusIcon(booking.status)}
+                                    <div className="font-bold truncate leading-tight flex-1">{getLocalizedName(booking.service) || 'Service'}</div>
                                 </div>
-                              )}
-                            </div>
-                          ))}
+                                <div className="flex items-center gap-1 opacity-90 truncate">
+                                    <span className="truncate">{getLocalizedName(booking.customer) || 'Guest'}</span>
+                                </div>
+                                {booking.location && (
+                                    <div className="flex items-center gap-1 mt-0.5 opacity-75">
+                                        <MapPin className="w-3 h-3" />
+                                        <span className="truncate">{typeof booking.location === 'string' ? 'Loc' : booking.location.name}</span>
+                                    </div>
+                                )}
+                                </div>
+                            );
+                          })}
                         </div>
                       );
                     })}
@@ -734,7 +713,13 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
                       <div 
                         className="absolute left-0 right-0 border-t-2 border-red-500 z-20 pointer-events-none"
                         style={{
-                          top: `${((new Date().getHours() - 8) * 60 + new Date().getMinutes()) / (13 * 60) * 100}%`
+                          top: (() => {
+                            const startHour = shift === 'afternoon' ? 12 : (shift === 'evening' ? 17 : 8);
+                            const endHour = shift === 'morning' ? 12 : (shift === 'afternoon' ? 17 : 21);
+                            const totalMinutes = (endHour - startHour) * 60;
+                            const currentMinutes = (new Date().getHours() - startHour) * 60 + new Date().getMinutes();
+                            return `${Math.max(0, Math.min(100, (currentMinutes / totalMinutes) * 100))}%`;
+                          })()
                         }}
                       >
                         <div className="absolute -left-1.5 -top-1.5 w-3 h-3 bg-red-500 rounded-full"></div>
@@ -746,6 +731,65 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
             </div>
           </div>
         )}
+      </div>
+      </div>
+      </div> {/* End Main Content Area */}
+
+      {/* Right Sidebar - Upcoming Bookings */}
+      <div className="w-80 border-l border-gray-200 bg-gray-50 flex flex-col hidden xl:flex">
+        <div className="p-4 border-b border-gray-200 bg-white">
+          <h3 className="font-playfair font-bold text-lg text-gray-900">Upcoming</h3>
+          <p className="text-xs text-gray-500">{format(new Date(), 'EEEE, d MMMM', { locale: vi })}</p>
+        </div>
+        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+          {upcomingBookings.length === 0 ? (
+            <div className="text-center py-8 text-gray-500 text-sm">
+              No upcoming bookings.
+            </div>
+          ) : (
+            upcomingBookings.map(booking => (
+              <div 
+                key={booking.id}
+                onClick={() => setSelectedBooking(booking)}
+                className="bg-white p-3 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-all cursor-pointer group"
+              >
+                <div className="flex justify-between items-start mb-2">
+                  <div className="font-bold text-gray-900 text-sm">{format(parseISO(booking.startTime), 'HH:mm')}</div>
+                  <Badge variant="outline" className={cn("text-[10px] uppercase", getStatusColor(booking.status))}>
+                    {booking.status}
+                  </Badge>
+                </div>
+                <div className="font-medium text-gray-900 text-sm mb-1">{getLocalizedName(booking.service)}</div>
+                <div className="flex items-center gap-2 text-xs text-gray-500">
+                  <User className="w-3 h-3" />
+                  <span>{getLocalizedName(booking.customer)}</span>
+                </div>
+                {booking.staff && (
+                  <div className="flex items-center gap-2 text-xs text-gray-500 mt-1">
+                    <Badge variant="secondary" className="text-[10px] h-5 px-1.5 font-normal">
+                      {booking.staff.name}
+                    </Badge>
+                  </div>
+                )}
+              </div>
+            ))
+          )}
+        </div>
+        
+        {/* Color Key Legend */}
+        <div className="p-4 border-t border-gray-200 bg-white">
+            <h3 className="font-playfair font-bold text-sm text-gray-900 mb-3">Status Key</h3>
+            <div className="grid grid-cols-2 gap-2">
+                {['pending', 'confirmed', 'checked-in', 'processing', 'completed', 'cancelled', 'no-show'].map(status => (
+                    <div key={status} className="flex items-center gap-2">
+                        <div className={cn("p-0.5 rounded-full", getStatusColor(status).split(' ')[1])}>
+                            {getStatusIcon(status)}
+                        </div>
+                        <span className="text-xs capitalize text-gray-600">{getStatusLabel(status)}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
       </div>
 
       {/* Details Modal */}
@@ -769,7 +813,22 @@ export default function BookingCalendar({ isCreateModalOpen, onCreateModalClose 
         </DialogContent>
       </Dialog>
 
-      {/* Booking Modal */}
+      {/* Quick Booking Dialog */}
+      {quickBooking && (
+        <QuickBookingDialog 
+            isOpen={quickBooking.isOpen}
+            onClose={() => setQuickBooking(null)}
+            onSuccess={handleCreateBookingSuccess}
+            initialDate={quickBooking.date}
+            initialTime={quickBooking.time}
+            initialStaffId={quickBooking.staffId}
+            staffList={staffList}
+            locations={locationsList}
+            initialLocationId={locationFilter !== 'all' ? locationFilter : undefined}
+        />
+      )}
+
+      {/* Full Booking Modal (Manual Trigger) */}
       <BookingModal 
         isOpen={!!isCreateModalOpen} 
         onClose={() => onCreateModalClose?.()} 

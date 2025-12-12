@@ -16,6 +16,10 @@ const LOCATIONS_DATA = [
     },
     phone: "905-232-7899",
     email: "IvyBeautyAndSpa@gmail.com",
+    openingHours: {
+        en: "Mon-Sun: 9:00 AM - 8:00 PM",
+        vi: "Thứ 2 - CN: 9:00 - 20:00"
+    },
     slug: "mississauga"
   },
   {
@@ -32,6 +36,10 @@ const LOCATIONS_DATA = [
     },
     phone: "416-397-1999",
     email: "IvyBeautyAndSpa@gmail.com",
+    openingHours: {
+        en: "Mon-Sun: 9:00 AM - 8:00 PM",
+        vi: "Thứ 2 - CN: 9:00 - 20:00"
+    },
     slug: "scarborough"
   },
   {
@@ -48,6 +56,10 @@ const LOCATIONS_DATA = [
     },
     phone: "416-789-9999",
     email: "IvyBeautyAndSpa@gmail.com",
+    openingHours: {
+        en: "Mon-Sun: 9:00 AM - 8:00 PM",
+        vi: "Thứ 2 - CN: 9:00 - 20:00"
+    },
     slug: "north-york"
   },
   {
@@ -88,6 +100,7 @@ async function seedLocations() {
         data: {
             ...locData,
             name: locData.name.vi,
+            openingHours: (locData as any).openingHours?.vi,
         } as any,
         locale: 'vi'
       })
@@ -97,21 +110,34 @@ async function seedLocations() {
           collection: 'locations',
           id: createdLoc.id,
           data: {
-              name: locData.name.en
+              name: locData.name.en,
+              openingHours: (locData as any).openingHours?.en,
           },
           locale: 'en'
       })
     } else {
       console.log(`Location exists: ${locData.name.vi}`)
-      // Ensure type is correct
-      if (exists.type !== locData.type) {
-         console.log(`Updating type for ${locData.name.vi} to ${locData.type}`)
-         await payload.update({
-             collection: 'locations',
-             id: exists.id,
-             data: { type: locData.type as any }
-         })
-      }
+      
+      // Update Vietnamese
+      await payload.update({
+        collection: 'locations',
+        id: exists.id,
+        data: {
+            type: locData.type as any,
+            openingHours: (locData as any).openingHours?.vi,
+        },
+        locale: 'vi'
+      })
+
+      // Update English
+      await payload.update({
+        collection: 'locations',
+        id: exists.id,
+        data: {
+            openingHours: (locData as any).openingHours?.en,
+        },
+        locale: 'en'
+      })
     }
   }
   

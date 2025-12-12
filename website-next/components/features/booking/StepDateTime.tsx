@@ -7,6 +7,13 @@ import { Staff } from "@/types/staff";
 import { Service } from "@/data/services";
 import Image from "next/image";
 import { DEFAULT_IMAGES } from "@/lib/image-fallback";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 interface StepDateTimeProps {
   date: Date | null;
@@ -96,8 +103,6 @@ export function StepDateTime({
     return matches.length > 0 ? matches : cleanStaff;
   }, [staff, selectedServiceIds, services]);
 
-  const visibleStaff = isExpanded ? filteredStaff : filteredStaff.slice(0, 8);
-
   return (
     <div className="space-y-8">
       <div className="text-center">
@@ -148,109 +153,115 @@ export function StepDateTime({
               <User className="w-5 h-5 text-ivy-primary" />
               <span>Chọn Chuyên Viên (Tùy chọn)</span>
             </div>
-            {filteredStaff.length > 8 && (
-              <button 
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="text-sm text-ivy-primary hover:underline flex items-center gap-1"
-              >
-                {isExpanded ? "Thu gọn" : "Xem thêm"}
-                {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </button>
-            )}
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Random Option */}
-            <button
-              onClick={() => onStaffSelect("")}
-              className={cn(
-                "flex items-center gap-4 p-3 rounded-xl border transition-all text-left group",
-                !selectedStaffId
-                  ? "border-ivy-primary bg-ivy-primary/5"
-                  : "border-gray-200 hover:border-ivy-primary/50 bg-white"
-              )}
+          <div className="px-8">
+            <Carousel 
+                opts={{
+                    align: "start",
+                    loop: true,
+                }}
+                className="w-full"
             >
-              <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
-                <User className="w-6 h-6 text-gray-400" />
-              </div>
-              <div>
-                <span className="font-medium block text-gray-900">Ngẫu nhiên</span>
-                <span className="text-xs text-gray-500">Spa sẽ chọn chuyên viên phù hợp nhất cho bạn</span>
-              </div>
-            </button>
-
-            {/* Staff List */}
-            {visibleStaff.map((s) => {
-              const staffName = typeof s.name === 'string' ? s.name : s.name.vi;
-              let staffImage = s.image?.url || s.avatar || s.imageUrl || DEFAULT_IMAGES.avatar;
-              
-              // Fix relative paths from DB that might be missing leading slash
-              if (staffImage && !staffImage.startsWith('http') && !staffImage.startsWith('/')) {
-                staffImage = `/${staffImage}`;
-              }
-
-              // Fix incorrect path pointing to assets/images/mock for JPGs (which are in images/mock)
-              if (staffImage && staffImage.includes('/assets/images/mock/') && staffImage.endsWith('.jpg')) {
-                staffImage = staffImage.replace('/assets/images/mock/', '/images/mock/');
-              }
-              
-              return (
-                <button
-                  key={s.id}
-                  onClick={() => onStaffSelect(s.id)}
-                  className={cn(
-                    "flex items-center gap-4 p-3 rounded-xl border transition-all text-left group",
-                    selectedStaffId === s.id
-                      ? "border-ivy-primary bg-ivy-primary/5"
-                      : "border-gray-200 hover:border-ivy-primary/50 bg-white"
-                  )}
-                >
-                  <div className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0 bg-gray-100 border border-gray-100">
-                    <Image
-                      src={staffImage}
-                      alt={staffName}
-                      fill
-                      className="object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        // Prevent loop by checking if we're already using fallback
-                        if (target.src.includes(DEFAULT_IMAGES.avatar)) return;
-                        target.src = DEFAULT_IMAGES.avatar;
-                        target.srcset = DEFAULT_IMAGES.avatar;
-                      }}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-0.5">
-                      <span className="font-medium text-gray-900 truncate pr-2">
-                        {staffName}
-                      </span>
-                      <div className="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[10px] text-amber-600 font-medium">
-                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                        <span>5.0</span>
-                      </div>
-                    </div>
-                    <div className="text-xs text-ivy-primary font-medium mb-1">
-                      {s.title?.vi || s.title?.en || s.title || (typeof s.role === 'string' ? s.role : s.role?.vi || 'Specialist')}
-                    </div>
-                    {s.specialties && s.specialties.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {s.specialties.slice(0, 2).map((spec: any, idx: number) => (
-                          <span key={idx} className="text-[10px] px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded">
-                            {typeof spec === 'string' ? spec : spec.specialty}
-                          </span>
-                        ))}
-                        {s.specialties.length > 2 && (
-                          <span className="text-[10px] px-1.5 py-0.5 bg-gray-50 text-gray-400 rounded">
-                            +{s.specialties.length - 2}
-                          </span>
+                <CarouselContent className="-ml-2 md:-ml-4">
+                    {/* Random Option */}
+                    <CarouselItem className="pl-2 md:pl-4 basis-full sm:basis-1/2 md:basis-1/2 lg:basis-1/3">
+                        <button
+                        onClick={() => onStaffSelect("")}
+                        className={cn(
+                            "flex items-center gap-4 p-3 rounded-xl border transition-all text-left group w-full h-full",
+                            !selectedStaffId
+                            ? "border-ivy-primary bg-ivy-primary/5"
+                            : "border-gray-200 hover:border-ivy-primary/50 bg-white"
                         )}
-                      </div>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
+                        >
+                        <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
+                            <User className="w-6 h-6 text-gray-400" />
+                        </div>
+                        <div>
+                            <span className="font-medium block text-gray-900">Ngẫu nhiên</span>
+                            <span className="text-xs text-gray-500">Spa sẽ chọn chuyên viên phù hợp nhất cho bạn</span>
+                        </div>
+                        </button>
+                    </CarouselItem>
+
+                    {/* Staff List */}
+                    {filteredStaff.map((s) => {
+                    const staffName = typeof s.name === 'string' ? s.name : s.name.vi;
+                    let staffImage = s.image?.url || s.avatar || s.imageUrl || DEFAULT_IMAGES.avatar;
+                    
+                    // Fix relative paths from DB that might be missing leading slash
+                    if (staffImage && !staffImage.startsWith('http') && !staffImage.startsWith('/')) {
+                        staffImage = `/${staffImage}`;
+                    }
+
+                    // Fix incorrect path pointing to assets/images/mock for JPGs (which are in images/mock)
+                    if (staffImage && staffImage.includes('/assets/images/mock/') && staffImage.endsWith('.jpg')) {
+                        staffImage = staffImage.replace('/assets/images/mock/', '/images/mock/');
+                    }
+                    
+                    return (
+                        <CarouselItem key={s.id} className="pl-2 md:pl-4 basis-full sm:basis-1/2 md:basis-1/2 lg:basis-1/3">
+                            <button
+                            onClick={() => onStaffSelect(s.id)}
+                            className={cn(
+                                "flex items-center gap-4 p-3 rounded-xl border transition-all text-left group w-full h-full",
+                                selectedStaffId === s.id
+                                ? "border-ivy-primary bg-ivy-primary/5"
+                                : "border-gray-200 hover:border-ivy-primary/50 bg-white"
+                            )}
+                            >
+                            <div className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0 bg-gray-100 border border-gray-100">
+                                <Image
+                                src={staffImage}
+                                alt={staffName}
+                                fill
+                                className="object-cover"
+                                onError={(e) => {
+                                    const target = e.target as HTMLImageElement;
+                                    // Prevent loop by checking if we're already using fallback
+                                    if (target.src.includes(DEFAULT_IMAGES.avatar)) return;
+                                    target.src = DEFAULT_IMAGES.avatar;
+                                    target.srcset = DEFAULT_IMAGES.avatar;
+                                }}
+                                />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between mb-0.5">
+                                <span className="font-medium text-gray-900 truncate pr-2">
+                                    {staffName}
+                                </span>
+                                <div className="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded text-[10px] text-amber-600 font-medium">
+                                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                    <span>5.0</span>
+                                </div>
+                                </div>
+                                <div className="text-xs text-ivy-primary font-medium mb-1">
+                                {s.title?.vi || s.title?.en || s.title || (typeof s.role === 'string' ? s.role : s.role?.vi || 'Specialist')}
+                                </div>
+                                {s.specialties && s.specialties.length > 0 && (
+                                <div className="flex flex-wrap gap-1">
+                                    {s.specialties.slice(0, 2).map((spec: any, idx: number) => (
+                                    <span key={idx} className="text-[10px] px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded">
+                                        {typeof spec === 'string' ? spec : spec.specialty}
+                                    </span>
+                                    ))}
+                                    {s.specialties.length > 2 && (
+                                    <span className="text-[10px] px-1.5 py-0.5 bg-gray-50 text-gray-400 rounded">
+                                        +{s.specialties.length - 2}
+                                    </span>
+                                    )}
+                                </div>
+                                )}
+                            </div>
+                            </button>
+                        </CarouselItem>
+                    );
+                    })}
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+            </Carousel>
           </div>
         </div>
       )}

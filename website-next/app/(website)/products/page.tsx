@@ -2,12 +2,13 @@ import React from 'react';
 import { Metadata } from 'next';
 import { ProductsHero } from '@/components/ecommerce/ProductsHero';
 import { ProductCategoryGrid } from '@/components/ecommerce/ProductCategoryGrid';
-import { ProductsList } from '@/components/ecommerce/ProductsList';
+import { ProductsStickyLayout } from '@/components/ecommerce/ProductsStickyLayout';
 import { ProductsBreadcrumb } from '@/components/ecommerce/ProductsBreadcrumb';
 import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
 import { PRODUCTS, PRODUCT_CATEGORIES } from '@/data/products';
 import { getPayloadClient } from '@/lib/payload';
 import { Product, ProductCategory } from '@/types/product';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 // Helper to extract text from Lexical JSON
 const extractTextFromLexical = (node: any): string => {
@@ -29,12 +30,40 @@ export const metadata: Metadata = {
 };
 
 export default async function ProductsPage() {
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch Products Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'products',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching products page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
+
   let products: Product[] = PRODUCTS;
   let categories: ProductCategory[] = PRODUCT_CATEGORIES;
 
   try {
-    const payload = await getPayloadClient();
-
     // Fetch Products
     const { docs: productDocs } = await payload.find({
       collection: 'products',
@@ -109,8 +138,8 @@ export default async function ProductsPage() {
       <div className="h-20 bg-spa-ink" />
       <ProductsBreadcrumb />
       <ProductsHero />
-      <ProductCategoryGrid categories={categories} />
-      <ProductsList products={products} categories={categories} />
+      {/* <ProductCategoryGrid categories={categories} /> - Removed as it's now integrated in sticky layout or redundant */}
+      <ProductsStickyLayout products={products} categories={categories} />
       <PreFooterCTA />
     </main>
   );

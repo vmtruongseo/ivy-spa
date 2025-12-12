@@ -51,6 +51,15 @@ const ModuleConfig: GlobalConfig = {
                 description: 'Automatically mark package as "Completed" when sessions reach 0.',
               },
             },
+            {
+              name: 'enableJourneyTracker',
+              type: 'checkbox',
+              label: 'Enable Journey Tracker',
+              defaultValue: true,
+              admin: {
+                description: 'Show the Booking Journey Tracker (Wait Time, Turnaround Time) in Booking Details.',
+              },
+            },
           ],
         },
         {

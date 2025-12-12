@@ -95,7 +95,12 @@ export function GlobalSearch({ isOpen, onClose, context = 'public' }: GlobalSear
         params.append('type', activeFilter);
       }
 
-      const res = await fetch(`/api/globalsearch?${params.toString()}`);
+      const res = await fetch(`/api/globalsearch?${params.toString()}`, {
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
       if (!res.ok) throw new Error('Search failed');
       const data = await res.json();
       

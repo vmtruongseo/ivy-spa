@@ -5,6 +5,7 @@ import { ReviewsList } from '@/components/reviews/ReviewsList';
 import { REVIEWS, REVIEW_SUMMARY } from '@/data/reviews';
 import { getPayloadClient } from '@/lib/payload';
 import { Review, ReviewSummary } from '@/types/review';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 export const metadata: Metadata = {
   title: 'Khách Hàng Nói Gì Về IVY | IVY Beauty & Spa',
@@ -12,11 +13,41 @@ export const metadata: Metadata = {
 };
 
 export default async function ReviewsPage() {
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch Reviews Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'reviews',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching reviews page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
+
   let reviews: Review[] = [];
   let summary: ReviewSummary = REVIEW_SUMMARY;
 
   try {
-    const payload = await getPayloadClient();
+    // const payload = await getPayloadClient(); // Already fetched above
     const { docs } = await payload.find({
       collection: 'reviews',
       where: {

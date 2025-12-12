@@ -22,8 +22,8 @@ export default function SitemapPage() {
   ];
 
   const legalPages = [
-    { name: 'Chính Sách Bảo Mật', path: '/legal/privacy-policy' },
-    { name: 'Điều Khoản Sử Dụng', path: '/legal/terms-of-service' },
+    { name: 'Chính Sách Bảo Mật', path: '/privacy-policy' },
+    { name: 'Điều Khoản Sử Dụng', path: '/terms-of-service' },
   ];
 
   return (

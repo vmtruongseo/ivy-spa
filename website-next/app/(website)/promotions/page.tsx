@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { getPayloadClient } from '@/lib/payload';
 import { Promotion } from '@/types/promotion';
 import { Coupon, MarketingTemplate, Media } from '@/payload-types';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 export const metadata: Metadata = {
   title: 'Ưu Đãi & Khuyến Mãi | IVY Beauty & Spa',
@@ -49,150 +50,136 @@ const mapCouponToPromotion = (doc: Coupon): Promotion => {
   let discountDisplay = '';
   if (doc.type === 'percentage') {
     discountDisplay = `${doc.value}%`;
-  } else if (doc.type === 'fixed') {
-    discountDisplay = `${doc.value?.toLocaleString('vi-VN')}đ`;
-  }
-
-  let validUntilDisplay = '';
-  if (doc.endDate) {
-    const date = new Date(doc.endDate);
-    validUntilDisplay = date.toLocaleDateString('vi-VN');
-  }
-
-  // Extract image from template
-  let imageUrl = '';
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const presentation = (doc as any).presentation;
-  
-  if (presentation?.template && typeof presentation.template === 'object') {
-    const template = presentation.template as MarketingTemplate;
-    if (template.design?.backgroundImage && typeof template.design.backgroundImage === 'object') {
-      imageUrl = (template.design.backgroundImage as Media).url || '';
-    }
-  }
-  
-  // Fallback image if no template image
-  if (!imageUrl) {
-    imageUrl = "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80";
+  } else {
+    discountDisplay = `${doc.value}k`; // Simplified currency
   }
 
   return {
     id: doc.id,
-    title: {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi: (doc.title as any)?.vi || (doc.title as any)?.en || (typeof doc.title === 'string' ? doc.title : 'Ưu đãi đặc biệt'),
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      en: (doc.title as any)?.en || (doc.title as any)?.vi || (typeof doc.title === 'string' ? doc.title : 'Special Offer')
-    },
-    description: {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi: (doc.description as any)?.vi || (doc.description as any)?.en || (typeof doc.description === 'string' ? doc.description : ''),
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      en: (doc.description as any)?.en || (doc.description as any)?.vi || (typeof doc.description === 'string' ? doc.description : '')
-    },
+    title: { vi: doc.title || '', en: doc.title || '' },
+    description: { vi: doc.description || '', en: doc.description || '' },
     discount: discountDisplay,
-    validUntil: validUntilDisplay,
-    image: imageUrl,
-    code: doc.code
+    validUntil: doc.endDate ? new Date(doc.endDate).toLocaleDateString('vi-VN') : 'Vĩnh viễn',
+    image: typeof doc.image === 'object' ? doc.image?.url || '' : '',
+    code: doc.code,
   };
 };
 
 export default async function PromotionsPage() {
-  let promotions: Promotion[] = [];
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch Promotions Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'promotions',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching promotions page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
+
+  // Fallback to hardcoded logic
+  let promotions: Promotion[] = DEFAULT_PROMOTIONS;
 
   try {
-    const payload = await getPayloadClient();
-    
-    // Fetch active coupons
-    const { docs: coupons } = await payload.find({
+    const { docs } = await payload.find({
       collection: 'coupons',
       where: {
         isActive: {
-          equals: true
+          equals: true,
         },
-        isPublic: {
-          equals: true
-        },
-        // Optional: Filter by endDate > now
-        // endDate: { greater_than: new Date().toISOString() }
       },
-      depth: 2, // To get template and media
-      sort: '-endDate'
+      limit: 100,
     });
 
-    if (coupons.length > 0) {
-      promotions = coupons.map(mapCouponToPromotion);
+    if (docs.length > 0) {
+      promotions = docs.map(mapCouponToPromotion);
     }
-  } catch (e) {
-    console.error("Failed to fetch coupons", e);
+  } catch (error) {
+    console.error('Error fetching coupons:', error);
   }
 
-  const displayPromotions = promotions.length > 0 ? promotions : DEFAULT_PROMOTIONS;
-
   return (
-    <main className="min-h-screen bg-white pt-20">
+    <main className="min-h-screen bg-white dark:bg-ivy-deep-black">
       {/* Hero Section */}
-      <section className="relative bg-ivy-primary/5 py-20 mb-12">
-        <Container>
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold font-playfair text-gray-900">
+      <section className="relative py-20 bg-ivy-light-gray dark:bg-ivy-dark-gray overflow-hidden">
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="font-playfair text-4xl md:text-5xl font-bold text-ivy-ink dark:text-white mb-6">
               Ưu Đãi & Khuyến Mãi
             </h1>
-            <p className="text-lg text-gray-600 font-futura leading-relaxed">
-              Cập nhật những chương trình ưu đãi hấp dẫn nhất dành riêng cho khách hàng của IVY Beauty & Spa.
+            <p className="font-futura text-lg text-gray-600 dark:text-gray-300">
+              Cập nhật các chương trình khuyến mãi hấp dẫn nhất dành riêng cho bạn
             </p>
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* Promotions Grid */}
-      <section className="pb-20">
+      <section className="py-16">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {displayPromotions.map((promo) => (
-              <div key={promo.id} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100">
+            {promotions.map((promo) => (
+              <div key={promo.id} className="bg-white dark:bg-[#262929] rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800 hover:shadow-xl transition-shadow group">
                 {/* Image */}
-                <div className="relative h-64 overflow-hidden">
-                  <Image
-                    src={promo.image}
-                    alt={promo.title.vi}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-md">
+                <div className="relative h-48 overflow-hidden">
+                  {promo.image ? (
+                    <Image 
+                      src={promo.image} 
+                      alt={promo.title.vi} 
+                      fill 
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-ivy-primary/10 flex items-center justify-center">
+                      <Gift className="w-12 h-12 text-ivy-primary" />
+                    </div>
+                  )}
+                  <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full font-bold text-sm shadow-md">
                     -{promo.discount}
                   </div>
                 </div>
 
                 {/* Content */}
                 <div className="p-6">
-                  <h3 className="font-playfair text-xl font-bold text-ivy-ink mb-3 group-hover:text-ivy-primary transition-colors">
+                  <h3 className="font-playfair text-xl font-bold text-ivy-ink dark:text-white mb-2">
                     {promo.title.vi}
                   </h3>
-                  <p className="text-gray-600 font-futura text-sm mb-6 line-clamp-2">
+                  <p className="font-futura text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
                     {promo.description.vi}
                   </p>
-
-                  <div className="space-y-3 border-t border-gray-100 pt-4">
-                    <div className="flex items-center justify-between text-sm">
-                      <div className="flex items-center text-gray-500">
-                        <Calendar className="w-4 h-4 mr-2" />
-                        Hạn dùng:
-                      </div>
-                      <span className="font-bold text-ivy-ink">{promo.validUntil}</span>
+                  
+                  <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-6">
+                    <div className="flex items-center gap-1">
+                      <Calendar className="w-4 h-4" />
+                      <span>HSD: {promo.validUntil}</span>
                     </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <div className="flex items-center text-gray-500">
-                        <Gift className="w-4 h-4 mr-2" />
-                        Mã ưu đãi:
+                    {promo.code && (
+                      <div className="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-xs font-mono">
+                        CODE: {promo.code}
                       </div>
-                      <span className="font-mono font-bold text-ivy-primary bg-ivy-primary/10 px-2 py-0.5 rounded">
-                        {promo.code}
-                      </span>
-                    </div>
+                    )}
                   </div>
 
-                  <Button className="w-full mt-6 bg-ivy-primary hover:bg-ivy-primary/90 text-white">
+                  <Button className="w-full bg-ivy-primary hover:bg-ivy-primary-hover text-white rounded-full">
                     Đặt Lịch Ngay
                   </Button>
                 </div>
@@ -202,6 +189,7 @@ export default async function PromotionsPage() {
         </Container>
       </section>
 
+      {/* CTA */}
       <PreFooterCTA />
     </main>
   );

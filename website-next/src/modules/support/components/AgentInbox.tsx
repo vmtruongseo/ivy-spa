@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { Search, Filter, MoreVertical, Phone, Video, Star, Send, Paperclip, Smile, CheckCircle2, Clock, AlertCircle, MessageSquare, Ticket, Mail, Facebook, MessageCircle, Plus, Trash2, Mic, MicOff } from 'lucide-react'
+import { Search, Filter, MoreVertical, Phone, Video, Star, Send, Paperclip, Smile, CheckCircle2, Clock, AlertCircle, MessageSquare, Ticket, Mail, Facebook, MessageCircle, Plus, Trash2, Mic, MicOff, Volume2, VolumeX } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import qs from 'qs'
@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
+import { useAIVoice } from '@/hooks/use-ai-voice'
 
 // Mock data types matching our Payload collections
 interface ChatSession {
@@ -73,47 +74,20 @@ export function AgentInbox() {
   const [isCreatingCanned, setIsCreatingCanned] = useState(false)
   
   // Voice Input
-  const [isListening, setIsListening] = useState(false)
-  const recognitionRef = useRef<any>(null)
+  const { 
+    isListening, 
+    isSpeaking, 
+    handsFreeMode, 
+    setHandsFreeMode, 
+    transcript, 
+    toggleListening, 
+    speak, 
+    stopSpeaking 
+  } = useAIVoice((text) => {
+      setReplyText(prev => prev + (prev ? ' ' : '') + text);
+  });
 
-  const toggleVoiceInput = () => {
-    if (typeof window !== 'undefined' && !('webkitSpeechRecognition' in window)) {
-      toast.error("Trình duyệt không hỗ trợ voice input");
-      return;
-    }
-
-    if (isListening) {
-      recognitionRef.current?.stop();
-      setIsListening(false);
-    } else {
-      const recognition = new (window as any).webkitSpeechRecognition();
-      recognition.lang = 'vi-VN';
-      recognition.continuous = false;
-      recognition.interimResults = false;
-
-      recognition.onstart = () => {
-        setIsListening(true);
-        toast.info("Đang nghe...");
-      };
-      
-      recognition.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript;
-        setReplyText(prev => prev + (prev ? ' ' : '') + transcript);
-      };
-
-      recognition.onerror = (event: any) => {
-        console.error(event.error);
-        setIsListening(false);
-      };
-
-      recognition.onend = () => {
-        setIsListening(false);
-      };
-
-      recognitionRef.current = recognition;
-      recognition.start();
-    }
-  };
+  const toggleVoiceInput = toggleListening;
 
   const selectedSession = selectedSessionId 
     ? (sessions.find(s => s.id === selectedSessionId) || internalChats.find(s => s.id === selectedSessionId))
@@ -1021,6 +995,13 @@ export function AgentInbox() {
                   title="Voice Input"
                 >
                   {isListening ? <MicOff size={20} /> : <Mic size={20} />}
+                </button>
+                <button 
+                  onClick={() => setHandsFreeMode(!handsFreeMode)}
+                  className={cn("p-2 transition-colors rounded-full", handsFreeMode ? "text-green-500 bg-green-50" : "text-gray-400 hover:text-gray-600")}
+                  title={handsFreeMode ? "Disable Hands-free" : "Enable Hands-free"}
+                >
+                  {handsFreeMode ? <Volume2 size={20} /> : <VolumeX size={20} />}
                 </button>
                 <button className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
                   <Smile size={20} />

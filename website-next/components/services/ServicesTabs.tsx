@@ -11,6 +11,12 @@ import { PricingTable } from './PricingTable';
 import { PackageCard } from '@/components/packages/PackageCard';
 import { Service, ServiceCategory } from '@/types/service';
 import { Package } from '@/src/types/package-shim';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 type Tab = 'categories' | 'search' | 'pricing' | 'packages';
 
@@ -37,8 +43,8 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
   return (
     <section className="py-12 bg-white" id="service-categories">
       <div className="container mx-auto px-4">
-        {/* Tabs Navigation */}
-        <div className="sticky top-[80px] z-40 flex flex-wrap justify-center gap-2 mb-12 bg-white p-2 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] max-w-4xl mx-auto transition-all duration-300">
+        {/* Desktop Tabs Navigation */}
+        <div className="hidden md:flex sticky top-[80px] z-40 flex-wrap justify-center gap-2 mb-12 bg-white p-2 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] max-w-4xl mx-auto transition-all duration-300">
           <button
             onClick={() => setActiveTab('categories')}
             className={cn(
@@ -111,8 +117,8 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
           }
         `}</style>
 
-        {/* Tab Panels */}
-        <div className="min-h-[400px]">
+        {/* Desktop Tab Panels */}
+        <div className="hidden md:block min-h-[400px]">
           <AnimatePresence mode="wait">
             {activeTab === 'categories' && (
               <motion.div
@@ -171,6 +177,71 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
+
+        {/* Mobile Accordion View */}
+        <div className="md:hidden">
+          <Accordion type="single" collapsible defaultValue="categories" className="w-full space-y-4">
+            <AccordionItem value="categories" className="border rounded-xl px-4 shadow-sm bg-white">
+              <AccordionTrigger className="hover:no-underline py-4 font-montserrat font-semibold text-ivy-primary">
+                <div className="flex items-center gap-3">
+                  <LayoutGrid className="w-5 h-5" />
+                  Danh Mục Dịch Vụ
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pt-4 pb-6">
+                <ServiceCategoriesGrid categories={categories} />
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="search" className="border rounded-xl px-4 shadow-sm bg-white">
+              <AccordionTrigger className="hover:no-underline py-4 font-montserrat font-semibold text-ivy-primary">
+                <div className="flex items-center gap-3">
+                  <Search className="w-5 h-5" />
+                  Tìm Kiếm & Lọc
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pt-4 pb-6">
+                <ServiceSearchFilter services={services} categories={categories} initialCategory={categoryParam || 'all'} />
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="pricing" className="border rounded-xl px-4 shadow-sm bg-white">
+              <AccordionTrigger className="hover:no-underline py-4 font-montserrat font-semibold text-ivy-primary">
+                <div className="flex items-center gap-3">
+                  <Banknote className="w-5 h-5" />
+                  Bảng Giá
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pt-4 pb-6">
+                <PricingTable services={services} categories={categories} />
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="packages" className="border rounded-xl px-4 shadow-sm bg-white">
+              <AccordionTrigger className="hover:no-underline py-4 font-montserrat font-semibold text-ivy-primary">
+                <div className="flex items-center gap-3">
+                  <Sparkles className="w-5 h-5" />
+                  Gói Liệu Trình
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pt-4 pb-6">
+                <div className="grid grid-cols-1 gap-6">
+                    {packages.length > 0 ? (
+                        packages.map((pkg) => (
+                            <div key={pkg.id} className="h-full">
+                                <PackageCard pkg={pkg} />
+                            </div>
+                        ))
+                    ) : (
+                        <div className="text-center py-10 text-gray-500">
+                            Hiện chưa có gói liệu trình nào.
+                        </div>
+                    )}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
       </div>
     </section>

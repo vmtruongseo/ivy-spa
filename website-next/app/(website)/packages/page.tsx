@@ -4,6 +4,7 @@ import { getPayloadClient } from '@/lib/payload';
 import { Package } from '@/src/types/package-shim';
 import { PackageCard } from '@/components/packages/PackageCard';
 import { Sparkles } from 'lucide-react';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 export const metadata: Metadata = {
   title: 'Gói Liệu Trình & Combo | IVY Beauty & Spa',
@@ -12,6 +13,34 @@ export const metadata: Metadata = {
 
 export default async function PackagesPage() {
   const payload = await getPayloadClient();
+
+  // 1. Try to fetch Packages Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'packages',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching packages page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
   
   const { docs: packages } = await payload.find({
     collection: 'packages' as any,

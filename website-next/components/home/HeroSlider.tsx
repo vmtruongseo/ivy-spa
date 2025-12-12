@@ -20,22 +20,23 @@ import { useBooking } from '@/components/features/booking/BookingContext';
 import { useLanguage } from '@/components/features/language/LanguageContext';
 
 // Slide Data Interface
-interface SlideData {
+export interface SlideData {
   id: number;
   type: 'image' | 'video';
-  src: string;
-  alt: string;
-  title: React.ReactNode;
-  description: string;
+  src: string | { en: string; vi: string };
+  alt: string | { en: string; vi: string };
+  title: string | { en: string; vi: string };
+  highlightText?: string | { en: string; vi: string };
+  description: string | { en: string; vi: string };
   primaryAction: {
-    label: string;
+    label: string | { en: string; vi: string };
     icon: React.ReactNode;
     type: 'link' | 'button';
     href?: string;
     action?: 'booking';
   };
   secondaryAction: {
-    label: string;
+    label: string | { en: string; vi: string };
     icon?: React.ReactNode;
     type: 'link' | 'button';
     href?: string;
@@ -52,18 +53,14 @@ interface HeroSliderProps {
   initialSlides?: SlideData[];
 }
 
-const DEFAULT_SLIDES: SlideData[] = [
+export const DEFAULT_SLIDES: SlideData[] = [
     {
       id: 1,
       type: 'image',
       src: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1920&q=80',
       alt: 'IVY Beauty & Spa - Canada Premier Medical Esthetics',
-      title: (
-        <>
-          IVY Beauty & Spa<br />
-          <span className="text-[var(--ivy-hero-highlight)] block mt-2">Expert Care. Proven Results</span>
-        </>
-      ),
+      title: 'IVY Beauty & Spa',
+      highlightText: 'Expert Care. Proven Results',
       description: 'Canada Premier Medical Esthetics & Beauty Destination',
       primaryAction: {
         label: 'Đặt Lịch Ngay',
@@ -83,12 +80,8 @@ const DEFAULT_SLIDES: SlideData[] = [
       type: 'video',
       src: '/assets/images/mock/istockphoto-2168219486-640_adpp_is.mp4',
       alt: 'Ưu đãi chào hè 2025 - Giảm đến 40%',
-      title: (
-        <>
-          Chào Hè 2025<br />
-          <span className="text-[var(--ivy-hero-highlight)] block mt-2">Giảm đến 40%</span>
-        </>
-      ),
+      title: 'Chào Hè 2025',
+      highlightText: 'Giảm đến 40%',
       description: 'Combo trị mụn + trẻ hóa da toàn diện. Ưu đãi có hạn, áp dụng đến 30/06/2025',
       primaryAction: {
         label: 'Xem Ưu Đãi',
@@ -107,12 +100,8 @@ const DEFAULT_SLIDES: SlideData[] = [
       type: 'image',
       src: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&q=80',
       alt: 'Công nghệ thẩm mỹ tiên tiến - Pico Laser, HIFU, Thermage',
-      title: (
-        <>
-          Công Nghệ<br />
-          <span className="text-[var(--ivy-hero-highlight)] block mt-2">Thế Hệ Mới</span>
-        </>
-      ),
+      title: 'Công Nghệ',
+      highlightText: 'Thế Hệ Mới',
       description: 'Pico Laser, HIFU, Thermage - Máy móc hiện đại nhập khẩu chính hãng, mang lại hiệu quả tối ưu và an toàn tuyệt đối',
       primaryAction: {
         label: 'Tìm Hiểu Thêm',
@@ -131,13 +120,9 @@ const DEFAULT_SLIDES: SlideData[] = [
       type: 'video',
       src: '/assets/images/mock/istockphoto-1165318723-640_adpp_is.mp4',
       alt: 'Khách hàng tin tưởng - 10,000+ review 5 sao',
-      title: (
-        <>
-          Hàng Ngàn<br />
-          <span className="text-[var(--ivy-hero-highlight)] block mt-2">Khách Hàng Tin Yêu</span>
-        </>
-      ),
-      description: 'Hơn 10,000 khách hàng đã trải nghiệm và hài lòng với dịch vụ tại IVY Beauty & Spa',
+      title: 'Hàng Ngàn',
+      highlightText: 'Khách Hàng Tin Tưởng',
+      description: '"Đội ngũ chuyên nghiệp, tận tâm. Kết quả vượt ngoài mong đợi. Tôi rất hài lòng với dịch vụ tại IVY Spa!" - Ms. Thanh Hương',
       primaryAction: {
         label: 'Xem Review',
         icon: <Star className="w-5 h-5" />,
@@ -145,10 +130,27 @@ const DEFAULT_SLIDES: SlideData[] = [
         href: '/reviews'
       },
       secondaryAction: {
-        label: 'Đặt Lịch Ngay',
+        label: 'Trải Nghiệm Ngay',
         type: 'button',
         action: 'booking'
-      }
+      },
+      badges: [
+        {
+          icon: <Star className="w-5 h-5" />,
+          label: '4.9/5 Google',
+          gold: true
+        },
+        {
+          icon: <Users className="w-5 h-5" />,
+          label: '10,000+ Khách Hàng',
+          gold: true
+        },
+        {
+          icon: <Heart className="w-5 h-5" />,
+          label: '98% Hài Lòng',
+          gold: true
+        }
+      ]
     }
 ];
 
@@ -333,6 +335,21 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
     }
   };
 
+  // Helper to get localized content
+  const getLocalized = (content: any) => {
+    if (typeof content === 'string') return content;
+    if (!content) return '';
+    return content[language] || content['en'] || '';
+  };
+
+  // Helper to check for YouTube URL and extract ID
+  const getYouTubeId = (url: string) => {
+    if (!url) return null;
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    const match = url.match(regExp);
+    return (match && match[2].length === 11) ? match[2] : null;
+  };
+
   return (
     <section 
       ref={sliderRef}
@@ -343,7 +360,11 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
       onTouchEnd={handleTouchEnd}
     >
       {/* Slides */}
-      {slides.map((slide) => (
+      {slides.map((slide) => {
+        const src = getLocalized(slide.src);
+        const youtubeId = slide.type === 'video' ? getYouTubeId(src) : null;
+
+        return (
         <div
           key={slide.id}
           className={`absolute top-0 left-0 w-full h-full transition-all duration-1000 ease-in-out ${
@@ -358,23 +379,32 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
           {/* Background Media */}
           {slide.type === 'image' ? (
             <Image
-              src={slide.src}
-              alt={slide.alt}
+              src={src}
+              alt={getLocalized(slide.alt)}
               fill
               priority={slide.id === 1}
               className="object-cover z-0"
               sizes="100vw"
               quality={90}
             />
+          ) : youtubeId ? (
+            <div className="absolute top-0 left-0 w-full h-full z-0 pointer-events-none overflow-hidden">
+              <iframe
+                src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${youtubeId}&playsinline=1&showinfo=0&rel=0&iv_load_policy=3&disablekb=1`}
+                className="absolute top-1/2 left-1/2 w-[300%] h-[300%] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                title={getLocalized(slide.alt)}
+              />
+            </div>
           ) : (
             <video
-              src={slide.src}
+              src={src}
               autoPlay
               loop
               muted
               playsInline
               className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 object-cover z-0"
-              aria-label={slide.alt}
+              aria-label={getLocalized(slide.alt)}
             />
           )}
 
@@ -382,11 +412,19 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
           <div className="relative z-[2] flex items-end justify-center h-full pb-32 pt-32 px-8 text-center">
             <div className="max-w-[900px] mx-auto text-white">
               <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6 text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
-                {slide.title}
+                {getLocalized(slide.title)}
+                {getLocalized(slide.highlightText) && (
+                  <>
+                    <br />
+                    <span className="text-[var(--ivy-hero-highlight)] block mt-2">
+                      {getLocalized(slide.highlightText)}
+                    </span>
+                  </>
+                )}
               </h1>
               
               <p className="font-futura text-lg md:text-xl leading-relaxed text-white/95 mb-10 drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] max-w-[700px] mx-auto">
-                {slide.description}
+                {getLocalized(slide.description)}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
@@ -398,7 +436,7 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       {slide.primaryAction.icon}
-                      {slide.primaryAction.label}
+                      {getLocalized(slide.primaryAction.label)}
                     </span>
                   </Link>
                 ) : (
@@ -408,7 +446,7 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       {slide.primaryAction.icon}
-                      {slide.primaryAction.label}
+                      {getLocalized(slide.primaryAction.label)}
                     </span>
                   </button>
                 )}
@@ -421,7 +459,7 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       {slide.secondaryAction.icon}
-                      {slide.secondaryAction.label}
+                      {getLocalized(slide.secondaryAction.label)}
                     </span>
                   </Link>
                 ) : (
@@ -431,7 +469,7 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       {slide.secondaryAction.icon}
-                      {slide.secondaryAction.label}
+                      {getLocalized(slide.secondaryAction.label)}
                     </span>
                   </button>
                 )}
@@ -460,7 +498,8 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
             </div>
           </div>
         </div>
-      ))}
+      );
+      })}
 
       {/* Navigation Arrows */}
       <button 

@@ -3,13 +3,46 @@ import { Metadata } from 'next';
 import { Calendar, Clock, User, CheckCircle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BookingButton } from '../../../components/features/booking/BookingButton';
+import { getPayloadClient } from '@/lib/payload';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 export const metadata: Metadata = {
   title: 'Hướng Dẫn Đặt Lịch | IVY Beauty & Spa',
   description: 'Quy trình đặt lịch hẹn đơn giản và nhanh chóng tại IVY Beauty & Spa. Chỉ với 4 bước để trải nghiệm dịch vụ làm đẹp đẳng cấp.',
 };
 
-export default function BookingGuidePage() {
+export default async function BookingGuidePage() {
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch Booking Guide Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'booking-guide',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching booking-guide page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen bg-spa-body">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
+
+  // 2. Fallback to Hardcoded Logic
   const steps = [
     {
       id: 1,

@@ -37,7 +37,7 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
           <ImageWithFallback
             src={imageSrc}
             fallbackSrc={DEFAULT_IMAGES.service}
-            alt={service.name[lang]}
+            alt={service.name?.[lang] || 'Service Image'}
             fill
             quality={90}
             sizes="(max-width: 768px) 100vw, 33vw"
@@ -117,7 +117,7 @@ export function ServiceCardOverlay({ service, lang = 'vi', className, variant = 
         <ImageWithFallback
           src={imageSrc}
           fallbackSrc={DEFAULT_IMAGES.service}
-          alt={service.name[lang]}
+          alt={service.name?.[lang] || 'Service Image'}
           fill
           quality={90}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

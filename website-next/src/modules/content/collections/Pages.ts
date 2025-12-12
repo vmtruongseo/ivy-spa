@@ -1,9 +1,5 @@
 import { CollectionConfig } from 'payload';
-import { HeroBlock } from '../blocks/HeroBlock';
-import { ContentBlock } from '../blocks/ContentBlock';
-import { GalleryBlock } from '../blocks/GalleryBlock';
-import { CTABlock } from '../blocks/CTABlock';
-import { ServiceGridBlock } from '../blocks/ServiceGridBlock';
+import { contentBlocks } from '../blocks/registry';
 import { triggerAISync } from '@/src/modules/support/hooks/triggerAISync';
 
 export const Pages: CollectionConfig = {
@@ -38,15 +34,18 @@ export const Pages: CollectionConfig = {
       index: true,
     },
     {
+      name: 'blockSelector',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '/src/modules/content/components/SmartBlockSelector#SmartBlockSelector',
+        },
+      },
+    },
+    {
       name: 'layout',
       type: 'blocks',
-      blocks: [
-        HeroBlock,
-        ContentBlock,
-        GalleryBlock,
-        CTABlock,
-        ServiceGridBlock,
-      ],
+      blocks: contentBlocks,
       localized: true,
     },
   ],

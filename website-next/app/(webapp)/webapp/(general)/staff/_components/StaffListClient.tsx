@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useTransition } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { 
   LayoutGrid, List as ListIcon, MoreHorizontal, 
-  User, Phone, Mail, Star, Edit, Trash, Plus 
+  User, Phone, Mail, Star, Edit, Trash, Plus, Trash2 
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,17 +19,20 @@ import SearchInput from "@/components/admin/SearchInput";
 import Pagination from "@/components/admin/Pagination";
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
-
-interface Staff {
-  id: string;
-  name: string | { vi: string; en: string };
-  title?: string | { vi: string; en: string };
-  email?: string;
-  phone?: string;
-  roles?: any[];
-  avatar?: any;
-  status?: 'active' | 'inactive';
-}
+import { DataTable } from "@/components/ui/data-table";
+import { columns, Staff } from "./columns";
+import { deleteStaffMembers } from "@/actions/staff";
+import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 interface StaffListClientProps {
   data: Staff[];
@@ -56,9 +59,28 @@ export default function StaffListClient({
 }: StaffListClientProps) {
   const router = useRouter();
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid'); // Default to grid for staff
+  const [rowSelection, setRowSelection] = useState({});
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   const handleViewDetails = (id: string) => {
     router.push(`/webapp/staff/${id}`);
+  };
+
+  const handleBulkDelete = () => {
+    const selectedIds = Object.keys(rowSelection);
+    if (selectedIds.length === 0) return;
+
+    startTransition(async () => {
+      const result = await deleteStaffMembers(selectedIds);
+      if (result.success) {
+        toast.success(`Deleted ${selectedIds.length} staff members`);
+        setRowSelection({});
+        setShowDeleteDialog(false);
+      } else {
+        toast.error("Failed to delete staff members");
+      }
+    });
   };
 
   return (
@@ -70,6 +92,18 @@ export default function StaffListClient({
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
+          {Object.keys(rowSelection).length > 0 && (
+            <Button 
+              variant="destructive" 
+              size="sm"
+              onClick={() => setShowDeleteDialog(true)}
+              disabled={isPending}
+            >
+              <Trash2 className="w-4 h-4 mr-2" />
+              Delete ({Object.keys(rowSelection).length})
+            </Button>
+          )}
+
           <div className="flex items-center border rounded-md bg-gray-50">
             <Button
               variant="ghost"
@@ -99,76 +133,12 @@ export default function StaffListClient({
       {/* Content */}
       {viewMode === 'table' ? (
         <div className="bg-white rounded-lg border shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left">
-              <thead className="bg-gray-50 text-gray-500 font-medium border-b">
-                <tr>
-                  <th className="p-4">Staff Member</th>
-                  <th className="p-4">Title</th>
-                  <th className="p-4">Roles</th>
-                  <th className="p-4">Contact</th>
-                  <th className="p-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {data.length === 0 ? (
-                   <tr><td colSpan={5} className="p-8 text-center text-gray-500">No staff found.</td></tr>
-                ) : (
-                  data.map(staff => (
-                    <tr key={staff.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => handleViewDetails(staff.id)}>
-                      <td className="p-4">
-                        <div className="flex items-center gap-3">
-                          <div className="relative w-10 h-10 rounded-full overflow-hidden bg-gray-100">
-                            {staff.avatar?.url ? (
-                                <Image src={staff.avatar.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
-                            ) : (
-                                <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold">
-                                    {getStaffName(staff.name)?.charAt(0) || 'S'}
-                                </div>
-                            )}
-                          </div>
-                          <div className="font-medium text-gray-900">{getStaffName(staff.name)}</div>
-                        </div>
-                      </td>
-                      <td className="p-4 text-gray-600">{getStaffTitle(staff.title)}</td>
-                      <td className="p-4">
-                        <div className="flex gap-1 flex-wrap">
-                            {staff.roles?.map((role: any, idx) => (
-                                <Badge key={idx} variant="outline" className="text-xs">
-                                    {role.name || role.slug || 'Role'}
-                                </Badge>
-                            ))}
-                        </div>
-                      </td>
-                      <td className="p-4">
-                        <div className="flex flex-col gap-1 text-xs text-gray-500">
-                            {staff.phone && <div className="flex items-center gap-1"><Phone className="w-3 h-3" /> {staff.phone}</div>}
-                            {staff.email && <div className="flex items-center gap-1"><Mail className="w-3 h-3" /> {staff.email}</div>}
-                        </div>
-                      </td>
-                      <td className="p-4 text-right">
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8">
-                              <MoreHorizontal className="w-4 h-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleViewDetails(staff.id); }}>
-                              <User className="w-4 h-4 mr-2" /> View Profile
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/staff/${staff.id}`, '_blank'); }}>
-                              <Edit className="w-4 h-4 mr-2" /> Full Edit (CMS)
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
+          <DataTable 
+            columns={columns} 
+            data={data} 
+            rowSelection={rowSelection}
+            onRowSelectionChange={setRowSelection}
+          />
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -178,7 +148,7 @@ export default function StaffListClient({
               className="hover:shadow-md transition-shadow cursor-pointer overflow-hidden"
               onClick={() => handleViewDetails(staff.id)}
             >
-              <div className="aspect-square relative bg-gray-100">
+              <div className="aspect-square relative bg-gray-100 group">
                 {staff.avatar?.url ? (
                     <Image src={staff.avatar.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
                 ) : (
@@ -186,6 +156,19 @@ export default function StaffListClient({
                         {getStaffName(staff.name)?.charAt(0) || 'S'}
                     </div>
                 )}
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Button 
+                        variant="secondary" 
+                        size="icon" 
+                        className="h-8 w-8 bg-white/90 hover:bg-white shadow-sm"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            router.push(`/webapp/staff/${staff.id}/edit`);
+                        }}
+                    >
+                        <Edit className="h-4 w-4 text-gray-700" />
+                    </Button>
+                </div>
               </div>
               <CardContent className="p-4">
                 <h3 className="font-bold text-lg mb-1">{getStaffName(staff.name)}</h3>
@@ -210,6 +193,23 @@ export default function StaffListClient({
       )}
 
       <Pagination totalPages={totalPages} currentPage={currentPage} />
+
+      <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete {Object.keys(rowSelection).length} staff members.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleBulkDelete} className="bg-red-600 hover:bg-red-700">
+              {isPending ? "Deleting..." : "Delete"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

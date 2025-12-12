@@ -36,6 +36,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
   const sigPadRef = useRef<SignaturePadRef>(null);
 
   const [customerId, setCustomerId] = useState<string | null>(null);
+  const [requireStaffSignature, setRequireStaffSignature] = useState(false);
 
   useEffect(() => {
     if (customer && customer.id) {
@@ -64,7 +65,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
 
       fields.forEach(field => {
           let value = '';
-          const label = field.label.toLowerCase();
+          const label = (typeof field.label === 'string' ? field.label : field.label?.en || '').toLowerCase();
           const mapTo = field.mapToProfile;
 
           if (mapTo === 'fullName' || label.includes('name') || label.includes('tên')) {
@@ -73,6 +74,12 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
               value = customerData.phone;
           } else if (mapTo === 'email' || label.includes('email')) {
               value = customerData.email;
+          } else if (mapTo === 'dob' || label.includes('birth') || label.includes('sinh')) {
+              value = customerData.dob ? new Date(customerData.dob).toISOString().split('T')[0] : '';
+          } else if (mapTo === 'address' || label.includes('address') || label.includes('địa chỉ')) {
+              value = customerData.address;
+          } else if (mapTo === 'gender' || label.includes('sex') || label.includes('gender') || label.includes('giới tính')) {
+              value = customerData.gender;
           }
 
           if (value) {
@@ -91,6 +98,9 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
       const data = await res.json();
       setConsents(data.consents);
       setCustomerId(data.customerId);
+      if (data.settings?.enableTherapistSignature) {
+          setRequireStaffSignature(true);
+      }
       return data.consents;
     } catch (error) {
       console.error(error);
@@ -257,6 +267,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
             signature={undefined} // We rely on isSigned for the placeholder if URL is missing
             customerName={customer?.name || 'Client'}
             date={selectedConsent.signedDate || new Date().toISOString()}
+            requireStaffSignature={requireStaffSignature}
             className="border-none shadow-none"
           />
           

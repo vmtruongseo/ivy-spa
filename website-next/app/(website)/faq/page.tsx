@@ -6,6 +6,7 @@ import { Container } from '@/components/ui/container';
 import ContactSection from '@/components/about/ContactSection';
 import { getPayloadClient } from '@/lib/payload';
 import { FAQItem } from '@/types/faq';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 export const metadata: Metadata = {
   title: 'Câu Hỏi Thường Gặp | IVY Beauty & Spa',
@@ -27,10 +28,40 @@ const extractTextFromLexical = (node: any): string => {
 };
 
 export default async function FAQPage() {
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch FAQ Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'faq',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching faq page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
+
+  // Fallback to hardcoded logic
   let faqs: FAQItem[] = [];
 
   try {
-    const payload = await getPayloadClient();
     const { docs } = await payload.find({
       collection: 'faqs',
       limit: 100,

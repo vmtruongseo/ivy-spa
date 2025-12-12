@@ -56,11 +56,11 @@ export default async function InstructionsPage() {
 
   // 3. Fetch Instructions for these services OR categories
   const instructions = await payload.find({
-    collection: 'treatment-instructions',
+    collection: 'instructions',
     where: {
       or: [
         {
-          'service': { in: uniqueServiceIds }
+          'relatedServices': { in: uniqueServiceIds }
         },
         {
           'category': { in: uniqueCategoryIds }

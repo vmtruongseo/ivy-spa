@@ -1,10 +1,91 @@
 {
-  "generatedAt": "2025-12-04T14:38:14.124Z",
+  "generatedAt": "2025-12-12T03:53:50.078Z",
   "business": {
     "name": "IVY Beauty & Spa",
     "description": "Luxury Medical Aesthetics & Spa in Vietnam"
   },
   "data": [
+    {
+      "type": "service",
+      "id": "6933c64a7d9463aa8140ceef",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
+    {
+      "type": "service",
+      "id": "6933bf4a8f107b2a5e571f9e",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
+    {
+      "type": "service",
+      "id": "6933beebcb38af2b242b2669",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
+    {
+      "type": "service",
+      "id": "6933becce79759fe25a5c431",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
+    {
+      "type": "service",
+      "id": "6933be7cd2e13500e0df626a",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
+    {
+      "type": "service",
+      "id": "6933bd4413185826e25eac12",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
+    {
+      "type": "service",
+      "id": "6933b5f99f80104a4fccca59",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
+    {
+      "type": "service",
+      "id": "6933b34b0b6a5f29d01ff19a",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
+    {
+      "type": "service",
+      "id": "6933b2835545320e54b81037",
+      "name": "Test Acne Package 5 Sessions",
+      "price": 5000000,
+      "duration": 60,
+      "description": "",
+      "category": ""
+    },
     {
       "type": "service",
       "id": "69217b8404bd47700bf81d1a",
@@ -1678,82 +1759,106 @@
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3f1",
-      "title": "Bridal Beauty Timeline: 6 Months Before Wedding",
-      "excerpt": "Beauty roadmap from 6 months before wedding. Which treatments, when to do for best wedding day look.",
+      "id": "69373b32c2a3da35e3c6236f",
+      "title": "Lịch Trình Làm Đẹp Cô Dâu: 6 Tháng Trước Đám Cưới",
+      "excerpt": "Lộ trình làm đẹp từ 6 tháng trước đám cưới. Liệu trình nào, khi nào làm để đẹp nhất ngày cưới.",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3e9",
-      "title": "10 Things to Know Before Your First Spa Visit",
-      "excerpt": "Spa etiquette guide for the best experience. From pre-visit prep to post-service tipping.",
+      "id": "69373b32c2a3da35e3c62366",
+      "title": "10 Điều Nên Biết Trước Khi Đến Spa Lần Đầu",
+      "excerpt": "Hướng dẫn spa etiquette để bạn tận hưởng trải nghiệm spa tốt nhất. Từ chuẩn bị trước đến tip sau.",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3e1",
-      "title": "8 Winter Skincare Tips to Prevent Dry, Cracked Skin",
-      "excerpt": "Detailed winter skincare guide. Products and habits to change for always-moisturized skin.",
+      "id": "69373b32c2a3da35e3c6235d",
+      "title": "8 Tips Chăm Sóc Da Mùa Đông Để Da Không Khô Nẻ",
+      "excerpt": "Hướng dẫn chi tiết cách chăm sóc da mùa đông. Sản phẩm, thói quen cần thay đổi để da luôn ẩm mượt.",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3d9",
-      "title": "4 Most Popular Anti-Aging Facial Methods 2025",
-      "excerpt": "Comparing HydraFacial, Microcurrent, LED Therapy and Chemical Peel. Which method suits you?",
+      "id": "69373b32c2a3da35e3c62354",
+      "title": "4 Phương Pháp Facial Chống Lão Hóa Phổ Biến Nhất 2025",
+      "excerpt": "So sánh HydraFacial, Microcurrent, LED Therapy và Chemical Peel. Phương pháp nào phù hợp với bạn?",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3d1",
-      "title": "7 Secrets to Keep Lash Extensions Beautiful for 6-8 Weeks",
-      "excerpt": "Proper cleaning, sleeping, and makeup techniques to keep lash extensions lasting long and looking fresh.",
+      "id": "69373b32c2a3da35e3c6234b",
+      "title": "7 Bí Quyết Giữ Mi Nối Bền Đẹp Từ 6-8 Tuần",
+      "excerpt": "Cách làm sạch, ngủ, trang điểm đúng cách để mi nối giữ được lâu và đẹp như mới nối.",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3c9",
-      "title": "PMU Lips Aftercare: Detailed 7-10 Day Guide",
-      "excerpt": "Step-by-step PMU lips aftercare process. What to do and avoid for even, long-lasting lip color.",
+      "id": "69373b31c2a3da35e3c62342",
+      "title": "Chăm Sóc Môi Sau Phun PMU: Hướng Dẫn Chi Tiết 7-10 Ngày",
+      "excerpt": "Quy trình chăm sóc sau phun môi PMU từng giai đoạn. Điều nên làm, không nên làm để môi đều màu, lâu phai.",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3c1",
-      "title": "Comparing 5 Most Effective Acne Scar Treatments 2025",
-      "excerpt": "CO2 Laser, Microneedling, TCA Cross, Subcision or Filler? Analyze pros and cons of each method to choose right.",
+      "id": "69373b31c2a3da35e3c62339",
+      "title": "So Sánh 5 Phương Pháp Trị Sẹo Rỗ Hiệu Quả Nhất 2025",
+      "excerpt": "Laser CO2, Microneedling, TCA Cross, Subcision hay Filler? Phân tích ưu nhược điểm từng phương pháp để chọn đúng.",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3b9",
-      "title": "Microblading Aftercare Guide: 7 Things You Must Never Do",
-      "excerpt": "Proper aftercare determines 80% of microblading results. Learn 7 things you must never do for perfect eyebrows.",
+      "id": "69373b31c2a3da35e3c62330",
+      "title": "Hướng Dẫn Chăm Sóc Sau Microblading: 7 Điều Tuyệt Đối Không Được Làm",
+      "excerpt": "Chăm sóc đúng cách sau microblading quyết định 80% kết quả. Tìm hiểu 7 điều tuyệt đối không được làm để có đôi chân mày đẹp hoàn hảo.",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3b1",
-      "title": "Laser Pico: Ultimate Solution for Pigmentation & Tattoo Removal",
-      "excerpt": "The most advanced Laser Pico technology safely and effectively treats pigmentation and removes tattoos without scarring.",
+      "id": "69373b31c2a3da35e3c62327",
+      "title": "Laser Pico: Giải Pháp Tối Ưu Cho Nám, Tàn Nhang Và Xóa Xăm",
+      "excerpt": "Công nghệ Laser Pico hiện đại nhất hiện nay giúp trị nám, tàn nhang, xóa xăm an toàn, hiệu quả mà không để lại sẹo.",
       "content": ""
     },
     {
       "type": "blog",
-      "id": "692018b091efeffcdcacf3a9",
-      "title": "HydraFacial: Complete Guide to the Most Popular Skincare Treatment",
-      "excerpt": "Discover why HydraFacial has become the world's most popular skincare treatment. Learn about the process, benefits, and how to maximize results.",
+      "id": "69373b31c2a3da35e3c6231e",
+      "title": "HydraFacial: Hướng Dẫn Toàn Diện Về Phương Pháp Chăm Sóc Da Được Yêu Thích Nhất",
+      "excerpt": "Khám phá tại sao HydraFacial trở thành liệu trình chăm sóc da được ưa chuộng toàn cầu. Tìm hiểu quy trình, lợi ích và cách tối ưu kết quả.",
       "content": ""
     },
     {
       "type": "location",
-      "id": "692f4f323d3f73cbd5f44081",
+      "id": "69394969d2093b09685b761e",
       "name": "Online Consultation",
       "address": {
-        "full": "Online"
+        "street": "Online",
+        "city": "Internet",
+        "province": "Global",
+        "country": "Global"
       },
-      "phone": "1900 0000",
+      "phone": "19001234",
+      "hours": {
+        "monday": {},
+        "tuesday": {},
+        "wednesday": {},
+        "thursday": {},
+        "friday": {},
+        "saturday": {},
+        "sunday": {}
+      }
+    },
+    {
+      "type": "location",
+      "id": "692eb1453f3fe5635ef0f5db",
+      "name": "Online Consultation",
+      "address": {
+        "street": "Online",
+        "city": "Internet",
+        "province": "Global",
+        "country": "Global"
+      },
+      "phone": "19001234",
       "hours": {
         "monday": {},
         "tuesday": {},

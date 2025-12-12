@@ -1,0 +1,116 @@
+import React from 'react';
+import HeroSlider from '@/components/home/HeroSlider';
+import { Media } from '@/payload-types';
+import { 
+  Calendar, 
+  Compass, 
+  ArrowRight, 
+  Link as LinkIcon,
+  Star,
+  ShieldCheck,
+  Award,
+  Users,
+  Heart
+} from 'lucide-react';
+
+type HeroSliderBlockProps = {
+  slides: {
+    type: 'image' | 'video';
+    image?: Media | string;
+    video?: Media | string;
+    title: string;
+    highlightText?: string;
+    description: string;
+    primaryAction: {
+      label: string;
+      type: 'link' | 'button';
+      link?: string;
+      action?: 'booking';
+    };
+    secondaryAction?: {
+      label: string;
+      type: 'link' | 'button';
+      link?: string;
+      action?: 'booking';
+    };
+    badges?: {
+      label: string;
+      icon: 'star' | 'shield' | 'award' | 'users' | 'heart';
+      gold?: boolean;
+    }[];
+    id?: string;
+  }[];
+};
+
+export const HeroSliderBlock: React.FC<HeroSliderBlockProps> = (props) => {
+  const { slides } = props;
+
+  if (!slides || !Array.isArray(slides)) {
+    return null;
+  }
+
+  const mappedSlides = slides.map((slide, index) => {
+    const src = slide.type === 'image' 
+      ? (typeof slide.image === 'object' ? slide.image?.url : slide.image)
+      : (typeof slide.video === 'object' ? slide.video?.url : slide.video);
+
+    const alt = slide.type === 'image'
+      ? (typeof slide.image === 'object' ? slide.image?.alt : slide.title)
+      : slide.title;
+
+    // Helper to get icon based on action type
+    const getIcon = (actionType: string | undefined, linkType: string) => {
+      if (actionType === 'booking') return <Calendar className="w-5 h-5" />;
+      if (linkType === 'link') return <LinkIcon className="w-5 h-5" />;
+      return <ArrowRight className="w-5 h-5" />;
+    };
+
+    // Helper to get badge icon
+    const getBadgeIcon = (iconName: string) => {
+      switch (iconName) {
+        case 'shield': return <ShieldCheck className="w-4 h-4" />;
+        case 'award': return <Award className="w-4 h-4" />;
+        case 'users': return <Users className="w-4 h-4" />;
+        case 'heart': return <Heart className="w-4 h-4" />;
+        case 'star':
+        default: return <Star className="w-4 h-4" />;
+      }
+    };
+
+    return {
+      id: index + 1,
+      type: slide.type,
+      src: src || '',
+      alt: alt || slide.title,
+      title: slide.title,
+      highlightText: slide.highlightText,
+      description: slide.description,
+      primaryAction: {
+        label: slide.primaryAction.label,
+        type: slide.primaryAction.type,
+        href: slide.primaryAction.link,
+        action: slide.primaryAction.action,
+        icon: getIcon(slide.primaryAction.action, slide.primaryAction.type),
+      },
+      secondaryAction: slide.secondaryAction ? {
+        label: slide.secondaryAction.label,
+        type: slide.secondaryAction.type,
+        href: slide.secondaryAction.link,
+        action: slide.secondaryAction.action,
+        icon: getIcon(slide.secondaryAction.action, slide.secondaryAction.type),
+      } : {
+        label: '',
+        type: 'button',
+        action: 'booking',
+        icon: <Compass className="w-5 h-5" /> // Default fallback
+      },
+      badges: slide.badges?.map(badge => ({
+        label: badge.label,
+        gold: badge.gold,
+        icon: getBadgeIcon(badge.icon)
+      }))
+    };
+  });
+  
+  return <HeroSlider initialSlides={mappedSlides as any} />;
+};

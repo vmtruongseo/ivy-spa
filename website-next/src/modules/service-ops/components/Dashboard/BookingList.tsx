@@ -78,6 +78,47 @@ export default function BookingList() {
   
   const [checkInModalOpen, setCheckInModalOpen] = useState(false);
   const [checkInBooking, setCheckInBooking] = useState<Booking | null>(null);
+  const [selectedBookings, setSelectedBookings] = useState<string[]>([]);
+
+  const toggleSelectAll = () => {
+    if (selectedBookings.length === filteredBookings.length) {
+      setSelectedBookings([]);
+    } else {
+      setSelectedBookings(filteredBookings.map(b => b.id));
+    }
+  };
+
+  const toggleSelectOne = (id: string) => {
+    if (selectedBookings.includes(id)) {
+      setSelectedBookings(prev => prev.filter(item => item !== id));
+    } else {
+      setSelectedBookings(prev => [...prev, id]);
+    }
+  };
+
+  const handleBulkAction = async (action: 'cancel' | 'confirm') => {
+    if (!confirm(`Are you sure you want to ${action} ${selectedBookings.length} bookings?`)) return;
+    
+    const status = action === 'cancel' ? 'cancelled' : 'confirmed';
+    
+    try {
+      toast.loading('Processing bulk action...');
+      await Promise.all(selectedBookings.map(id => 
+        fetch(`/api/bookings/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status }),
+        })
+      ));
+      mutate();
+      setSelectedBookings([]);
+      toast.dismiss();
+      toast.success(`Bulk ${action} completed`);
+    } catch (e) {
+      toast.dismiss();
+      toast.error('Bulk action failed');
+    }
+  };
 
   // Fetch staff
   const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
@@ -292,11 +333,36 @@ export default function BookingList() {
         </div>
       </div>
 
+      {/* Bulk Actions */}
+      {selectedBookings.length > 0 && (
+        <div className="bg-blue-50 border-b border-blue-200 p-2 flex items-center justify-between animate-in slide-in-from-top-2">
+          <span className="text-sm text-blue-700 font-medium px-2">
+            {selectedBookings.length} selected
+          </span>
+          <div className="flex gap-2">
+            <Button size="sm" variant="destructive" onClick={() => handleBulkAction('cancel')} className="h-8">
+              Cancel Selected
+            </Button>
+            <Button size="sm" onClick={() => handleBulkAction('confirm')} className="bg-blue-600 hover:bg-blue-700 h-8">
+              Confirm Selected
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Table */}
       <div className="flex-1 overflow-auto">
         <table className="w-full text-sm text-left">
           <thead className="bg-gray-50 text-gray-500 font-medium border-b border-gray-200 sticky top-0 z-10">
             <tr>
+              <th className="p-4 w-10">
+                <input 
+                  type="checkbox" 
+                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  checked={filteredBookings.length > 0 && selectedBookings.length === filteredBookings.length}
+                  onChange={toggleSelectAll}
+                />
+              </th>
               <th className="p-4">Booking ID</th>
               <th className="p-4">Date & Time</th>
               <th className="p-4">Customer</th>
@@ -308,14 +374,22 @@ export default function BookingList() {
           </thead>
           <tbody className="divide-y divide-gray-100">
             {isLoading ? (
-               <tr><td colSpan={7} className="p-8 text-center">Loading bookings...</td></tr>
+               <tr><td colSpan={8} className="p-8 text-center">Loading bookings...</td></tr>
             ) : error ? (
-               <tr><td colSpan={7} className="p-8 text-center text-red-500">Failed to load bookings. Please try again.</td></tr>
+               <tr><td colSpan={8} className="p-8 text-center text-red-500">Failed to load bookings. Please try again.</td></tr>
             ) : filteredBookings.length === 0 ? (
-               <tr><td colSpan={7} className="p-8 text-center text-gray-500">No bookings found.</td></tr>
+               <tr><td colSpan={8} className="p-8 text-center text-gray-500">No bookings found.</td></tr>
             ) : (
               filteredBookings.map(booking => (
-                <tr key={booking.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => setSelectedBooking(booking)}>
+                <tr key={booking.id} className={`hover:bg-gray-50 transition-colors cursor-pointer ${selectedBookings.includes(booking.id) ? 'bg-blue-50/50' : ''}`} onClick={() => setSelectedBooking(booking)}>
+                  <td className="p-4 w-10" onClick={(e) => e.stopPropagation()}>
+                    <input 
+                      type="checkbox" 
+                      className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      checked={selectedBookings.includes(booking.id)}
+                      onChange={() => toggleSelectOne(booking.id)}
+                    />
+                  </td>
                   <td className="p-4 font-mono text-xs text-gray-500">
                     #{booking.id.slice(-6).toUpperCase()}
                   </td>

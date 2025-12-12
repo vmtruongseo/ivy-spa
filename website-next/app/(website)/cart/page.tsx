@@ -219,6 +219,19 @@ export default function CartPage() {
           </div>
         </div>
       </div>
+
+      {/* Mobile Sticky Footer */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-[0_-4px_16px_rgba(0,0,0,0.1)] z-50 pb-[env(safe-area-inset-bottom)]">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-gray-600 font-medium">Tổng cộng</span>
+          <span className="text-xl font-bold text-ivy-primary">{total.toLocaleString('vi-VN')}đ</span>
+        </div>
+        <Link href="/checkout" className="block w-full">
+          <Button className="w-full bg-ivy-primary hover:bg-ivy-primary-hover text-white py-3 text-base shadow-lg shadow-ivy-primary/20">
+            Thanh Toán Ngay
+          </Button>
+        </Link>
+      </div>
     </div>
   );
 }

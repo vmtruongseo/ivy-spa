@@ -46,13 +46,16 @@ export function Header({ menuData }: HeaderProps) {
   const pathname = usePathname();
   const isHome = pathname === '/' || pathname === '/home';
 
+  // Avoid hydration mismatch by forcing server language (vi) until mounted
+  const displayLanguage = mounted ? language : 'vi';
+
   // Resolve dynamic menu items if available
-  const currentMenuData = menuData?.[language as 'vi' | 'en'] || menuData?.en;
+  const currentMenuData = menuData?.[displayLanguage as 'vi' | 'en'] || menuData?.en;
   
   const navItems = currentMenuData?.items?.map((item, index) => {
     // Try to find matching config for Mega Menu by label (case insensitive)
     const configItem = MENU_CONFIG.mainNav.find(c => 
-      c.label[language as 'vi' | 'en']?.toLowerCase() === item.label?.toLowerCase()
+      c.label[displayLanguage as 'vi' | 'en']?.toLowerCase() === item.label?.toLowerCase()
     );
 
     return {
@@ -163,7 +166,7 @@ export function Header({ menuData }: HeaderProps) {
                   )}
                 >
                   <Globe className="w-5 h-5" />
-                  <span className="text-xs font-medium uppercase hidden sm:inline">{language}</span>
+                  <span className="text-xs font-medium uppercase hidden sm:inline" suppressHydrationWarning>{language}</span>
                 </button>
                 <button 
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
@@ -260,7 +263,7 @@ export function Header({ menuData }: HeaderProps) {
                   isTransparent && "border-white text-white hover:bg-white hover:text-ivy-primary hover:border-white"
                 )}
               >
-                {language === 'vi' ? 'ĐẶT LỊCH' : 'BOOK NOW'}
+                {displayLanguage === 'vi' ? 'ĐẶT LỊCH' : 'BOOK NOW'}
               </Button>
 
               {/* Mobile Menu Toggle */}

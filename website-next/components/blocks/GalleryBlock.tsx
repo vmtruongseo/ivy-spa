@@ -18,7 +18,9 @@ export const GalleryBlock = ({ block }: { block: any }) => {
           </h2>
         )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {images?.map((item: any, index: number) => (
+          {images?.map((item: any, index: number) => {
+            if (!item.image || typeof item.image !== 'object' || !('url' in item.image)) return null;
+            return (
             <div key={index} className="relative aspect-square rounded-sm overflow-hidden group">
               <Image
                 src={item.image.url}
@@ -32,7 +34,7 @@ export const GalleryBlock = ({ block }: { block: any }) => {
                 </div>
               )}
             </div>
-          ))}
+          )})}
         </div>
       </Container>
     </section>

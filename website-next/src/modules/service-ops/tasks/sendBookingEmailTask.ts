@@ -120,27 +120,27 @@ async function sendPushNotification(req: any, userId: string, title: string, bod
     }
 }
 
-async function getInstructions(req: any, type: 'pre-treatment' | 'after-care', serviceIds: string[]) {
-  const { docs: services } = await req.payload.find({
-    collection: 'services',
-    where: { id: { in: serviceIds } },
-  });
+// Helper to extract text from Lexical JSON
+function extractTextFromLexical(content: any): string {
+  if (!content || !content.root || !content.root.children) return '';
+  
+  return content.root.children.map((child: any) => {
+    if (child.children) {
+      return child.children.map((c: any) => c.text).join('');
+    }
+    return '';
+  }).join('\n');
+}
 
-  const categoryIds = services
-    .map((s: any) => (typeof s.category === 'string' ? s.category : s.category?.id))
-    .filter(Boolean);
+async function getInstructions(req: any, type: 'pre-treatment' | 'after-care', serviceIds: string[]) {
+  const mappedType = type === 'after-care' ? 'post-treatment' : type;
 
   const { docs: instructions } = await req.payload.find({
-    collection: 'treatment-instructions',
+    collection: 'instructions',
     where: {
       and: [
-        { type: { equals: type } },
-        {
-          or: [
-            { service: { in: serviceIds } },
-            { category: { in: categoryIds } },
-          ],
-        },
+        { type: { equals: mappedType } },
+        { relatedServices: { in: serviceIds } },
       ],
     },
   });
@@ -163,7 +163,7 @@ async function sendConfirmationEmail(booking: any, req: any, settings: any) {
           <h3>Pre-Treatment Instructions</h3>
           <p>Please follow these instructions before your appointment:</p>
           <ul>
-          ${instructions.map((inst: any) => `<li><strong>${inst.title}</strong>: ${inst.description_text || ''}</li>`).join('')}
+          ${instructions.map((inst: any) => `<li><strong>${inst.title}</strong>: ${extractTextFromLexical(inst.content)}</li>`).join('')}
           </ul>
       `;
       }
@@ -208,7 +208,7 @@ async function sendAftercareEmail(booking: any, req: any, settings: any) {
     ${instructions.map((inst: any) => `
       <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 8px;">
         <h4 style="color: #0ABAB5; margin-top: 0;">${inst.title}</h4>
-        <div>${inst.description_text || ''}</div>
+        <div>${extractTextFromLexical(inst.content)}</div>
       </div>
     `).join('')}
   `;

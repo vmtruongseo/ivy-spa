@@ -8,6 +8,7 @@ export async function GET(req: NextRequest) {
     const status = searchParams.get('status');
     const bookingId = searchParams.get('booking');
     const location = searchParams.get('location');
+    const date = searchParams.get('date');
 
     const query: any = {
       collection: 'orders',
@@ -24,6 +25,14 @@ export async function GET(req: NextRequest) {
     }
     if (location && location !== 'all') {
       where.location = { equals: location };
+    }
+    if (date) {
+      const startOfDay = new Date(date + 'T00:00:00.000Z').toISOString();
+      const endOfDay = new Date(date + 'T23:59:59.999Z').toISOString();
+      where.createdAt = {
+        greater_than_equal: startOfDay,
+        less_than_equal: endOfDay,
+      };
     }
 
     if (Object.keys(where).length > 0) {

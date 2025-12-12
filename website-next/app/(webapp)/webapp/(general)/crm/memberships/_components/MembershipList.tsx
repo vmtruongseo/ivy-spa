@@ -17,6 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
 import {
   Table,
   TableBody,
@@ -25,7 +26,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import SearchInput from '@/components/admin/SearchInput';
+import { deleteMembership } from '../actions';
+import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
 
 interface MembershipListProps {
   data: Membership[];
@@ -39,6 +42,19 @@ export default function MembershipList({
   currentPage,
 }: MembershipListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const router = useRouter();
+
+  const handleDelete = async (id: string) => {
+    if (confirm('Are you sure you want to delete this membership tier?')) {
+      const result = await deleteMembership(id);
+      if (result.success) {
+        toast.success('Membership deleted successfully');
+        router.refresh();
+      } else {
+        toast.error('Failed to delete membership');
+      }
+    }
+  };
 
   if (!data || data.length === 0) {
     return (
@@ -55,7 +71,7 @@ export default function MembershipList({
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="w-full sm:w-72">
-          <SearchInput placeholder="Search memberships..." />
+          <Input placeholder="Search memberships..." />
         </div>
         <div className="flex items-center gap-2 bg-gray-100 p-1 rounded-lg">
           <Button
@@ -97,7 +113,10 @@ export default function MembershipList({
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem className="text-red-600">
+                    <DropdownMenuItem 
+                      className="text-red-600 focus:text-red-600 cursor-pointer"
+                      onClick={() => handleDelete(membership.id)}
+                    >
                       <Trash2 className="mr-2 h-4 w-4" /> Delete
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -174,7 +193,10 @@ export default function MembershipList({
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-red-600">
+                        <DropdownMenuItem 
+                          className="text-red-600 focus:text-red-600 cursor-pointer"
+                          onClick={() => handleDelete(membership.id)}
+                        >
                           <Trash2 className="mr-2 h-4 w-4" /> Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>

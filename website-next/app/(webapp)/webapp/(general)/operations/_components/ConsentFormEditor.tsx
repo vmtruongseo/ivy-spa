@@ -21,7 +21,8 @@ import dynamic from 'next/dynamic';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ConsentDocumentLayout } from '@/modules/service-ops/components/Consent/ConsentDocumentLayout';
 import { MultiServiceSelect } from '@/components/ui/multi-service-select';
-import { getServicesList } from '@/actions/catalog';
+import { MultiCategorySelect } from '@/components/ui/multi-category-select';
+import { getServicesList, getCategoriesList } from '@/actions/catalog';
 import { useEffect } from 'react';
 
 const LexicalEditor = dynamic(() => import('@/components/editor/LexicalEditor'), { 
@@ -41,7 +42,8 @@ const consentFormSchema = z.object({
     .optional()
     .transform((val) => (val === '' || val === null ? undefined : Number(val))),
   version: z.string().optional(),
-  relatedServices: z.array(z.string()).optional(),
+  requiredServices: z.array(z.string()).optional(),
+  requiredCategories: z.array(z.string()).optional(),
   intakeFields: z.array(z.object({
     label: z.string().min(1, "Label is required"),
     type: z.enum(['text', 'textarea', 'date', 'boolean', 'checkbox', 'select']),
@@ -302,13 +304,18 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const router = useRouter();
   const [servicesList, setServicesList] = useState<{id: string, name: string}[]>([]);
+  const [categoriesList, setCategoriesList] = useState<{id: string, name: string}[]>([]);
 
   useEffect(() => {
-    const fetchServices = async () => {
-      const services = await getServicesList();
+    const fetchData = async () => {
+      const [services, categories] = await Promise.all([
+        getServicesList(),
+        getCategoriesList()
+      ]);
       setServicesList(services);
+      setCategoriesList(categories);
     };
-    fetchServices();
+    fetchData();
   }, []);
 
   const getInitialValue = (field: any) => {
@@ -333,7 +340,8 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
       requiredSignatures: formData.requiredSignatures || 'client',
       validityPeriod: formData.validityPeriod || undefined,
       version: String(formData.version || '1.0'),
-      relatedServices: formData.relatedServices?.map((s: any) => typeof s === 'string' ? s : s.id) || [],
+      requiredServices: formData.requiredServices?.map((s: any) => typeof s === 'string' ? s : s.id) || [],
+      requiredCategories: formData.requiredCategories?.map((c: any) => typeof c === 'string' ? c : c.id) || [],
       intakeFields: formData.intakeFields?.map((f: any) => ({
         label: getInitialValue(f.label),
         type: f.type,
@@ -546,17 +554,34 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
               </div>
 
               <div className="space-y-2 border-b pb-4">
-                <Label>Related Services</Label>
+                <Label>Apply to Services</Label>
                 <p className="text-xs text-gray-500 mb-2">Select specific services that require this form.</p>
                 <Controller
                   control={control}
-                  name="relatedServices"
+                  name="requiredServices"
                   render={({ field }) => (
                     <MultiServiceSelect
                       services={servicesList}
                       selected={field.value || []}
                       onChange={field.onChange}
                       placeholder="Select services..."
+                    />
+                  )}
+                />
+              </div>
+
+              <div className="space-y-2 border-b pb-4">
+                <Label>Apply to Categories</Label>
+                <p className="text-xs text-gray-500 mb-2">Select service categories that require this form.</p>
+                <Controller
+                  control={control}
+                  name="requiredCategories"
+                  render={({ field }) => (
+                    <MultiCategorySelect
+                      categories={categoriesList}
+                      selected={field.value || []}
+                      onChange={field.onChange}
+                      placeholder="Select categories..."
                     />
                   )}
                 />

@@ -6,9 +6,13 @@ import { cn } from "@/lib/utils";
 
 interface ContactMapProps {
   embedUrl?: string;
+  title?: string;
 }
 
-export default function ContactMap({ embedUrl }: ContactMapProps) {
+export default function ContactMap({ 
+  embedUrl,
+  title = "Bản Đồ Chi Nhánh"
+}: ContactMapProps) {
   const [activeBranch, setActiveBranch] = useState<'all' | 'mississauga' | 'northyork' | 'scarborough'>('all');
 
   const mapUrls = {
@@ -22,7 +26,7 @@ export default function ContactMap({ embedUrl }: ContactMapProps) {
     <section className="py-16 md:py-20 lg:py-24 bg-white">
       <div className="container mx-auto px-6">
         <h2 className="font-playfair text-3xl md:text-4xl font-bold text-center text-ivy-ink mb-8 md:mb-10">
-          Bản Đồ Chi Nhánh
+          {title}
         </h2>
 
         <div className="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl shadow-gray-200/50 border border-gray-100">

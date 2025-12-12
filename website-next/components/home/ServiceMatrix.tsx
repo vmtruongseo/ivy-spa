@@ -31,12 +31,20 @@ export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
   const [showAll, setShowAll] = useState(false);
 
   const sortedCategories = useMemo(() => {
-    const cats = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
-    
-    // Filter out categories with no services if we are using dynamic data
-    const validCats = categories.length > 0 
-      ? cats.filter(c => c.services && c.services.length > 0)
-      : cats;
+    // 1. Try to use provided categories
+    let cats = categories;
+    let validCats: ServiceCategory[] = [];
+
+    // If categories are provided, filter them to ensure they have services
+    if (cats.length > 0) {
+       validCats = cats.filter(c => c.services && c.services.length > 0);
+    }
+
+    // 2. Fallback to DEFAULT_CATEGORIES if provided categories are empty or invalid (no services)
+    if (validCats.length === 0) {
+      cats = DEFAULT_CATEGORIES;
+      validCats = [...cats]; // Use default categories as-is
+    }
 
     // Sort: Featured first, then by order (asc)
     return [...validCats].sort((a, b) => {

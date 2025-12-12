@@ -13,30 +13,57 @@ interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
   type?: 'single' | 'multiple';
   collapsible?: boolean;
   defaultValue?: string | string[];
+  value?: string | string[];
+  onValueChange?: (value: any) => void;
 }
 
 const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
-  ({ className, type = 'single', collapsible = false, defaultValue, children, ...props }, ref) => {
-    const [openItems, setOpenItems] = React.useState<string[]>(
+  ({ className, type = 'single', collapsible = false, defaultValue, value, onValueChange, children, ...props }, ref) => {
+    // Internal state for uncontrolled mode
+    const [internalOpenItems, setInternalOpenItems] = React.useState<string[]>(
       Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : []
     );
 
-    const toggleItem = React.useCallback((value: string) => {
-      setOpenItems((prev) => {
+    // Determine if controlled
+    const isControlled = value !== undefined;
+    
+    // Current open items (controlled or internal)
+    const openItems = isControlled 
+      ? (Array.isArray(value) ? value : value ? [value] : [])
+      : internalOpenItems;
+
+    const toggleItem = React.useCallback((itemValue: string) => {
+      const nextItems = (() => {
         if (type === 'multiple') {
-          return prev.includes(value)
-            ? prev.filter((v) => v !== value)
-            : [...prev, value];
+          return openItems.includes(itemValue)
+            ? openItems.filter((v) => v !== itemValue)
+            : [...openItems, itemValue];
         } else {
           // Single mode
-          if (prev.includes(value)) {
-            return collapsible ? [] : [value];
+          if (openItems.includes(itemValue)) {
+            return collapsible ? [] : [itemValue];
           } else {
-            return [value];
+            return [itemValue];
           }
         }
-      });
-    }, [type, collapsible]);
+      })();
+
+      if (isControlled) {
+        // If controlled, just call the callback
+        // For single mode, we might want to pass just the string, but for consistency let's see how Radix does it.
+        // Radix passes string for single, string[] for multiple.
+        if (onValueChange) {
+            if (type === 'multiple') {
+                onValueChange(nextItems);
+            } else {
+                onValueChange(nextItems[0] || '');
+            }
+        }
+      } else {
+        // If uncontrolled, update internal state
+        setInternalOpenItems(nextItems);
+      }
+    }, [type, collapsible, isControlled, openItems, onValueChange]);
 
     return (
       <AccordionContext.Provider value={{ openItems, toggleItem }}>

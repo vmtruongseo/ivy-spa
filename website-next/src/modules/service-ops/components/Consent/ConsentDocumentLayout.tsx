@@ -27,6 +27,10 @@ interface ConsentDocumentLayoutProps {
   ipAddress?: string;
   signatureHash?: string;
   
+  // Settings
+  requireStaffSignature?: boolean;
+  isStaffView?: boolean;
+
   // Styling
   className?: string;
 }
@@ -48,38 +52,53 @@ export const ConsentDocumentLayout = forwardRef<SignaturePadRef, ConsentDocument
   date,
   ipAddress,
   signatureHash,
+  requireStaffSignature = false,
+  isStaffView = false,
   className = ''
 }, ref) => {
   const readOnly = !isSigning;
 
+  // Filter out redundant fields (Signature, Date) that are handled by the system
+  const filteredIntakeFields = intakeFields?.filter(field => {
+    const label = (typeof field.label === 'string' ? field.label : field.label?.en || '').toLowerCase();
+    const labelVi = (typeof field.label === 'object' && field.label?.vi) ? field.label.vi.toLowerCase() : '';
+    
+    // Exact matches for "Signature" and "Date" fields to avoid removing "Date of Birth"
+    const isSignature = label === 'signature' || labelVi === 'chữ ký';
+    const isDate = label === 'date' || labelVi === 'ngày' || label === 'record date' || labelVi === 'ngày ghi nhận';
+    
+    return !isSignature && !isDate;
+  }) || [];
+
   return (
-    <div className={`bg-white p-8 max-w-4xl mx-auto shadow-sm border ${className}`} id="consent-document">
+    <div className={`bg-white p-3 md:p-8 max-w-4xl mx-auto shadow-sm border ${className}`} id="consent-document">
       {/* Header */}
-      <div className="mb-8 text-center border-b pb-6">
-        <h1 className="text-2xl font-bold font-playfair text-gray-900 mb-2">{title}</h1>
-        <div className="text-sm text-gray-500 flex justify-center gap-4 items-center">
+      <div className="mb-4 md:mb-8 text-center border-b pb-4 md:pb-6">
+        <h1 className="text-xl md:text-2xl font-bold font-playfair text-gray-900 mb-2">{title}</h1>
+        <div className="text-xs md:text-sm text-gray-500 flex flex-col md:flex-row justify-center gap-2 md:gap-4 items-center">
           {version && <span className="bg-gray-100 px-2 py-0.5 rounded text-xs">v{version}</span>}
           {date && <span>Date: {format(new Date(date), 'PPP')}</span>}
           {customerName && <span>Client: {customerName}</span>}
         </div>
       </div>
 
+      {/* Intake Fields */}
+      {filteredIntakeFields.length > 0 && (
+        <div className="mb-6 md:mb-8 bg-gray-50 p-3 md:p-6 rounded-lg border border-gray-100">
+          <IntakeFields 
+            fields={filteredIntakeFields}
+            values={answers}
+            onChange={onAnswerChange || (() => {})}
+            readOnly={readOnly}
+            isStaffView={isStaffView}
+          />
+        </div>
+      )}
+
       {/* Main Content */}
       <div className="prose max-w-none mb-8">
         <RichTextRenderer content={content} />
       </div>
-
-      {/* Intake Fields */}
-      {intakeFields && intakeFields.length > 0 && (
-        <div className="mb-8 bg-gray-50 p-6 rounded-lg border border-gray-100">
-          <IntakeFields 
-            fields={intakeFields}
-            values={answers}
-            onChange={onAnswerChange || (() => {})}
-            readOnly={readOnly}
-          />
-        </div>
-      )}
 
       {/* Signature Section */}
       <div className="mt-12 pt-8 border-t break-inside-avoid">
@@ -116,19 +135,21 @@ export const ConsentDocumentLayout = forwardRef<SignaturePadRef, ConsentDocument
             </div>
           </div>
 
-          <div className="w-1/3">
-            <p className="mb-4 font-bold text-sm uppercase tracking-wide text-gray-500">Staff Witness</p>
-            <div className="h-32 border-b border-gray-300 flex items-end pb-2">
-               {staffSignature ? (
-                  <img src={staffSignature} alt="Staff Signature" className="max-h-28 max-w-full object-contain" />
-               ) : (
-                  <span className="text-gray-400 italic text-sm">Verified by</span>
-               )}
+          {(requireStaffSignature || staffSignature) && (
+            <div className="w-1/3">
+              <p className="mb-4 font-bold text-sm uppercase tracking-wide text-gray-500">Staff</p>
+              <div className="h-32 border-b border-gray-300 flex items-end pb-2">
+                {staffSignature ? (
+                    <img src={staffSignature} alt="Staff Signature" className="max-h-28 max-w-full object-contain" />
+                ) : (
+                    <span className="text-gray-400 italic text-sm">Verified by</span>
+                )}
+              </div>
+              <div className="mt-2">
+                <p className="font-medium">{staffName || 'Staff Member'}</p>
+              </div>
             </div>
-            <div className="mt-2">
-              <p className="font-medium">{staffName || 'Staff Member'}</p>
-            </div>
-          </div>
+          )}
         </div>
       </div>
       

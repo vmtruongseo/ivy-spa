@@ -17,10 +17,12 @@ import { createPost, updatePost, createCategory } from '@/actions/content';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { Post, Category, User } from '@/payload-types';
-import { ArrowLeft, Save, Loader2, X, Plus, Check, ChevronsUpDown } from 'lucide-react';
+import { ArrowLeft, Save, Loader2, X, Plus, Check, ChevronsUpDown, Sparkles, Activity, Link as LinkIcon, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 import LexicalEditor from '@/components/editor/LexicalEditor';
 import { cn } from '@/lib/utils';
+import { analyzeReadability } from '@/modules/content/utils/readability';
+import { Badge } from '@/components/ui/badge';
 
 const blogSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -74,6 +76,78 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
   const [openCategory, setOpenCategory] = useState(false);
   const [categoriesList, setCategoriesList] = useState(categories);
   const [searchTerm, setSearchTerm] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [editorKey, setEditorKey] = useState(0);
+  
+  // Advanced AI Features
+  const [contentText, setContentText] = useState('');
+  const [internalLinks, setInternalLinks] = useState<any[]>([]);
+  const [isAnalyzingLinks, setIsAnalyzingLinks] = useState(false);
+
+  const readability = analyzeReadability(contentText);
+
+  const analyzeLinks = async () => {
+    if (!contentText) {
+        toast.error("Please write some content first.");
+        return;
+    }
+    setIsAnalyzingLinks(true);
+    try {
+        const res = await fetch('/api/ai/writer', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'internal-links', prompt: contentText })
+        });
+        const data = await res.json();
+        if (data.content) {
+            // Handle both stringified JSON and direct object
+            const links = typeof data.content === 'string' ? JSON.parse(data.content) : data.content;
+            setInternalLinks(links);
+            toast.success("Found link suggestions!");
+        }
+    } catch (e) {
+        console.error(e);
+        toast.error("Failed to analyze links");
+    } finally {
+        setIsAnalyzingLinks(false);
+    }
+  };
+
+  const generateAIContent = async (type: string, prompt: string, fieldName: any) => {
+    if (!prompt) {
+        toast.error("Please enter a title or content first.");
+        return;
+    }
+    setIsGenerating(true);
+    try {
+      const res = await fetch('/api/ai/writer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, prompt }),
+      });
+      const data = await res.json();
+      if (data.content) {
+        let content = data.content.replace(/^"|"$/g, '');
+        // If it's content/outline, we might want to wrap it in HTML or just pass string
+        // LexicalEditor handles string as HTML/Text
+        if (fieldName === 'content') {
+             // Convert Markdown to HTML if possible, or just pass as text
+             // For now, let's assume simple text/markdown is fine or Lexical handles it
+             // Actually, LexicalEditor treats string as HTML. Markdown might look raw.
+             // But for outline, it's fine.
+             setEditorKey(prev => prev + 1);
+        }
+        form.setValue(fieldName, content);
+        toast.success('Generated successfully');
+      } else {
+        toast.error('Failed to generate content');
+      }
+    } catch (error) {
+      toast.error('Error generating content');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
 
   const handleAddTag = (e: React.KeyboardEvent<HTMLInputElement> | React.MouseEvent) => {
     if (e.type === 'keydown' && (e as React.KeyboardEvent).key !== 'Enter') return;
@@ -187,13 +261,28 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                   </div>
 
                   <div className="space-y-2">
-                    <Label>Body</Label>
+                    <div className="flex justify-between items-center">
+                        <Label>Body</Label>
+                        <Button 
+                            type="button" 
+                            variant="ghost" 
+                            size="sm"
+                            className="h-8 text-xs"
+                            disabled={isGenerating}
+                            onClick={() => generateAIContent('outline', form.getValues('title'), 'content')}
+                        >
+                            {isGenerating ? <Loader2 className="w-3 h-3 mr-1 animate-spin" /> : <Sparkles className="w-3 h-3 mr-1" />}
+                            Generate Outline
+                        </Button>
+                    </div>
                     <Controller
                       control={form.control}
                       name="content"
                       render={({ field }) => (
                         <LexicalEditor 
+                          key={editorKey}
                           initialValue={field.value}
+                          onTextChange={setContentText}
                           onChange={(editorState) => {
                             const json = editorState.toJSON();
                             field.onChange(json);
@@ -223,7 +312,19 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                         {form.watch('meta.title')?.length || 0} characters
                       </span>
                     </div>
-                    <Input {...form.register('meta.title')} placeholder="SEO Title" />
+                    <div className="flex gap-2">
+                      <Input {...form.register('meta.title')} placeholder="SEO Title" />
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        size="icon"
+                        disabled={isGenerating}
+                        onClick={() => generateAIContent('meta-title', form.getValues('title') || form.getValues('content'), 'meta.title')}
+                        title="Auto-generate Title"
+                      >
+                        {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                      </Button>
+                    </div>
                   </div>
 
                   <div className="space-y-2">
@@ -236,7 +337,19 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                         {form.watch('meta.description')?.length || 0} characters
                       </span>
                     </div>
-                    <Textarea {...form.register('meta.description')} placeholder="SEO Description" />
+                    <div className="flex gap-2">
+                      <Textarea {...form.register('meta.description')} placeholder="SEO Description" />
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        size="icon"
+                        disabled={isGenerating}
+                        onClick={() => generateAIContent('meta-description', form.getValues('content') || form.getValues('title'), 'meta.description')}
+                        title="Auto-generate Description"
+                      >
+                        {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                      </Button>
+                    </div>
                   </div>
 
                   <div className="mt-6 p-4 border rounded-lg bg-white">
@@ -257,6 +370,66 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                       <p className="text-sm text-[#4d5156] line-clamp-2">
                         {form.watch('meta.description') || form.watch('excerpt') || 'Please enter a meta description to see how it will look in search results.'}
                       </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div className="p-4 border rounded-lg bg-slate-50">
+                        <h4 className="font-semibold mb-2 flex items-center gap-2">
+                            <Activity className="w-4 h-4" /> Readability Score
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                                <span>Flesch-Kincaid Grade:</span>
+                                <span className="font-bold">{readability.fleschKincaidGrade}</span>
+                            </div>
+                            <div className="flex justify-between">
+                                <span>Reading Ease:</span>
+                                <span className={cn("font-bold", readability.readingEase > 60 ? "text-green-600" : "text-orange-500")}>
+                                    {readability.readingEase}/100
+                                </span>
+                            </div>
+                            <div className="flex justify-between">
+                                <span>Reading Time:</span>
+                                <span>{readability.readingTimeMinutes} min</span>
+                            </div>
+                            <div className="flex justify-between text-muted-foreground text-xs pt-2 border-t">
+                                <span>Words: {readability.wordCount}</span>
+                                <span>Sentences: {readability.sentenceCount}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="p-4 border rounded-lg bg-slate-50">
+                        <div className="flex justify-between items-center mb-2">
+                            <h4 className="font-semibold flex items-center gap-2">
+                                <LinkIcon className="w-4 h-4" /> Internal Links
+                            </h4>
+                            <Button 
+                                type="button" 
+                                variant="ghost" 
+                                size="sm" 
+                                onClick={analyzeLinks}
+                                disabled={isAnalyzingLinks}
+                            >
+                                {isAnalyzingLinks ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
+                            </Button>
+                        </div>
+                        
+                        {internalLinks.length === 0 ? (
+                            <p className="text-xs text-muted-foreground">
+                                Click refresh to get AI suggestions for internal linking.
+                            </p>
+                        ) : (
+                            <div className="space-y-2 max-h-[150px] overflow-y-auto">
+                                {internalLinks.map((link, i) => (
+                                    <div key={i} className="text-xs p-2 bg-white rounded border">
+                                        <div className="font-medium text-blue-600">{link.text}</div>
+                                        <div className="text-muted-foreground truncate">{link.url}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                     </div>
                   </div>
                 </CardContent>

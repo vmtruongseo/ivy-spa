@@ -25,13 +25,42 @@ export default async function BeautyJourneysPage() {
       limit: 100,
       locale: 'all',
       where: {
+        // For development/demo, we might want to show even if not public if we are admin, 
+        // but for public website, strictly follow isPublic.
+        // However, since our seed data sets isPublic=false for safety, 
+        // we might see nothing unless we manually approve them or change query for dev.
+        // For now, let's keep it strict: only public journeys.
+        // You must manually set isPublic=true in Admin Panel after verifying consent.
         isPublic: {
           equals: true,
         },
       },
     });
 
-    if (docs.length > 0) {
+    // If no docs found from CMS (because they are private), fall back to static data for demo purposes
+    if (docs.length === 0) {
+        console.log("No public Beauty Journeys found in CMS. Falling back to static data.");
+        journeys = BEAUTY_JOURNEYS.map(j => ({
+            id: j.journey_id.toString(),
+            customer: {
+              name: j.customer.name,
+              avatar: j.customer.avatar,
+            },
+            title: j.title,
+            summary: j.summary,
+            beforeImage: j.media_gallery.before_photo,
+            afterImage: j.media_gallery.after_photo,
+            duration: j.duration_months.toString(),
+            totalTreatments: j.total_treatments,
+            keyResults: j.key_results,
+            services: [], 
+            expert: {
+              name: j.expert.name,
+              title: j.expert.title,
+            },
+            featured: j.featured,
+          }));
+    } else {
       journeys = docs.map((doc: any) => ({
         id: doc.id,
         customer: {
@@ -51,28 +80,6 @@ export default async function BeautyJourneysPage() {
           title: doc.expert.role || 'Specialist',
         } : undefined,
         featured: doc.featured,
-      }));
-    } else {
-      // Fallback to static data mapping
-      journeys = BEAUTY_JOURNEYS.map(j => ({
-        id: j.journey_id.toString(),
-        customer: {
-          name: j.customer.name,
-          avatar: j.customer.avatar,
-        },
-        title: j.title,
-        summary: j.summary,
-        beforeImage: j.media_gallery.before_photo,
-        afterImage: j.media_gallery.after_photo,
-        duration: j.duration_months.toString(),
-        totalTreatments: j.total_treatments,
-        keyResults: j.key_results,
-        services: [], // Static data has IDs, not names easily available without lookup
-        expert: {
-          name: j.expert.name,
-          title: j.expert.title,
-        },
-        featured: j.featured,
       }));
     }
   } catch (error) {

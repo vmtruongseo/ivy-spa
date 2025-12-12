@@ -8,6 +8,7 @@ const __dirname = path.dirname(__filename);
 
 // Load .env from project root
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
+dotenv.config({ path: path.resolve(__dirname, '../.env.local'), override: true });
 
 // Dynamic import to ensure env vars are loaded first
 const { default: config } = await import('../payload.config');

@@ -5,12 +5,14 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { format, parseISO, startOfDay, endOfDay, subDays, addDays, isValid } from 'date-fns';
 import { 
   Search, Filter, ChevronLeft, ChevronRight, MapPin, 
-  LayoutGrid, List as ListIcon, Send, MoreHorizontal, Plus, Kanban as KanbanIcon, Users, Video
+  LayoutGrid, List as ListIcon, Send, MoreHorizontal, Plus, Kanban as KanbanIcon, Users, Video, Trash
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn, getLocalizedName } from '@/lib/utils';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -41,6 +43,7 @@ import Pagination from '@/components/admin/Pagination';
 import SearchInput from '@/components/admin/SearchInput';
 import BookingKanban from './BookingKanban';
 import BookingStaffView from './BookingStaffView';
+import { bulkDeleteBookings } from '../actions';
 
 interface Booking {
   id: string;
@@ -97,6 +100,40 @@ export default function BookingListClient({
   const [checkInModalOpen, setCheckInModalOpen] = useState(false);
   const [checkInBooking, setCheckInBooking] = useState<Booking | null>(null);
   const [quickSignBooking, setQuickSignBooking] = useState<Booking | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  const toggleSelectAll = () => {
+    if (selectedIds.length === data.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(data.map(b => b.id));
+    }
+  };
+
+  const toggleSelectOne = (id: string) => {
+    if (selectedIds.includes(id)) {
+      setSelectedIds(prev => prev.filter(item => item !== id));
+    } else {
+      setSelectedIds(prev => [...prev, id]);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (!confirm(`Are you sure you want to delete ${selectedIds.length} bookings?`)) return;
+    
+    try {
+      const result = await bulkDeleteBookings(selectedIds);
+      if (result.success) {
+        toast.success(`Deleted ${selectedIds.length} bookings`);
+        setSelectedIds([]);
+        router.refresh();
+      } else {
+        toast.error("Failed to delete bookings");
+      }
+    } catch (error) {
+      toast.error("An error occurred");
+    }
+  };
 
   // URL State Helpers
   const createQueryString = (name: string, value: string) => {
@@ -244,6 +281,31 @@ export default function BookingListClient({
 
   return (
     <div className="space-y-6">
+      {/* Bulk Actions Bar */}
+      {selectedIds.length > 0 && (
+        <div className="bg-ivy-primary/10 border border-ivy-primary/20 p-4 rounded-lg flex items-center justify-between animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-center gap-3">
+            <Badge variant="default" className="bg-ivy-primary text-white hover:bg-ivy-primary">
+              {selectedIds.length} Selected
+            </Badge>
+            <span className="text-sm text-gray-600">
+              Apply actions to selected bookings
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="destructive" 
+              size="sm"
+              onClick={handleBulkDelete}
+              className="gap-2"
+            >
+              <Trash className="w-4 h-4" />
+              Delete Selected
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -369,6 +431,12 @@ export default function BookingListClient({
             <table className="w-full text-sm text-left">
               <thead className="bg-gray-50 text-gray-500 font-medium border-b">
                 <tr>
+                  <th className="p-4 w-[40px]">
+                    <Checkbox 
+                      checked={selectedIds.length === data.length && data.length > 0}
+                      onCheckedChange={toggleSelectAll}
+                    />
+                  </th>
                   <th className="p-4">ID</th>
                   <th className="p-4">Date & Time</th>
                   <th className="p-4">Customer</th>
@@ -380,10 +448,16 @@ export default function BookingListClient({
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {data.length === 0 ? (
-                   <tr><td colSpan={7} className="p-8 text-center text-gray-500">No bookings found.</td></tr>
+                   <tr><td colSpan={8} className="p-8 text-center text-gray-500">No bookings found.</td></tr>
                 ) : (
                   data.map(booking => (
                     <tr key={booking.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => setSelectedBooking(booking)}>
+                      <td className="p-4" onClick={(e) => e.stopPropagation()}>
+                        <Checkbox 
+                          checked={selectedIds.includes(booking.id)}
+                          onCheckedChange={() => toggleSelectOne(booking.id)}
+                        />
+                      </td>
                       <td className="p-4 font-mono text-xs text-gray-500">
                         #{booking.id.slice(-6).toUpperCase()}
                       </td>

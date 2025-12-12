@@ -16,6 +16,7 @@ import { useRouter } from 'next/navigation';
 import { Service, Category } from '@/payload-types';
 import { ArrowLeft, Save, Loader2, Eye } from 'lucide-react';
 import Link from 'next/link';
+import LexicalEditor from '@/components/editor/LexicalEditor';
 
 const serviceSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -115,7 +116,20 @@ export default function ServiceEditor({ service, categories }: ServiceEditorProp
 
               <div className="space-y-2">
                 <Label htmlFor="description">Description</Label>
-                <Textarea id="description" {...register("description")} className="min-h-[150px]" />
+                <Controller
+                  control={control}
+                  name="description"
+                  render={({ field }) => (
+                    <div className="border rounded-md min-h-[200px]">
+                      <LexicalEditor
+                        initialValue={field.value}
+                        onChange={(editorState) => {
+                          field.onChange(editorState);
+                        }}
+                      />
+                    </div>
+                  )}
+                />
                 {errors.description && <p className="text-sm text-red-500">{errors.description.message}</p>}
               </div>
             </CardContent>

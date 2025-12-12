@@ -67,6 +67,27 @@ export async function updateNotificationSettings(data: any) {
   }
 }
 
+export async function updateTrackingSettings(data: any) {
+  const payload = await getPayloadClient()
+  
+  try {
+    await payload.updateGlobal({
+      slug: 'marketing-settings',
+      data: {
+        fbPixelId: data.fbPixelId,
+        googleAnalyticsId: data.googleAnalyticsId,
+        gtmId: data.gtmId,
+      },
+    })
+    
+    revalidatePath('/webapp/settings/cookies')
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating tracking settings:', error)
+    return { success: false, error: 'Failed to update settings' }
+  }
+}
+
 export async function updateFinanceSettings(data: any) {
   const payload = await getPayloadClient()
   
@@ -140,6 +161,7 @@ export async function updateModuleConfig(data: any) {
         enableAnalytics: data.enableAnalytics,
         enableIntegrations: data.enableIntegrations,
         enableSupport: data.enableSupport,
+        enableJourneyTracker: data.enableJourneyTracker,
       },
     })
     

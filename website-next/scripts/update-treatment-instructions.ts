@@ -1,32 +1,32 @@
-import { getPayloadClient } from '../lib/payload';
+﻿import { getPayloadClient } from '../lib/payload';
 
-// Helper to create Lexical content (simplified for script)
+// Helper to create Lexical content
 const createLexicalContent = (text: string) => {
+  const paragraphs = text.split('\n').filter(line => line.trim() !== '');
+  
   return {
     root: {
       type: 'root',
       format: '',
       indent: 0,
       version: 1,
-      children: [
-        {
-          type: 'paragraph',
-          format: '',
-          indent: 0,
-          version: 1,
-          children: [
-            {
-              type: 'text',
-              detail: 0,
-              format: 0,
-              mode: 'normal',
-              style: '',
-              text: text,
-              version: 1,
-            },
-          ],
-        },
-      ],
+      children: paragraphs.map(line => ({
+        type: 'paragraph',
+        format: '',
+        indent: 0,
+        version: 1,
+        children: [
+          {
+            type: 'text',
+            detail: 0,
+            format: 0,
+            mode: 'normal',
+            style: '',
+            text: line,
+            version: 1,
+          },
+        ],
+      })),
     },
   };
 };
@@ -193,11 +193,9 @@ async function updateTreatmentInstructions() {
         title,
         type: 'pre-treatment',
         category: categoryIds,
-        description_text: preData.description,
-        instructions: preData.items.map(item => ({
-          timeline: item.timeline,
-          content_text: item.content
-        }))
+        description: preData.description,
+        items: preData.items,
+        emergency: null
       });
     }
 
@@ -208,14 +206,11 @@ async function updateTreatmentInstructions() {
       
       await createOrUpdate(payload, {
         title,
-        type: 'after-care',
+        type: 'post-treatment', // Corrected value for Instructions collection
         category: categoryIds,
-        description_text: postData.description,
-        instructions: postData.items.map(item => ({
-          timeline: item.timeline,
-          content_text: item.content
-        })),
-        emergencyContact_text: postData.emergency
+        description: postData.description,
+        items: postData.items,
+        emergency: postData.emergency
       });
     }
   }
@@ -225,32 +220,46 @@ async function updateTreatmentInstructions() {
 }
 
 async function createOrUpdate(payload: any, data: any) {
-  // 1. Construct English Data (Strings)
+  // Helper to format content string
+  const formatText = (desc: string, items: any[], emerg: string) => {
+    let text = '';
+    if (desc) text += `${desc}\n\n`;
+    items.forEach(item => {
+      text += `• ${item.timeline}: ${item.content}\n`;
+    });
+    if (emerg) text += `\nEMERGENCY: ${emerg}`;
+    return text;
+  };
+
+  // 1. Construct English Data
+  const textEn = formatText(
+    data.description?.en, 
+    data.items.map((i: any) => ({ timeline: i.timeline.en, content: i.content.en })), 
+    data.emergency?.en
+  );
+  
   const dataEn = {
     title: data.title.en,
     type: data.type,
     category: data.category,
-    description_text: data.description_text?.en,
-    instructions: data.instructions.map((i: any) => ({
-      timeline: i.timeline.en,
-      content_text: i.content_text.en
-    })),
-    emergencyContact_text: data.emergencyContact_text?.en
+    content: createLexicalContent(textEn),
+    active: true
   };
 
-  // 2. Construct Vietnamese Data (Strings)
+  // 2. Construct Vietnamese Data
+  const textVi = formatText(
+    data.description?.vi, 
+    data.items.map((i: any) => ({ timeline: i.timeline.vi, content: i.content.vi })), 
+    data.emergency?.vi
+  );
+
   const dataVi = {
     title: data.title.vi,
-    description_text: data.description_text?.vi,
-    instructions: data.instructions.map((i: any) => ({
-      timeline: i.timeline.vi,
-      content_text: i.content_text.vi
-    })),
-    emergencyContact_text: data.emergencyContact_text?.vi
+    content: createLexicalContent(textVi),
   };
 
   const existing = await payload.find({
-    collection: 'treatment-instructions',
+    collection: 'instructions',
     where: {
       'title.en': { equals: data.title.en }
     }
@@ -261,7 +270,7 @@ async function createOrUpdate(payload: any, data: any) {
   if (existing.docs.length > 0) {
     id = existing.docs[0].id;
     await payload.update({
-      collection: 'treatment-instructions',
+      collection: 'instructions',
       id,
       data: dataEn,
       locale: 'en'
@@ -269,7 +278,7 @@ async function createOrUpdate(payload: any, data: any) {
     console.log(`Updated (EN): ${data.title.en}`);
   } else {
     const result = await payload.create({
-      collection: 'treatment-instructions',
+      collection: 'instructions',
       data: dataEn,
       locale: 'en'
     });
@@ -279,7 +288,7 @@ async function createOrUpdate(payload: any, data: any) {
 
   // Update Vietnamese
   await payload.update({
-    collection: 'treatment-instructions',
+    collection: 'instructions',
     id,
     data: dataVi,
     locale: 'vi'

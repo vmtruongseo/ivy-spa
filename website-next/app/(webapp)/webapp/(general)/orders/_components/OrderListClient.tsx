@@ -4,7 +4,9 @@ import React, { useState } from 'react';
 import { cn } from "@/lib/utils";
 import { Order } from '@/payload-types';
 import { Button } from "@/components/ui/button";
-import { Plus, MoreHorizontal, Eye, FileText, Ban, CheckCircle, Edit, ArrowUpDown, LayoutGrid, List } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { toast } from "sonner";
+import { Plus, MoreHorizontal, Eye, FileText, Ban, CheckCircle, Edit, ArrowUpDown, LayoutGrid, List, Trash } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
@@ -35,6 +37,7 @@ import SearchInput from "@/components/admin/SearchInput";
 import Pagination from "@/components/admin/Pagination";
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { format } from 'date-fns';
+import { bulkDeleteOrders } from '../actions';
 
 interface OrderListClientProps {
   data: Order[];
@@ -57,6 +60,40 @@ export default function OrderListClient({
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  const toggleSelectAll = () => {
+    if (selectedIds.length === data.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(data.map(o => o.id));
+    }
+  };
+
+  const toggleSelectOne = (id: string) => {
+    if (selectedIds.includes(id)) {
+      setSelectedIds(prev => prev.filter(item => item !== id));
+    } else {
+      setSelectedIds(prev => [...prev, id]);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (!confirm(`Are you sure you want to delete ${selectedIds.length} orders?`)) return;
+    
+    try {
+      const result = await bulkDeleteOrders(selectedIds);
+      if (result.success) {
+        toast.success(`Deleted ${selectedIds.length} orders`);
+        setSelectedIds([]);
+        router.refresh();
+      } else {
+        toast.error("Failed to delete orders");
+      }
+    } catch (error) {
+      toast.error("An error occurred");
+    }
+  };
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
@@ -90,6 +127,31 @@ export default function OrderListClient({
 
   return (
     <div className="space-y-6 h-full flex flex-col">
+      {/* Bulk Actions Bar */}
+      {selectedIds.length > 0 && (
+        <div className="bg-ivy-primary/10 border border-ivy-primary/20 p-4 rounded-lg flex items-center justify-between animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-center gap-3">
+            <Badge variant="default" className="bg-ivy-primary text-white hover:bg-ivy-primary">
+              {selectedIds.length} Selected
+            </Badge>
+            <span className="text-sm text-gray-600">
+              Apply actions to selected orders
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="destructive" 
+              size="sm"
+              onClick={handleBulkDelete}
+              className="gap-2"
+            >
+              <Trash className="w-4 h-4" />
+              Delete Selected
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-2xl">
@@ -162,6 +224,12 @@ export default function OrderListClient({
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[50px]">
+                  <Checkbox 
+                    checked={selectedIds.length === data.length && data.length > 0}
+                    onCheckedChange={toggleSelectAll}
+                  />
+                </TableHead>
                 <TableHead>Order ID</TableHead>
                 <TableHead>Date</TableHead>
                 <TableHead>Customer</TableHead>
@@ -173,13 +241,19 @@ export default function OrderListClient({
             <TableBody>
               {data.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center h-32 text-gray-500">
+                  <TableCell colSpan={7} className="text-center h-32 text-gray-500">
                     No orders found.
                   </TableCell>
                 </TableRow>
               ) : (
                 data.map((order) => (
                   <TableRow key={order.id}>
+                    <TableCell onClick={(e) => e.stopPropagation()}>
+                      <Checkbox 
+                        checked={selectedIds.includes(order.id)}
+                        onCheckedChange={() => toggleSelectOne(order.id)}
+                      />
+                    </TableCell>
                     <TableCell className="font-mono text-xs font-medium">
                       #{order.id.substring(0, 8).toUpperCase()}
                     </TableCell>

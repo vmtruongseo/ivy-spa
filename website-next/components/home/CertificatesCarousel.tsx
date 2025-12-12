@@ -5,7 +5,22 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Award, ShieldCheck, Medal, HeartHandshake, FileCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const CERTIFICATES = [
+export interface Certificate {
+  id: number | string;
+  title: string;
+  description: string;
+  year: string;
+  image: string;
+  icon?: any;
+  badgeColor?: "default" | "gold";
+  isFeatured?: boolean;
+}
+
+interface CertificatesCarouselProps {
+  certificates?: Certificate[];
+}
+
+const DEFAULT_CERTIFICATES: Certificate[] = [
   {
     id: 1,
     title: "FDA Certified",
@@ -54,11 +69,14 @@ const CERTIFICATES = [
   }
 ];
 
-export default function CertificatesCarousel() {
+export default function CertificatesCarousel({ certificates = DEFAULT_CERTIFICATES }: CertificatesCarouselProps) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  // Use the passed certificates or default
+  const items = certificates.length > 0 ? certificates : DEFAULT_CERTIFICATES;
 
   const checkScroll = () => {
     if (carouselRef.current) {
@@ -150,7 +168,7 @@ export default function CertificatesCarousel() {
             className="flex gap-6 overflow-x-auto pb-12 pt-4 px-4 -mx-4 scrollbar-hide snap-x snap-mandatory"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {CERTIFICATES.map((cert) => (
+            {items.map((cert) => (
               <div
                 key={cert.id}
                 className={cn(
@@ -186,7 +204,7 @@ export default function CertificatesCarousel() {
                           : "bg-white/90 text-ivy-primary"
                       )}
                     >
-                      <cert.icon className="w-6 h-6" />
+                      {cert.icon ? <cert.icon className="w-6 h-6" /> : <Award className="w-6 h-6" />}
                     </div>
                   </div>
 
@@ -212,7 +230,7 @@ export default function CertificatesCarousel() {
 
         {/* Pagination Dots */}
         <div className="flex justify-center gap-2 mt-4">
-          {CERTIFICATES.map((_, index) => (
+          {items.map((_, index) => (
             <button
               key={index}
               onClick={() => scrollTo(index)}

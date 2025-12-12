@@ -11,14 +11,15 @@ const FacebookPixel = dynamic(() => import('@/src/modules/integrations/component
 
 interface ClientOverlaysProps {
   locations?: Location[];
+  marketingSettings?: any;
 }
 
-export function ClientOverlays({ locations = [] }: ClientOverlaysProps) {
+export function ClientOverlays({ locations = [], marketingSettings }: ClientOverlaysProps) {
   return (
     <>
       <CartSidebar />
       <WelcomePopup locations={locations} />
-      <CookieConsent />
+      <CookieConsent marketingSettings={marketingSettings} />
       <FacebookPixel />
     </>
   );

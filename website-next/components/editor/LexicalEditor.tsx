@@ -48,6 +48,7 @@ function onError(error: any) {
 interface LexicalEditorProps {
   initialValue?: any;
   onChange: (editorState: EditorState) => void;
+  onTextChange?: (text: string) => void;
   placeholder?: string;
   namespace?: string;
 }
@@ -55,6 +56,7 @@ interface LexicalEditorProps {
 export default function LexicalEditor({ 
   initialValue, 
   onChange, 
+  onTextChange,
   placeholder = "Start typing...",
   namespace = "RichTextEditor"
 }: LexicalEditorProps) {
@@ -120,7 +122,15 @@ export default function LexicalEditor({
           <HistoryPlugin />
           <ListPlugin />
           <LinkPlugin />
-          <OnChangePlugin onChange={(editorState) => onChange(editorState)} />
+          <OnChangePlugin onChange={(editorState) => {
+            onChange(editorState);
+            if (onTextChange) {
+                editorState.read(() => {
+                    const text = $getRoot().getTextContent();
+                    onTextChange(text);
+                });
+            }
+          }} />
         </div>
       </div>
     </LexicalComposer>

@@ -53,13 +53,13 @@ export function ReviewCard({ review, lang = 'vi' }: ReviewCardProps) {
                 {review.reviewerName[lang]}
               </h3>
               {review.verified && (
-                <span className="text-green-500 flex-shrink-0" title={lang === 'vi' ? 'Đã xác thực' : 'Verified'}>
-                  <CheckCircle className="w-4 h-4 fill-green-500 text-white" />
+                <span className="text-[#0ABAB5] flex-shrink-0" title={lang === 'vi' ? 'Đã xác thực' : 'Verified'}>
+                  <CheckCircle className="w-4 h-4 fill-[#0ABAB5] text-white" />
                 </span>
               )}
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-500 mt-0.5">
-              <div className="flex text-yellow-400">
+              <div className="flex text-[#BF9850]">
                 {[...Array(5)].map((_, i) => (
                   <Star 
                     key={i} 

@@ -31,6 +31,23 @@ export default function BookingDetailsCard({
 }: BookingDetailsCardProps) {
   const [recommendedStaffIds, setRecommendedStaffIds] = useState<string[]>([]);
   const [isLoadingRecommendation, setIsLoadingRecommendation] = useState(false);
+  const [showJourneyTracker, setShowJourneyTracker] = useState(true);
+
+  React.useEffect(() => {
+    const fetchConfig = async () => {
+      try {
+        const res = await fetch('/api/globals/module-config');
+        const data = await res.json();
+        // Check if the field exists (it might be undefined if not set yet)
+        if (data && typeof data.enableJourneyTracker !== 'undefined') {
+            setShowJourneyTracker(data.enableJourneyTracker);
+        }
+      } catch (error) {
+        console.error("Failed to fetch module config", error);
+      }
+    };
+    fetchConfig();
+  }, []);
 
   const handleRecommendStaff = async () => {
     setIsLoadingRecommendation(true);
@@ -67,9 +84,11 @@ export default function BookingDetailsCard({
   return (
     <div className="grid gap-8 py-6 bg-white">
       {/* Journey Tracker */}
-      <div className="px-2">
-        <BookingJourneyTracker status={booking.status} statusHistory={booking.statusHistory} />
-      </div>
+      {showJourneyTracker && (
+        <div className="px-2">
+          <BookingJourneyTracker status={booking.status} statusHistory={booking.statusHistory} />
+        </div>
+      )}
 
       {/* Customer Info Section */}
       <div className="bg-gray-50 p-6 rounded-xl space-y-4 border border-gray-100">

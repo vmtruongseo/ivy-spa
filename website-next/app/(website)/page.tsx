@@ -1,4 +1,4 @@
-import HeroSlider from "@/components/home/HeroSlider";
+import HeroSlider, { DEFAULT_SLIDES, type SlideData } from "@/components/home/HeroSlider";
 import CoreValues from "@/components/home/CoreValues";
 import AboutSection from "@/components/home/AboutSection";
 import BestSellerServices from "@/components/home/BestSellerServices";
@@ -11,6 +11,7 @@ import SocialProofStats from "@/components/home/SocialProofStats";
 import MediaGallery from "@/components/home/MediaGallery";
 import BlogPreview from "@/components/home/BlogPreview";
 import PrefooterCTA from "@/components/home/PrefooterCTA";
+import { RenderBlocks } from "@/modules/content/components/RenderBlocks";
 import { getPayloadClient } from "@/lib/payload";
 import { Service, ServiceCategory } from "@/types/service";
 import { BlogPost } from "@/types/blog";
@@ -18,217 +19,47 @@ import { Review } from "@/types/review";
 import { DEFAULT_IMAGES } from "@/lib/image-fallback";
 import { Calendar, Compass } from "lucide-react";
 
-// Helper to map Payload doc to Service
-const mapPayloadToService = (doc: any): Service => {
-  const nameVi = typeof doc.name === 'string' ? doc.name : (doc.name?.vi || (typeof doc.title === 'string' ? doc.title : doc.title?.vi) || '');
-  const nameEn = typeof doc.name === 'string' ? doc.name : (doc.name?.en || (typeof doc.title === 'string' ? doc.title : doc.title?.en) || '');
-  const getStr = (val: any) => typeof val === 'string' ? val : '';
-
-  return {
-    id: doc.id,
-    categoryId: typeof doc.category === 'object' ? doc.category?.id : doc.category || 'general',
-    name: {
-      vi: nameVi,
-      en: nameEn
-    },
-    image: doc.image?.url || doc.imageUrl || '',
-    duration: doc.duration || 60,
-    price: doc.price || 0,
-    description: {
-      vi: doc.description?.vi || getStr(doc.description) || '',
-      en: doc.description?.en || getStr(doc.description) || ''
-    },
-    slug: doc.slug || doc.id,
-    isPopular: doc.isPopular || false
-  };
-};
-
-// Helper to map Payload doc to ServiceCategory
-const mapPayloadToCategory = (doc: any): ServiceCategory => {
-  const getStr = (val: any) => typeof val === 'string' ? val : '';
-  return {
-    id: doc.id,
-    name: {
-      vi: doc.name?.vi || getStr(doc.name) || '',
-      en: doc.name?.en || getStr(doc.name) || ''
-    },
-    icon: doc.icon || 'sparkles',
-    image: doc.image?.url || doc.imageUrl || '',
-    description: {
-      vi: doc.description?.vi || getStr(doc.description) || '',
-      en: doc.description?.en || getStr(doc.description) || ''
-    },
-    slug: doc.slug || doc.id,
-    isFeatured: doc.isFeatured || false,
-    order: doc.order || 0,
-    services: []
-  };
-};
-
-// Helper to map Payload doc to BlogPost
-const mapPayloadToBlogPost = (doc: any): BlogPost => {
-  const title = typeof doc.title === 'string' ? { vi: doc.title, en: doc.title } : (doc.title || { vi: '', en: '' });
-  const excerpt = typeof doc.excerpt === 'string' ? { vi: doc.excerpt, en: doc.excerpt } : (doc.excerpt || { vi: '', en: '' });
-  
-  return {
-    id: doc.id,
-    slug: doc.slug,
-    title,
-    excerpt,
-    featuredImage: doc.imageUrl || (doc.image?.url ? doc.image.url : DEFAULT_IMAGES.blog),
-    category: typeof doc.category === 'object' ? doc.category?.name?.vi || doc.category?.id : doc.category,
-    author: {
-      staffId: typeof doc.author === 'object' ? doc.author?.id : 'admin',
-      name: typeof doc.author === 'object' ? (doc.author?.name || doc.author?.email) : 'Admin',
-      role: 'Editor'
-    },
-    publishedDate: doc.publishedDate || new Date().toISOString(),
-    readTime: doc.readTime || 5,
-    tags: doc.tags?.map((t: any) => typeof t === 'object' ? t.name : t) || [],
-    featured: doc.featured || false,
-    content: doc.content || { vi: '', en: '' },
-    seo: {
-      metaTitle: { vi: doc.meta?.title || title.vi, en: '' },
-      metaDescription: { vi: doc.meta?.description || excerpt.vi, en: '' },
-      keywords: []
-    },
-    relatedPosts: []
-  };
-};
-
-// Helper to map Payload doc to Review
-const mapPayloadToReview = (doc: any): Review => {
-  return {
-    id: doc.id,
-    reviewerId: doc.reviewerId || 'anonymous',
-    reviewerName: {
-      vi: doc.reviewerName?.vi || doc.reviewerName || 'Khách hàng',
-      en: doc.reviewerName?.en || doc.reviewerName || 'Customer'
-    },
-    reviewerAvatar: doc.reviewerAvatar?.url || '',
-    rating: doc.rating || 5,
-    serviceName: {
-      vi: doc.serviceName?.vi || doc.serviceName || '',
-      en: doc.serviceName?.en || doc.serviceName || ''
-    },
-    title: {
-      vi: doc.title?.vi || doc.title || '',
-      en: doc.title?.en || doc.title || ''
-    },
-    content: {
-      vi: doc.content?.vi || doc.content || '',
-      en: doc.content?.en || doc.content || ''
-    },
-    verified: doc.verified || false,
-    helpful: doc.helpful || 0,
-    date: doc.date || new Date().toISOString()
-  };
-};
-
-// Helper to map Payload slides
-const mapPayloadToSlides = (slides: any[]): any[] | undefined => {
-  if (!slides || !Array.isArray(slides)) return undefined;
-  return slides.map((slide, index) => ({
-    id: index + 1,
-    type: slide.type,
-    src: slide.type === 'image' ? (slide.image?.url || '') : (slide.videoUrl || ''),
-    alt: (typeof slide.title === 'string' ? slide.title : slide.title?.vi) || 'Slide',
-    title: (
-      <>
-        {typeof slide.title === 'string' ? slide.title : slide.title?.vi}
-        {(typeof slide.highlightText === 'string' ? slide.highlightText : slide.highlightText?.vi) && (
-          <span className="text-[var(--ivy-hero-highlight)] block mt-2">
-            {typeof slide.highlightText === 'string' ? slide.highlightText : slide.highlightText?.vi}
-          </span>
-        )}
-      </>
-    ),
-    description: (typeof slide.description === 'string' ? slide.description : slide.description?.vi) || '',
-    primaryAction: {
-      label: (typeof slide.primaryAction?.label === 'string' ? slide.primaryAction.label : slide.primaryAction?.label?.vi) || 'Đặt Lịch Ngay',
-      type: slide.primaryAction?.type || 'button',
-      action: slide.primaryAction?.type === 'booking' ? 'booking' : undefined,
-      href: slide.primaryAction?.url,
-      icon: <Calendar className="w-5 h-5" />
-    },
-    secondaryAction: {
-      label: (typeof slide.secondaryAction?.label === 'string' ? slide.secondaryAction.label : slide.secondaryAction?.label?.vi) || 'Xem Chi Tiết',
-      type: slide.secondaryAction?.type || 'button',
-      action: slide.secondaryAction?.type === 'booking' ? 'booking' : undefined,
-      href: slide.secondaryAction?.url,
-      icon: <Compass className="w-5 h-5" />
-    }
-  }));
-};
-
-// Helper to map Payload features
-const mapPayloadToFeatures = (features: any[]): any[] | undefined => {
-  if (!features || !Array.isArray(features)) return undefined;
-  return features.map(f => ({
-    icon: f.icon,
-    title: (typeof f.title === 'string' ? f.title : f.title?.vi) || '',
-    description: (typeof f.description === 'string' ? f.description : f.description?.vi) || '',
-    list: f.features?.map((item: any) => (typeof item.text === 'string' ? item.text : item.text?.vi) || '') || [],
-    isPrimary: f.isPrimary,
-    badge: (typeof f.badge === 'string' ? f.badge : f.badge?.vi)
-  }));
-};
-
-// Helper to map Payload About Section
-const mapPayloadToAbout = (about: any): any | undefined => {
-  if (!about) return undefined;
-  return {
-    badge: (typeof about.badge === 'string' ? about.badge : about.badge?.vi),
-    title: (typeof about.title === 'string' ? about.title : about.title?.vi),
-    subtitle: (typeof about.subtitle === 'string' ? about.subtitle : about.subtitle?.vi),
-    description1: (typeof about.description1 === 'string' ? about.description1 : about.description1?.vi),
-    description2: (typeof about.description2 === 'string' ? about.description2 : about.description2?.vi),
-    stats: about.stats?.map((s: any) => ({
-      value: s.value,
-      label: (typeof s.label === 'string' ? s.label : s.label?.vi)
-    }))
-  };
-};
-
-// Helper to map Payload FAQs
-const mapPayloadToFAQ = (faqs: any[]): any[] | undefined => {
-  if (!faqs || !Array.isArray(faqs)) return undefined;
-  return faqs.map(f => {
-    // Handle relationship expansion
-    const faq = typeof f === 'string' ? null : f; // If it's just ID, we can't use it easily without population
-    if (!faq) return null;
-    
-    return {
-      id: faq.id,
-      question: (typeof faq.question === 'string' ? faq.question : faq.question?.vi) || '',
-      answer: (typeof faq.answer === 'string' ? faq.answer : faq.answer?.vi) || faq.answer, // RichText might be object
-      category: faq.category
-    };
-  }).filter(Boolean);
-};
-
-// Helper to map Payload Stats
-const mapPayloadToStats = (stats: any[]): any[] | undefined => {
-  if (!stats || !Array.isArray(stats)) return undefined;
-  return stats.map(s => ({
-    value: s.value,
-    label: (typeof s.label === 'string' ? s.label : s.label?.vi) || '',
-    sublabel: (typeof s.sublabel === 'string' ? s.sublabel : s.sublabel?.vi) || '',
-    icon: s.icon
-  }));
-};
-
 export default async function Home() {
+  const payload = await getPayloadClient();
+  
+  // 1. Try to fetch Home Page from 'Pages' collection (New Block-based approach)
+  let homePage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'home',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      homePage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching home page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (homePage && homePage.layout && homePage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={homePage.layout} />
+      </main>
+    );
+  }
+
+  // 2. Fallback to Hardcoded Layout (Old approach)
+  // Fetch data for hardcoded components
   let services: Service[] = [];
   let categories: ServiceCategory[] = [];
   let posts: BlogPost[] = [];
   let reviews: Review[] = [];
-  let homeData: any = null;
+  let homeGlobalData: any = null;
 
   try {
-    const payload = await getPayloadClient();
-    
-    const [servicesResult, categoriesResult, postsResult, reviewsResult, allServicesResult, homePageResult] = await Promise.all([
+    const [servicesResult, categoriesResult, postsResult, reviewsResult, allServicesResult, homeGlobalResult] = await Promise.all([
       // Fetch Best Seller Services
       payload.find({
         collection: 'services',
@@ -261,7 +92,7 @@ export default async function Home() {
       }),
       // Fetch Latest Blog Posts
       payload.find({
-        collection: 'posts',
+        collection: 'posts', 
         limit: 3,
         sort: '-publishedDate'
       }),
@@ -282,13 +113,14 @@ export default async function Home() {
         limit: 200,
         pagination: false,
       }),
-      // Fetch Home Page Content
+      // Fetch Home Page Global (Old Global Config)
       payload.findGlobal({
         slug: 'home-page' as any,
         depth: 2,
+        locale: 'all',
       }),
     ]);
-    
+
     if (servicesResult.docs.length > 0) {
       services = servicesResult.docs.map(mapPayloadToService);
     }
@@ -314,24 +146,31 @@ export default async function Home() {
       reviews = reviewsResult.docs.map(mapPayloadToReview);
     }
 
-    homeData = homePageResult;
+    homeGlobalData = homeGlobalResult;
 
   } catch (e) {
-    console.error("Failed to fetch home page data", e);
-    // Fallback to empty arrays, components will use their default data
+    console.error("Failed to fetch fallback home page data", e);
   }
+
+  // Handle localized heroSlides (if locale='all' returns object with en/vi)
+  const heroSlidesData = homeGlobalData?.heroSlides?.vi || homeGlobalData?.heroSlides?.en || homeGlobalData?.heroSlides;
+  
+  // Map slides with fallback logic
+  const mappedSlides = mapPayloadToSlides(heroSlidesData);
+  // If mappedSlides is undefined or empty, use DEFAULT_SLIDES
+  const finalHeroSlides = (mappedSlides && mappedSlides.length > 0) ? mappedSlides : DEFAULT_SLIDES;
 
   return (
     <main className="min-h-screen">
-      <HeroSlider initialSlides={mapPayloadToSlides(homeData?.heroSlides)} />
-      <CoreValues data={homeData?.coreValues ? { features: mapPayloadToFeatures(homeData.coreValues) } : undefined} />
-      <AboutSection data={mapPayloadToAbout(homeData?.aboutSection)} />
+      <HeroSlider initialSlides={finalHeroSlides} />
+      <CoreValues data={homeGlobalData?.coreValues ? { features: mapPayloadToFeatures(homeGlobalData.coreValues) } : undefined} />
+      <AboutSection data={mapPayloadToAbout(homeGlobalData?.aboutSection)} />
       <BestSellerServices services={services} categories={categories} />
       <FeaturedPackages />
       <ServiceMatrix categories={categories} />
       <CertificatesCarousel />
-      <FAQAccordion items={mapPayloadToFAQ(homeData?.faqs)} />
-      <SocialProofStats stats={mapPayloadToStats(homeData?.socialProof)} />
+      <FAQAccordion items={mapPayloadToFAQ(homeGlobalData?.faqs)} />
+      <SocialProofStats stats={mapPayloadToStats(homeGlobalData?.socialProof)} />
       <Testimonials reviews={reviews} />
       <MediaGallery />
       <BlogPreview posts={posts} />
@@ -339,3 +178,209 @@ export default async function Home() {
     </main>
   );
 }
+
+// --- Helper Functions ---
+
+const mapPayloadToService = (doc: any): Service => {
+  const nameVi = typeof doc.name === 'string' ? doc.name : (doc.name?.vi || (typeof doc.title === 'string' ? doc.title : doc.title?.vi) || '');
+  const nameEn = typeof doc.name === 'string' ? doc.name : (doc.name?.en || (typeof doc.title === 'string' ? doc.title : doc.title?.en) || '');
+  const getStr = (val: any) => typeof val === 'string' ? val : '';
+
+  return {
+    id: doc.id,
+    categoryId: typeof doc.category === 'object' ? doc.category?.id : doc.category || 'general',
+    name: {
+      vi: nameVi,
+      en: nameEn
+    },
+    image: doc.image?.url || doc.imageUrl || '',
+    duration: doc.duration || 60,
+    price: doc.price || 0,
+    description: {
+      vi: doc.description?.vi || getStr(doc.description) || '',
+      en: doc.description?.en || getStr(doc.description) || ''
+    },
+    slug: doc.slug || doc.id,
+    isPopular: doc.isPopular || false
+  };
+};
+
+const mapPayloadToCategory = (doc: any): ServiceCategory => {
+  const getStr = (val: any) => typeof val === 'string' ? val : '';
+  return {
+    id: doc.id,
+    name: {
+      vi: doc.name?.vi || getStr(doc.name) || '',
+      en: doc.name?.en || getStr(doc.name) || ''
+    },
+    icon: doc.icon || 'sparkles',
+    image: doc.image?.url || doc.imageUrl || '',
+    description: {
+      vi: doc.description?.vi || getStr(doc.description) || '',
+      en: doc.description?.en || getStr(doc.description) || ''
+    },
+    slug: doc.slug || doc.id,
+    isFeatured: doc.isFeatured || false,
+    order: doc.order || 0,
+    services: []
+  };
+};
+
+const mapPayloadToBlogPost = (doc: any): BlogPost => {
+  const title = typeof doc.title === 'string' ? { vi: doc.title, en: doc.title } : (doc.title || { vi: '', en: '' });
+  const excerpt = typeof doc.excerpt === 'string' ? { vi: doc.excerpt, en: doc.excerpt } : (doc.excerpt || { vi: '', en: '' });
+  
+  return {
+    id: doc.id,
+    slug: doc.slug,
+    title,
+    excerpt,
+    featuredImage: doc.imageUrl || (doc.image?.url ? doc.image.url : DEFAULT_IMAGES.blog),
+    category: typeof doc.category === 'object' ? doc.category?.name?.vi || doc.category?.id : doc.category,
+    author: {
+      staffId: typeof doc.author === 'object' ? doc.author?.id : 'admin',
+      name: typeof doc.author === 'object' ? (doc.author?.name || doc.author?.email) : 'Admin',
+      role: 'Editor'
+    },
+    publishedDate: doc.publishedDate || new Date().toISOString(),
+    readTime: doc.readTime || 5,
+    tags: doc.tags?.map((t: any) => typeof t === 'object' ? t.name : t) || [],
+    featured: doc.featured || false,
+    content: doc.content || { vi: '', en: '' },
+    seo: {
+      metaTitle: { vi: doc.meta?.title || title.vi, en: '' },
+      metaDescription: { vi: doc.meta?.description || excerpt.vi, en: '' },
+      keywords: []
+    },
+    relatedPosts: []
+  };
+};
+
+const mapPayloadToReview = (doc: any): Review => {
+  return {
+    id: doc.id,
+    reviewerId: doc.reviewerId || 'anonymous',
+    reviewerName: {
+      vi: doc.reviewerName?.vi || doc.reviewerName || 'Khách hàng',
+      en: doc.reviewerName?.en || doc.reviewerName || 'Customer'
+    },
+    reviewerAvatar: doc.reviewerAvatar?.url || '',
+    rating: doc.rating || 5,
+    serviceName: {
+      vi: doc.serviceName?.vi || doc.serviceName || '',
+      en: doc.serviceName?.en || doc.serviceName || ''
+    },
+    title: {
+      vi: doc.title?.vi || doc.title || '',
+      en: doc.title?.en || doc.title || ''
+    },
+    content: {
+      vi: doc.content?.vi || doc.content || '',
+      en: doc.content?.en || doc.content || ''
+    },
+    verified: doc.verified || false,
+    helpful: doc.helpful || 0,
+    date: doc.date || new Date().toISOString()
+  };
+};
+
+const mapPayloadToSlides = (slides: any[]): SlideData[] | undefined => {
+  if (!slides || !Array.isArray(slides)) return undefined;
+
+  return slides.map((slide, index) => {
+    const defaultSlide = DEFAULT_SLIDES[index % DEFAULT_SLIDES.length];
+
+    const getSrc = (locale: 'en' | 'vi') => {
+       const imgUrl = slide.imageUrl?.[locale] || (typeof slide.imageUrl === 'string' ? slide.imageUrl : null);
+       const imgUpload = slide.image?.[locale]?.url || (slide.image?.url) || null;
+       const vidUrl = slide.videoUrl?.[locale] || (typeof slide.videoUrl === 'string' ? slide.videoUrl : null);
+       
+       if (slide.type === 'image') {
+          return imgUpload || imgUrl || (typeof defaultSlide.src === 'string' ? defaultSlide.src : (defaultSlide.src as any)[locale]);
+       } else {
+          return vidUrl || (typeof defaultSlide.src === 'string' ? defaultSlide.src : (defaultSlide.src as any)[locale]);
+       }
+    };
+
+    const src = {
+      en: getSrc('en'),
+      vi: getSrc('vi')
+    };
+
+    return {
+      id: index + 1,
+      type: slide.type || defaultSlide.type,
+      src: src,
+      alt: slide.title || defaultSlide.alt,
+      title: slide.title || defaultSlide.title,
+      highlightText: slide.highlightText, 
+      description: slide.description || defaultSlide.description,
+      primaryAction: {
+        label: slide.primaryAction?.label || defaultSlide.primaryAction.label,
+        type: slide.primaryAction?.type || 'button',
+        action: slide.primaryAction?.type === 'booking' ? 'booking' : undefined,
+        href: slide.primaryAction?.url || '#',
+        icon: <Calendar className="w-5 h-5" /> 
+      },
+      secondaryAction: {
+        label: slide.secondaryAction?.label || defaultSlide.secondaryAction.label,
+        type: slide.secondaryAction?.type || 'link',
+        action: slide.secondaryAction?.type === 'booking' ? 'booking' : undefined,
+        href: slide.secondaryAction?.url || '#',
+        icon: <Compass className="w-5 h-5" /> 
+      }
+    };
+  });
+};
+
+const mapPayloadToFeatures = (features: any[]): any[] | undefined => {
+  if (!features || !Array.isArray(features)) return undefined;
+  return features.map(f => ({
+    icon: f.icon,
+    title: (typeof f.title === 'string' ? f.title : f.title?.vi) || '',
+    description: (typeof f.description === 'string' ? f.description : f.description?.vi) || '',
+    list: f.features?.map((item: any) => (typeof item.text === 'string' ? item.text : item.text?.vi) || '') || [],
+    isPrimary: f.isPrimary,
+    badge: (typeof f.badge === 'string' ? f.badge : f.badge?.vi)
+  }));
+};
+
+const mapPayloadToAbout = (about: any): any | undefined => {
+  if (!about) return undefined;
+  return {
+    badge: (typeof about.badge === 'string' ? about.badge : about.badge?.vi),
+    title: (typeof about.title === 'string' ? about.title : about.title?.vi),
+    subtitle: (typeof about.subtitle === 'string' ? about.subtitle : about.subtitle?.vi),
+    description1: (typeof about.description1 === 'string' ? about.description1 : about.description1?.vi),
+    description2: (typeof about.description2 === 'string' ? about.description2 : about.description2?.vi),
+    stats: about.stats?.map((s: any) => ({
+      value: s.value,
+      label: (typeof s.label === 'string' ? s.label : s.label?.vi)
+    }))
+  };
+};
+
+const mapPayloadToFAQ = (faqs: any[]): any[] | undefined => {
+  if (!faqs || !Array.isArray(faqs)) return undefined;
+  return faqs.map(f => {
+    const faq = typeof f === 'string' ? null : f;
+    if (!faq) return null;
+    
+    return {
+      id: faq.id,
+      question: (typeof faq.question === 'string' ? faq.question : faq.question?.vi) || '',
+      answer: (typeof faq.answer === 'string' ? faq.answer : faq.answer?.vi) || faq.answer,
+      category: faq.category
+    };
+  }).filter(Boolean);
+};
+
+const mapPayloadToStats = (stats: any[]): any[] | undefined => {
+  if (!stats || !Array.isArray(stats)) return undefined;
+  return stats.map(s => ({
+    value: s.value,
+    label: (typeof s.label === 'string' ? s.label : s.label?.vi) || '',
+    sublabel: (typeof s.sublabel === 'string' ? s.sublabel : s.sublabel?.vi) || '',
+    icon: s.icon
+  }));
+};

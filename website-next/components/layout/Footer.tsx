@@ -39,6 +39,12 @@ interface FooterProps {
 export function Footer({ menuData, locations: propLocations }: FooterProps) {
   const { language, t } = useLanguage();
   const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   // Filter out virtual locations
   const visibleLocations = (propLocations || []).filter(l => l.type !== 'virtual');
   
@@ -48,9 +54,11 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
 
   // Helper to resolve menu items
   const getMenuItems = (colData?: { vi?: Navigation; en?: Navigation } | null) => {
-    const nav = colData?.[language as 'vi' | 'en'] || colData?.en;
+    // Use 'vi' as default for server-side rendering to match initial state
+    const currentLang = mounted ? language : 'vi';
+    const nav = colData?.[currentLang as 'vi' | 'en'] || colData?.en;
     return nav?.items?.map(item => ({
-      label: item.label,
+      label: item.label || '',
       href: item.url || (item.reference?.value as any)?.slug || '#',
     })) || [];
   };
@@ -129,8 +137,8 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
               />
             </div>
             
-            <p className="font-montserrat text-sm font-medium leading-relaxed text-ivy-text-secondary/75 dark:text-white/70 mb-4">
-              {language === 'vi' 
+            <p suppressHydrationWarning className="font-montserrat text-sm font-medium leading-relaxed text-ivy-text-secondary/75 dark:text-white/70 mb-4">
+              {!mounted || language === 'vi' 
                 ? 'Kết hợp tinh hoa dưỡng da phương Đông với công nghệ y khoa tiên tiến từ Bắc Mỹ, mang đến làn da khỏe đẹp bền vững. Với sự tin yêu của hàng ngàn khách hàng, IVY là nơi bạn tìm thấy sự tái sinh và vẻ đẹp tự tin.'
                 : 'Combining Eastern skincare essence with advanced medical technology from North America, bringing sustainable healthy skin. Trusted by thousands of customers, IVY is where you find rebirth and confident beauty.'}
             </p>
@@ -154,7 +162,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
           
           {/* Column 2: Services */}
           <div className="flex flex-col gap-4">
-            <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
+            <h3 suppressHydrationWarning className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
               {menuData?.col1?.[language as 'vi' | 'en']?.title || (language === 'vi' ? 'Dịch Vụ' : 'Services')}
             </h3>
             <ul className="flex flex-col gap-3">
@@ -166,7 +174,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
                   >
                     {'label' in link && typeof link.label === 'string' 
                       ? link.label 
-                      : (link as any).label[language]}
+                      : (link as any).label?.[language] || ''}
                   </Link>
                 </li>
               ))}
@@ -175,7 +183,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
           
           {/* Column 3: About IVY */}
           <div className="flex flex-col gap-4">
-            <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
+            <h3 suppressHydrationWarning className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
               {menuData?.col2?.[language as 'vi' | 'en']?.title || t('footer.aboutUs')}
             </h3>
             <ul className="flex flex-col gap-3">
@@ -187,7 +195,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
                   >
                     {'label' in link && typeof link.label === 'string' 
                       ? link.label 
-                      : (link as any).label[language]}
+                      : (link as any).label?.[language] || ''}
                   </Link>
                 </li>
               ))}
@@ -196,7 +204,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
           
           {/* Column 4: Resources */}
           <div className="flex flex-col gap-4">
-            <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
+            <h3 suppressHydrationWarning className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
               {menuData?.col3?.[language as 'vi' | 'en']?.title || t('footer.quickLinks')}
             </h3>
             <ul className="flex flex-col gap-3">
@@ -208,7 +216,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
                   >
                     {'label' in link && typeof link.label === 'string' 
                       ? link.label 
-                      : (link as any).label[language]}
+                      : (link as any).label?.[language] || ''}
                   </Link>
                 </li>
               ))}
@@ -217,7 +225,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
           
           {/* Column 5: Contact Info (Dynamic) */}
           <div className="flex flex-col gap-4">
-            <h3 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
+            <h3 suppressHydrationWarning className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
               {t('footer.contact')}
             </h3>
             
@@ -249,7 +257,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
                 <div className="flex gap-3 items-start">
                   <Clock className="w-5 h-5 text-ivy-primary mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-montserrat text-sm text-ivy-text-secondary/50 dark:text-white/50 mb-1">
+                    <p suppressHydrationWarning className="font-montserrat text-sm text-ivy-text-secondary/50 dark:text-white/50 mb-1">
                       {t('footer.hours')}
                     </p>
                     <div className="font-montserrat text-sm font-medium text-ivy-text-primary dark:text-white">
@@ -268,13 +276,13 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
         
         {/* Branches Section */}
         <div className="py-12 border-b border-ivy-text-primary/10 dark:border-white/10">
-          <h3 className="font-montserrat text-lg font-semibold text-center text-ivy-text-primary dark:text-white mb-8 relative after:content-[''] after:absolute after:-bottom-3 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[3px] after:bg-ivy-primary after:rounded-full">
+          <h3 suppressHydrationWarning className="font-montserrat text-lg font-semibold text-center text-ivy-text-primary dark:text-white mb-8 relative after:content-[''] after:absolute after:-bottom-3 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[3px] after:bg-ivy-primary after:rounded-full">
             {language === 'vi' ? 'Hệ Thống Chi Nhánh' : 'Our Branches'}
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1200px] mx-auto">
             {loading ? (
-              <div className="col-span-full text-center py-8 text-ivy-text-secondary/50">
+              <div suppressHydrationWarning className="col-span-full text-center py-8 text-ivy-text-secondary/50">
                 {language === 'vi' ? 'Đang tải chi nhánh...' : 'Loading branches...'}
               </div>
             ) : (
@@ -287,7 +295,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
                   <MapPin className="w-6 h-6 text-ivy-primary shrink-0 mt-0.5" />
                   <div className="flex-1">
                     <h4 className="font-montserrat text-base font-semibold text-ivy-text-primary dark:text-white mb-2">
-                      {location.name[language]}
+                      {location.name?.[language] || location.name?.vi || location.name?.en || ''}
 {/*                       {location.isPrimary && (
                         <span className="text-ivy-gold text-sm ml-2 font-normal">
                           {language === 'vi' ? '(Chính)' : '(Main)'}
@@ -295,7 +303,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
                       )}
  */}                    </h4>
                     <p className="font-montserrat text-sm text-ivy-text-secondary/70 dark:text-white/60 leading-relaxed">
-                      {location.address.full[language]}
+                      {location.address?.full?.[language] || location.address?.full?.vi || location.address?.full?.en || ''}
                     </p>
                   </div>
                 </Link>
@@ -306,7 +314,7 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
         
         {/* Partners Section */}
         <div className="py-8 border-b border-ivy-text-primary/10 dark:border-white/10">
-          <h3 className="font-montserrat text-sm font-semibold uppercase tracking-wider text-ivy-text-secondary/50 dark:text-white/50 text-center mb-6">
+          <h3 suppressHydrationWarning className="font-montserrat text-sm font-semibold uppercase tracking-wider text-ivy-text-secondary/50 dark:text-white/50 text-center mb-6">
             {language === 'vi' ? 'Đối Tác Của Chúng Tôi' : 'Our Partners'}
           </h3>
           <PartnersCarousel />
@@ -319,15 +327,16 @@ export function Footer({ menuData, locations: propLocations }: FooterProps) {
           </p>
           
           <div className="flex flex-wrap justify-center gap-3 items-center">
-            <Link href="/legal/privacy-policy" className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors">
+            <Link suppressHydrationWarning href="/privacy-policy" className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors">
               {language === 'vi' ? 'Chính Sách Bảo Mật' : 'Privacy Policy'}
             </Link>
             <span className="text-ivy-text-secondary/30 dark:text-white/30">•</span>
-            <Link href="/legal/terms-of-service" className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors">
+            <Link suppressHydrationWarning href="/terms-of-service" className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors">
               {language === 'vi' ? 'Điều Khoản Sử Dụng' : 'Terms of Service'}
             </Link>
             <span className="text-ivy-text-secondary/30 dark:text-white/30">•</span>
             <button 
+              suppressHydrationWarning
               onClick={() => window.dispatchEvent(new Event('openCookieSettings'))} 
               className="font-futura text-sm text-ivy-text-secondary/50 dark:text-white/50 hover:text-ivy-primary transition-colors bg-transparent border-none cursor-pointer p-0"
             >

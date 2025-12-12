@@ -4,10 +4,12 @@ import React, { useState } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { 
   LayoutGrid, List as ListIcon, MoreHorizontal, 
-  User, Phone, Mail, Star, History, Edit, Trash 
+  User, Phone, Mail, Star, History, Edit, Trash, CheckSquare 
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,6 +20,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import SearchInput from "@/components/admin/SearchInput";
 import Pagination from "@/components/admin/Pagination";
 import { cn } from '@/lib/utils';
+import { bulkDeleteCustomers } from '../actions';
 
 interface Customer {
   id: string;
@@ -45,6 +48,40 @@ export default function CustomerListClient({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  const toggleSelectAll = () => {
+    if (selectedIds.length === data.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(data.map(c => c.id));
+    }
+  };
+
+  const toggleSelectOne = (id: string) => {
+    if (selectedIds.includes(id)) {
+      setSelectedIds(prev => prev.filter(item => item !== id));
+    } else {
+      setSelectedIds(prev => [...prev, id]);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (!confirm(`Are you sure you want to delete ${selectedIds.length} customers?`)) return;
+    
+    try {
+      const result = await bulkDeleteCustomers(selectedIds);
+      if (result.success) {
+        toast.success(`Deleted ${selectedIds.length} customers`);
+        setSelectedIds([]);
+        router.refresh();
+      } else {
+        toast.error("Failed to delete customers");
+      }
+    } catch (error) {
+      toast.error("An error occurred");
+    }
+  };
 
   const handleViewDetails = (id: string) => {
     router.push(`/webapp/customers/${id}`);
@@ -52,6 +89,31 @@ export default function CustomerListClient({
 
   return (
     <div className="space-y-6">
+      {/* Bulk Actions Bar */}
+      {selectedIds.length > 0 && (
+        <div className="bg-ivy-primary/10 border border-ivy-primary/20 p-4 rounded-lg flex items-center justify-between animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-center gap-3">
+            <Badge variant="default" className="bg-ivy-primary text-white hover:bg-ivy-primary">
+              {selectedIds.length} Selected
+            </Badge>
+            <span className="text-sm text-gray-600">
+              Apply actions to selected customers
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="destructive" 
+              size="sm"
+              onClick={handleBulkDelete}
+              className="gap-2"
+            >
+              <Trash className="w-4 h-4" />
+              Delete Selected
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-md">
@@ -92,6 +154,12 @@ export default function CustomerListClient({
             <table className="w-full text-sm text-left">
               <thead className="bg-gray-50 text-gray-500 font-medium border-b">
                 <tr>
+                  <th className="p-4 w-[50px]">
+                    <Checkbox 
+                      checked={selectedIds.length === data.length && data.length > 0}
+                      onCheckedChange={toggleSelectAll}
+                    />
+                  </th>
                   <th className="p-4">Customer</th>
                   <th className="p-4">Contact</th>
                   <th className="p-4">Loyalty Points</th>
@@ -101,10 +169,16 @@ export default function CustomerListClient({
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {data.length === 0 ? (
-                   <tr><td colSpan={5} className="p-8 text-center text-gray-500">No customers found.</td></tr>
+                   <tr><td colSpan={6} className="p-8 text-center text-gray-500">No customers found.</td></tr>
                 ) : (
                   data.map(customer => (
                     <tr key={customer.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => handleViewDetails(customer.id)}>
+                      <td className="p-4" onClick={(e) => e.stopPropagation()}>
+                        <Checkbox 
+                          checked={selectedIds.includes(customer.id)}
+                          onCheckedChange={() => toggleSelectOne(customer.id)}
+                        />
+                      </td>
                       <td className="p-4">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 font-bold">

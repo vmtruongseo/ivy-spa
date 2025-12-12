@@ -59,6 +59,30 @@ const Staff: CollectionConfig = {
       },
     },
     {
+      name: 'group',
+      type: 'select',
+      options: [
+        { label: 'Founder', value: 'founder' },
+        { label: 'Board of Directors (BOD)', value: 'bod' },
+        { label: 'Staff', value: 'staff' },
+      ],
+      defaultValue: 'staff',
+      admin: {
+        position: 'sidebar',
+        description: 'Group for website display (Team Block)',
+      },
+    },
+    {
+      name: 'isHighlight',
+      type: 'checkbox',
+      label: 'Highlight Staff Member',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Highlight this member in lists',
+      },
+    },
+    {
       name: 'bio',
       type: 'richText',
       localized: true,
@@ -265,6 +289,11 @@ const Staff: CollectionConfig = {
     {
       name: 'email',
       type: 'email',
+    },
+    {
+      name: 'phone',
+      type: 'text',
+      label: 'Phone Number',
     },
     {
       name: 'bankInfo',

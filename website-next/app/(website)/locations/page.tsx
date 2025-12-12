@@ -7,6 +7,7 @@ import { Container } from '@/components/ui/container';
 import { getPayloadClient } from '@/lib/payload';
 import { Location } from '@/types/location';
 import { LOCATIONS as DUMMY_LOCATIONS } from '@/data/locations';
+import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
 
 export const metadata: Metadata = {
   title: 'Hệ Thống Chi Nhánh | IVY Beauty & Spa',
@@ -41,10 +42,39 @@ const mapPayloadToLocation = (doc: any): Location => {
 };
 
 export default async function LocationsPage() {
+  const payload = await getPayloadClient();
+
+  // 1. Try to fetch Locations Page from 'Pages' collection
+  let cmsPage = null;
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: {
+        slug: {
+          equals: 'locations',
+        },
+      },
+      depth: 2,
+    });
+    if (result.docs.length > 0) {
+      cmsPage = result.docs[0];
+    }
+  } catch (error) {
+    console.error("Error fetching locations page from Pages collection:", error);
+  }
+
+  // If we have a layout from CMS, use it
+  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
+    return (
+      <main className="min-h-screen">
+        <RenderBlocks layout={cmsPage.layout} />
+      </main>
+    );
+  }
+
   let locations: Location[] = [];
 
   try {
-    const payload = await getPayloadClient();
     const { docs } = await payload.find({
       collection: 'locations',
       sort: 'order',

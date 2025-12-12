@@ -18,7 +18,7 @@ export function ReviewSummaryStats({ summary, lang = 'vi' }: ReviewSummaryProps)
           <div className="text-5xl md:text-6xl font-playfair font-bold text-gray-900 mb-2">
             {summary.averageRating}
           </div>
-          <div className="flex justify-center md:justify-start text-yellow-400 mb-3 gap-1">
+          <div className="flex justify-center md:justify-start text-[#BF9850] mb-3 gap-1">
             {[...Array(5)].map((_, i) => (
               <Star 
                 key={i} 
@@ -42,11 +42,11 @@ export function ReviewSummaryStats({ summary, lang = 'vi' }: ReviewSummaryProps)
                 <div key={star} className="flex items-center gap-3 text-sm">
                   <div className="flex items-center gap-1 w-12 flex-shrink-0">
                     <span className="font-medium text-gray-700">{star}</span>
-                    <Star className="w-3.5 h-3.5 text-yellow-400 fill-current" />
+                    <Star className="w-3.5 h-3.5 text-[#BF9850] fill-current" />
                   </div>
                   <div className="flex-grow h-2.5 bg-gray-100 rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-yellow-400 rounded-full transition-all duration-500 ease-out" 
+                      className="h-full bg-[#BF9850] rounded-full transition-all duration-500 ease-out" 
                       style={{ width: `${percent}%` }}
                     />
                   </div>
