@@ -4,6 +4,82 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added - Consent Form Configuration (Dec 12, 2025)
+
+- **Feature:** Consent Form "Related Services" Configuration.
+  - Added `relatedServices` field to Consent Form Editor.
+  - Implemented `MultiServiceSelect` component for linking forms to specific services.
+  - Updated `ConsentFormEditor` to support service selection in the Configuration panel.
+
+### Added - Staff Edit & Settings Fixes (Dec 10, 2025)
+
+- **Feature:** Direct Staff Editing (`/webapp/staff/[id]/edit`).
+  - Implemented `StaffEditForm` for updating staff profiles directly in WebApp.
+  - Added "Edit" action to Staff List cards.
+- **Feature:** Cookie Settings Page (`/webapp/settings/cookies`).
+  - Created dedicated page for managing cookie preferences.
+- **Schema:** Staff Collection Updates.
+  - Added `phone`, `group` (Founder/BOD/Staff), `isHighlight`, and `department` fields.
+- **Schema:** Team Block Updates.
+  - Added `layout` (1-4 cols) and `mode` (Manual/Group) configuration options.
+- **Fix:** TypeScript Build Errors.
+  - Regenerated Payload types to sync with schema changes.
+  - Fixed duplicate export in `actions/settings.ts`.
+
+### Added - Safe Delete & Cookie Consent (Dec 10, 2025)
+
+- **Feature:** Safe Delete Mechanism (`actions/safe-delete.ts`).
+  - Handles relationship transfers for Users (Posts, Rosters, Orders), Staff (Bookings), and Locations.
+  - Prevents deletion if dependencies exist without a transfer ID.
+- **Feature:** Cookie Consent Preferences.
+  - Added "Customize" dialog to Cookie Banner.
+  - Implemented granular consent storage (Essential, Analytics, Marketing).
+- **Feature:** Staff Bulk Delete UI.
+- **Fix:** Legal page links in Footer.
+
+### Added - AI Chat UI & Content Previews (Dec 9, 2025)
+
+- **Feature:** AI Chat UI Redesign (`/webapp/ai/chat`).
+  - **Layout:** New Grid layout with dedicated sidebar for suggested questions.
+  - **Voice Input:** Added microphone support for hands-free message drafting.
+- **Feature:** Content Previews.
+  - Added "Preview" button to Blog, Service, and Product editors.
+  - Refactored `PageHeader` to support custom actions.
+- **Fix:** Partner List Types.
+  - Resolved TypeScript errors in `PartnerList` and `PartnersPage`.
+- **Docs:** Updated Roadmap with Phase 4 (Expansion & Optimization).
+
+### Added - Blog Quick Editor & Content Management (Dec 9, 2025)
+
+- **Feature:** Blog Quick Editor (`/webapp/content/blogs/[id]`).
+  - **Full Editor:** Integrated `LexicalEditor` for rich text content editing.
+  - **Fields:** Title, Slug, Excerpt, Status, Author, Categories, Published Date.
+  - **New Post:** Added `/webapp/content/blogs/new` for creating new blog posts.
+- **Fix:** Empty Blog List.
+  - Diagnosed empty list due to lack of content creation tools in WebApp.
+  - Implemented full CRUD flow for Blogs in WebApp.
+
+### Added - Consent Form Editor & Search Enhancements (Dec 9, 2025)
+
+- **Feature:** Advanced Consent Form Editor (`/webapp/operations/consent-forms/[id]/edit`).
+  - **Full CMS Parity:** Added all advanced configuration options available in the backend.
+  - **New Fields:** `isActive`, `isRequiredForAllServices`, `validityPeriod` (nullable), `requiredSignatures`, `version`.
+  - **Intake Fields:** Added `mapToProfile` (auto-update customer profile) and `Suggestions` (Chips) editor.
+  - **Rich Text:** Integrated `LexicalEditor` for Description and Content fields.
+- **Feature:** Enhanced Signed Consents Search.
+  - Added support for searching by **Booking ID** and **Customer ID** (24-char hex).
+- **Fix:** Build Error in `ConsentSigningModal`.
+  - Resolved type mismatch for `version` prop (string vs number).
+- **Fix:** Missing Staff Pages.
+  - Added placeholder pages for `/webapp/staff/shifts` and `/webapp/staff/attendance-manager` to resolve 404s.
+
+### Fixed - Package Quick View Rendering (Dec 7, 2025)
+
+- **Fix:** Resolved React rendering error in `PackageQuickView` component.
+  - **Issue:** `Objects are not valid as a React child` when rendering `highlights` and `benefits`.
+  - **Resolution:** Implemented `getText` helper to safely extract localized strings from complex objects (`{ icon, text }` or `{ title, description }`).
+  - **Verification:** Build passed successfully.
+
 ### Added - Treatment Packages Edit & Infrastructure Fixes (Dec 7, 2025)
 
 - **Feature:** Edit Package functionality (`/webapp/services/packages/[id]/edit`).

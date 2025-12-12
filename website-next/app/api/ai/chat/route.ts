@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { recordAIQueryCost } from '@/modules/support/services/AICostTrackingService'
 import { AuditLogService } from '@/modules/support/services/AuditLogService'
+import { auth } from '@/auth'
 
 /**
  * AI Chat API Endpoint
@@ -34,6 +35,8 @@ interface ChatResponse {
 }
 
 export async function POST(request: NextRequest) {
+  const session = await auth()
+  const user = session?.user
   const startTime = Date.now()
 
   try {
@@ -138,7 +141,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Auto-detect if query needs function calling (Gemini doesn't support functions)
-    const needsFunctionCalling = /schedule|booking|appointment|revenue|sales|order|customer|stock|product|service|find|search/i.test(message)
+    const needsFunctionCalling = /schedule|booking|appointment|revenue|sales|order|customer|stock|product|service|find|search|notification|alert/i.test(message)
     
     // Check if OpenAI key is available (from Integration Settings OR env vars)
     // Use nullish coalescing to handle empty strings from DB
@@ -246,6 +249,12 @@ export async function POST(request: NextRequest) {
 
       // Add conversationId to response for client to persist
       response.conversationId = conversationId
+      
+      // Add convenience fields for frontend
+      // @ts-ignore
+      response.isThinking = shouldEnableThinking
+      // @ts-ignore
+      response.steps = response.conversationSteps
 
       return NextResponse.json(response)
     } catch (primaryError) {
@@ -858,6 +867,36 @@ const OPENAI_FUNCTIONS = [
         threshold: {
           type: 'number',
           description: 'Stock threshold (default: 10 units). Products with stock <= threshold will be returned.',
+        },
+      },
+    },
+  },
+  {
+    name: 'getNotifications',
+    description: `Call this function when user asks about: notifications, alerts, messages, what's new, do I have any notifications, check alerts.
+    
+    Returns list of unread notifications for the user:
+    - Notification title and message
+    - Type (info, warning, error, success)
+    - Created timestamp
+    - Read status
+    - Action link (if applicable)
+    
+    Use this for queries like:
+    - "do I have any notifications?"
+    - "check my alerts"
+    - "what's new today?"
+    - "show me notifications"`,
+    parameters: {
+      type: 'object',
+      properties: {
+        limit: {
+          type: 'number',
+          description: 'Number of notifications to return. Defaults to 10.',
+        },
+        unreadOnly: {
+          type: 'boolean',
+          description: 'Filter by unread status. Defaults to true.',
         },
       },
     },
@@ -3094,6 +3133,92 @@ async function executeFunctionCall(
       }
     }
 
+    if (functionName === 'getNotifications') {
+      const functionStartTime = Date.now()
+      try {
+        const { getPayloadClient } = await import('@/lib/payload')
+        const payload = await getPayloadClient()
+        const { limit = 5, unreadOnly = false } = functionArgs
+
+        // Build query
+        const query: any = {
+          collection: 'notifications',
+          where: {
+            recipient: {
+              equals: userId,
+            },
+          },
+          sort: '-createdAt',
+          limit,
+          depth: 1,
+        }
+
+        if (unreadOnly) {
+          query.where.read = {
+            equals: false,
+          }
+        }
+
+        const notifications = await payload.find(query)
+
+        const resultData = {
+          count: notifications.totalDocs,
+          unreadOnly,
+          notifications: notifications.docs.map((n: any) => ({
+            id: n.id,
+            title: n.title,
+            message: n.message,
+            type: n.type,
+            read: n.read,
+            createdAt: n.createdAt,
+            link: n.link,
+          })),
+        }
+
+        // Log success
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'success',
+            result: { summary: `Found ${notifications.totalDocs} notifications` },
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call', 'notifications'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+
+        return JSON.stringify(resultData)
+      } catch (error) {
+        console.error('Error fetching notifications:', error)
+        // Log error
+        try {
+          await AuditLogService.logAIFunctionCall({
+            user: userId,
+            functionName,
+            functionArgs,
+            provider: 'openai_gpt4',
+            responseTime: Date.now() - functionStartTime,
+            status: 'error',
+            errorMessage: error instanceof Error ? error.message : 'Notification fetch failed',
+            ipAddress,
+            userAgent,
+            location: userLocation,
+            tags: ['function-call-error', 'database-error'],
+          })
+        } catch (auditError) {
+          console.error('Failed to record audit log (non-blocking):', auditError)
+        }
+        return `Error fetching notifications: ${error instanceof Error ? error.message : 'Unknown error'}`
+      }
+    }
+
     // Phase 6: Analytics & Insights Functions
 
     if (functionName === 'getSalesAnalytics') {
@@ -3137,8 +3262,8 @@ async function executeFunctionCall(
 
         const whereClause: any = {
           and: [
-            { orderDate: { greater_than_equal: startDate } },
-            { orderDate: { less_than_equal: endDate } },
+            { createdAt: { greater_than_equal: startDate } },
+            { createdAt: { less_than_equal: endDate } },
           ]
         }
         if (targetLocation !== 'all') {
@@ -3161,27 +3286,36 @@ async function executeFunctionCall(
 
         for (const order of orders.docs) {
           const orderAny = order as any
-          const orderTotal = orderAny.totalAmount || 0
+          const orderTotal = orderAny.total || 0
           totalRevenue += orderTotal
 
           // Categorize by type
-          if (orderAny.type === 'service' || orderAny.service) {
-            serviceRevenue += orderTotal
-            const serviceName = typeof orderAny.service === 'object' ? orderAny.service?.name : 'Unknown Service'
-            serviceCount[serviceName] = (serviceCount[serviceName] || 0) + 1
-          } else if (orderAny.type === 'product') {
-            productRevenue += orderTotal
-            if (Array.isArray(orderAny.items)) {
-              for (const item of orderAny.items) {
-                const productName = typeof item.product === 'object' ? item.product?.name : 'Unknown Product'
+          if (orderAny.items) {
+            for (const item of orderAny.items) {
+              const itemTotal = (item.price || 0) * (item.quantity || 1)
+              
+              if (item.type === 'service') {
+                serviceRevenue += itemTotal
+                const serviceName = typeof item.service === 'object' ? item.service?.name?.en || item.service?.name : 'Unknown Service'
+                serviceCount[serviceName] = (serviceCount[serviceName] || 0) + 1
+              } else if (item.type === 'product') {
+                productRevenue += itemTotal
+                const productName = typeof item.product === 'object' ? item.product?.name?.en || item.product?.name : 'Unknown Product'
                 productCount[productName] = (productCount[productName] || 0) + (item.quantity || 1)
               }
             }
           }
 
           // Track payment methods
-          const paymentMethod = orderAny.paymentMethod || 'Unknown'
-          paymentMethods[paymentMethod] = (paymentMethods[paymentMethod] || 0) + 1
+          let paymentMethodName = 'Unknown'
+          if (orderAny.paymentMethod) {
+            if (typeof orderAny.paymentMethod === 'object') {
+              paymentMethodName = orderAny.paymentMethod.name || 'Unknown'
+            } else {
+              paymentMethodName = String(orderAny.paymentMethod)
+            }
+          }
+          paymentMethods[paymentMethodName] = (paymentMethods[paymentMethodName] || 0) + 1
         }
 
         // Get top 5 services and products
@@ -4575,6 +4709,14 @@ ${includeFunctions ? '✅ Real-time data: Call function FIRST → Wait for resul
 ✅ Match staff's language: ${language === 'vi' ? 'Respond in Vietnamese' : language === 'fr' ? 'Respond in French' : 'Respond in English'}
 ✅ Never hallucinate: If data missing → call function or say "No data found in database"
 
+🎨 FORMATTING RULES (MANDATORY):
+- Use **Bold** for key metrics, names, and totals
+- Use Tables for lists of data (e.g., orders, bookings, products)
+- Use > Blockquotes for summaries or insights
+- Use - Bullet points for lists
+- Use ### Headers for sections
+- Use \`Code\` for IDs or technical terms
+
 🌟 TONE: Efficient, data-driven, helpful colleague. Think like a business intelligence analyst.
 
 🎯 GOAL: Save staff time by providing instant access to business data they would normally have to look up manually.`
@@ -4635,11 +4777,13 @@ async function callOpenAI(
   })
 
   try {
-    // Use o1-preview for multi-step reasoning if enabled
-    const thinkingModel = enableThinking ? 'o1-preview' : model || 'gpt-4o'
+    // Use gpt-5.2 for advanced agentic tasks, or o1 for pure reasoning
+    // Fallback to gpt-4o if newer models are not available
+    let thinkingModel = enableThinking ? 'gpt-5.2' : model || 'gpt-4o'
     
-    // o1 models don't support system messages, temperature, or function calling
-    const isO1Model = thinkingModel.startsWith('o1-')
+    // o1/o3 models don't support system messages (use developer role or user prompt), temperature, or function calling
+    // GPT-5 series supports system messages and function calling
+    let isO1Model = thinkingModel.startsWith('o1') || thinkingModel.startsWith('o3')
     
     // Build system prompt (with or without function calling instructions)
     const systemPrompt = buildSystemPrompt(userContext, !isO1Model)
@@ -4665,6 +4809,12 @@ async function callOpenAI(
           },
         ]
 
+    // Convert legacy functions to tools
+    const tools = OPENAI_FUNCTIONS.map(fn => ({
+      type: 'function',
+      function: fn
+    }))
+
     // Function calling loop (max 5 iterations to prevent infinite loops)
     let iterationCount = 0
     const MAX_ITERATIONS = 5
@@ -4673,19 +4823,37 @@ async function callOpenAI(
     while (iterationCount < MAX_ITERATIONS) {
       iterationCount++
 
-      const completion = await openai.chat.completions.create({
-        model: thinkingModel,
-        messages: messages,
-        // o1 models don't support temperature, max_tokens, or functions
-        ...(isO1Model
-          ? {}
-          : {
-              temperature: 0.7,
-              max_tokens: 500,
-              functions: OPENAI_FUNCTIONS,
-              function_call: 'auto', // Let AI decide when to call functions
-            }),
-      })
+      let completion
+      try {
+        completion = await openai.chat.completions.create({
+          model: thinkingModel,
+          messages: messages,
+          // o1 models don't support temperature, max_tokens, or functions
+          ...(isO1Model
+            ? {
+                max_completion_tokens: 5000,
+              }
+            : {
+                temperature: 0.7,
+                ...(thinkingModel.startsWith('gpt-5') 
+                  ? { max_completion_tokens: 2000 } 
+                  : { max_tokens: 500 }),
+                tools: tools as any,
+                tool_choice: 'auto', // Let AI decide when to call functions
+              }),
+        })
+      } catch (error: any) {
+        // Fallback to gpt-4o if model is not found (404) or parameters are invalid (400)
+        if (iterationCount === 1 && (error.status === 404 || error.status === 400)) {
+          console.warn(`Model ${thinkingModel} failed (${error.status}). Falling back to gpt-4o.`)
+          thinkingModel = 'gpt-4o'
+          isO1Model = false
+          // Retry this iteration
+          iterationCount--
+          continue
+        }
+        throw error
+      }
 
       const responseMessage = completion.choices[0]?.message
 
@@ -4693,18 +4861,46 @@ async function callOpenAI(
         throw new Error('No response message from OpenAI')
       }
 
-      // Check if AI wants to call a function
+      // Check if AI wants to call a function (using tools)
+      if (responseMessage.tool_calls && responseMessage.tool_calls.length > 0 && !isO1Model) {
+        // Add assistant's message with tool calls to history
+        messages.push(responseMessage)
+
+        // Process all tool calls
+        for (const toolCall of responseMessage.tool_calls) {
+          const functionName = (toolCall as any).function.name
+          const functionArgs = JSON.parse((toolCall as any).function.arguments || '{}')
+
+          console.log(`[Function Call] ${functionName}(${JSON.stringify(functionArgs)})`)
+          
+          // Execute the function
+          const functionResult = await executeFunctionCall(functionName, functionArgs, userContext)
+
+          console.log(`[Function Result] ${functionResult.substring(0, 200)}...`)
+          
+          // Add function result to messages
+          messages.push({
+            tool_call_id: toolCall.id,
+            role: 'tool',
+            name: functionName,
+            content: functionResult,
+          })
+        }
+
+        // Continue loop to get AI's response based on function result
+        continue
+      }
+      
+      // Legacy function call support (just in case)
       if (responseMessage.function_call && !isO1Model) {
         const functionName = responseMessage.function_call.name
         const functionArgs = JSON.parse(responseMessage.function_call.arguments || '{}')
 
-        console.log(`[Function Call] ${functionName}(${JSON.stringify(functionArgs)})`)
+        console.log(`[Function Call Legacy] ${functionName}(${JSON.stringify(functionArgs)})`)
         
         // Execute the function
         const functionResult = await executeFunctionCall(functionName, functionArgs, userContext)
 
-        console.log(`[Function Result] ${functionResult.substring(0, 200)}...`)
-        
         // Add assistant's function call to messages
         messages.push({
           role: 'assistant',
@@ -4719,7 +4915,6 @@ async function callOpenAI(
           content: functionResult,
         })
 
-        // Continue loop to get AI's response based on function result
         continue
       }
 

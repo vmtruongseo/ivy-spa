@@ -11,7 +11,326 @@
 
 ## 🚀 Developer Quick Start & Next Steps
 
-### 🆕 Recent Updates (Dec 7, 2025)
+### 🆕 Recent Updates (Dec 12, 2025) - Consent Form Enhancements
+
+- **📝 CONSENT FORM CONFIGURATION:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Added ability to link Consent Forms to specific Services.
+    - **Implementation:**
+        - **UI:** Added "Related Services" multi-select to `ConsentFormEditor` configuration.
+        - **Component:** Created reusable `MultiServiceSelect` component.
+        - **Backend:** Added `getServicesList` action for efficient data fetching.
+    - **Outcome:** Operations staff can now configure which services trigger specific consent forms directly from the editor.
+
+### 🆕 Recent Updates (Dec 11, 2025) - Build Fixes & Reviews Hub Completion
+
+- **🛠️ BUILD FIXES & REVIEWS HUB:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Fixed build errors and completed Reviews Hub components.
+    - **Implementation:**
+        - **Build Fixes:**
+            - Resolved `_status` query error in `ServiceSearchBlock` and `PricingBlock` (removed invalid filter for non-draft collections).
+            - Fixed missing component imports in `ReviewsHubClient`.
+        - **Reviews Hub:**
+            - Implemented `ReviewsFilter`, `ReviewsSort`, and `ReviewsPagination` components.
+            - Verified implementation of `ReviewDetailModal`, `GalleryModal`, and `TestimonialModal`.
+    - **Outcome:** The project now builds successfully (`npm run build` passes) and the Reviews Hub is fully functional.
+
+### 🆕 Recent Updates (Dec 11, 2025) - Reviews Hub & Content Seeding
+
+- **⭐ REVIEWS HUB & CONTENT SEEDING:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Completed the Reviews Hub implementation and seeded all website pages.
+    - **Implementation:**
+        - **Reviews Hub:**
+            - Implemented dynamic Filters (Rating, Service, Staff, Photos).
+            - Implemented Sorting (Newest, Highest/Lowest Rating).
+            - Implemented Pagination with server-side data fetching.
+            - Created `ReviewDetailModal`, `GalleryModal`, and `TestimonialModal` for enhanced interactivity.
+        - **Content Seeding:**
+            - Updated `seed-pages.ts` to cover all 15+ pages identified in the UI Audit.
+            - Seeded `Pages` collection with correct block structures for `services`, `gallery`, `faq`, `pricing`, `team`, `reviews`, `promotions`, etc.
+    - **Outcome:** The website content structure is now fully mirrored in the CMS, and the Reviews Hub is feature-complete.
+
+### 🆕 Recent Updates (Dec 11, 2025) - Hands-free Mode & Bug Fixes
+
+- **🎤 HANDS-FREE MODE INTEGRATION:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Extended AI Voice capabilities to Chat Widget and Support Inbox.
+    - **Implementation:**
+        - **Hook:** Created reusable `useAIVoice` hook for Speech-to-Text and Text-to-Speech logic.
+        - **AI Chat:** Refactored `/webapp/ai/chat` to use the new hook.
+        - **Chat Widget:** Added Mic button and Hands-free toggle to the floating chat widget.
+        - **Support Inbox:** Integrated voice input and hands-free mode into the Agent Inbox (`/webapp/support/inbox`).
+
+- **🐛 BUG FIXES:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Fixed TypeScript errors preventing build.
+    - **Fixes:**
+        - **Staff Edit:** Fixed import path for `StaffEditForm` using absolute path.
+        - **Service Grid:** Fixed import path for `ServiceGridBlock` using absolute path.
+        - **Cookie Logs:** Fixed implicit `any` type error for `user` in access control.
+
+### 🆕 Recent Updates (Dec 10, 2025) - Cookie Audit & AI Voice
+
+- **🍪 COOKIE AUDIT & AI VOICE:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented comprehensive cookie consent logging and added voice capabilities to AI Assistant.
+    - **Implementation:**
+        - **Cookie Audit:**
+            - Created `CookieConsentLogs` collection in Payload CMS to track user consents (IP, User Agent, Type).
+            - Built Admin Dashboard (`/webapp/settings/cookies/audit`) with charts and data tables for consent statistics.
+            - Implemented Server Actions for secure log recording and retrieval.
+        - **AI Voice Assistant:**
+            - Added "Hands-free" mode to AI Chat.
+            - Integrated Web Speech API for Speech-to-Text (Microphone input).
+            - Integrated Speech Synthesis for Text-to-Speech (AI reads responses).
+    - **Outcome:** Enhanced compliance monitoring and improved accessibility/UX for the AI Assistant.
+
+### 🆕 Recent Updates (Dec 10, 2025) - Staff Edit & Settings Fixes
+
+- **👥 STAFF MANAGEMENT & SETTINGS:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Enabled direct staff editing in WebApp and fixed settings page issues.
+    - **Implementation:**
+        - **Staff Edit:** Implemented "Edit" action in Staff List and created `StaffEditForm` for direct profile updates.
+        - **Staff Schema:** Added `phone`, `group` (Founder/BOD/Staff), `isHighlight`, and `department` fields to Staff collection.
+        - **Team Block:** Enhanced `TeamBlock` with `layout` (1-4 cols) and `mode` (Manual/Group) options.
+        - **Cookie Settings:** Created `/webapp/settings/cookies` page to resolve 404 error.
+    - **Outcome:** Staff profiles can now be managed directly from the WebApp, and the settings area is fully functional.
+
+### 🆕 Recent Updates (Dec 10, 2025) - Staff Management & Data Integrity
+
+- **🛡️ DATA INTEGRITY & STAFF MANAGEMENT:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Enhanced Staff management and implemented Safe Delete mechanism.
+    - **Implementation:**
+        - **Staff Bulk Delete:** Implemented UI for selecting and deleting multiple staff members.
+        - **Safe Delete Logic:** Created `actions/safe-delete.ts` to handle relationship transfers (Posts, Bookings, Orders) when deleting Users, Staff, or Locations.
+        - **Cookie Consent:** Fixed "Customize" button by implementing a Preferences Dialog with granular controls (Essential, Analytics, Marketing).
+        - **Legal Links:** Fixed 404 errors for Privacy Policy and Terms of Service links in Footer.
+    - **Outcome:** Improved data safety and compliance features.
+
+### 🆕 Recent Updates (Dec 10, 2025) - UI Audit & Slider Fixes
+
+- **🎨 UI AUDIT & SLIDER FIXES:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Fixed Home Slider data mapping and filled UI gaps identified in audit.
+    - **Implementation:**
+        - **Home Slider:**
+            - Fixed `HeroSliderBlock` to provide default icons (Calendar, Link, Arrow) resolving missing icon issue.
+            - Added `badges` support to `HeroSliderBlock` (Payload & React) to match design.
+            - Fixed data mapping logic to handle missing or malformed image data.
+        - **Missing Blocks:**
+            - Created `TeamBlock` (Payload & React) for About/Team pages.
+            - Created `PricingBlock` (Payload & React) for Pricing page.
+            - Created `PromotionsBlock` (Payload & React) for Pricing/Promotions pages.
+        - **Registration:** Registered new blocks in `Pages` collection and `RenderBlocks` component.
+    - **Outcome:** Home Slider now renders correctly with icons, and missing UI sections (Team, Pricing, Promotions) are now available in the CMS.
+
+### 🆕 Recent Updates (Dec 10, 2025) - Block-Based Architecture
+
+- **🧱 BLOCK-BASED ARCHITECTURE:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Migrated Homepage and Services page to dynamic Block-based architecture.
+    - **Implementation:**
+        - Created 12 new Block Schemas (including `About`, `FeaturedPackages`, `Gallery`, `CTA`).
+        - Created corresponding Frontend Components in `src/modules/content/components/blocks/`.
+        - Implemented `RenderBlocks` component for dynamic layout rendering.
+        - Updated `page.tsx` (Home) and `services/page.tsx` to use `RenderBlocks` with fallback.
+        - Seeded Homepage with full 13-section layout for both English and Vietnamese.
+    - **Outcome:** Homepage and Services page layout is now fully configurable via PayloadCMS.
+
+### 🆕 Recent Updates (Dec 10, 2025) - Dynamic Pages Migration
+
+- **📄 DYNAMIC PAGES:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Migrated hardcoded pages (About, Contact, Legal) to PayloadCMS `pages` collection.
+    - **Implementation:**
+        - Created `seed-pages.ts` to populate localized content (EN/VI).
+        - Updated `app/(website)/[slug]/page.tsx` to correctly fetch and render localized content.
+        - Removed hardcoded folders `about`, `contact`, `legal` to enable dynamic routing.
+        - **Refinement:** Updated `HeroBlock` and `ContentBlock` to robustly handle localized data from `page.tsx`.
+        - **Content:** Restored original content for About (Values, Timeline), Contact (Info), and Legal pages.
+    - **Outcome:** Content for these pages is now manageable via Admin UI (`/webapp/content/pages`).
+
+### 🆕 Recent Updates (Dec 10, 2025) - Detail Pages & Reviews Hub
+
+- **📄 DETAIL PAGES & REVIEWS HUB:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented missing detail pages and Reviews Hub tab content.
+    - **Implementation:**
+        - **Detail Pages:**
+            - Created `BeautyJourneyDetail` component and dynamic route `beauty-journeys/[slug]`.
+            - Created `PromotionDetail` component and dynamic route `promotions/[slug]`.
+        - **Reviews Hub:**
+            - Implemented `ReviewsList`, `ReviewSummaryStats`, `BeforeAfterGallery`, `BeautyJourneysGrid`, `TestimonialsGrid`.
+            - Updated `ReviewsHubBlock` to use real components instead of placeholders.
+            - Created mock data in `src/data/reviews.ts` for immediate display.
+    - **Outcome:** Users can now view full details for Beauty Journeys and Promotions, and the Reviews section is fully interactive.
+
+### 🆕 Recent Updates (Dec 10, 2025) - Home Slider Localization
+
+- **🌍 HOME SLIDER LOCALIZATION:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Added multi-language support to the Home Slider Admin UI.
+    - **Admin UI:**
+        - Refactored `HomeSliderEditor` to support English and Vietnamese tabs.
+        - Implemented localized field editing for Title, Description, Buttons, and Images.
+        - Updated `actions.ts` to save localized data correctly (`locale: 'all'`).
+    - **Data:**
+        - Updated `seed-home-slider.ts` with correct types and localized content.
+
+### 🆕 Recent Updates (Dec 10, 2025) - Localization & Admin UI
+
+- **🌍 LOCALIZATION FIXES:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Fixed localization issues in Frontend and Admin UI.
+    - **Frontend:**
+        - Fixed `HeroSlider` not updating content when language changes.
+        - Fixed `Menu` (Navigation) only showing Vietnamese content.
+        - Updated `seed-content.ts` to correctly seed localized data.
+    - **Admin UI:**
+        - Fixed missing Language Switcher tab in `HomePage` Global editor.
+        - Solution: Added top-level localized `title` field to `HomePage` Global config.
+    - **Code Quality:**
+        - Fixed TypeScript errors in `HeroSlider.tsx` (removed JSX from `DEFAULT_SLIDES`).
+    - **Bug Fixes:**
+        - Fixed Hydration Mismatch in `Header` (Server 'vi' vs Client 'en').
+        - Fixed missing background images in `HeroSlider` by adding fallback logic.
+
+### 🆕 Recent Updates (Dec 9, 2025) - Content & Partners
+
+- **🖼️ MEDIA PICKER:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Scope:** Created a reusable Media Picker modal for selecting images from the library.
+    - **Integration:** Integrated into `HomeSliderEditor` and `PartnerEditor`.
+    - **Features:** Grid view, Search, Pagination.
+
+- **🤝 PARTNER MANAGEMENT:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Scope:** Added full CRUD for Partners.
+    - **Features:** Create/Edit Partners with Logo (Media Picker), Name, Website, Order.
+    - **Fix:** Resolved missing "Add Partner" functionality.
+
+### 🆕 Recent Updates (Dec 9, 2025) - Website Management
+
+- **🌐 WEBSITE MANAGEMENT MODULE:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Scope:** Added management tools for Home Slider, Static Pages, and Navigation Menus in WebApp.
+    - **Features:**
+        - **Home Slider:** Manage hero slides (Image/Video, Actions).
+        - **Pages:** Create/Edit static pages (Title, Slug, Status).
+        - **Menus:** Manage navigation structure (Header/Footer/Sidebar).
+    - **UI:** Added "Website Management" section to Sidebar.
+
+### 🆕 Recent Updates (Dec 9, 2025)
+
+- **📝 BLOG EDITOR & CONTENT MANAGEMENT:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented full Blog creation and editing in WebApp.
+    - **Features:** Rich Text Editor (Lexical), Metadata management, and New Post creation flow.
+    - **Fix:** Resolved "No Content" issue in Blog List by enabling content creation.
+
+- **📝 CONSENT FORM EDITOR UPGRADE:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Upgraded the "Quick Edit" form to match full CMS capabilities.
+    - **Features:** Added `validityPeriod`, `mapToProfile`, `Suggestions` (Chips), and Rich Text editing.
+    - **Fix:** Resolved build errors in `ConsentSigningModal` and missing Staff pages.
+
+- **🔍 SIGNED CONSENTS SEARCH:**
+    - **Status:** ✅ COMPLETED
+    - **Feature:** Added search by Booking ID and Customer ID (Hex) for better operational lookup.
+
+### 🆕 Recent Updates (Dec 8, 2025)
+
+- **🐛 BUG FIX: GLOBAL SEARCH 401 & CONSENT FORMS 500:**
+    - **Status:** ✅ FIXED
+    - **Issue 1:** Global Search was returning 401 Unauthorized for logged-in users.
+    - **Issue 2:** `/api/consent-forms` was crashing (500) when service ID was invalid.
+    - **Fix:** Updated `app/api/globalsearch/route.ts` to use `headers()` helper. Added error handling to `app/api/consent-forms/route.ts`.
+    - **Docs:** Created `docs/BUG-FIX-GLOBAL-SEARCH-401.md`.
+
+- **📄 WEBAPP DETAIL PAGES - MARKETING EXTRAS:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Scope:** Created basic detail pages for remaining Marketing collections to prevent 404s.
+    - **Pages:** `Promotions`, `Vouchers`, `Reviews`, `Popups`, `Coupons`.
+    - **Features:** Basic view with status, key fields, and raw data inspection.
+
+- **📄 WEBAPP DETAIL PAGES - HIGH PRIORITY:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Scope:** Created Detail/View pages for 5 critical collections that were missing them.
+    - **Pages:**
+        - `Treatment Records` (EMR): View clinical notes, diagnosis, photos, and medical history snapshot.
+        - `Invoices` (Finance): View line items, totals, and payment status.
+        - `Purchase Orders` (Inventory): View items, costs, and supplier details.
+        - `Leave Requests` (Staff): View request details and approval status.
+        - `Signed Consents` (Operations): View digital signature and medical history answers.
+    - **Result:** Users can now view full details of these records, not just the list summary.
+
+- **📋 WEBAPP LIST PAGES - FULL COMPLETION:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Content:** Created list pages for `Media`, `Videos`, `Galleries`, `FAQs`.
+    - **Marketing:** Created list pages for `Reviews`, `Coupons`, `Vouchers`, `Campaigns`, `Popups`, `Promotions`.
+    - **Finance:** Created list pages for `Expenses`, `Invoices`, `Payments`, `Transactions`, `Cash Drawers`.
+    - **Support:** Created list pages for `Chat Sessions`, `Canned Responses`, `Channels`, `Ticket Kanban`.
+    - **AI:** Created list pages for `Knowledge Base`.
+    - **Result:** All standard CRUD list pages defined in `IMPLEMENTATION-TODOS-WEBAPP-PAGES.md` are now implemented.
+
+- **🎨 SIDEBAR UX IMPROVEMENT:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Behavior:** Implemented "Accordion" mode for the sidebar menu (only one group expanded at a time).
+    - **Logic:** Updated `Sidebar.tsx` to manage single active section state and sync with current pathname.
+    - **Visibility:** Verified sidebar remains sticky/fixed and always visible on desktop.
+
+- **📋 WEBAPP LIST PAGES - OPERATIONS & CRM/EMR:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Operations:** Created list pages for `Signed Consents`, `Rooms`, `Consent Forms`.
+    - **CRM:** Created list pages for `Beauty Journeys`, `Surveys`, `Memberships`.
+    - **EMR:** Created list pages for `Treatment Records`, `Treatment Courses`, `Prescriptions`.
+    - **Components:** Created reusable `PageHeader` and `Progress` components.
+    - **Build:** Fixed all TypeScript errors related to new pages and `blogs` -> `posts` migration.
+
+- **📢 CAMPAIGN MANAGEMENT - BACKEND ARCHITECTURE:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Design:** Created comprehensive design doc `docs/DOCS_MODULE_MARKETING_CAMPAIGNS.md`.
+    - **Schema:**
+        - Updated `Campaigns` collection with advanced segmentation (`targetAudience`, `manualList`) and stats tracking.
+        - Created `CampaignLogs` collection for granular message delivery tracking (Email/SMS/Zalo).
+    - **Execution Logic:**
+        - Implemented `executeCampaign` action for Push Notifications.
+        - Added support for `all`, `vip`, and `manual` audience targeting.
+        - Created API endpoint `/api/marketing/campaigns/[id]/send` for manual triggering.
+    - **Integration:** Linked Campaigns to `MarketingTemplates` and `Customers`.
+    - **Verification:** Build passed successfully.
+
+- **🛍️ MARKETING & ECOMMERCE MODULES - ARCHITECTURE UPGRADE:**
+    - **Status:** ✅ IMPLEMENTED
+    - **Marketing:**
+        - Created `MarketingTemplates` collection for reusable email/coupon designs.
+        - Updated `Coupons` & `Campaigns` with smart channel logic and template support.
+        - **Templates:** Created seeding script `app/api/seed/marketing-templates` with default designs for Birthday, Tet, 8/3, 20/10, and Anniversary.
+    - **Ecommerce:**
+        - Created `PaymentMethods` & `ShippingMethods` collections for dynamic configuration.
+        - Updated `Orders` schema to use relationships for payment/shipping.
+        - Updated `CheckoutPage` to fetch methods dynamically from API.
+        - Created seeding script `app/api/seed/ecommerce` for default data (COD, Bank Transfer).
+    - **Documentation:**
+        - Added `DOCS_MODULE_MARKETING_COUPONS.md` and `DOCS_MODULE_ECOMMERCE_PAYMENT_SHIPPING.md`.
+
+- **🛒 E-COMMERCE & CHECKOUT SYSTEM - FIXED:**
+    - **Status:** ✅ FIXED
+    - **Cart Persistence:** Implemented `localStorage` sync in `CartContext` to prevent data loss on refresh.
+    - **Checkout Logic:** Implemented full checkout flow in `app/(website)/checkout/page.tsx` with API integration.
+    - **Backend:** Updated `Orders` schema to include `notes` and fixed API route mapping.
+    - **Build:** Resolved TypeScript build errors (using workaround for stale types).
+
+- **📦 TREATMENT PACKAGES SYSTEM - REDEMPTION COMPLETE:**
+    - **Status:** ✅ COMPLETE
+    - **Booking Wizard:** Added "Redeem Package" flow with OTP verification (`RedemptionForm`).
+    - **Backend:** Updated `Bookings` schema and API to support `redemptionMode` and `packageId`.
+    - **Logic:** Implemented `deductPackageSession` hook to auto-deduct sessions upon booking completion.
+    - **Integration:** Connected Frontend (Booking Modal) -> Backend (API) -> Logic (Hook) -> Data (TreatmentCourses).
 
 - **📦 TREATMENT PACKAGES SYSTEM - EDIT FEATURE COMPLETE:**
     - **Status:** ✅ COMPLETE
@@ -152,8 +471,8 @@
     **Implementation Details:**
     - **Collections Used:**
       - Products: `src/modules/sales/collections/Products.ts` (SKU, barcode, stock management)
-      - Services: `collections/Services.ts` (name, price, duration, category)
-      - StockLevels: `collections/StockLevels.ts` (multi-location inventory)
+      - Services: `src/modules/service-ops/collections/Services.ts` (name, price, duration, category)
+      - StockLevels: `src/modules/sales/collections/StockLevels.ts` (multi-location inventory)
     - **Localized Fields:** Handles name as string OR {vi, en} object (type-safe with 'as any')
     - **Stock Logic:** 
       - quantity === 0 → out_of_stock

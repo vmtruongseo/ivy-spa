@@ -196,3 +196,29 @@ export async function createCategory(data: any) {
     return { success: false, error: "Failed to create category" };
   }
 }
+
+export async function getServicesList() {
+  const session = await auth();
+  if (!session?.user) {
+    throw new Error("Unauthorized");
+  }
+
+  const payload = await getPayloadClient();
+  
+  try {
+    const services = await payload.find({
+      collection: 'services',
+      limit: 1000,
+      pagination: false,
+      sort: 'name',
+    });
+
+    return services.docs.map((service: any) => ({
+      id: service.id,
+      name: service.name,
+    }));
+  } catch (error) {
+    console.error("Error fetching services list:", error);
+    return [];
+  }
+}
