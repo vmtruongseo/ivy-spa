@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge"
 interface Category {
   id: string
   name: string
+  icon?: string | { url: string }
 }
 
 interface MultiCategorySelectProps {
@@ -49,6 +50,13 @@ export function MultiCategorySelect({ categories, selected, onChange, placeholde
     onChange(selected.filter((s) => s !== id))
   }
 
+  const renderIcon = (icon: any) => {
+    if (!icon) return null;
+    const url = typeof icon === 'string' ? icon : icon.url;
+    if (!url) return null;
+    return <img src={url} alt="" className="w-4 h-4 mr-2 object-contain rounded-sm" />;
+  };
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -64,7 +72,8 @@ export function MultiCategorySelect({ categories, selected, onChange, placeholde
                 {selected.slice(0, 2).map((id) => {
                   const c = categories.find((item) => item.id === id)
                   return c ? (
-                    <Badge key={id} variant="secondary" className="mr-1 mb-1">
+                    <Badge key={id} variant="secondary" className="mr-1 mb-1 pl-1">
+                      {renderIcon(c.icon)}
                       {c.name}
                       <span
                         className="ml-1 ring-offset-background rounded-full outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 cursor-pointer"
@@ -110,6 +119,7 @@ export function MultiCategorySelect({ categories, selected, onChange, placeholde
                       selected.includes(category.id) ? "opacity-100" : "opacity-0"
                     )}
                   />
+                  {renderIcon(category.icon)}
                   {category.name}
                 </CommandItem>
               ))}

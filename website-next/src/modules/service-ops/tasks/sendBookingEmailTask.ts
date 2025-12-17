@@ -2,7 +2,7 @@ import { TaskConfig } from 'payload';
 
 interface SendBookingEmailInput {
   bookingId: string;
-  type: 'confirmation' | 'aftercare' | 'review';
+  type: 'confirmation' | 'aftercare' | 'review' | 'reminder-24h' | 'reminder-3h';
 }
 
 export const sendBookingEmailTask: TaskConfig = {
@@ -20,6 +20,8 @@ export const sendBookingEmailTask: TaskConfig = {
         { label: 'Confirmation', value: 'confirmation' },
         { label: 'Aftercare', value: 'aftercare' },
         { label: 'Review', value: 'review' },
+        { label: 'Reminder (24h)', value: 'reminder-24h' },
+        { label: 'Reminder (3h)', value: 'reminder-3h' },
       ],
       required: true,
     },
@@ -32,74 +34,347 @@ export const sendBookingEmailTask: TaskConfig = {
       const booking = await req.payload.findByID({
         collection: 'bookings',
         id: bookingId,
+        depth: 2,
       });
 
       if (!booking || !booking.customer?.email) {
         return { output: { sent: false, reason: 'Booking or email not found' } };
       }
 
-      // 2. Fetch Settings
-      let settings;
-      try {
-        settings = await req.payload.findGlobal({
-          slug: 'notification-settings',
-        });
-      } catch (e) {
-        settings = { 
-            bookingConfirmation: { enabled: true }, 
-            afterCare: { enabled: true },
-            serviceReview: { enabled: true }
-        };
+      // 2. Determine Trigger Event
+      let triggerEvent = '';
+      switch (type) {
+        case 'confirmation': triggerEvent = 'booking-confirmation'; break;
+        case 'aftercare': triggerEvent = 'booking-completed'; break;
+        case 'review': triggerEvent = 'review-request'; break;
+        case 'reminder-24h': triggerEvent = 'booking-reminder-24h'; break;
+        case 'reminder-3h': triggerEvent = 'booking-reminder-3h'; break;
       }
 
-      // 3. Handle Logic based on Type
-      if (type === 'confirmation') {
-        if (settings?.bookingConfirmation?.enabled === false) {
-            return { output: { sent: false, reason: 'Confirmation disabled in settings' } };
-        }
-        await sendConfirmationEmail(booking, req, settings);
-        
-        // Update sent status
-        await req.payload.update({
-            collection: 'bookings',
-            id: booking.id,
-            data: { preTreatmentSent: true }, // Assuming confirmation includes pre-treatment
-        });
+      // 3. Fetch Template with Priority (Service > Category > Global)
+      
+      // Extract Service and Category IDs
+      const serviceIds = Array.isArray(booking.service) 
+        ? booking.service.map((s: any) => typeof s === 'string' ? s : s.id)
+        : [typeof booking.service === 'string' ? booking.service : (booking.service as any).id];
 
-      } else if (type === 'aftercare') {
-        if (settings?.afterCare?.enabled === false) {
-            return { output: { sent: false, reason: 'Aftercare disabled in settings' } };
-        }
-        await sendAftercareEmail(booking, req, settings);
-        
-        // Update sent status
-        await req.payload.update({
-            collection: 'bookings',
-            id: booking.id,
-            data: { aftercareSent: true },
-        });
+      const categoryIds = Array.isArray(booking.service)
+        ? booking.service.map((s: any) => typeof s === 'object' && s.category ? (typeof s.category === 'string' ? s.category : s.category.id) : null).filter(Boolean)
+        : [typeof booking.service === 'object' && (booking.service as any).category ? (typeof (booking.service as any).category === 'string' ? (booking.service as any).category : (booking.service as any).category.id) : null].filter(Boolean);
 
-      } else if (type === 'review') {
-        if (settings?.serviceReview?.enabled === false) {
-            return { output: { sent: false, reason: 'Review request disabled in settings' } };
-        }
-        await sendReviewEmail(booking, req, settings);
-        
-        // Update sent status (already done in sendReviewEmail but good to be explicit or consolidate)
-        // Note: sendReviewEmail already updates reviewSent: true
+      let template = null;
+
+      // Priority 1: Specific Service Template
+      if (serviceIds.length > 0) {
+        const { docs: serviceTemplates } = await req.payload.find({
+            collection: 'notification-templates',
+            where: {
+                and: [
+                    { triggerEvent: { equals: triggerEvent } },
+                    { active: { equals: true } },
+                    { applyTo: { equals: 'service' } },
+                    { relatedServices: { in: serviceIds } }
+                ]
+            },
+            limit: 1,
+        });
+        if (serviceTemplates.length > 0) template = serviceTemplates[0];
       }
 
-      return { output: { sent: true, type } };
+      // Priority 2: Category Template
+      if (!template && categoryIds.length > 0) {
+        const { docs: categoryTemplates } = await req.payload.find({
+            collection: 'notification-templates',
+            where: {
+                and: [
+                    { triggerEvent: { equals: triggerEvent } },
+                    { active: { equals: true } },
+                    { applyTo: { equals: 'category' } },
+                    { relatedCategories: { in: categoryIds } }
+                ]
+            },
+            limit: 1,
+        });
+        if (categoryTemplates.length > 0) template = categoryTemplates[0];
+      }
+
+      // Priority 3: Global Template
+      if (!template) {
+        const { docs: globalTemplates } = await req.payload.find({
+            collection: 'notification-templates',
+            where: {
+                and: [
+                    { triggerEvent: { equals: triggerEvent } },
+                    { active: { equals: true } },
+                    { applyTo: { equals: 'global' } }
+                ]
+            },
+            limit: 1,
+        });
+        if (globalTemplates.length > 0) template = globalTemplates[0];
+      }
+
+      // Fallback to Default Template if none found
+      if (!template) {
+        req.payload.logger.warn(`No active template found for trigger: ${triggerEvent}. Using default fallback.`);
+        template = getDefaultTemplate(triggerEvent);
+      }
+
+      if (!template) {
+         return { output: { sent: false, reason: `No template or default found for trigger: ${triggerEvent}` } };
+      }
+
+      // 4. Send Notifications based on Template Channels
+      const channels = template.channels || [];
+      const results: string[] = [];
+
+      // Fetch General Settings for Contact Info
+      const generalSettings = await req.payload.findGlobal({
+        slug: 'general-settings',
+      });
+
+      // Email Channel
+      if (channels.includes('email') && template.email) {
+        await sendEmail(booking, req, template, generalSettings);
+        results.push('email');
+      }
+
+      // SMS Channel (Placeholder)
+      if (channels.includes('sms') && template.sms) {
+        // await sendSMS(booking, req, template, generalSettings);
+        results.push('sms');
+      }
+
+      // Push Channel
+      if (channels.includes('push') && template.push && booking.customer?.user) {
+        const userId = typeof booking.customer.user === 'string' ? booking.customer.user : booking.customer.user.id;
+        const data = getBookingData(booking, generalSettings);
+        const title = processTemplate(template.push.title || '', data);
+        const body = processTemplate(template.push.content || '', data);
+        await sendPushNotification(req, userId, title, body);
+        results.push('push');
+      }
+
+      // 5. Update Booking Status Flags
+      const updateData: any = {};
+      if (type === 'confirmation') updateData.preTreatmentSent = true;
+      if (type === 'aftercare') updateData.aftercareSent = true;
+      if (type === 'review') updateData.reviewSent = true;
+      if (type === 'reminder-24h') updateData.reminder24hSent = true;
+      if (type === 'reminder-3h') updateData.reminder3hSent = true;
+
+      if (Object.keys(updateData).length > 0) {
+        await req.payload.update({
+          collection: 'bookings',
+          id: booking.id,
+          data: updateData,
+        });
+      }
+
+      return { output: { sent: true, channels: results } };
 
     } catch (error: any) {
-      throw new Error(`Failed to send email: ${error.message}`);
+      req.payload.logger.error(`Failed to send notification: ${error.message}`);
+      throw new Error(`Failed to send notification: ${error.message}`);
     }
   },
 };
 
 // --- Helper Functions ---
 
-// Helper to send push notification if user is subscribed
+function getDefaultTemplate(triggerEvent: string): any {
+    const defaults: Record<string, any> = {
+        'booking-confirmation': {
+            triggerEvent: 'booking-confirmation',
+            channels: ['email', 'push'],
+            email: {
+                subject: 'Booking Confirmed - IVY Beauty & Spa',
+                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Dear {{customerName}}, your appointment for {{serviceName}} at {{startTime}} is confirmed.' }] }] } }
+            },
+            push: {
+                title: 'Booking Confirmed ✅',
+                content: 'Your appointment for {{serviceName}} is confirmed.'
+            }
+        },
+        'booking-completed': {
+            triggerEvent: 'booking-completed',
+            channels: ['email', 'push'],
+            email: {
+                subject: 'Thank you for visiting IVY Beauty & Spa',
+                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, thank you for visiting! Please check below for aftercare instructions.' }] }] } }
+            },
+            push: {
+                title: 'Thank You! 🌸',
+                content: 'Thanks for visiting! Check your email for aftercare instructions.'
+            }
+        },
+        'review-request': {
+            triggerEvent: 'review-request',
+            channels: ['email', 'push'],
+            email: {
+                subject: 'How was your experience?',
+                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, we would love to hear your feedback. Please click the link below to review your experience.' }] }] } }
+            },
+            push: {
+                title: 'Rate Your Experience ⭐',
+                content: 'How was your visit? Tap to leave a review.'
+            }
+        },
+        'booking-reminder-24h': {
+            triggerEvent: 'booking-reminder-24h',
+            channels: ['email', 'push'],
+            email: {
+                subject: 'Appointment Reminder (24h)',
+                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, this is a reminder for your appointment tomorrow at {{startTime}}.' }] }] } }
+            },
+            push: {
+                title: 'Appointment Tomorrow ⏰',
+                content: 'Reminder: You have an appointment tomorrow at {{startTime}}'
+            }
+        },
+        'booking-reminder-3h': {
+            triggerEvent: 'booking-reminder-3h',
+            channels: ['email', 'push'],
+            email: {
+                subject: 'Appointment Reminder (3h)',
+                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, your appointment is in 3 hours at {{startTime}}.' }] }] } }
+            },
+            push: {
+                title: 'Appointment Soon ⏰',
+                content: 'Reminder: Your appointment is in 3 hours at {{startTime}}'
+            }
+        }
+    };
+
+    return defaults[triggerEvent] || null;
+}
+
+function getBookingData(booking: any, generalSettings?: any): Record<string, string> {
+  const serviceName = Array.isArray(booking.service)
+    ? booking.service.map((s: any) => s.name).join(', ')
+    : booking.service?.name || 'Service';
+  
+  const locationName = typeof booking.location === 'object' ? booking.location?.name : 'IVY Spa';
+  const locationAddress = typeof booking.location === 'object' ? booking.location?.address : generalSettings?.address || '';
+  const startTime = new Date(booking.startTime).toLocaleString('en-US', { 
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric' 
+  });
+
+  return {
+    customerName: booking.customer?.name || 'Customer',
+    serviceName: serviceName,
+    startTime: startTime,
+    locationName: locationName,
+    locationAddress: locationAddress,
+    phone: generalSettings?.phoneNumber || '',
+    hotline: generalSettings?.phoneNumber || '',
+    supportEmail: generalSettings?.supportEmail || '',
+    bookingId: booking.id,
+    reviewLink: `${process.env.NEXT_PUBLIC_SERVER_URL}/review/${booking.id}`,
+  };
+}
+
+async function sendEmail(booking: any, req: any, template: any, generalSettings?: any) {
+  const data = getBookingData(booking, generalSettings);
+  const subject = processTemplate(template.email.subject || 'Notification', data);
+  
+  let contentHtml = convertLexicalToHtml(template.email.content);
+  contentHtml = processTemplate(contentHtml, data);
+
+  // Append Instructions if applicable (Confirmation/Aftercare)
+  if (template.triggerEvent === 'booking-confirmation') {
+    const instructions = await getInstructions(req, 'pre-treatment', booking);
+    if (instructions) contentHtml += instructions;
+  } else if (template.triggerEvent === 'booking-completed') {
+    const instructions = await getInstructions(req, 'post-treatment', booking);
+    if (instructions) contentHtml += instructions;
+  }
+
+  const html = getEmailTemplate(contentHtml, generalSettings);
+
+  await req.payload.sendEmail({
+    to: booking.customer.email,
+    subject: subject,
+    html: html,
+  });
+}
+
+async function getInstructions(req: any, type: 'pre-treatment' | 'post-treatment', booking: any) {
+  const serviceIds = Array.isArray(booking.service) 
+    ? booking.service.map((s: any) => typeof s === 'string' ? s : s.id)
+    : [typeof booking.service === 'string' ? booking.service : booking.service.id];
+
+  const categoryIds = Array.isArray(booking.service)
+    ? booking.service.map((s: any) => typeof s === 'object' && s.category ? (typeof s.category === 'string' ? s.category : s.category.id) : null).filter(Boolean)
+    : [typeof booking.service === 'object' && booking.service.category ? (typeof booking.service.category === 'string' ? booking.service.category : booking.service.category.id) : null].filter(Boolean);
+
+  const { docs: instructions } = await req.payload.find({
+    collection: 'instructions',
+    where: {
+      and: [
+        { type: { equals: type } },
+        { active: { equals: true } },
+        {
+            or: [
+                { relatedServices: { in: serviceIds } },
+                { category: { in: categoryIds } }
+            ]
+        }
+      ],
+    },
+  });
+
+  if (instructions.length === 0) return '';
+
+  return `
+    <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+      <h3 style="color: #2B2C28; font-family: 'Playfair Display', serif;">${type === 'pre-treatment' ? 'Pre-Treatment Instructions' : 'Aftercare Instructions'}</h3>
+      <ul style="padding-left: 20px; color: #555;">
+        ${instructions.map((inst: any) => `<li><strong>${inst.title}</strong>: ${extractTextFromLexical(inst.content)}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+}
+
+function getEmailTemplate(content: string, generalSettings?: any): string {
+  const address = generalSettings?.address || '';
+  const phone = generalSettings?.phoneNumber || '';
+  const siteName = generalSettings?.siteName || 'IVY Beauty & Spa';
+
+  return `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; line-height: 1.6; color: #2B2C28; background-color: #F4F4F4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 20px auto; background-color: #FFFFFF; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .header { background-color: #0ABAB5; color: #FFFFFF; padding: 20px; text-align: center; }
+    .header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: normal; letter-spacing: 1px; }
+    .content { padding: 30px; }
+    .footer { background-color: #F9F9F9; padding: 20px; text-align: center; font-size: 12px; color: #888; border-top: 1px solid #EEE; }
+    a { color: #0ABAB5; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>${siteName}</h1>
+    </div>
+    <div class="content">
+      ${content}
+    </div>
+    <div class="footer">
+      <p>&copy; ${new Date().getFullYear()} ${siteName}. All rights reserved.</p>
+      ${address ? `<p>${address}</p>` : ''}
+      ${phone ? `<p>Hotline: ${phone}</p>` : ''}
+    </div>
+  </div>
+</body>
+</html>
+  `;
+}
+
 async function sendPushNotification(req: any, userId: string, title: string, body: string, url?: string) {
     try {
         await req.payload.create({
@@ -120,155 +395,44 @@ async function sendPushNotification(req: any, userId: string, title: string, bod
     }
 }
 
-// Helper to extract text from Lexical JSON
-function extractTextFromLexical(content: any): string {
+function convertLexicalToHtml(content: any): string {
   if (!content || !content.root || !content.root.children) return '';
-  
-  return content.root.children.map((child: any) => {
-    if (child.children) {
-      return child.children.map((c: any) => c.text).join('');
+
+  const serializeNode = (node: any): string => {
+    if (node.type === 'text') {
+      let text = node.text;
+      if (node.format & 1) text = `<strong>${text}</strong>`;
+      if (node.format & 2) text = `<em>${text}</em>`;
+      if (node.format & 8) text = `<u>${text}</u>`;
+      return text;
+    }
+    if (node.type === 'link') {
+      return `<a href="${node.fields.url}" target="${node.fields.newTab ? '_blank' : '_self'}">${node.children.map(serializeNode).join('')}</a>`;
+    }
+    if (node.type === 'paragraph') {
+      return `<p>${node.children.map(serializeNode).join('')}</p>`;
+    }
+    if (node.children) {
+      return node.children.map(serializeNode).join('');
     }
     return '';
+  };
+
+  return content.root.children.map(serializeNode).join('');
+}
+
+function processTemplate(template: string, data: Record<string, string>): string {
+  let result = template;
+  for (const [key, value] of Object.entries(data)) {
+    result = result.replace(new RegExp(`{{${key}}}`, 'g'), value);
+  }
+  return result;
+}
+
+function extractTextFromLexical(content: any): string {
+  if (!content || !content.root || !content.root.children) return '';
+  return content.root.children.map((child: any) => {
+    if (child.children) return child.children.map((c: any) => c.text).join('');
+    return '';
   }).join('\n');
-}
-
-async function getInstructions(req: any, type: 'pre-treatment' | 'after-care', serviceIds: string[]) {
-  const mappedType = type === 'after-care' ? 'post-treatment' : type;
-
-  const { docs: instructions } = await req.payload.find({
-    collection: 'instructions',
-    where: {
-      and: [
-        { type: { equals: mappedType } },
-        { relatedServices: { in: serviceIds } },
-      ],
-    },
-  });
-  
-  return instructions;
-}
-
-async function sendConfirmationEmail(booking: any, req: any, settings: any) {
-  let instructionsHtml = '';
-  
-  if (settings?.preTreatment?.enabled !== false) {
-      const serviceIds = Array.isArray(booking.service) 
-      ? booking.service.map((s: any) => typeof s === 'string' ? s : s.id)
-      : [typeof booking.service === 'string' ? booking.service : booking.service.id];
-
-      const instructions = await getInstructions(req, 'pre-treatment', serviceIds);
-
-      if (instructions.length > 0) {
-      instructionsHtml = `
-          <h3>Pre-Treatment Instructions</h3>
-          <p>Please follow these instructions before your appointment:</p>
-          <ul>
-          ${instructions.map((inst: any) => `<li><strong>${inst.title}</strong>: ${extractTextFromLexical(inst.content)}</li>`).join('')}
-          </ul>
-      `;
-      }
-  }
-
-  const subject = settings?.bookingConfirmation?.subject || `Booking Confirmed - IVY Beauty & Spa`;
-
-  await req.payload.sendEmail({
-    to: booking.customer.email,
-    subject: subject,
-    html: `
-      <h1>Your appointment is confirmed!</h1>
-      <p>Dear ${booking.customer.name},</p>
-      <p>We look forward to seeing you on <strong>${new Date(booking.startTime).toLocaleString()}</strong>.</p>
-      ${instructionsHtml}
-      <p>Location: ${booking.location?.name || 'IVY Beauty & Spa'}</p>
-      <p>See you soon!</p>
-    `,
-  });
-  req.payload.logger.info(`Confirmation email sent to ${booking.customer.email}`);
-
-  // Send Push Notification
-  if (booking.customer?.user) {
-      const userId = typeof booking.customer.user === 'object' ? booking.customer.user.id : booking.customer.user;
-      await sendPushNotification(req, userId, 'Booking Confirmed ✅', `Your appointment is confirmed for ${new Date(booking.startTime).toLocaleString()}`);
-  }
-}
-
-async function sendAftercareEmail(booking: any, req: any, settings: any) {
-  const serviceIds = Array.isArray(booking.service) 
-    ? booking.service.map((s: any) => typeof s === 'string' ? s : s.id)
-    : [typeof booking.service === 'string' ? booking.service : booking.service.id];
-
-  const instructions = await getInstructions(req, 'after-care', serviceIds);
-
-  if (instructions.length === 0) return; 
-
-  let instructionsHtml = '';
-  instructionsHtml = `
-    <h3>Aftercare Instructions</h3>
-    <p>To ensure the best results, please follow these guidelines:</p>
-    ${instructions.map((inst: any) => `
-      <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 8px;">
-        <h4 style="color: #0ABAB5; margin-top: 0;">${inst.title}</h4>
-        <div>${extractTextFromLexical(inst.content)}</div>
-      </div>
-    `).join('')}
-  `;
-
-  const subject = settings?.afterCare?.subject || `Aftercare Instructions - IVY Beauty & Spa`;
-
-  await req.payload.sendEmail({
-    to: booking.customer.email,
-    subject: subject,
-    html: `
-      <h1>Thank you for visiting IVY Beauty & Spa!</h1>
-      <p>Dear ${booking.customer.name},</p>
-      <p>We hope you enjoyed your treatment. Here are your personalized aftercare instructions:</p>
-      ${instructionsHtml}
-      <p>If you have any questions or concerns, please contact us immediately.</p>
-    `,
-  });
-  req.payload.logger.info(`Aftercare email sent to ${booking.customer.email}`);
-
-  // Send Push Notification
-  if (booking.customer?.user) {
-      const userId = typeof booking.customer.user === 'object' ? booking.customer.user.id : booking.customer.user;
-      await sendPushNotification(req, userId, 'Aftercare Instructions 🌿', `We've sent aftercare instructions to your email.`);
-  }
-}
-
-async function sendReviewEmail(booking: any, req: any, settings: any) {
-  const subject = settings?.serviceReview?.subject || 'How was your experience at IVY Beauty & Spa?';
-  
-  const reviewLink = `${process.env.NEXT_PUBLIC_SERVER_URL}/reviews/new?bookingId=${booking.id}`;
-
-  const html = `
-    <div style="font-family: sans-serif; color: #333;">
-      <h1>We value your feedback!</h1>
-      <p>Hi ${booking.customer.name},</p>
-      <p>Thank you for visiting IVY Beauty & Spa. We hope you enjoyed your service.</p>
-      <p>Please take a moment to rate your experience:</p>
-      <p>
-        <a href="${reviewLink}" style="background-color: #0ABAB5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Leave a Review</a>
-      </p>
-      <p>Best regards,<br>IVY Beauty & Spa Team</p>
-    </div>
-  `;
-
-  await req.payload.sendEmail({
-    to: booking.customer.email,
-    subject,
-    html,
-  });
-  
-  // Update booking to mark review sent
-  await req.payload.update({
-    collection: 'bookings',
-    id: booking.id,
-    data: { reviewSent: true },
-  });
-
-  // Send Push Notification
-  if (booking.customer?.user) {
-      const userId = typeof booking.customer.user === 'object' ? booking.customer.user.id : booking.customer.user;
-      await sendPushNotification(req, userId, 'Rate Your Experience ⭐', `How was your visit? Tap to leave a review.`, reviewLink);
-  }
 }

@@ -25,6 +25,8 @@ import Promotions from './src/modules/marketing/collections/Promotions'
 // import BeautyJourneys from './collections/BeautyJourneys' // Replaced by Modular BeautyJourneys
 import BeautyJourneys from './src/modules/crm/collections/BeautyJourneys'
 import Customers from './src/modules/crm/collections/Customers'
+import Segments from './src/modules/crm/collections/Segments'
+import CommunicationChannels from './src/modules/crm/collections/CommunicationChannels'
 import Surveys from './src/modules/crm/collections/Surveys'
 // import Aftercare from './collections/Aftercare' // Replaced by TreatmentInstructions
 import Instructions from './src/modules/content/collections/Instructions'
@@ -39,6 +41,9 @@ import Campaigns from './src/modules/marketing/collections/Campaigns'
 import CampaignLogs from './src/modules/marketing/collections/CampaignLogs'
 import Popups from './src/modules/marketing/collections/Popups'
 import MarketingTemplates from './src/modules/marketing/collections/MarketingTemplates'
+import NotificationTemplates from './src/modules/core/collections/NotificationTemplates'
+import ReputationLogs from './src/modules/marketing/collections/ReputationLogs'
+import SocialFeeds from './src/modules/marketing/collections/SocialFeeds'
 import Bookings from './src/modules/service-ops/collections/Bookings'
 import Attendance from './src/modules/service-ops/collections/Attendance'
 import Payrolls from './src/modules/service-ops/collections/Payrolls'
@@ -65,6 +70,7 @@ import { ContactSubmissions } from './collections/ContactSubmissions'
 import { Pages } from './src/modules/content/collections/Pages'
 import { Blocks } from './src/modules/content/collections/Blocks'
 import { Notifications } from './src/modules/core/collections/Notifications'
+import { Announcements } from './src/modules/core/collections/Announcements'
 import { ConsentLogs } from './src/modules/core/collections/ConsentLogs'
 import { Navigation } from './src/modules/core/collections/Navigation'
 import { Roles } from './src/modules/core/collections/Roles'
@@ -87,6 +93,12 @@ import { sendLowStockEmailTask } from './src/modules/sales/tasks/sendLowStockEma
 import { backupDatabaseTask } from './src/modules/core/tasks/backupDatabaseTask'
 import { syncAIKnowledgeTask } from './src/modules/core/tasks/syncAIKnowledgeTask'
 import { cleanupOldJobsTask } from './src/modules/core/tasks/cleanupOldJobsTask'
+import { syncAudienceTask } from './src/modules/marketing/tasks/syncAudienceTask'
+import { addToAudienceTask } from './src/modules/marketing/tasks/addToAudienceTask'
+import { syncAudiencesCron } from './src/modules/marketing/cron/syncAudiencesCron'
+import { sendBookingRemindersCron } from './src/modules/service-ops/cron/sendBookingRemindersCron'
+import { checkCapacityAndTriggerAds, publishSocialPosts, sendCsatSurveys, syncSocialFeeds, syncSocialMentions } from './src/modules/marketing/cron'
+import { initializeCronService } from './src/modules/automation/cron/CronService'
 // import { Icon } from './components/payload/Icon'
 import { Logo } from './components/payload/Logo'
 // import BeforeDashboard from './components/payload/BeforeDashboard'
@@ -95,6 +107,7 @@ import { Logo } from './components/payload/Logo'
 import sharp from 'sharp'
 import ClinicalSettings from './src/modules/emr/globals/ClinicalSettings'
 import FinanceSettings from './src/modules/core/globals/FinanceSettings'
+import NFCSettings from './src/modules/nfc/globals/NFCSettings'
 import IntegrationSettings from './src/modules/integrations/globals/IntegrationSettings'
 import ModuleConfig from './src/modules/core/globals/ModuleConfig'
 import HrSettings from './src/modules/service-ops/globals/HrSettings'
@@ -102,9 +115,17 @@ import InventorySettings from './src/modules/sales/globals/InventorySettings'
 import MarketingSettings from './src/modules/marketing/globals/MarketingSettings'
 import { HomePage } from './src/modules/content/globals/HomePage'
 import { AISettings } from './src/modules/support/globals/AISettings'
+import WebAppMenu from './src/modules/core/globals/WebAppMenu'
 import { AssistantSyncHistory } from './src/modules/support/collections/AssistantSyncHistory'
 import { AICostMetrics } from './src/modules/support/collections/AICostMetrics'
 import { AuditLog } from './src/modules/support/collections/AuditLog'
+
+// NFC Module
+import { NFCCards } from './src/modules/nfc/collections/NFCCards'
+import { NFCTemplates } from './src/modules/nfc/collections/NFCTemplates'
+import { NFCLogs } from './src/modules/nfc/collections/NFCLogs'
+import { NFCCardRequests } from './src/modules/nfc/collections/NFCCardRequests'
+import { NFCShortLinks } from './src/modules/nfc/collections/NFCShortLinks'
 
 // New Collections
 import Rooms from './src/modules/service-ops/collections/Rooms'
@@ -115,6 +136,11 @@ import Invoices from './src/modules/sales/collections/Invoices'
 import Payments from './src/modules/sales/collections/Payments'
 import Transactions from './src/modules/sales/collections/Transactions'
 import Tickets from './src/modules/support/collections/Tickets'
+
+// Automation Module
+import Workflows from './src/modules/automation/collections/Workflows'
+import WorkflowExecutions from './src/modules/automation/collections/WorkflowExecutions'
+import { WorkflowTemplates } from './src/modules/automation/collections/WorkflowTemplates'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -159,6 +185,8 @@ export default buildConfig({
     Promotions,
     BeautyJourneys,
     Customers,
+    Segments,
+    CommunicationChannels,
     Surveys,
     // Aftercare,
     Instructions, // Updated 2025-12-09
@@ -176,6 +204,9 @@ export default buildConfig({
     CampaignLogs,
     Popups,
     MarketingTemplates,
+    NotificationTemplates,
+    ReputationLogs,
+    SocialFeeds,
     Bookings,
     Attendance,
     Payrolls,
@@ -193,12 +224,18 @@ export default buildConfig({
     CannedResponses,
     AssistantSyncHistory, // Phase 2: AI Configuration Management
     AICostMetrics, // Phase 6: AI Cost Tracking & Analytics
+    NFCCards,
+    NFCTemplates,
+    NFCLogs,
+    NFCCardRequests,
+    NFCShortLinks,
     AuditLog, // Phase 6: Audit Logging (Replaced old AuditLogs collection)
     TreatmentRecords,
     TreatmentCourses,
     SignedConsents,
     PushSubscriptions,
     Notifications,
+    Announcements,
     ConsentLogs,
     Suppliers,
     // InventoryItems, // Removed
@@ -218,6 +255,10 @@ export default buildConfig({
     Payments,
     Transactions,
     Tickets,
+    // Automation
+    Workflows,
+    WorkflowExecutions,
+    WorkflowTemplates,
   ],
   globals: [
     GeneralSettings,
@@ -234,6 +275,8 @@ export default buildConfig({
     SupportSettings,
     HomePage,
     AISettings,
+    NFCSettings,
+    WebAppMenu,
   ],
   jobs: {
     access: {
@@ -252,6 +295,8 @@ export default buildConfig({
       backupDatabaseTask,
       syncAIKnowledgeTask,
       cleanupOldJobsTask,
+      syncAudienceTask,
+      addToAudienceTask,
     ],
     deleteJobOnComplete: false, // Keep jobs history for debugging
     jobsCollectionOverrides: ({ defaultJobsCollection }) => {
@@ -264,6 +309,49 @@ export default buildConfig({
         },
       }
     },
+  },
+  onInit: async (payload) => {
+    payload.logger.info('Payload initialized...')
+    
+    // Start Crons
+    // 1. Audience Sync (Daily)
+    setInterval(() => {
+      syncAudiencesCron(payload)
+    }, 1000 * 60 * 60 * 24) 
+
+    // 2. Booking Reminders (Hourly)
+    setInterval(() => {
+      sendBookingRemindersCron(payload)
+    }, 1000 * 60 * 60)
+
+    // 3. Social Planner (Every 10 mins)
+    setInterval(() => {
+      publishSocialPosts(payload)
+    }, 1000 * 60 * 10)
+
+    // 4. CSAT Surveys (Every 30 mins)
+    setInterval(() => {
+      sendCsatSurveys(payload)
+    }, 1000 * 60 * 30)
+
+    // 5. Ad Tech Triggers (Every Evening at 8PM - Check logic inside)
+    // We run it hourly, the function checks if it's the right time
+    setInterval(() => {
+      checkCapacityAndTriggerAds(payload)
+    }, 1000 * 60 * 60)
+
+    // 6. Social Listening (Every 2 hours)
+    setInterval(() => {
+      syncSocialMentions(payload)
+    }, 1000 * 60 * 60 * 2)
+
+    // 7. Social Feed Sync (Every 4 hours)
+    setInterval(() => {
+      syncSocialFeeds(payload)
+    }, 1000 * 60 * 60 * 4)
+
+    // 8. Automation Workflows (Every 5 minutes)
+    initializeCronService(payload)
   },
   graphQL: {
     disable: true,

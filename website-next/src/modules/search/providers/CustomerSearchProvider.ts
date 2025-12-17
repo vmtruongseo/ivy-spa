@@ -28,8 +28,12 @@ export class CustomerSearchProvider implements SearchProvider {
     const limit = options?.limit || 5;
     const page = options?.page || 1;
 
-    const searchPattern = isAccuracyMode ? createFuzzyRegex(query) : query;
-    const operator = isAccuracyMode ? 'regex' : 'like';
+    // const searchPattern = isAccuracyMode ? createFuzzyRegex(query).source : query;
+    // const operator = isAccuracyMode ? 'regex' : 'like';
+
+    // Temporary Fix: Use 'like' operator as 'regex' is returning all documents
+    const searchPattern = query;
+    const operator = 'like';
 
     const where: any = {
       or: [
@@ -55,6 +59,7 @@ export class CustomerSearchProvider implements SearchProvider {
       url: `/webapp/customers/${doc.id}`,
       type: 'customer',
       score: 20,
+      metadata: doc,
     }));
   }
 }

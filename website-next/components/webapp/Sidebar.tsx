@@ -28,6 +28,7 @@ import {
   Coins,
   Megaphone,
   BarChart,
+  ShieldCheck,
   Clock,
   MessageSquare,
   Ticket,
@@ -67,7 +68,15 @@ import {
   CalendarClock,
   DoorOpen,
   Gift,
-  ShieldCheck
+  Globe,
+  UserPlus,
+  Printer,
+  Palette,
+  FileInput,
+  Workflow,
+  Share2,
+  Target,
+  Tablet
 } from "lucide-react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import PushNotificationBell from "@/components/PushNotificationBell"
@@ -80,11 +89,16 @@ import { RoleSwitcher } from "./RoleSwitcher"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 
+const ICON_MAP: Record<string, any> = {
+  LayoutTemplate, File, LayoutDashboard, Calendar, ShoppingBag, Users, Settings, Package, DollarSign, ClipboardList, UserCog, UserCheck, User, List, BadgeCheck, Menu, Coins, Megaphone, BarChart, Clock, MessageSquare, Ticket, Bot, Activity, Database, Zap, History, MessageSquareMore, Search, Sparkles, Tag, Layers, FileText, Truck, ImageIcon, Video, GalleryHorizontal, HelpCircle, Handshake, ClipboardCheck, Mail, Receipt, Box, CalendarOff, FileSignature, GanttChart, Star, MapPin, FileQuestion, BookOpen, MessageCircle, Crown, CreditCard, ArrowLeftRight, Pill, CalendarClock, DoorOpen, Gift, ShieldCheck, Globe, UserPlus, Printer, Palette, FileInput, Workflow, Share2, Target, Tablet
+};
+
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 interface SidebarProps {
   userRoles: string[]
   moduleConfig?: any
+  className?: string
 }
 
 type MenuItem = {
@@ -106,7 +120,8 @@ const MENU_ITEMS: MenuSection[] = [
   {
     items: [
       { label: "Calendar", href: "/webapp/calendar", icon: Calendar, roles: ['all'], pinned: true },
-      { label: "Dashboard", href: "/webapp/dashboard", icon: LayoutDashboard, roles: ['all'], exact: true },
+      { label: "Dashboard", href: "/webapp/dashboard", icon: LayoutDashboard, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], exact: true },
+      { label: "Staff Portal", href: "/webapp/portal", icon: LayoutTemplate, roles: ['all'] },
       { label: "Analytics", href: "/webapp/reports/analytics", icon: BarChart, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAnalytics' },
       { label: "Daily Report", href: "/webapp/reports/daily", icon: FileText, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAnalytics' },
     ]
@@ -121,6 +136,21 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Rooms", href: "/webapp/operations/rooms", icon: DoorOpen, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Signed Consents", href: "/webapp/operations/signed-consents", icon: FileSignature, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Consent Forms", href: "/webapp/operations/consent-forms", icon: FileText, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Kiosk Mode", href: "/kiosk/checkin", icon: Tablet, roles: ['super-manager', 'branch-manager', 'receptionist', 'admin', 'super-admin'] },
+      { label: "Workflows", href: "/webapp/automation", icon: Workflow, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAutomation' },
+    ]
+  },
+  {
+    title: "NFC Management",
+    items: [
+      { label: "Dashboard", href: "/webapp/nfc", icon: LayoutDashboard, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableNFC' },
+      { label: "Cards", href: "/webapp/nfc/cards", icon: CreditCard, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableNFC' },
+      { label: "Inventory", href: "/webapp/nfc/inventory", icon: Package, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableNFC' },
+      { label: "Templates", href: "/webapp/nfc/templates", icon: LayoutTemplate, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableNFC' },
+      { label: "Designer", href: "/webapp/nfc/designer", icon: Palette, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableNFC' },
+      { label: "Analytics", href: "/webapp/nfc/usage", icon: BarChart, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableNFC' },
+      { label: "Requests", href: "/webapp/nfc/requests", icon: FileInput, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableNFC' },
+      { label: "Bulk Print", href: "/webapp/nfc/print", icon: Printer, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableNFC' },
     ]
   },
   {
@@ -143,6 +173,7 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Products", href: "/webapp/products", icon: Tag, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Packages", href: "/webapp/services/packages", icon: Layers, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Categories", href: "/webapp/catalog/categories", icon: List, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Instructions", href: "/webapp/content/instructions", icon: FileText, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Blogs", href: "/webapp/content/blogs", icon: BookOpen, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Media", href: "/webapp/content/media", icon: ImageIcon, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
       { label: "Videos", href: "/webapp/content/videos", icon: Video, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
@@ -166,11 +197,14 @@ const MENU_ITEMS: MenuSection[] = [
     items: [
       { label: "Overview", href: "/webapp/marketing", icon: Megaphone, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
       { label: "Reviews", href: "/webapp/marketing/reviews", icon: Star, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
-      { label: "Promotions", href: "/webapp/marketing/promotions", icon: Tag, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
-      { label: "Coupons", href: "/webapp/marketing/coupons", icon: Ticket, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
-      { label: "Vouchers", href: "/webapp/marketing/vouchers", icon: Gift, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
-      { label: "Campaigns", href: "/webapp/marketing/campaigns", icon: Mail, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
-      { label: "Popups", href: "/webapp/marketing/popups", icon: MessageSquareMore, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Promotions", href: "/webapp/marketing?tab=promotions", icon: Tag, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Coupons", href: "/webapp/marketing?tab=coupons", icon: Ticket, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Vouchers", href: "/webapp/marketing?tab=vouchers", icon: Gift, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Campaigns", href: "/webapp/marketing?tab=campaigns", icon: Mail, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Popups", href: "/webapp/marketing?tab=popups", icon: MessageSquareMore, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Social & Reputation", href: "/webapp/marketing?tab=social", icon: Share2, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "Ad Tech", href: "/webapp/marketing?tab=ad-tech", icon: Target, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
+      { label: "GMB Sync", href: "/webapp/marketing?tab=gmb-sync", icon: MapPin, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableMarketing' },
     ]
   },
   {
@@ -203,6 +237,7 @@ const MENU_ITEMS: MenuSection[] = [
   {
     title: "AI & Automation",
     items: [
+      { label: "Workflows", href: "/webapp/automation", icon: Workflow, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAutomation' },
       { label: "AI Chat", href: "/webapp/ai/chat", icon: Bot, roles: ['all'], module: 'enableAiAssistant' },
       { label: "Provider Health", href: "/webapp/ai/provider-dashboard", icon: Activity, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
       { label: "AI Settings", href: "/webapp/settings/ai-assistant", icon: Settings, roles: ['super-manager', 'admin', 'super-admin'], module: 'enableAiAssistant' },
@@ -223,6 +258,7 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Channel Configs", href: "/webapp/support/channels", icon: Settings, roles: ['super-manager', 'admin', 'super-admin'] },
     ]
   },
+
   {
     title: "System",
     items: [
@@ -230,24 +266,59 @@ const MENU_ITEMS: MenuSection[] = [
       { label: "Roles", href: "/webapp/settings/roles", icon: BadgeCheck, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Locations", href: "/webapp/locations", icon: MapPin, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Modules", href: "/webapp/modules", icon: Package, roles: ['super-manager', 'admin', 'super-admin'] },
+      { label: "Notifications", href: "/webapp/settings/notifications", icon: MessageSquare, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
+      { label: "Integrations", href: "/webapp/settings/integrations", icon: Globe, roles: ['super-manager', 'admin', 'super-admin'] },
+      { label: "Backup", href: "/webapp/settings/backup", icon: ShieldCheck, roles: ['super-manager', 'admin', 'super-admin'] },
       { label: "Preferences", href: "/webapp/preferences", icon: User, roles: ['all'] },
       { label: "Settings", href: "/webapp/settings", icon: Settings, roles: ['super-manager', 'branch-manager', 'admin', 'super-admin'] },
     ]
   }
 ]
 
-export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
+export function Sidebar({ userRoles, moduleConfig, className }: SidebarProps) {
   const pathname = usePathname()
   const { t } = useLanguage()
   const { isCollapsed, toggleSidebar, isMobileOpen, closeMobileSidebar } = useSidebar()
   const [isHovered, setIsHovered] = useState(false)
+  
+  // Dynamic Menu State
+  const [menuItems, setMenuItems] = useState<MenuSection[]>(MENU_ITEMS);
+
+  useEffect(() => {
+    const fetchMenu = async () => {
+      try {
+        const res = await fetch('/api/globals/webapp-menu?depth=1');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.sections && data.sections.length > 0) {
+             const dynamicMenu = data.sections.map((section: any) => ({
+               title: section.title,
+               items: section.items.map((item: any) => ({
+                 label: item.label,
+                 href: item.href,
+                 icon: ICON_MAP[item.icon] || HelpCircle,
+                 roles: item.roles?.map((r: any) => r.value || r) || ['all'],
+                 module: item.module,
+                 pinned: item.pinned,
+                 exact: item.exact
+               }))
+             }));
+             setMenuItems(dynamicMenu);
+          }
+        }
+      } catch (e) {
+        console.error("Failed to fetch dynamic menu", e);
+      }
+    };
+    fetchMenu();
+  }, []);
   
   // State for collapsible sections - Accordion mode
   const [openSection, setOpenSection] = useState<string | null>(null)
 
   // Initialize and sync with pathname
   useEffect(() => {
-    const activeSection = MENU_ITEMS.find(section => 
+    const activeSection = menuItems.find(section => 
       section.title && section.items.some(item => 
         item.exact ? pathname === item.href : pathname.startsWith(item.href)
       )
@@ -255,7 +326,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
     if (activeSection?.title) {
       setOpenSection(activeSection.title)
     }
-  }, [pathname])
+  }, [pathname, menuItems])
 
   const toggleSection = (title: string) => {
     setOpenSection(prev => prev === title ? null : title)
@@ -284,7 +355,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
   return (
     <>
       {/* Mobile Overlay */}
-      {isMobileOpen && (
+      {isMobileOpen && !className && (
         <div 
           className="fixed inset-0 bg-black/50 z-40 md:hidden"
           onClick={closeMobileSidebar}
@@ -297,7 +368,8 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
         className={cn(
         "fixed md:sticky top-0 z-50 h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col transition-all duration-300",
         (isCollapsed && !isHovered) ? "w-16" : "w-64",
-        isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        !className && (isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"),
+        className
       )}>
         {/* Header / Logo */}
         <div className={cn(
@@ -326,6 +398,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
              </div>
            )}
            {/* Collapse Toggle (Desktop only) */}
+           {!className && (
            <Button 
              variant="ghost" 
              size="icon" 
@@ -334,24 +407,33 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
            >
              {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
            </Button>
+           )}
         </div>
 
         <ScrollArea className="flex-1">
           <nav className="p-2 space-y-6">
-            {MENU_ITEMS.map((section, i) => {
+            {menuItems.map((section, i) => {
               const visibleItems = section.items.filter(item => hasRole(item.roles) && isModuleEnabled(item.module))
               if (visibleItems.length === 0) return null
 
-              const isSectionOpen = !section.title || openSection === section.title
+              // RBAC: Only Admin/Manager can see category titles
+              const canViewCategory = ['admin', 'manager', 'super-manager'].some(role => {
+                  const roles = Array.isArray(userRoles) ? userRoles.map(r => typeof r === 'string' ? r : (r as any).slug || (r as any).name) : [];
+                  return roles.includes(role);
+              });
+
+              const showTitle = section.title && canViewCategory;
+              // If title is hidden (or no title), force section open (flattened view)
+              const isSectionOpen = !section.title || !showTitle || openSection === section.title;
 
               return (
                 <div key={i} className="space-y-2">
-                  {section.title && (!isCollapsed || isHovered) && (
+                  {showTitle && (!isCollapsed || isHovered) && (
                     <button 
                       onClick={() => toggleSection(section.title!)}
                       className="w-full flex items-center justify-between px-4 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider hover:text-gray-700 dark:hover:text-gray-300 transition-colors group"
                     >
-                      <span suppressHydrationWarning>{t(section.title)}</span>
+                      <span suppressHydrationWarning>{t(section.title!)}</span>
                       {isSectionOpen ? (
                         <ChevronDown className="h-3 w-3 text-gray-400 group-hover:text-gray-600" />
                       ) : (
@@ -359,7 +441,7 @@ export function Sidebar({ userRoles, moduleConfig }: SidebarProps) {
                       )}
                     </button>
                   )}
-                  {section.title && (isCollapsed && !isHovered) && (
+                  {showTitle && (isCollapsed && !isHovered) && (
                      <div className="h-px bg-gray-200 dark:bg-gray-800 mx-2 my-2" />
                   )}
                   

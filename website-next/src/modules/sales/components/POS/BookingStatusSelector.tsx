@@ -15,11 +15,11 @@ interface BookingStatusSelectorProps {
 }
 
 const STATUS_CONFIG: Record<BookingStatus, { label: string; color: string; icon: any }> = {
-    'pending': { label: 'Pending', color: 'bg-yellow-100 text-yellow-800 border-yellow-200', icon: Clock },
+    'pending': { label: 'Pending', color: 'bg-[#FCE4EC] text-[#880E4F] border-[#F8BBD0]', icon: Clock },
     'confirmed': { label: 'Confirmed', color: 'bg-blue-100 text-blue-800 border-blue-200', icon: CheckCircle },
-    'checked-in': { label: 'Checked In', color: 'bg-green-100 text-green-800 border-green-200', icon: UserCheck },
+    'checked-in': { label: 'Checked In', color: 'bg-[#FFFDE7] text-[#F57F17] border-[#FFF9C4]', icon: UserCheck },
     'in-service': { label: 'In Service', color: 'bg-purple-100 text-purple-800 border-purple-200', icon: PlayCircle },
-    'completed': { label: 'Completed', color: 'bg-gray-100 text-gray-800 border-gray-200', icon: CheckCircle },
+    'completed': { label: 'Completed', color: 'bg-[#E0F7FA] text-[#006064] border-[#B2EBF2]', icon: CheckCircle },
     'cancelled': { label: 'Cancelled', color: 'bg-red-100 text-red-800 border-red-200', icon: XCircle },
     'no-show': { label: 'No Show', color: 'bg-orange-100 text-orange-800 border-orange-200', icon: AlertCircle },
 };

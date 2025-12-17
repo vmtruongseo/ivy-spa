@@ -17,6 +17,7 @@ const config: Config = {
   // Module paths
   modulePaths: ['<rootDir>'],
   moduleNameMapper: {
+    '^@/lib/(.*)$': '<rootDir>/lib/$1',
     '^@/(.*)$': '<rootDir>/src/$1',
     '^@payload-config$': '<rootDir>/src/payload.config.ts',
   },

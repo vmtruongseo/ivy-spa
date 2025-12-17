@@ -45,17 +45,17 @@ export default function CalendarView() {
   };
 
   return (
-    <div className="h-full p-4 md:p-6 flex flex-col">
-      <div className="mb-6 flex flex-col md:flex-row justify-between items-start gap-4">
+    <div className="h-full p-2 md:p-4 flex flex-col">
+      <div className="mb-2 md:mb-2 flex flex-col md:flex-row justify-between items-start gap-2 md:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 font-playfair">Booking Calendar</h1>
-          <p className="text-gray-500">Manage appointments and schedules</p>
+          <h1 className="text-xl md:text-2xl font-bold text-gray-900 font-playfair">Booking Calendar</h1>
+          <p className="text-gray-500 hidden lag:block">Manage appointments and schedules</p>
         </div>
-        <div className="flex flex-wrap gap-2 w-full md:w-auto items-center">
+        <div className="flex flex-row gap-2 w-full md:w-auto items-center">
            {/* Location Selector */}
-           <div className="w-full md:w-[200px]">
+           <div className="flex-1 md:w-[200px] min-w-0">
             <Select value={locationFilter} onValueChange={handleLocationChange}>
-              <SelectTrigger className="bg-white">
+              <SelectTrigger className="bg-white h-9 md:h-10 text-sm">
                 <SelectValue placeholder="All Locations" />
               </SelectTrigger>
               <SelectContent>
@@ -71,29 +71,62 @@ export default function CalendarView() {
           <Button 
             variant="outline" 
             onClick={toggleFilters}
-            className={cn("gap-2", showFilters && "bg-gray-100")}
+            className={cn("h-9 w-9 md:h-10 md:w-auto p-0 md:px-4 gap-2 shrink-0", showFilters && "bg-gray-100")}
           >
             <Filter className="w-4 h-4" />
-            <span className="hidden sm:inline">Filter</span>
+            <span className="hidden md:inline">Filter</span>
           </Button>
 
-          <Link href="/webapp/bookings" className="flex-1 md:flex-none">
-            <Button variant="outline" className="gap-2 w-full md:w-auto">
+          <Link href="/webapp/bookings" className="shrink-0">
+            <Button variant="outline" className="h-9 w-9 md:h-10 md:w-auto p-0 md:px-4 gap-2">
               <List className="w-4 h-4" />
-              <span className="hidden sm:inline">Booking List</span>
-              <span className="sm:hidden">List</span>
+              <span className="hidden md:inline">Booking List</span>
             </Button>
           </Link>
           <Button 
             onClick={() => setIsModalOpen(true)} 
-            className="bg-ivy-primary hover:bg-ivy-primary/90 text-white gap-2 flex-1 md:flex-none w-full md:w-auto"
+            className="bg-ivy-primary hover:bg-ivy-primary/90 text-white h-9 md:h-10 px-3 md:px-4 gap-2 shrink-0"
           >
             <Plus className="w-4 h-4" />
-            New Booking
+            <span className="hidden md:inline">New Booking</span>
+            <span className="md:hidden">New</span>
           </Button>
         </div>
       </div>
-      <div className="flex-1 min-h-0 -mx-4 md:mx-0">
+
+      {/* Status Legend */}
+      <div className="hidden md:flex flex-wrap gap-3 mb-2 px-1 text-xs text-gray-600">
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-sm bg-[#FEF7E0] border border-[#F9A825]"></div>
+          <span>Pending</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-sm bg-[#E6F4EA] border border-[#1E4620]"></div>
+          <span>Confirmed</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-sm bg-[#F3E8FD] border border-[#7B1FA2]"></div>
+          <span>Checked In</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-sm bg-[#E3F2FD] border border-[#1565C0]"></div>
+          <span>In Service</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-sm bg-[#F5F5F5] border border-[#757575]"></div>
+          <span>Completed</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-sm bg-[#FFEBEE] border border-[#C62828]"></div>
+          <span>Cancelled</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-sm bg-gray-800 border border-black"></div>
+          <span>No Show</span>
+        </div>
+      </div>
+
+      <div className="flex-1 min-h-0 -mx-2 md:mx-0">
         <BookingCalendar 
           isCreateModalOpen={isModalOpen}
           onCreateModalClose={() => setIsModalOpen(false)}

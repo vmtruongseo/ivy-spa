@@ -16,8 +16,19 @@ export function useCheckIn({ bookingId, initialBooking }: UseCheckInProps) {
         if (!bookingData?.service) return;
         const services = Array.isArray(bookingData.service) ? bookingData.service : [bookingData.service];
         const initial: Record<string, string> = {};
+        
+        // Determine default staff ID from existing assignment
+        let defaultStaffId = "";
+        if (bookingData.staff) {
+            if (typeof bookingData.staff === 'string') {
+                defaultStaffId = bookingData.staff;
+            } else if (typeof bookingData.staff === 'object' && bookingData.staff.id) {
+                defaultStaffId = bookingData.staff.id;
+            }
+        }
+
         services.forEach((s: any) => {
-            if (s.id) initial[s.id] = "";
+            if (s.id) initial[s.id] = defaultStaffId;
         });
         setStaffAssignments(initial);
     }, []);

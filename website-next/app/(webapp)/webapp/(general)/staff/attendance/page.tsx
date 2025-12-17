@@ -1,7 +1,7 @@
 import React from 'react';
 import { getPayloadClient } from "@/lib/payload";
 import { auth } from "@/auth";
-import AttendanceControls from "@/components/staff/AttendanceControls";
+import { StaffAttendanceClock } from "@/modules/service-ops/components/StaffAttendanceClock";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { format } from "date-fns";
@@ -43,7 +43,7 @@ export default async function AttendancePage() {
         <p className="text-gray-500">Track your work hours and shifts.</p>
       </div>
 
-      <AttendanceControls todayRecord={todayRecords[0] || null} />
+      <StaffAttendanceClock />
 
       <Card>
           <CardHeader>

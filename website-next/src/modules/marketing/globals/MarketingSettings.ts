@@ -64,12 +64,124 @@ const MarketingSettings: GlobalConfig = {
           ],
         },
         {
+          label: 'Reviews',
+          fields: [
+            {
+              name: 'googleReviewUrl',
+              type: 'text',
+              label: 'Google Maps Review URL',
+              admin: {
+                description: 'Direct link to leave a review on Google Maps (for 5-star ratings)',
+              },
+            },
+            {
+              name: 'facebookReviewUrl',
+              type: 'text',
+              label: 'Facebook Review URL',
+            },
+          ],
+        },
+        {
           label: 'Tracking & Integrations',
           fields: [
             {
-              name: 'fbPixelId',
-              type: 'text',
-              label: 'Facebook Pixel ID',
+              name: 'facebook',
+              type: 'group',
+              label: 'Facebook Integration',
+              fields: [
+                {
+                  name: 'enabled',
+                  type: 'checkbox',
+                  label: 'Enable Facebook Integration',
+                },
+                {
+                  name: 'pixelId',
+                  type: 'text',
+                  label: 'Facebook Pixel ID',
+                },
+                {
+                  name: 'adAccountId',
+                  type: 'text',
+                  label: 'Ad Account ID',
+                },
+                {
+                  name: 'accessToken',
+                  type: 'text',
+                  label: 'Access Token',
+                },
+              ],
+            },
+            {
+              name: 'googleAds',
+              type: 'group',
+              label: 'Google Ads Integration',
+              fields: [
+                {
+                  name: 'enabled',
+                  type: 'checkbox',
+                  label: 'Enable Google Ads',
+                },
+                {
+                  name: 'customerId',
+                  type: 'text',
+                  label: 'Customer ID',
+                },
+                {
+                  name: 'developerToken',
+                  type: 'text',
+                  label: 'Developer Token',
+                },
+                {
+                  name: 'refreshToken',
+                  type: 'text',
+                  label: 'Refresh Token',
+                },
+                {
+                  name: 'clientId',
+                  type: 'text',
+                  label: 'Client ID',
+                },
+                {
+                  name: 'clientSecret',
+                  type: 'text',
+                  label: 'Client Secret',
+                },
+              ],
+            },
+            {
+              name: 'googleBusiness',
+              type: 'group',
+              label: 'Google Business Profile (GMB)',
+              fields: [
+                {
+                  name: 'enabled',
+                  type: 'checkbox',
+                  label: 'Enable GMB Sync',
+                },
+                {
+                  name: 'accountId',
+                  type: 'text',
+                  label: 'Account ID',
+                },
+                {
+                  name: 'locationId',
+                  type: 'text',
+                  label: 'Location ID',
+                },
+                {
+                  name: 'accessToken',
+                  type: 'text',
+                  label: 'Access Token (or use shared Google Auth)',
+                },
+                {
+                  name: 'lastSync',
+                  type: 'date',
+                  label: 'Last Sync Time',
+                  admin: {
+                    readOnly: true,
+                  }
+                },
+              ],
             },
             {
               name: 'googleAnalyticsId',

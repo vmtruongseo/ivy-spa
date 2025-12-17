@@ -74,6 +74,8 @@ export default async function CustomerProfilePage({
         name: firstBooking.customer.name,
         phone: firstBooking.customer.phone,
         email: firstBooking.customer.email,
+        dob: firstBooking.customer.dob,
+        city: firstBooking.customer.city,
         type: 'Guest',
         createdAt: bookings[bookings.length - 1].createdAt, // First booking date
       };

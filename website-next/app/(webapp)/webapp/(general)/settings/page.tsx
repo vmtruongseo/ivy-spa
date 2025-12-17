@@ -45,6 +45,10 @@ export default async function SettingsPage() {
     slug: 'integration-settings',
   })
 
+  const nfcSettings = await payload.findGlobal({
+    slug: 'nfc-settings',
+  })
+
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
@@ -61,6 +65,7 @@ export default async function SettingsPage() {
         moduleConfig={moduleConfig}
         commissionSettings={commissionSettings}
         integrationSettings={integrationSettings}
+        nfcSettings={nfcSettings}
       />
     </div>
   )

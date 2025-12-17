@@ -19,6 +19,7 @@ interface ConsentForm {
   isSigned: boolean;
   signedDate: string | null;
   intakeFields?: any[];
+  requiredSignatures?: string; // 'client', 'staff', 'both'
 }
 
 interface ConsentFlowProps {
@@ -36,7 +37,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
   const sigPadRef = useRef<SignaturePadRef>(null);
 
   const [customerId, setCustomerId] = useState<string | null>(null);
-  const [requireStaffSignature, setRequireStaffSignature] = useState(false);
+  const [globalStaffSigRequired, setGlobalStaffSigRequired] = useState(false);
 
   useEffect(() => {
     if (customer && customer.id) {
@@ -99,7 +100,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
       setConsents(data.consents);
       setCustomerId(data.customerId);
       if (data.settings?.enableTherapistSignature) {
-          setRequireStaffSignature(true);
+          setGlobalStaffSigRequired(true);
       }
       return data.consents;
     } catch (error) {
@@ -123,13 +124,10 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
             if (!field.required) return false;
             const val = intakeValues[field.id];
             // Check for empty string, null, undefined. 
-            // For boolean, false is a valid value if it's a checkbox, but usually required means "must be checked" or "must be answered"?
-            // Let's assume required text/select must be non-empty.
+            // For boolean, false is a valid value (e.g. "No" to a medical question).
+            // Only undefined or null should be considered missing for boolean.
             if (field.type === 'boolean') {
-                // If required boolean, maybe it means "must be true" (like "I agree")? 
-                // Or just that it must be present? 
-                // Usually for intake forms, required boolean means "must check this box".
-                return val !== true;
+                return val === undefined || val === null;
             }
             return !val || (typeof val === 'string' && val.trim() === '');
         });
@@ -267,7 +265,11 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
             signature={undefined} // We rely on isSigned for the placeholder if URL is missing
             customerName={customer?.name || 'Client'}
             date={selectedConsent.signedDate || new Date().toISOString()}
-            requireStaffSignature={requireStaffSignature}
+            requireStaffSignature={
+                selectedConsent.requiredSignatures 
+                    ? ['staff', 'both', 'therapist'].includes(selectedConsent.requiredSignatures)
+                    : globalStaffSigRequired
+            }
             className="border-none shadow-none"
           />
           

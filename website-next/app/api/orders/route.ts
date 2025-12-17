@@ -1,5 +1,7 @@
 import { getPayloadClient } from '@/lib/payload';
 import { NextRequest, NextResponse } from 'next/server';
+import { TrackingService } from '@/modules/marketing/actions/tracking';
+import { Order } from '@/payload-types';
 
 export async function GET(req: NextRequest) {
   try {
@@ -146,6 +148,13 @@ export async function POST(req: NextRequest) {
         booking: booking, // Link to booking
       } as any,
     });
+
+    // Track Purchase (Async, don't block response)
+    TrackingService.trackPurchase(order as unknown as Order, {
+      ip: req.headers.get('x-forwarded-for') || '127.0.0.1',
+      userAgent: req.headers.get('user-agent') || undefined,
+      url: req.url
+    }).catch(err => console.error('Tracking Error:', err));
 
     // If booking ID is present, update booking status to 'completed'
     if (booking) {

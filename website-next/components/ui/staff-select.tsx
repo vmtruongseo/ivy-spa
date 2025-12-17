@@ -22,6 +22,8 @@ import {
 interface Staff {
   id: string
   name: string
+  capacity?: { current: number, max: number }
+  status?: 'available' | 'busy' | 'offline'
 }
 
 interface StaffSelectProps {
@@ -50,7 +52,7 @@ export function StaffSelect({ staff, value, onSelect, placeholder = "Select staf
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+      <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
         <Command>
           <CommandInput placeholder="Search staff..." />
           <CommandList>
@@ -64,14 +66,25 @@ export function StaffSelect({ staff, value, onSelect, placeholder = "Select staf
                     onSelect(s.id)
                     setOpen(false)
                   }}
+                  className="flex justify-between items-center"
                 >
-                  <Check
-                    className={cn(
-                      "mr-2 h-4 w-4",
-                      value === s.id ? "opacity-100" : "opacity-0"
-                    )}
-                  />
-                  {s.name}
+                  <div className="flex items-center">
+                    <Check
+                        className={cn(
+                        "mr-2 h-4 w-4",
+                        value === s.id ? "opacity-100" : "opacity-0"
+                        )}
+                    />
+                    {s.name}
+                  </div>
+                  {s.capacity && (
+                      <span className={cn(
+                          "text-[10px] px-1.5 py-0.5 rounded-full",
+                          s.capacity.current >= s.capacity.max ? "bg-red-100 text-red-700" : "bg-green-100 text-green-700"
+                      )}>
+                          {s.capacity.current}/{s.capacity.max}
+                      </span>
+                  )}
                 </CommandItem>
               ))}
             </CommandGroup>

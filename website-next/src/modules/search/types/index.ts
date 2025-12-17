@@ -8,6 +8,7 @@ export interface SearchResult {
   url: string;
   type: string;
   score: number;
+  metadata?: any;
 }
 
 export interface SearchProvider {

@@ -77,6 +77,15 @@ const Customers: CollectionConfig = {
       label: 'Date of Birth',
     },
     {
+      name: 'preferredCommunication',
+      type: 'relationship',
+      relationTo: 'communication-channels',
+      label: 'Preferred Communication Channel',
+      admin: {
+        description: 'Select the customer\'s preferred method of contact',
+      },
+    },
+    {
       name: 'gender',
       type: 'select',
       options: [
@@ -95,11 +104,88 @@ const Customers: CollectionConfig = {
       type: 'textarea',
     },
     {
+      name: 'city',
+      type: 'text',
+    },
+    {
+      name: 'language',
+      type: 'select',
+      options: [
+        { label: 'Vietnamese', value: 'vi' },
+        { label: 'English', value: 'en' },
+      ],
+      defaultValue: 'vi',
+    },
+    {
+      name: 'geo',
+      type: 'point',
+      label: 'Geolocation',
+    },
+    {
+      name: 'tracking',
+      type: 'group',
+      label: 'Tracking Codes',
+      fields: [
+        {
+          name: 'gaId',
+          type: 'text',
+          label: 'Google Analytics ID',
+        },
+        {
+          name: 'fbPixelId',
+          type: 'text',
+          label: 'Facebook Pixel ID',
+        },
+        {
+          name: 'tiktokPixelId',
+          type: 'text',
+          label: 'TikTok Pixel ID',
+        },
+      ],
+    },
+    {
+      name: 'socialMedia',
+      type: 'array',
+      label: 'Social Media Accounts',
+      fields: [
+        {
+          name: 'platform',
+          type: 'select',
+          options: [
+            { label: 'Facebook', value: 'facebook' },
+            { label: 'Instagram', value: 'instagram' },
+            { label: 'Zalo', value: 'zalo' },
+            { label: 'TikTok', value: 'tiktok' },
+            { label: 'Other', value: 'other' },
+          ],
+        },
+        {
+          name: 'handle',
+          type: 'text',
+          label: 'Username/Handle/Phone',
+        },
+        {
+          name: 'url',
+          type: 'text',
+          label: 'Profile URL',
+        },
+      ],
+    },
+    {
       name: 'loyaltyPoints',
       type: 'number',
       defaultValue: 0,
       admin: {
         position: 'sidebar',
+      },
+    },
+    {
+      name: 'walletBalance',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+        description: 'Prepaid balance available for payments',
       },
     },
     {

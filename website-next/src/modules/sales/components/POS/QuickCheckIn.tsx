@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Phone, QrCode, Delete, ArrowRight, Search, UserCheck, Keyboard, Calendar, Clock, User, MapPin, CheckCircle, X, Camera, RefreshCw, CreditCard, UserPlus } from 'lucide-react';
+import { Phone, QrCode, Delete, ArrowRight, Search, UserCheck, Keyboard, Calendar, Clock, User, MapPin, CheckCircle, X, Camera, RefreshCw, CreditCard, UserPlus, Wifi } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -14,12 +14,15 @@ import { motion } from 'framer-motion';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import BookingStatusSelector from './BookingStatusSelector';
 import BookingJourneyTracker from './BookingJourneyTracker';
+import { useNFC } from '@/modules/nfc/hooks/useNFC';
+import { verifyCardByUid } from '@/modules/nfc/actions/cardActions';
 
 interface QuickCheckInProps {
-    onCheckIn: (identifier: string, type: 'phone' | 'qr') => void;
+    onCheckIn: (identifier: string, type: 'phone' | 'qr' | 'nfc') => void;
     onCheckout?: (booking: Booking) => void;
     onCreateWalkIn?: (phoneNumber: string) => void;
     searchQuery?: string;
+    enableNFC?: boolean;
 }
 
 interface Booking {
@@ -53,14 +56,64 @@ interface Booking {
     }[];
 }
 
-export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, searchQuery }: QuickCheckInProps) {
-    const [mode, setMode] = useState<'phone' | 'qr'>('phone');
+export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, searchQuery, enableNFC = false }: QuickCheckInProps) {
+    const [mode, setMode] = useState<'phone' | 'qr' | 'nfc'>('phone');
     const [inputValue, setInputValue] = useState('');
     const [isScanning, setIsScanning] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
     const scannerRef = useRef<Html5Qrcode | null>(null);
     const [cameras, setCameras] = useState<Array<{ id: string; label: string }>>([]);
     const [selectedCamera, setSelectedCamera] = useState<string>('');
+    
+    const { startScan, isScanning: isNFCScanning, isSupported: isNFCSupported, readerMode, connectBridge } = useNFC();
+
+    const handleNFCRead = async (message: any, serialNumber: string) => {
+        try {
+            toast.info('Verifying card...');
+
+            // Get location if possible
+            let location = undefined;
+            if (navigator.geolocation) {
+                try {
+                    const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+                        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000 });
+                    });
+                    location = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+                } catch (e) {
+                    console.warn('Could not get location for fraud detection', e);
+                }
+            }
+
+            const result = await verifyCardByUid(serialNumber, location);
+            if (result.success && result.card) {
+                toast.success('Card verified!');
+                onCheckIn(serialNumber, 'nfc');
+            } else {
+                toast.error(result.error || 'Invalid card');
+            }
+        } catch (error) {
+            console.error('NFC Verification Error:', error);
+            toast.error('Failed to verify card');
+        }
+    };
+
+    const activateNFC = () => {
+        if (!isNFCSupported && readerMode === 'native') {
+             connectBridge();
+             return;
+        }
+        startScan(handleNFCRead);
+    };
+
+    // Auto-start NFC scanning if bridge is connected and tab is active
+    useEffect(() => {
+        if (mode === 'nfc' && readerMode === 'bridge' && !isNFCScanning) {
+            startScan(handleNFCRead);
+        }
+    }, [mode, readerMode, isNFCScanning]);
     
     const [searchResults, setSearchResults] = useState<Booking[]>([]);
     const [hasSearched, setHasSearched] = useState(false);
@@ -317,14 +370,19 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                     <CardDescription>Enter phone number, booking code, or scan QR</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Tabs defaultValue="phone" value={mode} onValueChange={(v) => setMode(v as 'phone' | 'qr')} className="w-full">
-                        <TabsList className="grid w-full grid-cols-2 mb-6">
+                    <Tabs defaultValue="phone" value={mode} onValueChange={(v) => setMode(v as 'phone' | 'qr' | 'nfc')} className="w-full">
+                        <TabsList className={cn("grid w-full mb-6", enableNFC ? "grid-cols-3" : "grid-cols-2")}>
                             <TabsTrigger value="phone" className="flex items-center gap-2">
-                                <Keyboard className="w-4 h-4" /> Manual Entry
+                                <Keyboard className="w-4 h-4" /> Manual
                             </TabsTrigger>
                             <TabsTrigger value="qr" className="flex items-center gap-2">
-                                <QrCode className="w-4 h-4" /> Scan QR
+                                <QrCode className="w-4 h-4" /> QR Code
                             </TabsTrigger>
+                            {enableNFC && (
+                                <TabsTrigger value="nfc" className="flex items-center gap-2">
+                                    <Wifi className="w-4 h-4" /> NFC
+                                </TabsTrigger>
+                            )}
                         </TabsList>
 
                         <TabsContent value="phone" className="space-y-6">
@@ -454,6 +512,52 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                                     )}
                                 </Button>
                             </div>
+                        </TabsContent>
+
+                        <TabsContent value="nfc" className="flex flex-col items-center justify-center py-8 space-y-6">
+                            <div className={cn(
+                                "w-40 h-40 rounded-full flex items-center justify-center transition-all duration-500 border-4",
+                                isNFCScanning 
+                                    ? "bg-ivy-primary/5 border-ivy-primary/30 shadow-[0_0_30px_rgba(10,186,181,0.2)]" 
+                                    : "bg-slate-50 border-slate-200"
+                            )}>
+                                <Wifi className={cn(
+                                    "w-20 h-20 transition-all duration-500",
+                                    isNFCScanning ? "text-ivy-primary animate-pulse" : "text-slate-300"
+                                )} />
+                            </div>
+                            
+                            <div className="text-center space-y-2 max-w-[280px]">
+                                <h3 className="font-playfair text-xl font-semibold text-gray-800">
+                                    {isNFCScanning ? "Ready to Scan" : "NFC Reader Standby"}
+                                </h3>
+                                <p className="text-sm text-slate-500 leading-relaxed">
+                                    {isNFCScanning 
+                                        ? "Please tap your membership card on the NFC reader to check in." 
+                                        : "Click the button below to activate the NFC reader."}
+                                </p>
+                            </div>
+
+                            {!isNFCScanning && (
+                                <Button 
+                                    onClick={activateNFC} 
+                                    size="lg"
+                                    className="bg-ivy-primary hover:bg-ivy-primary/90 w-full max-w-[200px] shadow-lg shadow-ivy-primary/20"
+                                >
+                                    <Wifi className="w-4 h-4 mr-2" /> 
+                                    {(!isNFCSupported && readerMode === 'native') ? "Connect Reader" : "Activate Reader"}
+                                </Button>
+                            )}
+                            
+                            {!isNFCSupported && readerMode === 'native' && (
+                                <div className="flex flex-col items-center gap-1 text-amber-600 bg-amber-50 px-4 py-2 rounded-lg text-sm text-center">
+                                    <div className="flex items-center gap-2">
+                                        <X className="w-4 h-4" />
+                                        <span>Browser NFC not detected</span>
+                                    </div>
+                                    <p className="text-xs opacity-80">Connect bridge to use external reader</p>
+                                </div>
+                            )}
                         </TabsContent>
                     </Tabs>
                 </CardContent>

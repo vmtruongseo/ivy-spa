@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Calendar, MapPin, Download, ExternalLink, Share2, QrCode, Video, Settings2 } from "lucide-react";
+import { CheckCircle2, Calendar, MapPin, Download, ExternalLink, Share2, QrCode, Video, Settings2, FileText, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { 
   DropdownMenu,
   DropdownMenuContent,
@@ -273,6 +274,24 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
             <p className="text-xs text-gray-500">
               {getLocationString()}
             </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Consent Form Prompt */}
+      <div className="bg-orange-50 border border-orange-100 rounded-xl p-4 w-full max-w-md text-left">
+        <div className="flex items-start gap-3">
+          <FileText className="w-5 h-5 text-orange-600 mt-0.5" />
+          <div>
+            <p className="font-medium text-gray-900">Phiếu Đồng Thuận</p>
+            <p className="text-sm text-gray-600 mb-2">
+              Bạn có thể điền trước thông tin để tiết kiệm thời gian check-in.
+            </p>
+            <Link href="/consent-forms" target="_blank">
+              <Button variant="outline" size="sm" className="h-8 text-xs border-orange-200 text-orange-700 hover:bg-orange-100 hover:text-orange-800">
+                Điền ngay <ArrowRight className="w-3 h-3 ml-1" />
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

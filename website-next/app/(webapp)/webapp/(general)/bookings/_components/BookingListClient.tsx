@@ -89,8 +89,9 @@ export default function BookingListClient({
   staffList,
   locationsList,
   startDate,
-  endDate
-}: BookingListClientProps) {
+  endDate,
+  servicesList = [] // Add this prop
+}: BookingListClientProps & { servicesList?: any[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -470,8 +471,22 @@ export default function BookingListClient({
                         <div className="text-xs text-gray-500">{booking.customer?.phone}</div>
                       </td>
                       <td className="p-4">
-                        <div className="font-medium">{getLocalizedName(booking.service) || 'Service'}</div>
-                        <div className="text-xs text-gray-500">{booking.service?.duration} min</div>
+                        <div className="font-medium">
+                            {Array.isArray(booking.service) ? (
+                                <ul className="list-disc list-inside text-xs">
+                                    {booking.service.map((s: any, i: number) => (
+                                        <li key={i}>{getLocalizedName(s)}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                getLocalizedName(booking.service) || 'Service'
+                            )}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                            {Array.isArray(booking.service) 
+                                ? booking.service.reduce((acc: number, s: any) => acc + (s.duration || 0), 0) 
+                                : booking.service?.duration} min
+                        </div>
                       </td>
                       <td className="p-4">
                         {booking.location ? (
@@ -534,12 +549,12 @@ export default function BookingListClient({
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}>
-                                  View Details
+                                  Quick Edit
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/bookings/${booking.id}`, '_blank'); }}>
                                   Full Edit (CMS)
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/pos`, '_blank'); }}>
+                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/webapp/pos?bookingId=${booking.id}`, '_blank'); }}>
                                   Go to POS
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
@@ -588,8 +603,20 @@ export default function BookingListClient({
                 </div>
                 
                 <div className="p-2 bg-gray-50 rounded text-sm">
-                  <div className="font-medium">{getLocalizedName(booking.service) || 'Service'}</div>
-                  <div className="text-xs text-gray-500">{booking.service?.duration} min</div>
+                  <div className="font-medium">
+                      {Array.isArray(booking.service) ? (
+                          <span className="text-xs">
+                              {booking.service.map((s: any) => getLocalizedName(s)).join(', ')}
+                          </span>
+                      ) : (
+                          getLocalizedName(booking.service) || 'Service'
+                      )}
+                  </div>
+                  <div className="text-xs text-gray-500">
+                      {Array.isArray(booking.service) 
+                          ? booking.service.reduce((acc: number, s: any) => acc + (s.duration || 0), 0) 
+                          : booking.service?.duration} min
+                  </div>
                 </div>
               </div>
 
@@ -622,11 +649,16 @@ export default function BookingListClient({
           <BookingDetailsCard 
             booking={selectedBooking}
             staffList={staffList}
+            servicesList={servicesList}
             onStatusChange={handleStatusUpdate}
             onStaffChange={handleStaffUpdate}
             onSendInstructions={(type) => selectedBooking && handleSendInstructions(selectedBooking, type)}
             onClose={() => setSelectedBooking(null)}
-            onGoToPOS={() => window.open('/pos', '_blank')}
+            onGoToPOS={() => {
+              if (selectedBooking?.id) {
+                window.open(`/webapp/pos?bookingId=${selectedBooking.id}`, '_blank');
+              }
+            }}
           />
         </DialogContent>
       </Dialog>

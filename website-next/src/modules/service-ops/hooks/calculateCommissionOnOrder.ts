@@ -14,9 +14,14 @@ export const calculateCommissionOnOrder: CollectionAfterChangeHook = async ({
 
     try {
       // Fetch Global Settings
-      const settings = await payload.findGlobal({
-        slug: 'commission-settings',
-      });
+      const [settings, financeSettings] = await Promise.all([
+        payload.findGlobal({
+          slug: 'commission-settings',
+        }),
+        payload.findGlobal({
+          slug: 'finance-settings',
+        }),
+      ]);
 
       for (let i = 0; i < doc.items.length; i++) {
         const item = doc.items[i];
@@ -77,6 +82,18 @@ export const calculateCommissionOnOrder: CollectionAfterChangeHook = async ({
                     saleValue = service.price * item.quantity;
                 }
             }
+        }
+
+        // Adjust for Tax Deduction (Net Revenue Calculation)
+        // @ts-ignore
+        const shouldDeductTax = settings.calculation?.deductTax;
+        // @ts-ignore
+        const taxIncluded = financeSettings.tax?.taxIncludedInPrice;
+        // @ts-ignore
+        const taxRate = financeSettings.tax?.taxRate || 0;
+
+        if (shouldDeductTax && taxIncluded && taxRate > 0) {
+            saleValue = saleValue / (1 + (taxRate / 100));
         }
 
         const commissionAmount = (saleValue * rate) / 100;

@@ -99,6 +99,83 @@ const Users: CollectionConfig = {
       ],
     },
     {
+      name: 'staffConfig',
+      type: 'group',
+      label: 'Staff Capacity & Operations',
+      admin: {
+        condition: (data) => {
+          // Only show for staff roles
+          if (!data.roles) return false;
+          // Simplified check - in real app, check if role slug is 'staff', 'doctor', etc.
+          return true; 
+        },
+      },
+      fields: [
+        {
+          name: 'orderPriority',
+          type: 'number',
+          label: 'Order Priority',
+          defaultValue: 0,
+          admin: {
+            description: 'Higher number appears first in lists (e.g. 10 = Top, 0 = Bottom)',
+          },
+        },
+        {
+          name: 'staffStatus',
+          type: 'select',
+          defaultValue: 'available',
+          options: [
+            { label: 'Available', value: 'available' },
+            { label: 'Busy / Do Not Disturb', value: 'busy' },
+            { label: 'Away', value: 'away' },
+            { label: 'Off Duty', value: 'off' },
+          ],
+          admin: {
+            description: 'Current operational status',
+          },
+        },
+        {
+          name: 'maxConcurrentCustomers',
+          type: 'number',
+          defaultValue: 1,
+          min: 1,
+          max: 5,
+          admin: {
+            description: 'Maximum number of customers this staff can handle simultaneously (Headcount limit).',
+          },
+        },
+        {
+          name: 'efficiencyRating',
+          type: 'number',
+          defaultValue: 1.0,
+          min: 0.1,
+          max: 2.0,
+          admin: {
+            description: 'Efficiency multiplier (1.0 = Standard). Higher means faster/more capable.',
+          },
+        },
+        {
+          name: 'serviceExceptions',
+          type: 'array',
+          label: 'Service-Specific Capacity Exceptions',
+          fields: [
+            {
+              name: 'service',
+              type: 'relationship',
+              relationTo: 'services',
+              required: true,
+            },
+            {
+              name: 'maxConcurrent',
+              type: 'number',
+              required: true,
+              min: 1,
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'communicationStats',
       type: 'group',
       admin: {

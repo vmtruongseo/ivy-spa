@@ -131,6 +131,10 @@ declare global {
     
     // Component loaders (declared in components-loader.ts)
     // loadComponent, loadAllComponents, etc. are defined elsewhere
+    // Social SDKs
+    FB?: any;
+    fbAsyncInit?: () => void;
+    google?: any;
   }
 }
 

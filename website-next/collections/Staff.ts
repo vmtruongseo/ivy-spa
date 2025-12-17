@@ -26,11 +26,63 @@ const Staff: CollectionConfig = {
       localized: true,
     },
     {
+      name: 'status',
+      type: 'select',
+      defaultValue: 'active',
+      options: [
+        { label: 'Active', value: 'active' },
+        { label: 'Inactive', value: 'inactive' },
+        { label: 'Temporarily Off', value: 'off' },
+      ],
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'availabilityStatus',
+      type: 'select',
+      defaultValue: 'available',
+      options: [
+        { label: 'Available', value: 'available' },
+        { label: 'Busy', value: 'busy' },
+        { label: 'Away', value: 'away' },
+        { label: 'Day Off', value: 'day-off' },
+      ],
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'lastStatusUpdate',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+      },
+    },
+    {
+      name: 'user',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        position: 'sidebar',
+        description: 'Link to User account for Leave Requests & Login',
+      },
+    },
+    {
       name: 'title',
       type: 'text',
       localized: true,
       admin: {
         description: 'Public job title (e.g. Founder & CEO, Senior Therapist)',
+      },
+    },
+    {
+      name: 'workingSchedule',
+      type: 'text',
+      localized: true,
+      admin: {
+        description: 'Fixed working schedule (e.g. Mon, Tue, Wed)',
       },
     },
     {

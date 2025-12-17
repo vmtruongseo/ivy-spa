@@ -12,6 +12,9 @@ export const syncCustomerFromBooking: CollectionAfterChangeHook = async ({
         fullName: doc.customer.name,
         phone: doc.customer.phone,
         email: doc.customer.email,
+        dob: doc.customer.dob,
+        city: doc.customer.city,
+        preferredCommunication: doc.preferredCommunication,
         user: doc.customer.user,
       });
     }

@@ -201,6 +201,7 @@ export function BookingModal({
                     name: data.name,
                     phone: data.phone,
                     email: data.email,
+                    dob: data.dob ? data.dob.toISOString() : undefined,
                     user: data.userId,
                 },
                 service: data.serviceIds, // Array of IDs
@@ -230,6 +231,12 @@ export function BookingModal({
         // Pass the real booking ID to the success screen
         setData(prev => ({ ...prev, id: result.id || result.doc?.id }));
         setIsSuccess(true);
+        
+        // Trigger PWA Install Prompt
+        if (typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('ivy-spa:show-install-prompt'));
+        }
+
         toast.success("Đặt lịch thành công!");
       } catch (error: any) {
         console.error("Booking submission error:", error);
@@ -457,6 +464,7 @@ export function BookingModal({
                     <BookingSummary 
                       data={data} 
                       services={dbData.services}
+                      locations={dbData.locations}
                       className="bg-gray-50/50 border border-gray-100 shadow-sm"
                     />
                     

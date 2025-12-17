@@ -21,12 +21,15 @@ import PushNotificationBell from '@/components/PushNotificationBell';
 import { useSession } from 'next-auth/react';
 import { LanguageSwitcher } from '@/components/ui/language-switcher';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
+import BookingCalendar from '@/modules/service-ops/components/Dashboard/BookingCalendar';
+import { format, parseISO } from 'date-fns';
+import { lookupCustomer } from '@/modules/crm/actions/customerLookup';
 
 import { getServiceImage, getProductImage } from '@/lib/image-fallback';
 
 // --- Types ---
 type ItemType = 'service' | 'product' | 'package';
-type TabType = 'menu' | 'bookings' | 'orders' | 'checkin';
+type TabType = 'menu' | 'bookings' | 'orders' | 'checkin' | 'calendar';
 
 interface POSItem {
     id: string;
@@ -71,6 +74,7 @@ interface CustomerInfo {
     phone: string;
     email?: string;
     address?: string;
+    dob?: string;
 }
 
 interface Staff {
@@ -160,9 +164,10 @@ export default function SpaPOS() {
     };
 
     const { data: fetchedItems, error, isLoading } = useSWR<POSItem[]>('/api/pos/items', fetcher);
-    const { data: apiCategoriesData } = useSWR<any>('/api/categories?limit=100&locale=vi', fetcher);
+    const { data: apiCategoriesData } = useSWR<any>('/api/categories?limit=100&locale=vi&sort=order', fetcher);
     const { data: staffData } = useSWR<any>('/api/staff?limit=100', fetcher);
     const { data: locationsData } = useSWR<any>('/api/locations?limit=1', fetcher); // Fallback location
+    const { data: moduleConfig } = useSWR('/api/globals/module-config', fetcher);
     
     const staffList = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
     
@@ -183,6 +188,58 @@ export default function SpaPOS() {
     const [defaultStaffId, setDefaultStaffId] = useState<string | undefined>(undefined);
     const [isCategoryExpanded, setIsCategoryExpanded] = useState(false);
     const [locationId, setLocationId] = useState<string | null>(null);
+
+    // --- POS State Persistence ---
+    const POS_STATE_KEY = 'pos_state_v1';
+
+    // Load State
+    useEffect(() => {
+        const savedState = localStorage.getItem(POS_STATE_KEY);
+        if (savedState) {
+            try {
+                const parsed = JSON.parse(savedState);
+                if (parsed.cart && parsed.cart.length > 0) setCart(parsed.cart);
+                if (parsed.customerInfo) setCustomerInfo(parsed.customerInfo);
+                if (parsed.currentBookingId) setCurrentBookingId(parsed.currentBookingId);
+                if (parsed.currentOrderId) setCurrentOrderId(parsed.currentOrderId);
+                
+                // Only show toast if there was meaningful data restored
+                if (parsed.cart?.length > 0 || parsed.currentBookingId) {
+                    toast.info("Restored previous session");
+                }
+            } catch (e) {
+                console.error("Failed to restore POS state", e);
+            }
+        }
+    }, []);
+
+    // Save State
+    useEffect(() => {
+        const timeout = setTimeout(() => {
+            // Only save if there is something to save
+            if (cart.length > 0 || currentBookingId || currentOrderId || customerInfo.phone !== '0000000000') {
+                const stateToSave = {
+                    cart,
+                    customerInfo,
+                    currentBookingId,
+                    currentOrderId,
+                    updatedAt: new Date().toISOString()
+                };
+                localStorage.setItem(POS_STATE_KEY, JSON.stringify(stateToSave));
+            } else {
+                // If empty, clear it to avoid stale empty states if we want
+                // But better to just leave it or remove if completely empty
+                // localStorage.removeItem(POS_STATE_KEY); 
+            }
+        }, 1000); // Debounce 1s
+
+        return () => clearTimeout(timeout);
+    }, [cart, customerInfo, currentBookingId, currentOrderId]);
+
+    // Clear State Helper
+    const clearPosState = () => {
+        localStorage.removeItem(POS_STATE_KEY);
+    };
 
     // Clear search query when switching tabs
     useEffect(() => {
@@ -246,20 +303,33 @@ export default function SpaPOS() {
                             setDefaultStaffId(staffId);
                         }
 
-                        // 3. Add Service to Cart
-                        const serviceId = typeof booking.service === 'object' ? booking.service?.id : booking.service;
-                        if (serviceId) {
-                            const serviceItem = items.find(i => i.id === serviceId);
-                            if (serviceItem) {
-                                setCart(prev => {
-                                    // Check if already in cart to avoid duplicates on re-render
-                                    if (prev.some(i => i.id === serviceItem.id)) return prev;
-                                    return [{ ...serviceItem, quantity: 1, staffId }];
+                        // 3. Add Service(s) to Cart
+                        const services = Array.isArray(booking.service) ? booking.service : (booking.service ? [booking.service] : []);
+                        
+                        if (services.length > 0) {
+                            setCart(prev => {
+                                const newCart = [...prev];
+                                let added = 0;
+
+                                services.forEach((s: any) => {
+                                    const sId = typeof s === 'object' ? s?.id : s;
+                                    if (!sId) return;
+
+                                    const serviceItem = items.find(i => i.id === sId);
+                                    if (serviceItem) {
+                                        // Check if already in cart
+                                        if (!newCart.some(i => i.id === sId)) {
+                                            newCart.push({ ...serviceItem, quantity: 1, staffId });
+                                            added++;
+                                        }
+                                    }
                                 });
-                                toast.success("Booking loaded for checkout");
-                            } else {
-                                toast.error("Service not found in catalog");
-                            }
+                                
+                                if (added > 0) {
+                                    toast.success(`${added} service(s) loaded`);
+                                }
+                                return newCart;
+                            });
                         }
                         
                         setCurrentBookingId(booking.id);
@@ -325,7 +395,7 @@ export default function SpaPOS() {
     
     const filteredItems = useMemo(() => {
         return items.filter(item => {
-            const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
+            const matchesSearch = (item.name || '').toLowerCase().includes(searchQuery.toLowerCase());
             
             // Match against category name since we're using that as the ID now
             const itemCatName = item.categoryName || item.category;
@@ -336,9 +406,19 @@ export default function SpaPOS() {
         });
     }, [items, searchQuery, selectedCategory, selectedType]);
 
-    const cartTotal = useMemo(() => {
+    const { data: financeSettings } = useSWR('/api/globals/finance-settings', fetcher);
+    const taxRate = financeSettings?.tax?.enableTax ? (financeSettings?.tax?.taxRate || 0) : 0;
+    const taxName = financeSettings?.tax?.taxName || 'Tax';
+
+    const subTotal = useMemo(() => {
         return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
     }, [cart]);
+
+    const taxAmount = useMemo(() => {
+        return subTotal * (taxRate / 100);
+    }, [subTotal, taxRate]);
+
+    const finalTotal = subTotal + taxAmount;
 
     // Sync involved staff from cart
     useEffect(() => {
@@ -394,16 +474,16 @@ export default function SpaPOS() {
     };
 
     const getEligibleStaff = (item: CartItem) => {
-        const lowerName = item.name.toLowerCase();
+        const lowerName = (item.name || '').toLowerCase();
         const lowerCat = (item.categoryName || item.category || '').toLowerCase();
         
         // Filter for Doctors
         if (lowerName.includes('tiêm') || lowerName.includes('botox') || lowerName.includes('filler') || lowerName.includes('meso') || lowerName.includes('bác sĩ')) {
             const doctors = staffList.filter((s: Staff) => 
                 s.role === 'doctor' || 
-                s.name.toLowerCase().includes('bác sĩ') || 
-                s.name.toLowerCase().includes('dr') ||
-                s.specialties?.some(sp => sp.toLowerCase().includes('medical') || sp.toLowerCase().includes('tiêm'))
+                (s.name || '').toLowerCase().includes('bác sĩ') || 
+                (s.name || '').toLowerCase().includes('dr') ||
+                s.specialties?.some(sp => (sp || '').toLowerCase().includes('medical') || (sp || '').toLowerCase().includes('tiêm'))
             );
             return doctors.length > 0 ? doctors : staffList; // Fallback to all if no doctors found
         }
@@ -417,6 +497,7 @@ export default function SpaPOS() {
             fullName: booking.customer.name,
             phone: booking.customer.phone,
             email: booking.customer.email,
+            dob: booking.customer.dob,
         });
         
         // 2. Set Booking ID
@@ -467,6 +548,7 @@ export default function SpaPOS() {
             fullName: order.customerInfo.fullName,
             phone: order.customerInfo.phone,
             email: order.customerInfo.email,
+            dob: order.customerInfo.dob,
         });
 
         // 2. Set Order ID & Booking ID
@@ -577,6 +659,7 @@ export default function SpaPOS() {
             setCustomerInfo({ fullName: 'Walk-in Customer', phone: '0000000000' });
             setCurrentBookingId(null);
             setCurrentOrderId(null);
+            clearPosState(); // Clear local storage
         } catch (error) {
             console.error('Checkout error:', error);
             toast.error('Failed to process checkout');
@@ -606,7 +689,9 @@ export default function SpaPOS() {
                     sourcePackage: item.sourcePackageId
                 })),
                 customerInfo: customerInfo,
-                total: cartTotal,
+                total: finalTotal,
+                subTotal: subTotal,
+                taxTotal: taxAmount,
                 booking: currentBookingId,
                 status: 'pending', // Hold means pending
                 location: locationId,
@@ -635,6 +720,7 @@ export default function SpaPOS() {
             setCustomerInfo({ fullName: 'Walk-in Customer', phone: '0000000000' });
             setCurrentBookingId(null);
             setCurrentOrderId(null);
+            clearPosState(); // Clear local storage
         } catch (error) {
             console.error(error);
             toast.error('Failed to hold order');
@@ -643,18 +729,45 @@ export default function SpaPOS() {
         }
     };
 
-    const handleQuickCheckIn = (identifier: string, type: 'phone' | 'qr') => {
-        // In a real implementation, this would search for a booking
-        // For now, we'll simulate finding a booking and switching to the bookings tab
-        toast.info(`Searching for ${type === 'phone' ? 'phone' : 'QR code'}: ${identifier}`);
+    const handleQuickCheckIn = async (identifier: string, type: 'phone' | 'qr' | 'nfc') => {
+        const typeLabel = type === 'phone' ? 'phone' : type === 'qr' ? 'QR code' : 'NFC Card';
+        toast.info(`Searching for ${typeLabel}: ${identifier}`);
         
-        // Simulate API call delay
-        setTimeout(() => {
-            // Mock success
-            toast.success('Customer found! Redirecting to bookings...');
-            setActiveTab('bookings');
-            // Ideally, we would filter the booking list here
-        }, 1000);
+        try {
+            const result = await lookupCustomer(identifier, type);
+            
+            if (result.success && result.customer) {
+                const cust = result.customer as any;
+                const fullName = cust.fullName || cust.name;
+                
+                toast.success(`Customer found: ${fullName}`);
+                
+                // Set customer info
+                setCustomerInfo({
+                    fullName: fullName,
+                    phone: cust.phone,
+                    email: cust.email || undefined,
+                    id: cust.id
+                });
+
+                // If bookings found, show them or switch to bookings tab
+                if (result.bookings && result.bookings.length > 0) {
+                    // TODO: Load bookings into state or show selection modal
+                    // For now, just switch to bookings tab
+                    setActiveTab('bookings');
+                    // Ideally we would filter the booking list here
+                } else {
+                    // No bookings, maybe create walk-in?
+                    toast.info('No upcoming bookings found. Creating walk-in?');
+                    setActiveTab('menu'); // Go to menu to create order
+                }
+            } else {
+                toast.error(result.error || 'Customer not found');
+            }
+        } catch (error) {
+            console.error(error);
+            toast.error('Check-in failed');
+        }
     };
 
     const handleQuickCheckout = (booking: any) => {
@@ -705,7 +818,21 @@ export default function SpaPOS() {
 
     // Format Currency
     const formatCurrency = (amount: number) => {
-        return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(amount);
+        const rawCurrency = financeSettings?.currency;
+        const currencyCode = (typeof rawCurrency === 'object' && rawCurrency !== null) 
+            ? (rawCurrency.code || rawCurrency.id || 'CAD') 
+            : (rawCurrency || 'CAD');
+        
+        // Custom formatting to add space
+        const formatted = new Intl.NumberFormat('en-US', { 
+            style: 'currency', 
+            currency: currencyCode,
+            currencyDisplay: 'symbol'
+        }).format(amount);
+
+        // Insert space between symbol and number if not present (for CAD/USD)
+        // Regex looks for Symbol followed immediately by digit
+        return formatted.replace(/^(\D+)(\d)/, '$1 $2');
     };
 
     const searchCustomer = async (phone: string) => {
@@ -722,7 +849,8 @@ export default function SpaPOS() {
                     fullName: customer.fullName,
                     phone: customer.phone,
                     email: customer.email,
-                    address: customer.address
+                    address: customer.address,
+                    dob: customer.dob,
                 });
                 toast.success('Customer found!');
             } else {
@@ -771,8 +899,20 @@ export default function SpaPOS() {
                                         : "text-gray-500 hover:text-gray-700"
                                 )}
                             >
-                                <CalendarDays className="w-4 h-4" />
+                                <List className="w-4 h-4" />
                                 Bookings
+                            </button>
+                            <button
+                                onClick={() => setActiveTab('calendar')}
+                                className={cn(
+                                    "px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2",
+                                    activeTab === 'calendar' 
+                                        ? "bg-white text-[#0ABAB5] shadow-sm" 
+                                        : "text-gray-500 hover:text-gray-700"
+                                )}
+                            >
+                                <CalendarDays className="w-4 h-4" />
+                                Calendar
                             </button>
                             <button
                                 onClick={() => setActiveTab('orders')}
@@ -932,7 +1072,7 @@ export default function SpaPOS() {
                                                 <div className="p-3 md:p-4 flex flex-col flex-1 justify-between">
                                                     <div>
                                                         <h3 className="font-medium text-gray-900 line-clamp-2 mb-1 md:mb-2 text-sm group-hover:text-[#0ABAB5] transition-colors">{item.name}</h3>
-                                                        <div className="text-xs text-gray-500 md:hidden mb-1">{item.categoryName}</div>
+                                                        <div className="text-xs text-gray-500 mb-1">{item.categoryName}</div>
                                                     </div>
                                                     <div className="flex items-center justify-between mt-auto">
                                                         <span className="text-[#0ABAB5] font-bold text-base md:text-lg">{formatCurrency(item.price)}</span>
@@ -950,6 +1090,11 @@ export default function SpaPOS() {
                     ) : activeTab === 'bookings' ? (
                         /* Bookings List View */
                         <POSBookingList onCheckIn={handleBookingCheckIn} searchQuery={searchQuery} />
+                    ) : activeTab === 'calendar' ? (
+                        /* Calendar View */
+                        <div className="h-full overflow-hidden">
+                            <BookingCalendar />
+                        </div>
                     ) : activeTab === 'orders' ? (
                         /* Orders List View */
                         <POSOrderList onResume={handleResumeOrder} searchQuery={searchQuery} />
@@ -960,6 +1105,7 @@ export default function SpaPOS() {
                             onCheckout={handleQuickCheckout}
                             onCreateWalkIn={handleCreateWalkIn}
                             searchQuery={searchQuery}
+                            enableNFC={moduleConfig?.enableNFC}
                         />
                     )}
                 </div>
@@ -970,7 +1116,7 @@ export default function SpaPOS() {
                 <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-20 flex items-center justify-between safe-area-bottom">
                     <div className="flex flex-col">
                         <span className="text-sm text-gray-500">{cart.reduce((acc, item) => acc + item.quantity, 0)} items</span>
-                        <span className="text-lg font-bold text-[#0ABAB5]">{formatCurrency(cartTotal)}</span>
+                        <span className="text-lg font-bold text-[#0ABAB5]">{formatCurrency(finalTotal)}</span>
                     </div>
                     <button 
                         onClick={() => setIsCartOpen(true)}
@@ -1005,6 +1151,12 @@ export default function SpaPOS() {
                         <div>
                             <p className="text-sm font-medium text-gray-900">{customerInfo.fullName}</p>
                             <p className="text-xs text-gray-500">{customerInfo.phone}</p>
+                            {customerInfo.dob && (
+                                <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                                    <CalendarDays className="w-3 h-3" />
+                                    {format(new Date(customerInfo.dob), 'dd/MM/yyyy')}
+                                </p>
+                            )}
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -1101,15 +1253,15 @@ export default function SpaPOS() {
                     <div className="space-y-2">
                         <div className="flex justify-between text-sm text-gray-600">
                             <span>Subtotal</span>
-                            <span>{formatCurrency(cartTotal)}</span>
+                            <span>{formatCurrency(subTotal)}</span>
                         </div>
                         <div className="flex justify-between text-sm text-gray-600">
-                            <span>Tax (0%)</span>
-                            <span>{formatCurrency(0)}</span>
+                            <span>{taxName} ({taxRate}%)</span>
+                            <span>{formatCurrency(taxAmount)}</span>
                         </div>
                         <div className="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t border-gray-200">
                             <span>Total</span>
-                            <span>{formatCurrency(cartTotal)}</span>
+                            <span>{formatCurrency(finalTotal)}</span>
                         </div>
                     </div>
 
@@ -1132,7 +1284,7 @@ export default function SpaPOS() {
                             ) : (
                                 <>
                                     <CreditCard className="w-5 h-5" />
-                                    <span>Pay • {formatCurrency(cartTotal)}</span>
+                                    <span>Pay • {formatCurrency(finalTotal)}</span>
                                 </>
                             )}
                         </button>
@@ -1188,6 +1340,15 @@ export default function SpaPOS() {
                                     onChange={(e) => setCustomerInfo({...customerInfo, email: e.target.value})}
                                 />
                             </div>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-1">Date of Birth (Optional)</label>
+                                <input 
+                                    type="date" 
+                                    className="w-full p-2 border border-gray-300 rounded-lg outline-none focus:border-[#0ABAB5]"
+                                    value={customerInfo.dob ? format(new Date(customerInfo.dob), 'yyyy-MM-dd') : ''}
+                                    onChange={(e) => setCustomerInfo({...customerInfo, dob: e.target.value ? new Date(e.target.value).toISOString() : undefined})}
+                                />
+                            </div>
                             <button 
                                 onClick={() => setShowCustomerModal(false)}
                                 className="w-full py-3 bg-[#0ABAB5] text-white rounded-lg font-bold hover:bg-[#099f9a]"
@@ -1204,10 +1365,11 @@ export default function SpaPOS() {
                 isOpen={isPaymentModalOpen}
                 onClose={() => setIsPaymentModalOpen(false)}
                 onConfirm={processPayment}
-                totalAmount={cartTotal}
+                totalAmount={finalTotal}
                 customerName={customerInfo.fullName}
                 defaultStaffId={defaultStaffId}
                 involvedStaffIds={involvedStaffIds}
+                enableNFC={moduleConfig?.enableNFC}
             />
 
             <CustomerWalletModal

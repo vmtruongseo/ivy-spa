@@ -11,11 +11,23 @@ export function InstallPrompt() {
   useEffect(() => {
     if (isStandalone) return;
     
-    // Show prompt after a delay if available
-    if (deferredPrompt || isIOS) {
-      const timer = setTimeout(() => setIsVisible(true), 3000);
-      return () => clearTimeout(timer);
-    }
+    // Listen for custom event to show prompt
+    const handleShowPrompt = () => {
+        if (deferredPrompt || isIOS) {
+            setIsVisible(true);
+        }
+    };
+
+    window.addEventListener('ivy-spa:show-install-prompt', handleShowPrompt);
+
+    // Also show automatically after a longer delay (e.g. 30s) if not shown yet? 
+    // Or just disable auto-show as per user request "Trigger ... sau khi user booking"
+    // Let's keep it manual trigger only for now to be less intrusive, or maybe a very long delay.
+    // User request implies specific trigger. I will remove the auto-show for now.
+    
+    return () => {
+        window.removeEventListener('ivy-spa:show-install-prompt', handleShowPrompt);
+    };
   }, [deferredPrompt, isIOS, isStandalone]);
 
   if (!isVisible) return null;

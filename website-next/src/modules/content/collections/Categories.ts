@@ -128,6 +128,19 @@ const Categories: CollectionConfig = {
         position: 'sidebar',
       },
     },
+    {
+      name: 'orderPriority',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+        description: 'Higher number appears first in lists',
+      },
+      label: {
+        en: 'Priority',
+        vi: 'Độ ưu tiên',
+      },
+    },
   ],
 };
 

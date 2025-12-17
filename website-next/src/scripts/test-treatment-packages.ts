@@ -91,33 +91,58 @@ async function testTreatmentPackages() {
     });
     console.log(`✅ Created Customer: ${customer.id}`);
 
-    // Create a Service (Package)
-    const serviceSlug = `test-package-${Date.now()}`;
+    // Create a Service (Single Session)
+    const serviceSlug = `test-service-${Date.now()}`;
     const service = await payload.create({
       collection: 'services',
       data: {
-        name: 'Test Acne Package 5 Sessions',
+        name: 'Test Acne Treatment',
         slug: serviceSlug,
-        price: 5000000,
+        price: 1000000,
         duration: 60,
-        type: 'package',
         classification: 'clinical',
-        packageConfig: {
-          policy: 'fixed',
-          sessionCount: 5,
-          validityDays: 365,
-          isOutcomeBased: false,
-        },
-      } as any,
+      },
     });
-    console.log(`✅ Created Service Package: ${service.id}`);
+    console.log(`✅ Created Single Service: ${service.id}`);
+
+    // Create a Package (5 Sessions)
+    const packageSlug = `test-package-${Date.now()}`;
+    const pkg = await payload.create({
+        collection: 'packages',
+        data: {
+            name: 'Test Acne Package 5 Sessions',
+            slug: packageSlug,
+            price: 4500000, // Discounted
+            validityDays: 365,
+            items: [
+                {
+                    item: {
+                        relationTo: 'services',
+                        value: service.id
+                    },
+                    quantity: 5
+                }
+            ]
+        }
+    });
+    console.log(`✅ Created Package: ${pkg.id}`);
+
+    // Create Payment Method
+    const paymentMethod = await payload.create({
+        collection: 'payment-methods',
+        data: {
+            name: 'Cash',
+            code: 'cash-' + Date.now(),
+            type: 'offline'
+        }
+    });
+    console.log(`✅ Created Payment Method: ${paymentMethod.id}`);
 
     // 2. Simulate Purchase
     console.log('\n2️⃣ Simulating Purchase...');
     console.log('   - Creating Pending Order...');
-    let order = await payload.create({
-      collection: 'orders',
-      data: {
+    
+    const orderData = {
         customer: customer.id,
         location: location.id,
         customerInfo: {
@@ -128,17 +153,24 @@ async function testTreatmentPackages() {
         status: 'pending', 
         items: [
           {
-            type: 'service',
-            service: service.id,
+            type: 'package',
+            package: pkg.id,
+            service: null,
+            product: null,
             quantity: 1,
-            price: 5000000,
+            price: 4500000,
           },
         ],
-        total: 5000000,
-        paymentMethod: 'cash',
+        total: 4500000,
+        paymentMethod: paymentMethod.id,
         paymentStatus: 'pending',
         date: new Date().toISOString(),
-      } as any,
+    };
+    console.log('Order Data:', JSON.stringify(orderData, null, 2));
+
+    let order = await payload.create({
+      collection: 'orders',
+      data: orderData as any,
     });
     console.log(`✅ Created Pending Order: ${order.id}`);
 

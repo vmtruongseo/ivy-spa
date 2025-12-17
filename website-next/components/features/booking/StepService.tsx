@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Service, ServiceCategory } from "@/data/services";
 import Image from "next/image";
 import { DEFAULT_IMAGES } from "@/lib/image-fallback";
+import useSWR from "swr";
 
 // Map icon strings to Lucide components
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -50,6 +51,14 @@ export function StepService({
   packageId,
   onRedeemClick
 }: StepServiceProps) {
+  const { data: financeSettings } = useSWR('/api/globals/finance-settings', async (url) => {
+    const res = await fetch(url);
+    return res.json();
+  });
+  const currency = (typeof financeSettings?.currency === 'string') 
+      ? financeSettings.currency 
+      : (financeSettings?.currency?.code || 'CAD');
+
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>(initialCategoryId || "all");
   const [isExpanded, setIsExpanded] = useState(false);
@@ -367,7 +376,7 @@ export function StepService({
                     <span>{service.duration} phút</span>
                     <span className="w-1 h-1 rounded-full bg-gray-300" />
                     <span className="font-medium text-ivy-primary">
-                      {service.isFree ? 'Miễn phí' : formatCurrency(service.price)}
+                      {service.isFree ? 'Miễn phí' : formatCurrency(service.price, currency)}
                     </span>
                   </div>
                 </div>

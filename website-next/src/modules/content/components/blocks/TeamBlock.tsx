@@ -39,6 +39,7 @@ export const TeamBlock = async (props: TeamBlockProps) => {
         avatar: avatar,
         experience: staff.experience || 'Experienced Professional',
         specialties: staff.certifications?.map((c) => c.certification || '').filter(Boolean) || [],
+        workingSchedule: (staff as any).workingSchedule || '',
       };
     });
   }

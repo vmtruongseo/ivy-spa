@@ -89,6 +89,12 @@ export default async function BookingsPage({
     sort: 'name',
   });
 
+  const { docs: servicesList } = await payload.find({
+    collection: 'services',
+    limit: 100,
+    sort: 'name',
+  });
+
   return (
     <div className="h-[calc(100vh-6rem)] p-6">
       <div className="mb-6">
@@ -102,6 +108,7 @@ export default async function BookingsPage({
         currentPage={page}
         staffList={staffList}
         locationsList={locationsList}
+        servicesList={servicesList}
         startDate={startDateStr}
         endDate={endDateStr}
       />

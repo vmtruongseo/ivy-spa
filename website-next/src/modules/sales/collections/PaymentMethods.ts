@@ -32,6 +32,7 @@ const PaymentMethods: CollectionConfig = {
         { label: 'Offline (Cash/COD)', value: 'offline' },
         { label: 'Bank Transfer', value: 'bank_transfer' },
         { label: 'Payment Gateway', value: 'gateway' },
+        { label: 'Digital Wallet', value: 'wallet' },
       ],
       required: true,
     },

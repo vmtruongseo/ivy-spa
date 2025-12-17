@@ -52,7 +52,7 @@ export default function BookingEditDialog({ booking }: BookingEditDialogProps) {
     defaultValues: {
       startTime: formatDateForInput(booking.startTime),
       endTime: formatDateForInput(booking.endTime),
-      notes: booking.notes || '',
+      notes: booking.clientNote || '',
     },
   });
 
@@ -67,7 +67,7 @@ export default function BookingEditDialog({ booking }: BookingEditDialogProps) {
       const payloadData = {
         startTime: new Date(data.startTime).toISOString(),
         endTime: new Date(data.endTime).toISOString(),
-        notes: data.notes,
+        clientNote: data.notes,
       };
 
       const result = await updateBooking(booking.id, payloadData);

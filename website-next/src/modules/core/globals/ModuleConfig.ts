@@ -151,6 +151,24 @@ const ModuleConfig: GlobalConfig = {
                 description: 'SMS, Calendar, and Social Media pixels.',
               },
             },
+            {
+              name: 'enableNFC',
+              type: 'checkbox',
+              label: 'Enable NFC Card System',
+              defaultValue: false,
+              admin: {
+                description: 'NFC Membership Cards, Quick Check-in, and Wallet Payments.',
+              },
+            },
+            {
+              name: 'enableAutomation',
+              type: 'checkbox',
+              label: 'Enable Workflow Automation',
+              defaultValue: true,
+              admin: {
+                description: 'Visual Workflow Builder, Triggers, and Actions.',
+              },
+            },
           ],
         },
       ],

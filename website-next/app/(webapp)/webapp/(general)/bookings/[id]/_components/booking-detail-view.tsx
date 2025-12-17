@@ -47,8 +47,8 @@ export default function BookingDetailView({ booking }: BookingDetailViewProps) {
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Booking #{booking.id.slice(-6)}</h1>
             <div className="flex items-center gap-2 text-muted-foreground text-sm">
-              <Calendar className="h-3 w-3" /> {format(parseISO(booking.startTime), 'PPP')}
-              <Clock className="h-3 w-3 ml-2" /> {format(parseISO(booking.startTime), 'p')} - {format(parseISO(booking.endTime), 'p')}
+              <Calendar className="h-3 w-3" /> {format(parseISO(booking.startTime), 'dd/MM/yyyy')}
+              <Clock className="h-3 w-3 ml-2" /> {format(parseISO(booking.startTime), 'HH:mm')} - {format(parseISO(booking.endTime), 'HH:mm')}
             </div>
           </div>
         </div>
@@ -79,6 +79,12 @@ export default function BookingDetailView({ booking }: BookingDetailViewProps) {
                  <div className="font-medium text-lg">{customer?.fullName || 'Guest'}</div>
                  <div className="text-muted-foreground">{customer?.phone}</div>
                  <div className="text-muted-foreground text-sm">{customer?.email}</div>
+                 {customer?.dob && (
+                    <div className="text-muted-foreground text-sm flex items-center gap-1 mt-1">
+                        <Calendar className="h-3 w-3" />
+                        {format(parseISO(customer.dob), 'dd/MM/yyyy')}
+                    </div>
+                 )}
                </div>
                <Button variant="outline" className="ml-auto" onClick={() => router.push(`/webapp/customers/${customer?.id}`)}>
                  View Profile
@@ -104,10 +110,10 @@ export default function BookingDetailView({ booking }: BookingDetailViewProps) {
                  <span className="text-muted-foreground">Price</span>
                  <span>{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(service?.price || 0)}</span>
                </div>
-               {booking.notes && (
+               {booking.clientNote && (
                  <div className="pt-4 border-t">
                    <span className="text-muted-foreground block mb-1">Notes</span>
-                   <p className="text-sm">{booking.notes}</p>
+                   <p className="text-sm">{booking.clientNote}</p>
                  </div>
                )}
             </CardContent>

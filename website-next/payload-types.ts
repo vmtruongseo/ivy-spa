@@ -83,6 +83,8 @@ export interface Config {
     promotions: Promotion;
     'beauty-journeys': BeautyJourney;
     customers: Customer;
+    segments: Segment;
+    'communication-channels': CommunicationChannel;
     surveys: Survey;
     instructions: Instruction;
     'consent-forms': ConsentForm;
@@ -99,6 +101,9 @@ export interface Config {
     'campaign-logs': CampaignLog;
     popups: Popup;
     'marketing-templates': MarketingTemplate;
+    'notification-templates': NotificationTemplate;
+    'reputation-logs': ReputationLog;
+    'social-feeds': SocialFeed;
     bookings: Booking;
     attendance: Attendance;
     payrolls: Payroll;
@@ -116,12 +121,18 @@ export interface Config {
     'canned-responses': CannedResponse;
     'assistant-sync-history': AssistantSyncHistory;
     'ai-cost-metrics': AiCostMetric;
+    'nfc-cards': NfcCard;
+    'nfc-templates': NfcTemplate;
+    'nfc-logs': NfcLog;
+    'nfc-card-requests': NfcCardRequest;
+    'nfc-short-links': NfcShortLink;
     'audit-logs': AuditLog;
     'treatment-records': TreatmentRecord;
     'treatment-courses': TreatmentCourse;
     'signed-consents': SignedConsent;
     'push-subscriptions': PushSubscription;
     notifications: Notification;
+    announcements: Announcement;
     'consent-logs': ConsentLog;
     suppliers: Supplier;
     'stock-levels': StockLevel;
@@ -139,6 +150,9 @@ export interface Config {
     payments: Payment;
     transactions: Transaction;
     tickets: Ticket;
+    workflows: Workflow;
+    'workflow-executions': WorkflowExecution;
+    'workflow-templates': WorkflowTemplate;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -163,6 +177,8 @@ export interface Config {
     promotions: PromotionsSelect<false> | PromotionsSelect<true>;
     'beauty-journeys': BeautyJourneysSelect<false> | BeautyJourneysSelect<true>;
     customers: CustomersSelect<false> | CustomersSelect<true>;
+    segments: SegmentsSelect<false> | SegmentsSelect<true>;
+    'communication-channels': CommunicationChannelsSelect<false> | CommunicationChannelsSelect<true>;
     surveys: SurveysSelect<false> | SurveysSelect<true>;
     instructions: InstructionsSelect<false> | InstructionsSelect<true>;
     'consent-forms': ConsentFormsSelect<false> | ConsentFormsSelect<true>;
@@ -179,6 +195,9 @@ export interface Config {
     'campaign-logs': CampaignLogsSelect<false> | CampaignLogsSelect<true>;
     popups: PopupsSelect<false> | PopupsSelect<true>;
     'marketing-templates': MarketingTemplatesSelect<false> | MarketingTemplatesSelect<true>;
+    'notification-templates': NotificationTemplatesSelect<false> | NotificationTemplatesSelect<true>;
+    'reputation-logs': ReputationLogsSelect<false> | ReputationLogsSelect<true>;
+    'social-feeds': SocialFeedsSelect<false> | SocialFeedsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     attendance: AttendanceSelect<false> | AttendanceSelect<true>;
     payrolls: PayrollsSelect<false> | PayrollsSelect<true>;
@@ -196,12 +215,18 @@ export interface Config {
     'canned-responses': CannedResponsesSelect<false> | CannedResponsesSelect<true>;
     'assistant-sync-history': AssistantSyncHistorySelect<false> | AssistantSyncHistorySelect<true>;
     'ai-cost-metrics': AiCostMetricsSelect<false> | AiCostMetricsSelect<true>;
+    'nfc-cards': NfcCardsSelect<false> | NfcCardsSelect<true>;
+    'nfc-templates': NfcTemplatesSelect<false> | NfcTemplatesSelect<true>;
+    'nfc-logs': NfcLogsSelect<false> | NfcLogsSelect<true>;
+    'nfc-card-requests': NfcCardRequestsSelect<false> | NfcCardRequestsSelect<true>;
+    'nfc-short-links': NfcShortLinksSelect<false> | NfcShortLinksSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     'treatment-records': TreatmentRecordsSelect<false> | TreatmentRecordsSelect<true>;
     'treatment-courses': TreatmentCoursesSelect<false> | TreatmentCoursesSelect<true>;
     'signed-consents': SignedConsentsSelect<false> | SignedConsentsSelect<true>;
     'push-subscriptions': PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
     notifications: NotificationsSelect<false> | NotificationsSelect<true>;
+    announcements: AnnouncementsSelect<false> | AnnouncementsSelect<true>;
     'consent-logs': ConsentLogsSelect<false> | ConsentLogsSelect<true>;
     suppliers: SuppliersSelect<false> | SuppliersSelect<true>;
     'stock-levels': StockLevelsSelect<false> | StockLevelsSelect<true>;
@@ -219,6 +244,9 @@ export interface Config {
     payments: PaymentsSelect<false> | PaymentsSelect<true>;
     transactions: TransactionsSelect<false> | TransactionsSelect<true>;
     tickets: TicketsSelect<false> | TicketsSelect<true>;
+    workflows: WorkflowsSelect<false> | WorkflowsSelect<true>;
+    'workflow-executions': WorkflowExecutionsSelect<false> | WorkflowExecutionsSelect<true>;
+    'workflow-templates': WorkflowTemplatesSelect<false> | WorkflowTemplatesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -244,6 +272,8 @@ export interface Config {
     'support-settings': SupportSetting;
     'home-page': HomePage;
     'ai-settings': AiSetting;
+    'nfc-settings': NfcSetting;
+    'webapp-menu': WebappMenu;
   };
   globalsSelect: {
     'general-settings': GeneralSettingsSelect<false> | GeneralSettingsSelect<true>;
@@ -260,6 +290,8 @@ export interface Config {
     'support-settings': SupportSettingsSelect<false> | SupportSettingsSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'ai-settings': AiSettingsSelect<false> | AiSettingsSelect<true>;
+    'nfc-settings': NfcSettingsSelect<false> | NfcSettingsSelect<true>;
+    'webapp-menu': WebappMenuSelect<false> | WebappMenuSelect<true>;
   };
   locale: 'en' | 'vi';
   user: User & {
@@ -275,6 +307,8 @@ export interface Config {
       'backup-database': TaskBackupDatabase;
       syncAIKnowledgeTask: TaskSyncAIKnowledgeTask;
       cleanupOldJobsTask: TaskCleanupOldJobsTask;
+      syncAudienceTask: TaskSyncAudienceTask;
+      addToAudienceTask: TaskAddToAudienceTask;
       inline: {
         input: unknown;
         output: unknown;
@@ -316,6 +350,31 @@ export interface User {
     dateFormat?: ('normal' | 'human') | null;
     language?: ('en' | 'vi') | null;
     communicationChannel?: ('email' | 'sms' | 'zalo' | 'push') | null;
+  };
+  staffConfig?: {
+    /**
+     * Higher number appears first in lists (e.g. 10 = Top, 0 = Bottom)
+     */
+    orderPriority?: number | null;
+    /**
+     * Current operational status
+     */
+    staffStatus?: ('available' | 'busy' | 'away' | 'off') | null;
+    /**
+     * Maximum number of customers this staff can handle simultaneously (Headcount limit).
+     */
+    maxConcurrentCustomers?: number | null;
+    /**
+     * Efficiency multiplier (1.0 = Standard). Higher means faster/more capable.
+     */
+    efficiencyRating?: number | null;
+    serviceExceptions?:
+      | {
+          service: string | Service;
+          maxConcurrent: number;
+          id?: string | null;
+        }[]
+      | null;
   };
   /**
    * System tracked engagement stats
@@ -462,96 +521,6 @@ export interface Role {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "locations".
- */
-export interface Location {
-  id: string;
-  name: string;
-  type: 'physical' | 'virtual';
-  isPrimary?: boolean | null;
-  address?: {
-    street?: string | null;
-    city?: string | null;
-    province?: string | null;
-    postalCode?: string | null;
-    country?: string | null;
-    full?: string | null;
-  };
-  phone?: string | null;
-  email?: string | null;
-  openingHours?: string | null;
-  mapUrl?: string | null;
-  embedMapUrl?: string | null;
-  coordinates?: {
-    lat?: number | null;
-    lng?: number | null;
-  };
-  image?: (string | null) | Media;
-  mainImageCaption?: string | null;
-  badge?: string | null;
-  amenities?:
-    | {
-        icon: 'car' | 'wifi' | 'coffee' | 'accessibility' | 'utensils' | 'info';
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
-  gallery?:
-    | {
-        image: string | Media;
-        caption?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  hours?: {
-    monday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    tuesday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    wednesday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    thursday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    friday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    saturday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-    sunday?: {
-      open?: string | null;
-      close?: string | null;
-      display?: string | null;
-    };
-  };
-  closingDates?:
-    | {
-        date: string;
-        reason?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services".
  */
 export interface Service {
@@ -566,6 +535,30 @@ export interface Service {
    * Clinical services require EMR & Consent Forms. Wellness services are simplified.
    */
   classification: 'wellness' | 'clinical';
+  /**
+   * Configure how much staff attention this service requires.
+   */
+  capacityConfig?: {
+    /**
+     * Attention Cost (0.0 - 1.0). 1.0 = Full Attention (Cannot multi-task). 0.1 = Passive (e.g. Numbing).
+     */
+    cost?: number | null;
+    /**
+     * If checked, staff can take another booking during passive phases of this service.
+     */
+    allowOverlap?: boolean | null;
+    phases?:
+      | {
+          name: string;
+          /**
+           * Duration in minutes
+           */
+          duration: number;
+          cost?: number | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   /**
    * Select conditions that make this service UNSAFE for the patient.
    */
@@ -681,6 +674,10 @@ export interface Category {
   parent?: (string | null) | Category;
   isFeatured?: boolean | null;
   order?: number | null;
+  /**
+   * Higher number appears first in lists
+   */
+  orderPriority?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -821,6 +818,96 @@ export interface MarketingTemplate {
   createdAt: string;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations".
+ */
+export interface Location {
+  id: string;
+  name: string;
+  type: 'physical' | 'virtual';
+  isPrimary?: boolean | null;
+  address?: {
+    street?: string | null;
+    city?: string | null;
+    province?: string | null;
+    postalCode?: string | null;
+    country?: string | null;
+    full?: string | null;
+  };
+  phone?: string | null;
+  email?: string | null;
+  openingHours?: string | null;
+  mapUrl?: string | null;
+  embedMapUrl?: string | null;
+  coordinates?: {
+    lat?: number | null;
+    lng?: number | null;
+  };
+  image?: (string | null) | Media;
+  mainImageCaption?: string | null;
+  badge?: string | null;
+  amenities?:
+    | {
+        icon: 'car' | 'wifi' | 'coffee' | 'accessibility' | 'utensils' | 'info';
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  gallery?:
+    | {
+        image: string | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  hours?: {
+    monday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    tuesday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    wednesday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    thursday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    friday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    saturday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+    sunday?: {
+      open?: string | null;
+      close?: string | null;
+      display?: string | null;
+    };
+  };
+  closingDates?:
+    | {
+        date: string;
+        reason?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Bundle of services sold together (e.g., "10 Sessions Acne Treatment")
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -927,10 +1014,38 @@ export interface Customer {
   phone: string;
   email?: string | null;
   dob?: string | null;
+  /**
+   * Select the customer's preferred method of contact
+   */
+  preferredCommunication?: (string | null) | CommunicationChannel;
   gender?: ('female' | 'male' | 'other') | null;
   avatar?: (string | null) | Media;
   address?: string | null;
+  city?: string | null;
+  language?: ('vi' | 'en') | null;
+  /**
+   * @minItems 2
+   * @maxItems 2
+   */
+  geo?: [number, number] | null;
+  tracking?: {
+    gaId?: string | null;
+    fbPixelId?: string | null;
+    tiktokPixelId?: string | null;
+  };
+  socialMedia?:
+    | {
+        platform?: ('facebook' | 'instagram' | 'zalo' | 'tiktok' | 'other') | null;
+        handle?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   loyaltyPoints?: number | null;
+  /**
+   * Prepaid balance available for payments
+   */
+  walletBalance?: number | null;
   user?: (string | null) | User;
   notes?: string | null;
   medicalHistory?: {
@@ -960,15 +1075,50 @@ export interface Customer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "communication-channels".
+ */
+export interface CommunicationChannel {
+  id: string;
+  /**
+   * e.g. Email, SMS, Zalo, Phone Call
+   */
+  name: string;
+  /**
+   * System value (slug), e.g. email, sms, zalo
+   */
+  value: string;
+  type: 'email' | 'phone' | 'chat' | 'other';
+  icon?: (string | null) | Media;
+  enabled?: boolean | null;
+  /**
+   * Sort order in dropdowns
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "staff".
  */
 export interface Staff {
   id: string;
   name: string;
+  status?: ('active' | 'inactive' | 'off') | null;
+  availabilityStatus?: ('available' | 'busy' | 'away' | 'day-off') | null;
+  lastStatusUpdate?: string | null;
+  /**
+   * Link to User account for Leave Requests & Login
+   */
+  user?: (string | null) | User;
   /**
    * Public job title (e.g. Founder & CEO, Senior Therapist)
    */
   title?: string | null;
+  /**
+   * Fixed working schedule (e.g. Mon, Tue, Wed)
+   */
+  workingSchedule?: string | null;
   roles: (string | Role)[];
   /**
    * Department this staff member belongs to
@@ -1353,6 +1503,42 @@ export interface ConsentForm {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "segments".
+ */
+export interface Segment {
+  id: string;
+  name: string;
+  description?: string | null;
+  type?: ('manual' | 'dynamic') | null;
+  /**
+   * JSON criteria for dynamic segments (e.g., { "minSpent": 1000000 })
+   */
+  criteria?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  customers?: (string | Customer)[] | null;
+  customerCount?: number | null;
+  facebook?: {
+    enabled?: boolean | null;
+    audienceId?: string | null;
+    lastSync?: string | null;
+  };
+  google?: {
+    enabled?: boolean | null;
+    audienceListId?: string | null;
+    lastSync?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "surveys".
  */
 export interface Survey {
@@ -1370,6 +1556,15 @@ export interface Survey {
  */
 export interface Booking {
   id: string;
+  /**
+   * Notes provided by the customer during booking
+   */
+  clientNote?: string | null;
+  /**
+   * Internal notes for staff members
+   */
+  staffNote?: string | null;
+  preferredCommunication?: (string | null) | CommunicationChannel;
   status: 'pending' | 'confirmed' | 'checked-in' | 'in-service' | 'completed' | 'cancelled' | 'no-show';
   source?: ('customer' | 'pos' | 'webapp' | 'import') | null;
   redemptionMode?: boolean | null;
@@ -1389,6 +1584,7 @@ export interface Booking {
   updatedBy?: (string | null) | User;
   service: (string | Service)[];
   staff?: (string | null) | Staff;
+  room?: (string | null) | Room;
   location: string | Location;
   /**
    * URL for Online Consultation (Google Meet / Zalo / WebRTC)
@@ -1404,9 +1600,10 @@ export interface Booking {
     name: string;
     phone: string;
     email?: string | null;
+    dob?: string | null;
+    city?: string | null;
     user?: (string | null) | User;
   };
-  notes?: string | null;
   actualStartTime?: string | null;
   actualEndTime?: string | null;
   serviceNotes?: {
@@ -1445,6 +1642,7 @@ export interface Booking {
       }[]
     | null;
   reminder24hSent?: boolean | null;
+  reminder3hSent?: boolean | null;
   reminder1hSent?: boolean | null;
   rebookingReminderSent?: boolean | null;
   overtimeMinutes?: number | null;
@@ -1522,6 +1720,8 @@ export interface TreatmentCourse {
  */
 export interface Order {
   id: string;
+  clientNote?: string | null;
+  staffNote?: string | null;
   status: 'pending' | 'processing' | 'completed' | 'cancelled';
   source?: ('customer' | 'pos' | 'webapp' | 'import') | null;
   items: {
@@ -1563,7 +1763,6 @@ export interface Order {
     address?: string | null;
     user?: (string | null) | User;
   };
-  notes?: string | null;
   paymentMethod: string | PaymentMethod;
   shippingMethod?: (string | null) | ShippingMethod;
   shippingFee?: number | null;
@@ -1651,7 +1850,7 @@ export interface PaymentMethod {
    * Unique code for system reference (e.g., bank_transfer, cod)
    */
   code: string;
-  type: 'offline' | 'bank_transfer' | 'gateway';
+  type: 'offline' | 'bank_transfer' | 'gateway' | 'wallet';
   isActive?: boolean | null;
   /**
    * Instructions shown to the user at checkout (e.g., Bank Account Number)
@@ -1715,12 +1914,27 @@ export interface ShippingMethod {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rooms".
+ */
+export interface Room {
+  id: string;
+  name: string;
+  location: string | Location;
+  capacity?: number | null;
+  status?: ('available' | 'occupied' | 'maintenance') | null;
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "instructions".
  */
 export interface Instruction {
   id: string;
   title: string;
   type: 'pre-treatment' | 'post-treatment' | 'general';
+  applyTo: 'global' | 'category' | 'service';
   content: {
     root: {
       type: string;
@@ -1740,7 +1954,7 @@ export interface Instruction {
   /**
    * Select categories this instruction applies to (e.g., All Facials)
    */
-  category?: (string | Category)[] | null;
+  relatedCategories?: (string | Category)[] | null;
   active?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -2793,6 +3007,7 @@ export interface Campaign {
   name: string;
   type: 'email' | 'sms' | 'zalo' | 'push';
   status?: ('draft' | 'scheduled' | 'processing' | 'sent' | 'failed' | 'cancelled') | null;
+  sentCount?: number | null;
   scheduledAt?: string | null;
   subject?: string | null;
   template?: (string | null) | MarketingTemplate;
@@ -2850,6 +3065,110 @@ export interface Popup {
   startDate?: string | null;
   endDate?: string | null;
   isActive?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-templates".
+ */
+export interface NotificationTemplate {
+  id: string;
+  name: string;
+  triggerEvent:
+    | 'booking-confirmation'
+    | 'booking-reminder-24h'
+    | 'booking-reminder-3h'
+    | 'booking-completed'
+    | 'review-request'
+    | 'booking-cancelled'
+    | 'booking-rescheduled'
+    | 'birthday'
+    | 'manual';
+  applyTo: 'global' | 'category' | 'service';
+  relatedCategories?: (string | Category)[] | null;
+  relatedServices?: (string | Service)[] | null;
+  channels: ('email' | 'sms' | 'push' | 'zalo')[];
+  emailSubject?: string | null;
+  emailContent?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  smsContent?: string | null;
+  pushTitle?: string | null;
+  pushContent?: string | null;
+  zaloContent?: string | null;
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reputation-logs".
+ */
+export interface ReputationLog {
+  id: string;
+  source: 'google' | 'facebook' | 'tiktok' | 'csat';
+  type: 'review' | 'mention' | 'hashtag';
+  content: string;
+  sentiment?: ('positive' | 'neutral' | 'negative') | null;
+  /**
+   * Star rating (1-5) for reviews
+   */
+  score?: number | null;
+  author?: {
+    name?: string | null;
+    profileUrl?: string | null;
+    avatarUrl?: string | null;
+  };
+  status?: ('new' | 'replied' | 'ignored') | null;
+  originalUrl?: string | null;
+  reply?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-feeds".
+ */
+export interface SocialFeed {
+  id: string;
+  platform: 'facebook' | 'instagram' | 'tiktok' | 'youtube';
+  status?: ('draft' | 'scheduled' | 'published' | 'failed') | null;
+  scheduledAt?: string | null;
+  /**
+   * External ID from the platform (e.g., FB Post ID)
+   */
+  postId?: string | null;
+  content?: string | null;
+  media?:
+    | {
+        type?: ('image' | 'video') | null;
+        url?: string | null;
+        thumbnail?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  permalink?: string | null;
+  metrics?: {
+    likes?: number | null;
+    comments?: number | null;
+    shares?: number | null;
+    views?: number | null;
+  };
+  postedAt: string;
+  isVisible?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3232,6 +3551,128 @@ export interface AiCostMetric {
   createdAt: string;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-cards".
+ */
+export interface NfcCard {
+  id: string;
+  uid: string;
+  token: string;
+  customer?:
+    | ({
+        relationTo: 'customers';
+        value: string | Customer;
+      } | null)
+    | ({
+        relationTo: 'staff';
+        value: string | Staff;
+      } | null);
+  status?: ('active' | 'inactive' | 'locked' | 'lost') | null;
+  type?: ('member' | 'staff' | 'gift_card') | null;
+  /**
+   * Current monetary balance on the card (if applicable)
+   */
+  balance?: number | null;
+  lastUsedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-templates".
+ */
+export interface NfcTemplate {
+  id: string;
+  name: string;
+  dimensions?: {
+    width?: number | null;
+    height?: number | null;
+  };
+  /**
+   * Canvas elements JSON structure
+   */
+  elements:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  previewImage?: (string | null) | Media;
+  isDefault?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-logs".
+ */
+export interface NfcLog {
+  id: string;
+  timestamp: string;
+  action: 'checkin' | 'payment' | 'issue' | 'update_balance' | 'block';
+  card: string | NfcCard;
+  customer?: (string | null) | Customer;
+  performedBy?: (string | null) | User;
+  location?: (string | null) | Location;
+  deviceInfo?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  status?: ('success' | 'failed' | 'fraud_suspected') | null;
+  metadata?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-card-requests".
+ */
+export interface NfcCardRequest {
+  id: string;
+  requestId: string;
+  customer: string | Customer;
+  type: 'new' | 'replacement';
+  status: 'pending' | 'approved' | 'rejected' | 'completed';
+  reason?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-short-links".
+ */
+export interface NfcShortLink {
+  id: string;
+  /**
+   * The part after /l/ (e.g., review-google)
+   */
+  slug: string;
+  type?: ('url' | 'wifi' | 'vcard' | 'app') | null;
+  destination: string;
+  active?: boolean | null;
+  clicks?: number | null;
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * System audit trail for compliance and debugging
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3555,6 +3996,36 @@ export interface Notification {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "announcements".
+ */
+export interface Announcement {
+  id: string;
+  title: string;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  priority?: ('normal' | 'important' | 'urgent') | null;
+  status?: ('draft' | 'published' | 'archived') | null;
+  targetRoles?: ('staff' | 'receptionist' | 'manager' | 'admin')[] | null;
+  publishedDate?: string | null;
+  author?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "consent-logs".
  */
 export interface ConsentLog {
@@ -3635,6 +4106,12 @@ export interface Expense {
   amount: number;
   currency?: ('VND' | 'USD') | null;
   date: string;
+  /**
+   * For unpaid bills (Accounts Payable)
+   */
+  dueDate?: string | null;
+  payee?: string | null;
+  supplier?: (string | null) | Supplier;
   category: 'rent' | 'utilities' | 'salaries' | 'inventory' | 'marketing' | 'maintenance' | 'other';
   location: string | Location;
   status?: ('pending' | 'approved' | 'paid' | 'rejected') | null;
@@ -3724,20 +4201,6 @@ export interface PerformanceReview {
   improvements?: string | null;
   goals?: string | null;
   status?: ('draft' | 'finalized' | 'acknowledged') | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "rooms".
- */
-export interface Room {
-  id: string;
-  name: string;
-  location: string | Location;
-  capacity?: number | null;
-  status?: ('available' | 'occupied' | 'maintenance') | null;
-  description?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3909,6 +4372,159 @@ export interface Ticket {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflows".
+ */
+export interface Workflow {
+  id: string;
+  name: string;
+  description?: string | null;
+  active?: boolean | null;
+  triggerType: 'event' | 'schedule' | 'manual' | 'webhook';
+  /**
+   * Configuration for the trigger (e.g., event name, cron expression)
+   */
+  triggerConfig?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Configure when this workflow should run automatically
+   */
+  schedule?: {
+    enabled?: boolean | null;
+    /**
+     * Cron expression for scheduling (e.g., "0 9 * * 1" for Monday 9 AM)
+     */
+    cronExpression?: string | null;
+    timezone?: ('Asia/Ho_Chi_Minh' | 'UTC' | 'America/New_York' | 'America/Los_Angeles') | null;
+    /**
+     * Automatically calculated based on cron expression
+     */
+    nextRun?: string | null;
+  };
+  /**
+   * The JSON representation of the workflow graph (nodes and edges)
+   */
+  steps:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Stores the React Flow nodes and edges for the visual builder
+   */
+  uiState?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflow-executions".
+ */
+export interface WorkflowExecution {
+  id: string;
+  workflow: string | Workflow;
+  status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled';
+  /**
+   * The data that triggered this execution
+   */
+  triggerData?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Current state/context of the execution
+   */
+  context?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  logs?:
+    | {
+        timestamp: string;
+        stepId?: string | null;
+        message: string;
+        level?: ('info' | 'warn' | 'error') | null;
+        details?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  startedAt?: string | null;
+  completedAt?: string | null;
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflow-templates".
+ */
+export interface WorkflowTemplate {
+  id: string;
+  name: string;
+  description?: string | null;
+  category?: ('marketing' | 'operational' | 'crm' | 'analytics' | 'other') | null;
+  /**
+   * The JSON structure of the workflow (nodes and edges).
+   */
+  definition:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  isPublic?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -3985,7 +4601,9 @@ export interface PayloadJob {
           | 'cleanup-orphaned-media'
           | 'backup-database'
           | 'syncAIKnowledgeTask'
-          | 'cleanupOldJobsTask';
+          | 'cleanupOldJobsTask'
+          | 'syncAudienceTask'
+          | 'addToAudienceTask';
         taskID: string;
         input?:
           | {
@@ -4029,6 +4647,8 @@ export interface PayloadJob {
         | 'backup-database'
         | 'syncAIKnowledgeTask'
         | 'cleanupOldJobsTask'
+        | 'syncAudienceTask'
+        | 'addToAudienceTask'
       )
     | null;
   queue?: string | null;
@@ -4109,6 +4729,14 @@ export interface PayloadLockedDocument {
         value: string | Customer;
       } | null)
     | ({
+        relationTo: 'segments';
+        value: string | Segment;
+      } | null)
+    | ({
+        relationTo: 'communication-channels';
+        value: string | CommunicationChannel;
+      } | null)
+    | ({
         relationTo: 'surveys';
         value: string | Survey;
       } | null)
@@ -4171,6 +4799,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'marketing-templates';
         value: string | MarketingTemplate;
+      } | null)
+    | ({
+        relationTo: 'notification-templates';
+        value: string | NotificationTemplate;
+      } | null)
+    | ({
+        relationTo: 'reputation-logs';
+        value: string | ReputationLog;
+      } | null)
+    | ({
+        relationTo: 'social-feeds';
+        value: string | SocialFeed;
       } | null)
     | ({
         relationTo: 'bookings';
@@ -4241,6 +4881,26 @@ export interface PayloadLockedDocument {
         value: string | AiCostMetric;
       } | null)
     | ({
+        relationTo: 'nfc-cards';
+        value: string | NfcCard;
+      } | null)
+    | ({
+        relationTo: 'nfc-templates';
+        value: string | NfcTemplate;
+      } | null)
+    | ({
+        relationTo: 'nfc-logs';
+        value: string | NfcLog;
+      } | null)
+    | ({
+        relationTo: 'nfc-card-requests';
+        value: string | NfcCardRequest;
+      } | null)
+    | ({
+        relationTo: 'nfc-short-links';
+        value: string | NfcShortLink;
+      } | null)
+    | ({
         relationTo: 'audit-logs';
         value: string | AuditLog;
       } | null)
@@ -4263,6 +4923,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'notifications';
         value: string | Notification;
+      } | null)
+    | ({
+        relationTo: 'announcements';
+        value: string | Announcement;
       } | null)
     | ({
         relationTo: 'consent-logs';
@@ -4331,6 +4995,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tickets';
         value: string | Ticket;
+      } | null)
+    | ({
+        relationTo: 'workflows';
+        value: string | Workflow;
+      } | null)
+    | ({
+        relationTo: 'workflow-executions';
+        value: string | WorkflowExecution;
+      } | null)
+    | ({
+        relationTo: 'workflow-templates';
+        value: string | WorkflowTemplate;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -4390,6 +5066,21 @@ export interface UsersSelect<T extends boolean = true> {
         dateFormat?: T;
         language?: T;
         communicationChannel?: T;
+      };
+  staffConfig?:
+    | T
+    | {
+        orderPriority?: T;
+        staffStatus?: T;
+        maxConcurrentCustomers?: T;
+        efficiencyRating?: T;
+        serviceExceptions?:
+          | T
+          | {
+              service?: T;
+              maxConcurrent?: T;
+              id?: T;
+            };
       };
   communicationStats?:
     | T
@@ -4523,6 +5214,20 @@ export interface ServicesSelect<T extends boolean = true> {
   slug?: T;
   isInternal?: T;
   classification?: T;
+  capacityConfig?:
+    | T
+    | {
+        cost?: T;
+        allowOverlap?: T;
+        phases?:
+          | T
+          | {
+              name?: T;
+              duration?: T;
+              cost?: T;
+              id?: T;
+            };
+      };
   contraindications?: T;
   price?: T;
   category?: T;
@@ -4628,6 +5333,7 @@ export interface CategoriesSelect<T extends boolean = true> {
   parent?: T;
   isFeatured?: T;
   order?: T;
+  orderPriority?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -4721,7 +5427,12 @@ export interface ReviewsSelect<T extends boolean = true> {
  */
 export interface StaffSelect<T extends boolean = true> {
   name?: T;
+  status?: T;
+  availabilityStatus?: T;
+  lastStatusUpdate?: T;
+  user?: T;
   title?: T;
+  workingSchedule?: T;
   roles?: T;
   department?: T;
   group?: T;
@@ -5057,10 +5768,30 @@ export interface CustomersSelect<T extends boolean = true> {
   phone?: T;
   email?: T;
   dob?: T;
+  preferredCommunication?: T;
   gender?: T;
   avatar?: T;
   address?: T;
+  city?: T;
+  language?: T;
+  geo?: T;
+  tracking?:
+    | T
+    | {
+        gaId?: T;
+        fbPixelId?: T;
+        tiktokPixelId?: T;
+      };
+  socialMedia?:
+    | T
+    | {
+        platform?: T;
+        handle?: T;
+        url?: T;
+        id?: T;
+      };
   loyaltyPoints?: T;
+  walletBalance?: T;
   user?: T;
   notes?: T;
   medicalHistory?:
@@ -5076,6 +5807,48 @@ export interface CustomersSelect<T extends boolean = true> {
         skinType?: T;
         notes?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "segments_select".
+ */
+export interface SegmentsSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  type?: T;
+  criteria?: T;
+  customers?: T;
+  customerCount?: T;
+  facebook?:
+    | T
+    | {
+        enabled?: T;
+        audienceId?: T;
+        lastSync?: T;
+      };
+  google?:
+    | T
+    | {
+        enabled?: T;
+        audienceListId?: T;
+        lastSync?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "communication-channels_select".
+ */
+export interface CommunicationChannelsSelect<T extends boolean = true> {
+  name?: T;
+  value?: T;
+  type?: T;
+  icon?: T;
+  enabled?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -5098,9 +5871,10 @@ export interface SurveysSelect<T extends boolean = true> {
 export interface InstructionsSelect<T extends boolean = true> {
   title?: T;
   type?: T;
+  applyTo?: T;
   content?: T;
   relatedServices?: T;
-  category?: T;
+  relatedCategories?: T;
   active?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -6104,6 +6878,8 @@ export interface NavigationSelect<T extends boolean = true> {
  * via the `definition` "orders_select".
  */
 export interface OrdersSelect<T extends boolean = true> {
+  clientNote?: T;
+  staffNote?: T;
   status?: T;
   source?: T;
   items?:
@@ -6143,7 +6919,6 @@ export interface OrdersSelect<T extends boolean = true> {
         address?: T;
         user?: T;
       };
-  notes?: T;
   paymentMethod?: T;
   shippingMethod?: T;
   shippingFee?: T;
@@ -6241,6 +7016,7 @@ export interface CampaignsSelect<T extends boolean = true> {
   name?: T;
   type?: T;
   status?: T;
+  sentCount?: T;
   scheduledAt?: T;
   subject?: T;
   template?: T;
@@ -6315,9 +7091,88 @@ export interface MarketingTemplatesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-templates_select".
+ */
+export interface NotificationTemplatesSelect<T extends boolean = true> {
+  name?: T;
+  triggerEvent?: T;
+  applyTo?: T;
+  relatedCategories?: T;
+  relatedServices?: T;
+  channels?: T;
+  emailSubject?: T;
+  emailContent?: T;
+  smsContent?: T;
+  pushTitle?: T;
+  pushContent?: T;
+  zaloContent?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reputation-logs_select".
+ */
+export interface ReputationLogsSelect<T extends boolean = true> {
+  source?: T;
+  type?: T;
+  content?: T;
+  sentiment?: T;
+  score?: T;
+  author?:
+    | T
+    | {
+        name?: T;
+        profileUrl?: T;
+        avatarUrl?: T;
+      };
+  status?: T;
+  originalUrl?: T;
+  reply?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-feeds_select".
+ */
+export interface SocialFeedsSelect<T extends boolean = true> {
+  platform?: T;
+  status?: T;
+  scheduledAt?: T;
+  postId?: T;
+  content?: T;
+  media?:
+    | T
+    | {
+        type?: T;
+        url?: T;
+        thumbnail?: T;
+        id?: T;
+      };
+  permalink?: T;
+  metrics?:
+    | T
+    | {
+        likes?: T;
+        comments?: T;
+        shares?: T;
+        views?: T;
+      };
+  postedAt?: T;
+  isVisible?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "bookings_select".
  */
 export interface BookingsSelect<T extends boolean = true> {
+  clientNote?: T;
+  staffNote?: T;
+  preferredCommunication?: T;
   status?: T;
   source?: T;
   redemptionMode?: T;
@@ -6336,6 +7191,7 @@ export interface BookingsSelect<T extends boolean = true> {
   updatedBy?: T;
   service?: T;
   staff?: T;
+  room?: T;
   location?: T;
   meetingLink?: T;
   meetingPlatform?: T;
@@ -6347,9 +7203,10 @@ export interface BookingsSelect<T extends boolean = true> {
         name?: T;
         phone?: T;
         email?: T;
+        dob?: T;
+        city?: T;
         user?: T;
       };
-  notes?: T;
   actualStartTime?: T;
   actualEndTime?: T;
   serviceNotes?: T;
@@ -6374,6 +7231,7 @@ export interface BookingsSelect<T extends boolean = true> {
         id?: T;
       };
   reminder24hSent?: T;
+  reminder3hSent?: T;
   reminder1hSent?: T;
   rebookingReminderSent?: T;
   overtimeMinutes?: T;
@@ -6672,6 +7530,84 @@ export interface AiCostMetricsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-cards_select".
+ */
+export interface NfcCardsSelect<T extends boolean = true> {
+  uid?: T;
+  token?: T;
+  customer?: T;
+  status?: T;
+  type?: T;
+  balance?: T;
+  lastUsedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-templates_select".
+ */
+export interface NfcTemplatesSelect<T extends boolean = true> {
+  name?: T;
+  dimensions?:
+    | T
+    | {
+        width?: T;
+        height?: T;
+      };
+  elements?: T;
+  previewImage?: T;
+  isDefault?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-logs_select".
+ */
+export interface NfcLogsSelect<T extends boolean = true> {
+  timestamp?: T;
+  action?: T;
+  card?: T;
+  customer?: T;
+  performedBy?: T;
+  location?: T;
+  deviceInfo?: T;
+  status?: T;
+  metadata?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-card-requests_select".
+ */
+export interface NfcCardRequestsSelect<T extends boolean = true> {
+  requestId?: T;
+  customer?: T;
+  type?: T;
+  status?: T;
+  reason?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-short-links_select".
+ */
+export interface NfcShortLinksSelect<T extends boolean = true> {
+  slug?: T;
+  type?: T;
+  destination?: T;
+  active?: T;
+  clicks?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "audit-logs_select".
  */
 export interface AuditLogsSelect<T extends boolean = true> {
@@ -6860,6 +7796,21 @@ export interface NotificationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "announcements_select".
+ */
+export interface AnnouncementsSelect<T extends boolean = true> {
+  title?: T;
+  content?: T;
+  priority?: T;
+  status?: T;
+  targetRoles?: T;
+  publishedDate?: T;
+  author?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "consent-logs_select".
  */
 export interface ConsentLogsSelect<T extends boolean = true> {
@@ -6947,6 +7898,9 @@ export interface ExpensesSelect<T extends boolean = true> {
   amount?: T;
   currency?: T;
   date?: T;
+  dueDate?: T;
+  payee?: T;
+  supplier?: T;
   category?: T;
   location?: T;
   status?: T;
@@ -7180,6 +8134,67 @@ export interface TicketsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflows_select".
+ */
+export interface WorkflowsSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  active?: T;
+  triggerType?: T;
+  triggerConfig?: T;
+  schedule?:
+    | T
+    | {
+        enabled?: T;
+        cronExpression?: T;
+        timezone?: T;
+        nextRun?: T;
+      };
+  steps?: T;
+  uiState?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflow-executions_select".
+ */
+export interface WorkflowExecutionsSelect<T extends boolean = true> {
+  workflow?: T;
+  status?: T;
+  triggerData?: T;
+  context?: T;
+  logs?:
+    | T
+    | {
+        timestamp?: T;
+        stepId?: T;
+        message?: T;
+        level?: T;
+        details?: T;
+        id?: T;
+      };
+  startedAt?: T;
+  completedAt?: T;
+  error?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflow-templates_select".
+ */
+export interface WorkflowTemplatesSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  category?: T;
+  definition?: T;
+  isPublic?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -7279,6 +8294,12 @@ export interface GeneralSetting {
     defaultDateFormat?: ('normal' | 'human') | null;
     defaultLanguage?: ('en' | 'vi') | null;
   };
+  bookingRules?: {
+    /**
+     * Default maximum number of customers a staff member can serve simultaneously if not specified in their profile.
+     */
+    defaultStaffConcurrency?: number | null;
+  };
   security?: {
     twoFactorEnabled?: boolean | null;
   };
@@ -7313,6 +8334,24 @@ export interface NotificationSetting {
   bookingConfirmation?: {
     enabled?: boolean | null;
     subject?: string | null;
+    /**
+     * Use {{customerName}}, {{serviceName}}, {{startTime}}, {{locationName}} as placeholders.
+     */
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
   };
   preTreatment?: {
     /**
@@ -7324,9 +8363,93 @@ export interface NotificationSetting {
     enabled?: boolean | null;
     subject?: string | null;
     /**
+     * Use {{customerName}}, {{serviceName}} as placeholders. Specific instructions will be appended automatically.
+     */
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    /**
      * Delay sending after completion (requires job queue, currently immediate)
      */
     delay?: number | null;
+  };
+  serviceReview?: {
+    enabled?: boolean | null;
+    subject?: string | null;
+    /**
+     * Use {{customerName}}, {{serviceName}}, {{reviewLink}} as placeholders.
+     */
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  reminder24h?: {
+    enabled?: boolean | null;
+    subject?: string | null;
+    /**
+     * Use {{customerName}}, {{serviceName}}, {{startTime}} as placeholders.
+     */
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  reminder3h?: {
+    enabled?: boolean | null;
+    subject?: string | null;
+    /**
+     * Use {{customerName}}, {{serviceName}}, {{startTime}} as placeholders.
+     */
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
   };
   orderConfirmation?: {
     enabled?: boolean | null;
@@ -7348,10 +8471,6 @@ export interface NotificationSetting {
      * Flag service as "Overtime" if it exceeds duration by X minutes.
      */
     overtimeThreshold?: number | null;
-  };
-  serviceReview?: {
-    enabled?: boolean | null;
-    subject?: string | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -7385,6 +8504,10 @@ export interface ClinicalSetting {
  */
 export interface FinanceSetting {
   id: string;
+  /**
+   * Easy Mode: Simple Income/Expense tracking. Professional Mode: Enables Invoices, Bills, and Financial Statements.
+   */
+  accountingMode?: ('easy' | 'professional') | null;
   currency?: {
     code?: ('CAD' | 'USD' | 'VND') | null;
     symbol?: string | null;
@@ -7399,6 +8522,10 @@ export interface FinanceSetting {
   locale?: ('en-CA' | 'en-US' | 'vi-VN') | null;
   tax?: {
     enableTax?: boolean | null;
+    /**
+     * If checked, the price entered for services/products is considered the Gross price (including tax).
+     */
+    taxIncludedInPrice?: boolean | null;
     /**
      * e.g. VAT, HST, GST
      */
@@ -7493,8 +8620,33 @@ export interface IntegrationSetting {
    * For Google Vertex AI / Gemini Context Caching.
    */
   googleKnowledgeBaseId?: string | null;
-  facebookPixelId?: string | null;
-  googleAnalyticsId?: string | null;
+  googleBusiness?: {
+    enabled?: boolean | null;
+    clientId?: string | null;
+    clientSecret?: string | null;
+    locationId?: string | null;
+    googleAnalyticsId?: string | null;
+  };
+  facebook?: {
+    enabled?: boolean | null;
+    pixelId?: string | null;
+    accessToken?: string | null;
+    /**
+     * Required for Custom Audience Sync (act_...)
+     */
+    adAccountId?: string | null;
+  };
+  googleAds?: {
+    enabled?: boolean | null;
+    /**
+     * Google Ads Customer ID (XXX-XXX-XXXX)
+     */
+    customerId?: string | null;
+    developerToken?: string | null;
+    clientId?: string | null;
+    clientSecret?: string | null;
+    refreshToken?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -7556,6 +8708,14 @@ export interface ModuleConfig {
    * SMS, Calendar, and Social Media pixels.
    */
   enableIntegrations?: boolean | null;
+  /**
+   * NFC Membership Cards, Quick Check-in, and Wallet Payments.
+   */
+  enableNFC?: boolean | null;
+  /**
+   * Visual Workflow Builder, Triggers, and Actions.
+   */
+  enableAutomation?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -7575,6 +8735,12 @@ export interface CommissionSetting {
         id?: string | null;
       }[]
     | null;
+  calculation?: {
+    /**
+     * If checked, commission is calculated on Net Revenue (Price - Tax).
+     */
+    deductTax?: boolean | null;
+  };
   exclusions?: {
     excludedRoles?: ('receptionist' | 'trainee' | 'cleaner')[] | null;
     excludedCategories?: (string | Category)[] | null;
@@ -7588,6 +8754,12 @@ export interface CommissionSetting {
  */
 export interface TipSetting {
   id: string;
+  calculation?: {
+    /**
+     * Determines if suggested tip percentages are calculated on the pre-tax or post-tax amount.
+     */
+    basis?: ('subtotal' | 'total') | null;
+  };
   eligibility?: {
     allowedRoles?: ('therapist' | 'senior_therapist' | 'doctor' | 'nurse')[] | null;
   };
@@ -7661,7 +8833,32 @@ export interface MarketingSetting {
   redemptionRate?: number | null;
   defaultEmailSender?: string | null;
   smsProvider?: ('manual' | 'twilio' | 'vnpt' | 'viettel') | null;
-  fbPixelId?: string | null;
+  /**
+   * Direct link to leave a review on Google Maps (for 5-star ratings)
+   */
+  googleReviewUrl?: string | null;
+  facebookReviewUrl?: string | null;
+  facebook?: {
+    enabled?: boolean | null;
+    pixelId?: string | null;
+    adAccountId?: string | null;
+    accessToken?: string | null;
+  };
+  googleAds?: {
+    enabled?: boolean | null;
+    customerId?: string | null;
+    developerToken?: string | null;
+    refreshToken?: string | null;
+    clientId?: string | null;
+    clientSecret?: string | null;
+  };
+  googleBusiness?: {
+    enabled?: boolean | null;
+    accountId?: string | null;
+    locationId?: string | null;
+    accessToken?: string | null;
+    lastSync?: string | null;
+  };
   googleAnalyticsId?: string | null;
   gtmId?: string | null;
   updatedAt?: string | null;
@@ -7904,6 +9101,49 @@ export interface AiSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-settings".
+ */
+export interface NfcSetting {
+  id: string;
+  fraudDetection?: {
+    enabled?: boolean | null;
+    /**
+     * Time window to check for excessive transactions.
+     */
+    velocityLimitMinutes?: number | null;
+    /**
+     * Maximum allowed transactions within the time window.
+     */
+    maxTransactionsPerWindow?: number | null;
+    /**
+     * Maximum realistic travel speed between two transaction locations.
+     */
+    maxSpeedKmh?: number | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webapp-menu".
+ */
+export interface WebappMenu {
+  id: string;
+  items?:
+    | {
+        label: string;
+        path: string;
+        icon?: string | null;
+        roles?: ('admin' | 'manager' | 'staff' | 'receptionist')[] | null;
+        isVisible?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "general-settings_select".
  */
 export interface GeneralSettingsSelect<T extends boolean = true> {
@@ -7927,6 +9167,11 @@ export interface GeneralSettingsSelect<T extends boolean = true> {
     | {
         defaultDateFormat?: T;
         defaultLanguage?: T;
+      };
+  bookingRules?:
+    | T
+    | {
+        defaultStaffConcurrency?: T;
       };
   security?:
     | T
@@ -7964,6 +9209,7 @@ export interface NotificationSettingsSelect<T extends boolean = true> {
     | {
         enabled?: T;
         subject?: T;
+        content?: T;
       };
   preTreatment?:
     | T
@@ -7975,7 +9221,29 @@ export interface NotificationSettingsSelect<T extends boolean = true> {
     | {
         enabled?: T;
         subject?: T;
+        content?: T;
         delay?: T;
+      };
+  serviceReview?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+        content?: T;
+      };
+  reminder24h?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+        content?: T;
+      };
+  reminder3h?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+        content?: T;
       };
   orderConfirmation?:
     | T
@@ -7994,12 +9262,6 @@ export interface NotificationSettingsSelect<T extends boolean = true> {
     | {
         warningThreshold?: T;
         overtimeThreshold?: T;
-      };
-  serviceReview?:
-    | T
-    | {
-        enabled?: T;
-        subject?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -8026,6 +9288,7 @@ export interface ClinicalSettingsSelect<T extends boolean = true> {
  * via the `definition` "finance-settings_select".
  */
 export interface FinanceSettingsSelect<T extends boolean = true> {
+  accountingMode?: T;
   currency?:
     | T
     | {
@@ -8038,6 +9301,7 @@ export interface FinanceSettingsSelect<T extends boolean = true> {
     | T
     | {
         enableTax?: T;
+        taxIncludedInPrice?: T;
         taxName?: T;
         taxRate?: T;
         taxID?: T;
@@ -8092,8 +9356,33 @@ export interface IntegrationSettingsSelect<T extends boolean = true> {
   aiStrategy?: T;
   openaiAssistantId?: T;
   googleKnowledgeBaseId?: T;
-  facebookPixelId?: T;
-  googleAnalyticsId?: T;
+  googleBusiness?:
+    | T
+    | {
+        enabled?: T;
+        clientId?: T;
+        clientSecret?: T;
+        locationId?: T;
+        googleAnalyticsId?: T;
+      };
+  facebook?:
+    | T
+    | {
+        enabled?: T;
+        pixelId?: T;
+        accessToken?: T;
+        adAccountId?: T;
+      };
+  googleAds?:
+    | T
+    | {
+        enabled?: T;
+        customerId?: T;
+        developerToken?: T;
+        clientId?: T;
+        clientSecret?: T;
+        refreshToken?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -8116,6 +9405,8 @@ export interface ModuleConfigSelect<T extends boolean = true> {
   enableAiAssistant?: T;
   enableAnalytics?: T;
   enableIntegrations?: T;
+  enableNFC?: T;
+  enableAutomation?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -8135,6 +9426,11 @@ export interface CommissionSettingsSelect<T extends boolean = true> {
         productRate?: T;
         id?: T;
       };
+  calculation?:
+    | T
+    | {
+        deductTax?: T;
+      };
   exclusions?:
     | T
     | {
@@ -8150,6 +9446,11 @@ export interface CommissionSettingsSelect<T extends boolean = true> {
  * via the `definition` "tip-settings_select".
  */
 export interface TipSettingsSelect<T extends boolean = true> {
+  calculation?:
+    | T
+    | {
+        basis?: T;
+      };
   eligibility?:
     | T
     | {
@@ -8209,7 +9510,35 @@ export interface MarketingSettingsSelect<T extends boolean = true> {
   redemptionRate?: T;
   defaultEmailSender?: T;
   smsProvider?: T;
-  fbPixelId?: T;
+  googleReviewUrl?: T;
+  facebookReviewUrl?: T;
+  facebook?:
+    | T
+    | {
+        enabled?: T;
+        pixelId?: T;
+        adAccountId?: T;
+        accessToken?: T;
+      };
+  googleAds?:
+    | T
+    | {
+        enabled?: T;
+        customerId?: T;
+        developerToken?: T;
+        refreshToken?: T;
+        clientId?: T;
+        clientSecret?: T;
+      };
+  googleBusiness?:
+    | T
+    | {
+        enabled?: T;
+        accountId?: T;
+        locationId?: T;
+        accessToken?: T;
+        lastSync?: T;
+      };
   googleAnalyticsId?: T;
   gtmId?: T;
   updatedAt?: T;
@@ -8361,12 +9690,48 @@ export interface AiSettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nfc-settings_select".
+ */
+export interface NfcSettingsSelect<T extends boolean = true> {
+  fraudDetection?:
+    | T
+    | {
+        enabled?: T;
+        velocityLimitMinutes?: T;
+        maxTransactionsPerWindow?: T;
+        maxSpeedKmh?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webapp-menu_select".
+ */
+export interface WebappMenuSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        label?: T;
+        path?: T;
+        icon?: T;
+        roles?: T;
+        isVisible?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TaskSendBookingEmail".
  */
 export interface TaskSendBookingEmail {
   input: {
     bookingId: string;
-    type: 'confirmation' | 'aftercare' | 'review';
+    type: 'confirmation' | 'aftercare' | 'review' | 'reminder-24h' | 'reminder-3h';
   };
   output?: unknown;
 }
@@ -8434,6 +9799,28 @@ export interface TaskSyncAIKnowledgeTask {
 export interface TaskCleanupOldJobsTask {
   input: {
     retentionDays?: number | null;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSyncAudienceTask".
+ */
+export interface TaskSyncAudienceTask {
+  input: {
+    segmentId: string;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskAddToAudienceTask".
+ */
+export interface TaskAddToAudienceTask {
+  input: {
+    userId: string;
+    audienceId?: string | null;
+    audienceListId?: string | null;
   };
   output?: unknown;
 }

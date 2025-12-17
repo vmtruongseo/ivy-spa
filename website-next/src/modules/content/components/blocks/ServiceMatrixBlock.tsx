@@ -2,7 +2,9 @@ import React from 'react';
 import ServiceMatrix from '@/components/home/ServiceMatrix';
 import { ServiceCategory } from '@/types/service';
 import { Category as PayloadCategory } from '@/payload-types';
-import { mapPayloadToAppCategory } from '@/src/modules/service-ops/utils/mappers';
+import { mapPayloadToAppCategory, mapPayloadToAppService } from '@/src/modules/service-ops/utils/mappers';
+import { getPayload } from 'payload';
+import config from '@/payload.config';
 
 type ServiceMatrixBlockProps = {
   title: string;
@@ -13,17 +15,53 @@ type ServiceMatrixBlockProps = {
   }[];
 };
 
-export const ServiceMatrixBlock: React.FC<ServiceMatrixBlockProps> = (props) => {
+export const ServiceMatrixBlock = async (props: ServiceMatrixBlockProps) => {
   const { categories } = props;
+  const payload = await getPayload({ config });
 
   // If no categories selected, pass empty array to trigger default fallback in component
-  const safeCategories = (categories && Array.isArray(categories)) ? categories : [];
+  let safeCategories = (categories && Array.isArray(categories)) ? categories : [];
 
-  const mappedCategories: ServiceCategory[] = safeCategories.map((item) => {
+  // If no categories provided (or they were deleted), fetch ALL service categories
+  if (safeCategories.length === 0) {
+    const allCategories = await payload.find({
+      collection: 'categories',
+      where: {
+        type: { equals: 'service' }
+      },
+      limit: 100,
+      sort: 'order',
+    });
+
+    safeCategories = allCategories.docs.map(cat => ({
+      relationTo: 'categories',
+      value: cat
+    }));
+  }
+
+  const mappedCategories = await Promise.all(safeCategories.map(async (item) => {
     const cat = item.value;
     if (typeof cat !== 'object') return null;
-    return mapPayloadToAppCategory(cat as PayloadCategory);
-  }).filter(Boolean) as ServiceCategory[];
+    
+    const appCat = mapPayloadToAppCategory(cat as PayloadCategory);
 
-  return <ServiceMatrix categories={mappedCategories} />;
+    // Fetch services for this category
+    const services = await payload.find({
+      collection: 'services',
+      where: {
+        category: {
+          equals: cat.id
+        }
+      },
+      limit: 100,
+      sort: 'price', // Sort by price ascending
+    });
+
+    appCat.services = services.docs.map(mapPayloadToAppService);
+    return appCat;
+  }));
+
+  const validCategories = mappedCategories.filter(Boolean) as ServiceCategory[];
+
+  return <ServiceMatrix categories={validCategories} />;
 };

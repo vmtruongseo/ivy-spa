@@ -86,9 +86,16 @@ export class ZaloAdapter implements ChannelAdapter {
       return
     }
 
-    // Call Zalo OA API to send message
-    // POST https://openapi.zalo.me/v2.0/oa/message
-    console.log(`[ZaloAdapter] Sending message to ${session.externalId}: ${content}`)
+    await this.sendDirectMessage(session.externalId, content)
+  }
+
+  async sendDirectMessage(userId: string, content: string): Promise<void> {
+    if (!this.oaAccessToken) {
+      console.error('Zalo OA Access Token is missing')
+      throw new Error('Zalo OA Access Token is missing')
+    }
+
+    console.log(`[ZaloAdapter] Sending message to ${userId}: ${content}`)
     
     try {
       const response = await fetch('https://openapi.zalo.me/v2.0/oa/message', {
@@ -99,7 +106,7 @@ export class ZaloAdapter implements ChannelAdapter {
         },
         body: JSON.stringify({
           recipient: {
-            user_id: session.externalId
+            user_id: userId
           },
           message: {
             text: content

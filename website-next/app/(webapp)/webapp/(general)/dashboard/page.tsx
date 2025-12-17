@@ -1,4 +1,6 @@
 import { getPayloadClient } from "@/lib/payload";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 import { 
   getRevenueStats, 
   getCustomerStats, 
@@ -9,6 +11,7 @@ import {
   getTopProducts,
   getTopStaff
 } from "@/modules/analytics/actions/stats";
+import { getAnnouncements } from "@/modules/core/actions/getAnnouncements";
 import { DashboardView } from "@/modules/dashboard/components/DashboardView";
 import DashboardFilters from "@/components/admin/DashboardFilters";
 
@@ -17,6 +20,15 @@ export default async function WebappDashboard({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+  const session = await auth();
+  const roles = (session?.user?.roles as string[]) || [];
+  const allowedRoles = ['admin', 'manager', 'super-manager'];
+  const hasAccess = roles.some(role => allowedRoles.includes(role));
+
+  if (!hasAccess) {
+    redirect("/webapp/portal");
+  }
+
   const payload = await getPayloadClient();
   const resolvedSearchParams = await searchParams;
 
@@ -39,7 +51,8 @@ export default async function WebappDashboard({
     financeSettings,
     topServices,
     topProducts,
-    topStaff
+    topStaff,
+    announcements
   ] = await Promise.all([
     getRevenueStats(startDate, endDate),
     getCustomerStats(startDate, endDate),
@@ -66,7 +79,8 @@ export default async function WebappDashboard({
     }),
     getTopServices(),
     getTopProducts(),
-    getTopStaff()
+    getTopStaff(),
+    getAnnouncements(5)
   ]);
 
   // Transform Data for View
@@ -81,6 +95,7 @@ export default async function WebappDashboard({
     topServices,
     topProducts,
     topStaff,
+    announcements,
     currency: financeSettings.currency?.code || 'VND',
     recentActivities: [
       ...recentBookings.docs.map((b: any) => ({

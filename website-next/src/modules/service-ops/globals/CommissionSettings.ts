@@ -78,6 +78,22 @@ export const CommissionSettings: GlobalConfig = {
       ],
     },
     {
+      name: 'calculation',
+      type: 'group',
+      label: 'Calculation Rules',
+      fields: [
+        {
+          name: 'deductTax',
+          type: 'checkbox',
+          label: 'Deduct Tax Before Commission',
+          defaultValue: true,
+          admin: {
+            description: 'If checked, commission is calculated on Net Revenue (Price - Tax).',
+          },
+        },
+      ],
+    },
+    {
       name: 'exclusions',
       type: 'group',
       label: 'Exclusions',

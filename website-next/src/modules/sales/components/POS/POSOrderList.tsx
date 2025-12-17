@@ -89,8 +89,11 @@ export default function POSOrderList({ onResume, searchQuery }: POSOrderListProp
         setDateRange({ start, end });
     };
 
+    const { data: finance } = useSWR('/api/globals/finance-settings', fetcher);
+    const currencyCode = finance?.currency?.code || 'CAD';
+
     const formatCurrency = (amount: number) => {
-        return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(amount);
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: currencyCode }).format(amount);
     };
 
     const getItemSummary = (items: OrderItem[]) => {

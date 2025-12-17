@@ -56,3 +56,50 @@ export async function createCategory(name: string) {
     return { success: false, error: 'Failed to create category' };
   }
 }
+
+export async function createInstruction(data: any) {
+  const payload = await getPayloadClient();
+  try {
+    const result = await payload.create({
+      collection: 'instructions',
+      data,
+    });
+    revalidatePath('/webapp/content/instructions');
+    return { success: true, data: result };
+  } catch (error) {
+    console.error('Error creating instruction:', error);
+    throw error;
+  }
+}
+
+export async function updateInstruction(id: string, data: any) {
+  const payload = await getPayloadClient();
+  try {
+    const result = await payload.update({
+      collection: 'instructions',
+      id,
+      data,
+    });
+    revalidatePath('/webapp/content/instructions');
+    revalidatePath(`/webapp/content/instructions/${id}`);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error('Error updating instruction:', error);
+    throw error;
+  }
+}
+
+export async function deleteInstruction(id: string) {
+  const payload = await getPayloadClient();
+  try {
+    await payload.delete({
+      collection: 'instructions',
+      id,
+    });
+    revalidatePath('/webapp/content/instructions');
+    return { success: true };
+  } catch (error) {
+    console.error('Error deleting instruction:', error);
+    throw error;
+  }
+}

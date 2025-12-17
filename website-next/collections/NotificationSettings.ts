@@ -72,7 +72,15 @@ const NotificationSettings: GlobalConfig = {
           defaultValue: 'Booking Confirmed - IVY Beauty & Spa',
           localized: true,
         },
-        // We can add rich text templates here later
+        {
+          name: 'content',
+          type: 'richText',
+          label: 'Email Content Template',
+          localized: true,
+          admin: {
+            description: 'Use {{customerName}}, {{serviceName}}, {{startTime}}, {{locationName}} as placeholders.',
+          },
+        },
       ],
     },
     {
@@ -110,6 +118,15 @@ const NotificationSettings: GlobalConfig = {
           localized: true,
         },
         {
+          name: 'content',
+          type: 'richText',
+          label: 'Email Content Template',
+          localized: true,
+          admin: {
+            description: 'Use {{customerName}}, {{serviceName}} as placeholders. Specific instructions will be appended automatically.',
+          },
+        },
+        {
             name: 'delay',
             type: 'number',
             label: 'Send Delay (Minutes)',
@@ -118,6 +135,93 @@ const NotificationSettings: GlobalConfig = {
                 description: 'Delay sending after completion (requires job queue, currently immediate)',
             }
         }
+      ],
+    },
+    {
+      name: 'serviceReview',
+      type: 'group',
+      label: 'Service Review Request',
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Enable Review Request Emails',
+          defaultValue: true,
+        },
+        {
+          name: 'subject',
+          type: 'text',
+          label: 'Email Subject',
+          defaultValue: 'How was your experience at IVY Beauty & Spa?',
+          localized: true,
+        },
+        {
+          name: 'content',
+          type: 'richText',
+          label: 'Email Content Template',
+          localized: true,
+          admin: {
+            description: 'Use {{customerName}}, {{serviceName}}, {{reviewLink}} as placeholders.',
+          },
+        },
+      ],
+    },
+    {
+      name: 'reminder24h',
+      type: 'group',
+      label: 'Reminder (24 Hours)',
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Enable 24h Reminder',
+          defaultValue: true,
+        },
+        {
+          name: 'subject',
+          type: 'text',
+          label: 'Email Subject',
+          defaultValue: 'Reminder: Your Appointment Tomorrow at IVY Beauty & Spa',
+          localized: true,
+        },
+        {
+          name: 'content',
+          type: 'richText',
+          label: 'Email Content Template',
+          localized: true,
+          admin: {
+            description: 'Use {{customerName}}, {{serviceName}}, {{startTime}} as placeholders.',
+          },
+        },
+      ],
+    },
+    {
+      name: 'reminder3h',
+      type: 'group',
+      label: 'Reminder (3 Hours)',
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Enable 3h Reminder',
+          defaultValue: true,
+        },
+        {
+          name: 'subject',
+          type: 'text',
+          label: 'Email Subject',
+          defaultValue: 'Reminder: Your Appointment in 3 Hours',
+          localized: true,
+        },
+        {
+          name: 'content',
+          type: 'richText',
+          label: 'Email Content Template',
+          localized: true,
+          admin: {
+            description: 'Use {{customerName}}, {{serviceName}}, {{startTime}} as placeholders.',
+          },
+        },
       ],
     },
     {
@@ -183,26 +287,6 @@ const NotificationSettings: GlobalConfig = {
           admin: {
             description: 'Flag service as "Overtime" if it exceeds duration by X minutes.',
           },
-        },
-      ],
-    },
-    {
-      name: 'serviceReview',
-      type: 'group',
-      label: 'Service Review Request',
-      fields: [
-        {
-          name: 'enabled',
-          type: 'checkbox',
-          label: 'Enable Review Request Emails',
-          defaultValue: true,
-        },
-        {
-          name: 'subject',
-          type: 'text',
-          label: 'Email Subject',
-          defaultValue: 'How was your experience at IVY Beauty & Spa?',
-          localized: true,
         },
       ],
     },

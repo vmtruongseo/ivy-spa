@@ -77,7 +77,7 @@ async function testBookingFlow() {
         startTime: bookingDate.toISOString(),
         endTime: endTime.toISOString(),
         status: 'pending',
-        notes: 'Automated Test Booking',
+        clientNote: 'Automated Test Booking',
       },
     })
 

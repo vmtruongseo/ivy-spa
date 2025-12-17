@@ -14,6 +14,7 @@ import { PushNotificationProvider } from "@/contexts/PushNotificationContext";
 import { UIProvider } from "@/components/providers/UIContext";
 import { CurrencyProvider } from "@/components/features/finance/CurrencyContext";
 import { AuthSync } from "@/components/auth/AuthSync";
+import { NFCProvider } from "@/modules/nfc/providers/NFCProvider";
 
 export function Providers({  
   children,
@@ -34,7 +35,9 @@ export function Providers({
                   <BookingProvider>
                     <QuickViewProvider>
                       <PushNotificationProvider>
-                        {children}
+                        <NFCProvider>
+                          {children}
+                        </NFCProvider>
                         <QuickViewModal />
                         <Toaster position="top-center" richColors />
                       </PushNotificationProvider>

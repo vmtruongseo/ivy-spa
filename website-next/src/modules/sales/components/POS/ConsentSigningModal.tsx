@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { SignaturePadRef } from '@/components/ui/signature-pad';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -26,18 +26,61 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign, cus
     const sigPad = useRef<SignaturePadRef>(null);
     const [answers, setAnswers] = useState<Record<string, any>>({});
 
+    const draftKey = useMemo(() => 
+        form ? `consent_draft_${form.id}_${customer?.id || 'guest'}` : null
+    , [form, customer]);
+
     useEffect(() => {
-        if (isOpen) {
-            setAnswers({});
+        if (isOpen && form) {
             sigPad.current?.clear();
             
-            // Prefill logic
-            if (form?.intakeFields && customer) {
-                const { values } = prefillIntakeFields(form.intakeFields, customer);
-                setAnswers(values);
+            let initialAnswers: Record<string, any> = {};
+            let hasDraft = false;
+
+            // 1. Try to load from LocalStorage
+            if (draftKey) {
+                const savedDraft = localStorage.getItem(draftKey);
+                if (savedDraft) {
+                    try {
+                        const parsed = JSON.parse(savedDraft);
+                        if (parsed.answers && Object.keys(parsed.answers).length > 0) {
+                            initialAnswers = parsed.answers;
+                            hasDraft = true;
+                            toast.info("Restored saved draft");
+                        }
+                    } catch (e) {
+                        console.error("Failed to load draft", e);
+                    }
+                }
             }
+            
+            // 2. Prefill logic (only if no draft or to supplement)
+            if (form.intakeFields && customer) {
+                const { values } = prefillIntakeFields(form.intakeFields, customer);
+                // If we have a draft, we prioritize draft values, but we can fill in missing keys from prefill
+                // actually, if user cleared a prefilled field in draft, we shouldn't restore it.
+                // So: If hasDraft, use draft. If not, use prefill.
+                if (!hasDraft) {
+                    initialAnswers = values;
+                }
+            }
+
+            setAnswers(initialAnswers);
         }
-    }, [isOpen, form, customer]);
+    }, [isOpen, form, customer, draftKey]);
+
+    // Auto-save draft
+    useEffect(() => {
+        if (isOpen && draftKey && Object.keys(answers).length > 0) {
+            const timeout = setTimeout(() => {
+                localStorage.setItem(draftKey, JSON.stringify({
+                    answers,
+                    updatedAt: new Date().toISOString()
+                }));
+            }, 1000); // Debounce 1s
+            return () => clearTimeout(timeout);
+        }
+    }, [answers, isOpen, draftKey]);
 
     const prefillIntakeFields = (fields: any[], customerData: any) => {
         const values: Record<string, any> = {};
@@ -58,6 +101,9 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign, cus
                  if (customerData.dob) {
                     value = new Date(customerData.dob).toISOString().split('T')[0];
                 }
+            } else if (label.includes('date') || label.includes('ngày') || label.includes('today')) {
+                // Auto-fill today's date for fields like "Date Signed"
+                value = new Date().toISOString().split('T')[0];
             }
 
             if (value) {
@@ -92,6 +138,12 @@ export default function ConsentSigningModal({ isOpen, onClose, form, onSign, cus
         const signature = sigPad.current?.getSignature();
         if (signature && form) {
             onSign(form.id, signature, answers);
+            
+            // Clear draft on success
+            if (draftKey) {
+                localStorage.removeItem(draftKey);
+            }
+
             onClose();
         }
     };

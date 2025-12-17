@@ -5,8 +5,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import useSWR from 'swr';
-import { User, DollarSign, CreditCard, Banknote, ArrowRightLeft } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { User, DollarSign, CreditCard, Banknote, ArrowRightLeft, Wifi } from 'lucide-react';
+import { cn, formatCurrency } from '@/lib/utils';
+import { toast } from 'sonner';
+import { useNFC } from '@/modules/nfc/hooks/useNFC';
+import { verifyCardByUid } from '@/modules/nfc/actions/cardActions';
 
 interface PaymentModalProps {
     isOpen: boolean;
@@ -16,16 +19,66 @@ interface PaymentModalProps {
     customerName: string;
     defaultStaffId?: string;
     involvedStaffIds?: string[];
+    enableNFC?: boolean;
 }
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
-export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, customerName, defaultStaffId, involvedStaffIds = [] }: PaymentModalProps) {
+export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, customerName, defaultStaffId, involvedStaffIds = [], enableNFC = false }: PaymentModalProps) {
+    const { data: financeSettings } = useSWR('/api/globals/finance-settings', fetcher);
+    const currency = (typeof financeSettings?.currency === 'string') 
+        ? financeSettings.currency 
+        : (financeSettings?.currency?.code || 'CAD');
+
     const [tipAmount, setTipAmount] = useState<number>(0);
     const [couponCode, setCouponCode] = useState('');
     const [discountAmount, setDiscountAmount] = useState(0);
     const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
     const [couponMessage, setCouponMessage] = useState('');
+
+    // NFC Logic
+    const { startScan, isScanning: isNFCScanning, isSupported: isNFCSupported } = useNFC();
+    const [scannedCard, setScannedCard] = useState<any>(null);
+    const [nfcError, setNfcError] = useState<string | null>(null);
+
+    const handleStartNFCScan = () => {
+        setNfcError(null);
+        startScan(async (message, serialNumber) => {
+            try {
+                toast.info('Verifying card...');
+                const result = await verifyCardByUid(serialNumber);
+                if (result.success && result.card) {
+                    // Check if card belongs to a customer
+                    if (result.card.customer && typeof result.card.customer === 'object') {
+                         const customerRel = result.card.customer as any;
+                         const customer = customerRel.value || customerRel;
+                         
+                         if (customer && typeof customer === 'object') {
+                             const balance = customer.walletBalance || 0;
+                             const totalToPay = totalAmount - discountAmount + tipAmount;
+                             
+                             if (balance < totalToPay) {
+                                 setNfcError(`Insufficient balance. Wallet: ${formatCurrency(balance, currency)}`);
+                                 toast.error('Insufficient wallet balance');
+                             } else {
+                                 setScannedCard(result.card);
+                                 toast.success(`Card verified. Balance: ${formatCurrency(balance, currency)}`);
+                             }
+                         }
+                    } else {
+                        setNfcError('Card not linked to a customer');
+                        toast.error('Card not linked to a customer');
+                    }
+                } else {
+                    setNfcError(result.error || 'Invalid card');
+                    toast.error(result.error || 'Invalid card');
+                }
+            } catch (error) {
+                console.error('NFC Error:', error);
+                setNfcError('Failed to verify card');
+            }
+        });
+    };
 
     const handleApplyCoupon = async () => {
         if (!couponCode) return;
@@ -40,7 +93,7 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
             if (data.isValid) {
                 setDiscountAmount(data.discountAmount);
                 setAppliedCoupon(data.couponCode);
-                setCouponMessage(`Coupon applied: -$${data.discountAmount}`);
+                setCouponMessage(`Coupon applied: -${formatCurrency(data.discountAmount, currency)}`);
             } else {
                 setDiscountAmount(0);
                 setAppliedCoupon(null);
@@ -97,11 +150,24 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
         }
 
         // Resolve Payment Method ID
-        const selectedMethodObj = paymentMethods.find((pm: any) => pm.code === paymentMethod);
-        const methodId = selectedMethodObj ? selectedMethodObj.id : paymentMethod;
+        let methodId = paymentMethod;
+        
+        if (paymentMethod === 'nfc_wallet') {
+             if (!scannedCard) {
+                 toast.error('Please scan NFC card first');
+                 return;
+             }
 
-        if (!selectedMethodObj) {
-            console.warn(`Payment method '${paymentMethod}' not found in database. Sending code instead.`);
+             const walletMethod = paymentMethods.find((pm: any) => pm.code === 'wallet' || pm.type === 'wallet');
+             if (walletMethod) {
+                 methodId = walletMethod.id;
+             } else {
+                 toast.error('Wallet payment method not configured in system');
+                 return;
+             }
+        } else {
+            const selectedMethodObj = paymentMethods.find((pm: any) => pm.code === paymentMethod);
+            methodId = selectedMethodObj ? selectedMethodObj.id : paymentMethod;
         }
 
         onConfirm({
@@ -127,17 +193,17 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
                     <div className="space-y-2 p-4 bg-gray-50 rounded-xl">
                         <div className="flex justify-between items-center text-sm">
                             <span className="text-gray-600">Subtotal</span>
-                            <span className="font-montserrat">${totalAmount.toFixed(2)}</span>
+                            <span className="font-montserrat">{formatCurrency(totalAmount, currency)}</span>
                         </div>
                         {discountAmount > 0 && (
                             <div className="flex justify-between items-center text-sm text-green-600">
                                 <span>Discount ({appliedCoupon})</span>
-                                <span className="font-montserrat">-${discountAmount.toFixed(2)}</span>
+                                <span className="font-montserrat">-{formatCurrency(discountAmount, currency)}</span>
                             </div>
                         )}
                         <div className="flex justify-between items-center text-lg font-medium pt-2 border-t border-gray-200">
                             <span className="text-gray-900">Total</span>
-                            <span className="font-montserrat">${(totalAmount - discountAmount).toFixed(2)}</span>
+                            <span className="font-montserrat">{formatCurrency(totalAmount - discountAmount, currency)}</span>
                         </div>
                     </div>
 
@@ -196,12 +262,12 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
 
                         <div className="flex items-center gap-2">
                             <div className="relative flex-1">
-                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">$</span>
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs">{currency}</span>
                                 <Input 
                                     type="number" 
                                     value={tipAmount || ''} 
                                     onChange={(e) => setTipAmount(Number(e.target.value))}
-                                    className="pl-8"
+                                    className="pl-10"
                                     placeholder="Custom amount"
                                 />
                             </div>
@@ -250,7 +316,7 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
                     {/* Payment Method */}
                     <div className="space-y-3">
                         <Label className="text-base font-semibold text-gray-900">Payment Method</Label>
-                        <div className="grid grid-cols-3 gap-2">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             <Button 
                                 variant={paymentMethod === 'cash' ? 'default' : 'outline'}
                                 onClick={() => setPaymentMethod('cash')}
@@ -284,13 +350,61 @@ export default function PaymentModal({ isOpen, onClose, onConfirm, totalAmount, 
                                 <ArrowRightLeft className="w-5 h-5" /> 
                                 <span className="text-xs">Transfer</span>
                             </Button>
+                            {enableNFC && (
+                                <Button 
+                                    variant={paymentMethod === 'nfc_wallet' ? 'default' : 'outline'}
+                                    onClick={() => setPaymentMethod('nfc_wallet')}
+                                    className={cn(
+                                        "h-auto py-3 flex flex-col gap-1",
+                                        paymentMethod === 'nfc_wallet' ? "bg-[#0ABAB5] hover:bg-[#099995] text-white border-transparent" : "border-gray-200 text-gray-600 hover:bg-gray-50"
+                                    )}
+                                >
+                                    <Wifi className="w-5 h-5" /> 
+                                    <span className="text-xs">NFC Wallet</span>
+                                </Button>
+                            )}
                         </div>
+
+                        {/* NFC Scanning Section */}
+                        {paymentMethod === 'nfc_wallet' && enableNFC && (
+                            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-3 mt-3">
+                                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+                                    <Wifi className={cn("w-6 h-6", isNFCScanning ? "text-[#0ABAB5] animate-pulse" : "text-slate-400")} />
+                                </div>
+                                <div className="text-center">
+                                    <h4 className="font-medium text-gray-900">
+                                        {scannedCard ? 'Card Verified' : (isNFCScanning ? 'Ready to Scan' : 'Scan NFC Card')}
+                                    </h4>
+                                    <p className="text-sm text-slate-500">
+                                        {scannedCard 
+                                            ? `Balance: ${formatCurrency(scannedCard.customer.walletBalance, currency)}` 
+                                            : (isNFCScanning ? 'Tap card on reader...' : 'Click below to start scanning')}
+                                    </p>
+                                </div>
+                                
+                                {nfcError && (
+                                    <div className="text-red-500 text-sm font-medium bg-red-50 px-3 py-1 rounded-full">
+                                        {nfcError}
+                                    </div>
+                                )}
+
+                                {!scannedCard && (
+                                    <Button 
+                                        onClick={handleStartNFCScan} 
+                                        disabled={isNFCScanning}
+                                        className="bg-[#0ABAB5] hover:bg-[#099995] text-white"
+                                    >
+                                        {isNFCScanning ? 'Scanning...' : 'Start Scan'}
+                                    </Button>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     {/* Final Total */}
                     <div className="flex justify-between items-center pt-4 border-t border-gray-100">
                         <span className="text-lg font-medium text-gray-900">Total to Pay</span>
-                        <span className="text-2xl font-bold text-[#0ABAB5] font-montserrat">${(totalAmount + tipAmount).toFixed(2)}</span>
+                        <span className="text-2xl font-bold text-[#0ABAB5] font-montserrat">{formatCurrency(totalAmount + tipAmount, currency)}</span>
                     </div>
                 </div>
 

@@ -86,6 +86,20 @@ export default function QuickCheckIn() {
         }
     };
 
+    const getStatusColor = (status: string) => {
+        switch (status) {
+            case 'confirmed': return 'text-[#1E4620] bg-[#E6F4EA] border-[#CEEAD6]';
+            case 'pending': return 'text-[#880E4F] bg-[#FCE4EC] border-[#F8BBD0]'; // Pink
+            case 'checked-in': return 'text-[#F57F17] bg-[#FFFDE7] border-[#FFF9C4]'; // Yellow
+            case 'in-service':
+            case 'processing': return 'text-[#0D47A1] bg-[#E3F2FD] border-[#BBDEFB]';
+            case 'completed': return 'text-[#006064] bg-[#E0F7FA] border-[#B2EBF2]'; // Tiffany
+            case 'cancelled': return 'text-[#B71C1C] bg-[#FFEBEE] border-[#FFCDD2]';
+            case 'no-show': return 'text-white bg-gray-800 border-gray-900';
+            default: return 'text-gray-800 bg-gray-100 border-gray-200';
+        }
+    };
+
     return (
         <div className="max-w-2xl mx-auto p-6 space-y-8">
             <div className="text-center space-y-2">
@@ -141,7 +155,9 @@ export default function QuickCheckIn() {
                                             </div>
                                             <div>
                                                 <p className="font-medium text-gray-900">{booking.service?.name || 'Service'}</p>
-                                                <p className="text-sm text-gray-500">{booking.status}</p>
+                                                <span className={`text-xs px-2 py-0.5 rounded-full border ${getStatusColor(booking.status)}`}>
+                                                    {booking.status}
+                                                </span>
                                             </div>
                                         </div>
                                         

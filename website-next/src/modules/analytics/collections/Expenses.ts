@@ -50,6 +50,27 @@ const Expenses: CollectionConfig = {
       required: true,
     },
     {
+      name: 'dueDate',
+      type: 'date',
+      admin: {
+        description: 'For unpaid bills (Accounts Payable)',
+        condition: (data) => data.status !== 'paid',
+      },
+    },
+    {
+      name: 'payee',
+      type: 'text',
+      label: 'Payee / Vendor',
+    },
+    {
+      name: 'supplier',
+      type: 'relationship',
+      relationTo: 'suppliers',
+      admin: {
+        condition: (data) => !data.payee, // Show if payee text is empty, or just allow both
+      },
+    },
+    {
       name: 'category',
       type: 'select',
       options: [

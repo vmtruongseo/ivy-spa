@@ -8,7 +8,7 @@ import { Staff } from "@/types/staff";
 export async function getBookingData() {
   const payload = await getPayloadClient();
 
-  const [locations, services, categories, staff] = await Promise.all([
+  const [locations, services, categories, staff, communicationChannels] = await Promise.all([
     payload.find({
       collection: "locations",
       limit: 100,
@@ -24,10 +24,21 @@ export async function getBookingData() {
           equals: "service",
         },
       },
+      sort: 'order',
       limit: 100,
     }),
     payload.find({
       collection: "staff",
+      limit: 100,
+    }),
+    payload.find({
+      collection: "communication-channels",
+      where: {
+        enabled: {
+          equals: true,
+        },
+      },
+      sort: 'order',
       limit: 100,
     }),
   ]);
@@ -37,5 +48,6 @@ export async function getBookingData() {
     services: services.docs,
     categories: categories.docs,
     staff: staff.docs,
+    communicationChannels: communicationChannels.docs,
   };
 }

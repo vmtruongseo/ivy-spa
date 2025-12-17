@@ -26,7 +26,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import SearchInput from '@/components/admin/SearchInput';
+import { ControlBar } from "@/components/webapp/ControlBar";
+import { Checkbox } from "@/components/ui/checkbox";
 
 interface SurveyListProps {
   data: Survey[];
@@ -40,6 +41,21 @@ export default function SurveyList({
   currentPage,
 }: SurveyListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  const handleSelect = (id: string) => {
+    setSelectedIds(prev => 
+      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+    );
+  };
+
+  const handleSelectAll = () => {
+    if (selectedIds.length === data.length) {
+        setSelectedIds([]);
+    } else {
+        setSelectedIds(data.map(d => d.id));
+    }
+  };
 
   if (!data || data.length === 0) {
     return (
@@ -53,36 +69,35 @@ export default function SurveyList({
 
   return (
     <div className="space-y-6">
-      {/* Control Bar */}
-      <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg border shadow-sm">
-        <div className="w-full sm:w-72">
-          <SearchInput placeholder="Search surveys..." />
-        </div>
-        <div className="flex items-center gap-2 bg-gray-100 p-1 rounded-lg">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setViewMode('grid')}
-            className={cn("h-8 px-2", viewMode === 'grid' && "bg-white shadow-sm")}
-          >
-            <LayoutGrid className="w-4 h-4" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setViewMode('list')}
-            className={cn("h-8 px-2", viewMode === 'list' && "bg-white shadow-sm")}
-          >
-            <List className="w-4 h-4" />
-          </Button>
-        </div>
-      </div>
+      <ControlBar 
+        currentView={viewMode}
+        onViewChange={setViewMode}
+        selectedCount={selectedIds.length}
+        onBulkAction={(action) => console.log(action, selectedIds)}
+        placeholder="Search surveys..."
+        sortOptions={[
+            { label: "Newest First", value: "newest" },
+            { label: "Oldest First", value: "oldest" },
+            { label: "Rating (High-Low)", value: "rating-desc" },
+        ]}
+        filterOptions={[
+            { label: "5 Stars", value: "5" },
+            { label: "4 Stars", value: "4" },
+            { label: "Negative (<3)", value: "negative" },
+        ]}
+      />
 
       {viewMode === 'grid' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {data.map((survey) => (
-            <Card key={survey.id} className="hover:shadow-md transition-shadow group relative">
-              <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <Card key={survey.id} className={cn("hover:shadow-md transition-shadow group relative", selectedIds.includes(survey.id) && "ring-2 ring-primary")}>
+              <div className="absolute top-2 left-2 z-10">
+                <Checkbox 
+                    checked={selectedIds.includes(survey.id)}
+                    onCheckedChange={() => handleSelect(survey.id)}
+                />
+              </div>
+              <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className="h-8 w-8 p-0 bg-white/80 backdrop-blur-sm">
@@ -147,6 +162,12 @@ export default function SurveyList({
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[50px]">
+                    <Checkbox 
+                        checked={selectedIds.length === data.length && data.length > 0}
+                        onCheckedChange={handleSelectAll}
+                    />
+                </TableHead>
                 <TableHead>Booking</TableHead>
                 <TableHead>Customer</TableHead>
                 <TableHead>Date</TableHead>
@@ -156,7 +177,13 @@ export default function SurveyList({
             </TableHeader>
             <TableBody>
               {data.map((survey) => (
-                <TableRow key={survey.id}>
+                <TableRow key={survey.id} className={selectedIds.includes(survey.id) ? "bg-muted/50" : ""}>
+                  <TableCell>
+                    <Checkbox 
+                        checked={selectedIds.includes(survey.id)}
+                        onCheckedChange={() => handleSelect(survey.id)}
+                    />
+                  </TableCell>
                   <TableCell className="font-medium">
                     <div className="flex items-center gap-2">
                       <MessageSquare className="w-4 h-4 text-ivy-primary" />

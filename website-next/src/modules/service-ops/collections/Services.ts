@@ -2,6 +2,7 @@ import { CollectionConfig } from 'payload';
 import { isAdmin } from '@/lib/access';
 import { auditLogAfterChange, auditLogAfterDelete } from '@/src/modules/core/hooks/auditLog';
 import { triggerAISync } from '@/src/modules/support/hooks/triggerAISync';
+import { triggerAdSync } from '@/src/modules/marketing/hooks/triggerAdSync';
 
 const Services: CollectionConfig = {
   slug: 'services',
@@ -41,7 +42,7 @@ const Services: CollectionConfig = {
     delete: isAdmin,
   },
   hooks: {
-    afterChange: [auditLogAfterChange, triggerAISync],
+    afterChange: [auditLogAfterChange, triggerAISync, triggerAdSync],
     afterDelete: [auditLogAfterDelete],
   },
   indexes: [
@@ -96,6 +97,63 @@ const Services: CollectionConfig = {
       admin: {
         description: 'Clinical services require EMR & Consent Forms. Wellness services are simplified.',
       },
+    },
+    {
+      name: 'capacityConfig',
+      type: 'group',
+      label: 'Capacity & Multi-tasking',
+      admin: {
+        description: 'Configure how much staff attention this service requires.',
+      },
+      fields: [
+        {
+          name: 'cost',
+          type: 'number',
+          defaultValue: 1.0,
+          min: 0.0,
+          max: 1.0,
+          admin: {
+            description: 'Attention Cost (0.0 - 1.0). 1.0 = Full Attention (Cannot multi-task). 0.1 = Passive (e.g. Numbing).',
+          },
+        },
+        {
+          name: 'allowOverlap',
+          type: 'checkbox',
+          label: 'Allow Overlap',
+          defaultValue: false,
+          admin: {
+            description: 'If checked, staff can take another booking during passive phases of this service.',
+          },
+        },
+        {
+          name: 'phases',
+          type: 'array',
+          label: 'Service Phases (Advanced)',
+          fields: [
+            {
+              name: 'name',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'duration',
+              type: 'number',
+              required: true,
+              min: 1,
+              admin: {
+                description: 'Duration in minutes',
+              },
+            },
+            {
+              name: 'cost',
+              type: 'number',
+              defaultValue: 1.0,
+              min: 0.0,
+              max: 1.0,
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'contraindications',

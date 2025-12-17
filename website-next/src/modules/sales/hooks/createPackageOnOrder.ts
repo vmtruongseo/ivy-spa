@@ -62,7 +62,8 @@ export const createPackageOnOrder: CollectionAfterChangeHook = async ({
                        totalSessions: totalSessions,
                        completedSessions: 0,
                        policy: 'fixed',
-                       notes: `Purchased via Order #${doc.id}`
+                       notes: `Purchased via Order #${doc.id}`,
+                       order: doc.id
                    } as any
                });
                

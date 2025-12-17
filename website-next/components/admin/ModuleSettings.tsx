@@ -55,6 +55,7 @@ export function ModuleSettings({
     enableMarketing: moduleConfig?.enableMarketing ?? true,
     enableEmr: moduleConfig?.enableEmr ?? true,
     enableAi: moduleConfig?.enableAi ?? false,
+    enableNFC: moduleConfig?.enableNFC ?? false,
     enableAnalytics: moduleConfig?.enableAnalytics ?? false,
     enableIntegrations: moduleConfig?.enableIntegrations ?? false,
     facilityType: moduleConfig?.facilityType || 'spa',
@@ -399,6 +400,19 @@ export function ModuleSettings({
                   <Switch 
                     checked={moduleData.enableIntegrations}
                     onCheckedChange={(checked) => setModuleData({...moduleData, enableIntegrations: checked})}
+                  />
+                </div>
+
+                <div className="flex items-center space-x-2 pt-4">
+                  <div className="space-y-0.5">
+                    <Label className="text-base">NFC Module</Label>
+                    <div className="text-sm text-muted-foreground">
+                      Enable or disable NFC features (POS, Check-in, Wallet).
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={moduleData.enableNFC}
+                    onCheckedChange={(checked) => setModuleData({...moduleData, enableNFC: checked})}
                   />
                 </div>
               </CardContent>

@@ -6,6 +6,7 @@ import { CONTENT_PERMISSIONS } from '../../content/permissions';
 import { MARKETING_PERMISSIONS } from '../../marketing/permissions';
 import { SUPPORT_PERMISSIONS } from '../../support/permissions';
 import { ANALYTICS_PERMISSIONS } from '../../analytics/permissions';
+import { NFC_PERMISSIONS } from '../../nfc/permissions';
 
 // Flattened list for validation
 export const ALL_PERMISSIONS = [
@@ -17,6 +18,7 @@ export const ALL_PERMISSIONS = [
   ...Object.values(MARKETING_PERMISSIONS),
   ...Object.values(SUPPORT_PERMISSIONS),
   ...Object.values(ANALYTICS_PERMISSIONS),
+  ...Object.values(NFC_PERMISSIONS),
 ];
 
 // Grouped for UI Matrix
@@ -60,5 +62,10 @@ export const PERMISSION_GROUPS = [
     label: 'Analytics & Finance',
     module: 'analytics',
     permissions: Object.values(ANALYTICS_PERMISSIONS)
+  },
+  {
+    label: 'NFC Management',
+    module: 'nfc',
+    permissions: Object.values(NFC_PERMISSIONS)
   },
 ];

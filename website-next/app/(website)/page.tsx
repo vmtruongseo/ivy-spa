@@ -12,6 +12,7 @@ import MediaGallery from "@/components/home/MediaGallery";
 import BlogPreview from "@/components/home/BlogPreview";
 import PrefooterCTA from "@/components/home/PrefooterCTA";
 import { RenderBlocks } from "@/modules/content/components/RenderBlocks";
+import { SocialFeedGallery } from "@/modules/marketing/components/SocialFeedGallery";
 import { getPayloadClient } from "@/lib/payload";
 import { Service, ServiceCategory } from "@/types/service";
 import { BlogPost } from "@/types/blog";
@@ -56,10 +57,11 @@ export default async function Home() {
   let categories: ServiceCategory[] = [];
   let posts: BlogPost[] = [];
   let reviews: Review[] = [];
+  let socialFeeds: any[] = [];
   let homeGlobalData: any = null;
 
   try {
-    const [servicesResult, categoriesResult, postsResult, reviewsResult, allServicesResult, homeGlobalResult] = await Promise.all([
+    const [servicesResult, categoriesResult, postsResult, reviewsResult, allServicesResult, homeGlobalResult, socialFeedsResult] = await Promise.all([
       // Fetch Best Seller Services
       payload.find({
         collection: 'services',
@@ -119,6 +121,12 @@ export default async function Home() {
         depth: 2,
         locale: 'all',
       }),
+      // Fetch Social Feeds
+      payload.find({
+        collection: 'social-feeds' as any,
+        limit: 12,
+        sort: '-postedAt'
+      }),
     ]);
 
     if (servicesResult.docs.length > 0) {
@@ -144,6 +152,10 @@ export default async function Home() {
 
     if (reviewsResult.docs.length > 0) {
       reviews = reviewsResult.docs.map(mapPayloadToReview);
+    }
+
+    if (socialFeedsResult.docs.length > 0) {
+        socialFeeds = socialFeedsResult.docs;
     }
 
     homeGlobalData = homeGlobalResult;
@@ -173,6 +185,9 @@ export default async function Home() {
       <SocialProofStats stats={mapPayloadToStats(homeGlobalData?.socialProof)} />
       <Testimonials reviews={reviews} />
       <MediaGallery />
+      <div className="container mx-auto px-4 py-16 bg-gray-50/50">
+        <SocialFeedGallery posts={socialFeeds} />
+      </div>
       <BlogPreview posts={posts} />
       <PrefooterCTA />
     </main>

@@ -74,7 +74,9 @@ export async function updateTrackingSettings(data: any) {
     await payload.updateGlobal({
       slug: 'marketing-settings',
       data: {
-        fbPixelId: data.fbPixelId,
+        facebook: {
+            pixelId: data.fbPixelId,
+        },
         googleAnalyticsId: data.googleAnalyticsId,
         gtmId: data.gtmId,
       },
@@ -162,6 +164,7 @@ export async function updateModuleConfig(data: any) {
         enableIntegrations: data.enableIntegrations,
         enableSupport: data.enableSupport,
         enableJourneyTracker: data.enableJourneyTracker,
+        enableNFC: data.enableNFC,
       },
     })
     
@@ -248,8 +251,14 @@ export async function updateIntegrationSettings(data: any) {
         geminiModel: data.geminiModel,
 
         // Marketing
-        facebookPixelId: data.facebookPixelId,
-        googleAnalyticsId: data.googleAnalyticsId,
+        facebook: {
+            enabled: !!data.facebookPixelId,
+            pixelId: data.facebookPixelId,
+        },
+        googleBusiness: {
+            enabled: !!data.googleAnalyticsId,
+            googleAnalyticsId: data.googleAnalyticsId,
+        },
       },
     })
     
@@ -356,4 +365,50 @@ export async function updateTipSettings(data: any) {
     console.error('Error updating tip settings:', error)
     return { success: false, error: 'Failed to update settings' }
   }
+}
+
+export async function updateNFCSettings(data: any) {
+  const payload = await getPayloadClient()
+  
+  try {
+    await payload.updateGlobal({
+      slug: 'nfc-settings',
+      data: {
+        fraudDetection: {
+          enabled: data.enabled,
+          velocityLimitMinutes: Number(data.velocityLimitMinutes),
+          maxTransactionsPerWindow: Number(data.maxTransactionsPerWindow),
+          maxSpeedKmh: Number(data.maxSpeedKmh),
+        },
+      },
+    })
+    
+    revalidatePath('/webapp/settings')
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating NFC settings:', error)
+    return { success: false, error: 'Failed to update settings' }
+  }
+}
+
+export async function saveNotificationSettings(data: any) {
+  const payload = await getPayloadClient();
+  try {
+    await payload.updateGlobal({
+      slug: 'notification-settings',
+      data,
+    });
+    revalidatePath('/webapp/settings/notifications');
+    return { success: true };
+  } catch (error) {
+    console.error('Error saving notification settings:', error);
+    return { success: false, error: 'Failed to save settings' };
+  }
+}
+
+export async function getNotificationSettings() {
+  const payload = await getPayloadClient();
+  return await payload.findGlobal({
+    slug: 'notification-settings',
+  });
 }

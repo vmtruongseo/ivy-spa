@@ -63,7 +63,7 @@ export function formatCurrency(
     if (code === 'VND') {
       return `${formatted} ${symbol}`;
     }
-    return `${symbol}${formatted}`;
+    return `${symbol} ${formatted}`;
   } else if (showCode) {
     return `${formatted} ${code}`;
   }

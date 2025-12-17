@@ -17,11 +17,12 @@ import {
   updateCommissionSettings, 
   updateIntegrationSettings,
   updateClinicalSettings,
-  updateModuleConfig
+  updateModuleConfig,
+  updateNFCSettings
 } from '@/actions/settings'
 import { runArchiveNotifications, runCleanupMedia } from '@/actions/maintenance'
 import { toast } from 'sonner'
-import { Trash2, Archive, DollarSign, Link as LinkIcon, Activity, Layers, Percent, Users, Package, Megaphone } from 'lucide-react'
+import { Trash2, Archive, DollarSign, Link as LinkIcon, Activity, Layers, Percent, Users, Package, Megaphone, CreditCard } from 'lucide-react'
 
 export function SettingsForm({ 
   generalSettings, 
@@ -30,7 +31,8 @@ export function SettingsForm({
   integrationSettings,
   clinicalSettings,
   moduleConfig,
-  commissionSettings
+  commissionSettings,
+  nfcSettings
 }: { 
   generalSettings: any, 
   notificationSettings: any,
@@ -38,7 +40,8 @@ export function SettingsForm({
   integrationSettings?: any,
   clinicalSettings?: any,
   moduleConfig?: any,
-  commissionSettings?: any
+  commissionSettings?: any,
+  nfcSettings?: any
 }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -139,6 +142,14 @@ export function SettingsForm({
     // Marketing
     facebookPixelId: integrationSettings?.facebookPixelId || '',
     googleAnalyticsId: integrationSettings?.googleAnalyticsId || '',
+  })
+
+  // NFC Settings State
+  const [nfcData, setNfcData] = useState({
+    enabled: nfcSettings?.fraudDetection?.enabled ?? true,
+    velocityLimitMinutes: nfcSettings?.fraudDetection?.velocityLimitMinutes || 5,
+    maxTransactionsPerWindow: nfcSettings?.fraudDetection?.maxTransactionsPerWindow || 3,
+    maxSpeedKmh: nfcSettings?.fraudDetection?.maxSpeedKmh || 800,
   })
 
   // Clinical Settings State
@@ -260,6 +271,19 @@ export function SettingsForm({
     }
   }
 
+  const handleNFCSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    const result = await updateNFCSettings(nfcData)
+    setIsSaving(false)
+    
+    if (result.success) {
+      toast.success('NFC & Fraud settings updated')
+    } else {
+      toast.error('Failed to update settings')
+    }
+  }
+
   return (
     <Tabs defaultValue="general" value={currentTab} onValueChange={handleTabChange} className="space-y-4">
       <TabsList>
@@ -270,6 +294,7 @@ export function SettingsForm({
         <TabsTrigger value="clinical">Clinical & EMR</TabsTrigger>
         <TabsTrigger value="commission">Commission</TabsTrigger>
         <TabsTrigger value="integration">Integration</TabsTrigger>
+        <TabsTrigger value="nfc">NFC & Fraud</TabsTrigger>
         <TabsTrigger value="maintenance">Maintenance</TabsTrigger>
       </TabsList>
       
@@ -1152,6 +1177,71 @@ export function SettingsForm({
 
             </CardContent>
             <CardFooter>
+              <Button type="submit" disabled={isSaving}>
+                {isSaving ? 'Saving...' : 'Save Changes'}
+              </Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </TabsContent>
+
+      <TabsContent value="nfc">
+        <form onSubmit={handleNFCSubmit}>
+          <Card>
+            <CardHeader>
+              <CardTitle>NFC & Fraud Detection</CardTitle>
+              <CardDescription>
+                Configure security thresholds for NFC card usage.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex items-center justify-between rounded-lg border p-4">
+                <div className="space-y-0.5">
+                  <Label className="text-base">Enable Fraud Detection</Label>
+                  <div className="text-sm text-muted-foreground">
+                    Automatically block suspicious transactions.
+                  </div>
+                </div>
+                <Switch
+                  checked={nfcData.enabled}
+                  onCheckedChange={(checked) => setNfcData({ ...nfcData, enabled: checked })}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="velocityLimitMinutes">Velocity Window (Minutes)</Label>
+                  <Input
+                    id="velocityLimitMinutes"
+                    type="number"
+                    value={nfcData.velocityLimitMinutes}
+                    onChange={(e) => setNfcData({ ...nfcData, velocityLimitMinutes: parseInt(e.target.value) })}
+                  />
+                  <p className="text-xs text-muted-foreground">Time window to check for excessive usage.</p>
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="maxTransactionsPerWindow">Max Transactions</Label>
+                  <Input
+                    id="maxTransactionsPerWindow"
+                    type="number"
+                    value={nfcData.maxTransactionsPerWindow}
+                    onChange={(e) => setNfcData({ ...nfcData, maxTransactionsPerWindow: parseInt(e.target.value) })}
+                  />
+                  <p className="text-xs text-muted-foreground">Max allowed transactions in window.</p>
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="maxSpeedKmh">Max Travel Speed (km/h)</Label>
+                  <Input
+                    id="maxSpeedKmh"
+                    type="number"
+                    value={nfcData.maxSpeedKmh}
+                    onChange={(e) => setNfcData({ ...nfcData, maxSpeedKmh: parseInt(e.target.value) })}
+                  />
+                  <p className="text-xs text-muted-foreground">Impossible travel threshold.</p>
+                </div>
+              </div>
+            </CardContent>
+            <CardFooter className="border-t px-6 py-4">
               <Button type="submit" disabled={isSaving}>
                 {isSaving ? 'Saving...' : 'Save Changes'}
               </Button>

@@ -21,6 +21,7 @@ import { useSession } from "next-auth/react";
 
 import { BookingSteps } from "@/components/features/booking/BookingSteps";
 import { BookingSummary } from "@/components/features/booking/BookingSummary";
+import { RedemptionForm } from "@/components/features/booking/RedemptionForm";
 import { Gift } from "lucide-react";
 
 const STEPS = [
@@ -36,13 +37,15 @@ export default function BookingPage() {
   const router = useRouter();
   const [step, setStep] = useState<BookingStep>(1);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [showRedemption, setShowRedemption] = useState(false);
   const [loading, setLoading] = useState(true);
   const [dbData, setDbData] = useState<{
     locations: any[];
     services: any[];
     categories: any[];
     staff: any[];
-  }>({ locations: [], services: [], categories: [], staff: [] });
+    communicationChannels: any[];
+  }>({ locations: [], services: [], categories: [], staff: [], communicationChannels: [] });
 
   const [data, setData] = useState<BookingData>({
     locationId: "",
@@ -159,6 +162,7 @@ export default function BookingPage() {
           services: dbServices.length > 0 ? dbServices : SERVICES,
           categories: result.categories.length > 0 ? result.categories : CATEGORIES,
           staff: result.staff.length > 0 ? result.staff : STAFF,
+          communicationChannels: result.communicationChannels || [],
         };
 
         setDbData(finalData);
@@ -170,6 +174,7 @@ export default function BookingPage() {
           services: SERVICES,
           categories: CATEGORIES,
           staff: STAFF,
+          communicationChannels: [],
         });
         // toast.error("Không thể tải dữ liệu đặt lịch. Vui lòng thử lại sau.");
       } finally {
@@ -242,6 +247,21 @@ export default function BookingPage() {
     router.replace(`?${params.toString()}`, { scroll: false });
   };
 
+  const handleRedeemClick = () => {
+    setShowRedemption(true);
+  };
+
+  const handlePackageSelect = (packageId: string, packageName: string) => {
+    updateData({ 
+        packageId, 
+        redemptionMode: true,
+        // Clear manually selected services to avoid confusion
+        serviceIds: []
+    });
+    setShowRedemption(false);
+    toast.success(`Đã chọn gói: ${packageName}`);
+  };
+
   const handleNext = async () => {
     if (step < 4) {
       updateStep((step + 1) as BookingStep);
@@ -255,7 +275,7 @@ export default function BookingPage() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            service: data.serviceIds[0],
+            service: data.serviceIds,
             startTime: new Date(data.date!.setHours(
                 parseInt(data.time.split(':')[0]),
                 parseInt(data.time.split(':')[1])
@@ -264,7 +284,9 @@ export default function BookingPage() {
                 name: data.name,
                 phone: data.phone,
                 email: data.email,
+                dob: data.dob,
             },
+            preferredCommunication: data.preferredCommunication,
             location: data.locationId,
             notes: data.note,
           }),
@@ -396,15 +418,23 @@ export default function BookingPage() {
                         />
                       )}
                       {step === 2 && (
-                        <StepService
-                          selectedIds={data.serviceIds}
-                          onSelect={(ids: string[]) => updateData({ serviceIds: ids })}
-                          services={dbData.services}
-                          categories={dbData.categories}
-                          initialCategoryId={searchParams.get("categoryId") || undefined}
-                          companionCount={data.companionCount}
-                          onCompanionChange={(count) => updateData({ companionCount: count })}
-                        />
+                        showRedemption ? (
+                            <RedemptionForm 
+                                onBack={() => setShowRedemption(false)}
+                                onSelectPackage={handlePackageSelect}
+                            />
+                        ) : (
+                            <StepService
+                              selectedIds={data.serviceIds}
+                              onSelect={(ids: string[]) => updateData({ serviceIds: ids })}
+                              services={dbData.services}
+                              categories={dbData.categories}
+                              initialCategoryId={searchParams.get("categoryId") || undefined}
+                              companionCount={data.companionCount}
+                              onCompanionChange={(count) => updateData({ companionCount: count })}
+                              onRedeemClick={handleRedeemClick}
+                            />
+                        )
                       )}
                       {step === 3 && (
                         <StepDateTime
@@ -426,6 +456,7 @@ export default function BookingPage() {
                         <StepContact
                           data={data}
                           onChange={updateData}
+                          communicationChannels={dbData.communicationChannels}
                         />
                       )}
                     </motion.div>

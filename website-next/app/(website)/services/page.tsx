@@ -85,6 +85,7 @@ export default async function ServicesPage() {
         depth: 1,
         limit: 100,
         locale: 'all',
+        sort: 'order',
         where: {
           or: [
             {

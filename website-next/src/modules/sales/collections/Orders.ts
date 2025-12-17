@@ -10,7 +10,7 @@ import { createPackageOnOrder } from '@/modules/sales/hooks/createPackageOnOrder
 import { createVoucherOnOrder } from '@/modules/sales/hooks/createVoucherOnOrder';
 import { deductPackageOnOrder } from '@/modules/sales/hooks/deductPackageOnOrder';
 import { populateAuthors } from '../../core/hooks/populateAuthors';
-import { canReadOrders, isAdmin } from '@/lib/access';
+import { canReadOrders, isAdmin, isStaff } from '@/lib/access';
 
 const Orders: CollectionConfig = {
   slug: 'orders',
@@ -45,6 +45,20 @@ const Orders: CollectionConfig = {
     delete: isAdmin,
   },
   fields: [
+    {
+      name: 'clientNote',
+      type: 'textarea',
+      label: 'Client Note',
+    },
+    {
+      name: 'staffNote',
+      type: 'textarea',
+      label: 'Staff Note (Internal)',
+      access: {
+        read: (args) => isStaff(args as any) as any,
+        update: (args) => isAdmin(args as any) as any, // Or staff via POS
+      },
+    },
     {
       name: 'status',
       type: 'select',
@@ -231,11 +245,6 @@ const Orders: CollectionConfig = {
             required: false,
         }
       ],
-    },
-    {
-      name: 'notes',
-      type: 'textarea',
-      label: 'Order Notes',
     },
     {
       name: 'paymentMethod',

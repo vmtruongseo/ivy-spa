@@ -104,8 +104,23 @@ const GeneralSettings: GlobalConfig = {
         },
       ],
     },
-    {
-      name: 'security',
+    {      name: 'bookingRules',
+      type: 'group',
+      label: 'Booking Rules',
+      fields: [
+        {
+          name: 'defaultStaffConcurrency',
+          type: 'number',
+          label: 'Default Staff Concurrency',
+          defaultValue: 1,
+          min: 1,
+          admin: {
+            description: 'Default maximum number of customers a staff member can serve simultaneously if not specified in their profile.',
+          },
+        },
+      ],
+    },
+    {      name: 'security',
       type: 'group',
       label: 'Security Settings',
       fields: [

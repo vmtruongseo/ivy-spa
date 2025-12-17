@@ -341,17 +341,145 @@ const IntegrationSettings: GlobalConfig = {
           ],
         },
         {
-          label: 'Marketing (Meta/Google)',
+          label: 'Google Business',
           fields: [
             {
-              name: 'facebookPixelId',
-              type: 'text',
-              label: 'Facebook Pixel ID',
+              name: 'googleBusiness',
+              type: 'group',
+              fields: [
+                {
+                  name: 'enabled',
+                  type: 'checkbox',
+                  label: 'Enable Google Business Integration',
+                },
+                {
+                  name: 'clientId',
+                  type: 'text',
+                  label: 'Client ID',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'clientSecret',
+                  type: 'text',
+                  label: 'Client Secret',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'locationId',
+                  type: 'text',
+                  label: 'Location ID',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'googleAnalyticsId',
+                  type: 'text',
+                  label: 'Google Analytics ID',
+                },
+              ],
             },
+          ],
+        },
+        {
+          label: 'Facebook & Instagram',
+          fields: [
             {
-              name: 'googleAnalyticsId',
-              type: 'text',
-              label: 'Google Analytics ID',
+              name: 'facebook',
+              type: 'group',
+              fields: [
+                {
+                  name: 'enabled',
+                  type: 'checkbox',
+                  label: 'Enable Facebook Integration',
+                },
+                {
+                  name: 'pixelId',
+                  type: 'text',
+                  label: 'Pixel ID',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'accessToken',
+                  type: 'text',
+                  label: 'Access Token',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'adAccountId',
+                  type: 'text',
+                  label: 'Ad Account ID',
+                  admin: {
+                    description: 'Required for Custom Audience Sync (act_...)',
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Google Ads',
+          fields: [
+            {
+              name: 'googleAds',
+              type: 'group',
+              fields: [
+                {
+                  name: 'enabled',
+                  type: 'checkbox',
+                  label: 'Enable Google Ads Integration',
+                },
+                {
+                  name: 'customerId',
+                  type: 'text',
+                  label: 'Customer ID',
+                  admin: {
+                    description: 'Google Ads Customer ID (XXX-XXX-XXXX)',
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'developerToken',
+                  type: 'text',
+                  label: 'Developer Token',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'clientId',
+                  type: 'text',
+                  label: 'Client ID',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'clientSecret',
+                  type: 'text',
+                  label: 'Client Secret',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+                {
+                  name: 'refreshToken',
+                  type: 'text',
+                  label: 'Refresh Token',
+                  admin: {
+                    condition: (_, siblingData) => siblingData?.enabled,
+                  },
+                },
+              ],
             },
           ],
         },

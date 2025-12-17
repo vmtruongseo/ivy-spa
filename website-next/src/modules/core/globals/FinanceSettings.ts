@@ -9,6 +9,19 @@ const FinanceSettings: GlobalConfig = {
   },
   fields: [
     {
+      name: 'accountingMode',
+      type: 'select',
+      label: 'Accounting Mode',
+      defaultValue: 'easy',
+      options: [
+        { label: 'Easy Mode (Cash Flow)', value: 'easy' },
+        { label: 'Professional Mode (Accrual & Reports)', value: 'professional' },
+      ],
+      admin: {
+        description: 'Easy Mode: Simple Income/Expense tracking. Professional Mode: Enables Invoices, Bills, and Financial Statements.',
+      },
+    },
+    {
       name: 'currency',
       type: 'group',
       label: 'Currency Settings',
@@ -67,6 +80,15 @@ const FinanceSettings: GlobalConfig = {
           type: 'checkbox',
           label: 'Enable Tax Calculation',
           defaultValue: true,
+        },
+        {
+          name: 'taxIncludedInPrice',
+          type: 'checkbox',
+          label: 'Prices Include Tax',
+          defaultValue: false,
+          admin: {
+            description: 'If checked, the price entered for services/products is considered the Gross price (including tax).',
+          },
         },
         {
           name: 'taxName',

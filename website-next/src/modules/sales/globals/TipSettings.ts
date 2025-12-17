@@ -10,6 +10,26 @@ export const TipSettings: GlobalConfig = {
   },
   fields: [
     {
+      name: 'calculation',
+      type: 'group',
+      label: 'Calculation Rules',
+      fields: [
+        {
+          name: 'basis',
+          type: 'select',
+          label: 'Calculate Tip Based On',
+          defaultValue: 'subtotal',
+          options: [
+            { label: 'Subtotal (Before Tax)', value: 'subtotal' },
+            { label: 'Total (After Tax)', value: 'total' },
+          ],
+          admin: {
+            description: 'Determines if suggested tip percentages are calculated on the pre-tax or post-tax amount.',
+          },
+        },
+      ],
+    },
+    {
       name: 'eligibility',
       type: 'group',
       label: 'Eligibility Rules',

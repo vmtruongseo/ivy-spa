@@ -93,6 +93,22 @@ export default function POSBookingList({ onCheckIn, searchQuery }: POSBookingLis
     
     const [checkInModalOpen, setCheckInModalOpen] = React.useState(false);
     const [selectedBooking, setSelectedBooking] = React.useState<Booking | null>(null);
+    const [showJourneyTracker, setShowJourneyTracker] = React.useState(true);
+
+    React.useEffect(() => {
+        const fetchConfig = async () => {
+            try {
+                const res = await fetch('/api/globals/module-config');
+                const data = await res.json();
+                if (data && typeof data.enableJourneyTracker !== 'undefined') {
+                    setShowJourneyTracker(data.enableJourneyTracker);
+                }
+            } catch (error) {
+                console.error("Failed to fetch module config", error);
+            }
+        };
+        fetchConfig();
+    }, []);
 
     const handleSendInstructions = async (booking: Booking, type: 'pre-treatment' | 'after-care' | 'review') => {
         try {
@@ -423,7 +439,9 @@ export default function POSBookingList({ onCheckIn, searchQuery }: POSBookingLis
                 )}
             </div>
 
-            <BookingJourneyTracker status={booking.status} statusHistory={booking.statusHistory} className="mb-4" />
+            {showJourneyTracker && (
+                <BookingJourneyTracker status={booking.status} statusHistory={booking.statusHistory} className="mb-4" />
+            )}
 
             <div className="flex gap-2">
                 {booking.status === 'pending' && (

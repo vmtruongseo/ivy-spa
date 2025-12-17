@@ -7,6 +7,7 @@ interface CurrencySettings {
   code: string;
   symbol: string;
   locale?: string;
+  decimalPlaces?: number;
 }
 
 interface CurrencyContextType {
@@ -18,11 +19,12 @@ const defaultSettings: CurrencySettings = {
   code: 'CAD',
   symbol: '$',
   locale: 'en-CA',
+  decimalPlaces: 2,
 };
 
 const CurrencyContext = createContext<CurrencyContextType>({
   settings: defaultSettings,
-  format: (amount) => formatCurrencyUtil(amount, defaultSettings.code, defaultSettings.locale),
+  format: (amount) => formatCurrencyUtil(amount, defaultSettings.code, defaultSettings.locale, defaultSettings.decimalPlaces),
 });
 
 export function CurrencyProvider({ 
@@ -37,10 +39,13 @@ export function CurrencyProvider({
     symbol: initialSettings?.currency?.symbol || defaultSettings.symbol,
     locale: initialSettings?.currency?.code === 'VND' ? 'vi-VN' : 
             initialSettings?.currency?.code === 'USD' ? 'en-US' : 'en-CA',
+    decimalPlaces: initialSettings?.currency?.decimalPlaces !== undefined 
+      ? Number(initialSettings.currency.decimalPlaces) 
+      : defaultSettings.decimalPlaces,
   };
 
   const format = (amount: number) => {
-    return formatCurrencyUtil(amount, settings.code, settings.locale);
+    return formatCurrencyUtil(amount, settings.code, settings.locale, settings.decimalPlaces);
   };
 
   return (

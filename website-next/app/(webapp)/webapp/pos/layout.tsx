@@ -27,7 +27,7 @@ export default async function POSLayout({
             </SheetTrigger>
             <SheetContent side="left" className="p-0 w-64 border-r border-gray-200">
                <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-               <Sidebar userRoles={roles} />
+               <Sidebar userRoles={roles} className="static w-full h-full border-none translate-x-0" />
             </SheetContent>
           </Sheet>
         </div>

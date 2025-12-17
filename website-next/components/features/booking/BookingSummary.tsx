@@ -6,15 +6,26 @@ import { BookingData } from "@/types/booking";
 import { LOCATIONS } from "@/data/locations";
 import { Service } from "@/data/services";
 import { cn, formatCurrency } from "@/lib/utils";
+import useSWR from "swr";
 
 interface BookingSummaryProps {
   data: BookingData;
   className?: string;
   services?: Service[];
+  locations?: any[];
 }
 
-export function BookingSummary({ data, className, services = [] }: BookingSummaryProps) {
-  const location = LOCATIONS.find((l) => l.id === data.locationId);
+export function BookingSummary({ data, className, services = [], locations = LOCATIONS }: BookingSummaryProps) {
+  const { data: financeSettings } = useSWR('/api/globals/finance-settings', async (url) => {
+    const res = await fetch(url);
+    return res.json();
+  });
+
+  const currency = (typeof financeSettings?.currency === 'string') 
+      ? financeSettings.currency 
+      : (financeSettings?.currency?.code || 'CAD');
+
+  const location = locations.find((l) => l.id === data.locationId);
   const selectedServices = services.filter((s) => data.serviceIds.includes(s.id));
   
   const totalPrice = selectedServices.reduce((sum, s) => {
@@ -38,11 +49,11 @@ export function BookingSummary({ data, className, services = [] }: BookingSummar
           <MapPin className="w-5 h-5 text-ivy-primary flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-medium text-gray-900">
-              {location ? (typeof location.name === 'string' ? location.name : location.name.vi) : "Chưa chọn chi nhánh"}
+              {location ? (typeof location.name === 'string' ? location.name : location.name?.vi || "Unknown Location") : "Chưa chọn chi nhánh"}
             </p>
             {location && (
               <p className="text-xs text-gray-500 mt-0.5">
-                {typeof location.address === 'string' ? location.address : location.address.full.vi}
+                {typeof location.address === 'string' ? location.address : location.address?.full?.vi || location.address?.street || ""}
               </p>
             )}
           </div>
@@ -76,10 +87,10 @@ export function BookingSummary({ data, className, services = [] }: BookingSummar
                 {selectedServices.map((s) => (
                   <li key={s.id} className="flex justify-between text-xs">
                     <span className="text-gray-600 truncate pr-2 flex-1">
-                      {typeof s.name === 'string' ? s.name : s.name.vi}
+                      {typeof s.name === 'string' ? s.name : s.name?.vi || "Unknown Service"}
                     </span>
                     <span className="font-medium text-gray-900 whitespace-nowrap">
-                      {typeof s.price === 'number' ? formatCurrency(s.price) : s.price}
+                      {typeof s.price === 'number' ? formatCurrency(s.price, currency) : s.price}
                     </span>
                   </li>
                 ))}
@@ -95,7 +106,7 @@ export function BookingSummary({ data, className, services = [] }: BookingSummar
           <div className="pt-4 border-t border-gray-200 flex justify-between items-center">
             <span className="font-bold text-gray-900">Tổng cộng</span>
             <span className="font-bold text-ivy-primary text-lg">
-              {formatCurrency(totalPrice)}
+              {formatCurrency(totalPrice, currency)}
             </span>
           </div>
         )}

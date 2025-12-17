@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2025-12-12T03:53:50.078Z",
+  "generatedAt": "2025-12-12T18:19:53.515Z",
   "business": {
     "name": "IVY Beauty & Spa",
     "description": "Luxury Medical Aesthetics & Spa in Vietnam"
@@ -7,1340 +7,440 @@
   "data": [
     {
       "type": "service",
-      "id": "6933c64a7d9463aa8140ceef",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "6933bf4a8f107b2a5e571f9e",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "6933beebcb38af2b242b2669",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "6933becce79759fe25a5c431",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "6933be7cd2e13500e0df626a",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "6933bd4413185826e25eac12",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "6933b5f99f80104a4fccca59",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "6933b34b0b6a5f29d01ff19a",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "6933b2835545320e54b81037",
-      "name": "Test Acne Package 5 Sessions",
-      "price": 5000000,
-      "duration": 60,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81d1a",
-      "name": "Collagen Lip Tattoo",
-      "price": 450,
-      "duration": 120,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81d13",
-      "name": "Digital Eyeliner",
-      "price": 400,
-      "duration": 90,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81d0c",
-      "name": "Nano Brows",
+      "id": "693c0670062cb5c0fb049e28",
+      "name": "Laser Maintenance",
       "price": 0,
       "duration": 60,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81d05",
-      "name": "Ombre Shading Brows",
-      "price": 500,
-      "duration": 120,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cfe",
-      "name": "Lash Lift",
-      "price": 60,
-      "duration": 50,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cf7",
-      "name": "Lash Tint",
-      "price": 40,
-      "duration": 30,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cf0",
-      "name": "Mega Volume Lash Extensions - Full Set",
-      "price": 150,
-      "duration": 180,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81ce9",
-      "name": "4D Lash Extensions",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81ce2",
-      "name": "3D Lash Extensions",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cdb",
-      "name": "Hybrid Lash Extensions",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cd4",
-      "name": "Volume Lash Extensions - Full Set",
-      "price": 120,
-      "duration": 150,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81ccd",
-      "name": "Classic Lash Extensions - Full Set",
-      "price": 100,
-      "duration": 120,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cc6",
-      "name": "Eyelash Extensions",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cbf",
-      "name": "Tattoo Removal",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Laser & Advanced Technology"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cb8",
-      "name": "Hair Removal",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Laser & Advanced Technology"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81cb1",
-      "name": "IPL Pigmentation Treatment",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Laser & Advanced Technology"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81caa",
-      "name": "Pico Laser",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Laser & Advanced Technology"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81ca3",
-      "name": "Oxy LED Therapy",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c9c",
-      "name": "Anti-Aging Care",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c95",
-      "name": "Acne Care",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c78",
-      "name": "Complete Body Care",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c71",
-      "name": "Belly Contouring",
-      "price": 160,
-      "duration": 90,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c6a",
-      "name": "Full Body Whitening Scrub",
-      "price": 667,
-      "duration": 120,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c63",
-      "name": "Thai Massage",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c5c",
-      "name": "Facial Massage",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c55",
-      "name": "Full Body Massage",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c43",
-      "name": "Full Body",
-      "price": 780,
-      "duration": 180,
       "description": "",
       "category": "Laser Hair Removal"
     },
     {
       "type": "service",
-      "id": "69217b8404bd47700bf81c3c",
+      "id": "693c0670062cb5c0fb049e1f",
+      "name": "Neck",
+      "price": 105,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049e16",
+      "name": "Lower Legs",
+      "price": 155,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049e0d",
+      "name": "Under Arms",
+      "price": 105,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049e04",
       "name": "Full Legs",
       "price": 290,
-      "duration": 90,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c35",
-      "name": "Bikini Line",
-      "price": 80,
-      "duration": 30,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c2e",
-      "name": "Chest",
-      "price": 210,
-      "duration": 45,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "69217b8404bd47700bf81c27",
-      "name": "Full Arms",
-      "price": 200,
       "duration": 60,
       "description": "",
       "category": "Laser Hair Removal"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81c20",
-      "name": "Underarms",
-      "price": 70,
-      "duration": 20,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81c19",
+      "id": "693c066f062cb5c0fb049dfb",
       "name": "Full Face",
-      "price": 130,
-      "duration": 40,
+      "price": 120,
+      "duration": 60,
       "description": "",
       "category": "Laser Hair Removal"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81c12",
+      "id": "693c066f062cb5c0fb049df2",
+      "name": "Full Body",
+      "price": 425,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049de9",
+      "name": "Full Back",
+      "price": 165,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049de0",
+      "name": "Full Arms",
+      "price": 135,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049dd7",
+      "name": "Fingers & Toes",
+      "price": 55,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049dce",
+      "name": "Chin & Anterior",
+      "price": 95,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049dc5",
       "name": "Chin",
-      "price": 70,
-      "duration": 20,
+      "price": 75,
+      "duration": 60,
       "description": "",
       "category": "Laser Hair Removal"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81c0b",
-      "name": "Lips",
-      "price": 65,
-      "duration": 20,
+      "id": "693c066f062cb5c0fb049dbc",
+      "name": "Chest",
+      "price": 210,
+      "duration": 60,
       "description": "",
       "category": "Laser Hair Removal"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81c04",
+      "id": "693c066f062cb5c0fb049db3",
+      "name": "Cheeks/Sideburns",
+      "price": 95,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049daa",
       "name": "Brazilian",
-      "price": 60,
-      "duration": 30,
+      "price": 115,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049da1",
+      "name": "Bikini Line",
+      "price": 115,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d98",
+      "name": "Lip Around",
+      "price": 65,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d8f",
+      "name": "Areola & Breast",
+      "price": 75,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d86",
+      "name": "Abdomen",
+      "price": 165,
+      "duration": 60,
+      "description": "",
+      "category": "Laser Hair Removal"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d78",
+      "name": "Neckline",
+      "price": 15,
+      "duration": 60,
       "description": "",
       "category": "Waxing"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81bfd",
-      "name": "Full Face",
-      "price": 45,
-      "duration": 30,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81bf6",
-      "name": "Underarms",
+      "id": "693c066f062cb5c0fb049d6f",
+      "name": "Under Arms",
       "price": 20,
-      "duration": 15,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81bef",
-      "name": "Half Arms",
-      "price": 30,
-      "duration": 20,
+      "duration": 60,
       "description": "",
       "category": "Waxing"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81be8",
-      "name": "Full Arms",
-      "price": 40,
-      "duration": 30,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81be1",
+      "id": "693c066f062cb5c0fb049d66",
       "name": "Half Legs",
-      "price": 35,
-      "duration": 30,
+      "price": 30,
+      "duration": 60,
       "description": "",
       "category": "Waxing"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81bda",
+      "id": "693c066f062cb5c0fb049d5d",
+      "name": "Half Arms",
+      "price": 20,
+      "duration": 60,
+      "description": "",
+      "category": "Waxing"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d54",
       "name": "Full Legs",
       "price": 60,
-      "duration": 45,
+      "duration": 60,
       "description": "",
-      "category": ""
+      "category": "Waxing"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81bd3",
+      "id": "693c066f062cb5c0fb049d4b",
+      "name": "Full Face",
+      "price": 40,
+      "duration": 60,
+      "description": "",
+      "category": "Waxing"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d42",
+      "name": "Full Arms",
+      "price": 45,
+      "duration": 60,
+      "description": "",
+      "category": "Waxing"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d39",
+      "name": "Fingers & Toes",
+      "price": 15,
+      "duration": 60,
+      "description": "",
+      "category": "Waxing"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d30",
       "name": "Chin",
       "price": 12,
-      "duration": 10,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81bcc",
-      "name": "Upper Lip",
-      "price": 12,
-      "duration": 10,
+      "duration": 60,
       "description": "",
       "category": "Waxing"
     },
     {
       "type": "service",
-      "id": "69217b8304bd47700bf81bc5",
-      "name": "Eyebrows",
-      "price": 15,
-      "duration": 15,
-      "description": "",
-      "category": "Waxing"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81bbe",
-      "name": "Flora (Hoa nở)",
-      "price": 360,
-      "duration": 240,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81bb7",
-      "name": "Stream (Suối) - Best Seller",
-      "price": 280,
-      "duration": 180,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81bb0",
-      "name": "Cloud (Mây)",
-      "price": 190,
-      "duration": 120,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81ba9",
-      "name": "Wave (Sóng)",
-      "price": 190,
-      "duration": 120,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81ba2",
-      "name": "Blossom (Hoa)",
-      "price": 190,
-      "duration": 120,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b9b",
-      "name": "Breeze (Gió)",
-      "price": 190,
-      "duration": 120,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b89",
-      "name": "Mega Volume Lashes",
-      "price": 200,
-      "duration": 150,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b82",
-      "name": "Volume Lashes",
-      "price": 170,
-      "duration": 120,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b7b",
-      "name": "Classic Lashes",
-      "price": 120,
-      "duration": 90,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b74",
-      "name": "Bottom Eyeliner",
-      "price": 350,
-      "duration": 60,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b6d",
-      "name": "Top Eyeliner",
-      "price": 500,
-      "duration": 90,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b66",
-      "name": "Lip Tint / Shading",
-      "price": 650,
-      "duration": 120,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b5f",
-      "name": "Combo Laser Removal & Correction",
-      "price": 0,
-      "duration": 0,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b58",
-      "name": "Brows Correction",
-      "price": 600,
-      "duration": 120,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b51",
-      "name": "Ombre Shading Brows",
-      "price": 500,
-      "duration": 120,
-      "description": "",
-      "category": ""
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b4a",
-      "name": "Downsize Belly Sculpting Massage",
-      "price": 160,
-      "duration": 60,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b43",
-      "name": "Herbal Foot Massage - 60 min",
-      "price": 100,
-      "duration": 60,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b3c",
-      "name": "Herbal Foot Massage - 30 min",
-      "price": 60,
-      "duration": 30,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b35",
-      "name": "Hot Stone Body Massage - 120 min",
-      "price": 180,
-      "duration": 120,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b2e",
-      "name": "Hot Stone Body Massage - 90 min",
-      "price": 140,
-      "duration": 90,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b27",
-      "name": "Hot Stone Body Massage - 60 min",
-      "price": 100,
-      "duration": 60,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b20",
-      "name": "Hot Stone Body Massage - 30 min",
-      "price": 60,
-      "duration": 30,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b19",
-      "name": "Keratosis Pilaris Smoothing Treatment",
-      "price": 2000,
-      "duration": 60,
-      "description": "",
-      "category": "Body Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b12",
-      "name": "Underarm Odor & Brightening Therapy",
-      "price": 1200,
-      "duration": 60,
-      "description": "",
-      "category": "Body Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b0b",
-      "name": "Full Body Scrub & Whitening",
-      "price": 2000,
-      "duration": 90,
-      "description": "",
-      "category": "Body Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81b04",
-      "name": "IVY Oriental Head Spa",
-      "price": 110,
-      "duration": 90,
-      "description": "",
-      "category": "Head Spa"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81afd",
-      "name": "XERF Skin Lifting – The Future of Non-Invasive Rejuvenation",
-      "price": 2000,
-      "duration": 90,
-      "description": "",
-      "category": "Anti-Aging & Skin Lifting"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81af6",
-      "name": "Back Acne & Folliculitis Solution",
-      "price": 2500,
-      "duration": 90,
-      "description": "",
-      "category": "Skin Conditions - Advanced Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81aef",
-      "name": "Acne Scars & Blemish Revision",
-      "price": 200,
-      "duration": 60,
-      "description": "",
-      "category": "Skin Conditions - Advanced Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81ae8",
-      "name": "The Ivy Signature Package",
-      "price": 5000,
-      "duration": 0,
-      "description": "",
-      "category": "Medical Skin Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81ae1",
-      "name": "Skin Tag & Mole Removal",
-      "price": 50,
-      "duration": 30,
-      "description": "",
-      "category": "Medical Skin Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81ada",
-      "name": "Melasma & Freckles Solution",
-      "price": 2000,
-      "duration": 90,
-      "description": "",
-      "category": "Medical Skin Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81ad3",
-      "name": "VIP Whitening Program",
-      "price": 1800,
-      "duration": 90,
-      "description": "",
-      "category": "Medical Skin Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81acc",
-      "name": "Skin Renewal Treatment",
-      "price": 800,
-      "duration": 90,
-      "description": "",
-      "category": "Medical Skin Treatments"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81aaf",
-      "name": "Eye Collagen Treatment",
-      "price": 100,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81aa8",
-      "name": "24K Pure Gold Facial",
-      "price": 290,
-      "duration": 90,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81aa1",
-      "name": "Nano Diamond Silk Facial",
-      "price": 250,
-      "duration": 90,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81a8f",
-      "name": "Snow White Brightening Facial",
-      "price": 250,
-      "duration": 90,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81a88",
-      "name": "Detox CO₂ Facial",
-      "price": 190,
-      "duration": 90,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8304bd47700bf81a81",
-      "name": "Lift & Tone Facial",
-      "price": 250,
-      "duration": 90,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8204bd47700bf81a7a",
-      "name": "Ivy's Signature Facial",
-      "price": 125,
-      "duration": 90,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "69217b8204bd47700bf81a73",
-      "name": "Skin Analysis by Medical Esthetician",
-      "price": 0,
-      "duration": 30,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01faf8",
-      "name": "Collagen Lip Tattoo",
-      "price": 450,
-      "duration": 120,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01faf2",
-      "name": "Digital Eyeliner",
-      "price": 400,
-      "duration": 90,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01faec",
-      "name": "Nano Brows",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Permanent Makeup"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fae4",
-      "name": "Lash Lift",
-      "price": 60,
-      "duration": 50,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fade",
-      "name": "Lash Tint",
-      "price": 40,
-      "duration": 30,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fad8",
-      "name": "Mega Volume Lash Extensions - Full Set",
-      "price": 150,
-      "duration": 180,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fad2",
-      "name": "4D Lash Extensions",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01facc",
-      "name": "3D Lash Extensions",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fac6",
-      "name": "Hybrid Lash Extensions",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fac0",
-      "name": "Volume Lash Extensions - Full Set",
-      "price": 120,
-      "duration": 150,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01faba",
-      "name": "Classic Lash Extensions - Full Set",
-      "price": 100,
-      "duration": 120,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fab4",
-      "name": "Eyelash Extensions",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01faae",
-      "name": "Tattoo Removal",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Laser & Advanced Technology"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01faa8",
-      "name": "Hair Removal",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Laser & Advanced Technology"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01faa2",
-      "name": "IPL Pigmentation Treatment",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Laser & Advanced Technology"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa9c",
-      "name": "Pico Laser",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Laser & Advanced Technology"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa96",
-      "name": "Oxy LED Therapy",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa90",
-      "name": "Anti-Aging Care",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa8a",
-      "name": "Acne Care",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa84",
-      "name": "Skin Treatment",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa7e",
-      "name": "Facial Care",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa78",
-      "name": "Complete Body Care",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa72",
-      "name": "Belly Contouring",
-      "price": 160,
-      "duration": 90,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa6c",
-      "name": "Full Body Whitening Scrub",
-      "price": 667,
-      "duration": 120,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa66",
-      "name": "Thai Massage",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa60",
-      "name": "Facial Massage",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa5a",
-      "name": "Full Body Massage",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa54",
-      "name": "Body Care",
-      "price": 0,
-      "duration": 60,
-      "description": "",
-      "category": "Body Care & Wellness"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa4e",
-      "name": "Full Body",
-      "price": 780,
-      "duration": 180,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa46",
-      "name": "Bikini Line",
-      "price": 80,
-      "duration": 30,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa40",
+      "id": "693c066f062cb5c0fb049d27",
       "name": "Chest",
-      "price": 210,
-      "duration": 45,
+      "price": 45,
+      "duration": 60,
       "description": "",
-      "category": "Laser Hair Removal"
+      "category": "Waxing"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01fa32",
-      "name": "Lips",
-      "price": 65,
-      "duration": 20,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa2c",
+      "id": "693c066f062cb5c0fb049d1e",
       "name": "Brazilian",
       "price": 60,
-      "duration": 30,
+      "duration": 60,
       "description": "",
       "category": "Waxing"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01fa26",
-      "name": "Full Face",
-      "price": 130,
-      "duration": 40,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa20",
-      "name": "Underarms",
-      "price": 70,
-      "duration": 20,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa1a",
-      "name": "Half Arms",
+      "id": "693c066f062cb5c0fb049d15",
+      "name": "Bikini",
       "price": 30,
-      "duration": 20,
+      "duration": 60,
       "description": "",
       "category": "Waxing"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01fa14",
-      "name": "Full Arms",
+      "id": "693c066f062cb5c0fb049d0c",
+      "name": "Back",
+      "price": 45,
+      "duration": 60,
+      "description": "",
+      "category": "Waxing"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049d03",
+      "name": "Abdomen",
+      "price": 30,
+      "duration": 60,
+      "description": "",
+      "category": "Waxing"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049cfa",
+      "name": "Upper Lip",
+      "price": 12,
+      "duration": 60,
+      "description": "",
+      "category": "Waxing"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049cf1",
+      "name": "Eyebrows",
+      "price": 15,
+      "duration": 60,
+      "description": "",
+      "category": "Waxing"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049ce3",
+      "name": "Lash Lift",
+      "price": 80,
+      "duration": 60,
+      "description": "",
+      "category": "Eyelash Extensions"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049cda",
+      "name": "Lash Tint",
+      "price": 80,
+      "duration": 60,
+      "description": "",
+      "category": "Eyelash Extensions"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049cd1",
+      "name": "Lash Removal",
+      "price": 35,
+      "duration": 60,
+      "description": "",
+      "category": "Eyelash Extensions"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049cc8",
+      "name": "Mega Volume Refill",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Eyelash Extensions"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049cbf",
+      "name": "Mega Volume Fullset",
       "price": 200,
       "duration": 60,
       "description": "",
-      "category": "Laser Hair Removal"
+      "category": "Eyelash Extensions"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01fa0e",
-      "name": "Half Legs",
-      "price": 35,
-      "duration": 30,
-      "description": "",
-      "category": "Waxing"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa08",
-      "name": "Full Legs",
-      "price": 290,
-      "duration": 90,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01fa02",
-      "name": "Chin",
-      "price": 70,
-      "duration": 20,
-      "description": "",
-      "category": "Laser Hair Removal"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9fc",
-      "name": "Upper Lip",
-      "price": 12,
-      "duration": 10,
-      "description": "",
-      "category": "Waxing"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9f6",
-      "name": "Eyebrows",
-      "price": 15,
-      "duration": 15,
-      "description": "",
-      "category": "Waxing"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9f0",
-      "name": "Flora (Hoa nở)",
-      "price": 360,
-      "duration": 240,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9ea",
-      "name": "Stream (Suối) - Best Seller",
-      "price": 280,
-      "duration": 180,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9e4",
-      "name": "Cloud (Mây)",
-      "price": 190,
-      "duration": 120,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9de",
-      "name": "Wave (Sóng)",
-      "price": 190,
-      "duration": 120,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9d8",
-      "name": "Blossom (Hoa)",
-      "price": 190,
-      "duration": 120,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9d2",
-      "name": "Breeze (Gió)",
-      "price": 190,
-      "duration": 120,
-      "description": "",
-      "category": "Value Packages"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9cc",
-      "name": "Lash Removal",
-      "price": 25,
-      "duration": 30,
+      "id": "693c066f062cb5c0fb049cb6",
+      "name": "Volume Refill",
+      "price": 85,
+      "duration": 60,
       "description": "",
       "category": "Eyelash Extensions"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f9c6",
-      "name": "Mega Volume Lashes",
-      "price": 200,
-      "duration": 150,
-      "description": "",
-      "category": "Eyelash Extensions"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f9c0",
-      "name": "Volume Lashes",
+      "id": "693c066f062cb5c0fb049cad",
+      "name": "Volume Fullset",
       "price": 170,
-      "duration": 120,
+      "duration": 60,
       "description": "",
       "category": "Eyelash Extensions"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f9ba",
-      "name": "Classic Lashes",
+      "id": "693c066f062cb5c0fb049ca4",
+      "name": "Classic Refill",
+      "price": 60,
+      "duration": 60,
+      "description": "",
+      "category": "Eyelash Extensions"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049c9b",
+      "name": "Classic Fullset",
       "price": 120,
-      "duration": 90,
+      "duration": 60,
       "description": "",
       "category": "Eyelash Extensions"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f9b4",
-      "name": "Bottom Eyeliner",
+      "id": "693c066f062cb5c0fb049c8d",
+      "name": "Permanent Makeup Consultation",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Permanent Makeup"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049c84",
+      "name": "Brows/Lips Laser Removal",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Permanent Makeup"
+    },
+    {
+      "type": "service",
+      "id": "693c066f062cb5c0fb049c7b",
+      "name": "Brows/ Lips Touch Up",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Permanent Makeup"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049c72",
+      "name": "Lips Tattoo",
+      "price": 650,
+      "duration": 60,
+      "description": "",
+      "category": "Permanent Makeup"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049c69",
+      "name": "Bottom Liner",
       "price": 350,
       "duration": 60,
       "description": "",
@@ -1348,125 +448,107 @@
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f9ae",
-      "name": "Top Eyeliner",
+      "id": "693c066e062cb5c0fb049c60",
+      "name": "Top Liner",
       "price": 500,
-      "duration": 90,
+      "duration": 60,
       "description": "",
       "category": "Permanent Makeup"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f9a8",
-      "name": "Lip Tint / Shading",
+      "id": "693c066e062cb5c0fb049c57",
+      "name": "Combo Eyeliners",
       "price": 650,
-      "duration": 120,
+      "duration": 60,
       "description": "",
       "category": "Permanent Makeup"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f9a2",
-      "name": "Combo Laser Removal & Correction",
-      "price": 0,
-      "duration": 0,
+      "id": "693c066e062cb5c0fb049c4e",
+      "name": "Combo Brows Color Removal & Correction",
+      "price": 1200,
+      "duration": 60,
       "description": "",
       "category": "Permanent Makeup"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f99c",
-      "name": "Brows Correction",
+      "id": "693c066e062cb5c0fb049c45",
+      "name": "Ombre Brows",
+      "price": 650,
+      "duration": 60,
+      "description": "",
+      "category": "Permanent Makeup"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049c3c",
+      "name": "Hairstroke Brows",
       "price": 600,
-      "duration": 120,
+      "duration": 60,
       "description": "",
       "category": "Permanent Makeup"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f996",
-      "name": "Ombre Shading Brows",
-      "price": 500,
-      "duration": 120,
+      "id": "693c066e062cb5c0fb049c33",
+      "name": "Eyebrows Correction",
+      "price": 650,
+      "duration": 60,
       "description": "",
       "category": "Permanent Makeup"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f990",
-      "name": "Downsize Belly Sculpting Massage",
+      "id": "693c066e062cb5c0fb049c25",
+      "name": "Package of 10 Treatments",
+      "price": 1600,
+      "duration": 60,
+      "description": "",
+      "category": "Belly Contouring"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049c1c",
+      "name": "Single Treatment",
       "price": 160,
       "duration": 60,
       "description": "",
-      "category": "Relaxation Massage"
+      "category": "Belly Contouring"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f98a",
-      "name": "Herbal Foot Massage - 60 min",
-      "price": 100,
-      "duration": 60,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f984",
-      "name": "Herbal Foot Massage - 30 min",
-      "price": 60,
-      "duration": 30,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f97e",
-      "name": "Hot Stone Body Massage - 120 min",
-      "price": 180,
-      "duration": 120,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f978",
-      "name": "Hot Stone Body Massage - 90 min",
-      "price": 140,
-      "duration": 90,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f972",
-      "name": "Hot Stone Body Massage - 60 min",
-      "price": 100,
-      "duration": 60,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f96c",
-      "name": "Hot Stone Body Massage - 30 min",
-      "price": 60,
-      "duration": 30,
-      "description": "",
-      "category": "Relaxation Massage"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f966",
-      "name": "Keratosis Pilaris Smoothing Treatment",
-      "price": 2000,
+      "id": "693c066e062cb5c0fb049c0e",
+      "name": "Maintenance Visit",
+      "price": 0,
       "duration": 60,
       "description": "",
       "category": "Body Treatments"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f960",
-      "name": "Underarm Odor & Brightening Therapy",
+      "id": "693c066e062cb5c0fb049c05",
+      "name": "Back Acne & Folliculitis Package",
+      "price": 4000,
+      "duration": 60,
+      "description": "",
+      "category": "Body Treatments"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049bfc",
+      "name": "Keratosis Pilaris",
+      "price": 2500,
+      "duration": 60,
+      "description": "",
+      "category": "Body Treatments"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049bf3",
+      "name": "Armpit Odor & Darken",
       "price": 1200,
       "duration": 60,
       "description": "",
@@ -1474,192 +556,291 @@
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f95a",
+      "id": "693c066e062cb5c0fb049bea",
       "name": "Full Body Scrub & Whitening",
       "price": 2000,
-      "duration": 90,
+      "duration": 60,
       "description": "",
       "category": "Body Treatments"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f954",
-      "name": "IVY Oriental Head Spa",
-      "price": 110,
-      "duration": 90,
-      "description": "",
-      "category": "Head Spa"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f94e",
-      "name": "XERF Skin Lifting – The Future of Non-Invasive Rejuvenation",
-      "price": 2000,
-      "duration": 90,
-      "description": "",
-      "category": "Anti-Aging & Skin Lifting"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f948",
-      "name": "Back Acne & Folliculitis Solution",
-      "price": 2500,
-      "duration": 90,
-      "description": "",
-      "category": "Skin Conditions - Advanced Treatments"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f942",
-      "name": "Acne Scars & Blemish Revision",
-      "price": 200,
+      "id": "693c066e062cb5c0fb049bdc",
+      "name": "Skin Consultation",
+      "price": 0,
       "duration": 60,
       "description": "",
-      "category": "Skin Conditions - Advanced Treatments"
+      "category": "Skin Treatment"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f93c",
-      "name": "The Ivy Signature Package",
-      "price": 5000,
-      "duration": 0,
-      "description": "",
-      "category": "Medical Skin Treatments"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f936",
-      "name": "Skin Tag & Mole Removal",
-      "price": 50,
-      "duration": 30,
-      "description": "",
-      "category": "Medical Skin Treatments"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f930",
-      "name": "Melasma & Freckles Solution",
-      "price": 2000,
-      "duration": 90,
-      "description": "",
-      "category": "Medical Skin Treatments"
-    },
-    {
-      "type": "service",
-      "id": "6920148a28d81fbafe01f92a",
-      "name": "VIP Whitening Program",
+      "id": "693c066e062cb5c0fb049bd3",
+      "name": "Whitening VIP",
       "price": 1800,
-      "duration": 90,
+      "duration": 60,
       "description": "",
-      "category": "Medical Skin Treatments"
+      "category": "Skin Treatment"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f924",
-      "name": "Skin Renewal Treatment",
-      "price": 800,
-      "duration": 90,
+      "id": "693c066e062cb5c0fb049bca",
+      "name": "Single Skin Tag / Mole Removal",
+      "price": 50,
+      "duration": 60,
       "description": "",
-      "category": "Medical Skin Treatments"
+      "category": "Skin Treatment"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f91e",
+      "id": "693c066e062cb5c0fb049bc1",
+      "name": "Skin Restoration",
+      "price": 1000,
+      "duration": 60,
+      "description": "",
+      "category": "Skin Treatment"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049bb8",
       "name": "Skin Detox",
       "price": 500,
       "duration": 60,
       "description": "",
-      "category": "Medical Skin Treatments"
+      "category": "Skin Treatment"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f918",
-      "name": "Back Facial",
-      "price": 350,
-      "duration": 90,
+      "id": "693c066e062cb5c0fb049baf",
+      "name": "CO2 Fractional Laser",
+      "price": 600,
+      "duration": 60,
       "description": "",
-      "category": "Professional Facials"
+      "category": "Skin Treatment"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f912",
-      "name": "Eye Collagen Treatment",
+      "id": "693c066e062cb5c0fb049ba6",
+      "name": "Skin Maintenance (L.T Duong Da)",
+      "price": 0,
+      "duration": 60,
+      "description": "",
+      "category": "Skin Treatment"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b98",
+      "name": "Goodbye Acne Package",
+      "price": 4000,
+      "duration": 60,
+      "description": "",
+      "category": "Acne Treatment"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b8f",
+      "name": "Acne - Single Treatment",
+      "price": 200,
+      "duration": 60,
+      "description": "",
+      "category": "Acne Treatment"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b86",
+      "name": "Acne Treatment Facial",
+      "price": 250,
+      "duration": 60,
+      "description": "",
+      "category": "Acne Treatment"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b78",
+      "name": "Combo 4 Facial + Body Massage + Relaxing Shampoo & Hair Wash + Foot Massage",
+      "price": 360,
+      "duration": 60,
+      "description": "",
+      "category": "Value Packages"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b6f",
+      "name": "Combo 3 Facial + Body Massage + Relaxing Shampoo & Hair Wash",
+      "price": 280,
+      "duration": 60,
+      "description": "",
+      "category": "Value Packages"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b66",
+      "name": "Combo Full Body Massages (Body + Foot)",
+      "price": 190,
+      "duration": 60,
+      "description": "",
+      "category": "Value Packages"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b5d",
+      "name": "Combo Relaxing Hair Wash & Foot Massage",
+      "price": 190,
+      "duration": 60,
+      "description": "",
+      "category": "Value Packages"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b54",
+      "name": "Combo Facial & Foot Massage",
+      "price": 190,
+      "duration": 60,
+      "description": "",
+      "category": "Value Packages"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b4b",
+      "name": "Combo Body Massage + Relaxing Hair Wash",
+      "price": 190,
+      "duration": 60,
+      "description": "",
+      "category": "Value Packages"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b42",
+      "name": "Combo Facial + Traditional Relaxing Hair Wash",
+      "price": 190,
+      "duration": 60,
+      "description": "",
+      "category": "Value Packages"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b39",
+      "name": "Combo Facial & Body Massage",
+      "price": 190,
+      "duration": 60,
+      "description": "",
+      "category": "Value Packages"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b2b",
+      "name": "Traditional Relaxing Hair Wash",
+      "price": 120,
+      "duration": 60,
+      "description": "",
+      "category": "Relaxing Head Spa"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049b1d",
+      "name": "Herbal Foot Massage",
       "price": 100,
       "duration": 60,
       "description": "",
-      "category": "Professional Facials"
+      "category": "Relaxing Massage"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f90c",
-      "name": "24K Pure Gold Facial",
-      "price": 290,
-      "duration": 90,
+      "id": "693c066e062cb5c0fb049b14",
+      "name": "Hot Stone & Herbal Massage",
+      "price": 100,
+      "duration": 60,
       "description": "",
-      "category": "Professional Facials"
+      "category": "Relaxing Massage"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f906",
+      "id": "693c066e062cb5c0fb049b06",
+      "name": "Eye Care",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Facial Care"
+    },
+    {
+      "type": "service",
+      "id": "693c066e062cb5c0fb049afd",
+      "name": "Silk'n Skin",
+      "price": 250,
+      "duration": 60,
+      "description": "",
+      "category": "Facial Care"
+    },
+    {
+      "type": "service",
+      "id": "693c066d062cb5c0fb049af4",
+      "name": "Lift & Tone",
+      "price": 250,
+      "duration": 60,
+      "description": "",
+      "category": "Facial Care"
+    },
+    {
+      "type": "service",
+      "id": "693c066d062cb5c0fb049aeb",
+      "name": "Back Facial",
+      "price": 290,
+      "duration": 60,
+      "description": "",
+      "category": "Facial Care"
+    },
+    {
+      "type": "service",
+      "id": "693c066d062cb5c0fb049ae2",
+      "name": "Hydra Facial",
+      "price": 250,
+      "duration": 60,
+      "description": "",
+      "category": "Facial Care"
+    },
+    {
+      "type": "service",
+      "id": "693c066d062cb5c0fb049ad9",
+      "name": "Collagen Eye Treatment",
+      "price": 100,
+      "duration": 60,
+      "description": "",
+      "category": "Facial Care"
+    },
+    {
+      "type": "service",
+      "id": "693c066d062cb5c0fb049ad0",
       "name": "Nano Diamond Silk Facial",
       "price": 250,
-      "duration": 90,
+      "duration": 60,
       "description": "",
-      "category": "Professional Facials"
+      "category": "Facial Care"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f900",
-      "name": "HydraFacial",
+      "id": "693c066d062cb5c0fb049ac7",
+      "name": "Golden Time Facial",
       "price": 250,
-      "duration": 90,
+      "duration": 60,
       "description": "",
-      "category": "Professional Facials"
+      "category": "Facial Care"
     },
     {
       "type": "service",
-      "id": "6920148a28d81fbafe01f8fa",
-      "name": "Snow White Brightening Facial",
+      "id": "693c066d062cb5c0fb049abe",
+      "name": "Snow White Facial",
       "price": 250,
-      "duration": 90,
+      "duration": 60,
       "description": "",
-      "category": "Professional Facials"
+      "category": "Facial Care"
     },
     {
       "type": "service",
-      "id": "6920148928d81fbafe01f8f4",
-      "name": "Detox CO₂ Facial",
-      "price": 190,
-      "duration": 90,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148928d81fbafe01f8ee",
-      "name": "Lift & Tone Facial",
-      "price": 250,
-      "duration": 90,
-      "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148928d81fbafe01f8e8",
+      "id": "693c066d062cb5c0fb049ab5",
       "name": "Ivy's Signature Facial",
       "price": 125,
-      "duration": 90,
+      "duration": 60,
       "description": "",
-      "category": "Professional Facials"
-    },
-    {
-      "type": "service",
-      "id": "6920148928d81fbafe01f8e2",
-      "name": "Skin Analysis by Medical Esthetician",
-      "price": 0,
-      "duration": 30,
-      "description": "",
-      "category": "Professional Facials"
+      "category": "Facial Care"
     },
     {
       "type": "product",
@@ -1830,27 +1011,6 @@
     {
       "type": "location",
       "id": "69394969d2093b09685b761e",
-      "name": "Online Consultation",
-      "address": {
-        "street": "Online",
-        "city": "Internet",
-        "province": "Global",
-        "country": "Global"
-      },
-      "phone": "19001234",
-      "hours": {
-        "monday": {},
-        "tuesday": {},
-        "wednesday": {},
-        "thursday": {},
-        "friday": {},
-        "saturday": {},
-        "sunday": {}
-      }
-    },
-    {
-      "type": "location",
-      "id": "692eb1453f3fe5635ef0f5db",
       "name": "Online Consultation",
       "address": {
         "street": "Online",

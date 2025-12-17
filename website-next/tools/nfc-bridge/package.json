@@ -1,0 +1,17 @@
+{
+  "name": "ivy-nfc-bridge",
+  "version": "1.0.0",
+  "description": "Local NFC Bridge for IVY Spa",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "pkg server.js --targets node18-win-x64 --output ivy-nfc-bridge.exe"
+  },
+  "dependencies": {
+    "nfc-pcsc": "^0.8.1",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  }
+}

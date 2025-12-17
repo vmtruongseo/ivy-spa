@@ -26,7 +26,57 @@ export async function GET(req: NextRequest) {
 
     const duration = service.duration || 60; // Default 60 mins
 
-    // 2. Get Existing Bookings for that Date
+    // 2. Get Available Staff
+    // Fetch all active staff
+    const staffResult = await payload.find({
+        collection: 'staff',
+        where: {
+            status: { not_equals: 'inactive' }, // Get active and temporarily off (to filter later)
+        },
+        limit: 100,
+    });
+
+    // Fetch approved leave requests for the date
+    const leaveRequests = await payload.find({
+        collection: 'leave-requests',
+        where: {
+            and: [
+                { status: { equals: 'approved' } },
+                { startDate: { less_than_equal: date } },
+                { endDate: { greater_than_equal: date } },
+            ]
+        },
+        limit: 100,
+    });
+
+    const staffOnLeaveUserIds = leaveRequests.docs.map((lr: any) => typeof lr.staff === 'string' ? lr.staff : lr.staff.id);
+
+    // Filter available staff
+    const availableStaff = staffResult.docs.filter((staff: any) => {
+        // 1. Check Status
+        if (staff.status === 'off' || staff.status === 'inactive') return false;
+
+        // 2. Check Leave Requests
+        if (staff.user) {
+            const userId = typeof staff.user === 'string' ? staff.user : staff.user.id;
+            if (staffOnLeaveUserIds.includes(userId)) return false;
+        }
+
+        // 3. Check Location (if provided)
+        if (locationId && staff.locations && staff.locations.length > 0) {
+             const hasLocation = staff.locations.some((l: any) => (typeof l === 'string' ? l : l.id) === locationId);
+             if (!hasLocation) return false;
+        }
+
+        return true;
+    });
+
+    const maxCapacity = availableStaff.length > 0 ? availableStaff.length : 1; // Fallback to 1 if no staff found (or 0?)
+    // If 0 staff, we should probably return 0 slots.
+    // But for now let's be safe and assume at least 1 if data is missing, unless we are sure.
+    // Actually, if availableStaff is 0, we should return 0 slots.
+    
+    // 3. Get Existing Bookings for that Date
     const startOfDay = new Date(date);
     startOfDay.setHours(0, 0, 0, 0);
     const endOfDay = new Date(date);
@@ -45,7 +95,7 @@ export async function GET(req: NextRequest) {
       },
     });
 
-    // 3. Generate Slots (9:00 - 19:00)
+    // 4. Generate Slots (9:00 - 19:00)
     const slots: string[] = [];
     const openTime = 9;
     const closeTime = 19;
@@ -57,7 +107,6 @@ export async function GET(req: NextRequest) {
         
         // Check availability
         // Simple logic: Count bookings that overlap with this slot
-        // For now, let's assume max capacity = 3 (3 rooms/staff)
         const slotStart = new Date(date);
         slotStart.setHours(hour, min, 0, 0);
         const slotEnd = new Date(slotStart.getTime() + duration * 60000);
@@ -70,8 +119,10 @@ export async function GET(req: NextRequest) {
           return (slotStart < bookingEnd && slotEnd > bookingStart);
         });
 
-        if (conflictingBookings.length < 3) {
+        if (availableStaff.length > 0 && conflictingBookings.length < availableStaff.length) {
           slots.push(timeString);
+        } else if (availableStaff.length === 0) {
+            // No staff available -> No slots
         }
       }
     }

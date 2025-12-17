@@ -260,7 +260,9 @@ export class AIService {
     ]);
 
     // Fix: currency is a group field { code: 'CAD', symbol: '$' }
-    const currency = financeSettings?.currency?.code || 'CAD';
+    const currency = (typeof financeSettings?.currency === 'string') 
+        ? financeSettings.currency 
+        : (financeSettings?.currency?.code || 'CAD');
     const localeFormat = financeSettings?.locale || 'en-CA';
 
     // --- FORMAT CONTEXT ---
@@ -734,6 +736,51 @@ export class AIService {
     }
   }
 
+  static async analyzeSentiment(text: string): Promise<{ sentiment: 'positive' | 'neutral' | 'negative', score: number }> {
+    const { openaiKey } = await getAIConfig()
+    
+    if (!openaiKey) {
+      // Fallback to basic keyword analysis if no key
+      const lower = text.toLowerCase();
+      if (lower.includes('tuyệt') || lower.includes('thích') || lower.includes('love') || lower.includes('good') || lower.includes('best')) return { sentiment: 'positive', score: 5 };
+      if (lower.includes('tệ') || lower.includes('đau') || lower.includes('bad') || lower.includes('poor') || lower.includes('worst')) return { sentiment: 'negative', score: 1 };
+      return { sentiment: 'neutral', score: 3 };
+    }
+
+    try {
+      const openai = new OpenAI({ apiKey: openaiKey })
+      const completion = await openai.chat.completions.create({
+        messages: [
+          { 
+            role: "system", 
+            content: `Analyze the sentiment of the following text. 
+            Return a JSON object with:
+            - sentiment: "positive", "neutral", or "negative" (lowercase)
+            - score: integer 1-5 (1=very negative, 5=very positive)
+            
+            JSON only.` 
+          },
+          { role: "user", content: text }
+        ],
+        model: "gpt-3.5-turbo",
+        response_format: { type: "json_object" }
+      });
+
+      const content = completion.choices[0].message.content;
+      if (content) {
+        const result = JSON.parse(content);
+        return {
+            sentiment: result.sentiment?.toLowerCase() || 'neutral',
+            score: result.score || 3
+        };
+      }
+      return { sentiment: 'neutral', score: 3 };
+    } catch (error) {
+      console.error("OpenAI Sentiment Analysis Error:", error)
+      return { sentiment: 'neutral', score: 3 }
+    }
+  }
+
   static async summarizeChat(messages: { sender: string, content: string }[]): Promise<string> {
     const { openaiKey } = await getAIConfig()
     if (!openaiKey) return "No summary available (Missing Key)";
@@ -908,6 +955,34 @@ export class AIService {
     }
 
     return "Failed to generate content. Please check AI configuration.";
+  }
+
+  /**
+   * Generate Image using DALL-E
+   */
+  static async generateImage(prompt: string, size: '1024x1024' = '1024x1024', quality: 'standard' | 'hd' = 'standard'): Promise<string> {
+    const { openaiKey } = await getAIConfig();
+
+    if (!openaiKey) {
+      throw new Error("OpenAI API Key is required for image generation.");
+    }
+
+    try {
+      const openai = new OpenAI({ apiKey: openaiKey });
+      const response = await openai.images.generate({
+        model: "dall-e-3",
+        prompt: prompt,
+        n: 1,
+        size: size,
+        quality: quality,
+        response_format: "url",
+      });
+
+      return response.data?.[0]?.url || "";
+    } catch (e) {
+      console.error("OpenAI Image Generation Error:", e);
+      throw new Error("Failed to generate image: " + (e instanceof Error ? e.message : String(e)));
+    }
   }
 
   /**

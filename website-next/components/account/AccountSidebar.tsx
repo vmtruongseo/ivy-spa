@@ -4,12 +4,13 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { signOut } from "next-auth/react"
 import { cn } from "@/lib/utils"
-import { User, Calendar, ShoppingBag, LogOut, LayoutDashboard, FileText, Receipt } from "lucide-react"
+import { User, Calendar, ShoppingBag, LogOut, LayoutDashboard, FileText, Receipt, CreditCard } from "lucide-react"
 
 const navigation = [
 	{ name: "Overview", href: "/account", icon: LayoutDashboard },
 	{ name: "My Bookings", href: "/account/bookings", icon: Calendar },
 	{ name: "My Orders", href: "/account/orders", icon: ShoppingBag },
+	{ name: "My Cards", href: "/account/cards", icon: CreditCard },
 	{ name: "Instructions", href: "/account/instructions", icon: FileText },
 	{ name: "Invoices", href: "/account/invoices", icon: Receipt },
 	{ name: "Profile", href: "/account/profile", icon: User },

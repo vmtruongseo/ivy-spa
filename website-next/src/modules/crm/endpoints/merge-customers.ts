@@ -8,9 +8,15 @@ export const mergeCustomersHandler = async (req: PayloadRequest): Promise<Respon
   }
 
   // Check permissions - only admin/manager
-  const roles = (user.roles as string[]) || []
-  const allowedRoles = ['super-admin', 'admin', 'branch-manager']
-  if (!roles.some(r => allowedRoles.includes(r))) {
+  const roles = (user.roles as any[]) || []
+  const allowedRoles = ['super-admin', 'admin', 'branch-manager', 'manager']
+  
+  const hasPermission = roles.some(r => {
+    const roleSlug = typeof r === 'string' ? r : r.slug
+    return allowedRoles.includes(roleSlug)
+  })
+
+  if (!hasPermission) {
     return Response.json({ error: 'Forbidden' }, { status: 403 })
   }
 

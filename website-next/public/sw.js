@@ -76,3 +76,8 @@ self.addEventListener('install', function(event) {
 self.addEventListener('activate', function(event) {
   event.waitUntil(self.clients.claim());
 });
+
+// Required for PWA Installability
+self.addEventListener('fetch', function(event) {
+  // Pass-through to network
+});

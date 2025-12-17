@@ -1,6 +1,6 @@
 # Test Report: Treatment Packages & Wallet System
 
-**Date:** December 6, 2025
+**Date:** December 15, 2025
 **Status:** ✅ PASSED
 **Tester:** GitHub Copilot (Automated Script)
 
@@ -33,6 +33,16 @@ Verification of the end-to-end flow for selling and redeeming Treatment Packages
 ### 3.2 Data Validation in Test Script
 - **Issue:** Test script failed due to missing required fields (`location`, `roles`, `booking`) in the strict PayloadCMS schema.
 - **Fix:** Updated test script to create valid mock data for Location, Staff Role, Staff User, and Booking before attempting redemption.
+
+### 3.3 Polymorphic Relationship in Package Items
+- **Issue:** `Packages` collection uses a polymorphic relationship for `items.item` (`relationTo: ['services', 'products']`). Passing a simple ID string caused validation failure.
+- **Fix:** Updated test script to use the correct structure: `{ relationTo: 'services', value: service.id }`.
+- **File:** `src/scripts/test-treatment-packages.ts`
+
+### 3.4 Missing Order Link in Treatment Course
+- **Issue:** The `createPackageOnOrder` hook was creating `TreatmentCourses` but failing to populate the `order` relationship field, causing the test verification to fail.
+- **Fix:** Updated the hook to explicitly set `order: doc.id` when creating the course.
+- **File:** `src/modules/sales/hooks/createPackageOnOrder.ts`
 
 ## 4. Conclusion
 The Treatment Package feature is fully functional and ready for deployment. The backend logic correctly handles the lifecycle from sale to redemption.

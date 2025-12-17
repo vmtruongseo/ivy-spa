@@ -6,7 +6,7 @@ import Image from "next/image";
 import { 
   User, Phone, Mail, Calendar, Clock, FileText, ShoppingBag, 
   ChevronLeft, Star, AlertCircle, Stethoscope, Activity, MessageCircle, PhoneCall, Send,
-  Sparkles, Image as ImageIcon, CheckCircle2, Circle, Heart, Search
+  Sparkles, Image as ImageIcon, CheckCircle2, Circle, Heart, Search, MapPin, Globe, Share2
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,7 @@ import { OrderActions } from "./OrderActions";
 import { CourseActions } from "./CourseActions";
 import { RedeemSessionModal } from "./RedeemSessionModal";
 import CustomerEditDialog from "./_components/customer-edit-dialog";
+import InlineFieldEdit from "./_components/InlineFieldEdit";
 
 interface CustomerProfileViewProps {
   id: string;
@@ -131,6 +132,56 @@ export default function CustomerProfileView({
     });
   }, [reviews, searchTerm]);
 
+  // Calculate Favourites
+  const favourites = useMemo(() => {
+    const serviceCounts: Record<string, number> = {};
+    const productCounts: Record<string, number> = {};
+    const staffCounts: Record<string, number> = {};
+
+    // Process Bookings for Services and Staff
+    bookings.forEach(b => {
+      // Services
+      const services = Array.isArray(b.service) ? b.service : [b.service];
+      services.forEach((s: any) => {
+        if (!s) return;
+        const name = s.name?.vi || s.name?.en || s.name || 'Unknown Service';
+        serviceCounts[name] = (serviceCounts[name] || 0) + 1;
+      });
+
+      // Staff
+      if (b.staff) {
+        const name = b.staff.name || 'Unknown Staff';
+        staffCounts[name] = (staffCounts[name] || 0) + 1;
+      }
+    });
+
+    // Process Orders for Products
+    orders.forEach(o => {
+      if (o.items && Array.isArray(o.items)) {
+        o.items.forEach((item: any) => {
+          if (item.type === 'product' && item.product) {
+             const p = item.product;
+             const name = p.name?.vi || p.name?.en || p.name || 'Unknown Product';
+             productCounts[name] = (productCounts[name] || 0) + (item.quantity || 1);
+          }
+        });
+      }
+    });
+
+    const getTop3 = (counts: Record<string, number>) => {
+        return Object.entries(counts)
+            .sort(([, a], [, b]) => b - a)
+            .slice(0, 3)
+            .map(([name]) => name);
+    };
+
+    return {
+        services: getTop3(serviceCounts),
+        products: getTop3(productCounts),
+        staff: getTop3(staffCounts)
+    };
+  }, [bookings, orders]);
+
   return (
     <div className="h-full p-6 flex flex-col bg-ivy-body-bg overflow-y-auto">
       {/* Header */}
@@ -207,20 +258,101 @@ export default function CustomerProfileView({
                 <div className="w-10 h-10 rounded-full bg-ivy-primary/10 flex items-center justify-center text-ivy-primary group-hover:bg-ivy-primary group-hover:text-white transition-colors duration-300">
                   <Phone className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="flex-1">
                   <p className="text-xs text-gray-400 uppercase tracking-wider font-medium mb-1">Phone Number</p>
-                  <p className="font-medium text-ivy-ink font-montserrat text-lg">{customer.phone}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="font-medium text-ivy-ink font-montserrat text-lg">{customer.phone}</div>
+                    {crmCustomer && <InlineFieldEdit customerId={crmCustomer.id} fieldName="phone" label="Phone Number" value={customer.phone} />}
+                  </div>
                 </div>
               </div>
               <div className="flex items-start gap-4 group">
                 <div className="w-10 h-10 rounded-full bg-ivy-primary/10 flex items-center justify-center text-ivy-primary group-hover:bg-ivy-primary group-hover:text-white transition-colors duration-300">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="flex-1">
                   <p className="text-xs text-gray-400 uppercase tracking-wider font-medium mb-1">Email Address</p>
-                  <p className="font-medium text-ivy-ink font-futura">{customer.email || 'N/A'}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="font-medium text-ivy-ink font-futura">{customer.email || 'N/A'}</div>
+                    {crmCustomer && <InlineFieldEdit customerId={crmCustomer.id} fieldName="email" label="Email Address" value={customer.email} />}
+                  </div>
                 </div>
               </div>
+              <div className="flex items-start gap-4 group">
+                  <div className="w-10 h-10 rounded-full bg-ivy-primary/10 flex items-center justify-center text-ivy-primary group-hover:bg-ivy-primary group-hover:text-white transition-colors duration-300">
+                    <Calendar className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium mb-1">Date of Birth</p>
+                    <div className="flex items-center justify-between">
+                        <div className="font-medium text-ivy-ink font-montserrat">{customer.dob ? format(new Date(customer.dob), 'dd/MM/yyyy') : 'N/A'}</div>
+                        {crmCustomer && <InlineFieldEdit customerId={crmCustomer.id} fieldName="dob" label="Date of Birth" value={customer.dob} type="date" />}
+                    </div>
+                  </div>
+                </div>
+              <div className="flex items-start gap-4 group">
+                  <div className="w-10 h-10 rounded-full bg-ivy-primary/10 flex items-center justify-center text-ivy-primary group-hover:bg-ivy-primary group-hover:text-white transition-colors duration-300">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium mb-1">City</p>
+                    <div className="flex items-center justify-between">
+                        <div className="font-medium text-ivy-ink font-montserrat">{customer.city || 'N/A'}</div>
+                        {crmCustomer && <InlineFieldEdit customerId={crmCustomer.id} fieldName="city" label="City" value={customer.city} />}
+                    </div>
+                  </div>
+                </div>
+              <div className="flex items-start gap-4 group">
+                  <div className="w-10 h-10 rounded-full bg-ivy-primary/10 flex items-center justify-center text-ivy-primary group-hover:bg-ivy-primary group-hover:text-white transition-colors duration-300">
+                    <Globe className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium mb-1">Language</p>
+                    <div className="flex items-center justify-between">
+                        <div className="font-medium text-ivy-ink font-montserrat">{customer.language === 'vi' ? 'Vietnamese' : 'English'}</div>
+                        {crmCustomer && <InlineFieldEdit customerId={crmCustomer.id} fieldName="language" label="Language" value={customer.language} type="select" options={[{label: 'Vietnamese', value: 'vi'}, {label: 'English', value: 'en'}]} />}
+                    </div>
+                  </div>
+                </div>
+              {customer.socialMedia && customer.socialMedia.length > 0 && (
+                 <div className="flex items-start gap-4 group">
+                  <div className="w-10 h-10 rounded-full bg-ivy-primary/10 flex items-center justify-center text-ivy-primary group-hover:bg-ivy-primary group-hover:text-white transition-colors duration-300">
+                    <Share2 className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium mb-1">Social Media</p>
+                    <div className="flex flex-col gap-1">
+                        {customer.socialMedia.map((s: any, i: number) => (
+                            <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline flex items-center gap-1">
+                                {s.platform}: {s.handle}
+                            </a>
+                        ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div className="flex items-start gap-4 group">
+                  <div className="w-10 h-10 rounded-full bg-ivy-primary/10 flex items-center justify-center text-ivy-primary group-hover:bg-ivy-primary group-hover:text-white transition-colors duration-300">
+                    <Activity className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium mb-1">Tracking</p>
+                    <div className="text-xs text-gray-600 space-y-1">
+                        <div className="flex items-center justify-between">
+                            <div>GA: {customer.tracking?.gaId || 'N/A'}</div>
+                            {crmCustomer && <InlineFieldEdit customerId={crmCustomer.id} fieldName="tracking.gaId" label="Google Analytics ID" value={customer.tracking?.gaId} fullObject={customer.tracking ? {tracking: customer.tracking} : undefined} />}
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <div>FB: {customer.tracking?.fbPixelId || 'N/A'}</div>
+                            {crmCustomer && <InlineFieldEdit customerId={crmCustomer.id} fieldName="tracking.fbPixelId" label="Facebook Pixel ID" value={customer.tracking?.fbPixelId} fullObject={customer.tracking ? {tracking: customer.tracking} : undefined} />}
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <div>TikTok: {customer.tracking?.tiktokPixelId || 'N/A'}</div>
+                            {crmCustomer && <InlineFieldEdit customerId={crmCustomer.id} fieldName="tracking.tiktokPixelId" label="TikTok Pixel ID" value={customer.tracking?.tiktokPixelId} fullObject={customer.tracking ? {tracking: customer.tracking} : undefined} />}
+                        </div>
+                    </div>
+                  </div>
+                </div>
             </CardContent>
           </Card>
 
@@ -262,21 +394,37 @@ export default function CustomerProfileView({
                 <div>
                     <h4 className="text-xs text-gray-400 uppercase tracking-wider font-bold font-montserrat mb-3">Services</h4>
                     <div className="flex flex-wrap gap-2">
-                        <Badge variant="secondary" className="bg-pink-50 text-pink-700 hover:bg-pink-100">Facial Care</Badge>
-                        <Badge variant="secondary" className="bg-pink-50 text-pink-700 hover:bg-pink-100">Massage</Badge>
+                        {favourites.services.length > 0 ? (
+                            favourites.services.map((name, i) => (
+                                <Badge key={i} variant="secondary" className="bg-pink-50 text-pink-700 hover:bg-pink-100">{name}</Badge>
+                            ))
+                        ) : (
+                            <span className="text-sm text-gray-400 italic">No services yet</span>
+                        )}
                     </div>
                 </div>
                 <div>
                     <h4 className="text-xs text-gray-400 uppercase tracking-wider font-bold font-montserrat mb-3">Products</h4>
                     <div className="flex flex-wrap gap-2">
-                        <Badge variant="secondary" className="bg-blue-50 text-blue-700 hover:bg-blue-100">Cleanser</Badge>
-                        <Badge variant="secondary" className="bg-blue-50 text-blue-700 hover:bg-blue-100">Toner</Badge>
+                        {favourites.products.length > 0 ? (
+                            favourites.products.map((name, i) => (
+                                <Badge key={i} variant="secondary" className="bg-blue-50 text-blue-700 hover:bg-blue-100">{name}</Badge>
+                            ))
+                        ) : (
+                            <span className="text-sm text-gray-400 italic">No products yet</span>
+                        )}
                     </div>
                 </div>
                 <div>
                     <h4 className="text-xs text-gray-400 uppercase tracking-wider font-bold font-montserrat mb-3">Staff</h4>
                     <div className="flex flex-wrap gap-2">
-                        <Badge variant="secondary" className="bg-purple-50 text-purple-700 hover:bg-purple-100">Dr. Sarah</Badge>
+                        {favourites.staff.length > 0 ? (
+                            favourites.staff.map((name, i) => (
+                                <Badge key={i} variant="secondary" className="bg-purple-50 text-purple-700 hover:bg-purple-100">{name}</Badge>
+                            ))
+                        ) : (
+                            <span className="text-sm text-gray-400 italic">No staff preference</span>
+                        )}
                     </div>
                 </div>
             </CardContent>

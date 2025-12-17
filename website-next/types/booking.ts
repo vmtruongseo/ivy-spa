@@ -8,6 +8,8 @@ export interface BookingData {
   name: string;
   phone: string;
   email?: string;
+  dob?: Date | null;
+  preferredCommunication?: string; // ID of the communication channel
   note?: string;
   isFirstTime: boolean;
   companionCount?: number;

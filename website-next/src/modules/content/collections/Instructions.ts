@@ -50,6 +50,17 @@ const Instructions: CollectionConfig = {
       },
     },
     {
+      name: 'applyTo',
+      type: 'select',
+      required: true,
+      defaultValue: 'global',
+      options: [
+        { label: 'Global (All Services)', value: 'global' },
+        { label: 'Specific Categories', value: 'category' },
+        { label: 'Specific Services', value: 'service' },
+      ],
+    },
+    {
       name: 'content',
       type: 'richText',
       required: true,
@@ -68,9 +79,12 @@ const Instructions: CollectionConfig = {
         en: 'Related Services',
         vi: 'Dịch vụ liên quan',
       },
+      admin: {
+        condition: (data) => data?.applyTo === 'service',
+      },
     },
     {
-      name: 'category',
+      name: 'relatedCategories',
       type: 'relationship',
       relationTo: 'categories',
       hasMany: true,
@@ -80,6 +94,7 @@ const Instructions: CollectionConfig = {
       },
       admin: {
         description: 'Select categories this instruction applies to (e.g., All Facials)',
+        condition: (data) => data?.applyTo === 'category',
       },
     },
     {

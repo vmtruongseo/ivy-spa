@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/components/ui/language-switcher"
 
 import { useSidebar } from "./SidebarProvider"
 import { GlobalSearch } from "@/modules/search/components/GlobalSearch"
+import { QuickSettingsMenu } from "./QuickSettingsMenu"
 
 interface HeaderProps {
   userPreferences?: {
@@ -76,6 +77,7 @@ export function Header({ userPreferences, showSearch = true }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-2">
+        <QuickSettingsMenu />
         <LanguageSwitcher />
         <Button
           variant="ghost"

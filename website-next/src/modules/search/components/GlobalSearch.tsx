@@ -12,6 +12,8 @@ import { useUI } from '@/components/providers/UIContext';
 import { cn } from '@/lib/utils';
 import { useDebounce } from 'use-debounce';
 import { SearchResult } from '../types';
+import { useSession, signOut } from 'next-auth/react';
+import { toast } from 'sonner';
 
 interface GlobalSearchProps {
   isOpen: boolean;
@@ -20,6 +22,7 @@ interface GlobalSearchProps {
 }
 
 export function GlobalSearch({ isOpen, onClose, context = 'public' }: GlobalSearchProps) {
+  const { data: session } = useSession();
   const [query, setQuery] = useState('');
   const [debouncedQuery] = useDebounce(query, 300);
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -95,13 +98,35 @@ export function GlobalSearch({ isOpen, onClose, context = 'public' }: GlobalSear
         params.append('type', activeFilter);
       }
 
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+
+      // @ts-ignore
+      if (session?.user?.payloadToken) {
+        // @ts-ignore
+        headers['Authorization'] = `Bearer ${session.user.payloadToken}`;
+      }
+
       const res = await fetch(`/api/globalsearch?${params.toString()}`, {
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
       });
-      if (!res.ok) throw new Error('Search failed');
+      
+      if (!res.ok) {
+        if (res.status === 401) {
+             const errData = await res.json().catch(() => ({}));
+             console.error("GlobalSearch 401 Debug:", errData);
+             
+             // Check if token expired
+             if (errData?.debug?.methodCError?.includes('jwt expired')) {
+                 toast.error("Session expired. Please login again.");
+                 signOut({ callbackUrl: '/login' });
+                 return;
+             }
+        }
+        throw new Error('Search failed');
+      }
       const data = await res.json();
       
       const newResults = data.results || [];

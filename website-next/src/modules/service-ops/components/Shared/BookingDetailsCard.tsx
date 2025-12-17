@@ -1,34 +1,57 @@
 'use client';
 
 import React, { useState } from 'react';
+import useSWR from 'swr';
 import { format, parseISO } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock, Sparkles, Video } from 'lucide-react';
+import { Phone, Mail, MessageCircle, Calendar as CalendarIcon, User, Clock, Sparkles, Video, CreditCard, Plus, X, Edit2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import { StaffSelect } from "@/components/ui/staff-select";
 import CheckInButton from "@/modules/service-ops/components/Dashboard/CheckInButton";
 import BookingStatusSelector from "@/modules/sales/components/POS/BookingStatusSelector";
 import BookingJourneyTracker from "@/modules/sales/components/POS/BookingJourneyTracker";
-import { getLocalizedName } from '@/lib/utils';
+import { getLocalizedName, formatCurrency } from '@/lib/utils';
+
+const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 interface BookingDetailsCardProps {
   booking: any;
   staffList: any[];
+  servicesList?: any[];
   onStatusChange: (status: string) => void;
   onStaffChange: (staffId: string) => void;
+  onServiceChange?: (serviceId: string) => void;
   onSendInstructions?: (type: 'pre-treatment' | 'after-care') => void;
   onClose: () => void;
   onGoToPOS: () => void;
+  onEditCustomer?: () => void;
+  onAddService?: () => void;
+  onRemoveService?: (index: number) => void;
+  canEdit?: boolean;
 }
 
 export default function BookingDetailsCard({
   booking,
   staffList,
+  servicesList = [],
   onStatusChange,
   onStaffChange,
+  onServiceChange,
   onSendInstructions,
   onClose,
-  onGoToPOS
+  onGoToPOS,
+  onEditCustomer,
+  onAddService,
+  onRemoveService,
+  canEdit = false
 }: BookingDetailsCardProps) {
+  const { data: financeSettings } = useSWR('/api/globals/finance-settings', fetcher);
+  // Ensure currency is a string code
+  const rawCurrency = financeSettings?.currency;
+  const currency = (typeof rawCurrency === 'object' && rawCurrency !== null) 
+      ? (rawCurrency.code || rawCurrency.id || 'CAD') 
+      : (rawCurrency || 'CAD');
+
   const [recommendedStaffIds, setRecommendedStaffIds] = useState<string[]>([]);
   const [isLoadingRecommendation, setIsLoadingRecommendation] = useState(false);
   const [showJourneyTracker, setShowJourneyTracker] = useState(true);
@@ -81,6 +104,20 @@ export default function BookingDetailsCard({
 
   if (!booking) return null;
 
+  const formattedServicesList = servicesList.map((service: any) => ({
+    id: service.id,
+    name: getLocalizedName(service) || 'Unknown Service'
+  }));
+
+  const formattedStaffList = staffList.map((staff: any) => {
+    const isRecommended = recommendedStaffIds.includes(staff.id);
+    const displayTitle = staff.title?.vi || staff.title?.en || staff.title || staff.role || 'Staff';
+    return {
+        id: staff.id,
+        name: `${isRecommended ? '✨ ' : ''}${staff.name} (${displayTitle})`
+    };
+  });
+
   return (
     <div className="grid gap-8 py-6 bg-white">
       {/* Journey Tracker */}
@@ -92,24 +129,37 @@ export default function BookingDetailsCard({
 
       {/* Customer Info Section */}
       <div className="bg-gray-50 p-6 rounded-xl space-y-4 border border-gray-100">
-        <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-2 uppercase tracking-wider">
-          <User className="w-4 h-4 text-ivy-primary" /> Customer Information
-        </h3>
+        <div className="flex justify-between items-center">
+            <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-2 uppercase tracking-wider">
+            <User className="w-4 h-4 text-ivy-primary" /> Customer Information
+            </h3>
+            {canEdit && onEditCustomer && (
+                <Button variant="ghost" size="sm" onClick={onEditCustomer} className="h-6 text-xs text-ivy-primary hover:text-ivy-primary/80 hover:bg-ivy-primary/10">
+                    <Edit2 className="w-3 h-3 mr-1" /> Edit
+                </Button>
+            )}
+        </div>
         <div className="grid grid-cols-2 gap-6">
           <div>
             <p className="text-xs text-gray-500 mb-1">Name</p>
             <p className="font-medium text-base">{getLocalizedName(booking.customer) || 'Guest'}</p>
           </div>
           <div>
+            <p className="text-xs text-gray-500 mb-1">Date of Birth</p>
+            <p className="font-medium text-base">
+              {booking.customer?.dob ? format(new Date(booking.customer.dob), 'dd/MM/yyyy') : 'N/A'}
+            </p>
+          </div>
+          <div>
             <p className="text-xs text-gray-500 mb-1">Phone</p>
             <p className="font-medium text-base">{booking.customer?.phone}</p>
           </div>
-          {booking.customer?.email && (
-            <div className="col-span-2">
-              <p className="text-xs text-gray-500 mb-1">Email</p>
-              <p className="font-medium">{booking.customer.email}</p>
-            </div>
-          )}
+          <div>
+            <p className="text-xs text-gray-500 mb-1">Email</p>
+            <p className="font-medium text-base truncate" title={booking.customer?.email}>
+              {booking.customer?.email || 'N/A'}
+            </p>
+          </div>
         </div>
         
         {/* Contact Actions */}
@@ -144,8 +194,95 @@ export default function BookingDetailsCard({
         </h3>
         <div className="grid grid-cols-2 gap-6">
           <div className="col-span-2">
-            <p className="text-xs text-gray-500 mb-1">Service</p>
-            <p className="font-medium text-xl text-ivy-primary font-playfair">{getLocalizedName(booking.service) || 'Service'}</p>
+            <div className="flex justify-between items-center mb-1">
+                <p className="text-xs text-gray-500">Service</p>
+                {canEdit && onAddService && (
+                    <Button variant="ghost" size="sm" onClick={onAddService} className="h-6 text-xs text-ivy-primary hover:text-ivy-primary/80 hover:bg-ivy-primary/10">
+                        <Plus className="w-3 h-3 mr-1" /> Add Service
+                    </Button>
+                )}
+            </div>
+            {onServiceChange && !Array.isArray(booking.service) ? (
+                <StaffSelect 
+                    staff={formattedServicesList}
+                    value={booking.service?.id || (typeof booking.service === 'string' ? booking.service : '')}
+                    onSelect={(value) => onServiceChange(value)}
+                    placeholder="-- Select Service --"
+                    className="w-full font-playfair text-lg"
+                />
+            ) : (
+                <div className="font-medium text-xl text-ivy-primary font-playfair">
+                    {Array.isArray(booking.service) ? (
+                        <ul className="space-y-2 mt-1">
+                            {booking.service.map((s: any, i: number) => {
+                                const serviceObj = typeof s === 'string' 
+                                    ? servicesList?.find(service => service.id === s) 
+                                    : s;
+                                const name = getLocalizedName(serviceObj) || (typeof s === 'string' ? 'Loading...' : 'Unknown Service');
+                                const duration = serviceObj?.duration ? `${serviceObj.duration} min` : '';
+                                const price = serviceObj?.price ? formatCurrency(serviceObj.price, currency) : '';
+
+                                return (
+                                    <li key={i} className="flex flex-col sm:flex-row sm:justify-between sm:items-center text-base border-b border-dashed border-gray-200 pb-2 last:border-0 last:pb-0 group">
+                                        <div className="flex items-center justify-between w-full sm:w-auto">
+                                            <span className="flex items-center gap-2">
+                                                <span className="w-1.5 h-1.5 rounded-full bg-ivy-primary shrink-0"></span>
+                                                {name}
+                                            </span>
+                                            {canEdit && onRemoveService && (
+                                                <button 
+                                                    onClick={() => onRemoveService(i)}
+                                                    className="ml-2 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity sm:hidden"
+                                                    title="Remove service"
+                                                >
+                                                    <X className="w-4 h-4" />
+                                                </button>
+                                            )}
+                                        </div>
+                                        <span className="text-sm text-gray-500 font-sans pl-3.5 sm:pl-0 flex items-center gap-2">
+                                            {duration && <span>{duration}</span>}
+                                            {duration && price && <span className="text-gray-300">|</span>}
+                                            {price && <span className="font-medium text-gray-700">{price}</span>}
+                                            {canEdit && onRemoveService && (
+                                                <button 
+                                                    onClick={() => onRemoveService(i)}
+                                                    className="ml-2 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block"
+                                                    title="Remove service"
+                                                >
+                                                    <X className="w-4 h-4" />
+                                                </button>
+                                            )}
+                                        </span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    ) : (
+                        (() => {
+                             const s = booking.service;
+                             const serviceObj = typeof s === 'string' 
+                                    ? servicesList?.find(service => service.id === s) 
+                                    : s;
+                             const name = getLocalizedName(serviceObj) || 'Service';
+                             const duration = serviceObj?.duration ? `${serviceObj.duration} min` : '';
+                             const price = serviceObj?.price ? formatCurrency(serviceObj.price, currency) : '';
+
+                             return (
+                                <div className="flex flex-col">
+                                    <span>{name}</span>
+                                    {(duration || price) && (
+                                        <span className="text-sm text-gray-500 font-sans mt-1 flex items-center gap-2">
+                                            {duration && <span>{duration}</span>}
+                                            {duration && price && <span className="text-gray-300">•</span>}
+                                            {price && <span className="font-medium text-gray-700">{price}</span>}
+                                        </span>
+                                    )}
+                                </div>
+                             );
+                        })()
+                    )}
+                </div>
+            )}
           </div>
           <div>
             <p className="text-xs text-gray-500 mb-1">Date</p>
@@ -157,7 +294,11 @@ export default function BookingDetailsCard({
             <p className="text-xs text-gray-500 mb-1">Time</p>
             <p className="font-medium text-base">
               {format(parseISO(booking.startTime), 'HH:mm')} - {booking.endTime ? format(parseISO(booking.endTime), 'HH:mm') : '...'}
-              <span className="text-gray-400 text-xs ml-1 font-normal">({booking.service?.duration} min)</span>
+              <span className="text-gray-400 text-xs ml-1 font-normal">
+                  ({Array.isArray(booking.service) 
+                      ? booking.service.reduce((acc: number, s: any) => acc + (s.duration || 0), 0) 
+                      : booking.service?.duration} min)
+              </span>
             </p>
           </div>
           <div className="col-span-2">
@@ -172,22 +313,13 @@ export default function BookingDetailsCard({
                     {isLoadingRecommendation ? 'Checking...' : 'Smart Assign'}
                 </button>
             </div>
-            <select 
-                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-ivy-primary/20 focus:border-ivy-primary outline-none transition-all"
+            <StaffSelect 
+                staff={formattedStaffList}
                 value={booking.staff?.id || ''}
-                onChange={(e) => onStaffChange(e.target.value)}
-            >
-                <option value="">-- Select Staff --</option>
-                {staffList.map((staff: any) => {
-                    const isRecommended = recommendedStaffIds.includes(staff.id);
-                    const displayTitle = staff.title?.vi || staff.title?.en || staff.title || staff.role || 'Staff';
-                    return (
-                        <option key={staff.id} value={staff.id} className={isRecommended ? 'font-bold text-green-600' : ''}>
-                            {isRecommended ? '✨ ' : ''}{staff.name} ({displayTitle})
-                        </option>
-                    );
-                })}
-            </select>
+                onSelect={(value) => onStaffChange(value)}
+                placeholder="-- Select Staff --"
+                className="w-full"
+            />
             {recommendedStaffIds.length > 0 && (
                 <p className="text-xs text-green-600 mt-1">
                     Found {recommendedStaffIds.length} recommended staff available.
@@ -233,16 +365,32 @@ export default function BookingDetailsCard({
 
         <div className="flex flex-col sm:flex-row gap-2 justify-between items-center">
           <div className="flex gap-2 items-center w-full sm:w-auto">
+            <span className="text-sm font-medium text-gray-500">Status:</span>
             <BookingStatusSelector 
                 bookingId={booking.id} 
                 currentStatus={booking.status} 
                 onStatusChange={onStatusChange}
             />
+            {booking.status === 'pending' && (
+                <Button 
+                    size="sm"
+                    className="bg-blue-600 hover:bg-blue-700 text-white"
+                    onClick={() => onStatusChange('confirmed')}
+                >
+                    Confirm
+                </Button>
+            )}
             {booking.status === 'confirmed' && (
                 <CheckInButton bookingId={booking.id} currentStatus={booking.status} />
             )}
           </div>
           <div className="flex gap-2 w-full sm:w-auto justify-end">
+            <Button 
+                className="bg-ivy-primary hover:bg-ivy-primary/90 text-white"
+                onClick={onGoToPOS}
+            >
+                <CreditCard className="w-4 h-4 mr-2" /> Pay
+            </Button>
             <Button variant="ghost" onClick={onClose}>
               Close
             </Button>

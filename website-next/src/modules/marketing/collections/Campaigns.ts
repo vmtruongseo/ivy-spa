@@ -37,6 +37,14 @@ const Campaigns: CollectionConfig = {
       defaultValue: 'draft',
     },
     {
+      name: 'sentCount',
+      type: 'number',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'scheduledAt',
       type: 'date',
     },

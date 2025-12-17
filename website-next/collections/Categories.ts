@@ -31,6 +31,14 @@ const Categories: CollectionConfig = {
       },
     },
     {
+      name: 'order',
+      type: 'number',
+      admin: {
+        position: 'sidebar',
+        description: 'Order for sorting (lower numbers appear first)',
+      },
+    },
+    {
       name: 'icon',
       type: 'text',
     },

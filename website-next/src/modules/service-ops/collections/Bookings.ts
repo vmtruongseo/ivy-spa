@@ -6,8 +6,9 @@ import { deductConsumablesOnBooking } from '../hooks/deductConsumablesOnBooking'
 import { deductPackageSession } from '../hooks/deductPackageSession';
 import { syncCustomerFromBooking } from '../hooks/syncCustomerFromBooking';
 import { checkContraindications } from '../hooks/checkContraindications';
+import { triggerAutomation } from '../../automation/hooks/triggerAutomation';
 import { populateAuthors } from '../../core/hooks/populateAuthors';
-import { isSelfOrHasLocationAccess, isAdmin } from '@/lib/access';
+import { isSelfOrHasLocationAccess, isAdmin, isStaff } from '@/lib/access';
 
 const Bookings: CollectionConfig = {
   slug: 'bookings',
@@ -28,7 +29,7 @@ const Bookings: CollectionConfig = {
   },
   hooks: {
     beforeChange: [updateStatusHistory, populateAuthors, checkContraindications],
-    afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking, deductPackageSession, syncCustomerFromBooking],
+    afterChange: [sendBookingEmails, sendBookingNotifications, deductConsumablesOnBooking, deductPackageSession, syncCustomerFromBooking, triggerAutomation],
   },
   indexes: [
     {
@@ -49,6 +50,32 @@ const Bookings: CollectionConfig = {
   ],
 
   fields: [
+    {
+      name: 'clientNote',
+      type: 'textarea',
+      label: 'Client Note',
+      admin: {
+        description: 'Notes provided by the customer during booking',
+      },
+    },
+    {
+      name: 'staffNote',
+      type: 'textarea',
+      label: 'Staff Note (Internal)',
+      access: {
+        read: (args) => isStaff(args as any) as any, // Staff can read
+        update: (args) => isStaff(args as any) as any, // Staff can update
+      },
+      admin: {
+        description: 'Internal notes for staff members',
+      },
+    },
+    {
+      name: 'preferredCommunication',
+      type: 'relationship',
+      relationTo: 'communication-channels',
+      label: 'Preferred Communication Channel',
+    },
     {
       name: 'status',
       type: 'select',
@@ -151,6 +178,15 @@ const Bookings: CollectionConfig = {
       relationTo: 'staff',
     },
     {
+      name: 'room',
+      type: 'relationship',
+      relationTo: 'rooms',
+      label: 'Assigned Room',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'location',
       type: 'relationship',
       relationTo: 'locations',
@@ -204,6 +240,8 @@ const Bookings: CollectionConfig = {
         { name: 'name', type: 'text', required: true },
         { name: 'phone', type: 'text', required: true },
         { name: 'email', type: 'email' },
+        { name: 'dob', type: 'date', label: 'Date of Birth' },
+        { name: 'city', type: 'text', label: 'City' },
         {
             name: 'user',
             type: 'relationship',
@@ -211,10 +249,6 @@ const Bookings: CollectionConfig = {
             required: false,
         }
       ],
-    },
-    {
-        name: 'notes',
-        type: 'textarea',
     },
     {
       name: 'actualStartTime',
@@ -321,6 +355,15 @@ const Bookings: CollectionConfig = {
     },
     {
       name: 'reminder24hSent',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+      },
+    },
+    {
+      name: 'reminder3hSent',
       type: 'checkbox',
       defaultValue: false,
       admin: {

@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge"
 interface Service {
   id: string
   name: string
+  image?: string | { url: string }
 }
 
 interface MultiServiceSelectProps {
@@ -49,6 +50,13 @@ export function MultiServiceSelect({ services, selected, onChange, placeholder =
     onChange(selected.filter((s) => s !== id))
   }
 
+  const renderImage = (image: any) => {
+    if (!image) return null;
+    const url = typeof image === 'string' ? image : image.url;
+    if (!url) return null;
+    return <img src={url} alt="" className="w-4 h-4 mr-2 object-cover rounded-sm" />;
+  };
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -64,7 +72,8 @@ export function MultiServiceSelect({ services, selected, onChange, placeholder =
                 {selected.slice(0, 2).map((id) => {
                   const s = services.find((item) => item.id === id)
                   return s ? (
-                    <Badge key={id} variant="secondary" className="mr-1 mb-1">
+                    <Badge key={id} variant="secondary" className="mr-1 mb-1 pl-1">
+                      {renderImage(s.image)}
                       {s.name}
                       <span
                         className="ml-1 ring-offset-background rounded-full outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 cursor-pointer"
@@ -110,6 +119,7 @@ export function MultiServiceSelect({ services, selected, onChange, placeholder =
                       selected.includes(service.id) ? "opacity-100" : "opacity-0"
                     )}
                   />
+                  {renderImage(service.image)}
                   {service.name}
                 </CommandItem>
               ))}

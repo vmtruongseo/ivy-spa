@@ -7,6 +7,7 @@ export interface StaffMember {
   avatar: string;
   experience: string;
   specialties: string[];
+  workingSchedule?: string;
 }
 
 interface StaffCardProps {
@@ -48,6 +49,15 @@ export function StaffCard({ staff, lang = 'vi' }: StaffCardProps) {
         </div>
 
         <div className="space-y-4 flex-grow">
+          {staff.workingSchedule && (
+            <div>
+              <h4 className="text-xs font-bold text-gray-400 uppercase mb-2">
+                {lang === 'vi' ? 'Lịch làm việc' : 'Schedule'}
+              </h4>
+              <p className="text-gray-700 text-sm font-medium">{staff.workingSchedule}</p>
+            </div>
+          )}
+
           <div>
             <h4 className="text-xs font-bold text-gray-400 uppercase mb-2">
               {lang === 'vi' ? 'Kinh nghiệm' : 'Experience'}

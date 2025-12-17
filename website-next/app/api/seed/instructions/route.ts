@@ -45,6 +45,8 @@ export async function GET() {
           data: {
             title: `Pre-Treatment Guide: ${serviceNameEn}`,
             type: 'pre-treatment',
+            applyTo: 'service',
+            active: true,
             relatedServices: [service.id],
             content: {
                 root: {
@@ -179,6 +181,8 @@ export async function GET() {
           data: {
             title: `Aftercare Guide: ${serviceNameEn}`,
             type: 'post-treatment',
+            applyTo: 'service',
+            active: true,
             relatedServices: [service.id],
             content: {
                 root: {

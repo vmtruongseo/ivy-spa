@@ -124,6 +124,10 @@ export default function BookingList() {
   const { data: staffData } = useSWR('/api/staff?limit=100', fetcher);
   const staffList = (staffData?.docs || []).filter((s: any) => s && s.id);
 
+  // Fetch services (for lookup)
+  const { data: servicesData } = useSWR('/api/services?limit=100', fetcher);
+  const servicesList = servicesData?.docs || [];
+
   // Fetch locations
   const { data: locationsData } = useSWR('/api/locations?limit=100', fetcher);
   const locationsList: Location[] = (locationsData?.docs || (Array.isArray(locationsData) ? locationsData : []) || []).filter((l: any) => l && l.id);
@@ -262,12 +266,15 @@ export default function BookingList() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'confirmed': return 'bg-green-100 text-green-800 border-green-200';
-      case 'pending': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'completed': return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'cancelled': return 'bg-red-100 text-red-800 border-red-200';
-      case 'no-show': return 'bg-gray-200 text-gray-600 border-gray-300';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'confirmed': return 'bg-[#E6F4EA] text-[#1E4620] border-[#CEEAD6] border-l-4 border-l-[#1E4620]';
+      case 'pending': return 'bg-[#FCE4EC] text-[#880E4F] border-[#F8BBD0] border-l-4 border-l-[#EC407A]'; // Pink
+      case 'checked-in': return 'bg-[#FFFDE7] text-[#F57F17] border-[#FFF9C4] border-l-4 border-l-[#FBC02D]'; // Yellow
+      case 'in-service':
+      case 'processing': return 'bg-[#E3F2FD] text-[#0D47A1] border-[#BBDEFB] border-l-4 border-l-[#1565C0]';
+      case 'completed': return 'bg-[#E0F7FA] text-[#006064] border-[#B2EBF2] border-l-4 border-l-[#0ABAB5]'; // Tiffany
+      case 'cancelled': return 'bg-[#FFEBEE] text-[#B71C1C] border-[#FFCDD2] border-l-4 border-l-[#C62828] opacity-75';
+      case 'no-show': return 'bg-gray-800 text-white border-gray-900 border-l-4 border-l-black opacity-75';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200 border-l-4 border-l-gray-400';
     }
   };
 
@@ -475,7 +482,7 @@ export default function BookingList() {
                                 handleCheckInClick(booking);
                             }}
                         />
-                        <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); window.open(`/pos`, '_blank'); }}>
+                        <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); window.open(`/webapp/pos?bookingId=${booking.id}`, '_blank'); }}>
                           Check-in
                         </Button>
                       </div>
@@ -500,11 +507,16 @@ export default function BookingList() {
           <BookingDetailsCard 
             booking={selectedBooking}
             staffList={staffList}
+            servicesList={servicesList}
             onStatusChange={handleStatusUpdate}
             onStaffChange={handleStaffUpdate}
             onSendInstructions={(type) => selectedBooking && handleSendInstructions(selectedBooking, type)}
             onClose={() => setSelectedBooking(null)}
-            onGoToPOS={() => window.open('/pos', '_blank')}
+            onGoToPOS={() => {
+              if (selectedBooking?.id) {
+                window.open(`/webapp/pos?bookingId=${selectedBooking.id}`, '_blank');
+              }
+            }}
           />
         </DialogContent>
       </Dialog>

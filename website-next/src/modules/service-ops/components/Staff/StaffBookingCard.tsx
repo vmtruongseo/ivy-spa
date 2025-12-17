@@ -52,10 +52,25 @@ export default function StaffBookingCard({ booking, onStart }: StaffBookingCardP
         onStart(booking);
     };
 
+    const getStatusColor = (status: string) => {
+        switch (status) {
+            case 'confirmed': return 'text-[#1E4620] bg-[#E6F4EA] border-[#CEEAD6]';
+            case 'pending': return 'text-[#880E4F] bg-[#FCE4EC] border-[#F8BBD0]';
+            case 'checked-in': return 'text-[#F57F17] bg-[#FFFDE7] border-[#FFF9C4]';
+            case 'in-service':
+            case 'processing': return 'text-[#0D47A1] bg-[#E3F2FD] border-[#BBDEFB]';
+            case 'completed': return 'text-[#006064] bg-[#E0F7FA] border-[#B2EBF2]';
+            default: return 'text-gray-800 bg-gray-100 border-gray-200';
+        }
+    };
+
     return (
         <div className="bg-white p-4 rounded-lg border shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex-1">
                 <div className="flex items-center gap-2 text-sm text-gray-500 mb-1">
+                    <span className={`px-2 py-0.5 rounded text-xs font-medium border ${getStatusColor(booking.status)}`}>
+                        {booking.status.replace('-', ' ')}
+                    </span>
                     <span className="flex items-center gap-1">
                         <Clock className="w-4 h-4" />
                         {format(new Date(booking.startTime), 'HH:mm')}

@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { QuickActions } from "./QuickActions"
 import { RecentActivity } from "./RecentActivity"
 import { SystemStatusTab } from "./SystemStatusTab"
+import { BulletinBoardView } from "@/modules/core/components/BulletinBoardView"
 import { SyncAIButtonWebapp } from "@/src/modules/support/components/SyncAIButtonWebapp"
 import { useEffect, useState } from "react"
 import { DollarSign, Users, Calendar, ShoppingBag, Activity, FileText, Star, Megaphone, TrendingUp } from "lucide-react"
@@ -26,17 +27,18 @@ interface DashboardData {
   topStaff: any[]
   recentActivities: any[]
   currency: string
+  announcements: any[]
 }
 
 export function DashboardView({ data }: { data: DashboardData }) {
-  const { revenue, bookings, orders, customers, reviews, treatments, marketing, topServices, topProducts, topStaff, recentActivities, currency } = data
+  const { revenue, bookings, orders, customers, reviews, treatments, marketing, topServices, topProducts, topStaff, recentActivities, currency, announcements } = data
   const [systemHealth, setSystemHealth] = useState<'healthy' | 'degraded' | 'down' | 'unknown'>('unknown')
   
   const searchParams = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
   
-  const currentTab = searchParams.get('tab') || 'marketing'
+  const currentTab = searchParams.get('tab') || 'bulletin'
 
   const handleTabChange = (value: string) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -187,6 +189,7 @@ export function DashboardView({ data }: { data: DashboardData }) {
         <div className="col-span-4 lg:col-span-5">
           <Tabs value={currentTab} onValueChange={handleTabChange} className="space-y-4">
             <TabsList>
+              <TabsTrigger value="bulletin">Bulletin</TabsTrigger>
               <TabsTrigger value="marketing">Marketing Funnel</TabsTrigger>
               <TabsTrigger value="bookings">Bookings</TabsTrigger>
               <TabsTrigger value="orders">Orders</TabsTrigger>
@@ -201,6 +204,10 @@ export function DashboardView({ data }: { data: DashboardData }) {
               </TabsTrigger>
             </TabsList>
             
+            <TabsContent value="bulletin" className="space-y-4">
+              <BulletinBoardView announcements={announcements || []} />
+            </TabsContent>
+
             <TabsContent value="marketing" className="space-y-4">
               <Card>
                 <CardHeader>

@@ -4,13 +4,13 @@
  */
 
 const VIETNAMESE_MAP: Record<string, string> = {
-  'a': '[aàáạảãâầấậẩẫăằắặẳẵ]',
-  'e': '[eèéẹẻẽêềếệểễ]',
-  'i': '[iìíịỉĩ]',
-  'o': '[oòóọỏõôồốộổỗơờớợởỡ]',
-  'u': '[uùúụủũưừứựửữ]',
-  'y': '[yỳýỵỷỹ]',
-  'd': '[dđ]',
+  'a': '[aAàÀáÁạẠảẢãÃâÂầẦấẤậẬẩẨẫẪăĂằẰắẮặẶẳẲẵẴ]',
+  'e': '[eEèÈéÉẹẸẻẺẽẼêÊềỀếẾệỆểỂễỄ]',
+  'i': '[iIìÌíÍịỊỉỈĩĨ]',
+  'o': '[oOòÒóÓọỌỏỎõÕôÔồỒốỐộỘổỔỗỖơƠờỜớỚợỢởỞỡỠ]',
+  'u': '[uUùÙúÚụỤủỦũŨưƯừỪứỨựỰửỬữỮ]',
+  'y': '[yYỳỲýÝỵỴỷỶỹỸ]',
+  'd': '[dDđĐ]',
 };
 
 const STOP_WORDS = new Set([
@@ -36,11 +36,17 @@ export function createFuzzyRegex(query: string): RegExp {
       regexStr += VIETNAMESE_MAP[char];
     } else {
       // Escape special regex chars
-      regexStr += char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escaped = char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Make it case insensitive inline: a -> [aA]
+      if (/[a-z]/.test(char)) {
+         regexStr += `[${char}${char.toUpperCase()}]`;
+      } else {
+         regexStr += escaped;
+      }
     }
   }
   
-  return new RegExp(regexStr, 'i');
+  return new RegExp(regexStr);
 }
 
 /**

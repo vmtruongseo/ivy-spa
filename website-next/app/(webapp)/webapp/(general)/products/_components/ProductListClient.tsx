@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Product } from '@/payload-types';
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Package, Filter, ArrowUpDown } from "lucide-react";
+import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Package, Filter, ArrowUpDown, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -54,6 +54,7 @@ export default function ProductListClient({
 }: ProductListClientProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
 
   const toggleSelectAll = () => {
@@ -75,6 +76,7 @@ export default function ProductListClient({
   const handleBulkDelete = async () => {
     if (!confirm(`Are you sure you want to delete ${selectedIds.length} products?`)) return;
     
+    setIsDeleting(true);
     try {
       const result = await bulkDeleteProducts(selectedIds);
       if (result.success) {
@@ -86,6 +88,8 @@ export default function ProductListClient({
       }
     } catch (error) {
       toast.error("An error occurred");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -145,8 +149,9 @@ export default function ProductListClient({
               size="sm"
               onClick={handleBulkDelete}
               className="gap-2"
+              disabled={isDeleting}
             >
-              <Trash className="w-4 h-4" />
+              {isDeleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash className="w-4 h-4" />}
               Delete Selected
             </Button>
           </div>

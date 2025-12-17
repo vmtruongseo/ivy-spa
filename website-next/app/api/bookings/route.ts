@@ -1,11 +1,13 @@
 import { getPayloadClient } from '@/lib/payload';
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
+import { TrackingService } from '@/modules/marketing/actions/tracking';
+import { Booking } from '@/payload-types';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { service, startTime, customer, location, notes, source, affiliateCode, utm, packageId, redemptionMode } = body;
+    const { service, startTime, customer, location, notes, source, affiliateCode, utm, packageId, redemptionMode, preferredCommunication } = body;
 
     if (!service || !startTime || !customer || !location) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -75,6 +77,7 @@ export async function POST(req: NextRequest) {
         endTime: end.toISOString(),
         customer,
         notes,
+        preferredCommunication,
         source: source || 'customer',
         affiliateCode,
         utm,
@@ -85,6 +88,13 @@ export async function POST(req: NextRequest) {
         package: packageId,
       } as any,
     });
+
+    // Track Schedule (Async)
+    TrackingService.trackSchedule(booking as unknown as Booking, {
+      ip: req.headers.get('x-forwarded-for') || '127.0.0.1',
+      userAgent: req.headers.get('user-agent') || undefined,
+      url: req.url
+    }).catch(err => console.error('Tracking Error:', err));
 
     return NextResponse.json(booking, { status: 201 });
   } catch (error) {
