@@ -1464,7 +1464,7 @@ export interface ConsentForm {
   intakeFields?:
     | {
         label: string;
-        type: 'text' | 'textarea' | 'date' | 'boolean' | 'checkbox' | 'select';
+        type: 'text' | 'textarea' | 'date' | 'boolean' | 'checkbox' | 'select' | 'staff-select';
         options?:
           | {
               label: string;
@@ -1484,6 +1484,12 @@ export interface ConsentForm {
          * If checked, this field will not be visible to the customer.
          */
         isInternal?: boolean | null;
+        /**
+         * Link this question to a specific system function (e.g., used for Gallery filtering).
+         */
+        mapToSystemField?:
+          | ('none' | 'media_consent' | 'client_name' | 'client_phone' | 'client_email' | 'client_signature')
+          | null;
         /**
          * Key in Customer Profile to update (e.g., "allergies", "skinType")
          */
@@ -5913,6 +5919,7 @@ export interface ConsentFormsSelect<T extends boolean = true> {
         required?: T;
         disabled?: T;
         isInternal?: T;
+        mapToSystemField?: T;
         mapToProfile?: T;
         id?: T;
       };
@@ -8385,6 +8392,31 @@ export interface NotificationSetting {
      */
     delay?: number | null;
   };
+  consentFormCopy?: {
+    /**
+     * If enabled, a copy of the signed consent form will be emailed to the client.
+     */
+    enabled?: boolean | null;
+    subject?: string | null;
+    /**
+     * Use {{customerName}}, {{serviceName}} as placeholders. The consent content will be appended.
+     */
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
   serviceReview?: {
     enabled?: boolean | null;
     subject?: string | null;
@@ -9224,6 +9256,13 @@ export interface NotificationSettingsSelect<T extends boolean = true> {
         content?: T;
         delay?: T;
       };
+  consentFormCopy?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+        content?: T;
+      };
   serviceReview?:
     | T
     | {
@@ -9731,7 +9770,8 @@ export interface WebappMenuSelect<T extends boolean = true> {
 export interface TaskSendBookingEmail {
   input: {
     bookingId: string;
-    type: 'confirmation' | 'aftercare' | 'review' | 'reminder-24h' | 'reminder-3h';
+    type: 'confirmation' | 'aftercare' | 'review' | 'reminder-24h' | 'reminder-3h' | 'consent-copy';
+    signedConsentId?: string | null;
   };
   output?: unknown;
 }

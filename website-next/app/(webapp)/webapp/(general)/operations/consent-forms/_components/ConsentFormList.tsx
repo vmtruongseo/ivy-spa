@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ConsentForm } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import Pagination from "@/components/admin/Pagination";
 import { FileText, CheckCircle, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye, Trash2, Edit, CheckSquare, XSquare } from 'lucide-react';
 import Link from 'next/link';
@@ -28,7 +29,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useRouter, useSearchParams } from 'next/navigation';
-import SearchInput from '@/components/admin/SearchInput';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import ConsentFormPreview from './ConsentFormPreview';
 
@@ -38,22 +38,81 @@ interface ConsentFormListProps {
   currentPage: number;
 }
 
-export default function ConsentFormList({ 
-  data, 
-  totalPages, 
+// Helper function to get form title safely
+const getFormTitle = (title: ConsentForm['title'], locale: 'en' | 'vi'): string => {
+  if (typeof title === 'string') return title;
+  return (title as any)?.[locale] || (title as any)?.en || (title as any)?.vi || 'Untitled';
+};
+
+// Helper function to get category title safely
+const getCategoryTitle = (categories: any, locale: 'en' | 'vi' = 'en'): string => {
+  if (!categories) return '-';
+
+  const extractTitle = (item: any) => {
+    if (!item) return 'Unknown';
+    if (typeof item === 'string') return item;
+
+    let title = item.title || item.name || 'Unknown';
+    if (typeof title === 'object' && title !== null) {
+      title = title[locale] || title.en || title.vi || 'Unknown';
+    }
+    return title;
+  };
+
+  if (Array.isArray(categories) && categories.length > 0) {
+    const firstTitle = extractTitle(categories[0]);
+    return categories.length > 1 ? `${firstTitle} +${categories.length - 1}` : firstTitle;
+  }
+
+  return extractTitle(categories);
+};
+
+import { useLanguage } from '@/components/features/language/LanguageContext';
+
+export default function ConsentFormList({
+  data,
+  totalPages,
   currentPage,
 }: ConsentFormListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { language } = useLanguage(); // Get current language
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [selectedForm, setSelectedForm] = useState<ConsentForm | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isBulkActionLoading, setIsBulkActionLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('query') || '');
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && selectedIds.size > 0) {
+        setSelectedIds(new Set());
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [selectedIds.size]);
+
+  const handleSearch = (query: string) => {
+    setSearchQuery(query);
+    const params = new URLSearchParams(searchParams.toString());
+    if (query.trim()) {
+      params.set('query', query.trim());
+    } else {
+      params.delete('query');
+    }
+    params.set('page', '1');
+    router.push(`?${params.toString()}`);
+  };
 
   const handleStatusFilter = (status: string | null) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (status) {
-      params.set('where[isActive][equals]', status);
+    if (status !== null) {
+      // Convert string to boolean for proper filtering
+      const isActive = status === 'true';
+      params.set('where[isActive][equals]', isActive.toString());
     } else {
       params.delete('where[isActive][equals]');
     }
@@ -80,8 +139,13 @@ export default function ConsentFormList({
   };
 
   const handleBulkDelete = async () => {
+    if (selectedIds.size === 0) {
+      toast.error('Please select templates to delete');
+      return;
+    }
+
     if (!confirm('Are you sure you want to delete the selected templates? This action cannot be undone.')) return;
-    
+
     setIsBulkActionLoading(true);
     const result = await bulkDeleteConsentForms(Array.from(selectedIds));
     setIsBulkActionLoading(false);
@@ -90,11 +154,16 @@ export default function ConsentFormList({
       toast.success('Templates deleted successfully');
       setSelectedIds(new Set());
     } else {
-      toast.error('Failed to delete templates');
+      toast.error(result.error || 'Failed to delete templates');
     }
   };
 
   const handleBulkStatusUpdate = async (isActive: boolean) => {
+    if (selectedIds.size === 0) {
+      toast.error('Please select templates to update');
+      return;
+    }
+
     setIsBulkActionLoading(true);
     const result = await bulkUpdateStatusConsentForms(Array.from(selectedIds), isActive);
     setIsBulkActionLoading(false);
@@ -103,7 +172,7 @@ export default function ConsentFormList({
       toast.success(`Templates ${isActive ? 'activated' : 'deactivated'} successfully`);
       setSelectedIds(new Set());
     } else {
-      toast.error('Failed to update templates status');
+      toast.error(result.error || 'Failed to update templates status');
     }
   };
 
@@ -113,7 +182,12 @@ export default function ConsentFormList({
         {/* Control Bar */}
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg border shadow-sm">
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <SearchInput placeholder="Search templates..." />
+            {/* TODO: Implement search functionality */}
+            {/* <SearchInput
+              placeholder="Search templates..."
+              value={searchQuery}
+              onChange={handleSearch}
+            /> */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="icon">
@@ -151,7 +225,16 @@ export default function ConsentFormList({
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <SearchInput placeholder="Search templates..." />
+          <div className="relative">
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500" />
+            <Input
+              type="search"
+              placeholder="Search templates..."
+              className="pl-8 w-full sm:w-[250px]"
+              value={searchQuery}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleSearch(e.target.value)}
+            />
+          </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon">
@@ -173,7 +256,7 @@ export default function ConsentFormList({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        
+
         <div className="flex items-center gap-2 border rounded-md p-1 bg-gray-50">
           <Button
             variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
@@ -199,44 +282,45 @@ export default function ConsentFormList({
         <div className="flex items-center justify-between bg-ivy-primary/10 p-4 rounded-lg border border-ivy-primary/20 animate-in fade-in slide-in-from-top-2">
           <div className="flex items-center gap-2">
             <span className="font-medium text-ivy-primary">{selectedIds.size} selected</span>
-            <Button 
-              variant="ghost" 
-              size="sm" 
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setSelectedIds(new Set())}
               className="text-xs text-gray-500 hover:text-gray-700"
+              title="Clear selection (Esc)"
             >
               Clear selection
             </Button>
           </div>
           <div className="flex items-center gap-2">
-            <Button 
-              variant="outline" 
-              size="sm" 
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => handleBulkStatusUpdate(true)}
               disabled={isBulkActionLoading}
               className="bg-white"
             >
               <CheckSquare className="w-4 h-4 mr-2 text-green-600" />
-              Activate
+              {isBulkActionLoading ? 'Activating...' : 'Activate'}
             </Button>
-            <Button 
-              variant="outline" 
-              size="sm" 
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => handleBulkStatusUpdate(false)}
               disabled={isBulkActionLoading}
               className="bg-white"
             >
               <XSquare className="w-4 h-4 mr-2 text-gray-500" />
-              Deactivate
+              {isBulkActionLoading ? 'Deactivating...' : 'Deactivate'}
             </Button>
-            <Button 
-              variant="destructive" 
-              size="sm" 
+            <Button
+              variant="destructive"
+              size="sm"
               onClick={handleBulkDelete}
               disabled={isBulkActionLoading}
             >
               <Trash2 className="w-4 h-4 mr-2" />
-              Delete
+              {isBulkActionLoading ? 'Deleting...' : 'Delete'}
             </Button>
           </div>
         </div>
@@ -249,13 +333,13 @@ export default function ConsentFormList({
               <CardHeader className="pb-2">
                 <div className="flex justify-between items-start">
                   <div className="flex items-center gap-3">
-                    <Checkbox 
+                    <Checkbox
                       checked={selectedIds.has(form.id)}
                       onCheckedChange={(checked) => handleSelectOne(form.id, checked as boolean)}
                     />
                     <div className="flex items-center gap-2">
                       <FileText className="w-5 h-5 text-ivy-primary" />
-                      <CardTitle className="text-base">{form.title}</CardTitle>
+                      <CardTitle className="text-base">{getFormTitle(form.title, language)}</CardTitle>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -297,9 +381,9 @@ export default function ConsentFormList({
                     <CheckCircle className="w-4 h-4" />
                     <span>Version: {form.version}</span>
                   </div>
-                  {(form as any).category && (
+                  {(form as any).requiredCategories && (form as any).requiredCategories.length > 0 && (
                     <div className="text-xs text-gray-500">
-                      Category: {typeof (form as any).category === 'object' ? (form as any).category.title : (form as any).category}
+                      Category: {getCategoryTitle((form as any).requiredCategories, language)}
                     </div>
                   )}
                 </div>
@@ -313,7 +397,7 @@ export default function ConsentFormList({
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[50px]">
-                  <Checkbox 
+                  <Checkbox
                     checked={selectedIds.size === data.length && data.length > 0}
                     onCheckedChange={(checked) => handleSelectAll(checked as boolean)}
                   />
@@ -329,7 +413,7 @@ export default function ConsentFormList({
               {data.map((form) => (
                 <TableRow key={form.id} className={selectedIds.has(form.id) ? 'bg-ivy-primary/5' : ''}>
                   <TableCell>
-                    <Checkbox 
+                    <Checkbox
                       checked={selectedIds.has(form.id)}
                       onCheckedChange={(checked) => handleSelectOne(form.id, checked as boolean)}
                     />
@@ -337,12 +421,12 @@ export default function ConsentFormList({
                   <TableCell className="font-medium">
                     <div className="flex items-center gap-2">
                       <FileText className="w-4 h-4 text-ivy-primary" />
-                      {form.title}
+                      {getFormTitle(form.title, language)}
                     </div>
                   </TableCell>
                   <TableCell>{form.version}</TableCell>
                   <TableCell>
-                    {(form as any).category ? (typeof (form as any).category === 'object' ? (form as any).category.title : (form as any).category) : '-'}
+                    {getCategoryTitle((form as any).requiredCategories, language)}
                   </TableCell>
                   <TableCell>
                     <Badge variant={form.isActive ? 'default' : 'secondary'}>
@@ -384,9 +468,15 @@ export default function ConsentFormList({
         </div>
       )}
 
-      {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
-      )}
+      {/* Pagination & Footer */}
+      <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
+        <div className="text-sm text-gray-500">
+          Showing {(currentPage - 1) * 10 + 1}-{Math.min(currentPage * 10, totalPages * 10)} (Total Pages: {totalPages})
+        </div>
+        {totalPages > 1 && (
+          <Pagination totalPages={totalPages} currentPage={currentPage} />
+        )}
+      </div>
 
       <Dialog open={!!selectedForm} onOpenChange={(open) => !open && setSelectedForm(null)}>
         <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0 gap-0">

@@ -127,14 +127,46 @@ const NotificationSettings: GlobalConfig = {
           },
         },
         {
-            name: 'delay',
-            type: 'number',
-            label: 'Send Delay (Minutes)',
-            defaultValue: 0,
-            admin: {
-                description: 'Delay sending after completion (requires job queue, currently immediate)',
-            }
+          name: 'delay',
+          type: 'number',
+          label: 'Send Delay (Minutes)',
+          defaultValue: 0,
+          admin: {
+            description: 'Delay sending after completion (requires job queue, currently immediate)',
+          }
         }
+      ],
+    },
+    {
+      name: 'consentFormCopy',
+      type: 'group',
+      label: 'Consent Form Copy (To Client)',
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Send Copy to Client',
+          defaultValue: true,
+          admin: {
+            description: 'If enabled, a copy of the signed consent form will be emailed to the client.',
+          },
+        },
+        {
+          name: 'subject',
+          type: 'text',
+          label: 'Email Subject',
+          defaultValue: 'Your Signed Consent Form - IVY Beauty & Spa',
+          localized: true,
+        },
+        {
+          name: 'content',
+          type: 'richText',
+          label: 'Email Content Template',
+          localized: true,
+          admin: {
+            description: 'Use {{customerName}}, {{serviceName}} as placeholders. The consent content will be appended.',
+          },
+        },
       ],
     },
     {

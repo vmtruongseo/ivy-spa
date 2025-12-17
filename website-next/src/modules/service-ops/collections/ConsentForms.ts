@@ -153,6 +153,7 @@ const ConsentForms: CollectionConfig = {
             { label: { en: 'Yes/No', vi: 'Có/Không' }, value: 'boolean' },
             { label: { en: 'Checkbox', vi: 'Hộp kiểm' }, value: 'checkbox' },
             { label: { en: 'Dropdown (Select)', vi: 'Danh sách chọn' }, value: 'select' },
+            { label: { en: 'Staff Select', vi: 'Chọn nhân viên' }, value: 'staff-select' },
           ],
         },
         {
@@ -214,7 +215,8 @@ const ConsentForms: CollectionConfig = {
             vi: 'Bắt buộc',
           },
         },
-        {          name: 'disabled',
+        {
+          name: 'disabled',
           type: 'checkbox',
           defaultValue: false,
           label: {
@@ -234,7 +236,28 @@ const ConsentForms: CollectionConfig = {
             description: 'If checked, this field will not be visible to the customer.',
           },
         },
-        {          name: 'mapToProfile',
+        {
+          name: 'mapToSystemField',
+          type: 'select',
+          label: {
+            en: 'Map to System Field',
+            vi: 'Ánh xạ trường hệ thống',
+          },
+          options: [
+            { label: { en: 'None', vi: 'Không' }, value: 'none' },
+            { label: { en: 'Media Consent Status', vi: 'Trạng thái đồng ý hình ảnh' }, value: 'media_consent' },
+            { label: { en: 'Client Name', vi: 'Tên khách hàng' }, value: 'client_name' },
+            { label: { en: 'Client Phone', vi: 'SĐT khách hàng' }, value: 'client_phone' },
+            { label: { en: 'Client Email', vi: 'Email khách hàng' }, value: 'client_email' },
+            { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, value: 'client_signature' },
+          ],
+          defaultValue: 'none',
+          admin: {
+            description: 'Link this question to a specific system function (e.g., used for Gallery filtering).',
+          },
+        },
+        {
+          name: 'mapToProfile',
           type: 'text',
           admin: {
             description: 'Key in Customer Profile to update (e.g., "allergies", "skinType")',

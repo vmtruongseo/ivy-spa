@@ -2,7 +2,8 @@ import { TaskConfig } from 'payload';
 
 interface SendBookingEmailInput {
   bookingId: string;
-  type: 'confirmation' | 'aftercare' | 'review' | 'reminder-24h' | 'reminder-3h';
+  type: 'confirmation' | 'aftercare' | 'review' | 'reminder-24h' | 'reminder-3h' | 'consent-copy';
+  signedConsentId?: string;
 }
 
 export const sendBookingEmailTask: TaskConfig = {
@@ -22,14 +23,25 @@ export const sendBookingEmailTask: TaskConfig = {
         { label: 'Review', value: 'review' },
         { label: 'Reminder (24h)', value: 'reminder-24h' },
         { label: 'Reminder (3h)', value: 'reminder-3h' },
+        { label: 'Consent Copy', value: 'consent-copy' },
       ],
       required: true,
     },
+    {
+      name: 'signedConsentId',
+      type: 'text',
+      required: false,
+    },
   ],
   handler: async ({ input, req }) => {
-    const { bookingId, type } = input as SendBookingEmailInput;
+    const { bookingId, type, signedConsentId } = input as SendBookingEmailInput;
 
     try {
+      // 0. Fetch Global Settings (Notification Settings)
+      const settings = await req.payload.findGlobal({
+        slug: 'notification-settings',
+      });
+
       // 1. Fetch Booking
       const booking = await req.payload.findByID({
         collection: 'bookings',
@@ -41,6 +53,63 @@ export const sendBookingEmailTask: TaskConfig = {
         return { output: { sent: false, reason: 'Booking or email not found' } };
       }
 
+      // --- New Handler for Consent Copy ---
+      if (type === 'consent-copy') {
+        if (settings.consentFormCopy?.enabled === false) {
+          return { output: { sent: false, reason: 'Consent copy disabled in settings' } };
+        }
+
+        if (!signedConsentId) {
+          return { output: { sent: false, reason: 'Missing signedConsentId' } };
+        }
+
+        const signedConsent = await req.payload.findByID({
+          collection: 'signed-consents',
+          id: signedConsentId,
+        });
+
+        // Use Template from Settings
+        const subject = settings.consentFormCopy?.subject || 'Your Signed Consent Form';
+        let contentHtml = convertLexicalToHtml(settings.consentFormCopy?.content);
+
+        // Add Consent Content Snapshot
+        const consentSnapshot = extractTextFromLexical(signedConsent.contentSnapshot);
+        // Basic formatting for the snapshot if it's plain text or we can try to render it nicer
+        // But extractTextFromLexical returns plain text. 
+        // Best to convert snapshot to HTML if possible, but for now we append as pre-formatted or new paragraphs.
+
+        // Actually, let's use a simpler approach for the snapshot:
+        // If contentSnapshot is Lexical, convert it to HTML using our helper
+        const snapshotHtml = convertLexicalToHtml(signedConsent.contentSnapshot);
+
+        contentHtml += `
+          <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+            <h3 style="color: #2B2C28;">Signed Consent Details</h3>
+            <div style="background: #f9f9f9; padding: 15px; border-radius: 5px;">
+               ${snapshotHtml}
+            </div>
+            <p style="font-size: 12px; color: #888; margin-top: 10px;">
+              Signed on: ${new Date(signedConsent.signedAt).toLocaleString()}<br/>
+              Ref: ${signedConsent.id}
+            </p>
+          </div>
+        `;
+
+        // Process Placeholders
+        const generalSettings = await req.payload.findGlobal({ slug: 'general-settings' });
+        const data = getBookingData(booking, generalSettings);
+        const finalHtml = getEmailTemplate(processTemplate(contentHtml, data), generalSettings);
+
+        await req.payload.sendEmail({
+          to: booking.customer.email,
+          subject: subject,
+          html: finalHtml,
+        });
+
+        return { output: { sent: true, type: 'consent-copy' } };
+      }
+
+      // ... Existing Logic for other types ...
       // 2. Determine Trigger Event
       let triggerEvent = '';
       switch (type) {
@@ -52,9 +121,9 @@ export const sendBookingEmailTask: TaskConfig = {
       }
 
       // 3. Fetch Template with Priority (Service > Category > Global)
-      
+
       // Extract Service and Category IDs
-      const serviceIds = Array.isArray(booking.service) 
+      const serviceIds = Array.isArray(booking.service)
         ? booking.service.map((s: any) => typeof s === 'string' ? s : s.id)
         : [typeof booking.service === 'string' ? booking.service : (booking.service as any).id];
 
@@ -67,16 +136,16 @@ export const sendBookingEmailTask: TaskConfig = {
       // Priority 1: Specific Service Template
       if (serviceIds.length > 0) {
         const { docs: serviceTemplates } = await req.payload.find({
-            collection: 'notification-templates',
-            where: {
-                and: [
-                    { triggerEvent: { equals: triggerEvent } },
-                    { active: { equals: true } },
-                    { applyTo: { equals: 'service' } },
-                    { relatedServices: { in: serviceIds } }
-                ]
-            },
-            limit: 1,
+          collection: 'notification-templates',
+          where: {
+            and: [
+              { triggerEvent: { equals: triggerEvent } },
+              { active: { equals: true } },
+              { applyTo: { equals: 'service' } },
+              { relatedServices: { in: serviceIds } }
+            ]
+          },
+          limit: 1,
         });
         if (serviceTemplates.length > 0) template = serviceTemplates[0];
       }
@@ -84,16 +153,16 @@ export const sendBookingEmailTask: TaskConfig = {
       // Priority 2: Category Template
       if (!template && categoryIds.length > 0) {
         const { docs: categoryTemplates } = await req.payload.find({
-            collection: 'notification-templates',
-            where: {
-                and: [
-                    { triggerEvent: { equals: triggerEvent } },
-                    { active: { equals: true } },
-                    { applyTo: { equals: 'category' } },
-                    { relatedCategories: { in: categoryIds } }
-                ]
-            },
-            limit: 1,
+          collection: 'notification-templates',
+          where: {
+            and: [
+              { triggerEvent: { equals: triggerEvent } },
+              { active: { equals: true } },
+              { applyTo: { equals: 'category' } },
+              { relatedCategories: { in: categoryIds } }
+            ]
+          },
+          limit: 1,
         });
         if (categoryTemplates.length > 0) template = categoryTemplates[0];
       }
@@ -101,15 +170,15 @@ export const sendBookingEmailTask: TaskConfig = {
       // Priority 3: Global Template
       if (!template) {
         const { docs: globalTemplates } = await req.payload.find({
-            collection: 'notification-templates',
-            where: {
-                and: [
-                    { triggerEvent: { equals: triggerEvent } },
-                    { active: { equals: true } },
-                    { applyTo: { equals: 'global' } }
-                ]
-            },
-            limit: 1,
+          collection: 'notification-templates',
+          where: {
+            and: [
+              { triggerEvent: { equals: triggerEvent } },
+              { active: { equals: true } },
+              { applyTo: { equals: 'global' } }
+            ]
+          },
+          limit: 1,
         });
         if (globalTemplates.length > 0) template = globalTemplates[0];
       }
@@ -121,7 +190,7 @@ export const sendBookingEmailTask: TaskConfig = {
       }
 
       if (!template) {
-         return { output: { sent: false, reason: `No template or default found for trigger: ${triggerEvent}` } };
+        return { output: { sent: false, reason: `No template or default found for trigger: ${triggerEvent}` } };
       }
 
       // 4. Send Notifications based on Template Channels
@@ -183,81 +252,81 @@ export const sendBookingEmailTask: TaskConfig = {
 // --- Helper Functions ---
 
 function getDefaultTemplate(triggerEvent: string): any {
-    const defaults: Record<string, any> = {
-        'booking-confirmation': {
-            triggerEvent: 'booking-confirmation',
-            channels: ['email', 'push'],
-            email: {
-                subject: 'Booking Confirmed - IVY Beauty & Spa',
-                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Dear {{customerName}}, your appointment for {{serviceName}} at {{startTime}} is confirmed.' }] }] } }
-            },
-            push: {
-                title: 'Booking Confirmed ✅',
-                content: 'Your appointment for {{serviceName}} is confirmed.'
-            }
-        },
-        'booking-completed': {
-            triggerEvent: 'booking-completed',
-            channels: ['email', 'push'],
-            email: {
-                subject: 'Thank you for visiting IVY Beauty & Spa',
-                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, thank you for visiting! Please check below for aftercare instructions.' }] }] } }
-            },
-            push: {
-                title: 'Thank You! 🌸',
-                content: 'Thanks for visiting! Check your email for aftercare instructions.'
-            }
-        },
-        'review-request': {
-            triggerEvent: 'review-request',
-            channels: ['email', 'push'],
-            email: {
-                subject: 'How was your experience?',
-                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, we would love to hear your feedback. Please click the link below to review your experience.' }] }] } }
-            },
-            push: {
-                title: 'Rate Your Experience ⭐',
-                content: 'How was your visit? Tap to leave a review.'
-            }
-        },
-        'booking-reminder-24h': {
-            triggerEvent: 'booking-reminder-24h',
-            channels: ['email', 'push'],
-            email: {
-                subject: 'Appointment Reminder (24h)',
-                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, this is a reminder for your appointment tomorrow at {{startTime}}.' }] }] } }
-            },
-            push: {
-                title: 'Appointment Tomorrow ⏰',
-                content: 'Reminder: You have an appointment tomorrow at {{startTime}}'
-            }
-        },
-        'booking-reminder-3h': {
-            triggerEvent: 'booking-reminder-3h',
-            channels: ['email', 'push'],
-            email: {
-                subject: 'Appointment Reminder (3h)',
-                content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, your appointment is in 3 hours at {{startTime}}.' }] }] } }
-            },
-            push: {
-                title: 'Appointment Soon ⏰',
-                content: 'Reminder: Your appointment is in 3 hours at {{startTime}}'
-            }
-        }
-    };
+  const defaults: Record<string, any> = {
+    'booking-confirmation': {
+      triggerEvent: 'booking-confirmation',
+      channels: ['email', 'push'],
+      email: {
+        subject: 'Booking Confirmed - IVY Beauty & Spa',
+        content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Dear {{customerName}}, your appointment for {{serviceName}} at {{startTime}} is confirmed.' }] }] } }
+      },
+      push: {
+        title: 'Booking Confirmed ✅',
+        content: 'Your appointment for {{serviceName}} is confirmed.'
+      }
+    },
+    'booking-completed': {
+      triggerEvent: 'booking-completed',
+      channels: ['email', 'push'],
+      email: {
+        subject: 'Thank you for visiting IVY Beauty & Spa',
+        content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, thank you for visiting! Please check below for aftercare instructions.' }] }] } }
+      },
+      push: {
+        title: 'Thank You! 🌸',
+        content: 'Thanks for visiting! Check your email for aftercare instructions.'
+      }
+    },
+    'review-request': {
+      triggerEvent: 'review-request',
+      channels: ['email', 'push'],
+      email: {
+        subject: 'How was your experience?',
+        content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, we would love to hear your feedback. Please click the link below to review your experience.' }] }] } }
+      },
+      push: {
+        title: 'Rate Your Experience ⭐',
+        content: 'How was your visit? Tap to leave a review.'
+      }
+    },
+    'booking-reminder-24h': {
+      triggerEvent: 'booking-reminder-24h',
+      channels: ['email', 'push'],
+      email: {
+        subject: 'Appointment Reminder (24h)',
+        content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, this is a reminder for your appointment tomorrow at {{startTime}}.' }] }] } }
+      },
+      push: {
+        title: 'Appointment Tomorrow ⏰',
+        content: 'Reminder: You have an appointment tomorrow at {{startTime}}'
+      }
+    },
+    'booking-reminder-3h': {
+      triggerEvent: 'booking-reminder-3h',
+      channels: ['email', 'push'],
+      email: {
+        subject: 'Appointment Reminder (3h)',
+        content: { root: { children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Hi {{customerName}}, your appointment is in 3 hours at {{startTime}}.' }] }] } }
+      },
+      push: {
+        title: 'Appointment Soon ⏰',
+        content: 'Reminder: Your appointment is in 3 hours at {{startTime}}'
+      }
+    }
+  };
 
-    return defaults[triggerEvent] || null;
+  return defaults[triggerEvent] || null;
 }
 
 function getBookingData(booking: any, generalSettings?: any): Record<string, string> {
   const serviceName = Array.isArray(booking.service)
     ? booking.service.map((s: any) => s.name).join(', ')
     : booking.service?.name || 'Service';
-  
+
   const locationName = typeof booking.location === 'object' ? booking.location?.name : 'IVY Spa';
   const locationAddress = typeof booking.location === 'object' ? booking.location?.address : generalSettings?.address || '';
-  const startTime = new Date(booking.startTime).toLocaleString('en-US', { 
-    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric' 
+  const startTime = new Date(booking.startTime).toLocaleString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric'
   });
 
   return {
@@ -277,7 +346,7 @@ function getBookingData(booking: any, generalSettings?: any): Record<string, str
 async function sendEmail(booking: any, req: any, template: any, generalSettings?: any) {
   const data = getBookingData(booking, generalSettings);
   const subject = processTemplate(template.email.subject || 'Notification', data);
-  
+
   let contentHtml = convertLexicalToHtml(template.email.content);
   contentHtml = processTemplate(contentHtml, data);
 
@@ -300,7 +369,7 @@ async function sendEmail(booking: any, req: any, template: any, generalSettings?
 }
 
 async function getInstructions(req: any, type: 'pre-treatment' | 'post-treatment', booking: any) {
-  const serviceIds = Array.isArray(booking.service) 
+  const serviceIds = Array.isArray(booking.service)
     ? booking.service.map((s: any) => typeof s === 'string' ? s : s.id)
     : [typeof booking.service === 'string' ? booking.service : booking.service.id];
 
@@ -315,10 +384,10 @@ async function getInstructions(req: any, type: 'pre-treatment' | 'post-treatment
         { type: { equals: type } },
         { active: { equals: true } },
         {
-            or: [
-                { relatedServices: { in: serviceIds } },
-                { category: { in: categoryIds } }
-            ]
+          or: [
+            { relatedServices: { in: serviceIds } },
+            { category: { in: categoryIds } }
+          ]
         }
       ],
     },
@@ -376,23 +445,23 @@ function getEmailTemplate(content: string, generalSettings?: any): string {
 }
 
 async function sendPushNotification(req: any, userId: string, title: string, body: string, url?: string) {
-    try {
-        await req.payload.create({
-            collection: 'notifications',
-            data: {
-                title,
-                body,
-                type: 'transactional',
-                targetType: 'user',
-                targetUsers: [userId],
-                status: 'sent',
-                sentAt: new Date().toISOString(),
-                link: url
-            },
-        });
-    } catch (error) {
-        req.payload.logger.error(`Failed to send push notification to user ${userId}: ${error}`);
-    }
+  try {
+    await req.payload.create({
+      collection: 'notifications',
+      data: {
+        title,
+        body,
+        type: 'transactional',
+        targetType: 'user',
+        targetUsers: [userId],
+        status: 'sent',
+        sentAt: new Date().toISOString(),
+        link: url
+      },
+    });
+  } catch (error) {
+    req.payload.logger.error(`Failed to send push notification to user ${userId}: ${error}`);
+  }
 }
 
 function convertLexicalToHtml(content: any): string {

@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json([]);
     }
 
-    const categoryId = typeof service.category === 'object' ? service.category?.id : service.category;
+    const categoryId = service.category && typeof service.category === 'object' ? service.category.id : service.category;
 
     // 2. Find forms matching: All Services OR Specific Service OR Specific Category
     const whereConditions: any[] = [

@@ -1,3 +1,4 @@
+
 import { getPayloadClient } from '../lib/payload';
 import { Payload } from 'payload';
 
@@ -16,7 +17,7 @@ const createLexicalContent = (text: string) => {
       return parts.map(part => {
         if (part.startsWith('**') && part.endsWith('**')) {
           return {
-            type: 'text' as const,
+            type: 'text',
             text: part.slice(2, -2), // Remove **
             detail: 0,
             format: 1, // 1 = Bold
@@ -26,7 +27,7 @@ const createLexicalContent = (text: string) => {
           };
         }
         return {
-          type: 'text' as const,
+          type: 'text',
           text: part,
           detail: 0,
           format: 0,
@@ -38,64 +39,71 @@ const createLexicalContent = (text: string) => {
     };
 
     if (trimmedLine.startsWith('#### ')) {
-       children.push({
+      children.push({
         type: 'heading',
         tag: 'h4',
-        format: '' as const,
+        format: '',
         indent: 0,
         version: 1,
-        direction: 'ltr' as const
+        children: processInlineFormatting(trimmedLine.replace(/^####\s+/, '')),
+        direction: 'ltr'
       });
     } else if (trimmedLine.startsWith('### ')) {
       children.push({
         type: 'heading',
         tag: 'h3',
-        format: '' as const,
+        format: '',
         indent: 0,
         version: 1,
-        direction: 'ltr' as const
+        children: processInlineFormatting(trimmedLine.replace(/^###\s+/, '')),
+        direction: 'ltr'
       });
     } else if (trimmedLine.startsWith('## ')) {
-       children.push({
+      children.push({
         type: 'heading',
         tag: 'h2',
-        format: '' as const,
+        format: '',
         indent: 0,
         version: 1,
-        direction: 'ltr' as const
+        children: processInlineFormatting(trimmedLine.replace(/^##\s+/, '')),
+        direction: 'ltr'
       });
     } else if (trimmedLine.startsWith('# ')) {
-       children.push({
+      children.push({
         type: 'heading',
         tag: 'h1',
-        format: '' as const,
+        format: '',
         indent: 0,
         version: 1,
-        direction: 'ltr' as const
+        children: processInlineFormatting(trimmedLine.replace(/^#\s+/, '')),
+        direction: 'ltr'
       });
     } else if (trimmedLine.match(/^\d+\.\s/)) { // Numbered list detection (simple)
-        children.push({
-            type: 'paragraph',
-            format: '' as const,
-            indent: 0,
-            version: 1,
-            direction: 'ltr' as const
-        });
+      children.push({
+        type: 'paragraph',
+        format: '',
+        indent: 0,
+        version: 1,
+        children: processInlineFormatting(trimmedLine),
+        direction: 'ltr'
+      });
     } else if (trimmedLine.startsWith('* ')) { // Bullet point detection (simple)
-        children.push({
-            type: 'paragraph', // Using paragraph for simplicity, can be upgraded to listitem later
-            format: '' as const,
-            indent: 0,
-            version: 1,
-            direction: 'ltr' as const
-        });
+      children.push({
+        type: 'paragraph',
+        format: '',
+        indent: 0,
+        version: 1,
+        children: processInlineFormatting(trimmedLine),
+        direction: 'ltr'
+      });
     } else {
       children.push({
         type: 'paragraph',
-        format: '' as const,
+        format: '',
         indent: 0,
         version: 1,
-        direction: 'ltr' as const
+        children: processInlineFormatting(trimmedLine),
+        direction: 'ltr'
       });
     }
   }
@@ -103,1241 +111,1312 @@ const createLexicalContent = (text: string) => {
   return {
     root: {
       type: 'root',
-      format: '' as const,
+      format: '',
       indent: 0,
       version: 1,
-      direction: 'ltr' as const
+      children: children,
+      direction: 'ltr'
     }
   };
 };
 
-const forms = [
-  // 1. ACNE TREATMENT / CHEMICAL PEEL
+export const forms = [
+  // 1. Acne Treatment / Chemical Peel
   {
-    title: 'Acne Treatment / Chemical Peel Consent Form',
-    description: createLexicalContent('Client Intake & Consent Form for Acne Treatment and Chemical Peel procedures.'),
-    mediaConsentScope: 'internal' as const,
-    content: createLexicalContent(`
-### TREATMENT DESCRIPTION
-**Acne Treatment:** May involve cleansing, exfoliation, extraction, LED light, and spot treatment serums to reduce acne and inflammation.
-**Chemical Peel:** Uses professional-grade exfoliating acids to improve skin texture, treat acne scars, reduce pigmentation and boost radiance. Peel depth varies per skin condition.
+    title: { en: 'Acne Treatment / Chemical Peel Consent Form', vi: 'Biểu mẫu cam kết điều trị mụn / Peel da' },
+    description: {
+      en: createLexicalContent('Consent form for Acne Treatment and Chemical Peel procedures.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho các quy trình điều trị mụn và Peel da.')
+    },
+    mediaConsentScope: 'none',
+    categorySlugs: ['acne-treatment'],
+    content: {
+      en: createLexicalContent(`
+### 3. TREATMENT OVERVIEW
+
+#### Acne Treatment
+Includes cleansing, exfoliation, manual extractions, LED light therapy, and active serums. Designed to reduce breakouts, control oil, and minimize inflammation.
+
+#### Chemical Peel
+Utilizes professional-grade exfoliating acids to treat acne, pigmentation, dullness, and uneven texture. Peel strength and type will be selected based on your skin condition.
 
 ### EXTRACTION NOTICE
+Manual extraction applies pressure to release clogged pores and may result in temporary **redness, swelling, or sensitivity**, which is a **normal and expected** skin response.
 
-### RISKS & SIDE EFFECTS
-* Redness, irritation, flaking or peeling
-* Sensitivity to sun and skincare products
-* Possible pigmentation changes or acne flare-ups
-* Risk of allergic reactions or prolonged healing if aftercare is not followed
+### 5. POTENTIAL RISKS & SIDE EFFECTS
+* Temporary redness, tingling, peeling, or tightness
+* Increased sun sensitivity and temporary hyper/hypopigmentation
+* Risk of acne purging or flare-ups in early sessions
+* Risk of allergic reaction or delayed healing if aftercare is not followed
 
-### CLIENT RESPONSIBILITIES & AFTERCARE
-* Avoid sun exposure and always use sunscreen
-* Do not pick or exfoliate the treated skin
-* Use recommended products only
-* Avoid sweating, saunas, or hot showers for 24-48 hours
+### 6. CLIENT RESPONSIBILITIES & AFTERCARE
+* Avoid direct sun exposure for at least 7 days; wear SPF 30+ daily
+* Do not pick, peel, or exfoliate the treated area
+* Use only products recommended by IVY Beauty & Spa
+* Avoid sweating, gym, saunas, or hot water (24–48 hours)
+* Avoid makeup for 24 hours post-treatment (or as advised)
+* Contact the spa if you experience unusual or prolonged reactions
 
-### CONSENT & RELEASE
-* I confirm all provided information is accurate.
-* I understand the nature, risks, and expected outcomes of the treatment selected.
-* I release Ivy Spa & Beauty and its staff from liability for any reactions or results due to undisclosed conditions or failure to follow aftercare.
-* I understand results vary and multiple sessions may be required.
+### 8. INFORMED CONSENT & RELEASE
+By signing below, I confirm that:
+* All information provided is true and complete to the best of my knowledge
+* I understand the **nature, risks, benefits, and alternatives** of the selected treatment
+* I understand **results vary**, and multiple sessions may be necessary
+* I release IVY Beauty & Spa and its staff from any liability resulting from **undisclosed medical conditions, improper aftercare, or known risks** of the procedure
+* I understand this is a cosmetic procedure and **not a substitute for medical treatment**
     `),
+      vi: createLexicalContent(`
+### 3. MÔ TẢ ĐIỀU TRỊ
 
+#### Trị mụn
+Bao gồm làm sạch, tẩy tế bào chết, nặn mụn, chiếu đèn LED và serum chuyên sâu. Giúp giảm mụn, kiểm soát dầu và giảm viêm.
 
+#### Peel da
+Sử dụng axit chuyên dụng để điều trị mụn, nám, sạm da và cải thiện kết cấu da.
 
+### 5. RỦI RO & TÁC DỤNG PHỤ
+* Đỏ da tạm thời, châm chích, bong tróc
+* Da nhạy cảm hơn với ánh nắng
+* Nguy cơ đẩy mụn trong các buổi đầu
 
-    `),
+### 6. TRÁCH NHIỆM KHÁCH HÀNG & CHĂM SÓC SAU ĐIỀU TRỊ
+* Tránh nắng trực tiếp ít nhất 7 ngày
+* Không cạy, bóc vảy
+* Chỉ sử dụng sản phẩm được chỉ định
+    `)
+    },
     intakeFields: [
-      { label: 'Staff Notes', type: 'textarea' as const, required: false },
-      { label: 'Record Date', type: 'date' as const, required: true },
+      // 1. Staff Use
+      { label: { en: 'Record Date', vi: 'Ngày ghi' }, type: 'date', required: true },
+      { label: { en: 'Staff Notes', vi: 'Ghi chú nhân viên' }, type: 'textarea', required: false },
       {
-        label: 'Treatment Type',
-        type: 'checkbox' as const,
+        label: { en: 'Select Treatment Type', vi: 'Chọn loại điều trị' },
+        type: 'select',
         required: true,
         options: [
-          { label: 'Acne Treatment', value: 'acne_treatment' },
-          { label: 'Chemical Peel', value: 'chemical_peel' }
+          { label: { en: 'Acne Treatment', vi: 'Trị mụn' }, value: 'acne_treatment' },
+          { label: { en: 'Chemical Peel', vi: 'Peel da' }, value: 'chemical_peel' }
         ]
       },
-      { label: 'Technician', type: 'text' as const, required: false },
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email Address', type: 'text' as const, required: true },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
-      { label: 'Date of Treatment', type: 'date' as const, required: true },
+      { label: { en: 'Assigned Technician', vi: 'Kỹ thuật viên' }, type: 'staff-select', required: false },
+
+      // 2. Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Email Address', vi: 'Email' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+      { label: { en: 'Date of Treatment', vi: 'Ngày điều trị' }, type: 'date', required: true },
+
+      // 4. Medical History Header
+      { label: 'SECTION: 4. MEDICAL HISTORY', type: 'text', required: false, isInternal: false }, // Header only
       {
-        label: 'Medical History (Check all that apply)',
-        type: 'checkbox' as const,
+        label: { en: 'Have you had or currently have any of the following? (Check all that apply)', vi: 'Tiền sử bệnh lý (Chọn tất cả mục phù hợp)' },
+        type: 'checkbox',
         required: false,
         options: [
-          { label: 'Used Accutane (past 6 months)', value: 'accutane' },
-          { label: 'Active cold sores / herpes simplex', value: 'herpes' },
-          { label: 'Broken or inflamed skin in treatment area', value: 'sensitive_skin' },
-          { label: 'Allergies to skincare products / acids', value: 'allergies' },
-          { label: 'Currently pregnant or breastfeeding', value: 'pregnancy' },
-          { label: 'Autoimmune disease or immunosuppressants', value: 'autoimmune' },
-          { label: 'History of keloid scars or poor wound healing', value: 'keloids' }
+          { label: { en: 'Used Accutane (past 6 months)', vi: 'Dùng Accutane (6 tháng qua)' }, value: 'accutane' }
         ]
       },
-      { label: 'If any are checked, please describe', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-            { label: 'Internal records only', value: 'internal' },
-            { label: 'Marketing and educational purposes', value: 'marketing' },
-            { label: 'I do NOT consent', value: 'no_consent' }
-        ]
-      },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
+
+      // 8. Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
     ]
   },
 
-  // 2. BOTOX & FILLER
+  // 2. Body Massage & Head Spa
   {
-    title: '',
+    title: { en: 'Body Massage & Head Spa Consent Form', vi: 'Biểu mẫu cam kết Massage Body & Gội đầu' },
     description: {
-        createLexicalContent('Client Intake & Consent Form for Botox and Dermal Filler procedures.')
+      en: createLexicalContent('Consent form for Body Massage and Head Spa services.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho dịch vụ Massage Body và Gội đầu dưỡng sinh.')
     },
-    mediaConsentScope: 'internal' as const,
+    mediaConsentScope: 'none',
+    categorySlugs: ['relaxing-massage', 'relaxing-head-spa'],
     content: {
-### TREATMENT DESCRIPTION
-**Botox:** Works by temporarily relaxing targeted muscles to reduce fine lines and wrinkles.
-**Fillers:** Add volume and contour using injectable gel (e.g., hyaluronic acid).
+      en: createLexicalContent(`
+### 5. CLIENT CONSENT
 
-### PROCEDURE UNDERSTANDING & EXPECTATIONS
-* Results are temporary: Botox lasts 3-4 months, fillers may last 6-12 months
-* Results vary depending on age, lifestyle, metabolism, and product used
+#### BODY MASSAGE & HEAD SPA
+* I voluntarily consent to receive **Body Massage** and/or **Traditional Head Spa** at IVY Beauty & Spa
+* I understand that these services involve **professional therapeutic touch**, use of **spa-grade products**, **water** (for head spa), and **manual techniques**
+* I understand that **mild soreness or sensitivity** may occur post-treatment
+* I confirm that I have **disclosed all relevant health information and allergies**
+* I understand that this is a **wellness and relaxation service**, not a medical treatment
+* I agree to **follow all aftercare advice** provided by the therapist
+* I understand I will be **properly draped** during massage and that **hair will be wet** during head spa
+* I acknowledge that **insurance billing is not provided** by the spa
+
+#### CONSENT FOR PROFESSIONAL TOUCH
+* I consent to necessary physical contact during massage and hair spa in a **professional, respectful, and confidential manner**
+
+### CLIENT ACKNOWLEDGEMENT
+By signing below, I confirm that:
+* I have read and understood this form
+* I had the opportunity to ask questions
+* I voluntarily consent to receive the selected services
+      `),
+      vi: createLexicalContent(`
+### CAM KẾT KHÁCH HÀNG
+Tôi thừa nhận rằng tôi đã tự nguyện chọn thực hiện liệu trình massage body và/hoặc gội đầu dưỡng sinh do Ivy Spa & Beauty cung cấp.
+
+#### ĐỒNG Ý TIẾP XÚC CHUYÊN NGHIỆP
+Tôi đồng ý với các tiếp xúc vật lý cần thiết trong quá trình massage và gội đầu một cách chuyên nghiệp, tôn trọng và bảo mật.
+      `)
+    },
+    intakeFields: [
+      // 1. Staff Use
+      { label: { en: 'Record Date', vi: 'Ngày ghi' }, type: 'date', required: true },
+      { label: { en: 'Esthetician / Therapist', vi: 'Kỹ thuật viên' }, type: 'staff-select', required: false },
+      {
+        label: { en: 'Treatment Type', vi: 'Loại dịch vụ' },
+        type: 'select',
+        required: true,
+        options: [
+          { label: { en: 'Body Massage', vi: 'Massage Body' }, value: 'body_massage' },
+          { label: { en: 'Head Spa', vi: 'Gội đầu dưỡng sinh' }, value: 'head_spa' },
+          { label: { en: 'Both', vi: 'Cả hai' }, value: 'both' }
+        ]
+      },
+      { label: { en: 'Staff Notes', vi: 'Ghi chú nhân viên' }, type: 'textarea', required: false },
+
+      // 2. Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Email Address', vi: 'Email' }, type: 'text', required: true },
+      { label: { en: 'Emergency Contact Name', vi: 'Liên hệ khẩn cấp (Tên)' }, type: 'text', required: false },
+      { label: { en: 'Emergency Contact Phone', vi: 'Liên hệ khẩn cấp (SĐT)' }, type: 'text', required: false },
+
+      // 3. Client Questionnaire Header
+      { label: 'SECTION: 3. CLIENT QUESTIONNAIRE', type: 'text', required: false, isInternal: false },
+      {
+        label: { en: 'How did you hear about IVY Beauty & Spa?', vi: 'Bạn biết đến chúng tôi qua đâu?' },
+        type: 'checkbox',
+        required: false,
+        options: [
+          { label: { en: 'Referral from family/friends', vi: 'Giới thiệu' }, value: 'referral' },
+          { label: { en: 'Google / Search Engine', vi: 'Google' }, value: 'google' },
+          { label: { en: 'Social Media (Facebook, Instagram, TikTok…)', vi: 'Mạng xã hội' }, value: 'social' },
+          { label: { en: 'Online Ads', vi: 'Quảng cáo online' }, value: 'online_ads' },
+          { label: { en: 'Walk-in / Passed by', vi: 'Vãng lai' }, value: 'walkin' },
+          { label: { en: 'Previous visit', vi: 'Đã từng đến' }, value: 'previous' }
+        ]
+      },
+      { label: { en: 'Have you received massage therapy or head spa before?', vi: 'Đã từng massage/gội đầu chưa?' }, type: 'boolean', required: true },
+      { label: { en: 'Are you currently taking any medication?', vi: 'Bạn có đang dùng thuốc không?' }, type: 'boolean', required: true },
+      { label: { en: 'If yes, please list', vi: 'Nếu có, vui lòng liệt kê' }, type: 'text', required: false },
+      { label: { en: 'Do you exercise regularly?', vi: 'Bạn có tập thể dục thường xuyên không?' }, type: 'boolean', required: true },
+
+      // 4. Health Conditions Header
+      { label: 'SECTION: 4. HEALTH CONDITIONS', type: 'text', required: false, isInternal: false },
+      {
+        label: { en: 'Please check any that apply to you currently or recently', vi: 'Tình trạng sức khỏe (Hiện tại/Gần đây)' },
+        type: 'checkbox',
+        required: false,
+        options: [
+          { label: { en: 'Neck injury', vi: 'Chấn thương cổ' }, value: 'neck_injury' },
+          { label: { en: 'Pregnancy', vi: 'Mang thai' }, value: 'pregnancy' },
+          { label: { en: 'Headaches', vi: 'Đau đầu' }, value: 'headaches' },
+          { label: { en: 'Diabetes', vi: 'Tiểu đường' }, value: 'diabetes' },
+          { label: { en: 'Recent surgery', vi: 'Phẫu thuật gần đây' }, value: 'surgery' },
+          { label: { en: 'Skin allergies / Sensitivities', vi: 'Dị ứng da' }, value: 'allergies' },
+          { label: { en: 'Varicose veins', vi: 'Giãn tĩnh mạch' }, value: 'varicose_veins' },
+          { label: { en: 'High/Low blood pressure', vi: 'Huyết áp Cao/Thấp' }, value: 'bp_issues' },
+          { label: { en: 'Sinus congestion', vi: 'Nghẹt mũi xoang' }, value: 'sinus' },
+          { label: { en: 'Emotional stress/grief', vi: 'Căng thẳng/Buồn phiền' }, value: 'stress' },
+          { label: { en: 'Blood clots / Phlebitis', vi: 'Cục máu đông' }, value: 'clots' },
+          { label: { en: 'Cold/Flu within 24hrs', vi: 'Cảm/Cúm gần đây' }, value: 'cold_flu' },
+          { label: { en: 'Alcohol within 24hrs', vi: 'Uống rượu bia gần đây' }, value: 'alcohol' },
+          { label: { en: 'Infection / Fever', vi: 'Nhiễm trùng / Sốt' }, value: 'infection' },
+          { label: { en: 'Osteoporosis', vi: 'Loãng xương' }, value: 'osteoporosis' },
+          { label: { en: 'Chronic pain / Sports injury', vi: 'Đau mãn tính / Chấn thương thể thao' }, value: 'chronic_pain' },
+          { label: { en: 'Open wounds / Bruising', vi: 'Vết thương hở / Bầm tím' }, value: 'open_wounds' },
+          { label: { en: 'Ear/Nose/Eye issues (past 2 years)', vi: 'Vấn đề Tai/Mũi/Họng' }, value: 'ent_issues' }
+        ]
+      },
+      { label: { en: 'Other conditions (please specify)', vi: 'Tình trạng khác' }, type: 'textarea', required: false },
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
+    ]
+  },
+
+  // 3. Botox & Dermal Filler
+  {
+    title: { en: 'Botox & Dermal Filler Consent Form', vi: 'Biểu mẫu cam kết Botox & Filler' },
+    description: {
+      en: createLexicalContent('Consent form for Botox and Dermal Filler injections.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho dịch vụ tiêm Botox và Filler.')
+    },
+    mediaConsentScope: 'none',
+    categorySlugs: ['skin-treatment'],
+    content: {
+      en: createLexicalContent(`
+### 4. PROCEDURE UNDERSTANDING & EXPECTATIONS
+* I understand that **Botox** works by temporarily relaxing targeted muscles to reduce fine lines and wrinkles.
+* I understand that **Fillers** add volume and contour using injectable gel (e.g., hyaluronic acid).
+* I understand results are **temporary**:
+    * Botox typically lasts **3–4 months**
+    * Fillers may last **6–12 months** depending on area and product used
+* Results vary depending on **age, lifestyle, metabolism, and product** used
 * Multiple sessions may be necessary to achieve or maintain desired outcome
-* No guarantees are made regarding specific outcomes
+* I understand that **no guarantees** are made regarding specific outcomes
 
-### POSSIBLE SIDE EFFECTS & COMPLICATIONS
+### 5. POSSIBLE SIDE EFFECTS & COMPLICATIONS
 * Redness, swelling, or bruising at injection site
 * Tenderness, itching, or small lumps
 * Headache, flu-like symptoms (Botox)
 * Asymmetry or over/under-correction
 * Infection or delayed healing
-* Allergic reaction or vascular occlusion (rare, filler only)
+* Allergic reaction or vascular occlusion (rare, filler only – requires urgent care)
+* Migration or nodule formation (filler)
+* Temporary muscle weakness (Botox)
+* **If any unusual symptoms occur, I agree to contact IVY Beauty & Spa or seek medical attention immediately.**
 
-### BEFORE & AFTERCARE INSTRUCTIONS
+### 6. BEFORE & AFTERCARE INSTRUCTIONS
 **Before Treatment:**
 * Avoid alcohol, aspirin, NSAIDs, fish oil, or Vitamin E for 48 hours prior
 * Avoid dental procedures 2 weeks before/after filler
+* Arrive with clean, makeup-free skin
 
 **After Treatment:**
-* Do not touch, massage, or apply pressure to the treated area for 6-24 hours
-* Avoid strenuous exercise, heat (sauna/steam), and alcohol for 24-48 hours
+* Do not touch, massage, or apply pressure to the treated area for 6–24 hours
+* Avoid strenuous exercise, heat (sauna/steam), and alcohol for 24–48 hours
 * Remain upright 4 hours post Botox
 * Apply cold compress if needed for swelling or bruising
 * Avoid facials, massage, or laser in the treated area for at least 1 week
+* Contact clinic immediately if signs of skin discoloration, pain, or vision issues occur
 
-### CONSENT & LIABILITY WAIVER
-* I have read and understood the nature, benefits, risks, alternatives, and post-care requirements
-* I voluntarily consent to the administration of Botulinum Toxin and/or Dermal Filler
-* I understand this is a cosmetic procedure and not medically necessary
-* I understand no refunds will be given for completed treatments
-* I release Ivy Spa & Beauty and its staff from liability related to adverse outcomes from undisclosed conditions or failure to follow aftercare
-    `),
+### 8. INFORMED CONSENT & LIABILITY WAIVER
+By signing below, I confirm that:
+* I have read and understood the **nature, benefits, risks, alternatives**, and post-care requirements of the treatment(s)
+* I voluntarily consent to the administration of **Botulinum Toxin and/or Dermal Filler**
+* I understand this is a **cosmetic procedure** and not medically necessary
+* I understand **no refunds** will be given for completed treatments
+* I have had the opportunity to ask all questions and received satisfactory answers
+* I release IVY Beauty & Spa and its staff from any liability related to **adverse outcomes from undisclosed conditions or failure to follow aftercare**
+      `),
+      vi: createLexicalContent(`
+### HIỂU VỀ QUY TRÌNH & KỲ VỌNG
+* **Botox:** Làm thư giãn tạm thời cơ mục tiêu để giảm nếp nhăn (kéo dài 3-4 tháng).
+* **Fillers:** Thêm thể tích và đường nét bằng gel tiêm (kéo dài 6-12 tháng).
 
-
-
-
-
-    `)
+### TÁC DỤNG PHỤ CÓ THỂ XẢY RA
+* Đỏ, sưng, bầm tím, đau hoặc ngứa.
+* Đau đầu/triệu chứng giống cúm (Botox).
+* Hiếm gặp: Nhiễm trùng, không đối xứng, phản ứng dị ứng hoặc tắc mạch (filler).
+      `)
     },
     intakeFields: [
-      { label: 'Staff Notes', type: 'textarea' as const, required: false },
-      { label: 'Record Date', type: 'date' as const, required: true },
-      { label: 'Practitioner', type: 'text' as const, required: false },
+      // 1. Staff Use
+      { label: { en: 'Record Date', vi: 'Ngày ghi' }, type: 'date', required: true },
+      { label: { en: 'Practitioner', vi: 'Bác sĩ/KTV' }, type: 'staff-select', required: false },
       {
-        label: '',
-        type: 'checkbox' as const,
+        label: { en: 'Treatment Performed', vi: 'Dịch vụ thực hiện' },
+        type: 'checkbox',
         required: true,
         options: [
-          { label: 'Botox / Dysport (Botulinum Toxin)', value: 'botox' },
-          { label: 'Hyaluronic Acid Filler', value: 'filler' }
+          { label: { en: 'Botox / Dysport (Botulinum Toxin)', vi: 'Botox / Dysport' }, value: 'botox' },
+          { label: { en: 'Hyaluronic Acid Filler (e.g. Juvederm, Restylane)', vi: 'Filler HA' }, value: 'filler' }
         ]
       },
-      { label: 'Treatment Area(s)', type: 'text' as const, required: false },
-      { label: 'Batch / Lot Number', type: 'text' as const, required: false },
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email Address', type: 'text' as const, required: true },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
-      { label: 'Date of Treatment', type: 'date' as const, required: true },
+      { label: { en: 'Treatment Area(s)', vi: 'Vùng điều trị' }, type: 'text', required: false },
+      { label: { en: 'Batch / Lot Number (optional)', vi: 'Số lô (tùy chọn)' }, type: 'text', required: false },
+
+      // 2. Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Email Address', vi: 'Email' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+      { label: { en: 'Date of Treatment', vi: 'Ngày điều trị' }, type: 'date', required: true },
+
+      // 3. Medical History Header
+      { label: 'SECTION: 3. MEDICAL HISTORY', type: 'text', required: false, isInternal: false },
       {
-        label: '',
-        type: 'checkbox' as const,
+        label: { en: 'Please check all that apply:', vi: 'Tiền sử bệnh lý (Chọn tất cả)' },
+        type: 'checkbox',
         required: false,
         options: [
-          { label: 'Pregnant or breastfeeding', value: 'pregnancy' },
-          { label: 'History of severe allergies or anaphylaxis', value: 'allergies' },
-          { label: 'Allergies to lidocaine, botulinum toxin, or dermal fillers', value: 'drug_allergies' },
-          { label: 'Neuromuscular disorders (myasthenia gravis, ALS)', value: 'neuromuscular' },
-          { label: 'Autoimmune diseases or immunosuppressive therapy', value: 'autoimmune' },
-          { label: 'Blood-thinning medications or bleeding disorders', value: 'blood_thinners' },
-          { label: 'History of cold sores (herpes simplex)', value: 'herpes' },
-          { label: 'Facial surgery, trauma, or implants', value: 'facial_surgery' },
-          { label: 'Dental procedures within 2 weeks', value: 'dental' },
-          { label: 'Skin infections, rashes, or acne in treatment area', value: 'skin_infections' },
-          { label: 'Previous Botox/Filler complications', value: 'previous_complications' }
+          { label: { en: 'Pregnant or breastfeeding', vi: 'Mang thai/Cho con bú' }, value: 'pregnancy' },
+          { label: { en: 'History of severe allergies or anaphylaxis', vi: 'Dị ứng nặng/Sốc phản vệ' }, value: 'severe_allergies' },
+          { label: { en: 'Allergies to lidocaine, botulinum toxin, or dermal fillers', vi: 'Dị ứng Lidocaine/Botox/Filler' }, value: 'product_allergies' },
+          { label: { en: 'Neuromuscular disorders (e.g., myasthenia gravis, ALS)', vi: 'Rối loạn thần kinh cơ' }, value: 'neuromuscular' },
+          { label: { en: 'Autoimmune diseases or immunosuppressive therapy', vi: 'Bệnh tự miễn' }, value: 'autoimmune' },
+          { label: { en: 'Blood-thinning medications or bleeding disorders', vi: 'Thuốc làm loãng máu/Rối loạn đông máu' }, value: 'blood_thinners' },
+          { label: { en: 'History of cold sores (herpes simplex)', vi: 'Tiền sử mụn rộp' }, value: 'cold_sores' },
+          { label: { en: 'Facial surgery, trauma, or implants', vi: 'Phẫu thuật/Implant mặt' }, value: 'facial_surgery' },
+          { label: { en: 'Dental procedures within 2 weeks (planned or recent)', vi: 'Thủ thuật nha khoa (2 tuần)' }, value: 'dental' },
+          { label: { en: 'Skin infections, rashes, or acne in treatment area', vi: 'Nhiễm trùng da vùng điều trị' }, value: 'skin_infections' },
+          { label: { en: 'Previous Botox/Filler complications', vi: 'Biến chứng Botox/Filler trước đây' }, value: 'complications' }
         ]
       },
-      { label: 'If any checked, please explain', type: 'textarea' as const, required: false },
+      { label: { en: 'If any checked, please explain', vi: 'Giải thích thêm nếu có' }, type: 'textarea', required: false },
+
+      // 7. Photo Consent Header
+      { label: 'SECTION: 7. PHOTO / MEDIA CONSENT', type: 'text', required: false, isInternal: false },
       {
-        label: '',
-        type: 'checkbox' as const,
+        label: { en: 'I give IVY Beauty & Spa permission to take before & after photos for:', vi: 'Đồng ý sử dụng hình ảnh' },
+        type: 'checkbox',
         required: true,
         options: [
-            { label: 'Internal medical records only', value: 'internal' },
-            { label: 'Marketing and educational purposes', value: 'marketing' },
-            { label: 'I do NOT consent', value: 'no_consent' }
+          { label: { en: 'Internal medical records only', vi: 'Chỉ hồ sơ nội bộ' }, value: 'internal' },
+          { label: { en: 'Marketing and educational purposes (website, social media, etc.)', vi: 'Marketing & giáo dục' }, value: 'marketing' },
+          { label: { en: 'I DO NOT consent to any photos/videos', vi: 'KHÔNG đồng ý' }, value: 'no_consent' }
         ]
       },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
     ]
   },
 
-  // 3. CO2 FRACTIONAL LASER
+  // 4. CO2 Fractional Laser
   {
-    title: '',
+    title: { en: 'CO2 Fractional Laser Consent Form', vi: 'Biểu mẫu cam kết Laser CO2 Fractional' },
     description: {
-        createLexicalContent('Client Intake & Consent Form for CO2 Fractional Laser treatment.')
-    },
-    mediaConsentScope: 'internal' as const,
-    content: {
-### TREATMENT DESCRIPTION
-I, the undersigned, understand that I am undergoing a CO2 Fractional Laser treatment to improve skin texture, reduce acne scars, wrinkles, and pigmentation. This procedure delivers microscopic columns of laser energy into the skin to stimulate collagen production and skin renewal. Multiple sessions may be required for optimal results.
-
-### RISKS & SIDE EFFECTS
-I understand that while CO2 Fractional Laser treatment is generally safe, possible side effects include:
-* Redness, swelling, or discomfort
-* Peeling, dryness, or crusting during healing
-* Hyperpigmentation or hypopigmentation
-* Risk of infection or scarring (rare)
-* Flare-ups of cold sores if prone
-
-### CLIENT RESPONSIBILITIES & AFTERCARE
-I agree to follow all post-treatment instructions:
-* Avoid sun exposure and wear SPF 30+ after healing
-* Use only recommended gentle skincare products
-* Keep the area clean and moisturized
-* Do not pick, peel, or scratch the skin
-I understand that downtime may vary between 3-10 days depending on treatment depth.
-
-### CONSENT & RELEASE
-* I confirm that all provided information is accurate.
-* I understand the nature, risks, and alternatives of this treatment.
-* I release Ivy Spa & Beauty and staff from liability for any adverse outcomes if aftercare is not followed or health conditions were undisclosed.
-* I understand no guarantees are made regarding results.
-    `),
-
-
-
-    `)
-    },
-    intakeFields: [
-      { label: 'Staff Notes', type: 'textarea' as const, required: false },
-      { label: 'Record Date', type: 'date' as const, required: true },
-      { label: 'Technician', type: 'text' as const, required: false },
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email Address', type: 'text' as const, required: true },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
-      { label: 'Date of Treatment', type: 'date' as const, required: true },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Cold sores/herpes', value: 'herpes' },
-          { label: 'Diabetes', value: 'diabetes' },
-          { label: 'Accutane/Retinol (last 6 months)', value: 'accutane_retinol' },
-          { label: 'Blood thinners', value: 'blood_thinners' },
-          { label: 'Keloid scarring', value: 'keloids' },
-          { label: 'Pregnant/Breastfeeding', value: 'pregnancy' },
-          { label: 'Recent tanning/sunburn', value: 'tanning' },
-          { label: 'History of skin cancer or abnormal pigmentation', value: 'skin_cancer' }
-        ]
-      },
-      { label: 'If any are checked, please describe', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-            { label: 'Internal records only', value: 'internal' },
-            { label: 'Marketing and educational purposes', value: 'marketing' },
-            { label: 'I do NOT consent', value: 'no_consent' }
-        ]
-      },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
-    ]
-  },
-
-  // 4. FACIAL TREATMENT
-  {
-    title: '',
-    description: {
-        createLexicalContent('Client Intake & Consent Form for Facial Treatment procedures.')
-    },
-    mediaConsentScope: 'internal' as const,
-    content: {
-### TREATMENT DESCRIPTION
-I understand that I am undergoing a facial treatment to address my skin concerns and improve skin health. This may include cleansing, exfoliation, extraction, masks, and specialized treatments based on my skin type and goals.
-
-### TREATMENT GOALS
-Common skin concerns that can be addressed include acne, pigmentation, wrinkles, oily skin, and anti-aging. Results vary based on individual skin condition and treatment plan.
-
-### RISKS & SIDE EFFECTS
-I understand that facial treatments are generally safe but may include temporary side effects such as:
-* Mild redness or irritation
-* Dryness or peeling
-* Temporary breakouts
-* Sensitivity to products
-
-### CLIENT RESPONSIBILITIES
-* Disclose all medical history and current medications
-* Follow pre and post-treatment instructions
-* Inform staff of any allergies or sensitivities
-* Maintain realistic expectations about results
-
-### CONSENT & RELEASE
-* I confirm all information provided is accurate and complete.
-* I understand the nature of facial treatments and potential outcomes.
-* I release IVY Beauty & Spa from liability for expected treatment responses.
-* I understand no guarantees are made regarding results.
-    `),
-
-
-
-
-    `)
-    },
-    intakeFields: [
-      { label: 'Staff Notes', type: 'textarea' as const, required: false },
-      { label: 'Record Date', type: 'date' as const, required: true },
-      { label: 'Technician', type: 'text' as const, required: false },
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email Address', type: 'text' as const, required: true },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
-      { label: 'Date of Treatment', type: 'date' as const, required: true },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Acne / Acne Scars', value: 'acne_scars' },
-          { label: 'Pigmentation / Melasma', value: 'pigmentation' },
-          { label: 'Rosacea / Redness', value: 'rosacea' },
-          { label: 'Wrinkles / Fine Lines', value: 'wrinkles' },
-          { label: 'Anti-Aging / Skin Lifting', value: 'anti_aging' },
-          { label: 'Oily Skin / Large Pores', value: 'oily_skin' },
-          { label: 'Scalp / Hair Loss', value: 'scalp' }
-        ]
-      },
-      { label: 'Other treatment goals', type: 'textarea' as const, required: false },
-      { label: 'Do you have allergies?', type: 'radio' as const, required: true, options: [
-        { label: 'No', value: 'no' },
-        { label: 'Yes', value: 'yes' }
-      ]},
-      { label: 'If yes, specify allergies', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Food', value: 'food' },
-          { label: 'Latex', value: 'latex' },
-          { label: 'Aloe Vera', value: 'aloe' },
-          { label: 'Aspirin', value: 'aspirin' },
-          { label: 'Hydrocortisone', value: 'hydrocortisone' }
-        ]
-      },
-      { label: 'Other reactions', type: 'textarea' as const, required: false },
-      { label: 'Do you have sensitive skin?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'Current skin conditions (e.g. acne, eczema)', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Retinol', value: 'retinol' },
-          { label: 'Tretinoin', value: 'tretinoin' },
-          { label: 'AHA/BHA', value: 'aha_bha' },
-          { label: 'Benzoyl Peroxide', value: 'benzoyl' },
-          { label: 'None', value: 'none' }
-        ]
-      },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Microneedling', value: 'microneedling' },
-          { label: 'Laser', value: 'laser' },
-          { label: 'IPL', value: 'ipl' },
-          { label: 'Chemical Peel', value: 'chemical_peel' },
-          { label: 'None', value: 'none' }
-        ]
-      },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Accutane', value: 'accutane' },
-          { label: 'Antibiotics', value: 'antibiotics' },
-          { label: 'Hormonal/Birth Control', value: 'hormonal' },
-          { label: 'Blood Thinners/Aspirin', value: 'blood_thinners' },
-          { label: 'Antidepressants/Mood Regulators', value: 'antidepressants' }
-        ]
-      },
-      { label: 'Other medications', type: 'textarea' as const, required: false },
-      { label: 'Ever used Accutane?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'Cosmetic procedures (Botox, filler, surgery)?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'If yes, date of last procedure', type: 'date' as const, required: false },
-      { label: 'Recent tanning or sun exposure?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'Used self-tanner recently?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'If yes, type of self-tanner', type: 'text' as const, required: false },
-      { label: 'Other health conditions to disclose', type: 'textarea' as const, required: false },
-      { label: 'Are you pregnant, breastfeeding, or trying to conceive?', type: 'radio' as const, required: true, options: [
-        { label: 'Pregnant', value: 'pregnant' },
-        { label: 'Breastfeeding', value: 'breastfeeding' },
-        { label: 'Trying to conceive', value: 'trying' },
-        { label: 'None', value: 'none' }
-      ]},
-      { label: 'If pregnant, how many weeks?', type: 'text' as const, required: false },
-      { label: 'What skincare products are you using?', type: 'textarea' as const, required: false },
-      { label: 'Do you use sunscreen daily?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'Ever had a reaction to skincare products?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'Interested in skincare recommendations?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'Would you prefer your aesthetician wear a mask during treatment?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-          { label: 'Social Media (Instagram, TikTok, Facebook)', value: 'social_media' },
-          { label: 'Google/Search Engine', value: 'google' },
-          { label: 'Online Ads', value: 'ads' },
-          { label: 'Referral from friend/client', value: 'referral' },
-          { label: 'Walk-in/Other', value: 'walk_in' }
-        ]
-      },
-      { label: 'If referral, friend/client name', type: 'text' as const, required: false },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-            { label: 'I trust IVY Beauty & Spa to use my images appropriately and respectfully', value: 'trust' }
-        ]
-      },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
-    ]
-  },
-
-  // 5. BODY MASSAGE & HEAD SPA
-  {
-    title: '',
-    description: {
-        createLexicalContent('Client Intake & Consent Form for Body Massage and Traditional Head Spa procedures.')
+      en: createLexicalContent('Consent form for CO2 Fractional Laser treatment.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho điều trị Laser CO2 Fractional.')
     },
     mediaConsentScope: 'none',
+    categorySlugs: ['skin-treatment'],
     content: {
-### TREATMENT DESCRIPTION
-I understand that I am undergoing body massage and/or traditional head spa treatments. These services involve professional therapeutic touch, use of spa-grade products, water (for head spa), and manual techniques to promote relaxation and wellness.
+      en: createLexicalContent(`
+### 3. TREATMENT OVERVIEW
+By checking the boxes below, I acknowledge and understand that:
+* I am receiving **CO2 Fractional Laser Treatment** to improve skin texture, reduce scars, wrinkles, and pigmentation.
+* This procedure uses controlled micro-laser beams to stimulate **collagen regeneration and skin resurfacing**.
+* Multiple sessions may be necessary to achieve optimal results.
+* Results may vary depending on skin type, lifestyle, and aftercare compliance.
 
-### TREATMENT TYPES
-* Body Massage: Therapeutic massage techniques for relaxation and muscle tension relief
-* Head Spa: Traditional head massage with water, oils, and manual techniques
-* Both services can be combined for complete wellness experience
+### 5. POTENTIAL RISKS & SIDE EFFECTS
+* Redness, swelling, tenderness, or mild discomfort
+* Temporary dryness, peeling, crusting, or scabbing
+* Temporary darkening/lightening of skin (hyper/hypopigmentation)
+* Minor risk of scarring or infection (rare with proper aftercare)
+* Cold sore reactivation (if previously infected)
 
-### RISKS & SIDE EFFECTS
-I understand that these treatments are generally safe but may include temporary side effects such as:
-* Mild soreness or sensitivity post-treatment
-* Temporary fatigue or drowsiness
-* Water in ears (head spa) - will be cleared by therapist
-* Allergic reactions to products (rare)
+### 6. AFTERCARE & CLIENT RESPONSIBILITIES
+I understand and agree to:
+* Follow all post-treatment instructions provided by IVY Beauty & Spa
+* Avoid direct sun exposure and use SPF 30+ daily after healing
+* Use only recommended gentle skincare products
+* Keep treated area clean, moisturized, and avoid touching
+* Not pick, peel, or scratch the treated area
+* Downtime can vary from 3–10 days depending on intensity of treatment
 
-### CLIENT RESPONSIBILITIES
-* Disclose all relevant health information and allergies
-* Inform therapist of any discomfort during treatment
-* Follow aftercare advice provided
-* Understand that draping will be used for privacy and comfort
+### 8. CONSENT & RELEASE AGREEMENT
+By signing below, I confirm that:
+* All information provided is true and complete
+* I understand the **treatment process, potential benefits, risks, and alternatives**
+* I acknowledge that **results are not guaranteed**
+* I release IVY Beauty & Spa and its staff from liability related to **undisclosed conditions or failure to follow aftercare**
+      `),
+      vi: createLexicalContent(`
+### TỔNG QUAN ĐIỀU TRỊ
+Tôi xác nhận và hiểu rằng:
+* Tôi đang thực hiện liệu trình Laser CO2 Fractional để cải thiện kết cấu da, giảm sẹo, nếp nhăn và sắc tố.
+* Quy trình này sử dụng tia laser vi điểm để kích thích tái tạo collagen và bề mặt da.
 
-### CONSENT & RELEASE
-* I confirm all information provided is accurate and complete.
-* I understand the nature of massage and head spa services.
-* I consent to necessary physical contact in a professional manner.
-* I release IVY Beauty & Spa from liability for expected treatment responses.
-* I understand no medical claims are made regarding these wellness services.
-    `),
+### RỦI RO & TÁC DỤNG PHỤ
+* Đỏ, sưng, đau nhẹ hoặc khó chịu.
+* Khô da tạm thời, bong tróc hoặc đóng vảy.
+* Tăng/giảm sắc tố tạm thời.
+* Nguy cơ để lại sẹo hoặc nhiễm trùng (hiếm gặp nếu chăm sóc đúng cách).
 
-
-
-
-    `)
+### TRÁCH NHIỆM KHÁCH HÀNG & CHĂM SÓC SAU ĐIỀU TRỊ
+* Tuân thủ mọi hướng dẫn sau điều trị từ Ivy Spa.
+* Tránh nắng trực tiếp và dùng kem chống nắng SPF 30+ hàng ngày.
+* Chỉ sử dụng sản phẩm dịu nhẹ được khuyên dùng.
+* Không cạy, bóc hoặc gãi vùng điều trị.
+* Thời gian nghỉ dưỡng có thể từ 3-10 ngày tùy cường độ điều trị.
+      `)
     },
     intakeFields: [
-      { label: 'Staff Notes', type: 'textarea' as const, required: false },
-      { label: 'Record Date', type: 'date' as const, required: true },
-      { label: 'Technician', type: 'text' as const, required: false },
+      // 1. Staff Use
+      { label: { en: 'Record Date', vi: 'Ngày ghi' }, type: 'date', required: true },
+      { label: { en: 'Technician', vi: 'Kỹ thuật viên' }, type: 'staff-select', required: false },
+      { label: { en: 'Staff Notes', vi: 'Ghi chú nhân viên' }, type: 'textarea', required: false },
+
+      // 2. Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Email Address', vi: 'Email' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+      { label: { en: 'Date of Treatment', vi: 'Ngày điều trị' }, type: 'date', required: true },
+
+      // 4. Medical History Header
+      { label: 'SECTION: 4. MEDICAL HISTORY', type: 'text', required: false, isInternal: false },
       {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Body Massage', value: 'body_massage' },
-          { label: 'Head Spa', value: 'head_spa' },
-          { label: 'Both', value: 'both' }
-        ]
-      },
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email Address', type: 'text' as const, required: true },
-      { label: 'Emergency Contact Name', type: 'text' as const, required: true },
-      { label: 'Emergency Contact Phone', type: 'text' as const, required: true },
-      { label: 'Date of Treatment', type: 'date' as const, required: true },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-          { label: 'Referral from family/friends', value: 'referral' },
-          { label: 'Google/Search Engine', value: 'google' },
-          { label: 'Social Media (Facebook, Instagram, TikTok)', value: 'social_media' },
-          { label: 'Online Ads', value: 'ads' },
-          { label: 'Walk-in/Passed by', value: 'walk_in' },
-          { label: 'Previous visit', value: 'previous' },
-          { label: 'Other', value: 'other' }
-        ]
-      },
-      { label: 'If other, please specify', type: 'text' as const, required: false },
-      { label: 'Have you received massage therapy or head spa before?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'Are you currently taking any medication?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'If yes, please list medications', type: 'textarea' as const, required: false },
-      { label: 'Do you exercise regularly?', type: 'radio' as const, required: true, options: [
-        { label: 'Yes', value: 'yes' },
-        { label: 'No', value: 'no' }
-      ]},
-      { label: 'If yes, how many times per week and hours per session?', type: 'text' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
+        label: { en: 'Please check YES or NO for each:', vi: 'Tiền sử Bệnh lý' },
+        type: 'text', // Using checkboxes below visually grouped
         required: false,
-        options: [
-          { label: 'Neck injury', value: 'neck_injury' },
-          { label: 'Varicose veins', value: 'varicose_veins' },
-          { label: 'Pregnancy', value: 'pregnancy' },
-          { label: 'Sinus congestion', value: 'sinus' },
-          { label: 'Headaches', value: 'headaches' },
-          { label: 'Emotional stress/grief', value: 'stress' },
-          { label: 'Diabetes', value: 'diabetes' },
-          { label: 'Blood clots/Phlebitis', value: 'blood_clots' },
-          { label: 'Recent surgery', value: 'surgery' },
-          { label: 'High/Low blood pressure', value: 'blood_pressure' },
-          { label: 'Skin allergies/Sensitivities', value: 'skin_allergies' },
-          { label: 'Cold/Flu within 24hrs', value: 'cold_flu' },
-          { label: 'Alcohol within 24hrs', value: 'alcohol' },
-          { label: 'Infection/Fever', value: 'infection' },
-          { label: 'Osteoporosis', value: 'osteoporosis' },
-          { label: 'Chronic pain/Sports injury', value: 'chronic_pain' },
-          { label: 'Open wounds/Bruising', value: 'wounds' },
-          { label: 'Ear/Nose/Eye issues (past 2 years)', value: 'ear_nose_eye' }
-        ]
-      },
-      { label: 'Other health conditions', type: 'textarea' as const, required: false },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
-    ]
-  },
-
-  // 6. HAIR REMOVAL
-  {
-    title: '',
-    description: {
-        createLexicalContent('Client Intake & Consent Form for Hair Removal treatments including Laser, Waxing, Sugaring, and Threading.')
-    },
-    mediaConsentScope: 'internal' as const,
-    content: {
-### TREATMENT DESCRIPTION
-I understand that I am undergoing hair removal treatment using one or more methods including laser (IPL/Diode), waxing, sugaring, or threading. These procedures target hair follicles to reduce or eliminate unwanted hair growth.
-
-### TREATMENT METHODS
-* Laser/IPL: Uses light energy to target hair follicles
-* Waxing: Removes hair from the root using wax
-* Sugaring: Natural hair removal using sugar-based paste
-* Threading: Removes hair using twisted thread
-
-### RISKS & SIDE EFFECTS
-I understand that hair removal treatments may include temporary side effects such as:
-* Redness, sensitivity, or mild swelling
-* Itching, tingling, or irritation
-* Skin darkening/lightening (hyper/hypopigmentation)
-* Folliculitis (inflammation of hair follicles)
-* Burns, blistering, or scarring (rare with laser)
-* Ingrown hairs or delayed hair regrowth
-
-### BEFORE TREATMENT REQUIREMENTS
-* Shave area 24 hours before laser treatment
-* Avoid waxing/tweezing for 2-4 weeks before laser
-* No sun exposure, tanning, or peels for 7 days prior
-* Skin must be clean, dry, and free from lotions
-
-### AFTERCARE INSTRUCTIONS
-* Avoid heat (sauna, hot showers, exercise) for 24-48 hours
-* Apply SPF 30+ to treated areas daily
-* Do not pick, scrub, or exfoliate treated area
-* Avoid waxing/tweezing between laser sessions
-* Contact spa for any prolonged reactions
-
-### CONSENT & RELEASE
-* I confirm all information provided is accurate and complete.
-* I understand the procedure, risks, and aftercare requirements.
-* I acknowledge results vary and multiple sessions may be needed.
-* I release IVY Beauty & Spa from liability for undisclosed conditions or failure to follow aftercare.
-* I understand this is cosmetic and not medical treatment.
-* I understand no refunds for completed treatments.
-    `),
-
-
-
-
-
-    `)
-    },
-    intakeFields: [
-      { label: 'Staff Notes', type: 'textarea' as const, required: false },
-      { label: 'Record Date', type: 'date' as const, required: true },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Laser (IPL/Diode)', value: 'laser' },
-          { label: 'Waxing', value: 'waxing' },
-          { label: 'Sugaring', value: 'sugaring' },
-          { label: 'Threading', value: 'threading' }
-        ]
-      },
-      { label: 'Technician', type: 'text' as const, required: false },
-      { label: 'Treatment Area(s)', type: 'text' as const, required: true },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-          { label: 'I (Very fair)', value: 'I' },
-          { label: 'II (Fair)', value: 'II' },
-          { label: 'III (Medium)', value: 'III' },
-          { label: 'IV (Olive)', value: 'IV' },
-          { label: 'V (Brown)', value: 'V' },
-          { label: 'VI (Dark)', value: 'VI' }
-        ]
-      },
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email Address', type: 'text' as const, required: true },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
-      { label: 'Date of Treatment', type: 'date' as const, required: true },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Pregnant or breastfeeding', value: 'pregnancy' },
-          { label: 'Currently taking antibiotics or hormonal medications', value: 'antibiotics_hormonal' },
-          { label: 'History of keloid or hypertrophic scarring', value: 'keloids' },
-          { label: 'Use of Accutane in the last 6 months', value: 'accutane' },
-          { label: 'Skin conditions (eczema, psoriasis, active acne, herpes)', value: 'skin_conditions' },
-          { label: 'Photosensitivity or light-sensitive medications (Retinol, Tretinoin)', value: 'photosensitivity' },
-          { label: 'Recent sunburn, tanning, or waxing in treatment area', value: 'sunburn_tanning' },
-          { label: 'Bleeding disorders or blood thinners (aspirin, warfarin)', value: 'bleeding_disorders' },
-          { label: 'Tattoos or permanent makeup in treatment area', value: 'tattoos' },
-          { label: 'History of seizures (if laser treatment)', value: 'seizures' }
-        ]
-      },
-      { label: 'If any checked, please describe', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Temporary redness, sensitivity, or mild swelling', value: 'redness' },
-          { label: 'Itching, tingling, or irritation', value: 'itching' },
-          { label: 'Darkening/lightening of skin (hyper/hypopigmentation)', value: 'pigmentation' },
-          { label: 'Folliculitis (inflammation of hair follicles)', value: 'folliculitis' },
-          { label: 'Burns, blistering, or scarring (rare)', value: 'burns' },
-          { label: 'Ingrown hairs or delayed hair regrowth', value: 'ingrown_hairs' }
-        ]
+        readOnly: true
       },
       {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Shave area 24 hours before (laser only)', value: 'shave' },
-          { label: 'Do not wax/tweeze/epilate for 2-4 weeks before laser', value: 'no_wax' },
-          { label: 'Avoid sun exposure/tanning/peels at least 7 days prior', value: 'no_sun' },
-          { label: 'Ensure skin is clean, dry, and free from lotions/deodorants', value: 'clean_skin' }
-        ]
-      },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Avoid heat (sauna, hot showers, intense exercise) for 24-48 hours', value: 'avoid_heat' },
-          { label: 'Apply SPF 30+ to exposed areas daily', value: 'spf' },
-          { label: 'Do not pick/scrub/exfoliate treated area', value: 'no_picking' },
-          { label: 'Avoid waxing/tweezing/threading between laser sessions', value: 'no_wax_after' },
-          { label: 'Contact spa for any prolonged or unusual reactions', value: 'contact_spa' }
-        ]
-      },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-            { label: 'Internal documentation only', value: 'internal' },
-            { label: 'Marketing and educational purposes', value: 'marketing' },
-            { label: 'I do NOT consent', value: 'no_consent' }
-        ]
-      },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
-    ]
-  },
-
-  // 7. HOT STONE MASSAGE
-  {
-    title: '',
-    description: {
-        createLexicalContent('Client Intake & Consent Form for Hot Stone Massage therapy including basalt stone placement and therapeutic massage techniques.')
-    },
-    mediaConsentScope: 'internal' as const,
-    content: {
-### TREATMENT DESCRIPTION
-
-### BENEFITS
-* Deep muscle relaxation and tension release
-* Improved circulation and lymphatic drainage
-* Enhanced therapeutic massage effects
-* Stress reduction and mental relaxation
-* Pain relief for chronic conditions
-
-### RISKS & SIDE EFFECTS
-I understand that hot stone massage may include temporary side effects such as:
-* Temporary redness or warmth at stone placement sites
-* Mild discomfort during initial stone placement
-* Bruising or sensitivity (rare)
-* Burns or skin irritation (extremely rare with proper technique)
-* Allergic reaction to stone oils or massage products
-
-### CONTRAINDICATIONS
-Hot stone massage is NOT recommended if you have:
-* High blood pressure or heart conditions
-* Diabetes or circulation problems
-* Pregnancy (first trimester or high-risk)
-* Recent surgery or acute injury
-* Fever, infection, or inflammatory conditions
-* Cancer or undergoing chemotherapy
-* Varicose veins or thrombosis
-* Pacemaker or metal implants
-* Acute skin conditions or open wounds
-
-### BEFORE TREATMENT REQUIREMENTS
-* Arrive 15 minutes early for consultation
-* Wear comfortable, loose-fitting clothing
-* Remove jewelry and contact lenses
-* Inform therapist of any medical conditions
-* Hydrate well before treatment
-
-### AFTERCARE INSTRUCTIONS
-* Drink plenty of water to flush toxins
-* Avoid alcohol and heavy meals for 2 hours
-* Rest and avoid strenuous activity
-* Apply cool compress if experiencing discomfort
-* Contact spa for any unusual reactions
-
-### CONSENT & RELEASE
-* I confirm all information provided is accurate and complete.
-* I understand the procedure, benefits, risks, and contraindications.
-* I have disclosed all relevant medical history and conditions.
-* I release IVY Beauty & Spa from liability for undisclosed conditions.
-* I understand this is therapeutic massage, not medical treatment.
-* I understand no refunds for completed treatments.
-    `),
-
-
-
-
-
-
-    `)
-    },
-    intakeFields: [
-      { label: 'Staff Notes', type: 'textarea' as const, required: false },
-      { label: 'Record Date', type: 'date' as const, required: true },
-      { label: 'Therapist', type: 'text' as const, required: false },
-      { label: 'Treatment Duration', type: 'radio' as const, required: true, options: [
-        { label: '60 minutes', value: '60' },
-        { label: '90 minutes', value: '90' },
-        { label: '120 minutes', value: '120' }
-      ]},
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email Address', type: 'text' as const, required: true },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
-      { label: 'Date of Treatment', type: 'date' as const, required: true },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'High blood pressure or heart conditions', value: 'heart_conditions' },
-          { label: 'Diabetes or circulation problems', value: 'diabetes' },
-          { label: 'Pregnancy (first trimester or high-risk)', value: 'pregnancy' },
-          { label: 'Recent surgery or acute injury', value: 'surgery_injury' },
-          { label: 'Fever, infection, or inflammatory conditions', value: 'infection' },
-          { label: 'Cancer or undergoing chemotherapy', value: 'cancer' },
-          { label: 'Varicose veins or thrombosis', value: 'varicose_veins' },
-          { label: 'Pacemaker or metal implants', value: 'pacemaker' },
-          { label: 'Acute skin conditions or open wounds', value: 'skin_conditions' },
-          { label: 'Allergies to oils, lotions, or heat', value: 'allergies' }
-        ]
-      },
-      { label: 'If any checked, please describe', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Blood thinners (aspirin, warfarin)', value: 'blood_thinners' },
-          { label: 'Pain medications', value: 'pain_meds' },
-          { label: 'Anti-inflammatory drugs', value: 'anti_inflammatory' },
-          { label: 'Other medications', value: 'other_meds' }
-        ]
-      },
-      { label: 'Please list medications', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Muscle relaxation and tension release', value: 'relaxation' },
-          { label: 'Pain relief', value: 'pain_relief' },
-          { label: 'Improved circulation', value: 'circulation' },
-          { label: 'Stress reduction', value: 'stress_reduction' },
-          { label: 'General wellness', value: 'wellness' }
-        ]
-      },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-          { label: 'Very comfortable with heat', value: 'very_comfortable' },
-          { label: 'Somewhat comfortable', value: 'somewhat_comfortable' },
-          { label: 'Prefer minimal heat', value: 'minimal_heat' },
-          { label: 'No heat preference', value: 'no_preference' }
-        ]
-      },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Temporary redness or warmth at stone sites', value: 'redness' },
-          { label: 'Mild discomfort during initial stone placement', value: 'discomfort' },
-          { label: 'Bruising or sensitivity (rare)', value: 'bruising' },
-          { label: 'Burns or skin irritation (extremely rare)', value: 'burns' },
-          { label: 'Allergic reaction to oils or products', value: 'allergic_reaction' }
-        ]
-      },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Drink plenty of water to flush toxins', value: 'hydrate' },
-          { label: 'Avoid alcohol and heavy meals for 2 hours', value: 'avoid_alcohol' },
-          { label: 'Rest and avoid strenuous activity', value: 'rest' },
-          { label: 'Apply cool compress if experiencing discomfort', value: 'cool_compress' },
-          { label: 'Contact spa for any unusual reactions', value: 'contact_spa' }
-        ]
-      },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-            { label: 'Internal documentation only', value: 'internal' },
-            { label: 'Marketing and educational purposes', value: 'marketing' },
-            { label: 'I do NOT consent', value: 'no_consent' }
-        ]
-      },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
-    ]
-  },
-
-  // 8. IPL LASER TREATMENT
-  {
-    title: '',
-    description: {
-    },
-    mediaConsentScope: 'internal' as const,
-    content: {
-### TREATMENT DESCRIPTION
-I understand that I am undergoing Intense Pulsed Light (IPL) laser treatment using broad-spectrum light energy to target specific skin concerns. IPL uses multiple wavelengths of light to treat various skin conditions and hair follicles.
-
-### TREATMENT TYPES
-* Hair Removal: Targets melanin in hair follicles
-* Skin Rejuvenation: Improves skin texture and tone
-* Pigmentation Correction: Reduces sunspots, freckles, melasma
-* Vascular Lesions: Treats broken capillaries and redness
-* Acne Treatment: Reduces active acne and prevents scarring
-
-### RISKS & SIDE EFFECTS
-I understand that IPL treatments may include temporary side effects such as:
-* Redness, swelling, or mild discomfort
-* Temporary darkening or lightening of skin
-* Crusting, blistering, or scabbing (rare)
-* Bruising or purpura (rare)
-* Infection or scarring (extremely rare)
-* Eye injury if protective eyewear not used
-* Changes in skin pigmentation
-
-### CONTRAINDICATIONS
-IPL treatment is NOT recommended if you have:
-* Active skin infections or cold sores
-* Recent sun exposure or tanning (7-14 days)
-* Use of Accutane in the last 6 months
-* Pregnancy or breastfeeding
-* Pacemaker or light-sensitive medical conditions
-* History of keloid scarring
-* Certain medications (photosensitizing drugs)
-* Metal implants in treatment area
-
-### BEFORE TREATMENT REQUIREMENTS
-* Avoid sun exposure, tanning, and self-tanning products for 2-4 weeks
-* Shave treatment area 24 hours before (hair removal)
-* No waxing, plucking, or depilatory creams for 2-4 weeks
-* Discontinue retinoids, glycolic acids, and exfoliants 1 week prior
-* Clean, dry skin free of makeup, lotions, and deodorants
-* Arrive 15 minutes early for skin preparation
-
-### AFTERCARE INSTRUCTIONS
-* Avoid sun exposure and use SPF 30+ daily for 4-6 weeks
-* Do not pick, scratch, or exfoliate treated area
-* Avoid hot showers, saunas, and strenuous exercise for 24-48 hours
-* Apply prescribed soothing creams or aloe vera
-* Use gentle, fragrance-free skincare products
-* Contact spa immediately for severe reactions
-
-### EXPECTED RESULTS & MAINTENANCE
-* Results vary by individual and condition treated
-* Multiple sessions (4-6) typically required for optimal results
-* Maintenance treatments may be needed every 6-12 months
-* Full results visible 4-6 weeks after final treatment
-
-### CONSENT & RELEASE
-* I confirm all information provided is accurate and complete.
-* I understand the procedure, risks, and aftercare requirements.
-* I have disclosed all medications, medical conditions, and skin history.
-* I release IVY Beauty & Spa from liability for undisclosed conditions.
-* I understand this is cosmetic treatment, not medical procedure.
-* I understand no refunds for completed treatments.
-    `),
-
-
-
-
-
-
-
-    `)
-    },
-    intakeFields: [
-      { label: 'Staff Notes', type: 'textarea' as const, required: false },
-      { label: 'Record Date', type: 'date' as const, required: true },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Hair Removal', value: 'hair_removal' },
-          { label: 'Skin Rejuvenation', value: 'skin_rejuvenation' },
-          { label: 'Pigmentation Correction', value: 'pigmentation' },
-          { label: 'Vascular Lesions', value: 'vascular' },
-          { label: 'Acne Treatment', value: 'acne' }
-        ]
-      },
-      { label: 'Technician', type: 'text' as const, required: false },
-      { label: 'Treatment Area(s)', type: 'text' as const, required: true },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-          { label: 'I (Very fair)', value: 'I' },
-          { label: 'II (Fair)', value: 'II' },
-          { label: 'III (Medium)', value: 'III' },
-          { label: 'IV (Olive)', value: 'IV' },
-          { label: 'V (Brown)', value: 'V' },
-          { label: 'VI (Dark)', value: 'VI' }
-        ]
-      },
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email Address', type: 'text' as const, required: true },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
-      { label: 'Date of Treatment', type: 'date' as const, required: true },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Pregnancy or breastfeeding', value: 'pregnancy' },
-          { label: 'Active skin infections or cold sores', value: 'skin_infections' },
-          { label: 'Recent sun exposure or tanning', value: 'sun_exposure' },
-          { label: 'Use of Accutane in the last 6 months', value: 'accutane' },
-          { label: 'Pacemaker or light-sensitive conditions', value: 'pacemaker' },
-          { label: 'History of keloid scarring', value: 'keloids' },
-          { label: 'Photosensitizing medications', value: 'photosensitizing' },
-          { label: 'Metal implants in treatment area', value: 'implants' },
-          { label: 'Autoimmune disorders', value: 'autoimmune' },
-          { label: 'Diabetes', value: 'diabetes' }
-        ]
-      },
-      { label: 'If any checked, please describe', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Retinoids (Retin-A, Tretinoin)', value: 'retinoids' },
-          { label: 'Antibiotics', value: 'antibiotics' },
-          { label: 'Hormonal medications', value: 'hormonal' },
-          { label: 'Blood thinners', value: 'blood_thinners' },
-          { label: 'Exfoliating products (glycolic acid, salicylic acid)', value: 'exfoliants' },
-          { label: 'Other photosensitizing medications', value: 'other_photosensitizing' }
-        ]
-      },
-      { label: 'Please list medications/products', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: false,
-        options: [
-          { label: 'Reduce unwanted hair', value: 'hair_reduction' },
-          { label: 'Improve skin texture and tone', value: 'skin_texture' },
-          { label: 'Reduce pigmentation spots', value: 'pigmentation' },
-          { label: 'Treat vascular redness', value: 'vascular_redness' },
-          { label: 'Control acne breakouts', value: 'acne_control' }
-        ]
-      },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-          { label: 'None', value: 'none' },
-          { label: '1-3 sessions', value: 'few' },
-          { label: '4+ sessions', value: 'many' }
-        ]
-      },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Redness, swelling, or mild discomfort', value: 'redness' },
-          { label: 'Temporary darkening/lightening of skin', value: 'pigmentation_change' },
-          { label: 'Crusting, blistering, or scabbing (rare)', value: 'crusting' },
-          { label: 'Bruising or purpura (rare)', value: 'bruising' },
-          { label: 'Infection or scarring (extremely rare)', value: 'infection' },
-          { label: 'Eye injury if protective eyewear not used', value: 'eye_injury' }
-        ]
-      },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Avoid sun exposure/tanning for 2-4 weeks', value: 'no_sun' },
-          { label: 'Shave area 24 hours before (hair removal)', value: 'shave' },
-          { label: 'No waxing/plucking/depilatory creams for 2-4 weeks', value: 'no_wax' },
-          { label: 'Discontinue retinoids/exfoliants 1 week prior', value: 'no_retinoids' },
-          { label: 'Clean, dry skin free of products', value: 'clean_skin' }
-        ]
-      },
-      {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Avoid sun exposure, use SPF 30+ daily for 4-6 weeks', value: 'spf' },
-          { label: 'Do not pick/scratch/exfoliate treated area', value: 'no_picking' },
-          { label: 'Avoid hot showers/saunas/exercise for 24-48 hours', value: 'avoid_heat' },
-          { label: 'Apply prescribed soothing creams', value: 'soothing_cream' },
-          { label: 'Use gentle, fragrance-free skincare', value: 'gentle_products' },
-          { label: 'Contact spa immediately for severe reactions', value: 'contact_spa' }
-        ]
-      },
-      {
-        label: '',
-        type: 'radio' as const,
-        required: true,
-        options: [
-            { label: 'Internal documentation only', value: 'internal' },
-            { label: 'Marketing and educational purposes', value: 'marketing' },
-            { label: 'I do NOT consent', value: 'no_consent' }
-        ]
-      },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
-    ]
-  },
-  {
-    slug: 'mesotherapy-treatment',
-    title: '',
-    mediaConsentScope: 'internal' as const,
-    category: 'injectables',
-    intakeFields: [
-      {
-        label: '',
-        type: 'textarea' as const,
+        label: { en: 'History of cold sores/herpes', vi: 'Tiền sử mụn rộp' },
+        type: 'boolean',
         required: false
       },
       {
-        label: '',
-        type: 'section'
+        label: { en: 'Diabetes', vi: 'Tiểu đường' },
+        type: 'boolean',
+        required: false
       },
-      { label: 'Full Name', type: 'text' as const, required: true },
-      { label: 'Phone Number', type: 'text' as const, required: true },
-      { label: 'Email', type: 'email', required: false },
-      { label: 'Date of Birth', type: 'date' as const, required: true },
       {
-        label: '',
-        type: 'checkbox' as const,
+        label: { en: 'Accutane/Retinol use (last 6 months)', vi: 'Sử dụng Accutane/Retinol (6 tháng qua)' },
+        type: 'boolean',
+        required: false
+      },
+      {
+        label: { en: 'Blood-thinning medications', vi: 'Thuốc làm loãng máu' },
+        type: 'boolean',
+        required: false
+      },
+      {
+        label: { en: 'Keloid or hypertrophic scarring', vi: 'Sẹo lồi' },
+        type: 'boolean',
+        required: false
+      },
+      {
+        label: { en: 'Currently pregnant or breastfeeding', vi: 'Đang mang thai/Cho con bú' },
+        type: 'boolean',
+        required: false
+      },
+      {
+        label: { en: 'Recent sunburn or tanning', vi: 'Cháy nắng/Tắm nắng gần đây' },
+        type: 'boolean',
+        required: false
+      },
+      {
+        label: { en: 'Skin cancer or abnormal pigmentation', vi: 'Ung thư da/Sắc tố bất thường' },
+        type: 'boolean',
+        required: false
+      },
+      {
+        label: { en: 'Active acne or open wounds in treatment area', vi: 'Mụn viêm/Vết thương hở vùng điều trị' },
+        type: 'boolean',
+        required: false
+      },
+      {
+        label: { en: 'Any allergies to skincare products or anesthetics', vi: 'Dị ứng mỹ phẩm/thuốc tê' },
+        type: 'boolean',
+        required: false
+      },
+
+      // 7. Photo Consent Header
+      { label: 'SECTION: 7. PHOTO / MEDIA CONSENT', type: 'text', required: false, isInternal: false },
+      {
+        label: { en: 'I consent to photography/videography for:', vi: 'Đồng ý sử dụng hình ảnh' },
+        type: 'checkbox',
         required: true,
         options: [
+          { label: { en: 'Internal medical documentation ONLY', vi: 'Chỉ hồ sơ nội bộ' }, value: 'internal' },
+          { label: { en: 'Marketing & educational content (website, social media)', vi: 'Marketing & giáo dục' }, value: 'marketing' },
+          { label: { en: 'I DO NOT consent', vi: 'KHÔNG đồng ý' }, value: 'no_consent' }
         ]
       },
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
+    ]
+  },
+
+  // 5. Facial Treatment
+  {
+    title: { en: 'Facial Treatment Consent Form', vi: 'Biểu mẫu cam kết chăm sóc da mặt' },
+    description: {
+      en: createLexicalContent('Consent form for Facial Treatment.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho dịch vụ chăm sóc da mặt.')
+    },
+    mediaConsentScope: 'none',
+    categorySlugs: ['facial-skincare'],
+    content: {
+      en: createLexicalContent(`
+### 8. INFORMED CONSENT & LIABILITY WAIVER
+By signing below, I confirm that:
+* I voluntarily consent to receive facial treatment(s) at IVY Beauty & Spa
+* I understand that temporary redness, dryness, irritation, or breakouts may occur
+* I have fully disclosed my medical and skin history truthfully
+* I acknowledge that this is a cosmetic procedure, not a medical treatment
+* I understand that IVY Beauty & Spa has a **NO REFUND** policy
+* I allow the aesthetician to adjust the treatment based on my skin condition
+* I understand that **results vary** and no guarantees are made
+* I am over 18 years old and legally able to give consent
+          `),
+      vi: createLexicalContent(`
+### CAM KẾT & MIỄN TRỪ TRÁCH NHIỆM
+Bằng cách ký dưới đây, tôi xác nhận rằng:
+* Tôi tự nguyện đồng ý thực hiện các liệu trình chăm sóc da mặt tại Ivy Beauty & Spa.
+* Tôi hiểu rằng có thể xảy ra đỏ da tạm thời, khô da, kích ứng hoặc nổi mụn.
+* Tôi đã khai báo đầy đủ và trung thực về tiền sử bệnh lý và da liễu của mình.
+* Tôi thừa nhận rằng đây là một quy trình thẩm mỹ, không phải điều trị y tế.
+* Tôi hiểu rằng Ivy Beauty & Spa có chính sách **KHÔNG HOÀN TIỀN**.
+* Tôi cho phép kỹ thuật viên điều chỉnh liệu trình dựa trên tình trạng da của tôi.
+* Tôi hiểu rằng **kết quả có thể thay đổi** và không có sự đảm bảo nào.
+          `)
+    },
+    intakeFields: [
+      // 1. Client Info (No Staff Fields)
+      { label: { en: 'First Name', vi: 'Tên' }, type: 'text', required: true },
+      { label: { en: 'Last Name', vi: 'Họ' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Email', vi: 'Email' }, type: 'text', required: true },
+      { label: { en: 'Address', vi: 'Địa chỉ' }, type: 'text', required: false },
+      { label: { en: 'Referred By', vi: 'Người giới thiệu' }, type: 'text', required: false },
+      { label: { en: 'Assigned Aesthetician', vi: 'KTV phụ trách' }, type: 'staff-select', required: false },
+
+      // 2. Treatment Goals
+      { label: 'SECTION: 2. TREATMENT GOALS', type: 'text', required: false },
       {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
-        options: [
-          { label: 'Allergies to medications or injectables', value: 'allergies' },
-          { label: 'Autoimmune disorders', value: 'autoimmune' },
-          { label: 'Diabetes', value: 'diabetes' },
-          { label: 'Blood clotting disorders', value: 'blood_clotting' },
-          { label: 'Heart or liver disease', value: 'heart_liver' },
-          { label: 'Pregnant or breastfeeding', value: 'pregnancy' },
-          { label: 'Use of blood thinners', value: 'blood_thinners' },
-          { label: 'Active skin infections', value: 'skin_infections' }
-        ]
-      },
-      { label: 'Please describe if yes', type: 'textarea' as const, required: false },
-      {
-        label: '',
-        type: 'checkbox' as const,
+        label: { en: 'What skin concerns would you like to improve?', vi: 'Mối quan tâm về da' },
+        type: 'checkbox',
         required: false,
         options: [
-          { label: 'Hydration and improved skin elasticity', value: 'hydration' },
-          { label: 'Collagen stimulation and skin repair', value: 'collagen' },
-          { label: 'Brightening and evening skin tone', value: 'brightening' },
-          { label: 'Reduce inflammation and acne', value: 'acne_reduction' },
-          { label: 'Hydrate and smooth eye area', value: 'eye_hydration' },
-          { label: 'Lifting, firming, and brightening', value: 'lifting' }
+          { label: { en: 'Acne / Acne Scars', vi: 'Mụn / Sẹo mụn' }, value: 'acne' },
+          { label: { en: 'Pigmentation / Melasma', vi: 'Sắc tố / Nám' }, value: 'pigmentation' },
+          { label: { en: 'Rosacea / Redness', vi: 'Hồng ban / Đỏ da' }, value: 'rosacea' },
+          { label: { en: 'Wrinkles / Fine Lines', vi: 'Nếp nhăn / Rãnh nhăn' }, value: 'wrinkles' },
+          { label: { en: 'Anti-Aging / Skin Lifting', vi: 'Chống lão hóa / Nâng cơ' }, value: 'anti_aging' },
+          { label: { en: 'Oily Skin / Large Pores', vi: 'Da dầu / Lỗ chân lông to' }, value: 'oily_skin' },
+          { label: { en: 'Scalp / Hair Loss', vi: 'Da đầu / Rụng tóc' }, value: 'hair_loss' },
+        ]
+      },
+      { label: { en: 'Other', vi: 'Khác' }, type: 'text', required: false },
+
+      // 3. Medical & Skin History
+      { label: 'SECTION: 3. MEDICAL & SKIN HISTORY', type: 'text', required: false },
+      { label: { en: 'Do you have allergies?', vi: 'Bạn có bị dị ứng không?' }, type: 'boolean', required: true },
+      { label: { en: 'If yes, specify:', vi: 'Nếu có, ghi rõ:' }, type: 'text', required: false },
+      {
+        label: { en: 'Previous reactions to:', vi: 'Phản ứng trước đây với:' },
+        type: 'checkbox',
+        required: false,
+        options: [
+          { label: { en: 'Food', vi: 'Thực phẩm' }, value: 'food' },
+          { label: { en: 'Latex', vi: 'Cao su (Latex)' }, value: 'latex' },
+          { label: { en: 'Aloe Vera', vi: 'Nha đam' }, value: 'aloe' },
+          { label: { en: 'Aspirin', vi: 'Aspirin' }, value: 'aspirin' },
+          { label: { en: 'Hydrocortisone', vi: 'Hydrocortisone' }, value: 'hydrocortisone' },
+        ]
+      },
+      { label: { en: 'Other reactions', vi: 'Phản ứng khác' }, type: 'text', required: false },
+      { label: { en: 'Do you have sensitive skin?', vi: 'Da bạn có nhạy cảm không?' }, type: 'boolean', required: true },
+      { label: { en: 'Current skin conditions? (e.g. acne, eczema)', vi: 'Tình trạng da hiện tại?' }, type: 'boolean', required: true },
+      {
+        label: { en: 'Currently using skincare with:', vi: 'Đang dùng sản phẩm chứa:' },
+        type: 'checkbox',
+        required: false,
+        options: [
+          { label: { en: 'Retinol', vi: 'Retinol' }, value: 'retinol' },
+          { label: { en: 'Tretinoin', vi: 'Tretinoin' }, value: 'tretinoin' },
+          { label: { en: 'AHA/BHA', vi: 'AHA/BHA' }, value: 'acids' },
+          { label: { en: 'Benzoyl Peroxide', vi: 'Benzoyl Peroxide' }, value: 'bp' },
         ]
       },
       {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
+        label: { en: 'Recent treatments in last 4 weeks?', vi: 'Điều trị gần đây (4 tuần)?' },
+        type: 'checkbox',
+        required: false,
         options: [
-          { label: 'Temporary swelling, redness, or bruising', value: 'swelling' },
-          { label: 'Mild itching or tenderness', value: 'itching' },
-          { label: 'Infection or allergic reaction (rare)', value: 'infection' },
-          { label: 'Temporary skin sensitivity or discoloration', value: 'sensitivity' }
+          { label: { en: 'Microneedling', vi: 'Lăn kim' }, value: 'microneedling' },
+          { label: { en: 'Laser', vi: 'Laser' }, value: 'laser' },
+          { label: { en: 'IPL', vi: 'IPL' }, value: 'ipl' },
+          { label: { en: 'Chemical Peel', vi: 'Peel da' }, value: 'chemical_peel' },
         ]
       },
       {
-        label: '',
-        type: 'checkbox' as const,
-        required: true,
+        label: { en: 'Medications you’re currently taking:', vi: 'Thuốc đang dùng:' },
+        type: 'checkbox',
+        required: false,
         options: [
-          { label: 'Avoid touching treated areas for 24 hours', value: 'no_touching' },
-          { label: 'Avoid exercise, alcohol, and saunas for 24-48 hours', value: 'no_exercise' },
-          { label: 'Apply cold compresses if needed', value: 'cold_compress' },
-          { label: 'Follow all technician instructions', value: 'follow_instructions' }
+          { label: { en: 'Accutane', vi: 'Accutane' }, value: 'accutane' },
+          { label: { en: 'Antibiotics', vi: 'Kháng sinh' }, value: 'antibiotics' },
+          { label: { en: 'Hormonal / Birth Control', vi: 'Nội tiết / Tránh thai' }, value: 'hormonal' },
+          { label: { en: 'Blood Thinners / Aspirin', vi: 'Loãng máu / Aspirin' }, value: 'blood_thinners' },
+          { label: { en: 'Antidepressants', vi: 'Thuốc chống trầm cảm' }, value: 'antidepressants' },
         ]
       },
+      { label: { en: 'Others medications', vi: 'Thuốc khác' }, type: 'text', required: false },
+      { label: { en: 'Ever used Accutane?', vi: 'Đã từng dùng Accutane?' }, type: 'boolean', required: true },
+      { label: { en: 'Cosmetic procedures (Botox, filler, surgery)?', vi: 'Thẩm mỹ (Botox, filler, phẫu thuật)?' }, type: 'boolean', required: true },
+      { label: { en: 'If yes, Date:', vi: 'Nếu có, ngày:' }, type: 'date', required: false },
+      { label: { en: 'Recent tanning or sun exposure?', vi: 'Tắm nắng/Phơi nắng gần đây?' }, type: 'boolean', required: true },
+      { label: { en: 'Used self-tanner recently?', vi: 'Dùng kem nhuộm da gần đây?' }, type: 'boolean', required: true },
+      { label: { en: 'Other health conditions to disclose', vi: 'Tình trạng sức khỏe khác' }, type: 'text', required: false },
+
+      // 4. Female Clients
+      { label: 'SECTION: 4. FEMALE CLIENTS ONLY', type: 'text', required: false },
       {
-        label: '',
-        type: 'radio' as const,
-        required: true,
+        label: { en: 'Are you currently:', vi: 'Bạn có đang:' },
+        type: 'checkbox',
+        required: false,
         options: [
-          { label: 'Internal medical records only', value: 'internal' },
-          { label: 'Marketing and educational purposes', value: 'marketing' },
-          { label: 'I do NOT consent', value: 'no_consent' }
+          { label: { en: 'Pregnant', vi: 'Mang thai' }, value: 'pregnant' },
+          { label: { en: 'Breastfeeding', vi: 'Cho con bú' }, value: 'breastfeeding' },
+          { label: { en: 'Trying to conceive', vi: 'Đang mong con' }, value: 'trying_conceive' },
         ]
       },
-      { label: 'Client Signature', type: 'text' as const, required: true },
-      { label: 'Date', type: 'date' as const, required: true }
+      { label: { en: 'Weeks pregnant (if applicable)', vi: 'Số tuần thai (nếu có)' }, type: 'text', required: false },
+
+      // 5. Skincare Habits
+      { label: 'SECTION: 5. SKINCARE HABITS', type: 'text', required: false },
+      { label: { en: 'What skincare products are you using?', vi: 'Sản phẩm dưỡng da đang dùng?' }, type: 'textarea', required: false },
+      { label: { en: 'Do you use sunscreen daily?', vi: 'Dùng kem chống nắng hàng ngày?' }, type: 'boolean', required: true },
+      { label: { en: 'Ever had a reaction to skincare products?', vi: 'Từng bị kích ứng sản phẩm?' }, type: 'boolean', required: true },
+      { label: { en: 'Interested in skincare recommendations?', vi: 'Muốn được tư vấn sản phẩm?' }, type: 'boolean', required: true },
+      { label: { en: 'Would you prefer your aesthetician wear a mask?', vi: 'Muốn KTV đeo khẩu trang?' }, type: 'boolean', required: true },
+
+      // 6. How did you hear
+      { label: 'SECTION: 6. HOW DID YOU HEAR ABOUT US?', type: 'text', required: false },
+      {
+        label: { en: 'Source', vi: 'Nguồn' },
+        type: 'checkbox',
+        required: false,
+        options: [
+          { label: { en: 'Social Media', vi: 'Mạng xã hội' }, value: 'social' },
+          { label: { en: 'Google / Search Engine', vi: 'Google' }, value: 'google' },
+          { label: { en: 'Online Ads', vi: 'Quảng cáo online' }, value: 'ads' },
+          { label: { en: 'Referral', vi: 'Lời giới thiệu' }, value: 'referral' },
+          { label: { en: 'Walk-in / Other', vi: 'Vãng lai / Khác' }, value: 'other' },
+        ]
+      },
+
+      // 7. Image Consent
+      { label: 'SECTION: 7. IMAGE CONSENT', type: 'text', required: false },
+      {
+        label: { en: 'Select one', vi: 'Chọn một' },
+        type: 'select',
+        required: true,
+        options: [
+          { label: { en: 'Yes – Marketing/Education', vi: 'Đồng ý – Marketing/Giáo dục' }, value: 'marketing' },
+          { label: { en: 'No – No usage', vi: 'Không đồng ý' }, value: 'no' },
+          { label: { en: 'Trust IVY Beauty to use appropriately', vi: 'Tin tưởng Ivy Beauty sử dụng phù hợp' }, value: 'trust' },
+        ]
+      },
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
+    ]
+  },
+
+  // 6. Hair Removal (Laser & Waxing)
+  {
+    title: { en: 'Hair Removal Consent Form (Laser & Waxing)', vi: 'Biểu mẫu cam kết Triệt lông (Laser & Waxing)' },
+    description: {
+      en: createLexicalContent('Consent form for Laser Hair Removal and Waxing services.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho dịch vụ Triệt lông Laser và Waxing.')
+    },
+    mediaConsentScope: 'none',
+    categorySlugs: ['laser-hair-removal', 'waxing'],
+    content: {
+      en: createLexicalContent(`
+### 3. TREATMENT OVERVIEW
+**Waxing:** Temporary hair removal that pulls hair from the root.
+**Laser Hair Removal:** Uses light energy to permanently reduce hair growth over multiple sessions.
+* **Waxing Risks:** Skin lifting, redness, bumps, ingrown hairs.
+* **Laser Risks:** Burns, blistering, pigmentation changes (rare), redness/swelling.
+
+### 5. POTENTIAL SIDE EFFECTS & RISKS
+* Temporary redness, sensitivity, or mild swelling
+* Itching, tingling, or irritation in treated area
+* Darkening/lightening of skin (hyper/hypopigmentation)
+* Folliculitis (mild inflammation of hair follicles)
+* Burns, blistering, or scarring (rare in laser treatments)
+* Ingrown hairs or delayed hair regrowth
+
+### 6. CLIENT RESPONSIBILITIES & AFTERCARE
+#### Before Treatment:
+* Shave the area 24 hours before (laser only)
+* Do not wax, tweeze, or epilate for 2–4 weeks before laser
+* Avoid sun exposure, tanning, or peels at least 7 days prior
+* Ensure skin is clean, dry, and free from lotions/deodorants
+
+#### After Treatment:
+* Avoid heat (sauna, hot showers, intense exercise) for 24–48 hours
+* Apply SPF 30+ to exposed areas daily
+* Do not pick, scrub, or exfoliate the treated area
+* Avoid waxing, tweezing, or threading between laser sessions
+* Contact the spa for any prolonged or unusual reactions
+
+### 8. INFORMED CONSENT & RELEASE
+By signing below, I confirm that:
+* All information I provided is accurate and complete
+* I understand the **procedure, risks, side effects, and post-care** instructions
+* I acknowledge that **results vary**, and multiple sessions may be required
+* I release IVY Beauty & Spa and its staff from any liability due to reactions caused by **undisclosed conditions or failure to follow aftercare**
+      `),
+      vi: createLexicalContent(`
+### MÔ TẢ QUY TRÌNH
+*   **Waxing:** Loại bỏ lông tạm thời tận gốc. Có thể gây đỏ/châm chích.
+*   **Laser:** Giảm lông vĩnh viễn bằng năng lượng ánh sáng. Cần nhiều liệu trình.
+
+### CHỐNG CHỈ ĐỊNH
+*   Sử dụng Accutane gần đây (6-12 tháng qua).
+*   Cháy nắng, herpes hoặc vết thương hở vùng điều trị.
+*   Sử dụng Retin-A/Retinol (3-7 ngày qua).
+
+### RỦI RO
+*   **Waxing:** Trầy da, đỏ, lông mọc ngược.
+*   **Laser:** Tăng/Giảm sắc tố, bỏng (hiếm), phồng rộp (hiếm).
+
+### CHĂM SÓC SAU ĐIỀU TRỊ
+*   Tránh nhiệt (xông hơi, tắm nóng) và quần áo bó sát trong 24-48 giờ.
+*   Không tẩy tế bào chết trong 48 giờ.
+*   **Laser:** Tránh nắng tuyệt đối vùng điều trị trong 2 tuần.
+      `)
+    },
+    intakeFields: [
+      // 1. Staff Use
+      { label: { en: 'Record Date', vi: 'Ngày ghi' }, type: 'date', required: true },
+      { label: { en: 'Technician', vi: 'Kỹ thuật viên' }, type: 'staff-select', required: false },
+      {
+        label: { en: 'Service Type', vi: 'Loại dịch vụ' },
+        type: 'select',
+        required: true,
+        options: [
+          { label: { en: 'Waxing', vi: 'Waxing' }, value: 'waxing' },
+          { label: { en: 'Laser Hair Removal', vi: 'Triệt lông Laser' }, value: 'laser' }
+        ]
+      },
+      { label: { en: 'Area Treated', vi: 'Vùng điều trị' }, type: 'text', required: true },
+
+      // 2. Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+      { label: { en: 'Email', vi: 'Email' }, type: 'text', required: true },
+
+      // 4. Medical History
+      { label: 'SECTION: 4. MEDICAL HISTORY', type: 'text', required: false },
+      {
+        label: { en: 'Contraindications Check', vi: 'Kiểm tra chống chỉ định' },
+        type: 'checkbox',
+        required: true,
+        options: [
+          { label: { en: 'I am using Accutane/Retin-A', vi: 'Tôi đang dùng Accutane/Retin-A' }, value: 'accutane' },
+          { label: { en: 'I have a sunburn/open wound', vi: 'Tôi bị cháy nắng/vết thương hở' }, value: 'sunburn' },
+          { label: { en: 'I am pregnant/nursing', vi: 'Tôi đang mang thai/cho con bú' }, value: 'pregnancy' },
+          { label: { en: 'None of the above', vi: 'Không có mục nào ở trên' }, value: 'none' }
+        ]
+      },
+      { label: { en: 'Any other medical conditions?', vi: 'Tình trạng y tế khác?' }, type: 'text', required: false },
+
+      // 7. Photo Consent
+      { label: 'SECTION: 7. PHOTO / MEDIA CONSENT', type: 'text', required: false },
+      {
+        label: { en: 'Image Consent', vi: 'Đồng ý sử dụng hình ảnh' },
+        type: 'select',
+        required: true,
+        options: [
+          { label: { en: 'Yes – Marketing/Education', vi: 'Đồng ý – Marketing/Giáo dục' }, value: 'marketing' },
+          { label: { en: 'No – No usage', vi: 'Không đồng ý' }, value: 'no' },
+        ]
+      },
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
+    ]
+  },
+
+  // 7. Hot Stone Massage
+  {
+    title: { en: 'Hot Stone Massage Informed Consent', vi: 'Biểu mẫu cam kết Massage Đá nóng' },
+    description: {
+      en: createLexicalContent('Informed consent for Hot Stone Massage.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho dịch vụ Massage Đá nóng.')
+    },
+    categorySlugs: ['relaxing-massage'],
+    mediaConsentScope: 'none',
+    content: {
+      en: createLexicalContent(`
+### 4. CONTRAINDICATIONS
+Hot Stone Massage is not recommended for clients with:
+* Diabetic neuropathy or loss of sensation
+* High blood pressure (uncontrolled)
+* Heart disease or pacemakers
+* Recent surgery or open wounds
+* Pregnancy (requires special caution)
+* Skin conditions aggravated by heat (eczema, psoriasis, burns)
+
+### 5. RISKS & RELEASE
+I understand that:
+* The stones are heated and may cause **burns or skin irritation** if my heat sensitivity is compromised.
+* **Bruising or soreness** may occur after deep tissue work.
+* It is my responsibility to **communicate immediately** if the stones are too hot or pressure is uncomfortable.
+
+### 6. INFORMED CONSENT
+By signing below, I voluntarily consent to receive Hot Stone Massage. I release IVY Beauty & Spa and its therapists from any liability involved in this service. I confirm that I have disclosed all medical conditions and will communicate my comfort level during the session.
+          `),
+      vi: createLexicalContent(`
+### CHỐNG CHỈ ĐỊNH
+Không khuyến khích cho người bị tiểu đường, huyết áp cao, bệnh tim, phẫu thuật gần đây, mang thai hoặc bệnh da liễu nhạy cảm nhiệt.
+
+### RỦI RO & MIỄN TRỪ
+Đá nóng có thể gây bỏng hoặc kích ứng. Cần thông báo ngay nếu đá quá nóng. Có thể bị bầm tím hoặc đau nhức sau khi massage.
+
+### ĐỒNG Ý
+Tôi tự nguyện đồng ý thực hiện massage đá nóng và miễn trừ trách nhiệm cho IVY Beauty & Spa.
+          `)
+    },
+    intakeFields: [
+      // 1. Staff Use
+      { label: { en: 'Record Date', vi: 'Ngày ghi' }, type: 'date', required: true },
+      { label: { en: 'Therapist Name', vi: 'Tên KTV' }, type: 'staff-select', required: false },
+      { label: { en: 'Staff Notes', vi: 'Ghi chú nhân viên' }, type: 'textarea', required: false },
+
+      // 2. Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+
+      // 3. Health Questionnaire
+      { label: 'SECTION: 3. HEALTH QUESTIONNAIRE', type: 'text', required: false },
+      {
+        label: { en: 'Heat Sensitivity: Do you have normal sensation?', vi: 'Cảm giác nhiệt bình thường?' },
+        type: 'boolean',
+        required: true
+      },
+      { label: { en: 'High Blood Pressure?', vi: 'Huyết áp cao?' }, type: 'boolean', required: true },
+      { label: { en: 'Diabetes?', vi: 'Tiểu đường?' }, type: 'boolean', required: true },
+      { label: { en: 'Heart Disease / Pacemaker?', vi: 'Bệnh tim / Máy tạo nhịp?' }, type: 'boolean', required: true },
+      { label: { en: 'Skin conditions (Eczema, Psoriasis, Burns)?', vi: 'Bệnh da liễu (Chàm, Vảy nến)?' }, type: 'boolean', required: true },
+      { label: { en: 'Open wounds or sores?', vi: 'Vết thương hở?' }, type: 'boolean', required: true },
+      { label: { en: 'Recent Surgery?', vi: 'Phẫu thuật gần đây?' }, type: 'boolean', required: true },
+      { label: { en: 'Currently Pregnant?', vi: 'Đang mang thai?' }, type: 'boolean', required: true },
+      { label: { en: 'Metal Implants?', vi: 'Cấy ghép kim loại?' }, type: 'boolean', required: true },
+      { label: { en: 'Taking medication that affects heat sensitivity?', vi: 'Dùng thuốc ảnh hưởng cảm giác nhiệt?' }, type: 'boolean', required: true },
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
+    ]
+  },
+
+  // 8. IPL Laser Treatment
+  {
+    title: { en: 'IPL Treatment Consent Form', vi: 'Biểu mẫu cam kết điều trị IPL' },
+    description: {
+      en: createLexicalContent('Consent form for IPL (Intense Pulsed Light) treatments.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho điều trị IPL (Ánh sáng xung cường độ cao).')
+    },
+    mediaConsentScope: 'none',
+    categorySlugs: ['skin-treatment', 'laser-hair-removal'],
+    content: {
+      en: createLexicalContent(`
+### 3. TREATMENT OVERVIEW
+**Intense Pulsed Light (IPL)** is a non-invasive light-based therapy that targets various skin concerns by delivering broad-spectrum light into the skin. It is used for:
+* Permanent hair reduction
+* Treatment of pigmentation (dark spots, freckles)
+* Vascular lesions (redness, broken capillaries)
+* Acne and skin texture improvement
+* Multiple sessions are typically required for best results. Individual results may vary.
+
+### 5. POSSIBLE RISKS & SIDE EFFECTS
+* Temporary redness, swelling, warmth, or tenderness
+* Itching or mild irritation
+* Darkening of treated spots or light crusting
+* Temporary pigmentation changes (hyper/hypopigmentation)
+* Blistering, burns, or scarring (rare)
+* Acne flare-ups (for acne treatments)
+* *Adverse effects are rare when pre- and post-care instructions are followed.*
+
+### 6. CLIENT RESPONSIBILITIES & AFTERCARE
+#### Before Treatment:
+* Shave treatment area 24 hours prior (hair removal only)
+* Avoid sun exposure, tanning, waxing, and chemical peels 2 weeks before
+* Discontinue use of Retinol, AHA/BHA, or light-sensitizing products 3–5 days prior
+* Do not apply lotions, creams, deodorants, or makeup on treatment area
+
+#### After Treatment:
+* Avoid direct sun exposure and use SPF 30+ daily
+* Do not pick, scratch, or exfoliate treated skin
+* Avoid heat, saunas, vigorous exercise for 24–48 hours
+* Do not wax or pluck during IPL hair removal course
+* Avoid biotin or hair growth stimulants during treatment period
+
+### 8. INFORMED CONSENT & LIABILITY WAIVER
+By signing below, I confirm that:
+* I have provided complete and accurate health information
+* I understand the **nature, purpose, risks, and potential outcomes** of IPL treatment
+* I understand that **multiple sessions** may be necessary and results are not guaranteed
+* I accept that stopping treatment prematurely may affect final results
+      `),
+      vi: createLexicalContent(`
+### ĐIỀU TRỊ IPL
+Ánh sáng xung cường độ cao (IPL) được sử dụng để triệt lông, trẻ hóa da và điều trị mụn.
+**Rủi ro:** Khó chịu (cảm giác như thun bắn), đỏ da, sưng, bầm tím, phồng rộp (hiếm), hoặc thay đổi sắc tố.
+**Bảo vệ mắt:** Phải đeo kính bảo hộ trong suốt quá trình.
+
+### CHĂM SÓC TRƯỚC/SAU
+*   Tránh nắng 4 tuần trước và sau khi điều trị.
+*   Không nhuộm da hoặc dùng kem làm nâu da.
+*   Không wax hoặc nhổ lông trước khi điều trị (đối với triệt lông).
+      `)
+    },
+    intakeFields: [
+      // 1. Staff Use
+      { label: { en: 'Record Date', vi: 'Ngày ghi' }, type: 'date', required: true },
+      { label: { en: 'Technician', vi: 'Kỹ thuật viên' }, type: 'staff-select', required: false },
+      {
+        label: { en: 'Treatment Purpose', vi: 'Mục đích điều trị' },
+        type: 'select',
+        required: true,
+        options: [
+          { label: { en: 'Hair Removal', vi: 'Triệt lông' }, value: 'hair_removal' },
+          { label: { en: 'Rejuvenation', vi: 'Trẻ hóa' }, value: 'rejuvenation' },
+          { label: { en: 'Acne Clearance', vi: 'Trị mụn' }, value: 'acne' },
+          { label: { en: 'Pigmentation/Vascular', vi: 'Sắc tố/Mạch máu' }, value: 'pigmentation' }
+        ]
+      },
+      { label: { en: 'Parameters (J/cm2, ms, Filter)', vi: 'Thông số kỹ thuật' }, type: 'text', required: false },
+
+      // 2. Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+      { label: { en: 'Email', vi: 'Email' }, type: 'text', required: true },
+
+      // 4. Medical History
+      { label: 'SECTION: 4. MEDICAL HISTORY', type: 'text', required: false },
+      {
+        label: { en: 'Have you had any of these recently?', vi: 'Tiền sử gần đây?' },
+        type: 'checkbox',
+        required: true,
+        options: [
+          { label: { en: 'Sun exposure/Tanning (last 4 weeks)', vi: 'Phơi nắng/Nhuộm da (4 tuần)' }, value: 'sun_exposure' },
+          { label: { en: 'Accutane use (last 6 months)', vi: 'Dùng Accutane (6 tháng)' }, value: 'accutane' },
+          { label: { en: 'History of seizures (light induced)', vi: 'Tiền sử động kinh (do ánh sáng)' }, value: 'seizures' },
+          { label: { en: 'Pregnant or breastfeeding', vi: 'Mang thai/Cho con bú' }, value: 'pregnancy' },
+          { label: { en: 'Active infection/Herpes', vi: 'Nhiễm trùng/Herpes đang hoạt động' }, value: 'infection' },
+          { label: { en: 'None apply', vi: 'Không có' }, value: 'none' }
+        ]
+      },
+      { label: { en: 'List current medications', vi: 'Thuốc đang dùng' }, type: 'textarea', required: false },
+
+      // 7. Photo Consent
+      { label: 'SECTION: 7. PHOTO / MEDIA CONSENT', type: 'text', required: false },
+      {
+        label: { en: 'Photo Consent', vi: 'Đồng ý chụp ảnh' },
+        type: 'select',
+        required: true,
+        options: [
+          { label: { en: 'Internal Use Only', vi: 'Chỉ nội bộ' }, value: 'internal' },
+          { label: { en: 'Marketing Allowed', vi: 'Được dùng Marketing' }, value: 'marketing' },
+          { label: { en: 'No Photos', vi: 'Không chụp ảnh' }, value: 'no' }
+        ]
+      },
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
+    ]
+  },
+  // 9. Mesotherapy
+  {
+    title: { en: 'Mesotherapy Consent Form', vi: 'Biểu mẫu cam kết Mesotherapy' },
+    description: {
+      en: createLexicalContent('Consent form for Mesotherapy micro-injection treatments.'),
+      vi: createLexicalContent('Biểu mẫu cam kết cho liệu trình tiêm vi điểm Mesotherapy.')
+    },
+    mediaConsentScope: 'marketing',
+    categorySlugs: ['skin-treatment', 'relaxation'],
+    content: {
+      en: createLexicalContent(`
+### 3. WHAT IS MESOTHERAPY?
+Mesotherapy involves multiple micro-injections of vitamins, enzymes, hormones, and plant extracts to rejuvenate and tighten skin, as well as remove excess fat.
+
+### 5. RISKS & SIDE EFFECTS
+*   **Common:** Bruising, selling, redness at injection sites. Stinging or burning sensation.
+*   **Rare:** Infection, allergic reaction to ingredients, granulomas (lumps), pigmentation changes.
+
+### 6. POST-CARE INSTRUCTIONS
+*   Do not wash the treated area for at least 4-6 hours.
+*   Avoid vigorous exercise and hot showers for 24 hours.
+*   Avoid sun exposure and use sunscreen.
+      `),
+      vi: createLexicalContent(`
+### MÔ TẢ MESOTHERAPY
+Mesotherapy bao gồm nhiều mũi tiêm vi điểm chứa vitamin, enzyme, hormone và chiết xuất thực vật để trẻ hóa và làm săn chắc da, cũng như loại bỏ mỡ thừa.
+
+### RỦI RO
+*   **Phổ biến:** Bầm tím, sưng, đỏ tại vị trí tiêm. Cảm giác châm chích hoặc nóng rát.
+*   **Hiếm gặp:** Nhiễm trùng, phản ứng dị ứng với thành phần, u hạt (cục u), thay đổi sắc tố.
+
+### CHĂM SÓC SAU ĐIỀU TRỊ
+*   Không rửa vùng điều trị ít nhất 4-6 giờ.
+*   Tránh tập thể dục mạnh và tắm nước nóng trong 24 giờ.
+*   Tránh tiếp xúc ánh nắng và dùng kem chống nắng.
+      `)
+    },
+    intakeFields: [
+      // 1. Client Info with standard Staff fields
+      { label: { en: 'Record Date', vi: 'Ngày ghi' }, type: 'date', required: true },
+      { label: { en: 'Practitioner', vi: 'KTV / Bác sĩ' }, type: 'staff-select', required: false },
+      { label: { en: 'Product Used', vi: 'Sản phẩm sử dụng' }, type: 'text', required: true },
+      { label: { en: 'Injection Depth/Technique', vi: 'Kỹ thuật / Độ sâu tiêm' }, type: 'text', required: false },
+
+      // Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+
+      // Medical History
+      { label: 'SECTION: MEDICAL HISTORY', type: 'text', required: false },
+      {
+        label: { en: 'Medical Check (Select all that apply)', vi: 'Kiểm tra y tế (Chọn tất cả mục phù hợp)' },
+        type: 'checkbox',
+        required: false,
+        options: [
+          { label: { en: 'Pregnancy / Breastfeeding', vi: 'Mang thai / Cho con bú' }, value: 'pregnancy' },
+          { label: { en: 'Diabetes', vi: 'Tiểu đường' }, value: 'diabetes' },
+          { label: { en: 'Autoimmune Disorders', vi: 'Rối loạn tự miễn' }, value: 'autoimmune' },
+          { label: { en: 'Aspirin/Blood Thinner Use', vi: 'Dùng Aspirin/Thuốc loãng máu' }, value: 'blood_thinners' },
+          { label: { en: 'Allergies', vi: 'Dị ứng' }, value: 'allergies' },
+          { label: { en: 'History of Keloids', vi: 'Tiền sử sẹo lồi' }, value: 'keloids' }
+        ]
+      },
+      { label: { en: 'Allergy Details', vi: 'Chi tiết dị ứng' }, type: 'textarea', required: false },
+
+      // Photo Consent
+      { label: 'SECTION: PHOTO CONSENT', type: 'text', required: false },
+      {
+        label: { en: 'I consent to photos/videos', vi: 'Đồng ý chụp ảnh/video' },
+        type: 'checkbox',
+        required: true,
+        options: [
+          { label: { en: 'Internal Use', vi: 'Nội bộ' }, value: 'internal' },
+          { label: { en: 'Marketing', vi: 'Marketing' }, value: 'marketing' },
+          { label: { en: 'No Photos', vi: 'Không chụp ảnh' }, value: 'no' }
+        ]
+      },
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
+    ]
+  },
+
+  // 10. XERF Treatment
+  {
+    title: { en: 'XERF Treatment Consent Form', vi: 'Biểu mẫu cam kết điều trị XERF' },
+    description: {
+      en: createLexicalContent('Comprehensive consent form for XERF (Exosome RF) treatments.'),
+      vi: createLexicalContent('Biểu mẫu cam kết toàn diện cho điều trị XERF (Exosome RF).')
+    },
+    mediaConsentScope: 'none',
+    categorySlugs: ['skin-treatment'],
+    content: {
+      en: createLexicalContent(`
+### 3. PRE & POST TREATMENT CARE INSTRUCTIONS
+**Pre-Treatment:**
+* Avoid sun/tanning 2-4 weeks prior.
+* Discontinue retinoids/exfoliants 5-7 days before.
+* Drink plenty of water in 24-48 hours prior.
+* Inform provider of metal implants/pacemakers.
+
+**Post-Treatment:**
+* Mild redness/swelling is normal (1-3 days).
+* Do NOT use ice packs directly on skin.
+* Use gentle moisturizer and SPF 50+.
+* Avoid alcohol-based cosmetics for 1 week.
+* Avoid sun exposure.
+
+### 4. GENERAL INFORMED CONSENT
+I request and authorize a designated, licensed healthcare professional, using the CYNOSURE LUTRONIC XERF, to perform a procedure on me.
+* The nature and effects of the procedure, the risks involved, as well as alternative methods of treatment have been fully explained to me.
+* I understand that possible adverse effects may include but are not limited to bleeding, infection, scarring, skin contour irregularities, asymmetry, burns, allergic reaction.
+* I understand the importance of pre-treatment and post-treatment instructions and that my failure to comply with these instructions may increase the possibility of complications.
+* I certify that I have read the above and fully understand such explanations.
+      `),
+      vi: createLexicalContent(`
+### CHĂM SÓC TRƯỚC/SAU ĐIỀU TRỊ
+*   **Trước:** Tránh nắng 2-4 tuần, ngưng retinol 1 tuần. Uống nhiều nước.
+*   **Sau:** Đỏ/sưng là bình thường. Không chườm đá. Dùng dưỡng ẩm và chống nắng SPF 50+.
+
+### CAM KẾT ĐỒNG Ý
+Tôi ủy quyền sử dụng thiết bị CYNOSURE LUTRONIC XERF. Tôi hiểu các rủi ro bao gồm chảy máu, nhiễm trùng, sẹo, bỏng và thay đổi sắc tố. Tôi hiểu kết quả không được đảm bảo.
+      `)
+    },
+    intakeFields: [
+      // 1. Client Info
+      { label: { en: 'Full Name', vi: 'Họ và tên' }, type: 'text', required: true },
+      { label: { en: 'Phone Number', vi: 'Số điện thoại' }, type: 'text', required: true },
+      { label: { en: 'Date of Birth', vi: 'Ngày sinh' }, type: 'date', required: true },
+      {
+        label: { en: 'Gender', vi: 'Giới tính' },
+        type: 'select',
+        required: true,
+        options: [
+          { label: { en: 'Female', vi: 'Nữ' }, value: 'female' },
+          { label: { en: 'Male', vi: 'Nam' }, value: 'male' },
+          { label: { en: 'Other', vi: 'Khác' }, value: 'other' }
+        ]
+      },
+      { label: { en: 'Emergency Contact & Phone', vi: 'Liên hệ khẩn cấp & SĐT' }, type: 'text', required: true },
+      {
+        label: { en: 'Fitzpatrick Skin Type', vi: 'Loại da Fitzpatrick' },
+        type: 'select',
+        required: true,
+        options: [
+          { label: { en: 'Type I-VI (Select)', vi: 'Loại I-VI (Chọn)' }, value: 'select' }
+        ]
+      },
+      { label: { en: 'Treatment Area', vi: 'Vùng điều trị' }, type: 'textarea', required: true },
+
+      // 2. Medical Questionnaire
+      { label: 'SECTION: 2. MEDICAL HISTORY QUESTIONNAIRE', type: 'text', required: false },
+      { label: { en: 'Chronic Illnesses?', vi: 'Bệnh mãn tính?' }, type: 'boolean', required: true },
+      { label: { en: 'Skin Conditions (Eczema, Psoriasis)?', vi: 'Bệnh da liễu?' }, type: 'boolean', required: true },
+      { label: { en: 'Under Doctor’s Care?', vi: 'Đang điều trị bác sĩ?' }, type: 'boolean', required: true },
+      { label: { en: 'Daily Medications?', vi: 'Thuốc dùng hàng ngày?' }, type: 'boolean', required: true },
+      { label: { en: 'Previous Gold Therapy?', vi: 'Từng điều trị Vàng?' }, type: 'boolean', required: true },
+      { label: { en: 'Oral Steroids?', vi: 'Steroid đường uống?' }, type: 'boolean', required: true },
+      { label: { en: 'Allergies?', vi: 'Dị ứng?' }, type: 'boolean', required: true },
+      { label: { en: 'Pregnant/Suspected?', vi: 'Mang thai/Nghi ngờ?' }, type: 'boolean', required: false },
+      { label: { en: 'Herpes History?', vi: 'Tiền sử Herpes?' }, type: 'boolean', required: true },
+      { label: { en: 'Keloid History?', vi: 'Tiền sử Sẹo lồi?' }, type: 'boolean', required: true },
+      { label: { en: 'Light Induced Seizures?', vi: 'Co giật do ánh sáng?' }, type: 'boolean', required: true },
+      { label: { en: 'Blood Thinners (last 6 mo)?', vi: 'Thuốc loãng máu?' }, type: 'boolean', required: true },
+      { label: { en: 'Accutane (last 12 mo)?', vi: 'Accutane (12 tháng)?' }, type: 'boolean', required: true },
+      { label: { en: 'Retin-A (last 6 mo)?', vi: 'Retin-A (6 tháng)?' }, type: 'boolean', required: true },
+      { label: { en: 'Recent Sun Exposure?', vi: 'Phơi nắng gần đây?' }, type: 'boolean', required: true },
+      { label: { en: 'Permanent Makeup/Tattoos in area?', vi: 'Phun xăm/Hình xăm?' }, type: 'boolean', required: true },
+      { label: { en: 'Botox/Fillers in area?', vi: 'Botox/Filler?' }, type: 'boolean', required: true },
+
+      // Signature
+      { label: { en: 'Client Signature', vi: 'Chữ ký khách hàng' }, type: 'text', required: true },
+      { label: { en: 'Date', vi: 'Ngày' }, type: 'date', required: true }
     ]
   }
-];
+]; // End of forms array
 
-export { forms };
+const runSeed = async () => {
+  const payload = await getPayloadClient();
 
+  console.log('🌱 Seeding Consent Forms...');
 
+  // Helper to find category ID by slug
+  const getCategoryId = async (slug: string) => {
+    const result = await payload.find({
+      collection: 'categories',
+      where: { slug: { equals: slug } },
+    });
+    return result.docs[0]?.id;
+  };
 
+  // Pre-fetch category IDs
+  const categoryMap: Record<string, string> = {};
+  const neededCategories = [
+    'acne-treatment', 'skin-treatment', 'facial-care',
+    'relaxing-massage', 'relaxing-head-spa', 'laser-hair-removal', 'waxing'
+  ];
 
+  for (const slug of neededCategories) {
+    const id = await getCategoryId(slug);
+    if (id) categoryMap[slug] = id;
+    else console.warn(`⚠️ Category not found: ${slug}`);
+  }
 
+  for (const form of forms) {
+    try {
+      const existing = await payload.find({
+        collection: 'consent-forms',
+        where: {
+          'title.en': { equals: form.title.en }
+        }
+      });
+
+      // Map category slugs to IDs
+      const requiredCategories = form.categorySlugs
+        .map(slug => categoryMap[slug])
+        .filter(Boolean);
+
+      const commonData = {
+        mediaConsentScope: form.mediaConsentScope,
+        requiredCategories: requiredCategories.length > 0 ? requiredCategories : undefined,
+      };
+
+      if (existing.totalDocs > 0) {
+        console.log(`⚠️ Form already exists: ${form.title.en}. Deleting to ensure clean seed...`);
+        await payload.delete({
+          collection: 'consent-forms',
+          id: existing.docs[0].id,
+        });
+      }
+
+      console.log(`Creating form: ${form.title.en}`);
+
+      const enData = {
+        ...commonData,
+        title: form.title.en,
+        description: form.description.en as any,
+        content: form.content.en as any,
+        intakeFields: form.intakeFields.map((f: any) => ({
+          label: typeof f.label === 'string' ? f.label : f.label.en,
+          type: f.type,
+          required: f.required,
+          options: f.options?.map((o: any) => ({ label: o.label.en, value: o.value })),
+          suggestions: f.suggestions?.map((s: any) => ({ text: s.text.en }))
+        }))
+      };
+
+      const doc = await payload.create({
+        collection: 'consent-forms',
+        data: enData as any,
+        locale: 'en',
+      });
+
+      const viData = {
+        title: form.title.vi,
+        description: form.description.vi as any,
+        content: form.content.vi as any,
+        intakeFields: doc.intakeFields?.map((f: any, i: number) => {
+          const sourceField: any = form.intakeFields[i];
+          return {
+            id: f.id,
+            label: typeof sourceField.label === 'string' ? sourceField.label : sourceField.label.vi,
+            options: f.options?.map((o: any, j: number) => {
+              const sourceOption = sourceField.options?.[j];
+              return {
+                id: o.id,
+                label: sourceOption?.label.vi,
+                value: sourceOption?.value
+              };
+            }),
+            suggestions: f.suggestions?.map((s: any, k: number) => {
+              const sourceSuggestion = sourceField.suggestions?.[k];
+              return {
+                id: s.id,
+                text: sourceSuggestion?.text.vi
+              };
+            })
+          };
+        })
+      };
+
+      await payload.update({
+        collection: 'consent-forms',
+        id: doc.id,
+        data: viData as any,
+        locale: 'vi',
+      });
+
+      console.log(`✅ Created: ${doc.id}`);
+
+    } catch (error) {
+      console.error(`❌ Failed to create form: ${form.title.en}`, error);
+    }
+  }
+
+  console.log('🏁 Seeding complete.');
+  process.exit(0);
+};
+
+void runSeed();

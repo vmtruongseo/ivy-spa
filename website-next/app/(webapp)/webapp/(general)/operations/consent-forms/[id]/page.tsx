@@ -6,12 +6,13 @@ import ConsentFormEditor from '../../_components/ConsentFormEditor';
 export default async function ConsentFormDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const payload = await getPayloadClient();
-  
+
   let form;
   try {
     form = await payload.findByID({
       collection: 'consent-forms',
       id,
+      locale: 'all',
     });
   } catch (e) {
     notFound();
@@ -27,7 +28,7 @@ export default async function ConsentFormDetailPage({ params }: { params: Promis
           Manage consent form details and scope.
         </p>
       </div>
-      
+
       <ConsentFormEditor consentForm={form} />
     </div>
   );

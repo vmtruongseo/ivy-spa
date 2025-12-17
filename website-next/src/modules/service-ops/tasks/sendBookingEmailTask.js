@@ -9,8 +9,8 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
-    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    var _ = { label: 0, sent: function () { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function () { return this; }), g;
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
@@ -52,101 +52,122 @@ exports.sendBookingEmailTask = {
                 { label: 'Confirmation', value: 'confirmation' },
                 { label: 'Aftercare', value: 'aftercare' },
                 { label: 'Review', value: 'review' },
+                { label: 'Consent Copy', value: 'consent-copy' },
             ],
             required: true,
         },
     ],
-    handler: function (_a) { return __awaiter(void 0, [_a], void 0, function (_b) {
-        var _c, bookingId, type, booking, settings, e_1, error_1;
-        var _d, _e, _f, _g;
-        var input = _b.input, req = _b.req;
-        return __generator(this, function (_h) {
-            switch (_h.label) {
-                case 0:
-                    _c = input, bookingId = _c.bookingId, type = _c.type;
-                    _h.label = 1;
-                case 1:
-                    _h.trys.push([1, 15, , 16]);
-                    return [4 /*yield*/, req.payload.findByID({
+    handler: function (_a) {
+        return __awaiter(void 0, [_a], void 0, function (_b) {
+            var _c, bookingId, type, booking, settings, e_1, error_1;
+            var _d, _e, _f, _g;
+            var input = _b.input, req = _b.req;
+            return __generator(this, function (_h) {
+                switch (_h.label) {
+                    case 0:
+                        _c = input, bookingId = _c.bookingId, type = _c.type;
+                        _h.label = 1;
+                    case 1:
+                        _h.trys.push([1, 15, , 16]);
+                        return [4 /*yield*/, req.payload.findByID({
                             collection: 'bookings',
                             id: bookingId,
                         })];
-                case 2:
-                    booking = _h.sent();
-                    if (!booking || !((_d = booking.customer) === null || _d === void 0 ? void 0 : _d.email)) {
-                        return [2 /*return*/, { output: { sent: false, reason: 'Booking or email not found' } }];
-                    }
-                    settings = void 0;
-                    _h.label = 3;
-                case 3:
-                    _h.trys.push([3, 5, , 6]);
-                    return [4 /*yield*/, req.payload.findGlobal({
+                    case 2:
+                        booking = _h.sent();
+                        if (!booking || !((_d = booking.customer) === null || _d === void 0 ? void 0 : _d.email)) {
+                            return [2 /*return*/, { output: { sent: false, reason: 'Booking or email not found' } }];
+                        }
+                        settings = void 0;
+                        _h.label = 3;
+                    case 3:
+                        _h.trys.push([3, 5, , 6]);
+                        return [4 /*yield*/, req.payload.findGlobal({
                             slug: 'notification-settings',
                         })];
-                case 4:
-                    settings = _h.sent();
-                    return [3 /*break*/, 6];
-                case 5:
-                    e_1 = _h.sent();
-                    settings = {
-                        bookingConfirmation: { enabled: true },
-                        afterCare: { enabled: true },
-                        serviceReview: { enabled: true }
-                    };
-                    return [3 /*break*/, 6];
-                case 6:
-                    if (!(type === 'confirmation')) return [3 /*break*/, 9];
-                    if (((_e = settings === null || settings === void 0 ? void 0 : settings.bookingConfirmation) === null || _e === void 0 ? void 0 : _e.enabled) === false) {
-                        return [2 /*return*/, { output: { sent: false, reason: 'Confirmation disabled in settings' } }];
-                    }
-                    return [4 /*yield*/, sendConfirmationEmail(booking, req, settings)];
-                case 7:
-                    _h.sent();
-                    // Update sent status
-                    return [4 /*yield*/, req.payload.update({
+                    case 4:
+                        settings = _h.sent();
+                        return [3 /*break*/, 6];
+                    case 5:
+                        e_1 = _h.sent();
+                        settings = {
+                            bookingConfirmation: { enabled: true },
+                            afterCare: { enabled: true },
+                            serviceReview: { enabled: true }
+                        };
+                        return [3 /*break*/, 6];
+                    case 6:
+                        if (!(type === 'confirmation')) return [3 /*break*/, 9];
+                        if (((_e = settings === null || settings === void 0 ? void 0 : settings.bookingConfirmation) === null || _e === void 0 ? void 0 : _e.enabled) === false) {
+                            return [2 /*return*/, { output: { sent: false, reason: 'Confirmation disabled in settings' } }];
+                        }
+                        return [4 /*yield*/, sendConfirmationEmail(booking, req, settings)];
+                    case 7:
+                        _h.sent();
+                        // Update sent status
+                        return [4 /*yield*/, req.payload.update({
                             collection: 'bookings',
                             id: booking.id,
                             data: { preTreatmentSent: true }, // Assuming confirmation includes pre-treatment
                         })];
-                case 8:
-                    // Update sent status
-                    _h.sent();
-                    return [3 /*break*/, 14];
-                case 9:
-                    if (!(type === 'aftercare')) return [3 /*break*/, 12];
-                    if (((_f = settings === null || settings === void 0 ? void 0 : settings.afterCare) === null || _f === void 0 ? void 0 : _f.enabled) === false) {
-                        return [2 /*return*/, { output: { sent: false, reason: 'Aftercare disabled in settings' } }];
-                    }
-                    return [4 /*yield*/, sendAftercareEmail(booking, req, settings)];
-                case 10:
-                    _h.sent();
-                    // Update sent status
-                    return [4 /*yield*/, req.payload.update({
+                    case 8:
+                        // Update sent status
+                        _h.sent();
+                        return [3 /*break*/, 14];
+                    case 9:
+                        if (!(type === 'aftercare')) return [3 /*break*/, 12];
+                        if (((_f = settings === null || settings === void 0 ? void 0 : settings.afterCare) === null || _f === void 0 ? void 0 : _f.enabled) === false) {
+                            return [2 /*return*/, { output: { sent: false, reason: 'Aftercare disabled in settings' } }];
+                        }
+                        return [4 /*yield*/, sendAftercareEmail(booking, req, settings)];
+                    case 10:
+                        _h.sent();
+                        // Update sent status
+                        return [4 /*yield*/, req.payload.update({
                             collection: 'bookings',
                             id: booking.id,
                             data: { aftercareSent: true },
                         })];
-                case 11:
-                    // Update sent status
-                    _h.sent();
-                    return [3 /*break*/, 14];
-                case 12:
-                    if (!(type === 'review')) return [3 /*break*/, 14];
-                    if (((_g = settings === null || settings === void 0 ? void 0 : settings.serviceReview) === null || _g === void 0 ? void 0 : _g.enabled) === false) {
-                        return [2 /*return*/, { output: { sent: false, reason: 'Review request disabled in settings' } }];
-                    }
-                    return [4 /*yield*/, sendReviewEmail(booking, req, settings)];
-                case 13:
-                    _h.sent();
-                    _h.label = 14;
-                case 14: return [2 /*return*/, { output: { sent: true, type: type } }];
-                case 15:
-                    error_1 = _h.sent();
-                    throw new Error("Failed to send email: ".concat(error_1.message));
-                case 16: return [2 /*return*/];
-            }
+                    case 11:
+                        // Update sent status
+                        _h.sent();
+                        return [3 /*break*/, 14];
+                    case 12:
+                        if (!(type === 'review')) return [3 /*break*/, 14];
+                        if (((_g = settings === null || settings === void 0 ? void 0 : settings.serviceReview) === null || _g === void 0 ? void 0 : _g.enabled) === false) {
+                            return [2 /*return*/, { output: { sent: false, reason: 'Review request disabled in settings' } }];
+                        }
+                        return [4 /*yield*/, sendReviewEmail(booking, req, settings)];
+                    case 13:
+                        _j.sent();
+                        // Update sent status
+                        return [4 /*yield*/, req.payload.update({
+                            collection: 'bookings',
+                            id: booking.id,
+                            data: { reviewSent: true },
+                        })];
+                    case 14:
+                        // Update sent status
+                        _j.sent();
+                        return [3 /*break*/, 17];
+                    case 15:
+                        if (!(type === 'consent-copy')) return [3 /*break*/, 17];
+                        if (((_h = settings === null || settings === void 0 ? void 0 : settings.consentFormCopy) === null || _h === void 0 ? void 0 : _h.enabled) === false) {
+                            return [2 /*return*/, { output: { sent: false, reason: 'Consent copy disabled in settings' } }];
+                        }
+                        return [4 /*yield*/, sendConsentCopyEmail(input, req, settings)];
+                    case 16:
+                        _j.sent();
+                        _j.label = 17;
+                    case 17: return [2 /*return*/, { output: { sent: true, type: type } }];
+                    case 18:
+                        error_1 = _j.sent();
+                        throw new Error("Failed to send email: ".concat(error_1.message));
+                    case 19: return [2 /*return*/];
+                }
+            });
         });
-    }); },
+    },
 };
 // --- Helper Functions ---
 // Helper to send push notification if user is subscribed
@@ -158,18 +179,18 @@ function sendPushNotification(req, userId, title, body, url) {
                 case 0:
                     _a.trys.push([0, 2, , 3]);
                     return [4 /*yield*/, req.payload.create({
-                            collection: 'notifications',
-                            data: {
-                                title: title,
-                                body: body,
-                                type: 'transactional',
-                                targetType: 'user',
-                                targetUsers: [userId],
-                                status: 'sent',
-                                sentAt: new Date().toISOString(),
-                                link: url
-                            },
-                        })];
+                        collection: 'notifications',
+                        data: {
+                            title: title,
+                            body: body,
+                            type: 'transactional',
+                            targetType: 'user',
+                            targetUsers: [userId],
+                            status: 'sent',
+                            sentAt: new Date().toISOString(),
+                            link: url
+                        },
+                    })];
                 case 1:
                     _a.sent();
                     return [3 /*break*/, 3];
@@ -201,14 +222,14 @@ function getInstructions(req, type, serviceIds) {
                 case 0:
                     mappedType = type === 'after-care' ? 'post-treatment' : type;
                     return [4 /*yield*/, req.payload.find({
-                            collection: 'instructions',
-                            where: {
-                                and: [
-                                    { type: { equals: mappedType } },
-                                    { relatedServices: { in: serviceIds } },
-                                ],
-                            },
-                        })];
+                        collection: 'instructions',
+                        where: {
+                            and: [
+                                { type: { equals: mappedType } },
+                                { relatedServices: { in: serviceIds } },
+                            ],
+                        },
+                    })];
                 case 1:
                     instructions = (_a.sent()).docs;
                     return [2 /*return*/, instructions];
@@ -238,10 +259,10 @@ function sendConfirmationEmail(booking, req, settings) {
                 case 2:
                     subject = ((_b = settings === null || settings === void 0 ? void 0 : settings.bookingConfirmation) === null || _b === void 0 ? void 0 : _b.subject) || "Booking Confirmed - IVY Beauty & Spa";
                     return [4 /*yield*/, req.payload.sendEmail({
-                            to: booking.customer.email,
-                            subject: subject,
-                            html: "\n      <h1>Your appointment is confirmed!</h1>\n      <p>Dear ".concat(booking.customer.name, ",</p>\n      <p>We look forward to seeing you on <strong>").concat(new Date(booking.startTime).toLocaleString(), "</strong>.</p>\n      ").concat(instructionsHtml, "\n      <p>Location: ").concat(((_c = booking.location) === null || _c === void 0 ? void 0 : _c.name) || 'IVY Beauty & Spa', "</p>\n      <p>See you soon!</p>\n    "),
-                        })];
+                        to: booking.customer.email,
+                        subject: subject,
+                        html: "\n      <h1>Your appointment is confirmed!</h1>\n      <p>Dear ".concat(booking.customer.name, ",</p>\n      <p>We look forward to seeing you on <strong>").concat(new Date(booking.startTime).toLocaleString(), "</strong>.</p>\n      ").concat(instructionsHtml, "\n      <p>Location: ").concat(((_c = booking.location) === null || _c === void 0 ? void 0 : _c.name) || 'IVY Beauty & Spa', "</p>\n      <p>See you soon!</p>\n    "),
+                    })];
                 case 3:
                     _e.sent();
                     req.payload.logger.info("Confirmation email sent to ".concat(booking.customer.email));
@@ -275,10 +296,10 @@ function sendAftercareEmail(booking, req, settings) {
                     instructionsHtml = "\n    <h3>Aftercare Instructions</h3>\n    <p>To ensure the best results, please follow these guidelines:</p>\n    ".concat(instructions.map(function (inst) { return "\n      <div style=\"margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 8px;\">\n        <h4 style=\"color: #0ABAB5; margin-top: 0;\">".concat(inst.title, "</h4>\n        <div>").concat(extractTextFromLexical(inst.content), "</div>\n      </div>\n    "); }).join(''), "\n  ");
                     subject = ((_a = settings === null || settings === void 0 ? void 0 : settings.afterCare) === null || _a === void 0 ? void 0 : _a.subject) || "Aftercare Instructions - IVY Beauty & Spa";
                     return [4 /*yield*/, req.payload.sendEmail({
-                            to: booking.customer.email,
-                            subject: subject,
-                            html: "\n      <h1>Thank you for visiting IVY Beauty & Spa!</h1>\n      <p>Dear ".concat(booking.customer.name, ",</p>\n      <p>We hope you enjoyed your treatment. Here are your personalized aftercare instructions:</p>\n      ").concat(instructionsHtml, "\n      <p>If you have any questions or concerns, please contact us immediately.</p>\n    "),
-                        })];
+                        to: booking.customer.email,
+                        subject: subject,
+                        html: "\n      <h1>Thank you for visiting IVY Beauty & Spa!</h1>\n      <p>Dear ".concat(booking.customer.name, ",</p>\n      <p>We hope you enjoyed your treatment. Here are your personalized aftercare instructions:</p>\n      ").concat(instructionsHtml, "\n      <p>If you have any questions or concerns, please contact us immediately.</p>\n    "),
+                    })];
                 case 2:
                     _c.sent();
                     req.payload.logger.info("Aftercare email sent to ".concat(booking.customer.email));
@@ -304,18 +325,18 @@ function sendReviewEmail(booking, req, settings) {
                     reviewLink = "".concat(process.env.NEXT_PUBLIC_SERVER_URL, "/reviews/new?bookingId=").concat(booking.id);
                     html = "\n    <div style=\"font-family: sans-serif; color: #333;\">\n      <h1>We value your feedback!</h1>\n      <p>Hi ".concat(booking.customer.name, ",</p>\n      <p>Thank you for visiting IVY Beauty & Spa. We hope you enjoyed your service.</p>\n      <p>Please take a moment to rate your experience:</p>\n      <p>\n        <a href=\"").concat(reviewLink, "\" style=\"background-color: #0ABAB5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;\">Leave a Review</a>\n      </p>\n      <p>Best regards,<br>IVY Beauty & Spa Team</p>\n    </div>\n  ");
                     return [4 /*yield*/, req.payload.sendEmail({
-                            to: booking.customer.email,
-                            subject: subject,
-                            html: html,
-                        })];
+                        to: booking.customer.email,
+                        subject: subject,
+                        html: html,
+                    })];
                 case 1:
                     _c.sent();
                     // Update booking to mark review sent
                     return [4 /*yield*/, req.payload.update({
-                            collection: 'bookings',
-                            id: booking.id,
-                            data: { reviewSent: true },
-                        })];
+                        collection: 'bookings',
+                        id: booking.id,
+                        data: { reviewSent: true },
+                    })];
                 case 2:
                     // Update booking to mark review sent
                     _c.sent();

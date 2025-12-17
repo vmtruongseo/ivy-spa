@@ -25,7 +25,7 @@ export default async function ConsentFormsPage({
   const payload = await getPayloadClient();
 
   let consentFormsData: { docs: any[], totalPages: number, page: number } = { docs: [], totalPages: 1, page: 1 };
-  
+
   try {
     const result = await payload.find({
       collection: 'consent-forms',
@@ -33,6 +33,7 @@ export default async function ConsentFormsPage({
       page,
       sort: 'title',
       depth: 1,
+      locale: 'all',
     });
     consentFormsData = {
       docs: result.docs,
@@ -59,8 +60,8 @@ export default async function ConsentFormsPage({
       </div>
 
       <div className="flex-1">
-        <ConsentFormList 
-          data={consentFormsData.docs} 
+        <ConsentFormList
+          data={consentFormsData.docs}
           totalPages={consentFormsData.totalPages}
           currentPage={consentFormsData.page}
         />

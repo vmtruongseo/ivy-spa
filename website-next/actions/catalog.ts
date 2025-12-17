@@ -39,35 +39,35 @@ export async function updateService(id: string, data: any) {
 }
 
 export async function createService(data: any) {
-    const session = await auth();
-    if (!session?.user) {
-      throw new Error("Unauthorized");
-    }
-  
-    const payload = await getPayloadClient();
-    const currentUser = await payload.findByID({
-      collection: 'users',
-      id: session.user.id,
-      depth: 1,
-    });
-  
-    if (!checkPermission(currentUser, 'catalog:services:create')) {
-      throw new Error("Permission denied");
-    }
-  
-    try {
-      const newService = await payload.create({
-        collection: 'services',
-        data,
-      });
-  
-      revalidatePath('/webapp/services');
-      return { success: true, id: newService.id };
-    } catch (error) {
-      console.error("Error creating service:", error);
-      return { success: false, error: "Failed to create service" };
-    }
+  const session = await auth();
+  if (!session?.user) {
+    throw new Error("Unauthorized");
   }
+
+  const payload = await getPayloadClient();
+  const currentUser = await payload.findByID({
+    collection: 'users',
+    id: session.user.id,
+    depth: 1,
+  });
+
+  if (!checkPermission(currentUser, 'catalog:services:create')) {
+    throw new Error("Permission denied");
+  }
+
+  try {
+    const newService = await payload.create({
+      collection: 'services',
+      data,
+    });
+
+    revalidatePath('/webapp/services');
+    return { success: true, id: newService.id };
+  } catch (error) {
+    console.error("Error creating service:", error);
+    return { success: false, error: "Failed to create service" };
+  }
+}
 
 export async function updateProduct(id: string, data: any) {
   const session = await auth();
@@ -204,7 +204,7 @@ export async function getServicesList() {
   }
 
   const payload = await getPayloadClient();
-  
+
   try {
     const services = await payload.find({
       collection: 'services',
@@ -230,7 +230,7 @@ export async function getCategoriesList() {
   }
 
   const payload = await getPayloadClient();
-  
+
   try {
     const categories = await payload.find({
       collection: 'categories',
@@ -241,7 +241,7 @@ export async function getCategoriesList() {
 
     return categories.docs.map((category: any) => ({
       id: category.id,
-      name: category.title,
+      name: (category as any).name,
     }));
   } catch (error) {
     console.error("Error fetching categories list:", error);

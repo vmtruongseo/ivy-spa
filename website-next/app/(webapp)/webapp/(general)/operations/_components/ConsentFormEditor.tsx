@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useForm, Controller, useFieldArray, Control, useWatch, UseFormRegister } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -23,17 +23,28 @@ import { ConsentDocumentLayout } from '@/modules/service-ops/components/Consent/
 import { MultiServiceSelect } from '@/components/ui/multi-service-select';
 import { MultiCategorySelect } from '@/components/ui/multi-category-select';
 import { getServicesList, getCategoriesList } from '@/actions/catalog';
-import { useEffect } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-const LexicalEditor = dynamic(() => import('@/components/editor/LexicalEditor'), { 
+const LexicalEditor = dynamic(() => import('@/components/editor/LexicalEditor'), {
   ssr: false,
   loading: () => <div className="h-64 w-full bg-gray-50 animate-pulse rounded-md border" />
 });
 
+// Update schema to handle localized strings
+const localizedStringSchema = z.object({
+  en: z.string().min(1, "English value is required"),
+  vi: z.string().optional(), // Vietnamese optional for now, but recommended
+});
+
+const localizedTextSchema = z.object({
+  en: z.any().optional(),
+  vi: z.any().optional(),
+});
+
 const consentFormSchema = z.object({
-  title: z.string().min(1, "Title is required"),
-  description: z.any().optional(),
-  content: z.any().optional(),
+  title: localizedStringSchema,
+  description: localizedTextSchema,
+  content: localizedTextSchema,
   mediaConsentScope: z.enum(['none', 'internal', 'marketing']),
   isActive: z.boolean().optional(),
   isRequiredForAllServices: z.boolean().optional(),
@@ -45,18 +56,19 @@ const consentFormSchema = z.object({
   requiredServices: z.array(z.string()).optional(),
   requiredCategories: z.array(z.string()).optional(),
   intakeFields: z.array(z.object({
-    label: z.string().min(1, "Label is required"),
+    label: localizedStringSchema,
     type: z.enum(['text', 'textarea', 'date', 'boolean', 'checkbox', 'select']),
     required: z.boolean().optional(),
     disabled: z.boolean().optional(),
     isInternal: z.boolean().optional(),
     mapToProfile: z.string().optional(),
+    mapToSystemField: z.enum(['none', 'media_consent', 'client_name', 'client_phone', 'client_email', 'client_signature']).optional(),
     options: z.array(z.object({
-      label: z.string(),
+      label: localizedStringSchema,
       value: z.string()
     })).optional(),
     suggestions: z.array(z.object({
-      text: z.string()
+      text: localizedStringSchema
     })).optional(),
   })).optional(),
 });
@@ -70,14 +82,16 @@ interface ConsentFormEditorProps {
 interface SuggestionsEditorProps {
   control: Control<any>;
   fieldIndex: number;
+  activeLocale: 'en' | 'vi';
 }
 
 interface OptionsEditorProps {
   control: Control<any>;
   fieldIndex: number;
+  activeLocale: 'en' | 'vi';
 }
 
-function OptionsEditor({ control, fieldIndex }: OptionsEditorProps) {
+function OptionsEditor({ control, fieldIndex, activeLocale }: OptionsEditorProps) {
   const { fields, append, remove } = useFieldArray({
     control,
     name: `intakeFields.${fieldIndex}.options`
@@ -85,23 +99,23 @@ function OptionsEditor({ control, fieldIndex }: OptionsEditorProps) {
 
   return (
     <div className="space-y-2 mt-2 border-t pt-2 border-gray-200">
-      <Label className="text-xs font-semibold text-gray-500 uppercase">Options (Dropdown/Checkbox)</Label>
+      <Label className="text-xs font-semibold text-gray-500 uppercase">Options (Dropdown/Checkbox) - {activeLocale.toUpperCase()}</Label>
       <div className="space-y-2">
         {fields.map((field, index) => (
           <div key={field.id} className="flex items-center gap-2">
             <div className="grid grid-cols-2 gap-2 flex-1">
               <Controller
                 control={control}
-                name={`intakeFields.${fieldIndex}.options.${index}.label`}
+                name={`intakeFields.${fieldIndex}.options.${index}.label.${activeLocale}`}
                 render={({ field }) => (
-                  <Input {...field} placeholder="Label (e.g. Yes)" className="h-8 text-sm" />
+                  <Input {...field} placeholder={`Label (${activeLocale})`} className="h-8 text-sm" />
                 )}
               />
               <Controller
                 control={control}
                 name={`intakeFields.${fieldIndex}.options.${index}.value`}
                 render={({ field }) => (
-                  <Input {...field} placeholder="Value (e.g. yes)" className="h-8 text-sm" />
+                  <Input {...field} placeholder="Value (system)" className="h-8 text-sm" disabled={activeLocale !== 'en'} title="Value is shared across locales" />
                 )}
               />
             </div>
@@ -110,11 +124,11 @@ function OptionsEditor({ control, fieldIndex }: OptionsEditorProps) {
             </Button>
           </div>
         ))}
-        <Button 
-          type="button" 
-          variant="outline" 
-          size="sm" 
-          onClick={() => append({ label: '', value: '' })}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => append({ label: { en: '', vi: '' }, value: '' })}
           className="w-full h-8 text-xs dashed border-gray-300"
         >
           <Plus className="w-3 h-3 mr-1" /> Add Option
@@ -124,7 +138,7 @@ function OptionsEditor({ control, fieldIndex }: OptionsEditorProps) {
   );
 }
 
-function IntakeFieldRow({ control, index, remove, register }: { control: Control<any>, index: number, remove: (index: number) => void, register: UseFormRegister<any> }) {
+function IntakeFieldRow({ control, index, remove, register, activeLocale }: { control: Control<any>, index: number, remove: (index: number) => void, register: UseFormRegister<any>, activeLocale: 'en' | 'vi' }) {
   const type = useWatch({
     control,
     name: `intakeFields.${index}.type`
@@ -138,11 +152,11 @@ function IntakeFieldRow({ control, index, remove, register }: { control: Control
           <Trash2 className="w-4 h-4" />
         </Button>
       </div>
-      
+
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Label</Label>
-          <Input {...register(`intakeFields.${index}.label`)} placeholder="Question text" />
+          <Label>Label ({activeLocale.toUpperCase()})</Label>
+          <Input {...register(`intakeFields.${index}.label.${activeLocale}`)} placeholder={`Question text (${activeLocale})`} />
         </div>
         <div className="space-y-2">
           <Label>Type</Label>
@@ -196,26 +210,50 @@ function IntakeFieldRow({ control, index, remove, register }: { control: Control
           />
           <p className="text-xs text-gray-500">Automatically update customer profile when this field is filled.</p>
         </div>
+
+        <div className="col-span-2 space-y-2">
+          <Label>Map to System Function</Label>
+          <Controller
+            control={control}
+            name={`intakeFields.${index}.mapToSystemField`}
+            render={({ field }) => (
+              <Select onValueChange={field.onChange} value={field.value || 'none'}>
+                <SelectTrigger>
+                  <SelectValue placeholder="System Function" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">None</SelectItem>
+                  <SelectItem value="media_consent">Media Consent Status (Granted/Denied)</SelectItem>
+                  <SelectItem value="client_name">Client Name</SelectItem>
+                  <SelectItem value="client_phone">Client Phone</SelectItem>
+                  <SelectItem value="client_email">Client Email</SelectItem>
+                  <SelectItem value="client_signature">Client Signature</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
+          <p className="text-xs text-gray-500">Link this field to specific system features (e.g. Gallery filtering).</p>
+        </div>
       </div>
 
       {(type === 'select' || type === 'checkbox') && (
-        <OptionsEditor control={control} fieldIndex={index} />
+        <OptionsEditor control={control} fieldIndex={index} activeLocale={activeLocale} />
       )}
 
       {(type === 'text' || type === 'textarea') && (
-        <SuggestionsEditor control={control} fieldIndex={index} />
+        <SuggestionsEditor control={control} fieldIndex={index} activeLocale={activeLocale} />
       )}
-      
+
       <div className="flex items-center space-x-4">
         <div className="flex items-center space-x-2">
           <Controller
             control={control}
             name={`intakeFields.${index}.required`}
             render={({ field }) => (
-              <Checkbox 
-                id={`required-${index}`} 
-                checked={field.value} 
-                onCheckedChange={field.onChange} 
+              <Checkbox
+                id={`required-${index}`}
+                checked={field.value}
+                onCheckedChange={field.onChange}
               />
             )}
           />
@@ -227,10 +265,10 @@ function IntakeFieldRow({ control, index, remove, register }: { control: Control
             control={control}
             name={`intakeFields.${index}.disabled`}
             render={({ field }) => (
-              <Checkbox 
-                id={`disabled-${index}`} 
-                checked={field.value} 
-                onCheckedChange={field.onChange} 
+              <Checkbox
+                id={`disabled-${index}`}
+                checked={field.value}
+                onCheckedChange={field.onChange}
               />
             )}
           />
@@ -242,10 +280,10 @@ function IntakeFieldRow({ control, index, remove, register }: { control: Control
             control={control}
             name={`intakeFields.${index}.isInternal`}
             render={({ field }) => (
-              <Checkbox 
-                id={`internal-${index}`} 
-                checked={field.value} 
-                onCheckedChange={field.onChange} 
+              <Checkbox
+                id={`internal-${index}`}
+                checked={field.value}
+                onCheckedChange={field.onChange}
               />
             )}
           />
@@ -256,7 +294,7 @@ function IntakeFieldRow({ control, index, remove, register }: { control: Control
   );
 }
 
-function SuggestionsEditor({ control, fieldIndex }: SuggestionsEditorProps) {
+function SuggestionsEditor({ control, fieldIndex, activeLocale }: SuggestionsEditorProps) {
   const { fields, append, remove } = useFieldArray({
     control,
     name: `intakeFields.${fieldIndex}.suggestions`
@@ -264,18 +302,18 @@ function SuggestionsEditor({ control, fieldIndex }: SuggestionsEditorProps) {
 
   return (
     <div className="space-y-2">
-      <Label>Suggestions (Chips)</Label>
+      <Label>Suggestions (Chips) - {activeLocale.toUpperCase()}</Label>
       <div className="flex flex-wrap gap-2">
         {fields.map((field, index) => (
           <div key={field.id} className="flex items-center bg-gray-100 rounded-full px-3 py-1 text-sm">
             <Controller
               control={control}
-              name={`intakeFields.${fieldIndex}.suggestions.${index}.text`}
+              name={`intakeFields.${fieldIndex}.suggestions.${index}.text.${activeLocale}`}
               render={({ field }) => (
-                <input 
-                  {...field} 
+                <input
+                  {...field}
                   className="bg-transparent border-none outline-none w-24 text-sm"
-                  placeholder="Value"
+                  placeholder={`Value (${activeLocale})`}
                 />
               )}
             />
@@ -284,12 +322,12 @@ function SuggestionsEditor({ control, fieldIndex }: SuggestionsEditorProps) {
             </button>
           </div>
         ))}
-        <Button 
-          type="button" 
-          variant="outline" 
-          size="sm" 
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
           className="rounded-full h-7 text-xs"
-          onClick={() => append({ text: '' })}
+          onClick={() => append({ text: { en: '', vi: '' } })}
         >
           <Plus className="w-3 h-3 mr-1" /> Add
         </Button>
@@ -303,8 +341,9 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
   const [isLoading, setIsLoading] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const router = useRouter();
-  const [servicesList, setServicesList] = useState<{id: string, name: string}[]>([]);
-  const [categoriesList, setCategoriesList] = useState<{id: string, name: string}[]>([]);
+  const [servicesList, setServicesList] = useState<{ id: string, name: string }[]>([]);
+  const [categoriesList, setCategoriesList] = useState<{ id: string, name: string }[]>([]);
+  const [activeLocale, setActiveLocale] = useState<'en' | 'vi'>('en');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -318,12 +357,24 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
     fetchData();
   }, []);
 
-  const getInitialValue = (field: any) => {
-    if (field === null || field === undefined) return '';
+  const getLocalizedValue = (field: any, locale: 'en' | 'vi') => {
+    if (!field) return '';
     if (typeof field === 'string') return field;
-    if (field.root) return field; // Lexical JSON
-    return field.vi || field.en || '';
+    return field[locale] || '';
   };
+
+  const getInitialLocalizedObject = (field: any) => {
+    if (!field) return { en: '', vi: '' };
+    if (typeof field === 'string') return { en: field, vi: '' };
+    return { en: field.en || '', vi: field.vi || '' };
+  };
+
+  const getInitialLocalizedContent = (field: any) => {
+    if (!field) return { en: undefined, vi: undefined };
+    // Lexical structure checking
+    if (field.root) return { en: field, vi: undefined };
+    return { en: field.en, vi: field.vi };
+  }
 
   // Cast to any to access fields that might be missing in the generated type
   const formData = (consentForm || {}) as any;
@@ -331,9 +382,9 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
   const { register, control, handleSubmit, formState: { errors } } = useForm<ConsentFormValues>({
     resolver: zodResolver(consentFormSchema) as any,
     defaultValues: {
-      title: getInitialValue(formData.title),
-      description: getInitialValue(formData.description),
-      content: getInitialValue(formData.content),
+      title: getInitialLocalizedObject(formData.title),
+      description: getInitialLocalizedContent(formData.description),
+      content: getInitialLocalizedContent(formData.content),
       mediaConsentScope: formData.mediaConsentScope || 'none',
       isActive: formData.isActive !== false, // Default true
       isRequiredForAllServices: formData.isRequiredForAllServices || false,
@@ -343,17 +394,18 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
       requiredServices: formData.requiredServices?.map((s: any) => typeof s === 'string' ? s : s.id) || [],
       requiredCategories: formData.requiredCategories?.map((c: any) => typeof c === 'string' ? c : c.id) || [],
       intakeFields: formData.intakeFields?.map((f: any) => ({
-        label: getInitialValue(f.label),
+        label: getInitialLocalizedObject(f.label),
         type: f.type,
         required: f.required,
         disabled: f.disabled,
         isInternal: f.isInternal,
         mapToProfile: f.mapToProfile || 'none',
+        mapToSystemField: f.mapToSystemField || 'none',
         options: f.options?.map((o: any) => ({
-          label: getInitialValue(o.label),
-          value: getInitialValue(o.value)
+          label: getInitialLocalizedObject(o.label),
+          value: o.value
         })) || [],
-        suggestions: f.suggestions?.map((s: any) => ({ text: getInitialValue(s.text) })) || [],
+        suggestions: f.suggestions?.map((s: any) => ({ text: getInitialLocalizedObject(s.text) })) || [],
       })) || [],
     },
   });
@@ -374,13 +426,13 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
       } else {
         result = await createConsentForm(data);
       }
-      
+
       if (result.success) {
         toast.success(consentForm?.id ? "Consent Form updated successfully" : "Consent Form created successfully");
         if (!consentForm?.id && result.id) {
-            router.push(`/webapp/operations/consent-forms/${result.id}`);
+          router.push(`/webapp/operations/consent-forms/${result.id}`);
         } else {
-            router.refresh();
+          router.refresh();
         }
       } else {
         toast.error(result.error || "Failed to save consent form");
@@ -400,6 +452,14 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to Consent Forms
         </Link>
         <div className="flex items-center gap-2">
+          {/* Language Tabs */}
+          <Tabs value={activeLocale} onValueChange={(v) => setActiveLocale(v as 'en' | 'vi')} className="w-[200px]">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="en">English</TabsTrigger>
+              <TabsTrigger value="vi">Tiếng Việt</TabsTrigger>
+            </TabsList>
+          </Tabs>
+
           <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
             <DialogTrigger asChild>
               <Button type="button" variant="outline">
@@ -409,13 +469,18 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
             </DialogTrigger>
             <DialogContent className="max-w-4xl h-[90vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle>Preview: {formValues.title || 'Untitled Form'}</DialogTitle>
+                <DialogTitle>Preview ({activeLocale.toUpperCase()})</DialogTitle>
               </DialogHeader>
               <div className="mt-4 bg-gray-100 p-8 rounded-lg min-h-full">
                 <ConsentDocumentLayout
-                  title={formValues.title || 'Untitled Form'}
-                  content={formValues.content}
-                  intakeFields={formValues.intakeFields || []}
+                  title={formValues.title?.[activeLocale] || 'Untitled Form'}
+                  content={formValues.content?.[activeLocale]}
+                  intakeFields={formValues.intakeFields?.map((f: any) => ({
+                    ...f,
+                    label: f.label?.[activeLocale],
+                    options: f.options?.map((o: any) => ({ ...o, label: o.label?.[activeLocale] })),
+                    suggestions: f.suggestions?.map((s: any) => ({ ...s, text: s.text?.[activeLocale] }))
+                  })) || []}
                   answers={{}}
                   version={formValues.version}
                   isSigning={false}
@@ -438,52 +503,50 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
         <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Form Details</CardTitle>
-              <CardDescription>General information about the consent form.</CardDescription>
+              <CardTitle>Form Details ({activeLocale.toUpperCase()})</CardTitle>
+              <CardDescription>Localized content for the consent form.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="title">Title</Label>
-                <Input id="title" {...register("title")} />
-                {errors.title && <p className="text-sm text-red-500">{errors.title.message}</p>}
+                <Label htmlFor={`title-${activeLocale}`}>Title</Label>
+                <Input id={`title-${activeLocale}`} {...register(`title.${activeLocale}`)} />
+                {errors.title && <p className="text-sm text-red-500">{(errors.title as any)[activeLocale]?.message}</p>}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor={`description-${activeLocale}`}>Description</Label>
                 <Controller
                   control={control}
-                  name="description"
+                  name={`description.${activeLocale}`}
                   render={({ field }) => (
-                    <LexicalEditor 
-                      initialValue={field.value} 
+                    <LexicalEditor
+                      initialValue={field.value}
                       onChange={(editorState) => {
                         editorState.read(() => {
                           field.onChange(editorState.toJSON());
                         });
-                      }} 
+                      }}
                     />
                   )}
                 />
-                {errors.description && <p className="text-sm text-red-500">{errors.description.message as string}</p>}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="content">Content (Main Body)</Label>
+                <Label htmlFor={`content-${activeLocale}`}>Content (Main Body)</Label>
                 <Controller
                   control={control}
-                  name="content"
+                  name={`content.${activeLocale}`}
                   render={({ field }) => (
-                    <LexicalEditor 
-                      initialValue={field.value} 
+                    <LexicalEditor
+                      initialValue={field.value}
                       onChange={(editorState) => {
                         editorState.read(() => {
                           field.onChange(editorState.toJSON());
                         });
-                      }} 
+                      }}
                     />
                   )}
                 />
-                {errors.content && <p className="text-sm text-red-500">{errors.content.message as string}</p>}
               </div>
             </CardContent>
           </Card>
@@ -495,16 +558,17 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
             </CardHeader>
             <CardContent className="space-y-4">
               {fields.map((field, index) => (
-                <IntakeFieldRow 
-                  key={field.id} 
-                  control={control} 
-                  index={index} 
-                  remove={remove} 
-                  register={register} 
+                <IntakeFieldRow
+                  key={field.id}
+                  control={control}
+                  index={index}
+                  remove={remove}
+                  register={register}
+                  activeLocale={activeLocale}
                 />
               ))}
-              
-              <Button type="button" variant="outline" onClick={() => append({ label: '', type: 'text', required: false })} className="w-full">
+
+              <Button type="button" variant="outline" onClick={() => append({ label: { en: '', vi: '' }, type: 'text', required: false })} className="w-full">
                 <Plus className="w-4 h-4 mr-2" /> Add Field
               </Button>
             </CardContent>
@@ -594,11 +658,11 @@ export default function ConsentFormEditor({ consentForm }: ConsentFormEditorProp
 
               <div className="space-y-2">
                 <Label htmlFor="validityPeriod">Validity Period (Days)</Label>
-                <Input 
-                  id="validityPeriod" 
-                  type="number" 
-                  {...register("validityPeriod")} 
-                  placeholder="e.g. 365" 
+                <Input
+                  id="validityPeriod"
+                  type="number"
+                  {...register("validityPeriod")}
+                  placeholder="e.g. 365"
                 />
                 <p className="text-xs text-gray-500">How long the signature remains valid.</p>
               </div>

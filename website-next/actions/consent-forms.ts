@@ -32,18 +32,18 @@ export async function bulkUpdateStatusConsentForms(ids: string[], isActive: bool
   const payload = await getPayloadClient();
 
   try {
-    // payload.update with 'where' updates many docs
-    await payload.update({
-      collection: 'consent-forms',
-      where: {
-        id: {
-          in: ids
+    // Update each document individually since bulk update with where may have type issues
+    const updatePromises = ids.map(id =>
+      payload.update({
+        collection: 'consent-forms',
+        id,
+        data: {
+          isActive
         }
-      },
-      data: {
-        isActive
-      }
-    });
+      })
+    );
+
+    await Promise.all(updatePromises);
 
     revalidatePath('/webapp/operations/consent-forms');
     return { success: true };

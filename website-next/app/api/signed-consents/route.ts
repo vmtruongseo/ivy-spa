@@ -47,29 +47,44 @@ export async function POST(req: NextRequest) {
 
     // 3. Create Signed Consent Record
     const consentData: any = {
-        booking: bookingId,
-        template: formId,
-        templateVersion: form.version, // Save the version
-        contentSnapshot: form.content,
-        intakeFieldsSnapshot: form.intakeFields, // Snapshot the questions structure
-        signature: media.id,
-        signatureHash: hash,
-        signedAt: new Date().toISOString(),
-        medicalHistoryAnswers: answers,
-        ipAddress: ip,
-        userAgent: userAgent,
+      booking: bookingId,
+      template: formId,
+      templateVersion: form.version, // Save the version
+      contentSnapshot: form.content,
+      intakeFieldsSnapshot: form.intakeFields, // Snapshot the questions structure
+      signature: media.id,
+      signatureHash: hash,
+      signedAt: new Date().toISOString(),
+      medicalHistoryAnswers: answers,
+      ipAddress: ip,
+      userAgent: userAgent,
     };
 
     if (customerId) {
-        consentData.customer = customerId;
+      consentData.customer = customerId;
     }
 
-    await payload.create({
+    const signedConsent = await payload.create({
       collection: 'signed-consents',
       data: consentData,
     });
 
-    return NextResponse.json({ success: true });
+    // 4. Queue Email Task (Send Copy to Client)
+    try {
+      await payload.jobs.queue({
+        task: 'sendBookingEmail',
+        input: {
+          bookingId: bookingId,
+          type: 'consent-copy',
+          signedConsentId: signedConsent.id,
+        } as any,
+      });
+    } catch (jobError) {
+      console.error('Failed to queue email task:', jobError);
+      // Continue, don't fail the request
+    }
+
+    return NextResponse.json({ success: true, id: signedConsent.id });
   } catch (error) {
     console.error('Error saving consent:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
@@ -85,7 +100,7 @@ export async function GET(req: NextRequest) {
   }
 
   const payload = await getPayloadClient();
-  
+
   try {
     const result = await payload.find({
       collection: 'signed-consents',
