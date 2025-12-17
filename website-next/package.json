@@ -92,6 +92,7 @@
     "react-dom": "19.2.1",
     "react-facebook-pixel": "^1.0.4",
     "react-hook-form": "^7.68.0",
+    "react-is": "^19.2.3",
     "react-konva": "^19.2.1",
     "react-markdown": "^10.1.0",
     "react-signature-canvas": "^1.1.0-alpha.2",
