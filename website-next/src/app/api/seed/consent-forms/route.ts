@@ -31,15 +31,17 @@ export async function POST(request: NextRequest) {
         // Create new form
         const created = await payload.create({
           collection: 'consent-forms',
-          data: form
+          data: form,
+          locale: 'en' // Set default locale for seeding
         });
 
         console.log(`Created form: ${form.slug}`);
         results.push({ slug: form.slug, status: 'created', id: created.id });
 
       } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
         console.error(`Error creating form ${form.slug}:`, error);
-        results.push({ slug: form.slug, status: 'error', error: error.message });
+        results.push({ slug: form.slug, status: 'error', error: errorMessage });
       }
     }
 
@@ -50,9 +52,10 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     console.error('Error seeding consent forms:', error);
     return NextResponse.json(
-      { error: 'Failed to seed consent forms', details: error.message },
+      { error: 'Failed to seed consent forms', details: errorMessage },
       { status: 500 }
     );
   }
