@@ -10,21 +10,26 @@ type ServiceGridBlockProps = {
   services: (PayloadService | string)[];
 };
 
-export const ServiceGridBlock: React.FC<ServiceGridBlockProps> = ({ heading, description, services }) => {
-  return (
-    <section className="py-16 md:py-24 bg-ivy-bg">
-      <div className="container">
-        {heading && <h2 className="font-playfair text-3xl md:text-4xl font-bold text-center mb-4">{heading}</h2>}
-        {description && <p className="text-center text-gray-600 max-w-2xl mx-auto mb-12">{description}</p>}
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services?.map((service, index) => {
-             if (typeof service === 'string') return null;
-             const appService = mapPayloadToAppService(service);
-             return <ServiceCard key={service.id || index} service={appService} />;
-          })}
-        </div>
-      </div>
-    </section>
-  );
+import { ServiceGridLayout } from '@/components/services/ServiceGridLayout';
+
+import { getFinanceSettings } from '@/src/modules/core/api/getFinanceSettings';
+
+export const ServiceGridBlock = async ({ heading, description, services }: ServiceGridBlockProps) => {
+  const financeSettings = await getFinanceSettings();
+  const currency = (financeSettings?.currency as any)?.code || 'USD';
+  const locale = financeSettings?.locale || 'en-US';
+
+  // Map payload services to AppService type
+  const appServices: AppService[] = services.map(service => {
+    if (typeof service === 'string') return null;
+    return mapPayloadToAppService(service);
+  }).filter((s): s is AppService => s !== null);
+
+  return <ServiceGridLayout
+    heading={heading}
+    description={description}
+    services={appServices}
+    currency={currency}
+    locale={locale}
+  />;
 };

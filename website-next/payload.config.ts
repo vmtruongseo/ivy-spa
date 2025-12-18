@@ -173,6 +173,7 @@ export default buildConfig({
     Roles,
     Media,
     Services,
+    Instructions,
     Packages,
     Categories,
     Products,
@@ -189,7 +190,7 @@ export default buildConfig({
     CommunicationChannels,
     Surveys,
     // Aftercare,
-    Instructions, // Updated 2025-12-09
+
     ConsentForms,
     ContactSubmissions,
     Pages,
@@ -312,12 +313,12 @@ export default buildConfig({
   },
   onInit: async (payload) => {
     payload.logger.info('Payload initialized...')
-    
+
     // Start Crons
     // 1. Audience Sync (Daily)
     setInterval(() => {
       syncAudiencesCron(payload)
-    }, 1000 * 60 * 60 * 24) 
+    }, 1000 * 60 * 60 * 24)
 
     // 2. Booking Reminders (Hourly)
     setInterval(() => {
@@ -375,33 +376,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: mongooseAdapter({
-    url: (() => {
-      const connectionString = process.env.MONGODB_URI || process.env.DATABASE_URI;
-      
-      console.log('--- DB CONNECTION DEBUG ---');
-      console.log('NODE_ENV:', process.env.NODE_ENV);
-      console.log('DATABASE_URI present:', !!process.env.DATABASE_URI);
-      console.log('MONGODB_URI present:', !!process.env.MONGODB_URI);
-      console.log('Available Env Keys:', Object.keys(process.env).filter(k => !k.includes('SECRET') && !k.includes('KEY') && !k.includes('TOKEN')));
-      console.log('---------------------------');
-
-      if (connectionString) {
-        return connectionString;
-      }
-      
-      if (process.env.NODE_ENV === 'production') {
-        console.error('❌ ERROR: Database connection string is missing in Production build.');
-        console.error('   Please add MONGODB_URI to your Vercel Environment Variables.');
-        console.error('   Current NODE_ENV:', process.env.NODE_ENV);
-        console.error('   Available Env Keys:', Object.keys(process.env).filter(k => !k.includes('SECRET') && !k.includes('KEY') && !k.includes('TOKEN')));
-        
-        // Fallback to prevent build crash if possible, but it will likely fail connection
-        // Throwing error is better to stop bad deployment
-        throw new Error('❌ DATABASE_URI or MONGODB_URI is missing in Vercel Environment Variables');
-      }
-      
-      return 'mongodb://localhost:27017/ivyspa-cms';
-    })(),
+    url: process.env.MONGODB_URI || process.env.DATABASE_URI || 'mongodb://localhost:27017/ivyspa-cms',
     connectOptions: {
       family: 4, // Force IPv4 to avoid issues with IPv6 in some environments (Railway/Atlas)
     },

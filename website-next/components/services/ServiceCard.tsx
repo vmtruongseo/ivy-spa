@@ -14,17 +14,44 @@ import { Skeleton } from '@/components/ui/skeleton';
 interface ServiceCardProps {
   service: Service;
   lang?: 'vi' | 'en';
+  selectable?: boolean;
+  selected?: boolean;
+  onSelect?: () => void;
+  currency?: string;
+  locale?: string;
 }
 
-export function ServiceCard({ service, lang = 'vi' }: ServiceCardProps) {
+export function ServiceCard({
+  service,
+  lang = 'vi',
+  selectable = false,
+  selected = false,
+  onSelect,
+  currency = 'USD',
+  locale = 'en-US'
+}: ServiceCardProps) {
   const { openBooking } = useBooking();
   const category = CATEGORIES.find(c => c.id === service.categoryId);
   const imageSrc = getServiceImage(service, category);
 
   return (
-    <div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
+    <div className={cn("group bg-white rounded-2xl overflow-hidden border shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full", selected ? "border-ivy-primary ring-1 ring-ivy-primary" : "border-gray-100")}>
       {/* Image */}
       <div className="relative h-48 overflow-hidden">
+        {selectable && (
+          <div className="absolute top-3 right-3 z-20">
+            <input
+              type="checkbox"
+              className="w-5 h-5 rounded border-gray-300 text-ivy-primary focus:ring-ivy-primary cursor-pointer"
+              checked={selected}
+              onChange={(e) => {
+                e.stopPropagation();
+                onSelect?.();
+              }}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
+        )}
         <ImageWithFallback
           src={imageSrc}
           fallbackSrc={DEFAULT_IMAGES.service}
@@ -47,16 +74,16 @@ export function ServiceCard({ service, lang = 'vi' }: ServiceCardProps) {
         <h3 className="font-playfair font-bold text-lg text-gray-900 mb-2 group-hover:text-ivy-primary transition-colors line-clamp-2">
           {service.name[lang]}
         </h3>
-        
+
         <p className="text-gray-600 text-sm mb-4 line-clamp-2 flex-grow">
           {service.description?.[lang]}
         </p>
 
         <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
           <div className="text-ivy-primary font-semibold">
-            {service.price ? formatCurrency(service.price * 1000) : 'Liên hệ'}
+            {service.price ? formatCurrency(service.price, currency, locale) : 'Liên hệ'}
           </div>
-          
+
           <div className="flex items-center gap-2">
             <button
               onClick={() => openBooking(undefined, service.id)}
@@ -65,7 +92,7 @@ export function ServiceCard({ service, lang = 'vi' }: ServiceCardProps) {
             >
               <Calendar className="w-4 h-4" />
             </button>
-            <Link 
+            <Link
               href={service.slug ? `/services/${service.slug}` : '#'}
               className={cn(
                 "flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-ivy-primary transition-colors",

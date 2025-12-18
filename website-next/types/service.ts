@@ -19,6 +19,7 @@ export interface ServiceCategory {
 export interface Service {
   id: string;
   categoryId: string;
+  category?: ServiceCategory | any; // Populated category
   name: {
     en: string;
     vi: string;

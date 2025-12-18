@@ -71,6 +71,7 @@ export interface Config {
     roles: Role;
     media: Media;
     services: Service;
+    instructions: Instruction;
     packages: Package;
     categories: Category;
     products: Product;
@@ -86,7 +87,6 @@ export interface Config {
     segments: Segment;
     'communication-channels': CommunicationChannel;
     surveys: Survey;
-    instructions: Instruction;
     'consent-forms': ConsentForm;
     'contact-submissions': ContactSubmission;
     pages: Page;
@@ -165,6 +165,7 @@ export interface Config {
     roles: RolesSelect<false> | RolesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
+    instructions: InstructionsSelect<false> | InstructionsSelect<true>;
     packages: PackagesSelect<false> | PackagesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
@@ -180,7 +181,6 @@ export interface Config {
     segments: SegmentsSelect<false> | SegmentsSelect<true>;
     'communication-channels': CommunicationChannelsSelect<false> | CommunicationChannelsSelect<true>;
     surveys: SurveysSelect<false> | SurveysSelect<true>;
-    instructions: InstructionsSelect<false> | InstructionsSelect<true>;
     'consent-forms': ConsentFormsSelect<false> | ConsentFormsSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
@@ -904,6 +904,54 @@ export interface Location {
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "instructions".
+ */
+export interface Instruction {
+  id: string;
+  title: string;
+  type: 'pre-treatment' | 'post-treatment' | 'general';
+  /**
+   * If checked, this instruction will appear for all services.
+   */
+  isGlobal?: boolean | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedServices?: (string | Service)[] | null;
+  relatedCategories?: (string | Category)[] | null;
+  active?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1929,39 +1977,6 @@ export interface Room {
   capacity?: number | null;
   status?: ('available' | 'occupied' | 'maintenance') | null;
   description?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "instructions".
- */
-export interface Instruction {
-  id: string;
-  title: string;
-  type: 'pre-treatment' | 'post-treatment' | 'general';
-  applyTo: 'global' | 'category' | 'service';
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  relatedServices?: (string | Service)[] | null;
-  /**
-   * Select categories this instruction applies to (e.g., All Facials)
-   */
-  relatedCategories?: (string | Category)[] | null;
-  active?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -4687,6 +4702,10 @@ export interface PayloadLockedDocument {
         value: string | Service;
       } | null)
     | ({
+        relationTo: 'instructions';
+        value: string | Instruction;
+      } | null)
+    | ({
         relationTo: 'packages';
         value: string | Package;
       } | null)
@@ -4745,10 +4764,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'surveys';
         value: string | Survey;
-      } | null)
-    | ({
-        relationTo: 'instructions';
-        value: string | Instruction;
       } | null)
     | ({
         relationTo: 'consent-forms';
@@ -5290,6 +5305,22 @@ export interface ServicesSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "instructions_select".
+ */
+export interface InstructionsSelect<T extends boolean = true> {
+  title?: T;
+  type?: T;
+  isGlobal?: T;
+  description?: T;
+  content?: T;
+  relatedServices?: T;
+  relatedCategories?: T;
+  active?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -5867,21 +5898,6 @@ export interface SurveysSelect<T extends boolean = true> {
   rating?: T;
   comments?: T;
   isInternalOnly?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "instructions_select".
- */
-export interface InstructionsSelect<T extends boolean = true> {
-  title?: T;
-  type?: T;
-  applyTo?: T;
-  content?: T;
-  relatedServices?: T;
-  relatedCategories?: T;
-  active?: T;
   updatedAt?: T;
   createdAt?: T;
 }

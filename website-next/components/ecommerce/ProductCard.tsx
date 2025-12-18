@@ -8,16 +8,19 @@ import { Button } from '@/components/ui/button';
 import { Product } from '@/types/product';
 import { useCart } from '@/components/features/cart/CartContext';
 import { useLanguage } from '@/components/features/language/LanguageContext';
-import { cn } from '@/lib/utils';
+import { cn, formatCurrency } from '@/lib/utils';
 import { getProductImage, DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface ProductCardProps {
   product: Product;
+  selectable?: boolean;
+  selected?: boolean;
+  onSelect?: () => void;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, selectable = false, selected = false, onSelect }: ProductCardProps) {
   const { addItem } = useCart();
   const { language } = useLanguage();
   const imageSrc = getProductImage(product);
@@ -35,7 +38,23 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="group relative bg-white rounded-sm border border-gray-100 hover:shadow-lg transition-all duration-300 flex flex-col h-full">
+    <div className={cn("group relative bg-white rounded-sm border hover:shadow-lg transition-all duration-300 flex flex-col h-full", selected ? "border-spa-primary ring-1 ring-spa-primary" : "border-gray-100")}>
+      {/* Selection Checkbox */}
+      {selectable && (
+        <div className="absolute top-3 right-3 z-20">
+          <input
+            type="checkbox"
+            className="w-5 h-5 rounded border-gray-300 text-spa-primary focus:ring-spa-primary cursor-pointer"
+            checked={selected}
+            onChange={(e) => {
+              e.stopPropagation();
+              onSelect?.();
+            }}
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+
       {/* Badges */}
       <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
         {product.bestseller && (
@@ -66,7 +85,7 @@ export function ProductCard({ product }: ProductCardProps) {
           sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
           className="object-cover transition-transform duration-700 group-hover:scale-110"
         />
-        
+
         {/* Quick Actions Overlay */}
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
           <Button
@@ -97,7 +116,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mb-1 text-xs text-gray-500 font-montserrat uppercase tracking-wider">
           {product.brand}
         </div>
-        
+
         <Link href={`/products/${product.slug}`} className="block mb-2">
           <h3 className="font-playfair text-lg font-bold text-spa-ink line-clamp-2 group-hover:text-spa-primary transition-colors min-h-[3.5rem]">
             {product.name[language]}
@@ -107,12 +126,12 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="flex items-center gap-1 mb-3">
           <div className="flex text-spa-gold">
             {[...Array(5)].map((_, i) => (
-              <Star 
-                key={i} 
+              <Star
+                key={i}
                 className={cn(
-                  "w-3 h-3", 
+                  "w-3 h-3",
                   i < Math.floor(product.rating) ? "fill-current" : "text-gray-300"
-                )} 
+                )}
               />
             ))}
           </div>
@@ -123,16 +142,16 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="flex flex-col">
             {product.originalPrice && (
               <span className="text-xs text-gray-400 line-through">
-                ${product.originalPrice.toFixed(2)}
+                {formatCurrency(product.originalPrice, product.currency || 'USD', language === 'vi' ? 'vi-VN' : 'en-US')}
               </span>
             )}
             <span className="font-montserrat font-bold text-lg text-spa-primary">
-              ${product.price.toFixed(2)}
+              {formatCurrency(product.price, product.currency || 'USD', language === 'vi' ? 'vi-VN' : 'en-US')}
             </span>
           </div>
-          
-          <Button 
-            size="sm" 
+
+          <Button
+            size="sm"
             className="bg-white border border-spa-ink text-spa-ink hover:bg-spa-ink hover:text-white transition-colors text-xs px-3 h-8"
             onClick={handleAddToCart}
             disabled={!product.inStock}

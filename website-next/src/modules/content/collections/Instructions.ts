@@ -15,11 +15,14 @@ const Instructions: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    group: 'Content',
+    group: 'Service Ops',
     defaultColumns: ['title', 'type', 'active'],
   },
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => {
+      // Allow public read (for API) or Staff access in Admin
+      return true;
+    },
     create: isAdminOrManager,
     update: isAdminOrManager,
     delete: isAdmin,
@@ -50,15 +53,25 @@ const Instructions: CollectionConfig = {
       },
     },
     {
-      name: 'applyTo',
-      type: 'select',
-      required: true,
-      defaultValue: 'global',
-      options: [
-        { label: 'Global (All Services)', value: 'global' },
-        { label: 'Specific Categories', value: 'category' },
-        { label: 'Specific Services', value: 'service' },
-      ],
+      name: 'isGlobal',
+      type: 'checkbox',
+      label: {
+        en: 'Apply to All Services (Global)',
+        vi: 'Áp dụng cho tất cả dịch vụ (Chung)',
+      },
+      defaultValue: true,
+      admin: {
+        description: 'If checked, this instruction will appear for all services.',
+      },
+    },
+    {
+      name: 'description',
+      type: 'richText',
+      localized: true,
+      label: {
+        en: 'Description',
+        vi: 'Mô tả',
+      },
     },
     {
       name: 'content',
@@ -80,7 +93,7 @@ const Instructions: CollectionConfig = {
         vi: 'Dịch vụ liên quan',
       },
       admin: {
-        condition: (data) => data?.applyTo === 'service',
+        condition: (data) => !data.isGlobal,
       },
     },
     {
@@ -93,8 +106,7 @@ const Instructions: CollectionConfig = {
         vi: 'Danh mục',
       },
       admin: {
-        description: 'Select categories this instruction applies to (e.g., All Facials)',
-        condition: (data) => data?.applyTo === 'category',
+        condition: (data) => !data.isGlobal,
       },
     },
     {
