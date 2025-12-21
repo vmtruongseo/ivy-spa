@@ -38,7 +38,7 @@ export const Pages: CollectionConfig = {
       type: 'ui',
       admin: {
         components: {
-          Field: '/src/modules/content/components/SmartBlockSelector#SmartBlockSelector',
+          Field: '@/modules/content/components/SmartBlockSelector#SmartBlockSelector', // updated to use alias
         },
       },
     },
