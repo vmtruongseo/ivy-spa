@@ -15,7 +15,7 @@ export async function GET() {
       return NextResponse.json({ message: 'No services found to seed instructions for.' });
     }
 
-    const createdInstructions = [];
+    const createdInstructions: any[] = [];
 
     // 2. Create instructions for each service
     for (const doc of services) {
@@ -49,13 +49,13 @@ export async function GET() {
             active: true,
             relatedServices: [service.id],
             content: {
-                root: {
+              root: {
                 type: 'root',
                 children: [
-                    {
+                  {
                     type: 'paragraph',
                     children: [
-                        {
+                      {
                         type: 'text',
                         detail: 0,
                         format: 0,
@@ -63,22 +63,22 @@ export async function GET() {
                         style: '',
                         text: 'Please arrive 15 minutes early. Avoid alcohol 24 hours before treatment.',
                         version: 1,
-                        },
+                      },
                     ],
                     direction: 'ltr',
                     format: '',
                     indent: 0,
                     textFormat: 0,
                     version: 1,
-                    },
+                  },
                 ],
                 direction: 'ltr',
                 format: '',
                 indent: 0,
                 version: 1,
-                },
+              },
             },
-          },
+          } as any,
           locale: 'en',
         });
 
@@ -89,13 +89,13 @@ export async function GET() {
           data: {
             title: `Hướng dẫn trước điều trị: ${serviceNameVi}`,
             content: {
-                root: {
+              root: {
                 type: 'root',
                 children: [
-                    {
+                  {
                     type: 'paragraph',
                     children: [
-                        {
+                      {
                         type: 'text',
                         detail: 0,
                         format: 0,
@@ -103,20 +103,20 @@ export async function GET() {
                         style: '',
                         text: 'Vui lòng đến sớm 15 phút. Tránh uống rượu bia 24 giờ trước khi điều trị.',
                         version: 1,
-                        },
+                      },
                     ],
                     direction: 'ltr',
                     format: '',
                     indent: 0,
                     textFormat: 0,
                     version: 1,
-                    },
+                  },
                 ],
                 direction: 'ltr',
                 format: '',
                 indent: 0,
                 version: 1,
-                },
+              },
             },
             // description: {
             //     root: {
@@ -185,13 +185,13 @@ export async function GET() {
             active: true,
             relatedServices: [service.id],
             content: {
-                root: {
+              root: {
                 type: 'root',
                 children: [
-                    {
+                  {
                     type: 'paragraph',
                     children: [
-                        {
+                      {
                         type: 'text',
                         detail: 0,
                         format: 0,
@@ -199,52 +199,23 @@ export async function GET() {
                         style: '',
                         text: 'Keep the area clean and dry. Avoid direct sunlight for 48 hours.',
                         version: 1,
-                        },
+                      },
                     ],
                     direction: 'ltr',
                     format: '',
                     indent: 0,
                     textFormat: 0,
                     version: 1,
-                    },
+                  },
                 ],
                 direction: 'ltr',
                 format: '',
                 indent: 0,
                 version: 1,
-                },
+              },
             },
-            // description: {
-            //     root: {
-            //     type: 'root',
-            //     children: [
-            //         {
-            //         type: 'paragraph',
-            //         children: [
-            //             {
-            //             type: 'text',
-            //             detail: 0,
-            //             format: 0,
-            //             mode: 'normal',
-            //             style: '',
-            //             text: 'Keep the area clean and dry. Avoid direct sunlight for 48 hours.',
-            //             version: 1,
-            //             },
-            //         ],
-            //         direction: 'ltr',
-            //         format: '',
-            //         indent: 0,
-            //         textFormat: 0,
-            //         version: 1,
-            //         },
-            //     ],
-            //     direction: 'ltr',
-            //     format: '',
-            //     indent: 0,
-            //     version: 1,
-            //     },
-            // },
-          },
+            // description: ...
+          } as any,
           locale: 'en',
         });
 
@@ -255,13 +226,13 @@ export async function GET() {
           data: {
             title: `Hướng dẫn chăm sóc sau điều trị: ${serviceNameVi}`,
             content: {
-                root: {
+              root: {
                 type: 'root',
                 children: [
-                    {
+                  {
                     type: 'paragraph',
                     children: [
-                        {
+                      {
                         type: 'text',
                         detail: 0,
                         format: 0,
@@ -269,20 +240,20 @@ export async function GET() {
                         style: '',
                         text: 'Giữ vùng điều trị sạch sẽ và khô ráo. Tránh ánh nắng trực tiếp trong 48 giờ.',
                         version: 1,
-                        },
+                      },
                     ],
                     direction: 'ltr',
                     format: '',
                     indent: 0,
                     textFormat: 0,
                     version: 1,
-                    },
+                  },
                 ],
                 direction: 'ltr',
                 format: '',
                 indent: 0,
                 version: 1,
-                },
+              },
             },
             // description: {
             //     root: {
@@ -324,10 +295,10 @@ export async function GET() {
       }
     }
 
-    return NextResponse.json({ 
-      message: 'Seeding complete', 
+    return NextResponse.json({
+      message: 'Seeding complete',
       count: createdInstructions.length,
-      instructions: createdInstructions 
+      instructions: createdInstructions
     });
 
   } catch (error: any) {

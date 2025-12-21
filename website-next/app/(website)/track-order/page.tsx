@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 import { TrackOrderForm } from "@/components/features/orders/TrackOrderForm"
 import { getPayloadClient } from '@/lib/payload';
 import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
@@ -12,7 +12,7 @@ export default async function TrackOrderPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Track Order Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

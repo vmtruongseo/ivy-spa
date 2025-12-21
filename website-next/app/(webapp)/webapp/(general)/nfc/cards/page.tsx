@@ -11,11 +11,13 @@ import { checkPermission } from '@/lib/permissions'
 import { NFC_PERMISSIONS } from '@/modules/nfc/permissions'
 import { redirect } from 'next/navigation'
 
+export const dynamic = 'force-dynamic'
+
 export default async function CardsPage({ searchParams }: { searchParams: Promise<{ page?: string, query?: string }> }) {
   const resolvedSearchParams = await searchParams
   const page = Number(resolvedSearchParams.page) || 1
   const query = resolvedSearchParams.query || ''
-  
+
   const session = await auth()
   const currentUser = session?.user as any
 
@@ -26,7 +28,7 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
   const canIssue = checkPermission(currentUser, NFC_PERMISSIONS.CARDS_WRITE)
 
   const payload = await getPayloadClient()
-  
+
   let customerId = ''
   if (session?.user?.id) {
     const customers = await payload.find({
@@ -42,7 +44,7 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
       customerId = customers.docs[0].id
     }
   }
-  
+
   const data = await getCards({ page, query })
 
   return (
@@ -53,15 +55,15 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
           <p className="text-muted-foreground">Manage all active and inactive NFC cards.</p>
         </div>
         <div className="flex gap-2">
-            {customerId && <RequestCardButton customerId={customerId} />}
-            {canIssue && (
-              <Button asChild>
-                  <Link href="/webapp/nfc/issue">
-                      <Plus className="mr-2 h-4 w-4" />
-                      Issue New Card
-                  </Link>
-              </Button>
-            )}
+          {customerId && <RequestCardButton customerId={customerId} />}
+          {canIssue && (
+            <Button asChild>
+              <Link href="/webapp/nfc/issue">
+                <Plus className="mr-2 h-4 w-4" />
+                Issue New Card
+              </Link>
+            </Button>
+          )}
         </div>
       </div>
 

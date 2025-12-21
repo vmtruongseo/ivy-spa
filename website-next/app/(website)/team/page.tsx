@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import { Container } from '@/components/ui/container';
 import { StaffCard } from '@/components/team/StaffCard';
 import { getPayloadClient } from '@/lib/payload';
@@ -13,7 +13,7 @@ export default async function TeamPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Team Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

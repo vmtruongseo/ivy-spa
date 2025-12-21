@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Metadata } from 'next';
 import { PricingTable } from '@/components/services/PricingTable';
 import { PromotionsCarousel, PromotionItem } from '@/components/services/PromotionsCarousel';
@@ -34,7 +34,7 @@ export default async function PricingPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Pricing Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

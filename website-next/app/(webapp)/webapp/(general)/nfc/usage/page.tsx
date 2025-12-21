@@ -1,6 +1,8 @@
 import React from 'react'
 import { CardUsageLogs } from '@/modules/nfc/components/usage/CardUsageLogs'
 
+export const dynamic = 'force-dynamic'
+
 export default function UsagePage() {
   return (
     <div className="container mx-auto py-6">

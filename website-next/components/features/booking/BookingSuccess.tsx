@@ -4,7 +4,7 @@ import React from "react";
 import { CheckCircle2, Calendar, MapPin, Download, ExternalLink, Share2, QrCode, Video, Settings2, FileText, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { 
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -30,25 +30,25 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
       try {
         const res = await fetch('/api/globals/integration-settings?depth=1');
         if (res.ok) {
-            const settings = await res.json();
-            const platforms = [];
-            // Check Consultation specific settings
-            if (settings.consultationEnableGoogleMeet !== false) platforms.push('google-meet');
-            if (settings.consultationEnableZoom === true) platforms.push('zoom');
-            if (settings.consultationEnableZalo !== false) platforms.push('zalo');
-            if (settings.consultationEnableJitsi !== false) platforms.push('jitsi');
-            if (settings.consultationEnableInternal !== false) platforms.push('internal');
-            
-            // Fallback to old keys if new ones are missing (migration safety)
-            if (platforms.length === 0) {
-                if (settings.enableGoogleMeet !== false) platforms.push('google-meet');
-                if (settings.enableZoom === true) platforms.push('zoom');
-                if (settings.enableZalo !== false) platforms.push('zalo');
-                if (settings.enableJitsi !== false) platforms.push('jitsi');
-                if (settings.enableInternal !== false) platforms.push('internal');
-            }
-            
-            setAvailablePlatforms(platforms);
+          const settings = await res.json();
+          const platforms: string[] = [];
+          // Check Consultation specific settings
+          if (settings.consultationEnableGoogleMeet !== false) platforms.push('google-meet');
+          if (settings.consultationEnableZoom === true) platforms.push('zoom');
+          if (settings.consultationEnableZalo !== false) platforms.push('zalo');
+          if (settings.consultationEnableJitsi !== false) platforms.push('jitsi');
+          if (settings.consultationEnableInternal !== false) platforms.push('internal');
+
+          // Fallback to old keys if new ones are missing (migration safety)
+          if (platforms.length === 0) {
+            if (settings.enableGoogleMeet !== false) platforms.push('google-meet');
+            if (settings.enableZoom === true) platforms.push('zoom');
+            if (settings.enableZalo !== false) platforms.push('zalo');
+            if (settings.enableJitsi !== false) platforms.push('jitsi');
+            if (settings.enableInternal !== false) platforms.push('internal');
+          }
+
+          setAvailablePlatforms(platforms);
         }
       } catch (e) {
         console.error("Failed to fetch integration settings", e);
@@ -76,36 +76,36 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
   // Helper to get location string safely
   const getLocationString = () => {
     if (!location) return "";
-    
+
     // If location is just an ID (edge case from CMS payload issues)
     if (typeof location === 'string') return "";
 
     // Handle address object
     if (location.address) {
       if (typeof location.address === 'string') return location.address;
-      
+
       // Check for full address object structure
       if (typeof location.address === 'object') {
         // @ts-ignore - Handle potential type mismatch
         if (location.address.full?.vi) return location.address.full.vi;
         // @ts-ignore
         if (location.address.vi) return location.address.vi;
-        
+
         // Handle case where full is a direct string (localized string returned as string)
         // @ts-ignore
         if (typeof location.address.full === 'string') return location.address.full;
 
         // @ts-ignore
         if (location.address.street) {
-            const addr = location.address;
-            return [addr.street, addr.city, addr.province].filter(Boolean).join(", ");
+          const addr = location.address;
+          return [addr.street, addr.city, addr.province].filter(Boolean).join(", ");
         }
       }
     }
-    
+
     // Fallback to name if address is missing
     if (location.name) {
-        return typeof location.name === 'string' ? location.name : location.name.vi;
+      return typeof location.name === 'string' ? location.name : location.name.vi;
     }
 
     return "";
@@ -114,38 +114,38 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
   // Helper to format date for Google Calendar (YYYYMMDDTHHMMSSZ)
   const getGoogleCalendarUrl = () => {
     if (!data.date || !data.time) return "#";
-    
+
     const [hours, minutes] = data.time.split(':').map(Number);
     const startDate = new Date(data.date);
     startDate.setHours(hours, minutes);
-    
+
     const endDate = new Date(startDate);
     endDate.setHours(hours + 1); // Assume 1 hour duration
-    
+
     const format = (d: Date) => d.toISOString().replace(/-|:|\.\d\d\d/g, "");
-    
+
     const title = encodeURIComponent("Hẹn tại IVY Beauty & Spa");
     const details = encodeURIComponent(`Mã đặt lịch: ${bookingId}\nDịch vụ: ${getServiceNames()}\nKhách hàng: ${data.name}\nSĐT: ${data.phone}`);
     const loc = encodeURIComponent(getLocationString());
-    
+
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${format(startDate)}/${format(endDate)}&details=${details}&location=${loc}`;
   };
 
   const downloadICal = () => {
     if (!data.date || !data.time) return;
-    
+
     const [hours, minutes] = data.time.split(':').map(Number);
     const startDate = new Date(data.date);
     startDate.setHours(hours, minutes);
-    
+
     const endDate = new Date(startDate);
     endDate.setHours(hours + 1);
-    
+
     const format = (d: Date) => d.toISOString().replace(/-|:|\.\d\d\d/g, "");
-    
+
     // Escape special characters for ICS
     const escapeICS = (str: string) => str.replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
-    
+
     const locationStr = escapeICS(getLocationString());
     const descriptionStr = escapeICS(`Mã đặt lịch: ${bookingId}\nDịch vụ: ${getServiceNames()}\nKhách hàng: ${data.name}\nSĐT: ${data.phone}`);
 
@@ -164,7 +164,7 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
       "END:VEVENT",
       "END:VCALENDAR"
     ].join("\r\n"); // ICS prefers CRLF
-    
+
     const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
     const link = document.createElement("a");
     link.href = window.URL.createObjectURL(blob);
@@ -188,7 +188,7 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
   };
 
   const handleShare = async () => {
-    const shareUrl = typeof window !== 'undefined' 
+    const shareUrl = typeof window !== 'undefined'
       ? `${window.location.origin}/booking/${bookingId}/checkin`
       : `https://ivybeautyspa.com/booking/${bookingId}/checkin`;
 
@@ -213,7 +213,7 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
   };
 
   // Generate QR URL
-  const qrUrl = typeof window !== 'undefined' 
+  const qrUrl = typeof window !== 'undefined'
     ? `${window.location.origin}/booking/${bookingId}/checkin`
     : `https://ivybeautyspa.com/booking/${bookingId}/checkin`;
 
@@ -235,9 +235,9 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
       {/* QR Code */}
       <div className="flex flex-col items-center gap-3">
         <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
-          <QRCodeCanvas 
+          <QRCodeCanvas
             id="booking-qr"
-            value={qrUrl} 
+            value={qrUrl}
             size={160}
             level="M"
             includeMargin={true}
@@ -301,91 +301,91 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
         <div className="w-full max-w-md bg-blue-50 border border-blue-100 rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
                 <Video className="w-5 h-5 text-blue-600" />
-                </div>
-                <div className="text-left">
+              </div>
+              <div className="text-left">
                 <h4 className="font-medium text-gray-900">Tư vấn trực tuyến</h4>
                 <p className="text-xs text-gray-500">
-                    {activePlatform === 'internal' ? 'Hệ thống Video Call nội bộ' : 
+                  {activePlatform === 'internal' ? 'Hệ thống Video Call nội bộ' :
                     activePlatform === 'zoom' ? 'Cuộc gọi qua Zoom' :
-                    activePlatform === 'zalo' ? 'Cuộc gọi qua Zalo' :
-                    activePlatform === 'jitsi' ? 'Cuộc gọi qua Jitsi Meet' :
-                    'Cuộc gọi qua Google Meet'}
+                      activePlatform === 'zalo' ? 'Cuộc gọi qua Zalo' :
+                        activePlatform === 'jitsi' ? 'Cuộc gọi qua Jitsi Meet' :
+                          'Cuộc gọi qua Google Meet'}
                 </p>
-                </div>
+              </div>
             </div>
 
             {availablePlatforms.length > 1 && (
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
-                            <Settings2 className="w-4 h-4 text-gray-500" />
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        {availablePlatforms.map(p => (
-                            <DropdownMenuItem key={p} onClick={() => setActivePlatform(p)}>
-                                {p === 'internal' ? 'Internal Call' : 
-                                 p === 'zoom' ? 'Zoom' :
-                                 p === 'zalo' ? 'Zalo' :
-                                 p === 'jitsi' ? 'Jitsi Meet' :
-                                 'Google Meet'}
-                            </DropdownMenuItem>
-                        ))}
-                    </DropdownMenuContent>
-                </DropdownMenu>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Settings2 className="w-4 h-4 text-gray-500" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {availablePlatforms.map(p => (
+                    <DropdownMenuItem key={p} onClick={() => setActivePlatform(p)}>
+                      {p === 'internal' ? 'Internal Call' :
+                        p === 'zoom' ? 'Zoom' :
+                          p === 'zalo' ? 'Zalo' :
+                            p === 'jitsi' ? 'Jitsi Meet' :
+                              'Google Meet'}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             )}
           </div>
-          <Button 
+          <Button
             className="w-full bg-blue-600 hover:bg-blue-700 text-white gap-2"
             onClick={() => {
-                let url = data.meetingLink;
-                
-                // If platform changed from default, generate new link pattern
-                if (activePlatform !== data.meetingPlatform) {
-                    if (activePlatform === 'internal') url = `/webapp/call/${bookingId}`;
-                    else if (activePlatform === 'zoom') url = 'https://zoom.us/join'; // Generic
-                    else if (activePlatform === 'zalo') url = `https://zalo.me/${data.phone?.replace(/^\+84|0/, '84')}`; // Try to deep link
-                    else if (activePlatform === 'jitsi') url = `https://meet.jit.si/IVY-Booking-${bookingId}`;
-                    else if (activePlatform === 'google-meet') url = 'https://meet.google.com/'; // Generic
-                } else {
-                    // Use stored link if platform matches, or fallback
-                     if (activePlatform === 'internal') {
-                        url = `/webapp/call/${bookingId}`;
-                    } else if (!url) {
-                        if (activePlatform === 'zoom') url = 'https://zoom.us/join';
-                        else if (activePlatform === 'zalo') url = 'https://zalo.me/';
-                        else if (activePlatform === 'jitsi') url = `https://meet.jit.si/IVY-Booking-${bookingId}`;
-                        else url = 'https://meet.google.com/';
-                    }
+              let url = data.meetingLink;
+
+              // If platform changed from default, generate new link pattern
+              if (activePlatform !== data.meetingPlatform) {
+                if (activePlatform === 'internal') url = `/webapp/call/${bookingId}`;
+                else if (activePlatform === 'zoom') url = 'https://zoom.us/join'; // Generic
+                else if (activePlatform === 'zalo') url = `https://zalo.me/${data.phone?.replace(/^\+84|0/, '84')}`; // Try to deep link
+                else if (activePlatform === 'jitsi') url = `https://meet.jit.si/IVY-Booking-${bookingId}`;
+                else if (activePlatform === 'google-meet') url = 'https://meet.google.com/'; // Generic
+              } else {
+                // Use stored link if platform matches, or fallback
+                if (activePlatform === 'internal') {
+                  url = `/webapp/call/${bookingId}`;
+                } else if (!url) {
+                  if (activePlatform === 'zoom') url = 'https://zoom.us/join';
+                  else if (activePlatform === 'zalo') url = 'https://zalo.me/';
+                  else if (activePlatform === 'jitsi') url = `https://meet.jit.si/IVY-Booking-${bookingId}`;
+                  else url = 'https://meet.google.com/';
                 }
-                
-                window.open(url, '_blank');
+              }
+
+              window.open(url, '_blank');
             }}
           >
             <Video className="w-4 h-4" />
             Tham gia cuộc họp ngay
           </Button>
           <p className="text-[10px] text-gray-400 mt-2 text-center">
-            {activePlatform === data.meetingPlatform 
-                ? "Link cuộc họp cũng đã được gửi qua email của bạn"
-                : "Bạn đang sử dụng phương thức kết nối thay thế"}
+            {activePlatform === data.meetingPlatform
+              ? "Link cuộc họp cũng đã được gửi qua email của bạn"
+              : "Bạn đang sử dụng phương thức kết nối thay thế"}
           </p>
         </div>
       )}
 
       <div className="flex flex-col sm:flex-row gap-3 w-full max-w-md">
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="flex-1 gap-2"
           onClick={() => window.open(getGoogleCalendarUrl(), '_blank')}
         >
           <ExternalLink className="w-4 h-4" />
           Google Calendar
         </Button>
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="flex-1 gap-2"
           onClick={downloadICal}
         >
@@ -395,7 +395,7 @@ export function BookingSuccess({ data, location, services = [], onClose }: Booki
       </div>
 
       <div className="pt-2">
-        <Button 
+        <Button
           onClick={onClose}
           className="bg-ivy-primary hover:bg-ivy-primary/90 text-white min-w-[200px]"
         >

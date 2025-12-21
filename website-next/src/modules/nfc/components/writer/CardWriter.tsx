@@ -35,28 +35,28 @@ export const CardWriter = () => {
       } else {
         toast.info('Tap NFC tag to read...')
         await startScan((message, serialNumber) => {
-            const decoder = new TextDecoder()
-            const records = []
-            if (message && message.records) {
-                for (const record of message.records) {
-                    if (record.recordType === 'text') {
-                        records.push({ type: 'text', data: decoder.decode(record.data) })
-                    } else if (record.recordType === 'url') {
-                        records.push({ type: 'url', data: decoder.decode(record.data) })
-                    } else if (record.mediaType === 'application/json') {
-                        try {
-                            records.push({ type: 'json', data: JSON.parse(decoder.decode(record.data)) })
-                        } catch (e) {
-                            records.push({ type: 'json', data: decoder.decode(record.data) })
-                        }
-                    } else {
-                        records.push({ type: record.recordType, data: 'Unknown data' })
-                    }
+          const decoder = new TextDecoder()
+          const records: any[] = []
+          if (message && message.records) {
+            for (const record of message.records) {
+              if (record.recordType === 'text') {
+                records.push({ type: 'text', data: decoder.decode(record.data) })
+              } else if (record.recordType === 'url') {
+                records.push({ type: 'url', data: decoder.decode(record.data) })
+              } else if (record.mediaType === 'application/json') {
+                try {
+                  records.push({ type: 'json', data: JSON.parse(decoder.decode(record.data)) })
+                } catch (e) {
+                  records.push({ type: 'json', data: decoder.decode(record.data) })
                 }
+              } else {
+                records.push({ type: record.recordType, data: 'Unknown data' })
+              }
             }
-            setLastRead({ serialNumber, records })
-            stopScan()
-            toast.success('Successfully read NFC tag!')
+          }
+          setLastRead({ serialNumber, records })
+          stopScan()
+          toast.success('Successfully read NFC tag!')
         })
       }
     } catch (error: any) {
@@ -69,19 +69,19 @@ export const CardWriter = () => {
     return (
       <div className="space-y-6">
         <Alert variant="destructive">
-            <WifiOff className="h-4 w-4" />
-            <AlertTitle>NFC Not Supported</AlertTitle>
-            <AlertDescription>
-                Your browser or device does not support Web NFC.
-            </AlertDescription>
+          <WifiOff className="h-4 w-4" />
+          <AlertTitle>NFC Not Supported</AlertTitle>
+          <AlertDescription>
+            Your browser or device does not support Web NFC.
+          </AlertDescription>
         </Alert>
-        
+
         <div className="border-t pt-6">
-            <h3 className="text-lg font-medium mb-4">Alternative Connection Methods</h3>
-             <p className="text-sm text-muted-foreground mb-4">
-                If you are on a desktop, you can connect a USB NFC Reader or use the Local Bridge.
-            </p>
-            <NFCDeviceManager />
+          <h3 className="text-lg font-medium mb-4">Alternative Connection Methods</h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            If you are on a desktop, you can connect a USB NFC Reader or use the Local Bridge.
+          </p>
+          <NFCDeviceManager />
         </div>
       </div>
     )
@@ -101,15 +101,15 @@ export const CardWriter = () => {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex gap-2 p-1 bg-muted rounded-lg">
-            <Button 
-              variant={mode === 'write' ? 'default' : 'ghost'} 
+            <Button
+              variant={mode === 'write' ? 'default' : 'ghost'}
               className="flex-1"
               onClick={() => setMode('write')}
             >
               Write
             </Button>
-            <Button 
-              variant={mode === 'read' ? 'default' : 'ghost'} 
+            <Button
+              variant={mode === 'read' ? 'default' : 'ghost'}
               className="flex-1"
               onClick={() => setMode('read')}
             >
@@ -136,13 +136,13 @@ export const CardWriter = () => {
               <div className="space-y-2">
                 <Label>Content</Label>
                 {recordType === 'url' ? (
-                  <Input 
-                    placeholder="https://example.com" 
+                  <Input
+                    placeholder="https://example.com"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                   />
                 ) : (
-                  <Textarea 
+                  <Textarea
                     placeholder={recordType === 'json' ? '{"id": "123"}' : 'Hello World'}
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
@@ -164,8 +164,8 @@ export const CardWriter = () => {
             </div>
           )}
 
-          <Button 
-            className="w-full h-12 text-lg" 
+          <Button
+            className="w-full h-12 text-lg"
             onClick={handleAction}
             disabled={isScanning}
           >
@@ -203,8 +203,8 @@ export const CardWriter = () => {
                       {record.type}
                     </div>
                     <pre className="whitespace-pre-wrap font-mono">
-                      {typeof record.data === 'object' 
-                        ? JSON.stringify(record.data, null, 2) 
+                      {typeof record.data === 'object'
+                        ? JSON.stringify(record.data, null, 2)
                         : record.data}
                     </pre>
                   </div>

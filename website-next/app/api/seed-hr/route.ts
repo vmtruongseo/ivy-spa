@@ -33,7 +33,7 @@ export async function GET() {
       limit: 1,
     })
 
-    let userId = null
+    let userId: any = null
     if (userQuery.docs.length > 0) {
       userId = userQuery.docs[0].id
     } else {
@@ -47,7 +47,7 @@ export async function GET() {
       collection: 'locations',
       limit: 1,
     })
-    
+
     const locationId = locationQuery.docs.length > 0 ? locationQuery.docs[0].id : null
 
     // 1.3 Get a payment method
@@ -58,22 +58,22 @@ export async function GET() {
     let paymentMethodId = paymentMethodQuery.docs.length > 0 ? paymentMethodQuery.docs[0].id : null
 
     if (!paymentMethodId) {
-        const newPaymentMethod = await payload.create({
-            collection: 'payment-methods',
-            data: {
-                name: 'Cash',
-                code: 'cash',
-                type: 'offline',
-                isActive: true,
-            }
-        })
-        paymentMethodId = newPaymentMethod.id
+      const newPaymentMethod = await payload.create({
+        collection: 'payment-methods',
+        data: {
+          name: 'Cash',
+          code: 'cash',
+          type: 'offline',
+          isActive: true,
+        }
+      })
+      paymentMethodId = newPaymentMethod.id
     }
 
     // 2. Seed Attendance (Last 7 days) - REQUIRES USER ID
     const today = new Date()
-    const attendanceDocs = []
-    
+    const attendanceDocs: any[] = []
+
     if (userId) {
       for (let i = 0; i < 7; i++) {
         const date = new Date(today)
@@ -109,7 +109,7 @@ export async function GET() {
     }
 
     // 3. Seed Shift Roster (Next 7 days) - Uses USER ID
-    const rosterDocs = []
+    const rosterDocs: any[] = []
     if (userId) {
       for (let i = 0; i < 7; i++) {
         const date = new Date(today)
@@ -133,7 +133,7 @@ export async function GET() {
               staff: userId, // Use User ID
               location: locationId,
               date: dateStr,
-              shift: 'morning', 
+              shift: 'morning',
               status: 'scheduled',
             },
           }))
@@ -142,7 +142,7 @@ export async function GET() {
     }
 
     // 4. Seed Leave Requests - Uses USER ID
-    const leaveDocs = []
+    const leaveDocs: any[] = []
     const leaveStart = new Date(today)
     leaveStart.setDate(leaveStart.getDate() + 10)
     const leaveEnd = new Date(leaveStart)
@@ -172,7 +172,7 @@ export async function GET() {
     }
 
     // 4.5 Create a Dummy Order for Commissions/Tips
-    let orderId = null
+    let orderId: any = null
     if (locationId) {
       const serviceQuery = await payload.find({
         collection: 'services',
@@ -208,7 +208,7 @@ export async function GET() {
     }
 
     // 5. Seed Commission Records - Uses STAFF ID
-    const commissionDocs = []
+    const commissionDocs: any[] = []
     if (orderId) {
       for (let i = 0; i < 5; i++) {
         commissionDocs.push(await payload.create({
@@ -227,7 +227,7 @@ export async function GET() {
     }
 
     // 6. Seed Tip Records - Uses STAFF ID
-    const tipDocs = []
+    const tipDocs: any[] = []
     if (orderId) {
       for (let i = 0; i < 5; i++) {
         tipDocs.push(await payload.create({

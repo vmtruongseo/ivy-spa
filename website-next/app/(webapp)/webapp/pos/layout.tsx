@@ -6,6 +6,9 @@ import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SidebarProvider } from '@/components/webapp/SidebarProvider';
 
+// Disable static generation for POS pages since they use client-side context providers
+export const dynamic = 'force-dynamic'
+
 export default async function POSLayout({
   children,
 }: {
@@ -26,8 +29,8 @@ export default async function POSLayout({
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="p-0 w-64 border-r border-gray-200">
-               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-               <Sidebar userRoles={roles} className="static w-full h-full border-none translate-x-0" />
+              <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+              <Sidebar userRoles={roles} className="static w-full h-full border-none translate-x-0" />
             </SheetContent>
           </Sheet>
         </div>

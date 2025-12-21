@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Metadata } from 'next';
 import { Calendar, Clock, User, CheckCircle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,7 @@ export default async function BookingGuidePage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Booking Guide Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

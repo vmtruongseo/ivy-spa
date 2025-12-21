@@ -5,7 +5,7 @@ import { Payload } from 'payload';
 // Helper to create Lexical JSON with Heading and Bold support
 const createLexicalContent = (text: string) => {
   const lines = text.split('\n');
-  const children = [];
+  const children: any[] = [];
 
   for (let line of lines) {
     const trimmedLine = line.trim();

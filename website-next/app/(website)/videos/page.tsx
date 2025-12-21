@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Metadata } from 'next';
 import { VideoGrid } from '@/components/videos/VideoGrid';
 import { Container } from '@/components/ui/container';
@@ -14,7 +14,7 @@ export default async function VideosPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Videos Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

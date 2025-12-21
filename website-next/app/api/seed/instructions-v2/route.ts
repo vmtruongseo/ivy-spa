@@ -57,60 +57,60 @@ export async function GET() {
     }
   ];
 
-  const results = [];
+  const results: any[] = [];
 
   for (const data of instructionsData) {
     let categoryIds: string[] = [];
     let serviceIds: string[] = [];
 
     if (data.categoryName) {
-        const cats = await payload.find({
-            collection: 'categories',
-            where: {
-                'name.en': { like: data.categoryName }
-            }
-        });
-        if (cats.docs.length > 0) {
-            categoryIds = cats.docs.map(c => c.id);
+      const cats = await payload.find({
+        collection: 'categories',
+        where: {
+          'name.en': { like: data.categoryName }
         }
+      });
+      if (cats.docs.length > 0) {
+        categoryIds = cats.docs.map(c => c.id);
+      }
     }
 
     if (data.serviceName) {
-        const servs = await payload.find({
-            collection: 'services',
-            where: {
-                'name.en': { like: data.serviceName }
-            }
-        });
-        if (servs.docs.length > 0) {
-            serviceIds = servs.docs.map(s => s.id);
+      const servs = await payload.find({
+        collection: 'services',
+        where: {
+          'name.en': { like: data.serviceName }
         }
+      });
+      if (servs.docs.length > 0) {
+        serviceIds = servs.docs.map(s => s.id);
+      }
     }
 
     // Construct Lexical JSON for content
     const lexicalContent = {
-        root: {
-            type: 'root',
-            format: '' as const,
-            indent: 0,
-            version: 1,
-            direction: 'ltr' as const,
-            children: data.content.map(text => ({
-                type: 'paragraph',
-                format: '' as const,
-                indent: 0,
-                version: 1,
-                children: [{
-                    type: 'text',
-                    format: 0,
-                    detail: 0,
-                    style: '',
-                    mode: 'normal',
-                    text: `• ${text}`,
-                    version: 1
-                }]
-            }))
-        }
+      root: {
+        type: 'root',
+        format: '' as const,
+        indent: 0,
+        version: 1,
+        direction: 'ltr' as const,
+        children: data.content.map(text => ({
+          type: 'paragraph',
+          format: '' as const,
+          indent: 0,
+          version: 1,
+          children: [{
+            type: 'text',
+            format: 0,
+            detail: 0,
+            style: '',
+            mode: 'normal',
+            text: `• ${text}`,
+            version: 1
+          }]
+        }))
+      }
     };
 
     // Determine applyTo
@@ -120,28 +120,28 @@ export async function GET() {
 
     // Create with English
     const result = await payload.create({
-        collection: 'instructions',
-        data: {
-            title: data.title, 
-            type: data.type as any,
-            applyTo: applyTo,
-            content: lexicalContent,
-            relatedCategories: categoryIds.length > 0 ? categoryIds : undefined,
-            relatedServices: serviceIds.length > 0 ? serviceIds : undefined,
-            active: true
-        },
-        locale: 'en'
+      collection: 'instructions',
+      data: {
+        title: data.title,
+        type: data.type as any,
+        applyTo: applyTo,
+        content: lexicalContent,
+        relatedCategories: categoryIds.length > 0 ? categoryIds : undefined,
+        relatedServices: serviceIds.length > 0 ? serviceIds : undefined,
+        active: true
+      } as any,
+      locale: 'en'
     });
 
     // Update with Vietnamese
     await payload.update({
-        collection: 'instructions',
-        id: result.id,
-        data: {
-            title: data.title,
-            content: lexicalContent
-        },
-        locale: 'vi'
+      collection: 'instructions',
+      id: result.id,
+      data: {
+        title: data.title,
+        content: lexicalContent
+      },
+      locale: 'vi'
     });
     results.push(result.id);
   }

@@ -1,4 +1,4 @@
-import HeroSlider, { DEFAULT_SLIDES, type SlideData } from "@/components/home/HeroSlider";
+﻿import HeroSlider, { DEFAULT_SLIDES, type SlideData } from "@/components/home/HeroSlider";
 import CoreValues from "@/components/home/CoreValues";
 import AboutSection from "@/components/home/AboutSection";
 import BestSellerServices from "@/components/home/BestSellerServices";
@@ -24,7 +24,7 @@ export default async function Home() {
   const payload = await getPayloadClient();
   
   // 1. Try to fetch Home Page from 'Pages' collection (New Block-based approach)
-  let homePage = null;
+  let homePage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

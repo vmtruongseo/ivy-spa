@@ -68,7 +68,7 @@ console.log('  GEMINI_API_KEY:', process.env.GEMINI_API_KEY ? `${process.env.GEM
 console.log('----------------------------------------\n');
 
 // Force disable Turbopack for Payload compatibility
-process.env.TURBOPACK = '0';
+// Turbopack disabled via package.json script
 
 const dev = isDev; // Use the isDev variable defined earlier
 const hostname = '0.0.0.0';

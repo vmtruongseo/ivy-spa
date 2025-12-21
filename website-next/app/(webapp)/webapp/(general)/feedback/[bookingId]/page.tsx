@@ -2,13 +2,14 @@ import { getPayloadClient } from '@/lib/payload'
 import { notFound } from 'next/navigation'
 import { FeedbackForm } from './FeedbackFormClient'
 
-export default async function FeedbackPage({ params }: { params: { bookingId: string } }) {
+export default async function FeedbackPage({ params }: { params: Promise<{ bookingId: string }> }) {
+  const { bookingId } = await params;
   const payload = await getPayloadClient()
-  
+
   // Fetch Booking
   const booking = await payload.findByID({
     collection: 'bookings',
-    id: params.bookingId,
+    id: bookingId,
   })
 
   if (!booking) {
@@ -19,7 +20,7 @@ export default async function FeedbackPage({ params }: { params: { bookingId: st
   const existingSurvey = await payload.find({
     collection: 'surveys',
     where: {
-      booking: { equals: params.bookingId }
+      booking: { equals: bookingId }
     }
   })
 
@@ -43,9 +44,9 @@ export default async function FeedbackPage({ params }: { params: { bookingId: st
             {new Date(booking.startTime).toLocaleDateString()} at IVY Spa
           </p>
         </div>
-        
+
         <div className="p-6">
-          <FeedbackForm bookingId={params.bookingId} />
+          <FeedbackForm bookingId={bookingId} />
         </div>
       </div>
     </div>

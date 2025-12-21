@@ -41,7 +41,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
 
   useEffect(() => {
     if (customer && customer.id) {
-        setCustomerId(customer.id);
+      setCustomerId(customer.id);
     }
   }, [customer]);
 
@@ -52,44 +52,44 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
   // Prefill logic when a consent is selected
   useEffect(() => {
     if (selectedConsent && selectedConsent.intakeFields && customer && !selectedConsent.isSigned) {
-        const { values, prefilled } = prefillIntakeFields(selectedConsent.intakeFields, customer);
-        setIntakeValues(prev => ({ ...prev, ...values }));
-        setPrefilledFields(prefilled);
+      const { values, prefilled } = prefillIntakeFields(selectedConsent.intakeFields, customer);
+      setIntakeValues(prev => ({ ...prev, ...values }));
+      setPrefilledFields(prefilled);
     } else {
-        setPrefilledFields([]);
+      setPrefilledFields([]);
     }
   }, [selectedConsent, customer]);
 
   const prefillIntakeFields = (fields: any[], customerData: any) => {
-      const values: Record<string, any> = {};
-      const prefilled: string[] = [];
+    const values: Record<string, any> = {};
+    const prefilled: string[] = [];
 
-      fields.forEach(field => {
-          let value = '';
-          const label = (typeof field.label === 'string' ? field.label : field.label?.en || '').toLowerCase();
-          const mapTo = field.mapToProfile;
+    fields.forEach(field => {
+      let value = '';
+      const label = (typeof field.label === 'string' ? field.label : field.label?.en || '').toLowerCase();
+      const mapTo = field.mapToProfile;
 
-          if (mapTo === 'fullName' || label.includes('name') || label.includes('tên')) {
-              value = customerData.name;
-          } else if (mapTo === 'phone' || label.includes('phone') || label.includes('sđt') || label.includes('số điện thoại')) {
-              value = customerData.phone;
-          } else if (mapTo === 'email' || label.includes('email')) {
-              value = customerData.email;
-          } else if (mapTo === 'dob' || label.includes('birth') || label.includes('sinh')) {
-              value = customerData.dob ? new Date(customerData.dob).toISOString().split('T')[0] : '';
-          } else if (mapTo === 'address' || label.includes('address') || label.includes('địa chỉ')) {
-              value = customerData.address;
-          } else if (mapTo === 'gender' || label.includes('sex') || label.includes('gender') || label.includes('giới tính')) {
-              value = customerData.gender;
-          }
+      if (mapTo === 'fullName' || label.includes('name') || label.includes('tên')) {
+        value = customerData.name;
+      } else if (mapTo === 'phone' || label.includes('phone') || label.includes('sđt') || label.includes('số điện thoại')) {
+        value = customerData.phone;
+      } else if (mapTo === 'email' || label.includes('email')) {
+        value = customerData.email;
+      } else if (mapTo === 'dob' || label.includes('birth') || label.includes('sinh')) {
+        value = customerData.dob ? new Date(customerData.dob).toISOString().split('T')[0] : '';
+      } else if (mapTo === 'address' || label.includes('address') || label.includes('địa chỉ')) {
+        value = customerData.address;
+      } else if (mapTo === 'gender' || label.includes('sex') || label.includes('gender') || label.includes('giới tính')) {
+        value = customerData.gender;
+      }
 
-          if (value) {
-              values[field.id] = value;
-              prefilled.push(field.id);
-          }
-      });
+      if (value) {
+        values[field.id] = value;
+        prefilled.push(field.id);
+      }
+    });
 
-      return { values, prefilled };
+    return { values, prefilled };
   };
 
   const fetchConsents = async () => {
@@ -100,7 +100,7 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
       setConsents(data.consents);
       setCustomerId(data.customerId);
       if (data.settings?.enableTherapistSignature) {
-          setGlobalStaffSigRequired(true);
+        setGlobalStaffSigRequired(true);
       }
       return data.consents;
     } catch (error) {
@@ -120,29 +120,29 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
 
     // Validate required intake fields
     if (selectedConsent.intakeFields) {
-        const missingFields = selectedConsent.intakeFields.filter(field => {
-            if (!field.required) return false;
-            const val = intakeValues[field.id];
-            // Check for empty string, null, undefined. 
-            // For boolean, false is a valid value (e.g. "No" to a medical question).
-            // Only undefined or null should be considered missing for boolean.
-            if (field.type === 'boolean') {
-                return val === undefined || val === null;
-            }
-            return !val || (typeof val === 'string' && val.trim() === '');
-        });
-
-        if (missingFields.length > 0) {
-            console.log('Missing fields:', missingFields);
-            toast.error(`Please fill in all required fields: ${missingFields.map(f => f.label).join(', ')}`);
-            return;
+      const missingFields = selectedConsent.intakeFields.filter(field => {
+        if (!field.required) return false;
+        const val = intakeValues[field.id];
+        // Check for empty string, null, undefined. 
+        // For boolean, false is a valid value (e.g. "No" to a medical question).
+        // Only undefined or null should be considered missing for boolean.
+        if (field.type === 'boolean') {
+          return val === undefined || val === null;
         }
+        return !val || (typeof val === 'string' && val.trim() === '');
+      });
+
+      if (missingFields.length > 0) {
+        console.log('Missing fields:', missingFields);
+        toast.error(`Please fill in all required fields: ${missingFields.map(f => f.label).join(', ')}`);
+        return;
+      }
     }
 
     const signatureDataUrl = sigPadRef.current?.getSignature();
     if (!signatureDataUrl) {
-        toast.error('Please sign the form');
-        return;
+      toast.error('Please sign the form');
+      return;
     }
 
     try {
@@ -167,40 +167,40 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
       if (!createRes.ok) throw new Error('Failed to save consent');
 
       toast.success('Consent signed successfully');
-      
+
       // Refresh list and auto-advance
       const updatedConsents = await fetchConsents();
-      
+
       // Find current index in the updated list (by ID)
       const currentIdx = updatedConsents.findIndex((c: ConsentForm) => c.id === selectedConsent.id);
-      
+
       // Try to find next unsigned form
-      let nextForm = null;
-      
+      let nextForm: any = null;
+
       // 1. Look forward
       for (let i = currentIdx + 1; i < updatedConsents.length; i++) {
-          if (!updatedConsents[i].isSigned) {
-              nextForm = updatedConsents[i];
-              break;
-          }
+        if (!updatedConsents[i].isSigned) {
+          nextForm = updatedConsents[i];
+          break;
+        }
       }
-      
+
       // 2. If none forward, look backward (start from 0)
       if (!nextForm) {
-          for (let i = 0; i < currentIdx; i++) {
-              if (!updatedConsents[i].isSigned) {
-                  nextForm = updatedConsents[i];
-                  break;
-              }
+        for (let i = 0; i < currentIdx; i++) {
+          if (!updatedConsents[i].isSigned) {
+            nextForm = updatedConsents[i];
+            break;
           }
+        }
       }
 
       if (nextForm) {
-          setSelectedConsent(nextForm);
-          toast.info(`Next form: ${nextForm.title}`);
+        setSelectedConsent(nextForm);
+        toast.info(`Next form: ${nextForm.title}`);
       } else {
-          setSelectedConsent(null);
-          toast.success("All forms completed!");
+        setSelectedConsent(null);
+        toast.success("All forms completed!");
       }
 
     } catch (error) {
@@ -232,22 +232,22 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
           </Button>
 
           <div className="flex gap-2">
-             <Button 
-                variant="outline" 
-                size="sm"
-                disabled={!hasPrev}
-                onClick={() => setSelectedConsent(consents[currentIndex - 1])}
-             >
-                <ChevronLeft className="w-4 h-4 mr-1" /> Previous
-             </Button>
-             <Button 
-                variant="outline" 
-                size="sm"
-                disabled={!hasNext}
-                onClick={() => setSelectedConsent(consents[currentIndex + 1])}
-             >
-                Next <ChevronRight className="w-4 h-4 ml-1" />
-             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={!hasPrev}
+              onClick={() => setSelectedConsent(consents[currentIndex - 1])}
+            >
+              <ChevronLeft className="w-4 h-4 mr-1" /> Previous
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={!hasNext}
+              onClick={() => setSelectedConsent(consents[currentIndex + 1])}
+            >
+              Next <ChevronRight className="w-4 h-4 ml-1" />
+            </Button>
           </div>
         </div>
 
@@ -266,27 +266,27 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
             customerName={customer?.name || 'Client'}
             date={selectedConsent.signedDate || new Date().toISOString()}
             requireStaffSignature={
-                selectedConsent.requiredSignatures 
-                    ? ['staff', 'both', 'therapist'].includes(selectedConsent.requiredSignatures)
-                    : globalStaffSigRequired
+              selectedConsent.requiredSignatures
+                ? ['staff', 'both', 'therapist'].includes(selectedConsent.requiredSignatures)
+                : globalStaffSigRequired
             }
             className="border-none shadow-none"
           />
-          
+
           {!selectedConsent.isSigned && (
-             <div className="p-8 bg-gray-50 border-t flex justify-end gap-4">
-                <Button variant="outline" onClick={() => setSelectedConsent(null)}>Cancel</Button>
-                <Button onClick={handleSign} disabled={isSigning} className="min-w-[150px]">
-                    {isSigning ? (
-                        <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            Saving...
-                        </>
-                    ) : (
-                        'Confirm & Sign'
-                    )}
-                </Button>
-             </div>
+            <div className="p-8 bg-gray-50 border-t flex justify-end gap-4">
+              <Button variant="outline" onClick={() => setSelectedConsent(null)}>Cancel</Button>
+              <Button onClick={handleSign} disabled={isSigning} className="min-w-[150px]">
+                {isSigning ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  'Confirm & Sign'
+                )}
+              </Button>
+            </div>
           )}
         </div>
       </div>
@@ -309,11 +309,10 @@ export const ConsentFlow: React.FC<ConsentFlowProps> = ({ bookingId, customer })
           </div>
         ) : (
           consents.map((consent) => (
-            <Card 
-              key={consent.id} 
-              className={`cursor-pointer transition-all hover:shadow-md border-l-4 ${
-                consent.isSigned ? 'border-l-green-500 bg-green-50/30' : 'border-l-ivy-primary'
-              }`}
+            <Card
+              key={consent.id}
+              className={`cursor-pointer transition-all hover:shadow-md border-l-4 ${consent.isSigned ? 'border-l-green-500 bg-green-50/30' : 'border-l-ivy-primary'
+                }`}
               onClick={() => setSelectedConsent(consent)}
             >
               <CardContent className="p-6 flex items-center justify-between">

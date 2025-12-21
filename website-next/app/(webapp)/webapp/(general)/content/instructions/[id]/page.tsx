@@ -11,7 +11,7 @@ export default async function InstructionDetailPage({
   const { id } = await params;
   const payload = await getPayloadClient();
 
-  let instruction = null;
+  let instruction: any = null;
 
   if (id !== 'new') {
     try {

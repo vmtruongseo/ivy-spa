@@ -55,17 +55,17 @@ export default async function SignedConsentsPage({
 
   // Handle Search Query
   if (query) {
-    const searchConditions = [];
+    const searchConditions: any[] = [];
 
     // 1. Check if query is a valid ID (24 hex chars)
     const isId = /^[0-9a-fA-F]{24}$/.test(query);
     if (isId) {
-        // Search by ID directly (SignedConsent ID)
-        searchConditions.push({ id: { equals: query } });
-        // Search by Booking ID
-        searchConditions.push({ booking: { equals: query } });
-        // Search by Customer ID
-        searchConditions.push({ customer: { equals: query } });
+      // Search by ID directly (SignedConsent ID)
+      searchConditions.push({ id: { equals: query } });
+      // Search by Booking ID
+      searchConditions.push({ booking: { equals: query } });
+      // Search by Customer ID
+      searchConditions.push({ customer: { equals: query } });
     }
 
     // 2. Search Users (Name, Email, Phone)
@@ -106,7 +106,7 @@ export default async function SignedConsentsPage({
       where.id = { equals: '000000000000000000000000' };
     }
   }
-  
+
   const { docs, totalPages } = await payload.find({
     collection: 'signed-consents',
     where,
@@ -123,7 +123,7 @@ export default async function SignedConsentsPage({
         <p className="text-gray-500">View history of signed consent forms.</p>
       </div>
 
-      <SignedConsentList 
+      <SignedConsentList
         data={docs as any}
         totalPages={totalPages}
         currentPage={page}

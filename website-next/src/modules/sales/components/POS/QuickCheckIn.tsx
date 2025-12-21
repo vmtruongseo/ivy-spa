@@ -64,7 +64,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
     const scannerRef = useRef<Html5Qrcode | null>(null);
     const [cameras, setCameras] = useState<Array<{ id: string; label: string }>>([]);
     const [selectedCamera, setSelectedCamera] = useState<string>('');
-    
+
     const { startScan, isScanning: isNFCScanning, isSupported: isNFCSupported, readerMode, connectBridge } = useNFC();
 
     const handleNFCRead = async (message: any, serialNumber: string) => {
@@ -72,7 +72,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
             toast.info('Verifying card...');
 
             // Get location if possible
-            let location = undefined;
+            let location: any = undefined;
             if (navigator.geolocation) {
                 try {
                     const position = await new Promise<GeolocationPosition>((resolve, reject) => {
@@ -102,8 +102,8 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
 
     const activateNFC = () => {
         if (!isNFCSupported && readerMode === 'native') {
-             connectBridge();
-             return;
+            connectBridge();
+            return;
         }
         startScan(handleNFCRead);
     };
@@ -114,7 +114,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
             startScan(handleNFCRead);
         }
     }, [mode, readerMode, isNFCScanning]);
-    
+
     const [searchResults, setSearchResults] = useState<Booking[]>([]);
     const [hasSearched, setHasSearched] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
@@ -130,7 +130,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
     useEffect(() => {
         if (searchQuery !== undefined) {
             setInputValue(searchQuery);
-            
+
             const timer = setTimeout(() => {
                 if (searchQuery.length >= 3) {
                     handleSubmit(searchQuery);
@@ -167,7 +167,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
             toast.error('Please enter a valid phone number or booking code (min 3 chars)');
             return;
         }
-        
+
         setIsLoading(true);
         setHasSearched(false);
         setSearchResults([]);
@@ -175,11 +175,11 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
         try {
             const res = await fetch(`/api/bookings?search=${searchValue}`);
             if (!res.ok) throw new Error('Search failed');
-            
+
             const data = await res.json();
             setSearchResults(data);
             setHasSearched(true);
-            
+
             if (data.length === 0) {
                 toast.info('No bookings found');
             } else {
@@ -207,7 +207,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
     };
 
     const renderBookingCard = (booking: Booking) => (
-        <div 
+        <div
             key={booking.id}
             className={cn(
                 "bg-white rounded-xl border p-4 transition-all shadow-sm hover:shadow-md w-full text-left",
@@ -224,7 +224,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                         <p className="text-xs text-gray-500">{booking.customer.phone}</p>
                     </div>
                 </div>
-                <BookingStatusSelector 
+                <BookingStatusSelector
                     bookingId={booking.id}
                     currentStatus={booking.status}
                     onStatusChange={() => handleSubmit()} // Refresh after change
@@ -247,11 +247,11 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
             </div>
 
             <BookingJourneyTracker status={booking.status} statusHistory={booking.statusHistory} className="mb-4" />
-            
+
             {/* Action Buttons - Simplified for Check-in View */}
             <div className="flex gap-2 mt-2">
-                 {booking.status === 'confirmed' && (
-                    <Button 
+                {booking.status === 'confirmed' && (
+                    <Button
                         className="w-full bg-[#0ABAB5] hover:bg-[#099995] text-white"
                         onClick={async () => {
                             try {
@@ -274,7 +274,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
 
                 {/* Quick Checkout Button */}
                 {(booking.status === 'in-service' || booking.status === 'completed' || booking.status === 'checked-in') && (
-                    <Button 
+                    <Button
                         className="w-full bg-slate-900 hover:bg-slate-800 text-white"
                         onClick={() => onCheckout?.(booking)}
                     >
@@ -304,7 +304,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
 
         return () => {
             if (scannerRef.current) {
-                scannerRef.current.stop().catch(() => {});
+                scannerRef.current.stop().catch(() => { });
                 try {
                     scannerRef.current.clear();
                 } catch (e) {
@@ -388,7 +388,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                         <TabsContent value="phone" className="space-y-6">
                             {/* Display */}
                             <div className="relative">
-                                <Input 
+                                <Input
                                     ref={inputRef}
                                     value={inputValue}
                                     onChange={(e) => setInputValue(e.target.value)}
@@ -398,9 +398,9 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                                     autoComplete="off"
                                 />
                                 {inputValue && (
-                                    <Button 
-                                        variant="ghost" 
-                                        size="icon" 
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
                                         className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500"
                                         onClick={handleClear}
                                     >
@@ -447,7 +447,7 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                         <TabsContent value="qr" className="flex flex-col items-center justify-center py-8 space-y-6">
                             <div className="relative w-full max-w-[320px] bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center shadow-inner border-4 border-slate-200 min-h-[320px]">
                                 <div id="reader" className="w-full h-full absolute inset-0"></div>
-                                
+
                                 {!isScanning && (
                                     <div className="flex flex-col items-center justify-center text-slate-400 w-full h-full absolute inset-0 bg-slate-900 z-10">
                                         <QrCode className="w-24 h-24 mb-4 opacity-50" />
@@ -458,13 +458,13 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                                 {isScanning && (
                                     <>
                                         {/* Scan Overlay Animation */}
-                                        <motion.div 
+                                        <motion.div
                                             initial={{ top: 0, opacity: 0 }}
                                             animate={{ top: "100%", opacity: [0, 1, 1, 0] }}
                                             transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
                                             className="absolute left-0 w-full h-0.5 bg-ivy-primary shadow-[0_0_8px_rgba(10,186,181,0.8)] z-20"
                                         />
-                                        
+
                                         {/* Corner markers */}
                                         <div className="absolute top-8 left-8 w-8 h-8 border-t-4 border-l-4 border-ivy-primary rounded-tl-lg z-20"></div>
                                         <div className="absolute top-8 right-8 w-8 h-8 border-t-4 border-r-4 border-ivy-primary rounded-tr-lg z-20"></div>
@@ -491,12 +491,12 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                                     </Select>
                                 )}
 
-                                <Button 
-                                    size="lg" 
+                                <Button
+                                    size="lg"
                                     className={cn(
                                         "w-full font-medium transition-all duration-300",
-                                        isScanning 
-                                            ? "bg-red-500 hover:bg-red-600 shadow-red-200" 
+                                        isScanning
+                                            ? "bg-red-500 hover:bg-red-600 shadow-red-200"
                                             : "bg-ivy-primary hover:bg-ivy-primary/90 shadow-ivy-primary/20"
                                     )}
                                     onClick={toggleScanning}
@@ -517,8 +517,8 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                         <TabsContent value="nfc" className="flex flex-col items-center justify-center py-8 space-y-6">
                             <div className={cn(
                                 "w-40 h-40 rounded-full flex items-center justify-center transition-all duration-500 border-4",
-                                isNFCScanning 
-                                    ? "bg-ivy-primary/5 border-ivy-primary/30 shadow-[0_0_30px_rgba(10,186,181,0.2)]" 
+                                isNFCScanning
+                                    ? "bg-ivy-primary/5 border-ivy-primary/30 shadow-[0_0_30px_rgba(10,186,181,0.2)]"
                                     : "bg-slate-50 border-slate-200"
                             )}>
                                 <Wifi className={cn(
@@ -526,29 +526,29 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                                     isNFCScanning ? "text-ivy-primary animate-pulse" : "text-slate-300"
                                 )} />
                             </div>
-                            
+
                             <div className="text-center space-y-2 max-w-[280px]">
                                 <h3 className="font-playfair text-xl font-semibold text-gray-800">
                                     {isNFCScanning ? "Ready to Scan" : "NFC Reader Standby"}
                                 </h3>
                                 <p className="text-sm text-slate-500 leading-relaxed">
-                                    {isNFCScanning 
-                                        ? "Please tap your membership card on the NFC reader to check in." 
+                                    {isNFCScanning
+                                        ? "Please tap your membership card on the NFC reader to check in."
                                         : "Click the button below to activate the NFC reader."}
                                 </p>
                             </div>
 
                             {!isNFCScanning && (
-                                <Button 
-                                    onClick={activateNFC} 
+                                <Button
+                                    onClick={activateNFC}
                                     size="lg"
                                     className="bg-ivy-primary hover:bg-ivy-primary/90 w-full max-w-[200px] shadow-lg shadow-ivy-primary/20"
                                 >
-                                    <Wifi className="w-4 h-4 mr-2" /> 
+                                    <Wifi className="w-4 h-4 mr-2" />
                                     {(!isNFCSupported && readerMode === 'native') ? "Connect Reader" : "Activate Reader"}
                                 </Button>
                             )}
-                            
+
                             {!isNFCSupported && readerMode === 'native' && (
                                 <div className="flex flex-col items-center gap-1 text-amber-600 bg-amber-50 px-4 py-2 rounded-lg text-sm text-center">
                                     <div className="flex items-center gap-2">
@@ -576,10 +576,10 @@ export default function QuickCheckIn({ onCheckIn, onCheckout, onCreateWalkIn, se
                     <Search className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                     <h3 className="font-medium text-gray-900">No bookings found</h3>
                     <p className="text-sm text-gray-500 mt-1 mb-4">Try a different phone number or code</p>
-                    
+
                     {onCreateWalkIn && inputValue.length >= 3 && !isNaN(Number(inputValue)) && (
-                        <Button 
-                            variant="outline" 
+                        <Button
+                            variant="outline"
                             className="w-full border-ivy-primary text-ivy-primary hover:bg-ivy-primary/5"
                             onClick={() => onCreateWalkIn(inputValue)}
                         >

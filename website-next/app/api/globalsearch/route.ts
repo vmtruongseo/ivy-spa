@@ -23,8 +23,8 @@ export const GET = async (req: NextRequest) => {
     const page = searchParams.get('page');
     const limit = searchParams.get('limit');
 
-    const validation = SearchSchema.safeParse({ 
-      q, 
+    const validation = SearchSchema.safeParse({
+      q,
       context: contextParam || 'public',
       type: type || undefined,
       page: page || 1,
@@ -42,10 +42,10 @@ export const GET = async (req: NextRequest) => {
 
     // 2. Authenticate
     const payload = await getPayload({ config });
-    
+
     // Try multiple auth methods to be robust
-    let user = null;
-    
+    let user: any = null;
+
     // Method A: Standard Payload Auth with Request
     try {
       const authResult = await payload.auth(req);
@@ -66,7 +66,7 @@ export const GET = async (req: NextRequest) => {
     }
 
     // Method C: Manual Token Verification (Last Resort)
-    let methodCError = null;
+    let methodCError: any = null;
     if (!user) {
       try {
         const authHeader = req.headers.get('authorization');
@@ -84,19 +84,19 @@ export const GET = async (req: NextRequest) => {
             // We need to decode it to get the user ID
             const jwt = (await import('jsonwebtoken')).default;
             const decoded = jwt.verify(token, payload.secret) as any;
-            
+
             if (decoded && decoded.id) {
-               user = await payload.findByID({
-                  collection: 'users',
-                  id: decoded.id,
-               });
-               console.log('Auth Method C (Manual) Success:', user ? user.email : 'User not found');
+              user = await payload.findByID({
+                collection: 'users',
+                id: decoded.id,
+              });
+              console.log('Auth Method C (Manual) Success:', user ? user.email : 'User not found');
             }
           }
         }
       } catch (e: any) {
-         console.error('Auth Method C failed:', e);
-         methodCError = e.message;
+        console.error('Auth Method C failed:', e);
+        methodCError = e.message;
       }
     }
 
@@ -104,7 +104,7 @@ export const GET = async (req: NextRequest) => {
     if (context === 'admin' && !user) {
       const authHeader = req.headers.get('authorization');
       return NextResponse.json(
-        { 
+        {
           error: 'Unauthorized',
           debug: {
             headerReceived: !!authHeader,

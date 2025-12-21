@@ -11,7 +11,7 @@ export default async function FeaturedPackages() {
     collection: 'packages' as any,
     limit: 3,
     where: {
-        isActive: { equals: true }
+      isActive: { equals: true }
     }
   });
 
@@ -36,14 +36,14 @@ export default async function FeaturedPackages() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {packages.map((pkg) => (
             <div key={pkg.id} className="h-full">
-              <PackageCard pkg={pkg as unknown as Package} />
+              <PackageCard pkg={pkg as any} />
             </div>
           ))}
         </div>
 
         <div className="text-center">
-          <Link 
-            href="/packages" 
+          <Link
+            href="/packages"
             className="inline-flex items-center gap-2 text-ivy-primary font-bold hover:text-ivy-primary/80 transition-colors group uppercase tracking-wide text-sm"
           >
             <span>View All Packages</span>

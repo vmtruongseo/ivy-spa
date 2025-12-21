@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Metadata } from 'next';
 import FAQFilterableList from '@/components/faq/FAQFilterableList';
 import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
@@ -31,7 +31,7 @@ export default async function FAQPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch FAQ Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

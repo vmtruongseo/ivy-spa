@@ -5,7 +5,7 @@ import { startOfMonth, endOfMonth, parseISO, differenceInHours } from 'date-fns'
 export async function POST(req: NextRequest) {
   try {
     const { period } = await req.json(); // e.g., "2025-11"
-    
+
     if (!period) {
       return NextResponse.json({ error: 'Period is required' }, { status: 400 });
     }
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
       limit: 1000,
     });
 
-    const results = [];
+    const results: any[] = [];
 
     for (const user of users.docs) {
       // 2. Calculate Total Hours from Attendance

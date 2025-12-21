@@ -8,6 +8,9 @@ import { Loader2, Download, ShieldCheck, AlertTriangle } from "lucide-react"
 import { generateSystemBackup } from "@/src/modules/core/actions/backup"
 import { toast } from "sonner"
 
+// Disable static generation for this page since it uses client-only hooks
+export const dynamic = 'force-dynamic'
+
 export default function BackupSettingsPage() {
     const [isLoading, setIsLoading] = useState(false)
 
@@ -15,7 +18,7 @@ export default function BackupSettingsPage() {
         setIsLoading(true)
         try {
             const data = await generateSystemBackup()
-            
+
             // Create blob and download
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
             const url = window.URL.createObjectURL(blob)
@@ -63,9 +66,9 @@ export default function BackupSettingsPage() {
                             </AlertDescription>
                         </Alert>
 
-                        <Button 
-                            onClick={handleDownloadBackup} 
-                            disabled={isLoading} 
+                        <Button
+                            onClick={handleDownloadBackup}
+                            disabled={isLoading}
                             className="w-full bg-ivy-primary hover:bg-ivy-primary/90"
                         >
                             {isLoading ? (

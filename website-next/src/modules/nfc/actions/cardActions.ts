@@ -7,7 +7,7 @@ import { notifyUser, notifyAdmins } from '../utils/notificationUtils'
 
 export async function getAvailableCards() {
   const payload = await getPayloadClient()
-  
+
   const result = await payload.find({
     collection: 'nfc-cards',
     where: {
@@ -114,9 +114,9 @@ export async function linkCard(ownerId: string, uid: string, token: string, owne
 
 export async function registerCard(uid: string) {
   const payload = await getPayloadClient()
-  
+
   const existingCard = await getCardByUid(uid)
-  
+
   if (existingCard) {
     return { success: false, message: 'Card already exists', card: existingCard }
   }
@@ -138,9 +138,9 @@ export async function registerCard(uid: string) {
 
 export async function createInventoryCard(data: { uid: string; type: 'member' | 'staff' | 'gift_card'; initialBalance?: number }) {
   const payload = await getPayloadClient()
-  
+
   const existingCard = await getCardByUid(data.uid)
-  
+
   if (existingCard) {
     return { success: false, message: 'Card already exists', card: existingCard }
   }
@@ -162,63 +162,63 @@ export async function createInventoryCard(data: { uid: string; type: 'member' | 
 }
 
 export async function verifyCard(token: string, location?: { lat: number; lng: number }) {
-    const payload = await getPayloadClient()
-    
-    // In a real implementation, we would verify the JWT signature here.
-    // For now, we just look up the token.
-    
-    const result = await payload.find({
-        collection: 'nfc-cards',
-        where: {
-            token: {
-                equals: token
-            }
-        },
-        depth: 2 // Populate customer
-    })
+  const payload = await getPayloadClient()
 
-    if (result.docs.length > 0) {
-        const card = result.docs[0]
-        if (card.status !== 'active') {
-            throw new Error('Card is not active')
-        }
+  // In a real implementation, we would verify the JWT signature here.
+  // For now, we just look up the token.
 
-        // Fraud Detection
-        if (!FraudDetection.checkVelocity(card.uid)) {
-             await notifyAdmins(
-                 payload,
-                 'Fraud Alert: Velocity Limit',
-                 `Velocity limit exceeded for card UID: ${card.uid}`,
-                 'system'
-             );
-             throw new Error('Velocity limit exceeded. Please wait before trying again.')
-        }
+  const result = await payload.find({
+    collection: 'nfc-cards',
+    where: {
+      token: {
+        equals: token
+      }
+    },
+    depth: 2 // Populate customer
+  })
 
-        if (location) {
-            if (!FraudDetection.checkLocation(card.uid, location)) {
-                await notifyAdmins(
-                     payload,
-                     'Fraud Alert: Location Jump',
-                     `Suspicious location change detected for card UID: ${card.uid}`,
-                     'system'
-                 );
-                throw new Error('Suspicious location change detected.')
-            }
-        }
-
-        FraudDetection.recordTransaction(card.uid, location)
-
-        return card
+  if (result.docs.length > 0) {
+    const card = result.docs[0]
+    if (card.status !== 'active') {
+      throw new Error('Card is not active')
     }
-    
-    throw new Error('Invalid token')
+
+    // Fraud Detection
+    if (!FraudDetection.checkVelocity(card.uid)) {
+      await notifyAdmins(
+        payload,
+        'Fraud Alert: Velocity Limit',
+        `Velocity limit exceeded for card UID: ${card.uid}`,
+        'system'
+      );
+      throw new Error('Velocity limit exceeded. Please wait before trying again.')
+    }
+
+    if (location) {
+      if (!FraudDetection.checkLocation(card.uid, location)) {
+        await notifyAdmins(
+          payload,
+          'Fraud Alert: Location Jump',
+          `Suspicious location change detected for card UID: ${card.uid}`,
+          'system'
+        );
+        throw new Error('Suspicious location change detected.')
+      }
+    }
+
+    FraudDetection.recordTransaction(card.uid, location)
+
+    return card
+  }
+
+  throw new Error('Invalid token')
 }
 
 export async function getCards({ page = 1, limit = 10, query = '' }: { page?: number, limit?: number, query?: string } = {}) {
   const payload = await getPayloadClient()
-  
+
   const where: any = {}
-  
+
   if (query) {
     where['or'] = [
       { uid: { contains: query } },
@@ -246,74 +246,74 @@ export async function getCards({ page = 1, limit = 10, query = '' }: { page?: nu
 
 export async function updateCardStatus(id: string, status: 'active' | 'locked' | 'lost') {
   const payload = await getPayloadClient()
-  
+
   await payload.update({
     collection: 'nfc-cards',
     id,
     data: { status }
   })
-  
+
   revalidatePath('/webapp/nfc/cards')
   revalidatePath('/account/cards')
   return { success: true }
 }
 
 export async function verifyCardByUid(uid: string, location?: { lat: number; lng: number }) {
-    const card = await getCardByUid(uid);
-    if (card) {
-        if (card.status !== 'active') {
-            return { success: false, error: 'Card is not active' };
-        }
-
-        // Fraud Detection
-        if (!(await FraudDetection.checkVelocity(uid))) {
-             await notifyAdmins(
-                 await getPayloadClient(),
-                 'Fraud Alert: Velocity Limit',
-                 `Velocity limit exceeded for card UID: ${uid}`,
-                 'system'
-             );
-             return { success: false, error: 'Velocity limit exceeded. Please wait.' };
-        }
-
-        if (location) {
-            if (!(await FraudDetection.checkLocation(uid, location))) {
-                await notifyAdmins(
-                     await getPayloadClient(),
-                     'Fraud Alert: Location Jump',
-                     `Suspicious location change detected for card UID: ${uid}`,
-                     'system'
-                 );
-                return { success: false, error: 'Suspicious location change detected.' };
-            }
-        }
-
-        FraudDetection.recordTransaction(uid, location)
-
-        return { success: true, card };
+  const card = await getCardByUid(uid);
+  if (card) {
+    if (card.status !== 'active') {
+      return { success: false, error: 'Card is not active' };
     }
-    return { success: false, error: 'Card not found' };
+
+    // Fraud Detection
+    if (!(await FraudDetection.checkVelocity(uid))) {
+      await notifyAdmins(
+        await getPayloadClient(),
+        'Fraud Alert: Velocity Limit',
+        `Velocity limit exceeded for card UID: ${uid}`,
+        'system'
+      );
+      return { success: false, error: 'Velocity limit exceeded. Please wait.' };
+    }
+
+    if (location) {
+      if (!(await FraudDetection.checkLocation(uid, location))) {
+        await notifyAdmins(
+          await getPayloadClient(),
+          'Fraud Alert: Location Jump',
+          `Suspicious location change detected for card UID: ${uid}`,
+          'system'
+        );
+        return { success: false, error: 'Suspicious location change detected.' };
+      }
+    }
+
+    FraudDetection.recordTransaction(uid, location)
+
+    return { success: true, card };
+  }
+  return { success: false, error: 'Card not found' };
 }
 
 export async function unlinkCard(id: string) {
   const payload = await getPayloadClient()
-  
+
   await payload.update({
     collection: 'nfc-cards',
     id,
-    data: { 
+    data: {
       customer: null,
       status: 'active' // Reset to active so it can be re-issued
     }
   })
-  
+
   revalidatePath('/webapp/nfc/cards')
   return { success: true }
 }
 
 export async function getInventoryCards({ page = 1, limit = 10 }: { page?: number, limit?: number }) {
   const payload = await getPayloadClient()
-  
+
   const result = await payload.find({
     collection: 'nfc-cards',
     where: {
@@ -325,14 +325,14 @@ export async function getInventoryCards({ page = 1, limit = 10 }: { page?: numbe
     limit,
     sort: '-createdAt'
   })
-  
+
   return result
 }
 
 export async function createBatchCards(cards: { uid: string, token: string }[]) {
   const payload = await getPayloadClient()
-  
-  const results = []
+
+  const results: any[] = []
   for (const card of cards) {
     try {
       // Check if exists first
@@ -342,8 +342,8 @@ export async function createBatchCards(cards: { uid: string, token: string }[]) 
       })
 
       if (existing.docs.length > 0) {
-         results.push({ success: false, uid: card.uid, error: 'UID already exists' })
-         continue
+        results.push({ success: false, uid: card.uid, error: 'UID already exists' })
+        continue
       }
 
       const result = await payload.create({
@@ -360,7 +360,7 @@ export async function createBatchCards(cards: { uid: string, token: string }[]) 
       results.push({ success: false, uid: card.uid, error })
     }
   }
-  
+
   revalidatePath('/webapp/nfc/inventory')
   return results
 }
@@ -406,7 +406,7 @@ export async function getCardHistory(cardId: string) {
 
 export async function reportLostCard(cardId: string, reason: string, customerId: string) {
   const payload = await getPayloadClient()
-  
+
   // 1. Create request
   await payload.create({
     collection: 'nfc-card-requests',
@@ -421,7 +421,7 @@ export async function reportLostCard(cardId: string, reason: string, customerId:
 
   // 2. Update card status to lost
   await updateCardStatus(cardId, 'lost')
-  
+
   revalidatePath('/account/cards')
   return { success: true }
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Metadata } from 'next';
 import { getPayloadClient } from '@/lib/payload';
 import { Package } from '@/src/types/package-shim';
@@ -15,7 +15,7 @@ export default async function PackagesPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Packages Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',
@@ -41,11 +41,11 @@ export default async function PackagesPage() {
       </main>
     );
   }
-  
+
   const { docs: packages } = await payload.find({
     collection: 'packages' as any,
     where: {
-        isActive: { equals: true }
+      isActive: { equals: true }
     },
     limit: 100,
   });
@@ -55,10 +55,10 @@ export default async function PackagesPage() {
       {/* Hero Section */}
       <section className="relative py-20 bg-gradient-to-b from-[#0ABAB5]/5 to-[#FFFAFB] overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-            <div className="absolute top-10 right-10 w-64 h-64 bg-[#0ABAB5]/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#BF9850]/10 rounded-full blur-3xl" />
+          <div className="absolute top-10 right-10 w-64 h-64 bg-[#0ABAB5]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#BF9850]/10 rounded-full blur-3xl" />
         </div>
-        
+
         <div className="container mx-auto px-4 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#BF9850]/10 text-[#BF9850] text-sm font-bold mb-6 border border-[#BF9850]/20">
             <Sparkles className="w-4 h-4" />
@@ -78,7 +78,7 @@ export default async function PackagesPage() {
         {packages.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {packages.map((pkg) => (
-              <PackageCard key={pkg.id} pkg={pkg as unknown as Package} lang="vi" />
+              <PackageCard key={pkg.id} pkg={pkg as any} />
             ))}
           </div>
         ) : (

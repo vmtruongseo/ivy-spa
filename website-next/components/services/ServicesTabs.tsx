@@ -57,7 +57,7 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
             <LayoutGrid className={cn("w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", activeTab === 'categories' ? "scale-105" : "group-hover:scale-110")} />
             Danh Mục Dịch Vụ
           </button>
-          
+
           <button
             onClick={() => setActiveTab('search')}
             className={cn(
@@ -70,7 +70,7 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
             <Search className={cn("w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", activeTab === 'search' ? "scale-105" : "group-hover:scale-110")} />
             Tìm Kiếm & Lọc
           </button>
-          
+
           <button
             onClick={() => setActiveTab('pricing')}
             className={cn(
@@ -83,7 +83,7 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
             <Banknote className={cn("w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", activeTab === 'pricing' ? "scale-105" : "group-hover:scale-110")} />
             Bảng Giá
           </button>
-          
+
           <button
             onClick={() => setActiveTab('packages')}
             className={cn(
@@ -162,17 +162,17 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {packages.length > 0 ? (
-                        packages.map((pkg) => (
-                            <div key={pkg.id} className="h-full">
-                                <PackageCard pkg={pkg} />
-                            </div>
-                        ))
-                    ) : (
-                        <div className="col-span-3 text-center py-20 text-gray-500">
-                            Hiện chưa có gói liệu trình nào.
-                        </div>
-                    )}
+                  {packages.length > 0 ? (
+                    packages.map((pkg) => (
+                      <div key={pkg.id} className="h-full">
+                        <PackageCard pkg={pkg as any} />
+                      </div>
+                    ))
+                  ) : (
+                    <div className="col-span-3 text-center py-20 text-gray-500">
+                      Hiện chưa có gói liệu trình nào.
+                    </div>
+                  )}
                 </div>
               </motion.div>
             )}
@@ -227,17 +227,17 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
               </AccordionTrigger>
               <AccordionContent className="pt-4 pb-6">
                 <div className="grid grid-cols-1 gap-6">
-                    {packages.length > 0 ? (
-                        packages.map((pkg) => (
-                            <div key={pkg.id} className="h-full">
-                                <PackageCard pkg={pkg} />
-                            </div>
-                        ))
-                    ) : (
-                        <div className="text-center py-10 text-gray-500">
-                            Hiện chưa có gói liệu trình nào.
-                        </div>
-                    )}
+                  {packages.length > 0 ? (
+                    packages.map((pkg) => (
+                      <div key={pkg.id} className="h-full">
+                        <PackageCard pkg={pkg as any} />
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center py-10 text-gray-500">
+                      Hiện chưa có gói liệu trình nào.
+                    </div>
+                  )}
                 </div>
               </AccordionContent>
             </AccordionItem>

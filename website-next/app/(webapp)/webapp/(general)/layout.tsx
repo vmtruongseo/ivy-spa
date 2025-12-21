@@ -5,6 +5,10 @@ import { Header } from '@/components/webapp/Header';
 import { SidebarProvider } from '@/components/webapp/SidebarProvider';
 import { getPayloadClient } from "@/lib/payload";
 
+// Disable static generation for all pages under this layout
+// since they all use client-side context providers (toast, sidebar, etc.)
+export const dynamic = 'force-dynamic'
+
 export default async function GeneralLayout({
   children,
 }: {

@@ -41,9 +41,9 @@ export async function POST(request: NextRequest) {
 
   try {
     const body: ChatRequest = await request.json()
-    const { 
-      message, 
-      provider: requestedProvider, 
+    const {
+      message,
+      provider: requestedProvider,
       useRAG = false,
       enableThinking = false,
       userId,
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
         autoDetectComplexQueries: false,
       }
     }
-    
+
     // Fetch Integration Settings for API keys
     let integrationSettings: any = {}
     try {
@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
 
     // Auto-detect complex queries if enabled
     let shouldEnableThinking = enableThinking || settings.enableThinkingByDefault || false
-    
+
     if (settings.autoDetectComplexQueries && !enableThinking) {
       const complexKeywords = ['analyze', 'why', 'should we', 'compare', 'evaluate', 'strategy', 'recommend']
       const messageLC = message.toLowerCase()
@@ -142,12 +142,12 @@ export async function POST(request: NextRequest) {
 
     // Auto-detect if query needs function calling (Gemini doesn't support functions)
     const needsFunctionCalling = /schedule|booking|appointment|revenue|sales|order|customer|stock|product|service|find|search|notification|alert/i.test(message)
-    
+
     // Check if OpenAI key is available (from Integration Settings OR env vars)
     // Use nullish coalescing to handle empty strings from DB
     const openaiKey = (integrationSettings?.openaiApiKey && integrationSettings.openaiApiKey.trim()) || process.env.OPENAI_API_KEY
     const hasValidOpenAIKey = openaiKey && !openaiKey.includes('your-') && openaiKey.startsWith('sk-')
-    
+
     console.log('🔍 API Key Detection:', {
       hasIntegrationKey: !!integrationSettings?.openaiApiKey,
       hasEnvKey: !!process.env.OPENAI_API_KEY,
@@ -155,20 +155,20 @@ export async function POST(request: NextRequest) {
       keySource: integrationSettings?.openaiApiKey ? 'Integration Settings' : 'env vars',
       needsFunctionCalling,
     })
-    
+
     const primaryProvider = (needsFunctionCalling && hasValidOpenAIKey)
       ? 'openai' // Force OpenAI for function calling if key is valid
       : (requestedProvider || settings.primaryProvider || (hasValidOpenAIKey ? 'openai' : 'gemini'))
     const fallbackProvider = settings.fallbackProvider || (hasValidOpenAIKey ? 'gemini' : 'openai')
     const enableFallback = (needsFunctionCalling && !hasValidOpenAIKey) ? true : (settings.enableFallback !== false) // Try fallback if OpenAI key missing
-    
+
     // Use settings from database, with safe fallbacks to latest stable models
-    const openaiModel = settings.openaiModel && !settings.openaiModel.includes('your-api') 
-      ? settings.openaiModel 
+    const openaiModel = settings.openaiModel && !settings.openaiModel.includes('your-api')
+      ? settings.openaiModel
       : 'gpt-4o' // Fallback to GPT-4 Omni if not configured
-    
+
     const geminiModel = settings.geminiModel && !settings.geminiModel.includes('your-api')
-      ? settings.geminiModel 
+      ? settings.geminiModel
       : 'gemini-2.5-flash' // Fallback to Gemini 2.5 Flash if not configured
 
     // Prepare custom API settings
@@ -185,10 +185,10 @@ export async function POST(request: NextRequest) {
     // Try primary provider first
     let response: ChatResponse
     try {
-      const model = primaryProvider === 'openai' ? openaiModel : 
-                    primaryProvider === 'gemini' ? geminiModel : 
-                    settings.customModel || 'deepseek-chat'
-      
+      const model = primaryProvider === 'openai' ? openaiModel :
+        primaryProvider === 'gemini' ? geminiModel :
+          settings.customModel || 'deepseek-chat'
+
       response = await callAIProvider(
         primaryProvider,
         message,
@@ -226,9 +226,9 @@ export async function POST(request: NextRequest) {
           user: userId,
           query: message,
           response: response.response || '',
-          provider: (response.provider === 'openai' ? 'openai_gpt4' : 
-                    response.provider === 'gemini' ? 'qwen' : 
-                    'openai_gpt4') as any,
+          provider: (response.provider === 'openai' ? 'openai_gpt4' :
+            response.provider === 'gemini' ? 'qwen' :
+              'openai_gpt4') as any,
           tokensUsed: response.tokensUsed || 500,
           cost: ((response.tokensUsed || 500) / 1000) * 0.002, // Estimated cost
           responseTime: response.responseTime,
@@ -249,7 +249,7 @@ export async function POST(request: NextRequest) {
 
       // Add conversationId to response for client to persist
       response.conversationId = conversationId
-      
+
       // Add convenience fields for frontend
       // @ts-ignore
       response.isThinking = shouldEnableThinking
@@ -264,10 +264,10 @@ export async function POST(request: NextRequest) {
       if (enableFallback && fallbackProvider !== primaryProvider) {
         try {
           console.log(`Failing over to ${fallbackProvider}...`)
-          const fallbackModel = fallbackProvider === 'openai' ? openaiModel : 
-                               fallbackProvider === 'gemini' ? geminiModel :
-                               settings.customModel || 'deepseek-chat'
-          
+          const fallbackModel = fallbackProvider === 'openai' ? openaiModel :
+            fallbackProvider === 'gemini' ? geminiModel :
+              settings.customModel || 'deepseek-chat'
+
           response = await callAIProvider(
             fallbackProvider,
             message,
@@ -307,9 +307,9 @@ export async function POST(request: NextRequest) {
               user: userId,
               query: message,
               response: response.response || '',
-              provider: (response.provider === 'openai' ? 'openai_gpt4' : 
-                        response.provider === 'gemini' ? 'qwen' : 
-                        'openai_gpt4') as any,
+              provider: (response.provider === 'openai' ? 'openai_gpt4' :
+                response.provider === 'gemini' ? 'qwen' :
+                  'openai_gpt4') as any,
               tokensUsed: response.tokensUsed || 500,
               cost: ((response.tokensUsed || 500) / 1000) * 0.002,
               responseTime: response.responseTime,
@@ -1223,12 +1223,12 @@ const OPENAI_FUNCTIONS = [
  * Execute function calls made by AI
  */
 async function executeFunctionCall(
-  functionName: string, 
-  functionArgs: any, 
+  functionName: string,
+  functionArgs: any,
   userContext: any
 ): Promise<string> {
   const functionStartTime = Date.now()
-  
+
   try {
     const { userRole, userLocation, userId, ipAddress, userAgent, currencySymbol = '$' } = userContext
 
@@ -1237,7 +1237,7 @@ async function executeFunctionCall(
         date: new Date().toISOString().split('T')[0],
         location: functionArgs.location || userLocation || 'all',
       }))
-      
+
       if (!response.ok) {
         // Record failed function call (Phase 6 - Audit Logging)
         try {
@@ -1423,7 +1423,7 @@ async function executeFunctionCall(
         date: new Date().toISOString().split('T')[0],
         location: functionArgs.location || userLocation || 'all',
       }))
-      
+
       if (!response.ok) {
         // Record failed function call (Phase 6 - Audit Logging)
         try {
@@ -1530,11 +1530,11 @@ async function executeFunctionCall(
 
           // Source (Service vs Product)
           if (order.items && Array.isArray(order.items)) {
-             order.items.forEach((item: any) => {
-                const itemTotal = (item.price || 0) * (item.quantity || 1)
-                if (item.type === 'service') bySource.service += itemTotal
-                else if (item.type === 'product') bySource.product += itemTotal
-             })
+            order.items.forEach((item: any) => {
+              const itemTotal = (item.price || 0) * (item.quantity || 1)
+              if (item.type === 'service') bySource.service += itemTotal
+              else if (item.type === 'product') bySource.product += itemTotal
+            })
           }
         })
 
@@ -1627,7 +1627,7 @@ async function executeFunctionCall(
 
         // Calculate LTV
         const totalSpend = orders.docs.reduce((sum: number, o: any) => sum + (o.total || 0), 0)
-        
+
         // Combine into timeline
         const timeline = [
           ...bookings.docs.map((b: any) => ({
@@ -1955,11 +1955,11 @@ async function executeFunctionCall(
             user: userId,
             functionName,
             functionArgs,
-            result: { 
+            result: {
               customerId,
-              totalBookings: bookings.length, 
-              upcoming: upcoming.length, 
-              past: past.length 
+              totalBookings: bookings.length,
+              upcoming: upcoming.length,
+              past: past.length
             },
             provider: 'openai_gpt4',
             responseTime: Date.now() - functionStartTime,
@@ -2088,12 +2088,12 @@ async function executeFunctionCall(
           status: o.status || 'pending',
           paymentMethod: o.paymentMethod || 'N/A',
           itemsCount: Array.isArray(o.items) ? o.items.length : 0,
-          items: Array.isArray(o.items) 
+          items: Array.isArray(o.items)
             ? o.items.slice(0, 5).map((item: any) => ({
-                name: item.name || 'N/A',
-                quantity: item.quantity || 1,
-                price: item.price || 0,
-              }))
+              name: item.name || 'N/A',
+              quantity: item.quantity || 1,
+              price: item.price || 0,
+            }))
             : [],
         }))
 
@@ -2113,11 +2113,11 @@ async function executeFunctionCall(
             user: userId,
             functionName,
             functionArgs,
-            result: { 
+            result: {
               customerId,
-              totalOrders: orders.length, 
+              totalOrders: orders.length,
               totalSpent,
-              ordersReturned: formatted.length 
+              ordersReturned: formatted.length
             },
             provider: 'openai_gpt4',
             responseTime: Date.now() - functionStartTime,
@@ -2198,7 +2198,7 @@ async function executeFunctionCall(
       try {
         // Search products with OR conditions (fuzzy matching with case-insensitive contains)
         const searchQuery = query.trim().toLowerCase()
-        
+
         // First try exact match
         let result = await payload.find({
           collection: 'products',
@@ -2210,7 +2210,7 @@ async function executeFunctionCall(
           },
           limit: 20,
         })
-        
+
         // If no results, try partial match (contains)
         if (!result.docs || result.docs.length === 0) {
           result = await payload.find({
@@ -2393,7 +2393,7 @@ async function executeFunctionCall(
         }
 
         // Check if linked to inventory item for multi-location stock
-        let stockByLocation = null
+        let stockByLocation: any = null
         if (product.manageStock) {
           try {
             const stockLevels = await payload.find({
@@ -2417,8 +2417,8 @@ async function executeFunctionCall(
         }
 
         // Handle localized name field
-        const productName = typeof product.name === 'string' 
-          ? product.name 
+        const productName = typeof product.name === 'string'
+          ? product.name
           : (product.name as any)?.vi || (product.name as any)?.en || 'N/A'
 
         const resultData = JSON.stringify({
@@ -2432,11 +2432,11 @@ async function executeFunctionCall(
           inStock: product.inStock !== false,
           stockByLocation: stockByLocation,
           reorderRecommended: stockStatus === 'low_stock' || stockStatus === 'out_of_stock',
-          message: stockStatus === 'out_of_stock' 
-            ? `${product.name} is OUT OF STOCK (0 units)` 
+          message: stockStatus === 'out_of_stock'
+            ? `${product.name} is OUT OF STOCK (0 units)`
             : stockStatus === 'low_stock'
-            ? `${product.name} is LOW STOCK (${quantity} units, threshold: ${threshold})`
-            : `${product.name} is IN STOCK (${quantity} units available)`
+              ? `${product.name} is LOW STOCK (${quantity} units, threshold: ${threshold})`
+              : `${product.name} is IN STOCK (${quantity} units available)`
         }, null, 2)
 
         // Record successful function call
@@ -2445,9 +2445,9 @@ async function executeFunctionCall(
             user: userId,
             functionName,
             functionArgs,
-            result: { 
+            result: {
               productId,
-              stockQuantity: quantity, 
+              stockQuantity: quantity,
               stockStatus,
               locationsChecked: stockByLocation?.length || 0
             },
@@ -2646,7 +2646,7 @@ async function executeFunctionCall(
 
         // Build query filters
         const where: any = {}
-        
+
         if (location && location !== 'all') {
           where.assignedLocations = { contains: location }
         }
@@ -2735,7 +2735,7 @@ async function executeFunctionCall(
 
     if (functionName === 'getStaffSchedule') {
       const { staffId, staffName, date } = functionArgs
-      
+
       if (!staffId && !staffName) {
         try {
           await AuditLogService.logAIFunctionCall({
@@ -2792,7 +2792,7 @@ async function executeFunctionCall(
         const targetDate = date || new Date().toISOString().split('T')[0]
         const startOfDay = new Date(targetDate + 'T00:00:00.000Z').toISOString()
         const endOfDay = new Date(targetDate + 'T23:59:59.999Z').toISOString()
-        
+
         const bookings = await payload.find({
           collection: 'bookings',
           where: {
@@ -2927,7 +2927,7 @@ async function executeFunctionCall(
         // Get all bookings for target date and location
         const startOfDay = new Date(targetDate + 'T00:00:00.000Z').toISOString()
         const endOfDay = new Date(targetDate + 'T23:59:59.999Z').toISOString()
-        
+
         const whereClause: any = {
           startTime: {
             gte: startOfDay,
@@ -3293,7 +3293,7 @@ async function executeFunctionCall(
           if (orderAny.items) {
             for (const item of orderAny.items) {
               const itemTotal = (item.price || 0) * (item.quantity || 1)
-              
+
               if (item.type === 'service') {
                 serviceRevenue += itemTotal
                 const serviceName = typeof item.service === 'object' ? item.service?.name?.en || item.service?.name : 'Unknown Service'
@@ -3490,7 +3490,7 @@ async function executeFunctionCall(
           const bookingAny = booking as any
           const revenue = bookingAny.totalPrice || 0
           totalRevenue += revenue
-          
+
           // Calculate commission (assume 20% if not specified)
           const commissionRate = bookingAny.commissionRate || 0.20
           totalCommission += revenue * commissionRate
@@ -3620,7 +3620,7 @@ async function executeFunctionCall(
         })
 
         // Categorize customers
-        const customerIds = new Set(bookingsInPeriod.docs.map((b: any) => 
+        const customerIds = new Set(bookingsInPeriod.docs.map((b: any) =>
           typeof b.customer === 'object' ? b.customer?.id : b.customer
         ).filter(Boolean))
 
@@ -3738,8 +3738,8 @@ async function executeFunctionCall(
           phone: staff.phone || 'N/A',
           role: Array.isArray(staff.roles) ? staff.roles.join(', ') : staff.roles || 'N/A',
           skills: Array.isArray(staff.specialties) ? staff.specialties.join(', ') : 'N/A',
-          certifications: Array.isArray(staff.certifications) 
-            ? staff.certifications.map((c: any) => c.name || c).join(', ') 
+          certifications: Array.isArray(staff.certifications)
+            ? staff.certifications.map((c: any) => c.name || c).join(', ')
             : 'N/A',
           serviceSpecialties: Array.isArray(staff.serviceSpecialties)
             ? staff.serviceSpecialties.map((s: any) => s.name || s).join(', ')
@@ -3755,7 +3755,7 @@ async function executeFunctionCall(
 
         const resultData = JSON.stringify({
           staffProfile: profile,
-          message: staffId === 'me' || !staffId 
+          message: staffId === 'me' || !staffId
             ? 'Your profile information'
             : `Profile for ${profile.name}`,
         }, null, 2)
@@ -3841,7 +3841,7 @@ async function executeFunctionCall(
             if (item.type === 'product' && item.product) {
               const productId = typeof item.product === 'object' ? item.product.id : item.product
               const productName = typeof item.product === 'object' ? item.product.name : item.name || 'Unknown'
-              
+
               if (!productCounts[productId]) {
                 productCounts[productId] = { name: productName, count: 0, totalRevenue: 0 }
               }
@@ -3876,10 +3876,10 @@ async function executeFunctionCall(
         bookings.forEach((booking: any) => {
           if (booking.service) {
             const serviceId = typeof booking.service === 'object' ? booking.service.id : booking.service
-            const serviceName = typeof booking.service === 'object' 
-              ? booking.service.name 
+            const serviceName = typeof booking.service === 'object'
+              ? booking.service.name
               : booking.serviceName || 'Unknown'
-            
+
             if (!serviceCounts[serviceId]) {
               serviceCounts[serviceId] = { name: serviceName, count: 0, totalRevenue: 0 }
             }
@@ -3923,8 +3923,8 @@ async function executeFunctionCall(
           preferredTimeSlot: preferredTimeSlot ? {
             slot: preferredTimeSlot[0],
             count: preferredTimeSlot[1],
-            percentage: bookings.length > 0 
-              ? Math.round((preferredTimeSlot[1] / bookings.length) * 100) 
+            percentage: bookings.length > 0
+              ? Math.round((preferredTimeSlot[1] / bookings.length) * 100)
               : 0,
           } : { message: 'No time preference data' },
           totalRecommendations: Object.values(productCounts).reduce((sum, p) => sum + p.count, 0),
@@ -3934,7 +3934,7 @@ async function executeFunctionCall(
 
         const resultData = JSON.stringify({
           preferences,
-          message: staffId === 'me' || !staffId 
+          message: staffId === 'me' || !staffId
             ? 'Your work preferences and patterns'
             : `Preferences for ${preferences.staffName}`,
         }, null, 2)
@@ -3948,8 +3948,8 @@ async function executeFunctionCall(
             provider: 'openai_gpt4',
             responseTime: Date.now() - functionStartTime,
             status: 'success',
-            metadata: { 
-              targetStaffId, 
+            metadata: {
+              targetStaffId,
               selfQuery: staffId === 'me' || !staffId,
               topProductsCount: topProducts.length,
               topServicesCount: topServices.length,
@@ -4236,7 +4236,7 @@ async function executeFunctionCall(
 
       try {
         const targetStaffId = staffId === 'me' || !staffId ? userId : staffId
-        
+
         // 1. Get Staff Role & Location
         const staff = await payload.findByID({
           collection: 'staff' as any,
@@ -4325,7 +4325,7 @@ async function executeFunctionCall(
             where: {
               or: [
                 { stockStatus: { equals: 'low' } },
-                { 
+                {
                   and: [
                     { manageStock: { equals: true } },
                     { stockQuantity: { less_than_equal: 5 } } // Fallback if stockStatus not set
@@ -4486,8 +4486,8 @@ async function executeFunctionCall(
         const resultData = JSON.stringify({
           staffName: staff.name,
           totalAlerts: alerts.length,
-          summary: alerts.length > 0 
-            ? `You have ${alerts.length} active alerts. Top priority: ${alerts[0].message}` 
+          summary: alerts.length > 0
+            ? `You have ${alerts.length} active alerts. Top priority: ${alerts[0].message}`
             : 'You have no urgent alerts right now. Good job!',
           alerts,
         }, null, 2)
@@ -4578,7 +4578,7 @@ async function executeFunctionCall(
     } catch (auditError) {
       console.error('Failed to record audit log (non-blocking):', auditError)
     }
-    
+
     console.error(`Function call error (${functionName}):`, error)
     return `Error executing ${functionName}: ${error instanceof Error ? error.message : 'Unknown error'}`
   }
@@ -4589,7 +4589,7 @@ async function executeFunctionCall(
  */
 function buildSystemPrompt(userContext: any, includeFunctions: boolean = false): string {
   const { language = 'en', currency = 'CAD', currencySymbol = '$', userRole = 'Staff', userLocation = 'Canada' } = userContext
-  
+
   const currentDate = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   const currentTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
@@ -4688,15 +4688,15 @@ You have access to these functions that fetch REAL data from the database:
   const rbacPrompt = `
 
 🔐 STAFF ACCESS LEVEL (RBAC):
-${userRole === 'super-admin' || userRole === 'admin' 
-  ? '👑 SUPER ADMIN: Full system access - all locations, all data, all functions' 
-  : userRole === 'branch-manager'
-  ? `👨‍💼 BRANCH MANAGER: ${userLocation} branch - bookings, orders, staff schedules, inventory`
-  : userRole === 'receptionist'
-  ? `📋 RECEPTIONIST: ${userLocation} branch - bookings, customers, appointments (no financial data)`
-  : userRole === 'therapist'
-  ? `💆 THERAPIST: ${userLocation} branch - own schedule, assigned customers, product preferences`
-  : `👤 STAFF: ${userLocation} branch - limited access to booking & customer data`}`
+${userRole === 'super-admin' || userRole === 'admin'
+      ? '👑 SUPER ADMIN: Full system access - all locations, all data, all functions'
+      : userRole === 'branch-manager'
+        ? `👨‍💼 BRANCH MANAGER: ${userLocation} branch - bookings, orders, staff schedules, inventory`
+        : userRole === 'receptionist'
+          ? `📋 RECEPTIONIST: ${userLocation} branch - bookings, customers, appointments (no financial data)`
+          : userRole === 'therapist'
+            ? `💆 THERAPIST: ${userLocation} branch - own schedule, assigned customers, product preferences`
+            : `👤 STAFF: ${userLocation} branch - limited access to booking & customer data`}`
 
   const rulesPrompt = `
 
@@ -4763,11 +4763,11 @@ async function callOpenAI(
   integrationSettings?: any
 ): Promise<ChatResponse> {
   const OpenAI = (await import('openai')).default
-  
+
   // Get API key from Integration Settings (CMS) first, fallback to env
   // Handle empty strings from DB by checking trim()
   const apiKey = (integrationSettings?.openaiApiKey && integrationSettings.openaiApiKey.trim()) || process.env.OPENAI_API_KEY
-  
+
   if (!apiKey || apiKey.includes('your-api')) {
     throw new Error('OpenAI API key not configured. Please add it in Integration Settings (CMS) or .env file.')
   }
@@ -4780,34 +4780,34 @@ async function callOpenAI(
     // Use gpt-5.2 for advanced agentic tasks, or o1 for pure reasoning
     // Fallback to gpt-4o if newer models are not available
     let thinkingModel = enableThinking ? 'gpt-5.2' : model || 'gpt-4o'
-    
+
     // o1/o3 models don't support system messages (use developer role or user prompt), temperature, or function calling
     // GPT-5 series supports system messages and function calling
     let isO1Model = thinkingModel.startsWith('o1') || thinkingModel.startsWith('o3')
-    
+
     // Build system prompt (with or without function calling instructions)
     const systemPrompt = buildSystemPrompt(userContext, !isO1Model)
 
     // Initialize messages array
     const messages: any[] = isO1Model
       ? [
-          // o1 models: Combine system prompt with user message
-          {
-            role: 'user',
-            content: `${systemPrompt}\n\n---\n\nUser Question: ${message}`,
-          },
-        ]
+        // o1 models: Combine system prompt with user message
+        {
+          role: 'user',
+          content: `${systemPrompt}\n\n---\n\nUser Question: ${message}`,
+        },
+      ]
       : [
-          // Standard models: Separate system and user messages
-          {
-            role: 'system',
-            content: systemPrompt,
-          },
-          {
-            role: 'user',
-            content: message,
-          },
-        ]
+        // Standard models: Separate system and user messages
+        {
+          role: 'system',
+          content: systemPrompt,
+        },
+        {
+          role: 'user',
+          content: message,
+        },
+      ]
 
     // Convert legacy functions to tools
     const tools = OPENAI_FUNCTIONS.map(fn => ({
@@ -4831,16 +4831,16 @@ async function callOpenAI(
           // o1 models don't support temperature, max_tokens, or functions
           ...(isO1Model
             ? {
-                max_completion_tokens: 5000,
-              }
+              max_completion_tokens: 5000,
+            }
             : {
-                temperature: 0.7,
-                ...(thinkingModel.startsWith('gpt-5') 
-                  ? { max_completion_tokens: 2000 } 
-                  : { max_tokens: 500 }),
-                tools: tools as any,
-                tool_choice: 'auto', // Let AI decide when to call functions
-              }),
+              temperature: 0.7,
+              ...(thinkingModel.startsWith('gpt-5')
+                ? { max_completion_tokens: 2000 }
+                : { max_tokens: 500 }),
+              tools: tools as any,
+              tool_choice: 'auto', // Let AI decide when to call functions
+            }),
         })
       } catch (error: any) {
         // Fallback to gpt-4o if model is not found (404) or parameters are invalid (400)
@@ -4872,12 +4872,12 @@ async function callOpenAI(
           const functionArgs = JSON.parse((toolCall as any).function.arguments || '{}')
 
           console.log(`[Function Call] ${functionName}(${JSON.stringify(functionArgs)})`)
-          
+
           // Execute the function
           const functionResult = await executeFunctionCall(functionName, functionArgs, userContext)
 
           console.log(`[Function Result] ${functionResult.substring(0, 200)}...`)
-          
+
           // Add function result to messages
           messages.push({
             tool_call_id: toolCall.id,
@@ -4890,14 +4890,14 @@ async function callOpenAI(
         // Continue loop to get AI's response based on function result
         continue
       }
-      
+
       // Legacy function call support (just in case)
       if (responseMessage.function_call && !isO1Model) {
         const functionName = responseMessage.function_call.name
         const functionArgs = JSON.parse(responseMessage.function_call.arguments || '{}')
 
         console.log(`[Function Call Legacy] ${functionName}(${JSON.stringify(functionArgs)})`)
-        
+
         // Execute the function
         const functionResult = await executeFunctionCall(functionName, functionArgs, userContext)
 
@@ -4932,7 +4932,7 @@ async function callOpenAI(
 
     // If we reach here, we hit max iterations
     throw new Error('Function calling loop exceeded maximum iterations')
-    
+
   } catch (error) {
     console.error('OpenAI API Error:', error)
     throw new Error(`OpenAI API call failed: ${error instanceof Error ? error.message : 'Unknown error'}`)
@@ -4952,11 +4952,11 @@ async function callGemini(
   integrationSettings?: any
 ): Promise<ChatResponse> {
   const { GoogleGenerativeAI } = await import('@google/generative-ai')
-  
+
   // Get API key from Integration Settings (CMS) first, fallback to env
   // Handle empty strings from DB by checking trim()
   const apiKey = (integrationSettings?.geminiApiKey && integrationSettings.geminiApiKey.trim()) || process.env.GEMINI_API_KEY
-  
+
   if (!apiKey || apiKey.includes('your-api')) {
     throw new Error('Gemini API key not configured. Please add it in Integration Settings (CMS) or .env file.')
   }
@@ -4985,11 +4985,11 @@ async function callGemini(
 • Booking system | POS/Orders | Customer profiles
 
 🔐 RBAC:
-${userRole === 'super-admin' || userRole === 'admin' 
-  ? '✅ FULL ACCESS: All locations, all data' 
-  : userRole === 'branch-manager'
-  ? `✅ LOCATION ACCESS: ${userLocation} branch data only`
-  : `✅ LIMITED ACCESS: ${userLocation} booking & customer data only`}
+${userRole === 'super-admin' || userRole === 'admin'
+      ? '✅ FULL ACCESS: All locations, all data'
+      : userRole === 'branch-manager'
+        ? `✅ LOCATION ACCESS: ${userLocation} branch data only`
+        : `✅ LIMITED ACCESS: ${userLocation} booking & customer data only`}
 
 🔍 CAPABILITIES:
 **Bookings**: "Check booking for [name]" | "Today's schedule"
@@ -5014,7 +5014,7 @@ ${userRole === 'super-admin' || userRole === 'admin'
         maxOutputTokens: enableThinking ? 2000 : 500, // More tokens for detailed thinking
       },
     })
-    
+
     // Add thinking prompt if enabled
     const thinkingPrefix = enableThinking
       ? '🤔 Think step-by-step and show your reasoning process.\n\n'
@@ -5022,14 +5022,14 @@ ${userRole === 'super-admin' || userRole === 'admin'
 
     const result = await chat.sendMessage(`${systemPrompt}\n\n${thinkingPrefix}User: ${message}`)
     const responseText = result.response.text()
-    
+
     if (!responseText || responseText.trim().length === 0) {
       throw new Error('Gemini returned empty response. This query may require function calling (use OpenAI instead).')
     }
-    
+
     // If query needs function calling, add helpful note
     const needsFunctionCalling = /schedule|booking|appointment|revenue|sales|order|customer|stock|product/i.test(message)
-    const finalResponse = needsFunctionCalling 
+    const finalResponse = needsFunctionCalling
       ? `⚠️ Note: This query requires real-time data access. For accurate results, please configure a valid OpenAI API key in your .env.local file.\n\n${responseText}`
       : responseText
 
@@ -5057,7 +5057,7 @@ async function callCustomAPI(
   userContext: any
 ): Promise<ChatResponse> {
   const OpenAI = (await import('openai')).default
-  
+
   // Validate custom API settings
   if (!customSettings?.customApiEnabled) {
     throw new Error('Custom API is not enabled in settings')
@@ -5098,11 +5098,11 @@ async function callCustomAPI(
 • Booking system | POS/Orders | Customer profiles
 
 🔐 RBAC (Role-Based Access Control):
-${userRole === 'super-admin' || userRole === 'admin' 
-  ? '✅ FULL ACCESS: All locations, all data' 
-  : userRole === 'branch-manager'
-  ? `✅ LOCATION ACCESS: ${userLocation} branch data only`
-  : `✅ LIMITED ACCESS: ${userLocation} booking & customer data only`}
+${userRole === 'super-admin' || userRole === 'admin'
+      ? '✅ FULL ACCESS: All locations, all data'
+      : userRole === 'branch-manager'
+        ? `✅ LOCATION ACCESS: ${userLocation} branch data only`
+        : `✅ LIMITED ACCESS: ${userLocation} booking & customer data only`}
 
 🔍 CAPABILITIES:
 **Bookings**: "Check booking for [name]" | "Today's schedule" | "Available slots"
@@ -5122,10 +5122,10 @@ ${userRole === 'super-admin' || userRole === 'admin'
 🌟 TONE: Professional, friendly, efficient colleague.`
 
   try {
-    const temperature = enableThinking 
-      ? (customSettings.customTemperature || 0.9) 
+    const temperature = enableThinking
+      ? (customSettings.customTemperature || 0.9)
       : (customSettings.customTemperature || 0.7)
-    
+
     const maxTokens = enableThinking
       ? Math.min(customSettings.customMaxTokens || 2000, 32000)
       : Math.min(customSettings.customMaxTokens || 1000, 32000)
@@ -5139,7 +5139,7 @@ ${userRole === 'super-admin' || userRole === 'admin'
         },
         {
           role: 'user',
-          content: enableThinking 
+          content: enableThinking
             ? `🤔 Think step-by-step and show your reasoning process.\n\n${message}`
             : message,
         },

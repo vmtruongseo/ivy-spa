@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import { Container } from '@/components/ui/container';
 import { ReviewSummaryStats } from '@/components/reviews/ReviewSummaryStats';
 import { ReviewsList } from '@/components/reviews/ReviewsList';
@@ -16,7 +16,7 @@ export default async function ReviewsPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Reviews Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

@@ -19,7 +19,7 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ id
   }
 
   // Find associated User by email (for Reviews and Rosters)
-  let userId = null;
+  let userId: any = null;
   if (staff.email) {
     const { docs: users } = await payload.find({
       collection: 'users',
@@ -114,7 +114,7 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ id
   } catch (e) {
     console.warn('Orders collection might not exist or query failed', e);
     revenue = monthBookingsCount * 850000;
-  } 
+  }
 
   // 3. Avg Rating
   // Fetch reviews for this staff
@@ -125,8 +125,8 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ id
     },
     limit: 50,
   });
-  
-  const avgRating = staffReviews.length > 0 
+
+  const avgRating = staffReviews.length > 0
     ? (staffReviews.reduce((acc: number, r: any) => acc + (r.rating || 0), 0) / staffReviews.length).toFixed(1)
     : 'N/A';
 
@@ -135,7 +135,7 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ id
   try {
     const threeMonthsAgo = new Date();
     threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
-    
+
     const { docs: recentBookings } = await payload.find({
       collection: 'bookings',
       where: {
@@ -154,10 +154,10 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ id
           customerCounts[custId] = (customerCounts[custId] || 0) + 1;
         }
       });
-      
+
       const totalCustomers = Object.keys(customerCounts).length;
       const repeatCustomers = Object.values(customerCounts).filter(count => count > 1).length;
-      
+
       if (totalCustomers > 0) {
         rebookingRate = Math.round((repeatCustomers / totalCustomers) * 100);
       }
@@ -175,12 +175,12 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ id
   };
 
   return (
-    <StaffDetailView 
-      staff={staff} 
-      bookings={bookings} 
-      reviews={reviews} 
-      rosters={rosters} 
-      stats={stats} 
+    <StaffDetailView
+      staff={staff}
+      bookings={bookings}
+      reviews={reviews}
+      rosters={rosters}
+      stats={stats}
     />
   );
 }

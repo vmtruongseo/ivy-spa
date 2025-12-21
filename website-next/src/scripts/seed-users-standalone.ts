@@ -132,103 +132,103 @@ async function seed() {
     }
   ];
   const locationMap: Record<string, string> = {};
-  
+
   for (const loc of LOCATIONS) {
-     const existing = await payload.find({
-         collection: 'locations',
-         where: { name: { equals: loc.name.vi } }
-     });
-     
-     let locationId = null;
+    const existing = await payload.find({
+      collection: 'locations',
+      where: { name: { equals: loc.name.vi } }
+    });
 
-     if (existing.docs.length > 0) {
-         locationId = existing.docs[0].id;
-         // Update existing location
-         await payload.update({
-             collection: 'locations',
-             id: locationId,
-             data: {
-                 name: loc.name.vi,
-                 type: 'physical',
-                 isPrimary: loc.isPrimary,
-                 address: {
-                     ...loc.address,
-                     full: loc.address.full.vi
-                 },
-                 phone: loc.phone,
-                 email: loc.email,
-                 hours: {
-                     monday: { ...loc.hours.monday, display: loc.hours.monday.display.vi },
-                     tuesday: { ...loc.hours.tuesday, display: loc.hours.tuesday.display.vi },
-                     wednesday: { ...loc.hours.wednesday, display: loc.hours.wednesday.display.vi },
-                     thursday: { ...loc.hours.thursday, display: loc.hours.thursday.display.vi },
-                     friday: { ...loc.hours.friday, display: loc.hours.friday.display.vi },
-                     saturday: { ...loc.hours.saturday, display: loc.hours.saturday.display.vi },
-                     sunday: { ...loc.hours.sunday, display: loc.hours.sunday.display.vi },
-                 },
-                 mapUrl: loc.mapUrl,
-                 embedMapUrl: loc.embedMapUrl,
-                 coordinates: loc.coordinates
-             },
-             locale: 'vi'
-         });
-     } else {
-         // Create new location
-         const newLoc = await payload.create({
-             collection: 'locations',
-             data: { 
-               name: loc.name.vi, 
-               type: 'physical',
-               isPrimary: loc.isPrimary,
-               address: {
-                 ...loc.address,
-                 full: loc.address.full.vi
-               },
-               phone: loc.phone, 
-               email: loc.email,
-               hours: {
-                   monday: { ...loc.hours.monday, display: loc.hours.monday.display.vi },
-                   tuesday: { ...loc.hours.tuesday, display: loc.hours.tuesday.display.vi },
-                   wednesday: { ...loc.hours.wednesday, display: loc.hours.wednesday.display.vi },
-                   thursday: { ...loc.hours.thursday, display: loc.hours.thursday.display.vi },
-                   friday: { ...loc.hours.friday, display: loc.hours.friday.display.vi },
-                   saturday: { ...loc.hours.saturday, display: loc.hours.saturday.display.vi },
-                   sunday: { ...loc.hours.sunday, display: loc.hours.sunday.display.vi },
-               },
-               mapUrl: loc.mapUrl,
-               embedMapUrl: loc.embedMapUrl,
-               coordinates: loc.coordinates
-             },
-             locale: 'vi'
-         });
-         locationId = newLoc.id;
-     }
+    let locationId: any = null;
 
-     // Update English data
-     if (locationId) {
-         await payload.update({
-             collection: 'locations',
-             id: locationId,
-             data: {
-                 name: loc.name.en,
-                 address: {
-                     ...loc.address,
-                     full: loc.address.full.en
-                 },
-                 hours: {
-                     monday: { ...loc.hours.monday, display: loc.hours.monday.display.en },
-                     tuesday: { ...loc.hours.tuesday, display: loc.hours.tuesday.display.en },
-                     wednesday: { ...loc.hours.wednesday, display: loc.hours.wednesday.display.en },
-                     thursday: { ...loc.hours.thursday, display: loc.hours.thursday.display.en },
-                     friday: { ...loc.hours.friday, display: loc.hours.friday.display.en },
-                     saturday: { ...loc.hours.saturday, display: loc.hours.saturday.display.en },
-                     sunday: { ...loc.hours.sunday, display: loc.hours.sunday.display.en },
-                 }
-             },
-             locale: 'en'
-         });
-         locationMap[loc.slug] = locationId;
-     }
+    if (existing.docs.length > 0) {
+      locationId = existing.docs[0].id;
+      // Update existing location
+      await payload.update({
+        collection: 'locations',
+        id: locationId,
+        data: {
+          name: loc.name.vi,
+          type: 'physical',
+          isPrimary: loc.isPrimary,
+          address: {
+            ...loc.address,
+            full: loc.address.full.vi
+          },
+          phone: loc.phone,
+          email: loc.email,
+          hours: {
+            monday: { ...loc.hours.monday, display: loc.hours.monday.display.vi },
+            tuesday: { ...loc.hours.tuesday, display: loc.hours.tuesday.display.vi },
+            wednesday: { ...loc.hours.wednesday, display: loc.hours.wednesday.display.vi },
+            thursday: { ...loc.hours.thursday, display: loc.hours.thursday.display.vi },
+            friday: { ...loc.hours.friday, display: loc.hours.friday.display.vi },
+            saturday: { ...loc.hours.saturday, display: loc.hours.saturday.display.vi },
+            sunday: { ...loc.hours.sunday, display: loc.hours.sunday.display.vi },
+          },
+          mapUrl: loc.mapUrl,
+          embedMapUrl: loc.embedMapUrl,
+          coordinates: loc.coordinates
+        },
+        locale: 'vi'
+      });
+    } else {
+      // Create new location
+      const newLoc = await payload.create({
+        collection: 'locations',
+        data: {
+          name: loc.name.vi,
+          type: 'physical',
+          isPrimary: loc.isPrimary,
+          address: {
+            ...loc.address,
+            full: loc.address.full.vi
+          },
+          phone: loc.phone,
+          email: loc.email,
+          hours: {
+            monday: { ...loc.hours.monday, display: loc.hours.monday.display.vi },
+            tuesday: { ...loc.hours.tuesday, display: loc.hours.tuesday.display.vi },
+            wednesday: { ...loc.hours.wednesday, display: loc.hours.wednesday.display.vi },
+            thursday: { ...loc.hours.thursday, display: loc.hours.thursday.display.vi },
+            friday: { ...loc.hours.friday, display: loc.hours.friday.display.vi },
+            saturday: { ...loc.hours.saturday, display: loc.hours.saturday.display.vi },
+            sunday: { ...loc.hours.sunday, display: loc.hours.sunday.display.vi },
+          },
+          mapUrl: loc.mapUrl,
+          embedMapUrl: loc.embedMapUrl,
+          coordinates: loc.coordinates
+        },
+        locale: 'vi'
+      });
+      locationId = newLoc.id;
+    }
+
+    // Update English data
+    if (locationId) {
+      await payload.update({
+        collection: 'locations',
+        id: locationId,
+        data: {
+          name: loc.name.en,
+          address: {
+            ...loc.address,
+            full: loc.address.full.en
+          },
+          hours: {
+            monday: { ...loc.hours.monday, display: loc.hours.monday.display.en },
+            tuesday: { ...loc.hours.tuesday, display: loc.hours.tuesday.display.en },
+            wednesday: { ...loc.hours.wednesday, display: loc.hours.wednesday.display.en },
+            thursday: { ...loc.hours.thursday, display: loc.hours.thursday.display.en },
+            friday: { ...loc.hours.friday, display: loc.hours.friday.display.en },
+            saturday: { ...loc.hours.saturday, display: loc.hours.saturday.display.en },
+            sunday: { ...loc.hours.sunday, display: loc.hours.sunday.display.en },
+          }
+        },
+        locale: 'en'
+      });
+      locationMap[loc.slug] = locationId;
+    }
   }
 
   const DEMO_USERS: Array<{
@@ -238,71 +238,71 @@ async function seed() {
     roles: string[]; // Use slugs here, we will map to IDs
     title?: string;
   }> = [
-    {
-      email: 'admin@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Admin',
-      roles: ['admin'],
-      title: 'Administrator',
-    },
-    {
-      email: 'super-manager@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Super Manager',
-      roles: ['super-manager'],
-      title: 'General Manager',
-    },
-    {
-      email: 'manager@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Manager',
-      roles: ['branch-manager'],
-      title: 'Branch Manager',
-    },
-    {
-      email: 'reception@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Receptionist',
-      roles: ['receptionist'],
-      title: 'Front Desk Coordinator',
-    },
-    {
-      email: 'doctor@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Doctor',
-      roles: ['doctor'],
-      title: 'Senior Dermatologist',
-    },
-    {
-      email: 'nurse@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Nurse',
-      roles: ['nurse'],
-      title: 'Registered Nurse',
-    },
-    {
-      email: 'therapist@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Therapist',
-      roles: ['therapist'],
-      title: 'Senior Therapist',
-    },
-    {
-      email: 'staff@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Staff',
-      roles: ['staff'],
-      title: 'Spa Associate',
-    },
-    {
-      email: 'customer@ivyspa.com',
-      password: 'password123',
-      name: 'Demo Customer',
-      roles: ['customer'],
-    },
-  ];
+      {
+        email: 'admin@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Admin',
+        roles: ['admin'],
+        title: 'Administrator',
+      },
+      {
+        email: 'super-manager@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Super Manager',
+        roles: ['super-manager'],
+        title: 'General Manager',
+      },
+      {
+        email: 'manager@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Manager',
+        roles: ['branch-manager'],
+        title: 'Branch Manager',
+      },
+      {
+        email: 'reception@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Receptionist',
+        roles: ['receptionist'],
+        title: 'Front Desk Coordinator',
+      },
+      {
+        email: 'doctor@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Doctor',
+        roles: ['doctor'],
+        title: 'Senior Dermatologist',
+      },
+      {
+        email: 'nurse@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Nurse',
+        roles: ['nurse'],
+        title: 'Registered Nurse',
+      },
+      {
+        email: 'therapist@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Therapist',
+        roles: ['therapist'],
+        title: 'Senior Therapist',
+      },
+      {
+        email: 'staff@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Staff',
+        roles: ['staff'],
+        title: 'Spa Associate',
+      },
+      {
+        email: 'customer@ivyspa.com',
+        password: 'password123',
+        name: 'Demo Customer',
+        roles: ['customer'],
+      },
+    ];
 
-  const results = [];
+  const results: any[] = [];
 
   const createRichText = (text: string) => ({
     root: {
@@ -437,101 +437,101 @@ async function seed() {
   for (const user of REAL_STAFF) {
     try {
       const roleIds = user.roles.map(slug => roleMap[slug]).filter(Boolean);
-      
+
       // Create/Update User
-      let userId = null;
+      let userId: any = null;
       const existingUser = await payload.find({ collection: 'users', where: { email: { equals: user.email } } });
       if (existingUser.docs.length > 0) {
-          userId = existingUser.docs[0].id;
-          await payload.update({ collection: 'users', id: userId, data: { password: user.password, roles: roleIds, name: user.name.vi } });
-          results.push({ email: user.email, status: 'user_updated' });
+        userId = existingUser.docs[0].id;
+        await payload.update({ collection: 'users', id: userId, data: { password: user.password, roles: roleIds, name: user.name.vi } });
+        results.push({ email: user.email, status: 'user_updated' });
       } else {
-          const newUser = await payload.create({ collection: 'users', data: { email: user.email, password: user.password, roles: roleIds, name: user.name.vi } });
-          userId = newUser.id;
-          results.push({ email: user.email, status: 'user_created' });
+        const newUser = await payload.create({ collection: 'users', data: { email: user.email, password: user.password, roles: roleIds, name: user.name.vi } });
+        userId = newUser.id;
+        results.push({ email: user.email, status: 'user_created' });
       }
 
       // Create/Update Staff
       // 1. Prepare VI Data
       const staffDataVI = {
-          name: user.name.vi,
-          title: user.title.vi,
-          bio: createRichText(user.bio.vi),
-          specialties: user.specialties.vi.map(s => ({ specialty: s })),
-          experience: user.experience.vi,
-          education: user.education.vi,
-          languages: user.languages.map(l => ({ language: l.vi })),
-          certifications: user.certifications.vi.map(c => ({ certification: c })),
-          achievements: user.achievements.vi.map(a => ({ achievement: a })),
-          // Shared fields
-          email: user.email,
-          roles: roleIds,
-          imageUrl: user.avatar,
-          order: user.displayOrder,
-          location: user.locations.length > 0 ? locationMap[user.locations[0]] : null,
+        name: user.name.vi,
+        title: user.title.vi,
+        bio: createRichText(user.bio.vi),
+        specialties: user.specialties.vi.map(s => ({ specialty: s })),
+        experience: user.experience.vi,
+        education: user.education.vi,
+        languages: user.languages.map(l => ({ language: l.vi })),
+        certifications: user.certifications.vi.map(c => ({ certification: c })),
+        achievements: user.achievements.vi.map(a => ({ achievement: a })),
+        // Shared fields
+        email: user.email,
+        roles: roleIds,
+        imageUrl: user.avatar,
+        order: user.displayOrder,
+        location: user.locations.length > 0 ? locationMap[user.locations[0]] : null,
       };
 
-      let staffId = null;
-      let viDoc = null;
+      let staffId: any = null;
+      let viDoc: any = null;
       const existingStaff = await payload.find({ collection: 'staff', where: { email: { equals: user.email } } });
-      
+
       if (existingStaff.docs.length > 0) {
-          staffId = existingStaff.docs[0].id;
-          viDoc = await payload.update({ 
-              collection: 'staff', 
-              id: staffId, 
-              data: staffDataVI,
-              locale: 'vi' 
-          });
-          results.push({ email: user.email, status: 'staff_updated_vi' });
+        staffId = existingStaff.docs[0].id;
+        viDoc = await payload.update({
+          collection: 'staff',
+          id: staffId,
+          data: staffDataVI,
+          locale: 'vi'
+        });
+        results.push({ email: user.email, status: 'staff_updated_vi' });
       } else {
-          viDoc = await payload.create({ 
-              collection: 'staff', 
-              data: staffDataVI,
-              locale: 'vi'
-          });
-          staffId = viDoc.id;
-          results.push({ email: user.email, status: 'staff_created_vi' });
+        viDoc = await payload.create({
+          collection: 'staff',
+          data: staffDataVI,
+          locale: 'vi'
+        });
+        staffId = viDoc.id;
+        results.push({ email: user.email, status: 'staff_created_vi' });
       }
 
       // 2. Update EN Data
       const staffDataEN = {
-          name: user.name.en,
-          title: user.title.en,
-          bio: createRichText(user.bio.en),
-          experience: user.experience.en,
-          education: user.education.en,
-          
-          // Map arrays using IDs from viDoc to ensure we update the same rows
-          specialties: user.specialties.en.map((s, i) => ({
-              id: viDoc.specialties?.[i]?.id,
-              specialty: s
-          })),
-          languages: user.languages.map((l, i) => ({
-              id: viDoc.languages?.[i]?.id,
-              language: l.en
-          })),
-          certifications: user.certifications.en.map((c, i) => ({
-              id: viDoc.certifications?.[i]?.id,
-              certification: c
-          })),
-          achievements: user.achievements.en.map((a, i) => ({
-              id: viDoc.achievements?.[i]?.id,
-              achievement: a
-          })),
+        name: user.name.en,
+        title: user.title.en,
+        bio: createRichText(user.bio.en),
+        experience: user.experience.en,
+        education: user.education.en,
+
+        // Map arrays using IDs from viDoc to ensure we update the same rows
+        specialties: user.specialties.en.map((s, i) => ({
+          id: viDoc.specialties?.[i]?.id,
+          specialty: s
+        })),
+        languages: user.languages.map((l, i) => ({
+          id: viDoc.languages?.[i]?.id,
+          language: l.en
+        })),
+        certifications: user.certifications.en.map((c, i) => ({
+          id: viDoc.certifications?.[i]?.id,
+          certification: c
+        })),
+        achievements: user.achievements.en.map((a, i) => ({
+          id: viDoc.achievements?.[i]?.id,
+          achievement: a
+        })),
       };
-      
+
       await payload.update({
-          collection: 'staff',
-          id: staffId,
-          data: staffDataEN,
-          locale: 'en'
+        collection: 'staff',
+        id: staffId,
+        data: staffDataEN,
+        locale: 'en'
       });
       results.push({ email: user.email, status: 'staff_updated_en' });
 
     } catch (e) {
-        console.error(e);
-        results.push({ email: user.email, error: (e as Error).message });
+      console.error(e);
+      results.push({ email: user.email, error: (e as Error).message });
     }
   }
 
@@ -563,8 +563,8 @@ async function seed() {
         await payload.create({
           collection: 'users',
           data: {
-              ...user,
-              roles: roleIds,
+            ...user,
+            roles: roleIds,
           },
         });
         results.push({ email: user.email, status: 'created' });

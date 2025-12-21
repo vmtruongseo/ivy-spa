@@ -4,6 +4,8 @@ import React from 'react'
 import { TemplateBrowser } from '@/modules/nfc/components/designer/TemplateBrowser'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
+export const dynamic = 'force-dynamic'
+
 export default function NFCTemplatesPage() {
   const handleSelectTemplate = (template: any) => {
     // Navigate to designer with this template
@@ -18,13 +20,13 @@ export default function NFCTemplatesPage() {
           Browse and manage design templates for NFC cards.
         </p>
       </div>
-      
+
       <Card>
         <CardHeader>
-            <CardTitle>Available Templates</CardTitle>
+          <CardTitle>Available Templates</CardTitle>
         </CardHeader>
         <CardContent>
-            <TemplateBrowser onSelect={handleSelectTemplate} variant="full" />
+          <TemplateBrowser onSelect={handleSelectTemplate} variant="full" />
         </CardContent>
       </Card>
     </div>

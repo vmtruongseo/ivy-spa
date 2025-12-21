@@ -69,7 +69,7 @@ export default async function PromotionsPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Promotions Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

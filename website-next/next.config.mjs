@@ -55,7 +55,6 @@ const nextConfig = {
   },
 };
 
-// Force disable Turbopack check for Payload
-process.env.TURBOPACK = '0';
+// Turbopack removed
 
 export default withPayload(withBundleAnalyzer(nextConfig));

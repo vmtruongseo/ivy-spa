@@ -34,12 +34,12 @@ export function replacePlaceholders(text: string, data: DynamicData): string {
     return text.replace(/\{\{([^}]+)\}\}/g, (match, key) => {
         const path = key.trim().split('.');
         let current: any = data;
-        
+
         for (const part of path) {
             if (current === undefined || current === null) return match;
             current = current[part];
         }
-        
+
         return current !== undefined ? String(current) : match;
     });
 }
@@ -102,7 +102,7 @@ export function hydrateTemplate(template: TemplatePreset, data: DynamicData): Te
  * Generates NDEF records consistent with the visual template data
  */
 export function generateNDEFData(data: DynamicData) {
-    const records = [];
+    const records: any[] = [];
 
     // 1. Unique URL (Deep Link)
     if (data.card?.id) {

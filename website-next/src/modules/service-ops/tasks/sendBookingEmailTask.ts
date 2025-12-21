@@ -131,7 +131,7 @@ export const sendBookingEmailTask: TaskConfig = {
         ? booking.service.map((s: any) => typeof s === 'object' && s.category ? (typeof s.category === 'string' ? s.category : s.category.id) : null).filter(Boolean)
         : [typeof booking.service === 'object' && (booking.service as any).category ? (typeof (booking.service as any).category === 'string' ? (booking.service as any).category : (booking.service as any).category.id) : null].filter(Boolean);
 
-      let template = null;
+      let template: any = null;
 
       // Priority 1: Specific Service Template
       if (serviceIds.length > 0) {

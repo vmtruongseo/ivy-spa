@@ -18,9 +18,9 @@ export const ReviewsPagination: React.FC<ReviewsPaginationProps> = ({
   if (totalPages <= 1) return null;
 
   const renderPageNumbers = () => {
-    const pages = [];
+    const pages: any[] = [];
     const maxVisiblePages = 5;
-    
+
     let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
     let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
 

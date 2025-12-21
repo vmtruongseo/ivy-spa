@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
 
     // 0. Check Location Type & Settings for Online Booking
     let meetingPlatform = undefined;
-    let meetingLink = undefined;
+    let meetingLink: string | null = null;
 
     try {
       const locationDoc = await payload.findByID({
@@ -29,10 +29,10 @@ export async function POST(req: NextRequest) {
         const integrationSettings = await payload.findGlobal({
           slug: 'integration-settings',
         });
-        
+
         // @ts-ignore
         meetingPlatform = integrationSettings.consultationDefaultPlatform || integrationSettings.defaultMeetingPlatform || 'google-meet';
-        
+
         // Set generic links (Real links would be generated via API integrations)
         if (meetingPlatform === 'google-meet') meetingLink = 'https://meet.google.com/';
         if (meetingPlatform === 'zoom') meetingLink = 'https://zoom.us/join';
@@ -49,17 +49,17 @@ export async function POST(req: NextRequest) {
     let totalDuration = 0;
 
     for (const serviceId of serviceIds) {
-        try {
-            const serviceDoc = await payload.findByID({
-                collection: 'services',
-                id: serviceId,
-            });
-            if (serviceDoc) {
-                totalDuration += serviceDoc.duration || 60;
-            }
-        } catch (e) {
-            console.warn(`Service ${serviceId} not found`);
+      try {
+        const serviceDoc = await payload.findByID({
+          collection: 'services',
+          id: serviceId,
+        });
+        if (serviceDoc) {
+          totalDuration += serviceDoc.duration || 60;
         }
+      } catch (e) {
+        console.warn(`Service ${serviceId} not found`);
+      }
     }
 
     if (totalDuration === 0) totalDuration = 60; // Default fallback
@@ -124,12 +124,12 @@ export async function GET(req: NextRequest) {
     // If user is not admin/super-admin, restrict to their assigned location
     const canViewAllLocations = userRoles.some((r: string) => ['admin', 'super-admin', 'super-manager'].includes(r));
     if (!canViewAllLocations && session?.user?.location) {
-        const userLocationId = typeof session.user.location === 'string' ? session.user.location : session.user.location?.id;
-        if (userLocationId) {
-            // If client requests a different location, return empty or error?
-            // Better to force the query to the user's location
-            query.location = { equals: userLocationId };
-        }
+      const userLocationId = typeof session.user.location === 'string' ? session.user.location : session.user.location?.id;
+      if (userLocationId) {
+        // If client requests a different location, return empty or error?
+        // Better to force the query to the user's location
+        query.location = { equals: userLocationId };
+      }
     } else if (location && location !== 'all') {
       query.location = { equals: location };
     }
@@ -150,28 +150,28 @@ export async function GET(req: NextRequest) {
       ];
       // If search looks like an ID (e.g. 24 chars hex), try to match ID
       if (/^[0-9a-fA-F]{24}$/.test(search)) {
-         query.or.push({ id: { equals: search } });
+        query.or.push({ id: { equals: search } });
       }
     } else {
-        // Only apply date filter if not searching (or apply both?)
-        // Usually check-in search is global (any date), but maybe we want recent?
-        // Let's keep date filter optional if search is present, but mandatory if not?
-        // The original code required start/end for date filtering.
-        if (start && end) {
-            query.startTime = {
-                greater_than_equal: new Date(start),
-                less_than_equal: new Date(end),
-            };
-        }
+      // Only apply date filter if not searching (or apply both?)
+      // Usually check-in search is global (any date), but maybe we want recent?
+      // Let's keep date filter optional if search is present, but mandatory if not?
+      // The original code required start/end for date filtering.
+      if (start && end) {
+        query.startTime = {
+          greater_than_equal: new Date(start),
+          less_than_equal: new Date(end),
+        };
+      }
     }
 
     if (status) {
-        const statuses = status.split(',');
-        if (statuses.length > 1) {
-            query.status = { in: statuses };
-        } else {
-            query.status = { equals: statuses[0] };
-        }
+      const statuses = status.split(',');
+      if (statuses.length > 1) {
+        query.status = { in: statuses };
+      } else {
+        query.status = { equals: statuses[0] };
+      }
     }
 
     const bookings = await payload.find({

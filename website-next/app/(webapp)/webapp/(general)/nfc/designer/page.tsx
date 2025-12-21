@@ -7,6 +7,8 @@ import { NFC_PERMISSIONS } from '@/modules/nfc/permissions'
 import { auth } from '@/auth'
 import { redirect } from 'next/navigation'
 
+export const dynamic = 'force-dynamic'
+
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
@@ -22,8 +24,8 @@ export default async function DesignerPage({ searchParams }: PageProps) {
   const resolvedSearchParams = await searchParams
   const payload = await getPayloadClient()
   const templateId = resolvedSearchParams?.template as string
-  
-  let initialTemplate = null
+
+  let initialTemplate: any = null
 
   // 1. Try to find in Presets first (if ID starts with 'ivy-')
   if (templateId && templateId.startsWith('ivy-')) {
@@ -65,43 +67,43 @@ export default async function DesignerPage({ searchParams }: PageProps) {
     } else {
       // Create a default template if none exists
       const newTemplate = await payload.create({
-          collection: 'nfc-templates',
-          data: {
-              name: 'Default Template',
-              dimensions: { width: 1016, height: 648 },
-              elements: [
-                  {
-                      id: '1',
-                      type: 'text',
-                      x: 50,
-                      y: 50,
-                      width: 300,
-                      height: 50,
-                      rotation: 0,
-                      zIndex: 1,
-                      text: 'IVY SPA MEMBER',
-                      fontSize: 32,
-                      fontWeight: 'bold',
-                      fill: '#0ABAB5', // Tiffany Blue
-                      isDynamic: false
-                  },
-                  {
-                      id: '2',
-                      type: 'text',
-                      x: 50,
-                      y: 120,
-                      width: 300,
-                      height: 40,
-                      rotation: 0,
-                      zIndex: 2,
-                      text: '{{customerName}}',
-                      fontSize: 24,
-                      fill: '#000000',
-                      isDynamic: true,
-                      dataField: 'customerName'
-                  }
-              ]
-          }
+        collection: 'nfc-templates',
+        data: {
+          name: 'Default Template',
+          dimensions: { width: 1016, height: 648 },
+          elements: [
+            {
+              id: '1',
+              type: 'text',
+              x: 50,
+              y: 50,
+              width: 300,
+              height: 50,
+              rotation: 0,
+              zIndex: 1,
+              text: 'IVY SPA MEMBER',
+              fontSize: 32,
+              fontWeight: 'bold',
+              fill: '#0ABAB5', // Tiffany Blue
+              isDynamic: false
+            },
+            {
+              id: '2',
+              type: 'text',
+              x: 50,
+              y: 120,
+              width: 300,
+              height: 40,
+              rotation: 0,
+              zIndex: 2,
+              text: '{{customerName}}',
+              fontSize: 24,
+              fill: '#000000',
+              isDynamic: true,
+              dataField: 'customerName'
+            }
+          ]
+        }
       })
       initialTemplate = newTemplate
     }

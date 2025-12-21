@@ -23,22 +23,22 @@ export async function GET() {
       locale: 'all'
     });
 
-    const updates = [];
+    const updates: any[] = [];
 
     for (const cat of categories) {
       // Check if slug is missing or looks like an ID (24 hex chars)
       const isIdSlug = cat.slug && /^[0-9a-fA-F]{24}$/.test(cat.slug);
-      
+
       if (!cat.slug || isIdSlug) {
         const name = (cat.name as any)?.vi || (cat.name as any)?.en || 'category';
         let newSlug = slugify(name);
-        
+
         // Ensure uniqueness (simple check)
         const existing = await payload.find({
           collection: 'categories',
           where: { slug: { equals: newSlug } }
         });
-        
+
         if (existing.docs.length > 0 && existing.docs[0].id !== cat.id) {
           newSlug = `${newSlug}-${cat.id.substring(0, 4)}`;
         }

@@ -2,9 +2,8 @@ import React from 'react';
 import ServiceMatrix from '@/components/home/ServiceMatrix';
 import { ServiceCategory } from '@/types/service';
 import { Category as PayloadCategory } from '@/payload-types';
-import { mapPayloadToAppCategory, mapPayloadToAppService } from '@/src/modules/service-ops/utils/mappers';
-import { getPayload } from 'payload';
-import config from '@/payload.config';
+import { mapPayloadToAppCategory, mapPayloadToAppService } from '@/modules/service-ops/utils/mappers';
+import { getPayloadClient } from '@/lib/payload';
 
 type ServiceMatrixBlockProps = {
   title: string;
@@ -17,7 +16,7 @@ type ServiceMatrixBlockProps = {
 
 export const ServiceMatrixBlock = async (props: ServiceMatrixBlockProps) => {
   const { categories } = props;
-  const payload = await getPayload({ config });
+  const payload = await getPayloadClient();
 
   // If no categories selected, pass empty array to trigger default fallback in component
   let safeCategories = (categories && Array.isArray(categories)) ? categories : [];
@@ -42,7 +41,7 @@ export const ServiceMatrixBlock = async (props: ServiceMatrixBlockProps) => {
   const mappedCategories = await Promise.all(safeCategories.map(async (item) => {
     const cat = item.value;
     if (typeof cat !== 'object') return null;
-    
+
     const appCat = mapPayloadToAppCategory(cat as PayloadCategory);
 
     // Fetch services for this category

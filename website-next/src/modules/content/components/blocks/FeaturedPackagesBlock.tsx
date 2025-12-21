@@ -22,8 +22,8 @@ export const FeaturedPackagesBlock: React.FC<FeaturedPackagesBlockProps> = (prop
   const { title, subtitle, packages } = props;
 
   const mappedPackages = packages?.map(p => {
-      if (typeof p.value === 'string') return null;
-      return mapPayloadToAppPackage(p.value as PayloadPackage);
+    if (typeof p.value === 'string') return null;
+    return mapPayloadToAppPackage(p.value as PayloadPackage);
   }).filter((pkg): pkg is AppPackage => pkg !== null) || [];
 
   if (mappedPackages.length === 0) return null;
@@ -47,14 +47,14 @@ export const FeaturedPackagesBlock: React.FC<FeaturedPackagesBlockProps> = (prop
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {mappedPackages.map((pkg) => (
             <div key={pkg.id} className="h-full">
-              <PackageCard pkg={pkg} />
+              <PackageCard pkg={pkg as any} />
             </div>
           ))}
         </div>
 
         <div className="text-center">
-          <Link 
-            href="/packages" 
+          <Link
+            href="/packages"
             className="inline-flex items-center gap-2 text-ivy-primary font-bold hover:text-ivy-primary/80 transition-colors group uppercase tracking-wide text-sm"
           >
             <span>View All Packages</span>

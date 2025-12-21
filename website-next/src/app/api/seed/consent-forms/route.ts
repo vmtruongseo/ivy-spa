@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
 
     console.log(`Seeding ${forms.length} consent forms...`);
 
-    const results = [];
+    const results: any[] = [];
 
     for (const form of forms) {
       try {

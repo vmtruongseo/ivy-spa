@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+﻿import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import { ServicesHero } from '@/components/services/ServicesHero';
 import { ServicesTabs } from '@/components/services/ServicesTabs';
@@ -37,7 +37,7 @@ export default async function ServicesPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Services Page from 'Pages' collection
-  let servicesPage = null;
+  let servicesPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

@@ -124,10 +124,9 @@ async function seedProducts() {
                 stockQuantity: p.stockQuantity,
                 category: categoriesMap.get(p.categoryName),
                 currency: 'USD',
-                name: p.name.en,
                 slug: p.name.en.toLowerCase().replace(/ /g, '-').replace(/[^a-z0-9-]/g, ''),
                 brand: 'IVY Spa', // Default brand
-            }
+            } as any
         });
     }
 

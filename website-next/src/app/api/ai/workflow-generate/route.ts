@@ -242,7 +242,7 @@ function calculateConfidence(prompt: string): number {
 }
 
 function generateSuggestions(prompt: string): string[] {
-  const suggestions = [];
+  const suggestions: string[] = [];
 
   if (!prompt.toLowerCase().includes('customer')) {
     suggestions.push('Consider adding customer data personalization (name, email, phone)');

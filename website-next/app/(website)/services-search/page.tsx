@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+﻿import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import { ServiceSearchFilter } from '@/components/services/ServiceSearchFilter';
 import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
@@ -30,7 +30,7 @@ export default async function ServicesSearchPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Services Search Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

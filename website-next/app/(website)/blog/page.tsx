@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+﻿import { Metadata } from "next";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/data/blog";
 import { BlogList } from "@/components/blog/BlogList";
 import { Container } from "@/components/ui/container";
@@ -15,7 +15,7 @@ export default async function BlogPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Blog Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

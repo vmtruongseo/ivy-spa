@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Metadata } from 'next';
 import { ProductsHero } from '@/components/ecommerce/ProductsHero';
 import { ProductCategoryGrid } from '@/components/ecommerce/ProductCategoryGrid';
@@ -33,7 +33,7 @@ export default async function ProductsPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Products Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

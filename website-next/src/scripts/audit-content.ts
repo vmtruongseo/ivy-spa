@@ -15,11 +15,11 @@ async function audit() {
   console.log(`\n📋 Checking ${services.totalDocs} Services...`)
   let servicesIssues = 0
   services.docs.forEach((doc: any) => {
-    const issues = []
+    const issues: any[] = []
     if (!doc.image) issues.push('Missing Main Image')
     if (!doc.description?.vi) issues.push('Missing VI Description')
     if (!doc.description?.en) issues.push('Missing EN Description')
-    
+
     if (issues.length > 0) {
       console.log(`  ❌ [${doc.name?.vi || doc.id}]: ${issues.join(', ')}`)
       servicesIssues++
@@ -36,10 +36,10 @@ async function audit() {
   console.log(`\n📝 Checking ${blogs.totalDocs} Blog Posts...`)
   let blogIssues = 0
   blogs.docs.forEach((doc: any) => {
-    const issues = []
+    const issues: any[] = []
     if (!doc.image) issues.push('Missing Featured Image')
     if (!doc.content?.root?.children?.length) issues.push('Empty Content')
-    
+
     if (issues.length > 0) {
       console.log(`  ❌ [${doc.title?.vi || doc.id}]: ${issues.join(', ')}`)
       blogIssues++
@@ -56,10 +56,10 @@ async function audit() {
   console.log(`\nbusts_in_silhouette Checking ${staff.totalDocs} Staff Profiles...`)
   let staffIssues = 0
   staff.docs.forEach((doc: any) => {
-    const issues = []
+    const issues: any[] = []
     if (!doc.image) issues.push('Missing Profile Image')
     if (!doc.role?.vi) issues.push('Missing Role')
-    
+
     if (issues.length > 0) {
       console.log(`  ❌ [${doc.name?.vi || doc.id}]: ${issues.join(', ')}`)
       staffIssues++

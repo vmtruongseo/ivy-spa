@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Metadata } from 'next';
 import MediaGallery from '@/components/home/MediaGallery';
 import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
@@ -60,7 +60,7 @@ export default async function GalleryPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Gallery Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

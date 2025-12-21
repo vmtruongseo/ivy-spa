@@ -1,6 +1,8 @@
 import React from 'react'
 import { CardRequestList } from '@/modules/nfc/components/issuance/CardRequestList'
 
+export const dynamic = 'force-dynamic'
+
 export default function NFCRequestsPage() {
   return (
     <div className="container mx-auto py-6 space-y-6">

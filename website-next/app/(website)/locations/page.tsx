@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Metadata } from 'next';
 import ContactLocations from '@/components/contact/ContactLocations';
 import ContactMap from '@/components/contact/ContactMap';
@@ -45,7 +45,7 @@ export default async function LocationsPage() {
   const payload = await getPayloadClient();
 
   // 1. Try to fetch Locations Page from 'Pages' collection
-  let cmsPage = null;
+  let cmsPage: any = null;
   try {
     const result = await payload.find({
       collection: 'pages',

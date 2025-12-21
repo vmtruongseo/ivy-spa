@@ -9,8 +9,8 @@ export class NFCService {
     }
 
     const ndef = new (window as any).NDEFReader()
-    
-    let records = []
+
+    let records: any[] = []
     if (recordType === 'url') {
       records = [{ recordType: 'url', data: message }]
     } else if (recordType === 'json') {
@@ -32,11 +32,11 @@ export class NFCService {
 
     const ndef = new (window as any).NDEFReader()
     await ndef.scan()
-    
+
     return new Promise((resolve, reject) => {
       ndef.onreading = (event: any) => {
         const decoder = new TextDecoder()
-        const records = []
+        const records: any[] = []
         for (const record of event.message.records) {
           if (record.recordType === 'text') {
             records.push({ type: 'text', data: decoder.decode(record.data) })
@@ -50,7 +50,7 @@ export class NFCService {
         }
         resolve({ serialNumber: event.serialNumber, records })
       }
-      
+
       ndef.onreadingerror = () => {
         reject(new Error('Cannot read data from the NFC tag. Try another one?'))
       }

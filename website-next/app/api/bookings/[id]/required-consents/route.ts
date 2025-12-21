@@ -23,7 +23,7 @@ export async function GET(
     // booking.service can be string, object, or array of both depending on depth
     // We assume depth=0 or we map it.
     // If depth > 0, service objects have .id
-    
+
     let serviceIds: string[] = [];
 
     if (Array.isArray(booking.service)) {
@@ -34,13 +34,13 @@ export async function GET(
     }
 
     // Extract Customer ID (User ID) correctly
-    let customerId = null;
+    let customerId: any = null;
     if (booking.customer) {
-        // booking.customer is a Group field, so it's an object
-        const customerGroup = booking.customer as any;
-        if (customerGroup.user) {
-            customerId = typeof customerGroup.user === 'string' ? customerGroup.user : customerGroup.user.id;
-        }
+      // booking.customer is a Group field, so it's an object
+      const customerGroup = booking.customer as any;
+      if (customerGroup.user) {
+        customerId = typeof customerGroup.user === 'string' ? customerGroup.user : customerGroup.user.id;
+      }
     }
 
     if (serviceIds.length === 0) {
@@ -78,7 +78,7 @@ export async function GET(
     // 4. Check which ones are already signed by this customer
     // We need to find signed consents for this customer AND for the required templates.
     const requiredFormIds = consentForms.docs.map((doc) => doc.id);
-    
+
     let signedConsentsQuery: any = {
       and: [
         {
@@ -112,7 +112,7 @@ export async function GET(
       sort: '-signedAt', // Get latest first
     });
 
-    const signedTemplateIds = signedConsents.docs.map((doc: any) => 
+    const signedTemplateIds = signedConsents.docs.map((doc: any) =>
       typeof doc.template === 'string' ? doc.template : doc.template.id
     );
 
@@ -157,7 +157,7 @@ export async function GET(
       });
 
       let isSigned = false;
-      let signedDate = null;
+      let signedDate: any = null;
 
       if (signedInstance) {
         const signedAt = new Date(signedInstance.signedAt || signedInstance.createdAt);
@@ -172,7 +172,7 @@ export async function GET(
             isSigned = true;
           }
         }
-        
+
         if (isSigned) {
           signedDate = signedInstance.signedAt || signedInstance.createdAt;
         }
@@ -188,11 +188,11 @@ export async function GET(
 
     // Fetch clinical settings
     const clinicalSettings = await payload.findGlobal({
-        slug: 'clinical-settings',
+      slug: 'clinical-settings',
     });
     const enableTherapistSignature = clinicalSettings?.emrCompliance?.enableTherapistSignature ?? false;
 
-    return NextResponse.json({ 
+    return NextResponse.json({
       bookingId: id,
       customerId: customerId,
       services: serviceIds,
