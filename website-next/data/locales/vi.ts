@@ -742,5 +742,16 @@ export const vi = {
     "required": "Bạn cần đồng ý với chính sách bảo mật để tiếp tục.",
     "reviewAgree": "Tôi đồng ý cho IVY công khai đánh giá này trên website và các kênh truyền thông.",
     "contactNotice": "Thông tin của bạn được bảo mật theo"
+  },
+  "kiosk": {
+    "menu": {
+      "title": "Truy Cập Nhanh",
+      "checkin": "Tự Check-in",
+      "booking": "Đặt Lịch Mới",
+      "queue": "Hàng Đợi",
+      "consents": "Biểu Mẫu Cam Kết",
+      "instructions": "Hướng Dẫn",
+      "faq": "Trợ Giúp & FAQ"
+    }
   }
 };

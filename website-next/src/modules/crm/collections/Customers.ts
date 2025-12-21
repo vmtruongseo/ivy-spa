@@ -57,6 +57,21 @@ const Customers: CollectionConfig = {
       },
     },
     {
+      name: 'source',
+      type: 'select',
+      defaultValue: 'customer',
+      options: [
+        { label: 'Customer (Online)', value: 'customer' },
+        { label: 'POS (Staff)', value: 'pos' },
+        { label: 'WebApp (Dashboard)', value: 'webapp' },
+        { label: 'Import', value: 'import' },
+        { label: 'Kiosk', value: 'kiosk' },
+      ],
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'fullName',
       type: 'text',
       required: true,

@@ -1058,6 +1058,7 @@ export interface Review {
  */
 export interface Customer {
   id: string;
+  source?: ('customer' | 'pos' | 'webapp' | 'import' | 'kiosk') | null;
   fullName: string;
   phone: string;
   email?: string | null;
@@ -1620,7 +1621,7 @@ export interface Booking {
   staffNote?: string | null;
   preferredCommunication?: (string | null) | CommunicationChannel;
   status: 'pending' | 'confirmed' | 'checked-in' | 'in-service' | 'completed' | 'cancelled' | 'no-show';
-  source?: ('customer' | 'pos' | 'webapp' | 'import') | null;
+  source?: ('customer' | 'pos' | 'webapp' | 'import' | 'kiosk') | null;
   redemptionMode?: boolean | null;
   package?: (string | null) | TreatmentCourse;
   /**
@@ -2220,13 +2221,33 @@ export interface Page {
         | {
             heading?: string | null;
             subheading?: string | null;
+            source?: ('manual' | 'collection') | null;
             questions?:
               | {
                   question: string;
-                  answer: string;
+                  answer: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  };
                   id?: string | null;
                 }[]
               | null;
+            /**
+             * Leave empty to show all categories
+             */
+            selectedCategories?: ('general' | 'services' | 'booking' | 'payment' | 'aftercare')[] | null;
+            limit?: number | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'faq';
@@ -2648,13 +2669,33 @@ export interface Block {
         | {
             heading?: string | null;
             subheading?: string | null;
+            source?: ('manual' | 'collection') | null;
             questions?:
               | {
                   question: string;
-                  answer: string;
+                  answer: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  };
                   id?: string | null;
                 }[]
               | null;
+            /**
+             * Leave empty to show all categories
+             */
+            selectedCategories?: ('general' | 'services' | 'booking' | 'payment' | 'aftercare')[] | null;
+            limit?: number | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'faq';
@@ -5801,6 +5842,7 @@ export interface BeautyJourneysSelect<T extends boolean = true> {
  * via the `definition` "customers_select".
  */
 export interface CustomersSelect<T extends boolean = true> {
+  source?: T;
   fullName?: T;
   phone?: T;
   email?: T;
@@ -6196,6 +6238,7 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               heading?: T;
               subheading?: T;
+              source?: T;
               questions?:
                 | T
                 | {
@@ -6203,6 +6246,8 @@ export interface PagesSelect<T extends boolean = true> {
                     answer?: T;
                     id?: T;
                   };
+              selectedCategories?: T;
+              limit?: T;
               id?: T;
               blockName?: T;
             };
@@ -6640,6 +6685,7 @@ export interface BlocksSelect<T extends boolean = true> {
           | {
               heading?: T;
               subheading?: T;
+              source?: T;
               questions?:
                 | T
                 | {
@@ -6647,6 +6693,8 @@ export interface BlocksSelect<T extends boolean = true> {
                     answer?: T;
                     id?: T;
                   };
+              selectedCategories?: T;
+              limit?: T;
               id?: T;
               blockName?: T;
             };

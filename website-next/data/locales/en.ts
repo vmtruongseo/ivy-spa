@@ -725,7 +725,17 @@ export const en = {
     "subtitle": "Discover inspiring transformation stories from our customers. Each journey is a testament to our dedication and professionalism."
   },
   "beforeAfterGallery": {
-    "title": "Before/After Gallery",
     "subtitle": "Over 24 real results from customers who experienced services at IVY Beauty & Spa"
+  },
+  "kiosk": {
+    "menu": {
+      "title": "Quick Access",
+      "checkin": "Self Check-in",
+      "booking": "New Booking",
+      "queue": "Waiting Queue",
+      "consents": "Consent Forms",
+      "instructions": "Instructions",
+      "faq": "Help & FAQ"
+    }
   }
 };

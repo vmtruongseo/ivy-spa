@@ -1,97 +1,101 @@
 "use client"
 
-import React, { useState } from 'react'
+import React from 'react'
 import { useRouter } from 'next/navigation'
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { QrCode, Phone, ChevronRight, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
+import QuickCheckIn from '@/modules/sales/components/POS/QuickCheckIn'
+import useSWR from 'swr'
+import { NFCProvider } from '@/modules/nfc/providers/NFCProvider'
+import { ArrowLeft, MapPin } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useKioskLocation } from '@/hooks/useKioskLocation'
+import LocationSelector from '@/modules/sales/components/POS/LocationSelector'
+import WalkInCustomerModal from '@/modules/sales/components/POS/WalkInCustomerModal'
+import { useState } from 'react'
+
+const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
 export default function KioskCheckInPage() {
   const router = useRouter()
-  const [method, setMethod] = useState<'phone' | 'qr'>('phone')
-  const [phone, setPhone] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
+  // Retrieve module config to check for NFC support if needed, defaulting to enabled for Kiosk
+  const { data: moduleConfig } = useSWR('/api/globals/module-config', fetcher)
+  const { location, setLocation, clearLocation, isInitialized } = useKioskLocation()
+  const [isWalkInModalOpen, setIsWalkInModalOpen] = useState(false)
+  const [walkInPhone, setWalkInPhone] = useState('')
 
-  const handleCheckIn = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!phone) return
-
-    setIsLoading(true)
-    
-    // Simulate API call
-    setTimeout(() => {
-        setIsLoading(false)
-        // Mock success
-        if (phone === '0909000000') {
-            toast.success("Welcome back, Ms. Lan!")
-            // Redirect to Consent or Welcome screen
-            // router.push('/kiosk/welcome') 
-        } else {
-            toast.error("Booking not found. Please check your number.")
-        }
-    }, 1500)
+  const handleCheckIn = (identifier: string, type: 'phone' | 'qr' | 'nfc') => {
+    console.log('Kiosk Check-in:', identifier, type)
+    if (type === 'nfc') {
+      // Assume component verified it.
+      toast.success("Identity Verified")
+    }
   }
 
   return (
-    <div className="w-full max-w-md animate-in fade-in zoom-in duration-500">
-      <Card className="border-none shadow-2xl bg-white/90 backdrop-blur">
-        <CardHeader className="text-center space-y-4 pb-8">
-          <div className="mx-auto w-16 h-16 rounded-full bg-ivy-primary/10 flex items-center justify-center mb-2">
-             <QrCode className="w-8 h-8 text-ivy-primary" />
-          </div>
-          <CardTitle className="font-playfair text-3xl text-ivy-primary">Self Check-in</CardTitle>
-          <CardDescription className="text-lg">
-            Please enter your phone number or scan your booking QR code.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex gap-2 mb-6">
-            <Button 
-                variant={method === 'phone' ? 'default' : 'outline'} 
-                className="flex-1 h-12 text-lg"
-                onClick={() => setMethod('phone')}
-            >
-                <Phone className="mr-2 h-5 w-5" /> Phone
-            </Button>
-            <Button 
-                variant={method === 'qr' ? 'default' : 'outline'} 
-                className="flex-1 h-12 text-lg"
-                onClick={() => setMethod('qr')}
-            >
-                <QrCode className="mr-2 h-5 w-5" /> Scan QR
-            </Button>
-          </div>
+    <NFCProvider>
+      <div className="relative flex flex-col items-center justify-center min-h-screen bg-slate-50">
+        {/* Back Button */}
+        <div className="absolute top-8 left-8 z-10">
+          <Button
+            variant="outline"
+            size="lg"
+            className="bg-white/80 backdrop-blur border-none shadow-sm hover:bg-white text-slate-600 font-medium"
+            onClick={() => router.push('/kiosk')}
+          >
+            <ArrowLeft className="w-5 h-5 mr-2" />
+            Back to Home
+          </Button>
+        </div>
 
-          {method === 'phone' ? (
-              <form onSubmit={handleCheckIn} className="space-y-6">
-                <div className="space-y-2">
-                    <Input 
-                        type="tel" 
-                        placeholder="0909 xxx xxx" 
-                        className="h-16 text-2xl text-center tracking-widest"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        autoFocus
-                    />
-                </div>
-                <Button 
-                    type="submit" 
-                    className="w-full h-14 text-xl font-montserrat uppercase tracking-wider"
-                    disabled={isLoading || phone.length < 9}
-                >
-                    {isLoading ? <Loader2 className="animate-spin mr-2" /> : null}
-                    Check In <ChevronRight className="ml-2" />
-                </Button>
-              </form>
-          ) : (
-              <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center border-2 border-dashed border-gray-300">
-                  <p className="text-gray-500">Camera Preview Placeholder</p>
-              </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
+        {/* Location Indicator/Changer */}
+        {location && (
+          <div className="absolute top-8 right-8 z-10">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-slate-500 hover:text-ivy-primary bg-white/50 backdrop-blur-sm"
+              onClick={clearLocation}
+            >
+              <MapPin className="w-3 h-3 mr-1" />
+              {location.name} (Change)
+            </Button>
+          </div>
+        )}
+
+        {/* Content Container */}
+        <div className="w-full max-w-5xl h-[90vh] flex items-center justify-center p-4">
+          <QuickCheckIn
+            onCheckIn={handleCheckIn}
+            onCreateWalkIn={(phone) => {
+              setWalkInPhone(phone);
+              setIsWalkInModalOpen(true);
+            }}
+            enableNFC={true}
+            filterCheckIn={true}
+            defaultLocationId={location?.id}
+            className="max-w-3xl shadow-xl"
+          />
+        </div>
+
+        <LocationSelector
+          open={isInitialized && !location}
+          onSelect={setLocation}
+        />
+
+        {isWalkInModalOpen && (
+          <WalkInCustomerModal
+            isOpen={isWalkInModalOpen}
+            onClose={() => setIsWalkInModalOpen(false)}
+            initialPhone={walkInPhone}
+            onSuccess={(customer) => {
+              toast.success("Welcome " + customer.name);
+              // Perhaps trigger check-in or booking flow here?
+              // For now just close.
+              setIsWalkInModalOpen(false);
+            }}
+          />
+        )}
+      </div>
+    </NFCProvider>
   )
 }

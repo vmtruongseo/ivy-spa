@@ -4,12 +4,14 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function GET(req: NextRequest) {
   try {
     const payload = await getPayloadClient();
-    
+    const { searchParams } = new URL(req.url);
+    const locale = searchParams.get('locale') as 'en' | 'vi' || 'vi'; // Default to vietnamese if not specified
+
     // Fetch Services
     const services = await payload.find({
       collection: 'services',
       limit: 1000,
-      locale: 'vi', // Default to Vietnamese for POS
+      locale: locale,
       depth: 1,
       select: {
         name: true,
@@ -27,7 +29,7 @@ export async function GET(req: NextRequest) {
     const products = await payload.find({
       collection: 'products',
       limit: 1000,
-      locale: 'vi',
+      locale: locale,
       depth: 1,
       select: {
         name: true,
@@ -44,7 +46,7 @@ export async function GET(req: NextRequest) {
     const packages = await payload.find({
       collection: 'packages' as any,
       limit: 1000,
-      locale: 'vi',
+      locale: locale,
       depth: 1,
       select: {
         name: true,
@@ -101,8 +103,8 @@ export async function GET(req: NextRequest) {
         type: 'package',
         image: doc.image?.url || null,
         items: doc.items?.map((i: any) => ({
-            item: typeof i.item === 'string' ? i.item : i.item.id,
-            total: i.quantity
+          item: typeof i.item === 'string' ? i.item : i.item.id,
+          total: i.quantity
         })),
         isBestSeller: false
       })),

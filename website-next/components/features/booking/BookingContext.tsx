@@ -28,15 +28,15 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     // Only use URL category if no specific service is selected (to avoid filtering out the selected service)
     const urlCategory = searchParams?.get('category');
     const finalCategoryId = categoryId || (!serviceId && urlCategory ? urlCategory : undefined);
-    
+
     // We could also support ?service=... in URL but usually that's handled by the page
     const urlService = searchParams?.get('service');
     const finalServiceId = serviceId || urlService || undefined;
 
     console.log("BookingContext: openBooking called with:", { locationId, serviceId, categoryId, packageId });
-    console.log("BookingContext: Resolved params:", { 
-      locationId, 
-      serviceId: finalServiceId, 
+    console.log("BookingContext: Resolved params:", {
+      locationId,
+      serviceId: finalServiceId,
       categoryId: finalCategoryId,
       packageId
     });
@@ -77,7 +77,12 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 export function useBooking() {
   const context = useContext(BookingContext);
   if (context === undefined) {
-    throw new Error("useBooking must be used within a BookingProvider");
+    // Return a dummy context to avoid crashing in Kiosk or other isolated views
+    // But log a warning if someone tries to actually USE the functions
+    return {
+      openBooking: () => console.warn('BookingProvider is missing. openBooking ignored.'),
+      closeBooking: () => console.warn('BookingProvider is missing. closeBooking ignored.')
+    };
   }
   return context;
 }

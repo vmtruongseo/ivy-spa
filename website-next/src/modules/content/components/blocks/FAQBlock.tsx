@@ -1,36 +1,91 @@
 import React from 'react';
 import FAQAccordion from '@/components/home/FAQAccordion';
 import { FAQItem } from '@/types/faq';
+import { getPayloadClient } from '@/lib/payload';
+import { Container } from '@/components/ui/container';
 
 type FAQBlockProps = {
-  title: string;
-  subtitle?: string;
-  faqs: {
+  heading?: string;
+  subheading?: string;
+  source?: 'manual' | 'collection';
+  questions?: {
     question: string;
-    answer: any; // RichText
+    answer: any;
   }[];
+  selectedCategories?: string[];
+  limit?: number;
 };
 
-export const FAQBlock: React.FC<FAQBlockProps> = (props) => {
-  const { faqs } = props;
+export const FAQBlock: React.FC<FAQBlockProps> = async (props) => {
+  const {
+    heading,
+    subheading,
+    source = 'manual',
+    questions,
+    selectedCategories,
+    limit = 10
+  } = props;
 
-  if (!faqs || !Array.isArray(faqs)) {
+  let displayItems: FAQItem[] = [];
+
+  if (source === 'manual' && Array.isArray(questions)) {
+    displayItems = questions.map((faq, index) => ({
+      id: `manual-${index}`,
+      question: faq.question,
+      answer: faq.answer,
+    }));
+  } else if (source === 'collection') {
+    try {
+      const payload = await getPayloadClient();
+      const where: any = {};
+
+      if (selectedCategories && selectedCategories.length > 0) {
+        where.category = {
+          in: selectedCategories,
+        };
+      }
+
+      const { docs } = await payload.find({
+        collection: 'faqs',
+        where,
+        limit,
+        sort: 'order',
+      });
+
+      displayItems = docs.map((doc: any) => ({
+        id: doc.id,
+        question: doc.question,
+        answer: doc.answer,
+        category: doc.category,
+      }));
+    } catch (error) {
+      console.error('Error fetching FAQs in FAQBlock:', error);
+    }
+  }
+
+  if (displayItems.length === 0) {
     return null;
   }
 
-  const mappedFAQs: FAQItem[] = faqs.map((faq, index) => {
-    return {
-      id: String(index + 1),
-      question: faq.question,
-      answer: faq.answer, // FAQAccordion expects ReactNode, but we might need to render RichText here.
-      // However, FAQAccordion in the read file seems to expect ReactNode.
-      // If we pass the RichText JSON from Payload, we need a renderer.
-      // For now, let's assume FAQAccordion can handle it or we need to wrap it.
-      // Actually, looking at FAQAccordion, it renders `answer` directly.
-      // So we should probably use a RichText renderer here if `answer` is JSON.
-      // But for simplicity, let's pass it as is and assume we might need to adjust FAQAccordion later to use <RichText />
-    };
-  });
-
-  return <FAQAccordion items={mappedFAQs} />;
+  return (
+    <section className="py-20 bg-ivy-body dark:bg-ivy-body-dark">
+      <Container>
+        {(heading || subheading) && (
+          <div className="text-center mb-12">
+            {heading && (
+              <h2 className="font-playfair text-4xl md:text-5xl font-bold text-ivy-ink dark:text-ivy-ink-dark mb-4">
+                {heading}
+              </h2>
+            )}
+            {subheading && (
+              <p className="font-futura text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                {subheading}
+              </p>
+            )}
+          </div>
+        )}
+        <FAQAccordion items={displayItems} showHeader={false} className="py-0" />
+      </Container>
+    </section>
+  );
 };

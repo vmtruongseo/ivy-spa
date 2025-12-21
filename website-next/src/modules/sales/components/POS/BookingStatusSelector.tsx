@@ -12,6 +12,7 @@ interface BookingStatusSelectorProps {
     currentStatus: BookingStatus;
     onStatusChange?: (newStatus: BookingStatus) => void;
     className?: string;
+    disabled?: boolean;
 }
 
 const STATUS_CONFIG: Record<BookingStatus, { label: string; color: string; icon: any }> = {
@@ -44,7 +45,7 @@ const PREV_STATUS_MAP: Record<BookingStatus, BookingStatus | null> = {
     'no-show': 'pending'    // Default back to pending if no-show
 };
 
-export default function BookingStatusSelector({ bookingId, currentStatus, onStatusChange, className }: BookingStatusSelectorProps) {
+export default function BookingStatusSelector({ bookingId, currentStatus, onStatusChange, className, disabled }: BookingStatusSelectorProps) {
     const [isLoading, setIsLoading] = useState(false);
     const [status, setStatus] = useState<BookingStatus>(currentStatus);
 
@@ -81,9 +82,9 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
 
     return (
         <div className={cn("flex items-center gap-1", className)}>
-            <Button 
-                size="icon" 
-                variant="ghost" 
+            <Button
+                size="icon"
+                variant="ghost"
                 className={cn(
                     "h-8 w-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#0ABAB5]",
                     !prevStatus && "invisible pointer-events-none"
@@ -98,12 +99,12 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
                 <ChevronLeft className="w-5 h-5" />
             </Button>
 
-            <Select 
-                value={status} 
+            <Select
+                value={status}
                 onValueChange={(val) => updateStatus(val as BookingStatus)}
                 disabled={isLoading}
             >
-                <SelectTrigger 
+                <SelectTrigger
                     className={cn(
                         "h-8 px-3 text-xs font-medium rounded-full border transition-colors min-w-[130px]",
                         config.color
@@ -133,19 +134,19 @@ export default function BookingStatusSelector({ bookingId, currentStatus, onStat
                 </SelectContent>
             </Select>
 
-            <Button 
-                size="icon" 
-                variant="ghost" 
+            <Button
+                size="icon"
+                variant="ghost"
                 className={cn(
                     "h-8 w-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#0ABAB5]",
-                    !nextStatus && "invisible pointer-events-none"
+                    (!nextStatus || disabled) && "invisible pointer-events-none"
                 )}
                 onClick={(e) => {
                     e.stopPropagation();
-                    if (nextStatus) updateStatus(nextStatus);
+                    if (nextStatus && !disabled) updateStatus(nextStatus);
                 }}
                 title={nextStatus && STATUS_CONFIG[nextStatus] ? `Next: ${STATUS_CONFIG[nextStatus].label}` : ''}
-                disabled={isLoading || !nextStatus}
+                disabled={isLoading || !nextStatus || disabled}
             >
                 <ChevronRight className="w-5 h-5" />
             </Button>

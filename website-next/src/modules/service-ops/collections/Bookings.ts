@@ -100,6 +100,7 @@ const Bookings: CollectionConfig = {
         { label: 'POS (Staff)', value: 'pos' },
         { label: 'WebApp (Dashboard)', value: 'webapp' },
         { label: 'Import', value: 'import' },
+        { label: 'Kiosk', value: 'kiosk' },
       ],
       admin: {
         position: 'sidebar',
@@ -243,10 +244,10 @@ const Bookings: CollectionConfig = {
         { name: 'dob', type: 'date', label: 'Date of Birth' },
         { name: 'city', type: 'text', label: 'City' },
         {
-            name: 'user',
-            type: 'relationship',
-            relationTo: 'users',
-            required: false,
+          name: 'user',
+          type: 'relationship',
+          relationTo: 'users',
+          required: false,
         }
       ],
     },
@@ -318,8 +319,8 @@ const Bookings: CollectionConfig = {
           defaultValue: 'pending',
         },
         {
-            name: 'notes',
-            type: 'text',
+          name: 'notes',
+          type: 'text',
         }
       ],
     },
@@ -348,8 +349,8 @@ const Bookings: CollectionConfig = {
           relationTo: 'users',
         },
         {
-            name: 'notes',
-            type: 'text',
+          name: 'notes',
+          type: 'text',
         }
       ],
     },

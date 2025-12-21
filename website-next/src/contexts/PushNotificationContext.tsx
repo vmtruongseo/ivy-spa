@@ -90,12 +90,17 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
       setIsSupported(true);
       registerServiceWorker();
     }
-    
+
     // Initial fetch
     fetchNotifications();
 
-    // Polling every 30 seconds
-    const interval = setInterval(() => fetchNotifications(true), 30000);
+    // Polling every 5 minutes (reduced from 30s to prevent server overload)
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchNotifications(true);
+      }
+    }, 300000);
+
     return () => clearInterval(interval);
   }, []);
 
@@ -129,7 +134,7 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
       console.error('Service Worker registration failed:', error);
       // Check if error is related to SSL/Security
       if (window.location.protocol === 'https:' && (error as Error).message?.includes('SSL')) {
-         toast.error('Service Worker failed: SSL Certificate not trusted. Please use "Insecure origins treated as secure" flag in chrome://flags');
+        toast.error('Service Worker failed: SSL Certificate not trusted. Please use "Insecure origins treated as secure" flag in chrome://flags');
       }
     }
   };
@@ -137,7 +142,7 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
   const playNotificationSound = (file?: string) => {
     try {
       if (!soundSettings.enabled && !file) return;
-      
+
       const soundFile = file || soundSettings.file;
       const audio = new Audio(`/assets/sounds/${soundFile}`);
       audio.play().catch(e => console.log('Audio play failed', e));
@@ -157,17 +162,17 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
       if (res.ok) {
         const data = await res.json();
         const newNotifs = data.notifications || [];
-        
+
         if (isInitializedRef.current && isAuto) {
-            const oldIds = new Set(notificationsRef.current.map(n => n.id));
-            const brandNew = newNotifs.filter((n: Notification) => !oldIds.has(n.id));
-            
-            if (brandNew.length > 0) {
-              playNotificationSound();
-              brandNew.forEach((n: Notification) => {
-                  toast.info(n.title, { description: n.body });
-              });
-            }
+          const oldIds = new Set(notificationsRef.current.map(n => n.id));
+          const brandNew = newNotifs.filter((n: Notification) => !oldIds.has(n.id));
+
+          if (brandNew.length > 0) {
+            playNotificationSound();
+            brandNew.forEach((n: Notification) => {
+              toast.info(n.title, { description: n.body });
+            });
+          }
         }
 
         setNotifications(newNotifs);
@@ -193,7 +198,7 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
         console.error('Service Worker not supported');
         return;
       }
-      
+
       const registration = await navigator.serviceWorker.ready;
       const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 
@@ -233,7 +238,7 @@ export function PushNotificationProvider({ children }: { children: ReactNode }) 
 
   const handleNotificationClick = (notif: Notification) => {
     setNotifications(prev => prev.map(n => n.id === notif.id ? { ...n, read: true } : n));
-    
+
     if (notif.url) {
       setShowInbox(false);
       router.push(notif.url);

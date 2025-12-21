@@ -5,6 +5,8 @@ import localFont from "next/font/local";
 import "@/app/globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { KioskExitButton } from "@/components/kiosk/KioskExitButton";
+import { LanguageProvider } from "@/components/features/language/LanguageContext";
+import { KioskOfflineProvider } from "@/components/features/kiosk/KioskOfflineProvider";
 
 const playfair = Playfair({
   subsets: ["latin", "vietnamese"],
@@ -48,25 +50,20 @@ export default function KioskLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${montserrat.variable} ${futura.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${montserrat.variable} ${futura.variable}`} suppressHydrationWarning>
       <body className="bg-ivy-cream min-h-screen font-futura text-ivy-ink overflow-hidden selection:bg-ivy-primary selection:text-white">
-        <main className="h-screen w-full flex flex-col relative">
-            {/* Kiosk Header - Minimal */}
-            <header className="h-20 flex items-center justify-center border-b border-ivy-gold/20 bg-white/80 backdrop-blur-sm z-10">
-                <h1 className="font-playfair text-2xl font-bold tracking-widest text-ivy-primary">IVY BEAUTY & SPA</h1>
-            </header>
-
-            {/* Main Content Area */}
-            <div className="flex-1 overflow-y-auto p-8 md:p-12 flex flex-col items-center justify-center">
+        <LanguageProvider>
+          <KioskOfflineProvider>
+            <main className="h-screen w-full relative bg-slate-50">
+              {/* Main Content Area - Full Screen */}
+              <div className="h-full w-full overflow-y-auto">
                 {children}
-            </div>
+              </div>
 
-            {/* Kiosk Footer - Branding */}
-            <footer className="h-16 flex items-center justify-center text-xs text-gray-400 uppercase tracking-widest">
-                Timeless Elegance
-            </footer>
-            <KioskExitButton />
-        </main>
+              <KioskExitButton />
+            </main>
+          </KioskOfflineProvider>
+        </LanguageProvider>
         <Toaster />
       </body>
     </html>

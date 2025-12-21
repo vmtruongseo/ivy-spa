@@ -34,15 +34,30 @@ export default function FAQFilterableList({ items }: FAQFilterableListProps) {
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const questionMatch = item.question.toLowerCase().includes(query);
-        
-        // Simple check for answer content if it's a string
+
+        // Check answer content
         let answerMatch = false;
         if (typeof item.answer === 'string') {
-            answerMatch = item.answer.toLowerCase().includes(query);
-        } 
-        // If answer is ReactNode or RichText, searching is harder. 
-        // For now, we primarily search questions.
-        
+          answerMatch = item.answer.toLowerCase().includes(query);
+        } else if (typeof item.answer === 'object' && item.answer !== null) {
+          // Extract text from Lexical JSON
+          const extractText = (node: any): string => {
+            if (!node) return '';
+            if (typeof node === 'string') return node;
+            if (node.text) return node.text;
+            if (node.children && Array.isArray(node.children)) {
+              return node.children.map(extractText).join(' ');
+            }
+            if (node.root && node.root.children) {
+              return node.root.children.map(extractText).join(' ');
+            }
+            return '';
+          };
+
+          const answerText = extractText(item.answer).toLowerCase();
+          answerMatch = answerText.includes(query);
+        }
+
         return questionMatch || answerMatch;
       }
 
@@ -89,9 +104,9 @@ export default function FAQFilterableList({ items }: FAQFilterableListProps) {
 
       {/* Results */}
       {filteredItems.length > 0 ? (
-        <FAQAccordion 
-          items={filteredItems} 
-          showHeader={false} 
+        <FAQAccordion
+          items={filteredItems}
+          showHeader={false}
           className="py-0 bg-transparent"
         />
       ) : (
@@ -105,7 +120,7 @@ export default function FAQFilterableList({ items }: FAQFilterableListProps) {
           <p className="text-gray-500 dark:text-gray-400">
             Thử thay đổi từ khóa hoặc danh mục tìm kiếm của bạn.
           </p>
-          <button 
+          <button
             onClick={() => { setSearchQuery(''); setActiveCategory('all'); }}
             className="mt-4 text-ivy-primary hover:underline font-medium"
           >

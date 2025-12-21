@@ -7,6 +7,8 @@ import { QrCode, Monitor, Info, Calendar, Plus, HelpCircle, Smartphone, FileText
 import Image from 'next/image';
 import { QRCodeSVG } from 'qrcode.react';
 
+import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
+
 export default function KioskLandingPage() {
     return (
         <div className="min-h-screen bg-neutral-50 flex flex-col items-center justify-center p-6 relative overflow-hidden">
@@ -15,7 +17,7 @@ export default function KioskLandingPage() {
             <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-ivy-primary/5 rounded-full blur-3xl pointer-events-none" />
 
             <div className="max-w-6xl w-full flex flex-col gap-10 relative z-10">
-
+                {/* ... existing code ... */}
                 {/* Header Section */}
                 <div className="text-center space-y-4">
                     <div className="relative w-48 h-20 mx-auto">
@@ -37,6 +39,7 @@ export default function KioskLandingPage() {
                     </div>
                 </div>
 
+                {/* ... (keep existing grids) ... */}
                 {/* Primary Actions (Row 1: Large Buttons) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto w-full">
                     {/* Check-in Option */}
@@ -83,21 +86,7 @@ export default function KioskLandingPage() {
 
                 {/* Secondary Actions (Row 2: Smaller Buttons) */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto w-full">
-                    {/* Queue Option */}
-                    <Link href="/kiosk/queue" className="group">
-                        <Card className="h-40 flex flex-col items-center justify-center text-center p-4 transition-all duration-300 border border-gray-100 hover:border-blue-500/50 shadow-md hover:shadow-xl bg-white hover:-translate-y-1 rounded-2xl cursor-pointer">
-                            <CardContent className="space-y-2 flex flex-col items-center p-0">
-                                <div className="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300 text-blue-500">
-                                    <Monitor size={24} strokeWidth={1.5} />
-                                </div>
-                                <div>
-                                    <h2 className="text-base font-bold text-gray-900 group-hover:text-blue-500 transition-colors">
-                                        Waiting Queue
-                                    </h2>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    </Link>
+
 
                     {/* Consent Forms Library Option */}
                     <Link href="/kiosk/consents" className="group">
@@ -146,24 +135,56 @@ export default function KioskLandingPage() {
                             </CardContent>
                         </Card>
                     </Link>
+
+                    {/* Queue Option */}
+
+                    <Link href="/kiosk/queue" className="group">
+                        <Card className="h-40 flex flex-col items-center justify-center text-center p-4 transition-all duration-300 border border-gray-100 hover:border-blue-500/50 shadow-md hover:shadow-xl bg-white hover:-translate-y-1 rounded-2xl cursor-pointer">
+                            <CardContent className="space-y-2 flex flex-col items-center p-0">
+                                <div className="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300 text-blue-500">
+                                    <Monitor size={24} strokeWidth={1.5} />
+                                </div>
+                                <div>
+                                    <h2 className="text-base font-bold text-gray-900 group-hover:text-blue-500 transition-colors">
+                                        Waiting Queue
+                                    </h2>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </Link>
                 </div>
 
-                {/* Mobile Access Section */}
-                <div className="mt-4 bg-white/50 backdrop-blur rounded-3xl p-4 border border-white/50 shadow-sm flex items-center justify-between max-w-sm mx-auto w-full">
-                    <div className="flex items-center gap-4">
-                        <div className="bg-white p-2 rounded-xl shadow-sm">
-                            {/* @ts-ignore */}
-                            <ClientQRCode />
+                {/* Mobile Access Section - Touch Zoom */}
+                <Dialog>
+                    <DialogTrigger asChild>
+                        <div className="mt-4 bg-white/50 backdrop-blur rounded-3xl p-4 border border-white/50 shadow-sm flex items-center justify-between max-w-sm mx-auto w-full cursor-pointer hover:bg-white/80 transition-all active:scale-95">
+                            <div className="flex items-center gap-4">
+                                <div className="bg-white p-2 rounded-xl shadow-sm">
+                                    <ClientQRCode />
+                                </div>
+                                <div className="text-left">
+                                    <h3 className="font-playfair font-bold text-gray-900 text-sm">Open on Mobile</h3>
+                                    <p className="text-xs text-gray-500">Tap to enlarge QR Code</p>
+                                </div>
+                            </div>
+                            <div className="h-8 w-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+                                <Smartphone size={16} />
+                            </div>
                         </div>
-                        <div className="text-left">
-                            <h3 className="font-playfair font-bold text-gray-900 text-sm">Open on Mobile</h3>
-                            <p className="text-xs text-gray-500">Scan QR Code</p>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-sm rounded-3xl bg-white p-8">
+                        <DialogTitle className="sr-only">Scan QR Code</DialogTitle>
+                        <div className="flex flex-col items-center space-y-6">
+                            <h3 className="text-xl font-playfair font-bold text-gray-900 text-center">Scan to Open</h3>
+                            <div className="bg-white p-4 rounded-2xl shadow-inner border border-gray-100">
+                                <ClientQRCode size={200} />
+                            </div>
+                            <p className="text-center text-gray-500 text-sm">
+                                Open the camera on your phone and scan to access the Kiosk on your device.
+                            </p>
                         </div>
-                    </div>
-                    <div className="h-8 w-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
-                        <Smartphone size={16} />
-                    </div>
-                </div>
+                    </DialogContent>
+                </Dialog>
 
                 {/* Footer / Help */}
                 <div className="flex justify-center mt-2">
@@ -181,7 +202,7 @@ export default function KioskLandingPage() {
     );
 }
 
-function ClientQRCode() {
+function ClientQRCode({ size = 48 }: { size?: number }) {
     const [mounted, setMounted] = React.useState(false);
     const [origin, setOrigin] = React.useState('');
 
@@ -190,12 +211,12 @@ function ClientQRCode() {
         setOrigin(window.location.origin);
     }, []);
 
-    if (!mounted) return <div className="w-12 h-12 bg-gray-100 rounded animate-pulse" />;
+    if (!mounted) return <div style={{ width: size, height: size }} className="bg-gray-100 rounded animate-pulse" />;
 
     return (
         <QRCodeSVG
             value={`${origin}/kiosk`}
-            size={48}
+            size={size}
             level={"M"}
         />
     );

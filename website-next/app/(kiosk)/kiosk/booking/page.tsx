@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Card, CardHeader, CardContent } from "@/components/ui/card"
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -8,29 +8,131 @@ import { ChevronLeft, ChevronRight, Check, Calendar as CalendarIcon, Clock, User
 import Link from 'next/link'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
-import { format, addDays } from 'date-fns'
+import { format, addDays, addMinutes } from 'date-fns'
+import { vi, enUS } from 'date-fns/locale'
 import useSWR from 'swr'
 import { toast } from 'sonner'
 import { Calendar } from "@/components/ui/calendar"
+import { useLanguage } from "@/components/features/language/LanguageContext"
 
 import KioskHeader from '../_components/KioskHeader'
 
+import { ServiceCard } from '@/components/services/ServiceCard'
+import { Badge } from '@/components/ui/badge'
+
 const fetcher = (url: string) => fetch(url).then(r => r.json())
+
+function CategoriesFilter({ categories, selectedCategory, onSelectCategory, lang = 'en' }: any) {
+    const [expanded, setExpanded] = React.useState(false)
+    const limit = 5
+    const showAll = expanded || categories.length <= limit
+    const visibleCategories = showAll ? categories : categories.slice(0, limit)
+
+    return (
+        <div className="flex flex-wrap gap-2 justify-center">
+            <Badge
+                variant={selectedCategory === "all" ? "default" : "outline"}
+                onClick={() => onSelectCategory("all")}
+                className={cn("cursor-pointer rounded-full px-4 py-2 text-sm hover:scale-105 transition-all",
+                    selectedCategory === "all" ? "bg-ivy-primary hover:bg-ivy-primary/90" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50")}
+            >
+                All Services
+            </Badge>
+            {visibleCategories.map((cat: any) => (
+                <Badge
+                    key={cat.id}
+                    variant={selectedCategory === cat.id ? "default" : "outline"}
+                    onClick={() => onSelectCategory(cat.id)}
+                    className={cn("cursor-pointer rounded-full px-4 py-2 text-sm hover:scale-105 transition-all",
+                        selectedCategory === cat.id ? "bg-ivy-primary hover:bg-ivy-primary/90" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50")}
+                >
+                    {cat.name && typeof cat.name === 'object' ? cat.name[lang] : cat.name || cat.title || "Category"}
+                </Badge>
+            ))}
+            {!showAll && (
+                <Badge
+                    variant="outline"
+                    onClick={() => setExpanded(true)}
+                    className="cursor-pointer rounded-full px-3 py-2 text-sm bg-gray-50 text-gray-500 border-dashed border-gray-300 hover:bg-gray-100"
+                >
+                    +{categories.length - limit} more
+                </Badge>
+            )}
+            {expanded && categories.length > limit && (
+                <Badge
+                    variant="outline"
+                    onClick={() => setExpanded(false)}
+                    className="cursor-pointer rounded-full px-3 py-2 text-sm bg-gray-50 text-gray-500 border-dashed border-gray-300 hover:bg-gray-100"
+                >
+                    Show Less
+                </Badge>
+            )}
+        </div>
+    )
+}
 
 export default function KioskBookingPage() {
     const [step, setStep] = useState(1)
     const [phone, setPhone] = useState("")
     const [customer, setCustomer] = useState<any>(null)
     const [customerName, setCustomerName] = useState("") // If new customer
-    const [selectedService, setSelectedService] = useState<any>(null)
+    const [selectedServices, setSelectedServices] = useState<any[]>([])
     const [selectedCategory, setSelectedCategory] = useState<string>("all")
     const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date())
     const [selectedTime, setSelectedTime] = useState<string>("")
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const { language, t } = useLanguage()
+
+    // Persistence Logic
+    useEffect(() => {
+        const savedState = localStorage.getItem('kiosk_booking_state')
+        if (savedState) {
+            try {
+                const parsed = JSON.parse(savedState)
+                if (parsed.step) setStep(parsed.step)
+                if (parsed.phone) setPhone(parsed.phone)
+                if (parsed.customer) setCustomer(parsed.customer)
+                if (parsed.customerName) setCustomerName(parsed.customerName)
+                if (parsed.selectedServices) setSelectedServices(parsed.selectedServices)
+                if (parsed.selectedCategory) setSelectedCategory(parsed.selectedCategory)
+                if (parsed.selectedDate) setSelectedDate(new Date(parsed.selectedDate))
+                if (parsed.selectedTime) setSelectedTime(parsed.selectedTime)
+            } catch (e) {
+                console.error("Failed to restore state", e)
+            }
+        }
+    }, [])
+
+    useEffect(() => {
+        const state = {
+            step,
+            phone,
+            customer,
+            customerName,
+            selectedServices,
+            selectedCategory,
+            selectedDate,
+            selectedTime
+        }
+        localStorage.setItem('kiosk_booking_state', JSON.stringify(state))
+    }, [step, phone, customer, customerName, selectedServices, selectedCategory, selectedDate, selectedTime])
+
+    const resetBooking = () => {
+        localStorage.removeItem('kiosk_booking_state')
+        setStep(1)
+        setPhone("")
+        setCustomer(null)
+        setCustomerName("")
+        setSelectedServices([])
+        setSelectedCategory("all")
+        setSelectedDate(new Date())
+        setSelectedTime("")
+    }
 
     // Data Fetching
-    const { data: servicesData } = useSWR('/api/pos/items', fetcher)
-    const { data: categoriesData } = useSWR('/api/categories?limit=50', fetcher) // Fetch Categories
+    const { data: servicesData } = useSWR(`/api/pos/items?locale=${language}`, fetcher)
+    const { data: categoriesData } = useSWR(`/api/categories?limit=50&locale=${language}`, fetcher) // Fetch Categories
+    const { data: locationsData } = useSWR(`/api/locations?limit=1&locale=${language}`, fetcher) // Fetch Locations for Booking
 
     // API returns an array, not a paginated response with docs
     // Filter client-side for services since the POS API aggregates everything
@@ -39,6 +141,13 @@ export default function KioskBookingPage() {
 
     // Process Categories
     const categories = categoriesData?.docs || []
+
+    // Filter categories to only those that have services
+    const activeCategoryIds = new Set(allServices.map((s: any) => {
+        return typeof s.category === 'object' ? s.category?.id : s.category
+    }));
+
+    const activeCategories = categories.filter((cat: any) => activeCategoryIds.has(cat.id));
 
     // Filter Services based on Category
     const services = allServices.filter((s: any) => {
@@ -49,24 +158,31 @@ export default function KioskBookingPage() {
         return itemCatId === selectedCategory
     })
 
+
     const handlePhoneSubmit = async () => {
         if (!phone || phone.length < 9) {
             toast.error("Please enter a valid phone number")
             return
         }
         try {
-            const res = await fetch(`/api/globalsearch?q=${phone}&type=customers`)
+            // First try to find exact match in customers collection
+            // Payload CMS query syntax for exact match
+            const res = await fetch(`/api/customers?where[phone][equals]=${phone}&limit=1`)
             const data = await res.json()
-            if (data.results && data.results.length > 0) {
-                const found = data.results[0]
-                setCustomer(found.metadata || found)
-                toast.success(`Welcome back, ${found.title || found.name}!`)
+
+            if (data.docs && data.docs.length > 0) {
+                const found = data.docs[0]
+                setCustomer(found)
+                toast.success(`Welcome back, ${found.fullName || found.name}!`)
                 setStep(2)
             } else {
-                // New Customer Flow
-                setStep(1.5) // Intermediate step for Name
+                // If not found in direct query, try global search as fallback (optional, but direct query is safer for Kiosk)
+                // For Kiosk, exact phone match is usually preferred to avoid mix-ups
+                // Proceed to New Customer Flow
+                setStep(1.5)
             }
         } catch (e) {
+            console.error(e)
             toast.error("Error looking up customer")
         }
     }
@@ -78,7 +194,7 @@ export default function KioskBookingPage() {
     }
 
     const confirmBooking = async () => {
-        if (!customer || !selectedService || !selectedDate || !selectedTime) return
+        if (!customer || selectedServices.length === 0 || !selectedDate || !selectedTime) return
         setIsSubmitting(true)
 
         try {
@@ -111,13 +227,23 @@ export default function KioskBookingPage() {
             const [hours, minutes] = selectedTime.split(':').map(Number)
             startTime.setHours(hours, minutes, 0, 0)
 
+            // Calculate Duration and End Time
+            const totalDuration = selectedServices.reduce((acc, curr) => acc + (curr.duration || 60), 0)
+            const endTime = addMinutes(startTime, totalDuration)
+
+            // Determine Location (Required)
+            // Use location from first service or fallback to first available location in system
+            const locationId = selectedServices[0]?.location || selectedServices[0]?.locationId || locationsData?.docs?.[0]?.id
+
             const res = await fetch('/api/bookings', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     customer: customerId,
-                    service: [selectedService.id],
+                    service: selectedServices.map(s => s.id),
+                    location: locationId, // Added Required Field
                     startTime: startTime.toISOString(),
+                    endTime: endTime.toISOString(), // Added Required Field
                     status: 'pending',
                     source: 'kiosk'
                 })
@@ -144,8 +270,15 @@ export default function KioskBookingPage() {
     }
 
     return (
-        <div className="min-h-screen bg-neutral-50 flex flex-col">
-            <KioskHeader title="New Booking" backUrl="/kiosk" />
+        <div className="min-h-screen bg-neutral-50 flex flex-col relative">
+            <div className="absolute top-4 right-20 z-50">
+                {step > 1 && (
+                    <Button variant="ghost" size="sm" onClick={resetBooking} className="text-gray-500 hover:text-red-500">
+                        Reset
+                    </Button>
+                )}
+            </div>
+            <KioskHeader title={t('booking.title', 'New Booking')} backUrl="/kiosk" />
 
             {/* Progress Bar */}
             <div className="max-w-md mx-auto w-full pt-6 px-6">
@@ -162,7 +295,7 @@ export default function KioskBookingPage() {
                         )}>
                             1
                         </div>
-                        <span className="text-xs font-semibold uppercase tracking-wider">Contact</span>
+                        <span className="text-xs font-semibold uppercase tracking-wider">{t('booking.yourInfo', 'Your Info')}</span>
                     </div>
 
                     {/* Step 2: Service */}
@@ -172,7 +305,7 @@ export default function KioskBookingPage() {
                         )}>
                             2
                         </div>
-                        <span className="text-xs font-semibold uppercase tracking-wider">Service</span>
+                        <span className="text-xs font-semibold uppercase tracking-wider">{t('nav.services', 'Service')}</span>
                     </div>
 
                     {/* Step 3: Time */}
@@ -182,7 +315,7 @@ export default function KioskBookingPage() {
                         )}>
                             3
                         </div>
-                        <span className="text-xs font-semibold uppercase tracking-wider">Time</span>
+                        <span className="text-xs font-semibold uppercase tracking-wider">{t('common.time', 'Time')}</span>
                     </div>
                 </div>
             </div>
@@ -236,53 +369,44 @@ export default function KioskBookingPage() {
                 {step === 2 && (
                     <div className="space-y-6 animate-in slide-in-from-right fade-in duration-300 h-full flex flex-col">
                         <div className="text-center">
-                            <h2 className="text-2xl font-playfair font-bold">Select a Service</h2>
+                            <h2 className="text-2xl font-playfair font-bold">{t('booking.selectService', 'Select a Service')}</h2>
                         </div>
 
-                        {/* Category Filter */}
-                        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide justify-start md:justify-center">
-                            <Button
-                                variant={selectedCategory === "all" ? "default" : "outline"}
-                                onClick={() => setSelectedCategory("all")}
-                                className={cn("rounded-full whitespace-nowrap", selectedCategory === "all" && "bg-ivy-primary text-white hover:bg-ivy-primary/90")}
-                            >
-                                All Services
-                            </Button>
-                            {categories.map((cat: any) => (
-                                <Button
-                                    key={cat.id}
-                                    variant={selectedCategory === cat.id ? "default" : "outline"}
-                                    onClick={() => setSelectedCategory(cat.id)}
-                                    className={cn("rounded-full whitespace-nowrap", selectedCategory === cat.id && "bg-ivy-primary text-white hover:bg-ivy-primary/90")}
-                                >
-                                    {cat.name || cat.title || "Category"}
-                                </Button>
-                            ))}
+                        {/* Category Filter - Expandable Badges */}
+                        <div className="w-full">
+                            <CategoriesFilter
+                                categories={activeCategories}
+                                selectedCategory={selectedCategory}
+                                onSelectCategory={setSelectedCategory}
+                                lang={language}
+                            />
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 overflow-y-auto max-h-[60vh] p-1">
-                            {services.map((s: any) => (
-                                <Card
-                                    key={s.id}
-                                    className={cn("cursor-pointer hover:border-ivy-primary transition-all rounded-2xl overflow-hidden active:scale-95", selectedService?.id === s.id ? "border-2 border-ivy-primary bg-ivy-primary/5" : "border border-gray-100")}
-                                    onClick={() => setSelectedService(s)}
-                                >
-                                    <div className="relative h-32 w-full bg-gray-100">
-                                        {s.image?.url ? (
-                                            <Image src={s.image.url} alt={s.name} fill className="object-cover" />
-                                        ) : (
-                                            <div className="flex items-center justify-center h-full text-gray-300"><Sparkles /></div>
-                                        )}
+                        {/* Services Grid with Shared Component */}
+                        <div className="flex flex-col gap-3 overflow-y-auto max-h-[55vh] p-1 pr-2 custom-scrollbar">
+                            {services.map((s: any) => {
+                                const isSelected = selectedServices.some(item => item.id === s.id);
+                                return (
+                                    <div key={s.id} onClick={() => {
+                                        if (isSelected) {
+                                            setSelectedServices(prev => prev.filter(item => item.id !== s.id));
+                                        } else {
+                                            setSelectedServices(prev => [...prev, s]);
+                                        }
+                                    }}>
+                                        <ServiceCard
+                                            service={s}
+                                            variant="list"
+                                            selectable={true}
+                                            selected={isSelected}
+                                            onSelect={() => { }} // Handle click in parent div 
+                                            lang={language}
+                                            // Removing hardcoded currency to use global settings
+                                            hideBookingButton={true}
+                                        />
                                     </div>
-                                    <CardContent className="p-4">
-                                        <h3 className="font-bold text-gray-900 truncate">{s.name}</h3>
-                                        <div className="flex justify-between mt-2 text-sm text-gray-500">
-                                            <span>{s.duration} min</span>
-                                            <span className="font-medium text-ivy-primary">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(s.price)}</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            ))}
+                                )
+                            })}
                             {services.length === 0 && (
                                 <div className="col-span-full text-center py-12 text-gray-400">
                                     <Sparkles size={48} className="mx-auto mb-4 opacity-20" />
@@ -290,12 +414,35 @@ export default function KioskBookingPage() {
                                 </div>
                             )}
                         </div>
+
                         <Button
-                            onClick={() => setStep(3)}
-                            disabled={!selectedService}
-                            className="w-full h-14 text-lg rounded-2xl bg-ivy-primary text-white hover:bg-ivy-primary/90 mt-auto"
+                            onClick={() => {
+                                // Default to Today
+                                const today = new Date();
+                                setSelectedDate(today);
+
+                                // Default to nearest slot
+                                const now = new Date();
+                                const currentHour = now.getHours();
+                                const currentMinute = now.getMinutes();
+                                let nextHour = currentHour;
+                                let nextMinute = currentMinute < 30 ? 30 : 0;
+                                if (currentMinute >= 30) nextHour += 1;
+
+                                // If past working hours (e.g. 20:00), maybe select next day?
+                                // For simplicity, clamp to working hours (9-20)
+                                if (nextHour < 9) { nextHour = 9; nextMinute = 0; }
+                                if (nextHour >= 20) { nextHour = 20; nextMinute = 0; } // Or handle next day
+
+                                const timeString = `${nextHour}:${nextMinute === 0 ? '00' : '30'}`;
+                                setSelectedTime(timeString);
+
+                                setStep(3);
+                            }}
+                            disabled={selectedServices.length === 0}
+                            className="w-full h-14 text-lg rounded-2xl bg-ivy-primary text-white hover:bg-ivy-primary/90 mt-auto shadow-lg shadow-ivy-primary/20"
                         >
-                            Select Time
+                            {t('booking.next', 'Next')} <ChevronRight className="ml-2 w-5 h-5" /> {t('booking.selectDateTime', 'Select Time')}
                         </Button>
                     </div>
                 )}
@@ -304,7 +451,7 @@ export default function KioskBookingPage() {
                 {step === 3 && (
                     <div className="space-y-6 animate-in slide-in-from-right fade-in duration-300">
                         <div className="text-center">
-                            <h2 className="text-2xl font-playfair font-bold">Choose a Time</h2>
+                            <h2 className="text-2xl font-playfair font-bold">{t('booking.selectDateTime', 'Choose a Time')}</h2>
                         </div>
 
                         <div className="flex flex-col md:flex-row gap-8 items-start justify-center">
@@ -312,6 +459,7 @@ export default function KioskBookingPage() {
                                 mode="single"
                                 selected={selectedDate}
                                 onSelect={setSelectedDate}
+                                locale={language === 'vi' ? vi : enUS}
                                 className="rounded-2xl border bg-white shadow-sm mx-auto p-4"
                                 disabled={date => date < new Date() || date > addDays(new Date(), 30)}
                             />
@@ -332,13 +480,13 @@ export default function KioskBookingPage() {
                         </div>
 
                         <div className="flex gap-4 pt-8">
-                            <Button variant="outline" onClick={() => setStep(2)} className="flex-1 h-14 rounded-2xl">Back</Button>
+                            <Button variant="outline" onClick={() => setStep(2)} className="flex-1 h-14 rounded-2xl">{t('booking.previous', 'Back')}</Button>
                             <Button
                                 onClick={confirmBooking}
                                 disabled={!selectedTime || !selectedDate || isSubmitting}
                                 className="flex-1 h-14 rounded-2xl bg-ivy-primary text-white hover:bg-ivy-primary/90"
                             >
-                                {isSubmitting ? "Booking..." : "Confirm Booking"}
+                                {isSubmitting ? t('common.loading', "Booking...") : t('booking.confirm', "Confirm Booking")}
                             </Button>
                         </div>
                     </div>
@@ -352,7 +500,7 @@ export default function KioskBookingPage() {
                         </div>
                         <h2 className="text-4xl font-playfair font-bold text-gray-900">Booking Confirmed!</h2>
                         <p className="text-xl text-gray-500 max-w-md mx-auto">
-                            Thank you, {customer?.name}. We have scheduled your <strong>{selectedService?.name}</strong> for <strong>{selectedTime}</strong> on <strong>{selectedDate ? format(selectedDate, 'dd/MM/yyyy') : ''}</strong>.
+                            Thank you, {customer?.name}. We have scheduled <strong>{selectedServices.length} service(s)</strong> for <strong>{selectedTime}</strong> on <strong>{selectedDate ? format(selectedDate, 'dd/MM/yyyy') : ''}</strong>.
                         </p>
                         <div className="pt-8">
                             <Link href="/kiosk">
@@ -360,6 +508,10 @@ export default function KioskBookingPage() {
                                     Return to Home
                                 </Button>
                             </Link>
+                            {/* Clear state on exit */}
+                            <Button variant="ghost" onClick={resetBooking} className="mt-4 text-gray-400">
+                                Start New Booking
+                            </Button>
                         </div>
                     </div>
                 )}

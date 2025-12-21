@@ -2,8 +2,8 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import * as LucideIcons from 'lucide-react';
-import { 
-    Search, ShoppingCart, Plus, Minus, Trash2, CreditCard, User, Filter, Grid, List, X, 
+import {
+    Search, ShoppingCart, Plus, Minus, Trash2, CreditCard, User, Filter, Grid, List, X,
     CalendarDays, ChevronDown, ChevronUp, ShoppingBag, PauseCircle,
     Sparkles, Activity, Scissors, Palette, Droplets, Heart, LayoutGrid, SprayCan, Flower2, Gem, Home, Wallet
 } from 'lucide-react';
@@ -19,6 +19,7 @@ import CustomerWalletModal from './CustomerWalletModal';
 import { useRouter, useSearchParams } from 'next/navigation';
 import PushNotificationBell from '@/components/PushNotificationBell';
 import { useSession } from 'next-auth/react';
+import { useLanguage } from '@/components/features/language/LanguageContext';
 import { LanguageSwitcher } from '@/components/ui/language-switcher';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import BookingCalendar from '@/modules/service-ops/components/Dashboard/BookingCalendar';
@@ -104,20 +105,20 @@ const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 const DynamicIcon = ({ name, className }: { name?: string, className?: string }) => {
     if (!name) return <LayoutGrid className={className} />;
-    
+
     // Capitalize first letter to match Lucide component names if needed, 
     // but usually the DB should store "Sparkles" or "sparkles"
     // We try exact match first, then PascalCase
     const IconComponent = (LucideIcons as any)[name] || (LucideIcons as any)[name.charAt(0).toUpperCase() + name.slice(1)];
-    
+
     if (!IconComponent) return <Gem className={className} />;
-    
+
     return <IconComponent className={className} />;
 };
 
 const ImageWithFallback = ({ item }: { item: POSItem }) => {
     const [error, setError] = useState(false);
-    
+
     // Calculate fallback image
     const fallbackSrc = useMemo(() => {
         if (item.type === 'service') {
@@ -126,7 +127,7 @@ const ImageWithFallback = ({ item }: { item: POSItem }) => {
             // CRITICAL: Pass image as null to force getServiceImage to return the category/icon fallback
             // instead of returning the broken service image again.
             const serviceObj: any = {
-                image: null, 
+                image: null,
                 categoryId: item.category
             };
             return getServiceImage(serviceObj, item.originalCategory);
@@ -141,10 +142,10 @@ const ImageWithFallback = ({ item }: { item: POSItem }) => {
     const displaySrc = (!item.image || error) ? fallbackSrc : item.image;
 
     return (
-        <img 
-            src={displaySrc} 
-            alt={item.name} 
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+        <img
+            src={displaySrc}
+            alt={item.name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             onError={() => setError(true)}
         />
     );
@@ -152,6 +153,7 @@ const ImageWithFallback = ({ item }: { item: POSItem }) => {
 
 export default function SpaPOS() {
     // State
+    const { language, t } = useLanguage();
     const router = useRouter();
     const searchParams = useSearchParams();
     const { data: session } = useSession();
@@ -163,14 +165,14 @@ export default function SpaPOS() {
         router.push(`?${params.toString()}`);
     };
 
-    const { data: fetchedItems, error, isLoading } = useSWR<POSItem[]>('/api/pos/items', fetcher);
+    const { data: fetchedItems, error, isLoading } = useSWR<POSItem[]>(`/api/pos/items?locale=${language}`, fetcher);
     const { data: apiCategoriesData } = useSWR<any>('/api/categories?limit=100&locale=vi&sort=order', fetcher);
     const { data: staffData } = useSWR<any>('/api/staff?limit=100', fetcher);
     const { data: locationsData } = useSWR<any>('/api/locations?limit=1', fetcher); // Fallback location
     const { data: moduleConfig } = useSWR('/api/globals/module-config', fetcher);
-    
+
     const staffList = staffData?.docs || (Array.isArray(staffData) ? staffData : []) || [];
-    
+
     const [cart, setCart] = useState<CartItem[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -202,7 +204,7 @@ export default function SpaPOS() {
                 if (parsed.customerInfo) setCustomerInfo(parsed.customerInfo);
                 if (parsed.currentBookingId) setCurrentBookingId(parsed.currentBookingId);
                 if (parsed.currentOrderId) setCurrentOrderId(parsed.currentOrderId);
-                
+
                 // Only show toast if there was meaningful data restored
                 if (parsed.cart?.length > 0 || parsed.currentBookingId) {
                     toast.info("Restored previous session");
@@ -284,7 +286,7 @@ export default function SpaPOS() {
                 try {
                     const res = await fetch(`/api/bookings/${bookingId}`);
                     const booking = await res.json();
-                    
+
                     if (booking && booking.id) {
                         // 1. Set Customer
                         if (booking.customer) {
@@ -305,7 +307,7 @@ export default function SpaPOS() {
 
                         // 3. Add Service(s) to Cart
                         const services = Array.isArray(booking.service) ? booking.service : (booking.service ? [booking.service] : []);
-                        
+
                         if (services.length > 0) {
                             setCart(prev => {
                                 const newCart = [...prev];
@@ -324,14 +326,14 @@ export default function SpaPOS() {
                                         }
                                     }
                                 });
-                                
+
                                 if (added > 0) {
                                     toast.success(`${added} service(s) loaded`);
                                 }
                                 return newCart;
                             });
                         }
-                        
+
                         setCurrentBookingId(booking.id);
                         // Open cart on mobile or ensure we are ready to checkout
                         if (window.innerWidth < 768) setIsCartOpen(true);
@@ -367,10 +369,10 @@ export default function SpaPOS() {
 
         // Create a map of name -> icon from apiCategories
         const iconMap = new Map<string, string>();
-        
+
         // Handle PayloadCMS paginated response (data.docs) or direct array
         const categoryDocs = apiCategoriesData?.docs || (Array.isArray(apiCategoriesData) ? apiCategoriesData : []);
-        
+
         if (categoryDocs) {
             categoryDocs.forEach((c: any) => {
                 if (c && c.icon) iconMap.set(c.name, c.icon);
@@ -381,26 +383,26 @@ export default function SpaPOS() {
             id: cat.id,
             name: cat.name,
             type: cat.types.size > 1 ? 'all' : Array.from(cat.types)[0] as ItemType | 'all',
-            icon: iconMap.get(cat.name) || 
-                  (cat.name === 'Packages' ? 'Package' : 
-                   cat.name === 'Service' ? 'Sparkles' : 
-                   cat.name === 'Product' ? 'ShoppingBag' : undefined)
+            icon: iconMap.get(cat.name) ||
+                (cat.name === 'Packages' ? 'Package' :
+                    cat.name === 'Service' ? 'Sparkles' :
+                        cat.name === 'Product' ? 'ShoppingBag' : undefined)
         }));
-        
+
         return [
             { id: 'all', name: 'All Items', type: 'all', icon: 'LayoutGrid' },
             ...mergedCats.sort((a, b) => a.name.localeCompare(b.name))
         ];
     }, [items, apiCategoriesData]);
-    
+
     const filteredItems = useMemo(() => {
         return items.filter(item => {
             const matchesSearch = (item.name || '').toLowerCase().includes(searchQuery.toLowerCase());
-            
+
             // Match against category name since we're using that as the ID now
             const itemCatName = item.categoryName || item.category;
             const matchesCategory = selectedCategory === 'all' || itemCatName === selectedCategory;
-            
+
             const matchesType = selectedType === 'all' || item.type === selectedType;
             return matchesSearch && matchesCategory && matchesType;
         });
@@ -424,11 +426,11 @@ export default function SpaPOS() {
     useEffect(() => {
         const staffIds = new Set<string>();
         if (defaultStaffId) staffIds.add(defaultStaffId);
-        
+
         cart.forEach(item => {
             if (item.staffId) staffIds.add(item.staffId);
         });
-        
+
         setInvolvedStaffIds(Array.from(staffIds));
     }, [cart, defaultStaffId]);
 
@@ -437,9 +439,9 @@ export default function SpaPOS() {
         setCart(prev => {
             // Redemption items are always unique entries to track source package
             if (item.isRedemption) {
-                 // Generate a unique ID for the cart entry to avoid collisions
-                 const uniqueId = `redeem-${item.id}-${Date.now()}`;
-                 return [...prev, { ...item, id: uniqueId, quantity: 1, staffId: item.staffId }];
+                // Generate a unique ID for the cart entry to avoid collisions
+                const uniqueId = `redeem-${item.id}-${Date.now()}`;
+                return [...prev, { ...item, id: uniqueId, quantity: 1, staffId: item.staffId }];
             }
 
             const existing = prev.find(i => i.id === item.id && !i.isRedemption);
@@ -468,7 +470,7 @@ export default function SpaPOS() {
     };
 
     const updateItemStaff = (itemId: string, staffId: string) => {
-        setCart(prev => prev.map(item => 
+        setCart(prev => prev.map(item =>
             item.id === itemId ? { ...item, staffId } : item
         ));
     };
@@ -476,18 +478,18 @@ export default function SpaPOS() {
     const getEligibleStaff = (item: CartItem) => {
         const lowerName = (item.name || '').toLowerCase();
         const lowerCat = (item.categoryName || item.category || '').toLowerCase();
-        
+
         // Filter for Doctors
         if (lowerName.includes('tiêm') || lowerName.includes('botox') || lowerName.includes('filler') || lowerName.includes('meso') || lowerName.includes('bác sĩ')) {
-            const doctors = staffList.filter((s: Staff) => 
-                s.role === 'doctor' || 
-                (s.name || '').toLowerCase().includes('bác sĩ') || 
+            const doctors = staffList.filter((s: Staff) =>
+                s.role === 'doctor' ||
+                (s.name || '').toLowerCase().includes('bác sĩ') ||
                 (s.name || '').toLowerCase().includes('dr') ||
                 s.specialties?.some(sp => (sp || '').toLowerCase().includes('medical') || (sp || '').toLowerCase().includes('tiêm'))
             );
             return doctors.length > 0 ? doctors : staffList; // Fallback to all if no doctors found
         }
-        
+
         return staffList;
     };
 
@@ -499,7 +501,7 @@ export default function SpaPOS() {
             email: booking.customer.email,
             dob: booking.customer.dob,
         });
-        
+
         // 2. Set Booking ID
         setCurrentBookingId(booking.id);
 
@@ -517,10 +519,10 @@ export default function SpaPOS() {
 
         services.forEach((svc: any) => {
             if (!svc) return;
-            
+
             const serviceItem = items.find(i => i.id === svc.id);
             const staffId = typeof booking.staff === 'string' ? booking.staff : booking.staff?.id;
-            
+
             if (serviceItem) {
                 addToCart({ ...serviceItem, staffId });
             } else {
@@ -560,15 +562,15 @@ export default function SpaPOS() {
 
         // 3. Set Staff Info from Order Tips if available
         if (order.tips && order.tips.length > 0) {
-             const staffIds = order.tips.map((t: any) => typeof t.staff === 'string' ? t.staff : t.staff.id);
-             setInvolvedStaffIds(staffIds);
-             if (staffIds.length === 1) setDefaultStaffId(staffIds[0]);
+            const staffIds = order.tips.map((t: any) => typeof t.staff === 'string' ? t.staff : t.staff.id);
+            setInvolvedStaffIds(staffIds);
+            if (staffIds.length === 1) setDefaultStaffId(staffIds[0]);
         }
 
         // 4. Populate Cart
         const newCart: CartItem[] = order.items.map((item: any) => {
             // Try to find item in catalog to get details like image/category
-            const catalogItem = items.find(i => 
+            const catalogItem = items.find(i =>
                 (item.type === 'service' && i.id === (item.service?.id || item.service)) ||
                 (item.type === 'product' && i.id === (item.product?.id || item.product))
             );
@@ -732,16 +734,16 @@ export default function SpaPOS() {
     const handleQuickCheckIn = async (identifier: string, type: 'phone' | 'qr' | 'nfc') => {
         const typeLabel = type === 'phone' ? 'phone' : type === 'qr' ? 'QR code' : 'NFC Card';
         toast.info(`Searching for ${typeLabel}: ${identifier}`);
-        
+
         try {
             const result = await lookupCustomer(identifier, type);
-            
+
             if (result.success && result.customer) {
                 const cust = result.customer as any;
                 const fullName = cust.fullName || cust.name;
-                
+
                 toast.success(`Customer found: ${fullName}`);
-                
+
                 // Set customer info
                 setCustomerInfo({
                     fullName: fullName,
@@ -780,7 +782,7 @@ export default function SpaPOS() {
 
         // 2. Add items to cart
         const services = Array.isArray(booking.service) ? booking.service : [booking.service];
-        
+
         // Clear cart first? Or append? Let's append for now, but maybe warn user if cart not empty.
         if (cart.length > 0) {
             if (!confirm('Current cart is not empty. Add booking items to current cart?')) {
@@ -819,13 +821,13 @@ export default function SpaPOS() {
     // Format Currency
     const formatCurrency = (amount: number) => {
         const rawCurrency = financeSettings?.currency;
-        const currencyCode = (typeof rawCurrency === 'object' && rawCurrency !== null) 
-            ? (rawCurrency.code || rawCurrency.id || 'CAD') 
+        const currencyCode = (typeof rawCurrency === 'object' && rawCurrency !== null)
+            ? (rawCurrency.code || rawCurrency.id || 'CAD')
             : (rawCurrency || 'CAD');
-        
+
         // Custom formatting to add space
-        const formatted = new Intl.NumberFormat('en-US', { 
-            style: 'currency', 
+        const formatted = new Intl.NumberFormat('en-US', {
+            style: 'currency',
             currency: currencyCode,
             currencyDisplay: 'symbol'
         }).format(amount);
@@ -869,7 +871,7 @@ export default function SpaPOS() {
                 {/* Header */}
                 <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 gap-4 shadow-sm z-20 relative">
                     <div className="flex items-center gap-4 flex-1">
-                        <button 
+                        <button
                             onClick={() => router.push('/webapp/dashboard')}
                             className="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
                             title="Back to Dashboard"
@@ -882,8 +884,8 @@ export default function SpaPOS() {
                                 onClick={() => setActiveTab('menu')}
                                 className={cn(
                                     "px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2",
-                                    activeTab === 'menu' 
-                                        ? "bg-white text-[#0ABAB5] shadow-sm" 
+                                    activeTab === 'menu'
+                                        ? "bg-white text-[#0ABAB5] shadow-sm"
                                         : "text-gray-500 hover:text-gray-700"
                                 )}
                             >
@@ -894,8 +896,8 @@ export default function SpaPOS() {
                                 onClick={() => setActiveTab('bookings')}
                                 className={cn(
                                     "px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2",
-                                    activeTab === 'bookings' 
-                                        ? "bg-white text-[#0ABAB5] shadow-sm" 
+                                    activeTab === 'bookings'
+                                        ? "bg-white text-[#0ABAB5] shadow-sm"
                                         : "text-gray-500 hover:text-gray-700"
                                 )}
                             >
@@ -906,8 +908,8 @@ export default function SpaPOS() {
                                 onClick={() => setActiveTab('calendar')}
                                 className={cn(
                                     "px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2",
-                                    activeTab === 'calendar' 
-                                        ? "bg-white text-[#0ABAB5] shadow-sm" 
+                                    activeTab === 'calendar'
+                                        ? "bg-white text-[#0ABAB5] shadow-sm"
                                         : "text-gray-500 hover:text-gray-700"
                                 )}
                             >
@@ -918,8 +920,8 @@ export default function SpaPOS() {
                                 onClick={() => setActiveTab('orders')}
                                 className={cn(
                                     "px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2",
-                                    activeTab === 'orders' 
-                                        ? "bg-white text-[#0ABAB5] shadow-sm" 
+                                    activeTab === 'orders'
+                                        ? "bg-white text-[#0ABAB5] shadow-sm"
                                         : "text-gray-500 hover:text-gray-700"
                                 )}
                             >
@@ -930,8 +932,8 @@ export default function SpaPOS() {
                                 onClick={() => setActiveTab('checkin')}
                                 className={cn(
                                     "px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2",
-                                    activeTab === 'checkin' 
-                                        ? "bg-white text-[#0ABAB5] shadow-sm" 
+                                    activeTab === 'checkin'
+                                        ? "bg-white text-[#0ABAB5] shadow-sm"
                                         : "text-gray-500 hover:text-gray-700"
                                 )}
                             >
@@ -942,13 +944,13 @@ export default function SpaPOS() {
 
                         <div className="flex items-center gap-2 flex-1">
                             <Search className="w-5 h-5 text-gray-400" />
-                            <input 
-                                type="text" 
+                            <input
+                                type="text"
                                 placeholder={
                                     activeTab === 'menu' ? "Search services or products..." :
-                                    activeTab === 'bookings' ? "Search bookings..." :
-                                    activeTab === 'orders' ? "Search orders..." :
-                                    "Search..."
+                                        activeTab === 'bookings' ? "Search bookings..." :
+                                            activeTab === 'orders' ? "Search orders..." :
+                                                "Search..."
                                 }
                                 className="w-full p-2 outline-none text-lg bg-transparent"
                                 value={searchQuery}
@@ -956,28 +958,28 @@ export default function SpaPOS() {
                             />
                         </div>
                     </div>
-                    
+
                     {activeTab === 'menu' && (
                         <div className="flex items-center gap-2 bg-gray-100 p-1 rounded-lg">
-                            <button 
+                            <button
                                 onClick={() => setSelectedType('all')}
                                 className={cn("px-3 py-1.5 rounded-md text-xs font-medium transition-all", selectedType === 'all' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
                             >
                                 All
                             </button>
-                            <button 
+                            <button
                                 onClick={() => setSelectedType('service')}
                                 className={cn("px-3 py-1.5 rounded-md text-xs font-medium transition-all", selectedType === 'service' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
                             >
                                 Services
                             </button>
-                            <button 
+                            <button
                                 onClick={() => setSelectedType('product')}
                                 className={cn("px-3 py-1.5 rounded-md text-xs font-medium transition-all", selectedType === 'product' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
                             >
                                 Products
                             </button>
-                            <button 
+                            <button
                                 onClick={() => setSelectedType('package')}
                                 className={cn("px-3 py-1.5 rounded-md text-xs font-medium transition-all", selectedType === 'package' ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-900")}
                             >
@@ -1009,8 +1011,8 @@ export default function SpaPOS() {
                                                 onClick={() => setSelectedCategory(cat.id)}
                                                 className={cn(
                                                     "px-4 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap border flex items-center gap-2 flex-shrink-0",
-                                                    selectedCategory === cat.id 
-                                                        ? "bg-[#0ABAB5] text-white border-[#0ABAB5] shadow-md shadow-[#0ABAB5]/20" 
+                                                    selectedCategory === cat.id
+                                                        ? "bg-[#0ABAB5] text-white border-[#0ABAB5] shadow-md shadow-[#0ABAB5]/20"
                                                         : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50 hover:border-[#0ABAB5]/30 hover:text-[#0ABAB5]"
                                                 )}
                                             >
@@ -1019,7 +1021,7 @@ export default function SpaPOS() {
                                             </button>
                                         ))}
                                     </div>
-                                    <button 
+                                    <button
                                         onClick={() => setIsCategoryExpanded(!isCategoryExpanded)}
                                         className="p-2 rounded-full hover:bg-gray-100 text-gray-500 flex-shrink-0 transition-colors"
                                         title={isCategoryExpanded ? "Collapse categories" : "Expand categories"}
@@ -1050,8 +1052,8 @@ export default function SpaPOS() {
                                 ) : (
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                                         {filteredItems.map(item => (
-                                            <div 
-                                                key={item.id}  
+                                            <div
+                                                key={item.id}
                                                 onClick={() => addToCart(item)}
                                                 className="group bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-row md:flex-col h-24 md:h-full"
                                             >
@@ -1100,8 +1102,8 @@ export default function SpaPOS() {
                         <POSOrderList onResume={handleResumeOrder} searchQuery={searchQuery} />
                     ) : (
                         /* Check-in View */
-                        <QuickCheckIn 
-                            onCheckIn={handleQuickCheckIn} 
+                        <QuickCheckIn
+                            onCheckIn={handleQuickCheckIn}
                             onCheckout={handleQuickCheckout}
                             onCreateWalkIn={handleCreateWalkIn}
                             searchQuery={searchQuery}
@@ -1118,7 +1120,7 @@ export default function SpaPOS() {
                         <span className="text-sm text-gray-500">{cart.reduce((acc, item) => acc + item.quantity, 0)} items</span>
                         <span className="text-lg font-bold text-[#0ABAB5]">{formatCurrency(finalTotal)}</span>
                     </div>
-                    <button 
+                    <button
                         onClick={() => setIsCartOpen(true)}
                         className="bg-[#0ABAB5] text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2 shadow-lg shadow-[#0ABAB5]/20"
                     >
@@ -1138,7 +1140,7 @@ export default function SpaPOS() {
                 <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
                     <div className="flex items-center gap-3">
                         {/* Mobile Close Button */}
-                        <button 
+                        <button
                             onClick={() => setIsCartOpen(false)}
                             className="md:hidden p-2 -ml-2 text-gray-500 hover:text-gray-700"
                         >
@@ -1161,7 +1163,7 @@ export default function SpaPOS() {
                     </div>
                     <div className="flex items-center gap-2">
                         {customerInfo.id && (
-                            <button 
+                            <button
                                 onClick={() => setShowWalletModal(true)}
                                 className="p-2 text-[#0ABAB5] hover:bg-[#0ABAB5]/10 rounded-full transition-colors"
                                 title="My Wallet"
@@ -1169,7 +1171,7 @@ export default function SpaPOS() {
                                 <Wallet className="w-5 h-5" />
                             </button>
                         )}
-                        <button 
+                        <button
                             onClick={() => setShowCustomerModal(true)}
                             className="text-[#0ABAB5] text-sm font-medium hover:underline"
                         >
@@ -1205,10 +1207,10 @@ export default function SpaPOS() {
                                             <Trash2 className="w-4 h-4" />
                                         </button>
                                     </div>
-                                    
+
                                     {/* Staff Selection */}
                                     <div className="mt-1">
-                                        <select 
+                                        <select
                                             className="w-full text-xs p-1 border border-gray-200 rounded bg-gray-50 text-gray-600 outline-none focus:border-[#0ABAB5] focus:ring-1 focus:ring-[#0ABAB5]"
                                             value={item.staffId || ''}
                                             onChange={(e) => updateItemStaff(item.id, e.target.value)}
@@ -1227,14 +1229,14 @@ export default function SpaPOS() {
                                     <div className="flex items-center justify-between mt-2">
                                         <span className="text-[#0ABAB5] font-medium">{formatCurrency(item.price * item.quantity)}</span>
                                         <div className="flex items-center gap-3 bg-gray-50 rounded-lg p-1">
-                                            <button 
+                                            <button
                                                 onClick={() => updateQuantity(item.id, -1)}
                                                 className="w-6 h-6 rounded bg-white shadow-sm flex items-center justify-center hover:bg-gray-100"
                                             >
                                                 <Minus className="w-3 h-3" />
                                             </button>
                                             <span className="text-sm font-medium w-4 text-center">{item.quantity}</span>
-                                            <button 
+                                            <button
                                                 onClick={() => updateQuantity(item.id, 1)}
                                                 className="w-6 h-6 rounded bg-white shadow-sm flex items-center justify-center hover:bg-gray-100"
                                             >
@@ -1266,7 +1268,7 @@ export default function SpaPOS() {
                     </div>
 
                     <div className="flex gap-2">
-                        <button 
+                        <button
                             onClick={handleHoldOrder}
                             disabled={cart.length === 0 || isCheckingOut}
                             className="flex-1 py-4 bg-white border border-[#0ABAB5] text-[#0ABAB5] hover:bg-gray-50 disabled:bg-gray-100 disabled:border-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed rounded-xl font-bold text-lg flex items-center justify-center gap-2 transition-all"
@@ -1274,7 +1276,7 @@ export default function SpaPOS() {
                             <PauseCircle className="w-5 h-5" />
                             <span>Hold</span>
                         </button>
-                        <button 
+                        <button
                             onClick={handleCheckout}
                             disabled={cart.length === 0 || isCheckingOut}
                             className="flex-[2] py-4 bg-[#0ABAB5] hover:bg-[#099f9a] disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-xl font-bold text-lg shadow-lg shadow-[#0ABAB5]/20 flex items-center justify-center gap-2 transition-all"
@@ -1305,21 +1307,21 @@ export default function SpaPOS() {
                         <div className="space-y-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     className="w-full p-2 border border-gray-300 rounded-lg outline-none focus:border-[#0ABAB5]"
                                     value={customerInfo.fullName}
-                                    onChange={(e) => setCustomerInfo({...customerInfo, fullName: e.target.value})}
+                                    onChange={(e) => setCustomerInfo({ ...customerInfo, fullName: e.target.value })}
                                 />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
                                 <div className="flex gap-2">
-                                    <input 
-                                        type="text" 
+                                    <input
+                                        type="text"
                                         className="flex-1 p-2 border border-gray-300 rounded-lg outline-none focus:border-[#0ABAB5]"
                                         value={customerInfo.phone}
-                                        onChange={(e) => setCustomerInfo({...customerInfo, phone: e.target.value})}
+                                        onChange={(e) => setCustomerInfo({ ...customerInfo, phone: e.target.value })}
                                         placeholder="Enter phone to search"
                                     />
                                     <button
@@ -1333,23 +1335,23 @@ export default function SpaPOS() {
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Email (Optional)</label>
-                                <input 
-                                    type="email" 
+                                <input
+                                    type="email"
                                     className="w-full p-2 border border-gray-300 rounded-lg outline-none focus:border-[#0ABAB5]"
                                     value={customerInfo.email || ''}
-                                    onChange={(e) => setCustomerInfo({...customerInfo, email: e.target.value})}
+                                    onChange={(e) => setCustomerInfo({ ...customerInfo, email: e.target.value })}
                                 />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Date of Birth (Optional)</label>
-                                <input 
-                                    type="date" 
+                                <input
+                                    type="date"
                                     className="w-full p-2 border border-gray-300 rounded-lg outline-none focus:border-[#0ABAB5]"
                                     value={customerInfo.dob ? format(new Date(customerInfo.dob), 'yyyy-MM-dd') : ''}
-                                    onChange={(e) => setCustomerInfo({...customerInfo, dob: e.target.value ? new Date(e.target.value).toISOString() : undefined})}
+                                    onChange={(e) => setCustomerInfo({ ...customerInfo, dob: e.target.value ? new Date(e.target.value).toISOString() : undefined })}
                                 />
                             </div>
-                            <button 
+                            <button
                                 onClick={() => setShowCustomerModal(false)}
                                 className="w-full py-3 bg-[#0ABAB5] text-white rounded-lg font-bold hover:bg-[#099f9a]"
                             >
@@ -1361,7 +1363,7 @@ export default function SpaPOS() {
             )}
 
             {/* Payment Modal */}
-            <PaymentModal 
+            <PaymentModal
                 isOpen={isPaymentModalOpen}
                 onClose={() => setIsPaymentModalOpen(false)}
                 onConfirm={processPayment}
