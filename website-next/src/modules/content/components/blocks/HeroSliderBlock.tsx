@@ -1,10 +1,10 @@
 import React from 'react';
 import HeroSlider from '@/components/home/HeroSlider';
 import { Media } from '@/payload-types';
-import { 
-  Calendar, 
-  Compass, 
-  ArrowRight, 
+import {
+  Calendar,
+  Compass,
+  ArrowRight,
   Link as LinkIcon,
   Star,
   ShieldCheck,
@@ -17,7 +17,8 @@ type HeroSliderBlockProps = {
   slides: {
     type: 'image' | 'video';
     image?: Media | string;
-    video?: Media | string;
+    video?: Media | string; // Keep for backward compatibility if needed, but config says videoUrl
+    videoUrl?: string;      // Correct field name from config
     title: string;
     highlightText?: string;
     description: string;
@@ -50,9 +51,25 @@ export const HeroSliderBlock: React.FC<HeroSliderBlockProps> = (props) => {
   }
 
   const mappedSlides = slides.map((slide, index) => {
-    const src = slide.type === 'image' 
-      ? (typeof slide.image === 'object' ? slide.image?.url : slide.image)
-      : (typeof slide.video === 'object' ? slide.video?.url : slide.video);
+    // Logic to determine SRC based on type and type-specific fields
+    let src = '';
+
+    if (slide.type === 'image') {
+      if (typeof slide.image === 'object' && slide.image?.url) {
+        src = slide.image.url;
+      } else if (typeof slide.image === 'string') {
+        src = slide.image;
+      }
+    } else if (slide.type === 'video') {
+      // Check videoUrl first (from config), then fallback to video (if media upload was used previously)
+      if (slide.videoUrl) {
+        src = slide.videoUrl;
+      } else if (typeof slide.video === 'object' && slide.video?.url) {
+        src = slide.video.url;
+      } else if (typeof slide.video === 'string') {
+        src = slide.video;
+      }
+    }
 
     const alt = slide.type === 'image'
       ? (typeof slide.image === 'object' ? slide.image?.alt : slide.title)
@@ -111,6 +128,6 @@ export const HeroSliderBlock: React.FC<HeroSliderBlockProps> = (props) => {
       }))
     };
   });
-  
+
   return <HeroSlider initialSlides={mappedSlides as any} />;
 };

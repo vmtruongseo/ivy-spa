@@ -11,6 +11,7 @@ import { LanguageSwitcher } from "@/components/ui/language-switcher"
 import { useSidebar } from "./SidebarProvider"
 import { GlobalSearch } from "@/modules/search/components/GlobalSearch"
 import { QuickSettingsMenu } from "./QuickSettingsMenu"
+import { QuickAccessMenu } from "./QuickAccessMenu"
 
 interface HeaderProps {
   userPreferences?: {
@@ -40,7 +41,7 @@ export function Header({ userPreferences, showSearch = true }: HeaderProps) {
       <div className="flex items-center gap-2">
         <Button
           variant="ghost"
-          size="icon" 
+          size="icon"
           className="md:hidden"
           onClick={toggleMobileSidebar}
         >
@@ -52,9 +53,9 @@ export function Header({ userPreferences, showSearch = true }: HeaderProps) {
 
         {showSearch && (
           <>
-            <Button 
-              variant="outline" 
-              className="w-64 justify-start text-muted-foreground hidden md:inline-flex ml-4" 
+            <Button
+              variant="outline"
+              className="w-64 justify-start text-muted-foreground hidden md:inline-flex ml-4"
               onClick={() => setIsSearchOpen(true)}
             >
               <Search className="mr-2 h-4 w-4" />
@@ -77,6 +78,7 @@ export function Header({ userPreferences, showSearch = true }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-2">
+        <QuickAccessMenu />
         <QuickSettingsMenu />
         <LanguageSwitcher />
         <Button
