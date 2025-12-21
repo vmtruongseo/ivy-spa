@@ -4,16 +4,26 @@
  * Example: node tools/sync-db.js mongodb://localhost/cms mongodb+srv://user:pass@cluster.mongodb.net/cms
  */
 
-const { MongoClient } = require('mongodb');
+import { MongoClient } from 'mongodb';
+import 'dotenv/config';
 
 async function syncDB() {
     const args = process.argv.slice(2);
     const sourceUri = args[0] || process.env.DATABASE_URI; // Default to local from env if not passed
-    const targetUri = args[1];
+    const targetUri = args[1] || process.env.ATLAS_URI;
 
     if (!sourceUri || !targetUri) {
+        console.error('❌ Error: Missing Connection URIs');
         console.error('Usage: node tools/sync-db.js <source_uri> <target_uri>');
+        console.error('   OR set DATABASE_URI and ATLAS_URI in .env');
         console.log('Example: node tools/sync-db.js mongodb://localhost:27017/ivyspa-cms "mongodb+srv://user:pass@.../"');
+        process.exit(1);
+    }
+
+    // Validate URIs simply
+    if (targetUri.includes('...')) {
+        console.error('❌ Error: It looks like you are using a placeholder "..." in your connection string.');
+        console.error('Please replace it with your actual MongoDB Atlas connection string.');
         process.exit(1);
     }
 

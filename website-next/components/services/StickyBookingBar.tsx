@@ -33,7 +33,7 @@ export function StickyBookingBar({ serviceName, price, serviceId }: StickyBookin
   }, []);
 
   return (
-    <div 
+    <div
       className={cn(
         "fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] z-50 transition-transform duration-300 transform pb-[env(safe-area-inset-bottom)]",
         isVisible ? "translate-y-0" : "translate-y-full"
@@ -41,19 +41,19 @@ export function StickyBookingBar({ serviceName, price, serviceId }: StickyBookin
     >
       <div className="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
         <div className="hidden md:block">
-          <h3 className="font-playfair font-bold text-spa-ink text-lg">{serviceName}</h3>
-          <p className="text-spa-primary font-bold">{format(price)}</p>
+          <h3 className="font-playfair font-bold text-ivy-ink text-lg">{serviceName}</h3>
+          <p className="text-ivy-primary font-bold">{format(price)}</p>
         </div>
-        
+
         <div className="flex items-center gap-4 w-full md:w-auto">
           <div className="md:hidden flex-1">
-            <p className="font-playfair font-bold text-spa-ink text-sm truncate">{serviceName}</p>
-            <p className="text-spa-primary font-bold text-sm">{format(price)}</p>
+            <p className="font-playfair font-bold text-ivy-ink text-sm truncate">{serviceName}</p>
+            <p className="text-ivy-primary font-bold text-sm">{format(price)}</p>
           </div>
-          
-          <Button 
+
+          <Button
             onClick={() => openBooking(undefined, serviceId)}
-            className="bg-spa-primary hover:bg-spa-ink text-white rounded-full px-6 py-6 font-bold shadow-lg flex-shrink-0"
+            className="bg-ivy-primary hover:bg-ivy-ink text-white rounded-full px-6 py-6 font-bold shadow-lg flex-shrink-0"
           >
             <Calendar className="w-5 h-5 mr-2" />
             Đặt Lịch Ngay

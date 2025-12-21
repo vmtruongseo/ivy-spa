@@ -32,7 +32,7 @@ const extractTextFromLexical = (node: any): string => {
     return node.children.map(extractTextFromLexical).join('');
   }
   if (node.root && node.root.children) {
-     return node.root.children.map(extractTextFromLexical).join('');
+    return node.root.children.map(extractTextFromLexical).join('');
   }
   return '';
 };
@@ -183,7 +183,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         sort: '-date',
         locale: 'all'
       });
-      
+
       reviews = reviewDocs.map((r: any) => ({
         id: r.id,
         reviewerName: r.reviewerName,
@@ -209,7 +209,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       if (service.categoryId) {
         const { docs: relatedDocs } = await payload.find({
           collection: 'services',
-          where: { 
+          where: {
             and: [
               { category: { equals: service.categoryId } },
               { id: { not_equals: service.id } }
@@ -222,6 +222,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         relatedServices = relatedDocs.map((d: any) => ({
           id: d.id,
           categoryId: typeof d.category === 'object' ? d.category?.id : d.category,
+          category: typeof d.category === 'object' ? d.category : undefined,
           name: d.name,
           image: d.image?.url || d.imageUrl || '',
           duration: d.duration || 60,
@@ -257,25 +258,25 @@ export default async function ServiceDetailPage({ params }: Props) {
   // If it's a string (from some legacy data or misconfiguration), we normalize it
   const normalizedService = {
     ...service,
-    name: typeof service.name === 'string' 
-      ? { vi: service.name, en: service.name } 
+    name: typeof service.name === 'string'
+      ? { vi: service.name, en: service.name }
       : service.name
   };
 
   return (
     <main className="min-h-screen bg-spa-body">
-      <ServiceDetailBreadcrumb 
-        categoryName={categoryName} 
+      <ServiceDetailBreadcrumb
+        categoryName={categoryName}
         categorySlug={categorySlug}
-        serviceName={normalizedService.name.vi} 
+        serviceName={normalizedService.name.vi}
       />
-      
+
       <ServiceDetail service={normalizedService} />
-      
+
       <div id="service-overview">
         <ServiceOverview service={normalizedService} />
       </div>
-      
+
       <ServiceDetailTabs />
 
       <ServiceBenefits benefits={normalizedService.benefits} />
@@ -289,7 +290,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <ServicePricing service={normalizedService} />
 
       <ServiceReviews reviews={reviews} />
-      
+
       {aftercare && <AftercareWrapper data={aftercare} />}
 
       <ServiceFAQ faqs={normalizedService.faqs} />
@@ -297,13 +298,13 @@ export default async function ServiceDetailPage({ params }: Props) {
       <RelatedServices services={relatedServices} currentServiceId={service.id} />
 
       <ServiceBottomCTA />
-      
+
       <PreFooterCTA />
 
-      <StickyBookingBar 
-        serviceName={normalizedService.name.vi} 
-        price={normalizedService.price} 
-        serviceId={normalizedService.id} 
+      <StickyBookingBar
+        serviceName={normalizedService.name.vi}
+        price={normalizedService.price}
+        serviceId={normalizedService.id}
       />
     </main>
   );
