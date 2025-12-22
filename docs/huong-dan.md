@@ -4,10 +4,14 @@
 Tài liệu này hướng dẫn các quy trình nghiệp vụ cơ bản dành cho Quản lý và Nhân viên vận hành hệ thống.
 
 ---
+**Lưu ý:**
+* `https://ivy-spa-platform.up.railway.app/webapp` (Link phát triển/Demo)
+* `https://ivy-spa-platform.up.railway.app/kiosk` (Link phát triển/Demo)
+
 
 ## 1. Truy cập & Đăng nhập
 
-*   **Trang quản trị (Admin Portal):** `https://ivybeautyandspa.ca/webapp`
+*   **Trang quản trị (Admin Portal):** `https://ivybeautyandspa.ca/webapp` (chính thức)
     *   Dùng để quản lý toàn bộ dữ liệu: Dịch vụ, Sản phẩm, Danh mục, Đơn hàng, Booking, Khách hàng.
 *   **Tài khoản:** (Xem file đính kèm `account_credentials.md` hoặc liên hệ quản trị viên)
 
@@ -287,5 +291,100 @@ Thay đổi banner/video hiển thị trên trang chủ website:
 
 ---
 
+## 📋 NEXT STEPS (Cần khách hàng cung cấp)
+
+Để hoàn tất cấu hình hệ thống, vui lòng chuẩn bị và gửi các thông tin sau:
+
+### 1. Danh sách Dịch vụ & Sản phẩm
+
+| Yêu cầu | Chi tiết |
+|---------|----------|
+| **Định dạng** | File Excel (`.xlsx`, `.xls`) hoặc CSV (`.csv`) |
+| **Nội dung** | Tên dịch vụ, Giá, Thời gian, Mô tả, Danh mục |
+| **Mẫu file** | [Tải mẫu tại đây](/templates/services-template.xlsx) hoặc Export từ hệ thống |
+
+> **Lưu ý:** Có thể export danh sách hiện có từ `/webapp/services` → **Export CSV**, chỉnh sửa và import lại.
+
+---
+
+### 2. Cấu hình Email SMTP
+
+Để hệ thống gửi được email xác nhận booking, nhắc lịch, hóa đơn...
+
+| Thông tin cần | Ví dụ (Gmail) |
+|---------------|---------------|
+| **SMTP Host** | `smtp.gmail.com` |
+| **SMTP Port** | `587` (TLS) hoặc `465` (SSL) |
+| **Email** | `ivyspa.notification@gmail.com` |
+| **Password/App Password** | Mật khẩu ứng dụng (App Password) |
+
+> **Hướng dẫn tạo App Password Gmail:**
+> 1. Đăng nhập Google Account → Security
+> 2. Bật 2-Step Verification
+> 3. Vào App Passwords → Tạo mật khẩu cho "Mail"
+> 4. Copy mật khẩu 16 ký tự và gửi cho đội kỹ thuật
+
+**Các dịch vụ email khác hỗ trợ:** Mailgun, SendGrid, Amazon SES, Outlook/Office 365
+
+---
+
+### 3. Tài khoản Mạng xã hội (Omnichannel)
+
+Để đồng bộ tất cả kênh tư vấn vào **Customer Support Center**:
+
+| Kênh | Thông tin cần cung cấp |
+|------|------------------------|
+| **Facebook Page** | Thêm `ivyspa.support@email.com` làm Admin của Page |
+| **Instagram Business** | Kết nối với Facebook Page, share quyền truy cập |
+| **Zalo OA** | Mời tài khoản kỹ thuật làm Admin |
+| **Website Live Chat** | Tự động tích hợp (không cần thêm) |
+| **Email Support** | Forward email đến `support@ivybeautyandspa.ca` |
+
+> **Lợi ích Omnichannel:**
+> - Tất cả tin nhắn từ Facebook, Instagram, Zalo, Website, Email → 1 nơi duy nhất
+> - Lịch sử chat đồng bộ với hồ sơ khách hàng
+> - Phân công nhân viên trả lời theo ca làm việc
+> - Báo cáo thời gian phản hồi, độ hài lòng khách hàng
+
+---
+
+### 4. Checklist hoàn tất
+
+- [ ] Gửi file danh sách dịch vụ (Excel/CSV)
+- [ ] Gửi thông tin SMTP email
+- [ ] Share quyền Admin Facebook Page
+- [ ] Kết nối Instagram Business
+- [ ] Mời Admin Zalo OA (nếu có)
+- [ ] Xác nhận domain email forward
+
+---
+
+### 5. Sử dụng & Feedback các tính năng
+
+Sau khi hệ thống được cấu hình, vui lòng kiểm tra và phản hồi về các tính năng:
+
+| Tính năng | Checklist kiểm tra |
+|-----------|-------------------|
+| **Booking Online** | Đặt lịch thử → Nhận email xác nhận → Check-in → Thanh toán |
+| **POS (Bán hàng)** | Tạo đơn hàng → Thêm dịch vụ/sản phẩm → Thanh toán → In hóa đơn |
+| **Quản lý Kho** | Nhập hàng → Xuất hàng → Kiểm tra tồn kho |
+| **Email Marketing** | Tạo chiến dịch → Gửi test → Xem báo cáo mở/click |
+| **Omnichannel Chat** | Gửi tin nhắn từ Facebook/Zalo → Kiểm tra trong Webapp |
+| **Báo cáo** | Xem Dashboard → Export báo cáo → Kiểm tra số liệu |
+
+**Cách gửi Feedback:**
+
+1. **Trong hệ thống:** Nhấn nút **"Feedback"** (góc phải màn hình) hoặc vào `/webapp/support`
+2. **Email:** Gửi email đến `support@ivybeautyandspa.ca` với tiêu đề `[FEEDBACK] <Tên tính năng>`
+3. **Ghi chú:** Mô tả rõ:
+   - Tính năng đang sử dụng
+   - Vấn đề gặp phải (nếu có)
+   - Đề xuất cải tiến
+
+> **Lưu ý:** Mọi feedback sẽ được xem xét và cập nhật trong phiên bản tiếp theo.
+
+---
+
 **Cần hỗ trợ?**
 Liên hệ đội ngũ kỹ thuật hoặc truy cập `/webapp/support` để gửi yêu cầu.
+
