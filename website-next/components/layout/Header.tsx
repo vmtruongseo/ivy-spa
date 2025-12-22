@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -34,14 +34,39 @@ export function Header({ menuData }: HeaderProps) {
   const { language, setLanguage } = useLanguage();
   const { items, openCart } = useCart();
   const { theme, setTheme } = useTheme();
-  const { 
-    isSearchOpen, openSearch, closeSearch, 
-    isMobileMenuOpen, openMobileMenu, closeMobileMenu, toggleMobileMenu 
+  const {
+    isSearchOpen, openSearch, closeSearch,
+    isMobileMenuOpen, openMobileMenu, closeMobileMenu, toggleMobileMenu
   } = useUI();
-  
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
+  const menuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Clear timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (menuTimeoutRef.current) {
+        clearTimeout(menuTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  // Menu hover handlers with delay
+  const handleMenuEnter = useCallback((menuId: string) => {
+    if (menuTimeoutRef.current) {
+      clearTimeout(menuTimeoutRef.current);
+      menuTimeoutRef.current = null;
+    }
+    setActiveMenu(menuId);
+  }, []);
+
+  const handleMenuLeave = useCallback(() => {
+    menuTimeoutRef.current = setTimeout(() => {
+      setActiveMenu(null);
+    }, 150); // 150ms delay before closing
+  }, []);
 
   const pathname = usePathname();
   const isHome = pathname === '/' || pathname === '/home';
@@ -51,10 +76,10 @@ export function Header({ menuData }: HeaderProps) {
 
   // Resolve dynamic menu items if available
   const currentMenuData = menuData?.[displayLanguage as 'vi' | 'en'] || menuData?.en;
-  
+
   const navItems = currentMenuData?.items?.map((item, index) => {
     // Try to find matching config for Mega Menu by label (case insensitive)
-    const configItem = MENU_CONFIG.mainNav.find(c => 
+    const configItem = MENU_CONFIG.mainNav.find(c =>
       c.label[displayLanguage as 'vi' | 'en']?.toLowerCase() === item.label?.toLowerCase()
     );
 
@@ -72,12 +97,12 @@ export function Header({ menuData }: HeaderProps) {
   }, []);
 
   useEffect(() => {
-    console.log('Header State:', { 
+    console.log('Header State:', {
       pathname,
-      isHome, 
-      isScrolled, 
-      activeMenu, 
-      isTransparent: isHome && !isScrolled && !activeMenu 
+      isHome,
+      isScrolled,
+      activeMenu,
+      isTransparent: isHome && !isScrolled && !activeMenu
     });
   }, [pathname, isHome, isScrolled, activeMenu]);
 
@@ -102,13 +127,13 @@ export function Header({ menuData }: HeaderProps) {
   const renderNav = (isCompact: boolean) => (
     <nav className={cn("flex items-center relative", isCompact ? "gap-6" : "gap-8")}>
       {navItems.map((item) => (
-        <div 
+        <div
           key={item.id}
           className="group relative h-full flex items-center"
-          onMouseEnter={() => setActiveMenu(item.id)}
-          onMouseLeave={() => setActiveMenu(null)}
+          onMouseEnter={() => handleMenuEnter(item.id)}
+          onMouseLeave={handleMenuLeave}
         >
-          <Link 
+          <Link
             href={item.href}
             className={cn(
               "relative py-2 text-sm font-montserrat font-semibold uppercase tracking-wider transition-colors",
@@ -118,7 +143,7 @@ export function Header({ menuData }: HeaderProps) {
             )}
           >
             {typeof item.label === 'string' ? item.label : item.label[language as 'vi' | 'en']}
-            <span 
+            <span
               className={cn(
                 "absolute left-0 w-full h-0.5 transform origin-center transition-transform duration-300",
                 "-bottom-1",
@@ -135,45 +160,45 @@ export function Header({ menuData }: HeaderProps) {
   );
 
   return (
-    <header 
+    <header
       className={cn(
         "z-50 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] border-b",
         isHome ? "absolute top-0 left-0 right-0" : "fixed top-0 left-0 right-0",
-        isTransparent 
-          ? "bg-transparent border-transparent text-white" 
+        isTransparent
+          ? "bg-transparent border-transparent text-white"
           : "bg-white/95 backdrop-blur-md border-gray-100 text-ivy-text-secondary shadow-sm",
         isScrolled ? "py-2" : "py-4"
       )}
-      onMouseLeave={() => setActiveMenu(null)}
+      onMouseLeave={handleMenuLeave}
     >
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex flex-col w-full">
-          
+
           {/* Top Row: Left Action + Logo/Menu + Right Action */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 w-full">
-            
+
             {/* Left Actions */}
             <div className="flex items-center justify-start gap-4">
               {/* Desktop/Mobile Left Actions: Language & Theme */}
               <div className="flex items-center gap-2">
-                <button 
+                <button
                   onClick={() => setLanguage(language === 'vi' ? 'en' : 'vi')}
                   className={cn(
                     "p-2 transition-colors rounded-full flex items-center gap-1",
-                    isTransparent 
-                      ? "text-white hover:text-white hover:bg-white/20" 
+                    isTransparent
+                      ? "text-white hover:text-white hover:bg-white/20"
                       : "text-ivy-text-secondary hover:text-ivy-primary hover:bg-gray-50"
                   )}
                 >
                   <Globe className="w-5 h-5" />
                   <span className="text-xs font-medium uppercase hidden sm:inline" suppressHydrationWarning>{language}</span>
                 </button>
-                <button 
+                <button
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                   className={cn(
                     "p-2 transition-colors rounded-full",
-                    isTransparent 
-                      ? "text-white hover:text-white hover:bg-white/20" 
+                    isTransparent
+                      ? "text-white hover:text-white hover:bg-white/20"
                       : "text-ivy-text-secondary hover:text-ivy-primary hover:bg-gray-50"
                   )}
                 >
@@ -185,16 +210,16 @@ export function Header({ menuData }: HeaderProps) {
             {/* Center: Logo (Default) OR Menu (Scrolled) */}
             <div className="flex flex-col items-center justify-center transition-all duration-500">
               {/* Logo - Visible when !isScrolled */}
-              <div 
+              <div
                 className={cn(
                   "transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] flex justify-center items-center",
                   isScrolled ? "h-0 w-0 opacity-0 overflow-hidden" : "h-[48px] w-auto opacity-100"
                 )}
               >
                 <Link href="/" className="block h-full relative">
-                  <Image 
-                    src="/assets/images/logo.svg" 
-                    alt="IVY Beauty & Spa" 
+                  <Image
+                    src="/assets/images/logo.svg"
+                    alt="IVY Beauty & Spa"
                     width={0}
                     height={0}
                     sizes="(max-width: 768px) 100px, 200px"
@@ -205,8 +230,8 @@ export function Header({ menuData }: HeaderProps) {
                     style={{
                       width: 'auto',
                       height: '100%',
-                      filter: isTransparent 
-                        ? 'brightness(0) saturate(100%) invert(67%) sepia(30%) saturate(1085%) hue-rotate(358deg) brightness(92%) contrast(87%)' 
+                      filter: isTransparent
+                        ? 'brightness(0) saturate(100%) invert(67%) sepia(30%) saturate(1085%) hue-rotate(358deg) brightness(92%) contrast(87%)'
                         : 'none'
                     }}
                     priority
@@ -225,24 +250,24 @@ export function Header({ menuData }: HeaderProps) {
 
             {/* Right Actions */}
             <div className="flex items-center gap-4 justify-end">
-              <button 
+              <button
                 onClick={openSearch}
                 className={cn(
                   "p-2 transition-colors rounded-full",
-                  isTransparent 
-                    ? "text-white hover:text-white hover:bg-white/20" 
+                  isTransparent
+                    ? "text-white hover:text-white hover:bg-white/20"
                     : "text-ivy-text-secondary hover:text-ivy-primary hover:bg-gray-50"
                 )}
               >
                 <Search className="w-5 h-5" />
               </button>
-              
-              <button 
+
+              <button
                 onClick={openCart}
                 className={cn(
                   "p-2 transition-colors rounded-full relative",
-                  isTransparent 
-                    ? "text-white hover:text-white hover:bg-white/20" 
+                  isTransparent
+                    ? "text-white hover:text-white hover:bg-white/20"
                     : "text-ivy-text-secondary hover:text-ivy-primary hover:bg-gray-50"
                 )}
               >
@@ -254,9 +279,9 @@ export function Header({ menuData }: HeaderProps) {
                 )}
               </button>
 
-              <Button 
-                variant={isTransparent ? "outline" : "primary"} 
-                size="sm" 
+              <Button
+                variant={isTransparent ? "outline" : "primary"}
+                size="sm"
                 onClick={() => openBooking()}
                 className={cn(
                   "hidden lg:flex rounded-full px-6",
@@ -268,7 +293,7 @@ export function Header({ menuData }: HeaderProps) {
 
               {/* Mobile Menu Toggle */}
               <div className="lg:hidden">
-                <button 
+                <button
                   onClick={toggleMobileMenu}
                   className={cn(
                     "p-2 transition-colors",
@@ -294,22 +319,22 @@ export function Header({ menuData }: HeaderProps) {
 
       {/* Full Width Mega Menu Container */}
       {activeMegaMenu && activeMenu && (
-        <div 
+        <div
           className="absolute top-full left-0 w-full"
-          onMouseEnter={() => setActiveMenu(activeMenu)}
-          onMouseLeave={() => setActiveMenu(null)}
+          onMouseEnter={() => handleMenuEnter(activeMenu)}
+          onMouseLeave={handleMenuLeave}
         >
-          <MegaMenu 
-            data={activeMegaMenu} 
-            isVisible={true} 
+          <MegaMenu
+            data={activeMegaMenu}
+            isVisible={true}
           />
         </div>
       )}
 
       {/* Mobile Menu */}
-      <MobileMenu 
-        isOpen={isMobileMenuOpen} 
-        onClose={closeMobileMenu} 
+      <MobileMenu
+        isOpen={isMobileMenuOpen}
+        onClose={closeMobileMenu}
       />
 
       {/* Global Features */}
