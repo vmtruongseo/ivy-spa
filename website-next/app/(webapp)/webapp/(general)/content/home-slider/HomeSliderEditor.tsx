@@ -174,12 +174,25 @@ function SortableSlide({
                       <Label className="text-xs text-gray-500 flex items-center gap-2">
                         External URL (Optional) <Globe className="w-3 h-3 text-gray-400" />
                       </Label>
-                      <Input
-                        value={getLoc(slide.imageUrl)}
-                        onChange={(e) => handleUpdateSlide(index, 'imageUrl', e.target.value, true)}
-                        placeholder="https://..."
-                        className="mt-1"
-                      />
+                      <div className="flex gap-2 mt-1">
+                        <Input
+                          value={getLoc(slide.imageUrl) || ''}
+                          onChange={(e) => handleUpdateSlide(index, 'imageUrl', e.target.value, true)}
+                          placeholder="https://..."
+                          className="flex-1"
+                        />
+                        {getLoc(slide.imageUrl) && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="text-red-500 hover:text-red-700 hover:bg-red-50 px-2"
+                            onClick={() => handleUpdateSlide(index, 'imageUrl', '', true)}
+                          >
+                            Clear
+                          </Button>
+                        )}
+                      </div>
                     </div>
                     {/* Preview for uploaded image */}
                     {getLoc(slide.image) && typeof getLoc(slide.image) !== 'string' && (getLoc(slide.image) as unknown as Media).url && (

@@ -2190,6 +2190,13 @@ export interface Page {
             blockType: 'contactForm';
           }
         | {
+            /**
+             * Choose to use the global home slider content or define custom slides for this block.
+             */
+            source?: ('global' | 'inline') | null;
+            /**
+             * Define custom slides for this block instance.
+             */
             slides?:
               | {
                   type: 'image' | 'video';
@@ -2699,6 +2706,13 @@ export interface Page {
                             blockType: 'contactForm';
                           }
                         | {
+                            /**
+                             * Choose to use the global home slider content or define custom slides for this block.
+                             */
+                            source?: ('global' | 'inline') | null;
+                            /**
+                             * Define custom slides for this block instance.
+                             */
                             slides?:
                               | {
                                   type: 'image' | 'video';
@@ -3196,6 +3210,13 @@ export interface Block {
             blockType: 'contactLocations';
           }
         | {
+            /**
+             * Choose to use the global home slider content or define custom slides for this block.
+             */
+            source?: ('global' | 'inline') | null;
+            /**
+             * Define custom slides for this block instance.
+             */
             slides?:
               | {
                   type: 'image' | 'video';
@@ -6796,6 +6817,7 @@ export interface PagesSelect<T extends boolean = true> {
         heroSlider?:
           | T
           | {
+              source?: T;
               slides?:
                 | T
                 | {
@@ -7298,6 +7320,7 @@ export interface PagesSelect<T extends boolean = true> {
                           heroSlider?:
                             | T
                             | {
+                                source?: T;
                                 slides?:
                                   | T
                                   | {
@@ -7780,6 +7803,7 @@ export interface BlocksSelect<T extends boolean = true> {
         heroSlider?:
           | T
           | {
+              source?: T;
               slides?:
                 | T
                 | {

@@ -345,8 +345,6 @@ const mapPayloadToSlides = (slides: any[]): SlideData[] | undefined => {
   if (!slides || !Array.isArray(slides)) return undefined;
 
   return slides.map((slide, index) => {
-    const defaultSlide = DEFAULT_SLIDES[index % DEFAULT_SLIDES.length];
-
     const getSrc = (locale: 'en' | 'vi') => {
       // Helper to try all locales for a value
       const getAnyLocale = (val: any) => {
@@ -360,12 +358,11 @@ const mapPayloadToSlides = (slides: any[]): SlideData[] | undefined => {
 
       const vidUrl = getAnyLocale(slide.videoUrl) || getAnyLocale(slide.externalVideoUrl);
 
-      const defaultSrc = typeof defaultSlide.src === 'string' ? defaultSlide.src : (defaultSlide.src as any)[locale];
-
       if (slide.type === 'image') {
-        return imgUpload || imgUrl || defaultSrc;
+        // Prioritize uploaded image, then external URL
+        return imgUpload || imgUrl || '';
       } else {
-        return vidUrl || defaultSrc;
+        return vidUrl || '';
       }
     };
 
@@ -376,21 +373,21 @@ const mapPayloadToSlides = (slides: any[]): SlideData[] | undefined => {
 
     return {
       id: index + 1,
-      type: slide.type || defaultSlide.type,
+      type: slide.type || 'image',
       src: src,
-      alt: slide.title || defaultSlide.alt,
-      title: slide.title || defaultSlide.title,
-      highlightText: slide.highlightText,
-      description: slide.description || defaultSlide.description,
+      alt: slide.title || '',
+      title: slide.title || '',
+      highlightText: slide.highlightText || '',
+      description: slide.description || '',
       primaryAction: {
-        label: slide.primaryAction?.label || defaultSlide.primaryAction.label,
+        label: slide.primaryAction?.label || '',
         type: slide.primaryAction?.type || 'button',
         action: slide.primaryAction?.type === 'booking' ? 'booking' : undefined,
         href: slide.primaryAction?.url || '#',
         icon: <Calendar className="w-5 h-5" />
       },
       secondaryAction: {
-        label: slide.secondaryAction?.label || defaultSlide.secondaryAction.label,
+        label: slide.secondaryAction?.label || '',
         type: slide.secondaryAction?.type || 'link',
         action: slide.secondaryAction?.type === 'booking' ? 'booking' : undefined,
         href: slide.secondaryAction?.url || '#',
