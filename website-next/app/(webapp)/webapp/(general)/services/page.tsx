@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { FolderOpen } from 'lucide-react';
 import { DataExportImport } from '@/components/ui/data-export-import';
-import { getAllServices } from './actions';
+import { getAllServices, importServices } from './actions';
 
 export const metadata: Metadata = {
   title: 'Services Management | IVY Webapp',
@@ -107,6 +107,8 @@ export default async function ServicesPage({
           <DataExportImport
             filename="services_export"
             fetchData={getAllServices}
+            allowImport={true}
+            onImport={importServices}
           />
           <Link href="/webapp/services/categories">
             <Button variant="outline">

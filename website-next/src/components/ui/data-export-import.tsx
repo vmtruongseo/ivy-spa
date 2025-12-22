@@ -11,7 +11,7 @@ interface DataExportImportProps {
     data?: any[]
     columns?: string[]
     filename?: string
-    onImport?: (data: any[]) => Promise<void>
+    onImport?: (data: any[]) => Promise<void | { success?: boolean; count?: number; errors?: any[], error?: string }>
     allowImport?: boolean
     fetchData?: () => Promise<any[] | { data?: any[], success?: boolean, error?: string }>
 }
@@ -90,8 +90,19 @@ export function DataExportImport({
             })
 
             if (onImport) {
-                await onImport(records)
-                toast.success(`Imported ${records.length} records.`)
+                const result = await onImport(records)
+                if (result && typeof result === 'object' && result.success) {
+                    if (result.errors && result.errors.length > 0) {
+                        toast.success(`Imported ${result.count} records. ${result.errors.length} failed.`)
+                        result.errors.forEach((err: string) => toast.error(err))
+                    } else {
+                        toast.success(`Imported ${result.count || records.length} records.`)
+                    }
+                } else if (result && typeof result === 'object' && result.error) {
+                    toast.error(result.error)
+                } else {
+                    toast.success(`Imported ${records.length} records.`)
+                }
             }
         } catch (error) {
             console.error("Import failed:", error)

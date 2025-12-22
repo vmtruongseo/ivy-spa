@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { FolderOpen } from 'lucide-react';
 import { DataExportImport } from '@/components/ui/data-export-import';
-import { getAllProducts } from './actions';
+import { getAllProducts, importProducts } from './actions';
 
 export const metadata: Metadata = {
   title: 'Products Management | IVY Webapp',
@@ -111,6 +111,8 @@ export default async function ProductsPage({
           <DataExportImport
             filename="products_export"
             fetchData={getAllProducts}
+            allowImport={true}
+            onImport={importProducts}
           />
           <Link href="/webapp/products/categories">
             <Button variant="outline">
