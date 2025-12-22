@@ -1,4 +1,5 @@
 import { Block } from 'payload';
+import { baseBlockSettings } from '../fields/baseBlockSettings';
 
 export const HeroBlock: Block = {
   slug: 'hero',
@@ -24,5 +25,6 @@ export const HeroBlock: Block = {
       relationTo: 'media',
       required: true,
     },
+    baseBlockSettings,
   ],
 };

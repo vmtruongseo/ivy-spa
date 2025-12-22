@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { 
-  LayoutGrid, List as ListIcon, MoreHorizontal, 
-  User, Phone, Mail, Star, History, Edit, Trash, CheckSquare 
+import {
+  LayoutGrid, List as ListIcon, MoreHorizontal,
+  User, Phone, Mail, Star, History, Edit, Trash, CheckSquare
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,9 +18,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent } from "@/components/ui/card";
 import SearchInput from "@/components/admin/SearchInput";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { cn } from '@/lib/utils';
 import { bulkDeleteCustomers } from '../actions';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Cake, DollarSign, Sparkles, Users } from 'lucide-react';
 
 interface Customer {
   id: string;
@@ -37,12 +39,16 @@ interface CustomerListClientProps {
   data: Customer[];
   totalPages: number;
   currentPage: number;
+  totalItems: number;
+  itemsPerPage: number;
 }
 
 export default function CustomerListClient({
   data,
   totalPages,
   currentPage,
+  totalItems,
+  itemsPerPage,
 }: CustomerListClientProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -68,7 +74,7 @@ export default function CustomerListClient({
 
   const handleBulkDelete = async () => {
     if (!confirm(`Are you sure you want to delete ${selectedIds.length} customers?`)) return;
-    
+
     try {
       const result = await bulkDeleteCustomers(selectedIds);
       if (result.success) {
@@ -87,8 +93,34 @@ export default function CustomerListClient({
     router.push(`/webapp/customers/${id}`);
   };
 
+  const currentSegment = searchParams.get('segment') || 'all';
+
+  const handleSegmentChange = (value: string) => {
+    const params = new URLSearchParams(searchParams);
+    if (value === 'all') params.delete('segment');
+    else params.set('segment', value);
+    params.set('page', '1'); // Reset pagination
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
   return (
     <div className="space-y-6">
+      <Tabs value={currentSegment} onValueChange={handleSegmentChange} className="w-full">
+        <TabsList className="grid w-full grid-cols-4 lg:w-[600px]">
+          <TabsTrigger value="all" className="flex items-center gap-2">
+            <Users className="w-4 h-4" /> All
+          </TabsTrigger>
+          <TabsTrigger value="new" className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4" /> New
+          </TabsTrigger>
+          <TabsTrigger value="top-spender" className="flex items-center gap-2">
+            <DollarSign className="w-4 h-4" /> Top Spender
+          </TabsTrigger>
+          <TabsTrigger value="birthday" className="flex items-center gap-2">
+            <Cake className="w-4 h-4" /> Birthday
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
       {/* Bulk Actions Bar */}
       {selectedIds.length > 0 && (
         <div className="bg-ivy-primary/10 border border-ivy-primary/20 p-4 rounded-lg flex items-center justify-between animate-in fade-in slide-in-from-top-2">
@@ -101,8 +133,8 @@ export default function CustomerListClient({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Button 
-              variant="destructive" 
+            <Button
+              variant="destructive"
               size="sm"
               onClick={handleBulkDelete}
               className="gap-2"
@@ -139,7 +171,7 @@ export default function CustomerListClient({
               <LayoutGrid className="h-4 w-4" />
             </Button>
           </div>
-          
+
           <Button className="bg-ivy-primary hover:bg-ivy-primary/90 text-white" onClick={() => router.push('/admin/collections/customers/create')}>
             <User className="w-4 h-4 mr-2" />
             Add Customer
@@ -155,7 +187,7 @@ export default function CustomerListClient({
               <thead className="bg-gray-50 text-gray-500 font-medium border-b">
                 <tr>
                   <th className="p-4 w-[50px]">
-                    <Checkbox 
+                    <Checkbox
                       checked={selectedIds.length === data.length && data.length > 0}
                       onCheckedChange={toggleSelectAll}
                     />
@@ -169,12 +201,12 @@ export default function CustomerListClient({
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {data.length === 0 ? (
-                   <tr><td colSpan={6} className="p-8 text-center text-gray-500">No customers found.</td></tr>
+                  <tr><td colSpan={6} className="p-8 text-center text-gray-500">No customers found.</td></tr>
                 ) : (
                   data.map(customer => (
                     <tr key={customer.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => handleViewDetails(customer.id)}>
                       <td className="p-4" onClick={(e) => e.stopPropagation()}>
-                        <Checkbox 
+                        <Checkbox
                           checked={selectedIds.includes(customer.id)}
                           onCheckedChange={() => toggleSelectOne(customer.id)}
                         />
@@ -245,8 +277,8 @@ export default function CustomerListClient({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {data.map(customer => (
-            <Card 
-              key={customer.id} 
+            <Card
+              key={customer.id}
               className="hover:shadow-md transition-shadow cursor-pointer"
               onClick={() => handleViewDetails(customer.id)}
             >
@@ -259,7 +291,7 @@ export default function CustomerListClient({
                     {customer.status || 'Active'}
                   </Badge>
                 </div>
-                
+
                 <h3 className="font-bold text-lg mb-1">{customer.fullName || 'Guest'}</h3>
                 <div className="space-y-2 text-sm text-gray-600 mb-4">
                   <div className="flex items-center gap-2">
@@ -287,7 +319,13 @@ export default function CustomerListClient({
         </div>
       )}
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

@@ -36,7 +36,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
               priority
             />
             {service.isPopular && (
-              <div className="absolute top-6 left-6 bg-spa-gold text-white text-xs font-bold px-4 py-2 uppercase tracking-wider rounded-sm shadow-md">
+              <div className="absolute top-6 left-6 bg-ivy-gold text-white text-xs font-bold px-4 py-2 uppercase tracking-wider rounded-sm shadow-md">
                 Most Popular
               </div>
             )}
@@ -44,13 +44,13 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
 
           {/* Right Column: Hero Content */}
           <div className="flex flex-col justify-center">
-            <div className="mb-4 flex items-center gap-2 text-sm font-medium text-spa-primary uppercase tracking-wider">
+            <div className="mb-4 flex items-center gap-2 text-sm font-medium text-ivy-primary uppercase tracking-wider">
               <span>IVY Beauty & Spa</span>
               <span className="w-1 h-1 rounded-full bg-gray-300"></span>
               <span>Premium Service</span>
             </div>
 
-            <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-spa-ink mb-6 leading-tight">
+            <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-ivy-ink mb-6 leading-tight">
               {service.name[language]}
             </h1>
 
@@ -58,28 +58,28 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
               {service.description?.[language]}
             </p>
 
-            <div className="flex flex-wrap items-center gap-8 mb-10 p-6 bg-spa-body rounded-sm border border-spa-primary/10">
+            <div className="flex flex-wrap items-center gap-8 mb-10 p-6 bg-ivy-body-bg rounded-sm border border-ivy-primary/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-spa-primary shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-ivy-primary shadow-sm">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="block text-xs text-gray-500 uppercase tracking-wide">{language === 'vi' ? 'Thời gian' : 'Duration'}</span>
-                  <span className="font-bold text-spa-ink">{service.duration} {language === 'vi' ? 'phút' : 'mins'}</span>
+                  <span className="font-bold text-ivy-ink">{service.duration} {language === 'vi' ? 'phút' : 'mins'}</span>
                 </div>
               </div>
-              
+
               <div className="w-px h-10 bg-gray-200 hidden sm:block"></div>
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-spa-primary shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-ivy-primary shadow-sm">
                   <DollarSign className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="block text-xs text-gray-500 uppercase tracking-wide">{language === 'vi' ? 'Chi phí' : 'Price'}</span>
-                  <span className="font-bold text-spa-ink text-lg">
-                    {service.isFree 
-                      ? (language === 'vi' ? 'Miễn phí' : 'Free') 
+                  <span className="font-bold text-ivy-ink text-lg">
+                    {service.isFree
+                      ? (language === 'vi' ? 'Miễn phí' : 'Free')
                       : format(service.price)}
                   </span>
                 </div>
@@ -87,18 +87,18 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                size="lg" 
-                className="bg-spa-primary hover:bg-spa-primary/90 text-white transition-all h-auto py-4 px-8 text-base font-bold uppercase tracking-wide shadow-lg shadow-spa-primary/20"
+              <Button
+                size="lg"
+                className="bg-ivy-primary hover:bg-ivy-primary/90 text-white transition-all h-auto py-4 px-8 text-base font-bold uppercase tracking-wide shadow-lg shadow-ivy-primary/20"
                 onClick={() => openBooking(undefined, service.id)}
               >
                 <Calendar className="w-5 h-5 mr-2" />
                 {language === 'vi' ? 'Đặt Lịch Ngay' : 'Book Now'}
               </Button>
-              <Button 
+              <Button
                 variant="outline"
-                size="lg" 
-                className="border-spa-ink text-spa-ink hover:bg-spa-ink hover:text-white transition-all h-auto py-4 px-8 text-base font-bold uppercase tracking-wide"
+                size="lg"
+                className="border-ivy-ink text-ivy-ink hover:bg-ivy-ink hover:text-white transition-all h-auto py-4 px-8 text-base font-bold uppercase tracking-wide"
                 onClick={() => {
                   const element = document.getElementById('service-overview');
                   element?.scrollIntoView({ behavior: 'smooth' });

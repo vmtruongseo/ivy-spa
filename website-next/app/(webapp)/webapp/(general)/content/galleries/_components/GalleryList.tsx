@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Gallery, Media, Service } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Image as ImageIcon, ArrowRight, LayoutGrid, List, MoreHorizontal, Edit, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -30,12 +30,16 @@ interface GalleryListProps {
   data: Gallery[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function GalleryList({ 
-  data, 
-  totalPages, 
+export default function GalleryList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: GalleryListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const router = useRouter();
@@ -65,7 +69,7 @@ export default function GalleryList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search galleries..." />
         </div>
-        
+
         <div className="flex items-center gap-2">
           <div className="flex items-center border rounded-md overflow-hidden">
             <Button
@@ -121,7 +125,7 @@ export default function GalleryList({
                           Before
                         </div>
                       </div>
-                      
+
                       {/* After Image */}
                       <div className="w-1/2 relative">
                         {afterImage?.url ? (
@@ -141,13 +145,13 @@ export default function GalleryList({
                         </div>
                       </div>
                     </div>
-                    
+
                     <CardHeader className="p-4 pb-2">
                       <CardTitle className="text-base line-clamp-1" title={title}>
                         {title}
                       </CardTitle>
                     </CardHeader>
-                    
+
                     <CardContent className="p-4 pt-0">
                       <div className="flex flex-wrap gap-2 mt-2">
                         {serviceName && (
@@ -167,7 +171,7 @@ export default function GalleryList({
                     </CardContent>
                   </Card>
                 </Link>
-                
+
                 {/* Quick Actions */}
                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                   <DropdownMenu>
@@ -256,7 +260,13 @@ export default function GalleryList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

@@ -19,13 +19,20 @@ import {
 
 interface InvoiceDetailViewProps {
   invoice: Invoice;
+  currency?: string;
 }
 
-export default function InvoiceDetailView({ invoice }: InvoiceDetailViewProps) {
+export default function InvoiceDetailView({ invoice, currency = 'CAD' }: InvoiceDetailViewProps) {
   const router = useRouter();
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+    const currencyConfig: Record<string, { locale: string; currency: string }> = {
+      'VND': { locale: 'vi-VN', currency: 'VND' },
+      'CAD': { locale: 'en-CA', currency: 'CAD' },
+      'USD': { locale: 'en-US', currency: 'USD' },
+    };
+    const config = currencyConfig[currency] || currencyConfig['CAD'];
+    return new Intl.NumberFormat(config.locale, { style: 'currency', currency: config.currency }).format(amount);
   };
 
   return (
@@ -87,7 +94,7 @@ export default function InvoiceDetailView({ invoice }: InvoiceDetailViewProps) {
                   ))}
                 </TableBody>
               </Table>
-              
+
               <div className="mt-6 flex flex-col items-end space-y-2">
                 <div className="flex justify-between w-full max-w-xs text-sm">
                   <span className="text-muted-foreground">Subtotal:</span>
@@ -115,10 +122,10 @@ export default function InvoiceDetailView({ invoice }: InvoiceDetailViewProps) {
                 {typeof invoice.customer === 'object' ? (invoice.customer as any)?.fullName || (invoice.customer as any)?.email : 'Unknown Customer'}
               </p>
               {typeof invoice.customer === 'object' && (invoice.customer as any).phone && (
-                 <p className="text-sm text-muted-foreground">{(invoice.customer as any).phone}</p>
+                <p className="text-sm text-muted-foreground">{(invoice.customer as any).phone}</p>
               )}
               {typeof invoice.customer === 'object' && (invoice.customer as any).email && (
-                 <p className="text-sm text-muted-foreground">{(invoice.customer as any).email}</p>
+                <p className="text-sm text-muted-foreground">{(invoice.customer as any).email}</p>
               )}
             </CardContent>
           </Card>
@@ -129,11 +136,11 @@ export default function InvoiceDetailView({ invoice }: InvoiceDetailViewProps) {
               <CardTitle>Payment Details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-               <div>
-                  <span className="text-sm font-medium text-muted-foreground">Due Date</span>
-                  <p>{invoice.dueDate ? format(new Date(invoice.dueDate), 'PPP') : 'N/A'}</p>
-               </div>
-               {/* If there are related payments, list them here */}
+              <div>
+                <span className="text-sm font-medium text-muted-foreground">Due Date</span>
+                <p>{invoice.dueDate ? format(new Date(invoice.dueDate), 'PPP') : 'N/A'}</p>
+              </div>
+              {/* If there are related payments, list them here */}
             </CardContent>
           </Card>
         </div>

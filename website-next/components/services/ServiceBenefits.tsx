@@ -30,13 +30,13 @@ export function ServiceBenefits({ benefits }: ServiceBenefitsProps) {
   if (!benefits || benefits.length === 0) return null;
 
   return (
-    <section className="py-20 bg-spa-bg-alt" id="serviceBenefits">
+    <section className="py-20 bg-white" id="serviceBenefits">
       <Container>
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-spa-primary font-bold tracking-widest uppercase text-sm mb-3 block">
+          <span className="text-ivy-primary font-bold tracking-widest uppercase text-sm mb-3 block">
             {language === 'vi' ? 'HIỆU QUẢ VƯỢT TRỘI' : 'OUTSTANDING BENEFITS'}
           </span>
-          <h2 className="font-playfair text-3xl md:text-4xl font-bold text-spa-ink mb-6">
+          <h2 className="font-playfair text-3xl md:text-4xl font-bold text-ivy-ink mb-6">
             {language === 'vi' ? 'Tại Sao Chọn Dịch Vụ Này?' : 'Why Choose This Service?'}
           </h2>
         </div>
@@ -45,23 +45,25 @@ export function ServiceBenefits({ benefits }: ServiceBenefitsProps) {
           {benefits.map((benefit, index) => {
             // Default to Star if icon not found or empty
             const IconComponent = ICON_MAP[benefit.icon] || Star;
-            
+
             return (
-              <div 
-                key={index} 
-                className="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 group"
+              <div
+                key={index}
+                className="flex gap-4 p-6 rounded-xl bg-ivy-body-bg border border-ivy-primary/10 hover:shadow-lg transition-all duration-300"
               >
-                <div className="w-12 h-12 rounded-full bg-spa-primary/10 flex items-center justify-center mb-6 group-hover:bg-spa-primary group-hover:text-white transition-colors duration-300 text-spa-primary">
+                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-ivy-primary shadow-sm flex-shrink-0">
                   <IconComponent className="w-6 h-6" />
                 </div>
-                
-                <h3 className="font-playfair text-xl font-bold text-spa-ink mb-3 group-hover:text-spa-primary transition-colors">
-                  {benefit.title[language]}
-                </h3>
-                
-                <p className="text-gray-600 leading-relaxed text-sm">
-                  {benefit.description[language]}
-                </p>
+
+                <div>
+                  <h3 className="font-playfair text-xl font-bold text-ivy-ink mb-3 group-hover:text-ivy-primary transition-colors">
+                    {benefit.title[language]}
+                  </h3>
+
+                  <p className="text-gray-600 leading-relaxed text-sm">
+                    {benefit.description[language]}
+                  </p>
+                </div>
               </div>
             );
           })}

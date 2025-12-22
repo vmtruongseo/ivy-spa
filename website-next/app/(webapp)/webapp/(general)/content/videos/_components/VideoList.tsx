@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Video, Media } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Video as VideoIcon, PlayCircle, Clock, LayoutGrid, List, MoreHorizontal, Edit, Trash2, Filter } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -32,12 +32,16 @@ interface VideoListProps {
   data: Video[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function VideoList({ 
-  data, 
-  totalPages, 
+export default function VideoList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: VideoListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const router = useRouter();
@@ -77,7 +81,7 @@ export default function VideoList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search videos..." />
         </div>
-        
+
         <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -134,7 +138,7 @@ export default function VideoList({
           {data.map((video) => {
             const title = (video.title as any)?.en || (typeof video.title === 'string' ? video.title : 'Untitled');
             const thumbnail = video.thumbnail as Media;
-            
+
             return (
               <div key={video.id} className="group relative">
                 <Link href={`/webapp/content/videos/${video.id}`}>
@@ -229,7 +233,7 @@ export default function VideoList({
               <TableBody>
                 {data.map((video) => {
                   const title = (video.title as any)?.en || (typeof video.title === 'string' ? video.title : 'Untitled');
-                  
+
                   return (
                     <TableRow key={video.id}>
                       <TableCell className="font-medium">
@@ -283,7 +287,13 @@ export default function VideoList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

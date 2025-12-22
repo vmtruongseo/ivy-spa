@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react';
-import { Page, Service, Media } from '@/payload-types';
+import { Page, Service, Media, Staff, Category, Package, Product, Review } from '@/payload-types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -10,11 +10,32 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { Save, ArrowLeft, Plus, Trash2, MoveUp, MoveDown, ChevronDown, ChevronUp } from 'lucide-react';
+import { Save, ArrowLeft, Plus, Trash2, MoveUp, MoveDown, ChevronDown, ChevronUp, GripVertical } from 'lucide-react';
 import Link from 'next/link';
-import { createPage, updatePage, getServices } from './actions';
-import MediaPicker from '../media/_components/MediaPicker';
+import { createPage, updatePage, getServices, getStaff, getCategories, getPackages, getProducts, getReviews } from './actions';
+import BlockFields from './BlockFields';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BlockLibrarySheet } from './BlockLibrarySheet';
+import MediaPicker from '@/app/(webapp)/webapp/(general)/content/media/_components/MediaPicker';
+import { Checkbox } from "@/components/ui/checkbox";
+import { Settings, Layout, Image as ImageIcon } from 'lucide-react';
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+  useSortable,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 
 interface PageEditorProps {
   initialData?: Partial<Page>;
@@ -22,18 +43,124 @@ interface PageEditorProps {
   mode: 'create' | 'edit';
 }
 
+interface SortableBlockItemProps {
+  block: any;
+  index: number;
+  expandedBlock: number | null;
+  setExpandedBlock: (index: number | null) => void;
+  handleRemoveBlock: (index: number) => void;
+  handleUpdateBlock: (index: number, field: string, value: any) => void;
+  services: Service[];
+  staff: Staff[];
+  categories: Category[];
+  packages: Package[];
+  products: Product[];
+  reviews: Review[];
+  id: string; // Ensure ID is passed
+  onAddNested: (blockIndex: number, colIndex: number) => void;
+}
+
+function SortableBlockItem({
+  block,
+  index,
+  expandedBlock,
+  setExpandedBlock,
+  handleRemoveBlock,
+  handleUpdateBlock,
+  services,
+  staff,
+  categories,
+  packages,
+  products,
+  reviews,
+  id,
+  onAddNested,
+}: SortableBlockItemProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+  } = useSortable({ id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  return (
+    <div ref={setNodeRef} style={style} className="mb-4">
+      <Card className="relative group">
+        <div className="absolute right-4 top-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+          <Button variant="destructive" size="icon" onClick={() => handleRemoveBlock(index)}>
+            <Trash2 className="w-4 h-4" />
+          </Button>
+        </div>
+
+        <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors" onClick={() => setExpandedBlock(expandedBlock === index ? null : index)}>
+          <div className="flex items-center gap-4">
+            <div {...attributes} {...listeners} onClick={(e) => e.stopPropagation()} className="cursor-grab hover:text-gray-700">
+              <GripVertical className="w-5 h-5 text-gray-400" />
+            </div>
+            <CardTitle className="text-base font-medium capitalize flex items-center gap-2">
+              <span className="font-mono text-gray-400 text-sm">#{index + 1}</span>
+              {block.blockType.replace(/([A-Z])/g, ' $1').trim()}
+              {expandedBlock === index ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </CardTitle>
+          </div>
+        </CardHeader>
+
+        {expandedBlock === index && (
+          <CardContent className="space-y-4 border-t pt-4">
+            <BlockFields
+              block={block}
+              index={index}
+              onUpdate={handleUpdateBlock}
+              services={services}
+              staff={staff}
+              categories={categories}
+              packages={packages}
+              products={products}
+              reviews={reviews}
+              onAddNested={(colIndex) => onAddNested(index, colIndex)}
+            />
+          </CardContent>
+        )}
+      </Card>
+    </div>
+  );
+}
+
 export default function PageEditor({ initialData, initialDataEn, mode }: PageEditorProps) {
+  const [activeTab, setActiveTab] = useState('content');
   const [activeLocale, setActiveLocale] = useState<'vi' | 'en'>('vi');
-  
+  const [isBlockSheetOpen, setIsBlockSheetOpen] = useState(false);
+  const [nestedTarget, setNestedTarget] = useState<{ blockIndex: number, colIndex: number } | null>(null);
+
+  // Helper to ensure blocks have IDs for DnD
+  const initializeLayout = (layout: any[]) => {
+    return (layout || []).map(block => ({
+      ...block,
+      id: block.id || Math.random().toString(36).substr(2, 9)
+    }));
+  };
+
   // State for Vietnamese data
-  const [formDataVi, setFormDataVi] = useState<Partial<Page>>(initialData || {
+  const [formDataVi, setFormDataVi] = useState<Partial<Page>>(initialData ? {
+    ...initialData,
+    layout: initializeLayout(initialData.layout || [])
+  } : {
     title: '',
     slug: '',
     layout: [],
   });
 
   // State for English data
-  const [formDataEn, setFormDataEn] = useState<Partial<Page>>(initialDataEn || {
+  const [formDataEn, setFormDataEn] = useState<Partial<Page>>(initialDataEn ? {
+    ...initialDataEn,
+    layout: initializeLayout(initialDataEn.layout || [])
+  } : {
     title: '',
     slug: '',
     layout: [],
@@ -41,7 +168,7 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
 
   // Helper to get current form data based on active locale
   const formData = activeLocale === 'vi' ? formDataVi : formDataEn;
-  
+
   // Helper to set current form data
   const setFormData = (newData: Partial<Page>) => {
     if (activeLocale === 'vi') {
@@ -53,29 +180,68 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
 
   const [isSaving, setIsSaving] = useState(false);
   const [services, setServices] = useState<Service[]>([]);
+  const [staff, setStaff] = useState<Staff[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [packages, setPackages] = useState<Package[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [expandedBlock, setExpandedBlock] = useState<number | null>(null);
   const router = useRouter();
 
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
   useEffect(() => {
-    getServices().then((res) => {
-      if (res.success && res.data) {
-        setServices(res.data as Service[]);
+    const fetchData = async () => {
+      try {
+        const [servicesRes, staffRes, categoriesRes, packagesRes, productsRes, reviewsRes] = await Promise.all([
+          getServices(),
+          getStaff(),
+          getCategories(),
+          getPackages(),
+          getProducts(),
+          getReviews()
+        ]);
+
+        if (servicesRes.success) setServices(servicesRes.data as Service[]);
+        if (staffRes.success) setStaff(staffRes.data as Staff[]);
+        if (categoriesRes.success) setCategories(categoriesRes.data as Category[]);
+        if (packagesRes.success) setPackages(packagesRes.data as Package[]);
+        if (productsRes.success) setProducts(productsRes.data as Product[]);
+        if (reviewsRes.success) setReviews(reviewsRes.data as Review[]);
+      } catch (error) {
+        console.error("Failed to fetch dependencies", error);
       }
-    });
+    };
+    fetchData();
   }, []);
 
   const handleChange = (field: keyof Page, value: any) => {
-    setFormData({ ...formData, [field]: value });
+    // If field is non-localized (settings, featuredImage), update both Vi and En states to keep them in sync on UI if needed,
+    // although purely for 'vi' master state it handles it.
+    // However, since formData depends on activeLocale, we must update the current one, and if it's shared, update the other.
+
+    // Shared fields list
+    const sharedFields = ['slug', 'settings', 'featuredImage', 'blockSelector'];
+
+    if (sharedFields.includes(field)) {
+      setFormDataVi(prev => ({ ...prev, [field]: value }));
+      setFormDataEn(prev => ({ ...prev, [field]: value }));
+    } else {
+      setFormData({ ...formData, [field]: value });
+    }
   };
 
   const handleSave = async () => {
     setIsSaving(true);
     try {
       if (mode === 'create') {
-        // Create VI first
         const resVi = await createPage(formDataVi, 'vi');
         if (resVi.success && resVi.data) {
-          // Then update EN if provided
           if (formDataEn.title) {
             await updatePage(resVi.data.id, formDataEn, 'en');
           }
@@ -85,12 +251,11 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
           toast.error('Failed to create page');
         }
       } else {
-        // Update both
         const p1 = updatePage(formDataVi.id!, formDataVi, 'vi');
         const p2 = updatePage(formDataVi.id!, formDataEn, 'en');
-        
+
         const [res1, res2] = await Promise.all([p1, p2]);
-        
+
         if (res1.success && res2.success) {
           toast.success('Page updated successfully');
           router.refresh();
@@ -105,14 +270,34 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
     }
   };
 
-  const handleAddBlock = (type: string) => {
-    const newLayout = [...(formData.layout || [])];
-    let newBlock: any = { blockType: type };
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
 
+    if (over && active.id !== over.id) {
+      const layout = formData.layout || [];
+      const oldIndex = layout.findIndex((item: any) => item.id === active.id);
+      const newIndex = layout.findIndex((item: any) => item.id === over.id);
+
+      const newLayout = arrayMove(layout, oldIndex, newIndex);
+      handleChange('layout', newLayout);
+
+      // Adjust expanded block
+      if (expandedBlock === oldIndex) setExpandedBlock(newIndex);
+      else if (expandedBlock === newIndex) setExpandedBlock(oldIndex);
+    }
+  };
+
+  const handleAddBlock = (type: string) => {
+    const newLayout: any[] = [...(formData.layout || [])];
+    let newBlock: any = {
+      blockType: type,
+      id: Math.random().toString(36).substr(2, 9) // Ensure unique ID
+    };
+
+    // Initialize with safe defaults based on type
     if (type === 'hero') {
       newBlock = { ...newBlock, heading: 'New Hero', subheading: '', backgroundImage: null };
     } else if (type === 'content') {
-      // Simplified content structure for now
       newBlock = { ...newBlock, content: { root: { type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', text: 'Content goes here' }] }] } } };
     } else if (type === 'gallery') {
       newBlock = { ...newBlock, heading: 'Gallery', images: [] };
@@ -168,11 +353,60 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
       newBlock = { ...newBlock, title: 'Subscribe' };
     } else if (type === 'packagesList') {
       newBlock = { ...newBlock, title: 'Our Packages' };
+    } else if (type === 'contactMap') {
+      newBlock = { ...newBlock, heading: 'Contact Map' };
+    } else if (type === 'contactForm') {
+      newBlock = { ...newBlock, heading: 'Contact Form', subheading: 'Get in touch' };
+    } else if (type === 'contactAlternative') {
+      newBlock = { ...newBlock, heading: 'Other Ways to Contact', subheading: 'Reach out to us...' };
+    } else if (type === 'filter') {
+      newBlock = { ...newBlock, heading: 'Filter', filterType: 'category', layout: 'horizontal' };
+    } else if (type === 'search') {
+      newBlock = { ...newBlock, placeholder: 'Search...', scope: 'all' };
+    } else if (type === 'productsList') {
+      newBlock = { ...newBlock, heading: 'Our Products', limit: 12 };
+    } else if (type === 'productGrid') {
+      newBlock = { ...newBlock, heading: 'Product Grid', columns: '4' };
+    } else if (type === 'productDetail') {
+      newBlock = { ...newBlock };
+    } else if (type === 'videoGallery') {
+      newBlock = { ...newBlock, heading: 'Video Gallery', videos: [] };
+    } else if (type === 'trackOrder') {
+      newBlock = { ...newBlock, heading: 'Track Your Order' };
+    } else if (type === 'section') {
+      newBlock = { ...newBlock, title: 'New Section', backgroundColor: 'transparent' };
+    } else if (type === 'facilities') {
+      newBlock = { ...newBlock, heading: 'Our Facilities', layout: 'grid' };
     }
 
-    newLayout.push(newBlock);
-    handleChange('layout', newLayout);
-    setExpandedBlock(newLayout.length - 1);
+
+    if (nestedTarget) {
+      // Add to nested location
+      const { blockIndex, colIndex } = nestedTarget;
+      const targetBlock = newLayout[blockIndex];
+
+
+      if (targetBlock && ((targetBlock as any).blockType === 'section' || (targetBlock as any).blockType === 'sectionBlock')) {
+        const columns = [...((targetBlock as any).columns || [])];
+        if (!columns[colIndex]) columns[colIndex] = { content: [] };
+
+        const content = [...(columns[colIndex].content || [])];
+        content.push(newBlock);
+
+        columns[colIndex] = { ...columns[colIndex], content };
+        newLayout[blockIndex] = { ...targetBlock, columns } as any;
+
+        handleChange('layout', newLayout);
+      }
+
+      // Reset nested target
+      setNestedTarget(null);
+    } else {
+      // Add to root
+      newLayout.push(newBlock);
+      handleChange('layout', newLayout);
+      setExpandedBlock(newLayout.length - 1);
+    }
   };
 
   const handleRemoveBlock = (index: number) => {
@@ -180,22 +414,6 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
     newLayout.splice(index, 1);
     handleChange('layout', newLayout);
     setExpandedBlock(null);
-  };
-
-  const handleMoveBlock = (index: number, direction: 'up' | 'down') => {
-    const layout = formData.layout || [];
-    if (
-      (direction === 'up' && index === 0) ||
-      (direction === 'down' && index === layout.length - 1)
-    ) {
-      return;
-    }
-    const newLayout = [...layout];
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    [newLayout[index], newLayout[targetIndex]] = [newLayout[targetIndex], newLayout[index]];
-    handleChange('layout', newLayout);
-    if (expandedBlock === index) setExpandedBlock(targetIndex);
-    else if (expandedBlock === targetIndex) setExpandedBlock(index);
   };
 
   const handleUpdateBlock = (index: number, field: string, value: any) => {
@@ -215,17 +433,17 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label>Page Title</Label>
-              <Input 
-                value={formData.title || ''} 
-                onChange={(e) => handleChange('title', e.target.value)} 
+              <Input
+                value={formData.title || ''}
+                onChange={(e) => handleChange('title', e.target.value)}
                 placeholder="e.g. About Us"
               />
             </div>
             <div className="space-y-2">
               <Label>URL Slug</Label>
-              <Input 
-                value={formData.slug || ''} 
-                onChange={(e) => handleChange('slug', e.target.value)} 
+              <Input
+                value={formData.slug || ''}
+                onChange={(e) => handleChange('slug', e.target.value)}
                 placeholder="e.g. about-us"
               />
               <p className="text-xs text-muted-foreground">
@@ -236,225 +454,60 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
         </Card>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Content Blocks ({activeLocale.toUpperCase()})</h2>
+          <div className="flex items-center justify-between bg-white p-4 rounded-lg shadow-sm border">
+            <h2 className="text-lg font-semibold">Content Blocks</h2>
             <div className="flex gap-2">
-              <Select onValueChange={handleAddBlock}>
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Add Block" />
-                </SelectTrigger>
-                <SelectContent className="max-h-[300px]">
-                  <SelectItem value="hero">Hero Section</SelectItem>
-                  <SelectItem value="content">Rich Text Content</SelectItem>
-                  <SelectItem value="serviceGrid">Service Grid</SelectItem>
-                  <SelectItem value="gallery">Image Gallery</SelectItem>
-                  <SelectItem value="cta">Call to Action</SelectItem>
-                  <SelectItem value="heroSlider">Hero Slider</SelectItem>
-                  <SelectItem value="socialProof">Social Proof</SelectItem>
-                  <SelectItem value="about">About Section</SelectItem>
-                  <SelectItem value="serviceMatrix">Service Matrix</SelectItem>
-                  <SelectItem value="bestSeller">Best Sellers</SelectItem>
-                  <SelectItem value="whyChooseUs">Why Choose Us</SelectItem>
-                  <SelectItem value="aboutIntro">About Intro</SelectItem>
-                  <SelectItem value="timeline">Timeline</SelectItem>
-                  <SelectItem value="contactHero">Contact Hero</SelectItem>
-                  <SelectItem value="contactLocations">Contact Locations</SelectItem>
-                  <SelectItem value="testimonials">Testimonials</SelectItem>
-                  <SelectItem value="blogPreview">Blog Preview</SelectItem>
-                  <SelectItem value="faq">FAQ List</SelectItem>
-                  <SelectItem value="certificates">Certificates</SelectItem>
-                  <SelectItem value="process">Process Steps</SelectItem>
-                  <SelectItem value="team">Team Grid</SelectItem>
-                  <SelectItem value="pricing">Pricing Table</SelectItem>
-                  <SelectItem value="promotions">Promotions</SelectItem>
-                  <SelectItem value="featuredPackages">Featured Packages</SelectItem>
-                  <SelectItem value="reviewsHub">Reviews Hub</SelectItem>
-                  <SelectItem value="beautyJourneys">Beauty Journeys</SelectItem>
-                  <SelectItem value="serviceSearch">Service Search</SelectItem>
-                  <SelectItem value="newsletter">Newsletter</SelectItem>
-                  <SelectItem value="packagesList">Packages List</SelectItem>
-                </SelectContent>
-              </Select>
+              <Button onClick={() => setIsBlockSheetOpen(true)} className="bg-primary text-primary-foreground hover:bg-primary/90">
+                <Plus className="w-4 h-4 mr-2" />
+                Add Block
+              </Button>
             </div>
           </div>
 
           <div className="space-y-4">
-            {formData.layout?.map((block: any, index: number) => (
-              <Card key={index} className="relative group">
-                <div className="absolute right-4 top-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                  <Button variant="ghost" size="icon" onClick={() => handleMoveBlock(index, 'up')} disabled={index === 0}>
-                    <MoveUp className="w-4 h-4" />
-                  </Button>
-                  <Button variant="ghost" size="icon" onClick={() => handleMoveBlock(index, 'down')} disabled={index === (formData.layout?.length || 0) - 1}>
-                    <MoveDown className="w-4 h-4" />
-                  </Button>
-                  <Button variant="destructive" size="icon" onClick={() => handleRemoveBlock(index)}>
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
-                </div>
-                
-                <CardHeader className="cursor-pointer hover:bg-gray-50 transition-colors" onClick={() => setExpandedBlock(expandedBlock === index ? null : index)}>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-base font-medium capitalize flex items-center gap-2">
-                      {block.blockType.replace(/([A-Z])/g, ' $1').trim()}
-                      {expandedBlock === index ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                
-                {expandedBlock === index && (
-                  <CardContent className="space-y-4 border-t pt-4">
-                    {block.blockType === 'hero' && (
-                      <>
-                        <div className="space-y-2">
-                          <Label>Heading</Label>
-                          <Input value={block.heading || ''} onChange={(e) => handleUpdateBlock(index, 'heading', e.target.value)} />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Subheading</Label>
-                          <Input value={block.subheading || ''} onChange={(e) => handleUpdateBlock(index, 'subheading', e.target.value)} />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Background Image</Label>
-                          <MediaPicker
-                            value={block.backgroundImage}
-                            onSelect={(media) => handleUpdateBlock(index, 'backgroundImage', media)}
-                          />
-                        </div>
-                      </>
-                    )}
-
-                    {block.blockType === 'content' && (
-                      <div className="space-y-2">
-                        <Label>Content</Label>
-                        <Textarea 
-                            value={block.content?.root?.children?.[0]?.children?.[0]?.text || ''} 
-                            onChange={(e) => {
-                                const newContent = { root: { type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', text: e.target.value }] }] } };
-                                handleUpdateBlock(index, 'content', newContent);
-                            }}
-                            rows={5}
-                          />
-                        <p className="text-xs text-gray-500">Rich text editing coming soon.</p>
-                      </div>
-                    )}
-
-                    {block.blockType === 'gallery' && (
-                      <>
-                        <div className="space-y-2">
-                          <Label>Heading</Label>
-                          <Input value={block.heading || ''} onChange={(e) => handleUpdateBlock(index, 'heading', e.target.value)} />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Images</Label>
-                          <div className="grid grid-cols-3 gap-4">
-                            {block.images?.map((img: any, imgIndex: number) => (
-                              <div key={imgIndex} className="relative aspect-square bg-gray-100 rounded overflow-hidden">
-                                <Button 
-                                  variant="destructive" 
-                                  size="icon" 
-                                  className="absolute top-1 right-1 h-6 w-6"
-                                  onClick={() => {
-                                    const newImages = [...(block.images || [])];
-                                    newImages.splice(imgIndex, 1);
-                                    handleUpdateBlock(index, 'images', newImages);
-                                  }}
-                                >
-                                  <Trash2 className="w-3 h-3" />
-                                </Button>
-                              </div>
-                            ))}
-                            <Button variant="outline" className="h-full aspect-square" onClick={() => {
-                              toast.info('Gallery picker not implemented in this demo');
-                            }}>
-                              <Plus className="w-6 h-6" />
-                            </Button>
-                          </div>
-                        </div>
-                      </>
-                    )}
-
-                    {block.blockType === 'cta' && (
-                      <>
-                        <div className="space-y-2">
-                          <Label>Heading</Label>
-                          <Input value={block.heading || ''} onChange={(e) => handleUpdateBlock(index, 'heading', e.target.value)} />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Subheading</Label>
-                          <Input value={block.subheading || ''} onChange={(e) => handleUpdateBlock(index, 'subheading', e.target.value)} />
-                        </div>
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="space-y-2">
-                              <Label>Button Text</Label>
-                              <Input value={block.buttonText || ''} onChange={(e) => handleUpdateBlock(index, 'buttonText', e.target.value)} />
-                          </div>
-                          <div className="space-y-2">
-                              <Label>Button Link</Label>
-                              <Input value={block.buttonLink || ''} onChange={(e) => handleUpdateBlock(index, 'buttonLink', e.target.value)} />
-                          </div>
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Background Image</Label>
-                          <MediaPicker
-                            value={block.backgroundImage}
-                            onSelect={(media) => handleUpdateBlock(index, 'backgroundImage', media)}
-                          />
-                        </div>
-                      </>
-                    )}
-
-                    {block.blockType === 'serviceGrid' && (
-                      <>
-                        <div className="space-y-2">
-                          <Label>Heading</Label>
-                          <Input value={block.heading || ''} onChange={(e) => handleUpdateBlock(index, 'heading', e.target.value)} />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Description</Label>
-                          <Textarea value={block.description || ''} onChange={(e) => handleUpdateBlock(index, 'description', e.target.value)} />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Select Services</Label>
-                          <div className="border rounded p-2 max-h-40 overflow-y-auto space-y-1">
-                              {services.map(service => (
-                                  <div key={service.id} className="flex items-center gap-2">
-                                      <input 
-                                          type="checkbox" 
-                                          checked={(block.services || []).some((s: any) => (typeof s === 'string' ? s : s.id) === service.id)}
-                                          onChange={(e) => {
-                                              const currentServices = block.services || [];
-                                              let newServices;
-                                              if (e.target.checked) {
-                                                  newServices = [...currentServices, service.id];
-                                              } else {
-                                                  newServices = currentServices.filter((s: any) => (typeof s === 'string' ? s : s.id) !== service.id);
-                                              }
-                                              handleUpdateBlock(index, 'services', newServices);
-                                          }}
-                                      />
-                                      <span className="text-sm">{service.name}</span>
-                                  </div>
-                              ))}
-                          </div>
-                        </div>
-                      </>
-                    )}
-                    
-                    {/* Fallback for other blocks */}
-                    {!['hero', 'content', 'gallery', 'cta', 'serviceGrid'].includes(block.blockType) && (
-                      <div className="p-4 bg-yellow-50 text-yellow-800 rounded text-sm">
-                        Editor for {block.blockType} is not fully implemented yet.
-                      </div>
-                    )}
-                  </CardContent>
-                )}
-              </Card>
-            ))}
+            <DndContext
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              onDragEnd={handleDragEnd}
+            >
+              <SortableContext
+                items={(formData.layout || []).map((b: any) => b.id)}
+                strategy={verticalListSortingStrategy}
+              >
+                {formData.layout?.map((block: any, index: number) => (
+                  <SortableBlockItem
+                    key={block.id}
+                    id={block.id}
+                    block={block}
+                    index={index}
+                    expandedBlock={expandedBlock}
+                    setExpandedBlock={setExpandedBlock}
+                    handleRemoveBlock={handleRemoveBlock}
+                    handleUpdateBlock={handleUpdateBlock}
+                    services={services}
+                    staff={staff}
+                    categories={categories}
+                    packages={packages}
+                    products={products}
+                    reviews={reviews}
+                    onAddNested={(blockIndex, colIndex) => {
+                      setNestedTarget({ blockIndex, colIndex });
+                      setIsBlockSheetOpen(true);
+                    }}
+                  />
+                ))}
+              </SortableContext>
+            </DndContext>
 
             {(!formData.layout || formData.layout.length === 0) && (
-              <div className="text-center py-12 border-2 border-dashed rounded-lg text-gray-500">
-                No content blocks added yet.
+              <div className="text-center py-12 border-2 border-dashed rounded-lg text-gray-500 bg-gray-50/50">
+                <p className="mb-4">No content blocks added yet.</p>
+                <div className="inline-block">
+                  <Button onClick={() => setIsBlockSheetOpen(true)}>
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add First Block
+                  </Button>
+                </div>
               </div>
             )}
           </div>
@@ -477,6 +530,116 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
                 {formData.updatedAt ? new Date(formData.updatedAt).toLocaleDateString() : 'Never'}
               </span>
             </div>
+            <Button className="w-full" onClick={handleSave} disabled={isSaving}>
+              <Save className="w-4 h-4 mr-2" />
+              {isSaving ? 'Saving...' : 'Save Changes'}
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Block Library Sheet */}
+      <BlockLibrarySheet
+        open={isBlockSheetOpen}
+        onOpenChange={(open) => {
+          setIsBlockSheetOpen(open);
+          if (!open) setNestedTarget(null); // Clear target on close
+        }}
+        onAddBlock={handleAddBlock}
+      />
+    </div>
+  );
+
+  const renderSettings = () => (
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in">
+      <div className="lg:col-span-2 space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ImageIcon className="w-5 h-5 text-gray-500" />
+              Featured Image
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <Label>Page Feature Image (Thumbnail/Social Share)</Label>
+              <MediaPicker
+                value={formDataVi.featuredImage as any}
+                onSelect={(media) => {
+                  // Update strictly specialized for both langs if shared, or just VI if that's the source of truth
+                  // Schema says not localized, so usually we update one and it syncs, or we update 'vi' state as master.
+                  handleChange('featuredImage', media);
+                  // Also update En for UI consistency if needed, though handleSave handles logic
+                  if (activeLocale === 'vi') setFormDataEn({ ...formDataEn, featuredImage: media });
+                }}
+              />
+              <p className="text-sm text-gray-500">
+                This image will be used for social media sharing cards and page thumbnails.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Layout className="w-5 h-5 text-gray-500" />
+              Display Settings
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center space-x-2 border p-3 rounded-md">
+              <Checkbox
+                id="hideHeader"
+                checked={(formDataVi.settings as any)?.hideHeader}
+                onCheckedChange={(c) => handleChange('settings', { ...(formDataVi.settings as any), hideHeader: c })}
+              />
+              <Label htmlFor="hideHeader" className="flex-1 cursor-pointer">Hide Site Header</Label>
+            </div>
+            <div className="flex items-center space-x-2 border p-3 rounded-md">
+              <Checkbox
+                id="hideFooter"
+                checked={(formDataVi.settings as any)?.hideFooter}
+                onCheckedChange={(c) => handleChange('settings', { ...(formDataVi.settings as any), hideFooter: c })}
+              />
+              <Label htmlFor="hideFooter" className="flex-1 cursor-pointer">Hide Site Footer</Label>
+            </div>
+            <div className="flex items-center space-x-2 border p-3 rounded-md">
+              <Checkbox
+                id="fullWidth"
+                checked={(formDataVi.settings as any)?.fullWidth}
+                onCheckedChange={(c) => handleChange('settings', { ...(formDataVi.settings as any), fullWidth: c })}
+              />
+              <Label htmlFor="fullWidth" className="flex-1 cursor-pointer">Full Width Layout (No container)</Label>
+            </div>
+            <div className="flex items-center space-x-2 border p-3 rounded-md">
+              <Checkbox
+                id="showBreadcrumbs"
+                checked={(formDataVi.settings as any)?.showBreadcrumbs !== false}
+                onCheckedChange={(c) => handleChange('settings', { ...(formDataVi.settings as any), showBreadcrumbs: c })}
+              />
+              <Label htmlFor="showBreadcrumbs" className="flex-1 cursor-pointer">Show Breadcrumbs</Label>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>SEO & Metadata</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label>Slug</Label>
+              <Input
+                value={formDataVi.slug || ''}
+                onChange={(e) => handleChange('slug', e.target.value)}
+              />
+            </div>
+            <p className="text-xs text-gray-500">
+              Page URL: /{(formDataVi.slug || '').replace(/^\//, '')}
+            </p>
           </CardContent>
         </Card>
       </div>
@@ -484,24 +647,26 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/webapp/content/pages">
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
+    <div className="container mx-auto py-6 h-screen flex flex-col">
+      <div className="flex items-center gap-4 mb-4 flex-shrink-0">
+        <Link href="/webapp/content/pages">
+          <Button variant="ghost" size="icon">
+            <ArrowLeft className="w-4 h-4" />
           </Button>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">
-              {mode === 'create' ? 'Create New Page' : 'Edit Page'}
-            </h1>
-            <p className="text-muted-foreground">
-              {mode === 'create' ? 'Add a new page to your website.' : 'Update page content and layout.'}
-            </p>
+        </Link>
+        <div className="flex-1">
+          <h1 className="text-2xl font-bold tracking-tight">
+            {mode === 'create' ? 'Create New Page' : 'Edit Page'}
+          </h1>
+          <div className="flex items-center gap-2 text-sm text-gray-500">
+            <span className="font-mono bg-gray-100 px-1 rounded">{formDataVi.title || 'Untitled'}</span>
+            {formDataVi.slug && <span className="text-xs">({formDataVi.slug})</span>}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => router.back()}>
+            Cancel
+          </Button>
           <Button onClick={handleSave} disabled={isSaving}>
             <Save className="w-4 h-4 mr-2" />
             {isSaving ? 'Saving...' : 'Save Changes'}
@@ -509,18 +674,43 @@ export default function PageEditor({ initialData, initialDataEn, mode }: PageEdi
         </div>
       </div>
 
-      <Tabs value={activeLocale} onValueChange={(v) => setActiveLocale(v as 'vi' | 'en')} className="w-full">
-        <TabsList className="grid w-[200px] grid-cols-2 mb-6">
-          <TabsTrigger value="vi">Tiếng Việt</TabsTrigger>
-          <TabsTrigger value="en">English</TabsTrigger>
-        </TabsList>
-        
-        <TabsContent value="vi">
-          {renderFormContent()}
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
+        <div className="border-b mb-6">
+          <TabsList className="bg-transparent p-0">
+            <TabsTrigger
+              value="content"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-10 px-4"
+            >
+              <Layout className="w-4 h-4 mr-2" />
+              Content & Layout
+            </TabsTrigger>
+            <TabsTrigger
+              value="settings"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-10 px-4"
+            >
+              <Settings className="w-4 h-4 mr-2" />
+              Page Settings
+            </TabsTrigger>
+          </TabsList>
+        </div>
+
+        <TabsContent value="content" className="flex-1 mt-0 flex flex-col">
+          <div className="mb-4">
+            <Tabs value={activeLocale} onValueChange={(v) => setActiveLocale(v as 'vi' | 'en')} className="w-auto inline-block">
+              <TabsList>
+                <TabsTrigger value="vi">Vietnamese (VI)</TabsTrigger>
+                <TabsTrigger value="en">English (EN)</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </div>
+
+          <div className="flex-1">
+            {activeLocale === 'vi' ? renderFormContent() : renderFormContent()}
+          </div>
         </TabsContent>
-        
-        <TabsContent value="en">
-          {renderFormContent()}
+
+        <TabsContent value="settings" className="mt-0">
+          {renderSettings()}
         </TabsContent>
       </Tabs>
     </div>

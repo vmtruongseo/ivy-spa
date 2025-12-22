@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Campaign } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Mail, MessageSquare, Smartphone, Bell, Edit, Send, LayoutGrid, List, Filter, ArrowUpDown, Calendar, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,16 @@ interface CampaignListProps {
   data: Campaign[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function CampaignList({ 
-  data, 
-  totalPages, 
+export default function CampaignList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: CampaignListProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
   const router = useRouter();
@@ -105,7 +109,7 @@ export default function CampaignList({
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-md">
           <SearchInput placeholder="Search campaigns..." />
-          
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" title="Filter">
@@ -146,17 +150,17 @@ export default function CampaignList({
 
         <div className="flex gap-2 items-center">
           <div className="flex items-center border rounded-md bg-gray-50 p-1">
-            <Button 
-              variant={viewMode === 'table' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'table' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('table')}
             >
               <List size={16} />
             </Button>
-            <Button 
-              variant={viewMode === 'grid' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('grid')}
             >
@@ -195,13 +199,13 @@ export default function CampaignList({
                       </div>
                     </TableCell>
                     <TableCell className="capitalize">
-                      {campaign.targetAudience === 'manual' 
-                        ? `Manual (${campaign.manualList?.length || 0})` 
+                      {campaign.targetAudience === 'manual'
+                        ? `Manual (${campaign.manualList?.length || 0})`
                         : campaign.targetAudience}
                     </TableCell>
                     <TableCell>
-                      {campaign.scheduledAt 
-                        ? new Date(campaign.scheduledAt).toLocaleString() 
+                      {campaign.scheduledAt
+                        ? new Date(campaign.scheduledAt).toLocaleString()
                         : 'Not scheduled'}
                     </TableCell>
                     <TableCell>
@@ -242,17 +246,17 @@ export default function CampaignList({
                     <div className="flex items-center gap-2">
                       <Users className="w-4 h-4" />
                       <span className="capitalize">
-                        {campaign.targetAudience === 'manual' 
-                          ? `Manual (${campaign.manualList?.length || 0})` 
+                        {campaign.targetAudience === 'manual'
+                          ? `Manual (${campaign.manualList?.length || 0})`
                           : campaign.targetAudience}
                       </span>
                     </div>
-                    
+
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
                       <span>
-                        {campaign.scheduledAt 
-                          ? new Date(campaign.scheduledAt).toLocaleDateString() 
+                        {campaign.scheduledAt
+                          ? new Date(campaign.scheduledAt).toLocaleDateString()
                           : 'Not scheduled'}
                       </span>
                     </div>
@@ -265,7 +269,13 @@ export default function CampaignList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

@@ -49,12 +49,12 @@ export function ServiceBeforeAfter({ galleries }: ServiceBeforeAfterProps) {
     <section id="beforeAfter" className="py-20 bg-white">
       <Container>
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="font-playfair text-3xl font-bold text-spa-ink mb-4">
+          <h2 className="font-playfair text-3xl font-bold text-ivy-ink mb-4">
             {language === 'vi' ? 'Kết Quả Điều Trị' : 'Treatment Results'}
           </h2>
           <p className="text-gray-600">
-            {language === 'vi' 
-              ? 'Hình ảnh thực tế từ khách hàng đã sử dụng dịch vụ' 
+            {language === 'vi'
+              ? 'Hình ảnh thực tế từ khách hàng đã sử dụng dịch vụ'
               : 'Real results from our satisfied clients'}
           </p>
         </div>
@@ -90,7 +90,7 @@ export function ServiceBeforeAfter({ galleries }: ServiceBeforeAfterProps) {
 
                     {/* After Image */}
                     <div className="relative aspect-[3/4] group">
-                      <div className="absolute top-3 right-3 bg-spa-primary/90 text-white text-xs font-bold px-2 py-1 rounded backdrop-blur-sm z-10">
+                      <div className="absolute top-3 right-3 bg-ivy-primary/90 text-white text-xs font-bold px-2 py-1 rounded backdrop-blur-sm z-10">
                         AFTER
                       </div>
                       {gallery.afterImage && typeof gallery.afterImage !== 'string' && gallery.afterImage.url ? (
@@ -107,7 +107,7 @@ export function ServiceBeforeAfter({ galleries }: ServiceBeforeAfterProps) {
                   </div>
 
                   <div className="p-6">
-                    <h3 className="font-playfair font-bold text-lg text-spa-ink mb-2">
+                    <h3 className="font-playfair font-bold text-lg text-ivy-ink mb-2">
                       {(gallery.title as any)?.[language] || (gallery.title as any)?.vi || 'Result'}
                     </h3>
                     {gallery.description && (
@@ -115,18 +115,18 @@ export function ServiceBeforeAfter({ galleries }: ServiceBeforeAfterProps) {
                         {(gallery.description as any)[language] || (gallery.description as any).vi}
                       </p>
                     )}
-                    
+
                     <div className="flex items-center gap-4 text-xs text-gray-500 font-medium">
                       {gallery.patientAge && (
                         <div className="flex items-center gap-1">
                           <span>Age:</span>
-                          <span className="text-spa-ink">{gallery.patientAge}</span>
+                          <span className="text-ivy-ink">{gallery.patientAge}</span>
                         </div>
                       )}
                       {gallery.treatmentDuration && (
                         <div className="flex items-center gap-1">
                           <span>Time:</span>
-                          <span className="text-spa-ink">
+                          <span className="text-ivy-ink">
                             {(gallery.treatmentDuration as any)[language] || (gallery.treatmentDuration as any).vi}
                           </span>
                         </div>

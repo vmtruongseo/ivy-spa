@@ -39,11 +39,11 @@ export function CategoryHero({ category }: CategoryHeroProps) {
               <span className="w-2 h-2 rounded-full bg-ivy-primary"></span>
               Dịch Vụ Nổi Bật
             </div>
-            
+
             <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-ivy-ink mb-6 leading-tight">
               {category.name}
             </h1>
-            
+
             <p className="font-futura text-lg text-gray-600 mb-8 leading-relaxed">
               {category.description}
             </p>
@@ -64,10 +64,10 @@ export function CategoryHero({ category }: CategoryHeroProps) {
                   <div className="font-futura text-sm text-gray-500 mt-1">Phút</div>
                 </div>
               )}
-              
+
               {category.minPrice !== undefined && category.maxPrice !== undefined ? (
                 <div className="col-span-2">
-                   <div className="font-playfair text-2xl font-bold text-ivy-primary">
+                  <div className="font-playfair text-2xl font-bold text-ivy-primary">
                     {formatCurrency(category.minPrice)} - {formatCurrency(category.maxPrice)}
                   </div>
                   <div className="font-futura text-sm text-gray-500 mt-1">Mức Giá Tham Khảo</div>
@@ -87,13 +87,13 @@ export function CategoryHero({ category }: CategoryHeroProps) {
             </div>
 
             <div className="flex flex-wrap gap-4">
-              <Button 
+              <Button
                 onClick={scrollToServices}
                 className="bg-ivy-ink hover:bg-ivy-primary text-white px-8 py-6 rounded-full font-montserrat font-semibold transition-all duration-300"
               >
                 Xem Dịch Vụ
               </Button>
-              <Button 
+              <Button
                 variant="outline"
                 className="border-2 border-ivy-primary text-ivy-primary hover:bg-ivy-primary hover:text-white px-8 py-6 rounded-full font-montserrat font-semibold transition-all duration-300"
               >
@@ -119,10 +119,10 @@ export function CategoryHero({ category }: CategoryHeroProps) {
             {/* Floating Badge */}
             <div className="absolute bottom-8 right-8 bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-xl max-w-[200px] hidden md:block">
               <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 bg-spa-primary/10 rounded-full">
-                  <ArrowRight className="w-5 h-5 text-spa-primary" />
+                <div className="p-2 bg-ivy-primary/10 rounded-full">
+                  <ArrowRight className="w-5 h-5 text-ivy-primary" />
                 </div>
-                <span className="font-playfair font-bold text-lg text-spa-ink">Cam Kết</span>
+                <span className="font-playfair font-bold text-lg text-ivy-ink">Cam Kết</span>
               </div>
               <p className="font-futura text-sm text-gray-600">
                 Hiệu quả rõ rệt ngay sau liệu trình đầu tiên

@@ -16,6 +16,7 @@ export class MangoMintAdapter implements MigrationAdapter {
             columns: true,
             skip_empty_lines: true,
             bom: true, // Handle Excel BOM
+            relax_column_count: true, // Allow jagged rows
         }) as MangoMintClientRow[];
 
         return records;
@@ -26,6 +27,7 @@ export class MangoMintAdapter implements MigrationAdapter {
             columns: true,
             skip_empty_lines: true,
             bom: true,
+            relax_column_count: true,
         }) as MangoMintSaleRow[];
 
         return records;
@@ -52,7 +54,7 @@ export class MangoMintAdapter implements MigrationAdapter {
             dob: safeDate(row['Birthday']),
             address: row['Address 1'],
             city: row['City'],
-            gender: row['Gender']?.toLowerCase(),
+            gender: row['Gender']?.toLowerCase() as 'male' | 'female' | 'other' | undefined, // Type cast for now, validation happens at create
             notes: row['Notes'],
             // We explicitly map these for reference, though they might not be in the Schema yet
             // They could go into specific custom fields or metadata
@@ -60,9 +62,16 @@ export class MangoMintAdapter implements MigrationAdapter {
         };
     }
 
-    async transformOrder(row: MangoMintSaleRow, customerIdMap?: Map<string, string>): Promise<any> {
+    async transformOrder(row: MangoMintSaleRow, customerMap?: Map<string, string | { id: string, phone?: string, email?: string }>): Promise<any> {
         const clientName = row['Client'];
-        const customerId = customerIdMap?.get(clientName);
+        const mapValue = customerMap?.get(clientName);
+
+        let customerData: { id: string, phone?: string, email?: string } | undefined;
+        if (typeof mapValue === 'string') {
+            customerData = { id: mapValue };
+        } else {
+            customerData = mapValue;
+        }
 
         const safeFloat = (str: string) => {
             const cleaned = str.replace(/[^0-9.-]+/g, ""); // Remove currency symbols
@@ -85,7 +94,12 @@ export class MangoMintAdapter implements MigrationAdapter {
         }];
 
         return {
-            customer: customerId, // Might be undefined if not found
+            customer: customerData?.id, // Might be undefined if not found
+            customerInfo: {
+                fullName: clientName || 'Guest',
+                phone: customerData?.phone || '0000000000',
+                email: customerData?.email,
+            },
             total: total,
             status: 'completed', // Imported sales are historical
             source: 'import',

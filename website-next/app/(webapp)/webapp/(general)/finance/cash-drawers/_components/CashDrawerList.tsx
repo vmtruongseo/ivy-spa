@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { CashDrawer, Location, User } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Archive, Lock, Unlock, DollarSign, LayoutGrid, List, MoreHorizontal, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -30,12 +30,16 @@ interface CashDrawerListProps {
   data: CashDrawer[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function CashDrawerList({ 
-  data, 
-  totalPages, 
+export default function CashDrawerList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: CashDrawerListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
 
@@ -224,7 +228,13 @@ export default function CashDrawerList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

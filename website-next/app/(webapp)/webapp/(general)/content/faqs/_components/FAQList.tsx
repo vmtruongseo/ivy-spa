@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Faq } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { HelpCircle, Edit, Trash2, Filter, MoreHorizontal, LayoutGrid, List } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,16 @@ interface FAQListProps {
   data: Faq[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function FAQList({ 
-  data, 
-  totalPages, 
+export default function FAQList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 10,
 }: FAQListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -76,7 +80,7 @@ export default function FAQList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search FAQs..." />
         </div>
-        
+
         <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -192,7 +196,7 @@ export default function FAQList({
               <TableBody>
                 {data.map((faq) => {
                   const question = (faq.question as any)?.en || (typeof faq.question === 'string' ? faq.question : 'Untitled');
-                  
+
                   return (
                     <TableRow key={faq.id}>
                       <TableCell className="font-medium text-gray-500">
@@ -239,7 +243,13 @@ export default function FAQList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

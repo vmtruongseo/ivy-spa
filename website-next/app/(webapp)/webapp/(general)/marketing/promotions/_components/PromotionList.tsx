@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Promotion } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Tag, Percent, DollarSign, Calendar, LayoutGrid, List, MoreHorizontal, Edit, Trash2, Filter } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,16 @@ interface PromotionListProps {
   data: Promotion[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function PromotionList({ 
-  data, 
-  totalPages, 
+export default function PromotionList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: PromotionListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const router = useRouter();
@@ -76,7 +80,7 @@ export default function PromotionList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search promotions..." />
         </div>
-        
+
         <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -157,7 +161,7 @@ export default function PromotionList({
                       <p className="text-sm text-gray-600 line-clamp-2 mb-4">
                         {description}
                       </p>
-                      
+
                       <div className="flex items-center gap-2 text-xs text-gray-500 mt-auto">
                         <Calendar className="w-3 h-3" />
                         <span>Created: {new Date(promo.createdAt).toLocaleDateString()}</span>
@@ -205,7 +209,7 @@ export default function PromotionList({
               <TableBody>
                 {data.map((promo) => {
                   const title = (promo.title as any)?.en || (typeof promo.title === 'string' ? promo.title : 'Untitled');
-                  
+
                   return (
                     <TableRow key={promo.id}>
                       <TableCell className="font-medium">
@@ -254,7 +258,13 @@ export default function PromotionList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

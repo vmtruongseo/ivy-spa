@@ -55,78 +55,56 @@ export function ServiceCard({
     return (
       <div
         className={cn(
-          "group bg-white rounded-xl border transition-all duration-200 p-4 flex items-center justify-between gap-4",
-          selected ? "border-ivy-primary bg-ivy-primary/5 ring-1 ring-ivy-primary" : "border-gray-100 hover:border-gray-300",
-          "h-auto w-full"
+          "group bg-white rounded-xl border transition-all duration-200 p-4 flex items-center gap-4",
+          selected ? "border-ivy-primary bg-ivy-primary/5 ring-1 ring-ivy-primary" : "border-gray-100 hover:border-gray-200 shadow-sm hover:shadow",
+          "h-auto w-full cursor-pointer"
         )}
         onClick={onSelect}
       >
-        {/* Column 0: Image */}
-        <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 border border-gray-100">
-          <ImageWithFallback
-            src={imageSrc}
-            fallbackSrc={DEFAULT_IMAGES.service}
-            alt={typeof service.name === 'string' ? service.name : service.name?.[lang]}
-            fill
-            className="object-cover"
-            sizes="64px"
-          />
+        {/* Column 1: Info (Image + Text) */}
+        <div className="flex items-center gap-4 flex-1 min-w-0">
+          <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 border border-gray-100">
+            <ImageWithFallback
+              src={imageSrc}
+              fallbackSrc={DEFAULT_IMAGES.service}
+              alt={typeof service.name === 'string' ? service.name : service.name?.[lang]}
+              fill
+              className="object-cover"
+              sizes="64px"
+            />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <h3 className="font-bold text-gray-900 group-hover:text-ivy-primary truncate text-base">
+              {typeof service.name === 'string' ? service.name : service.name?.[lang]}
+            </h3>
+            <p className="text-sm text-gray-500 truncate">
+              {(category?.name && typeof category.name === 'object' ? category.name[lang] : (category as any)?.title?.[lang] || category?.name) || (service as any).categoryName || 'Service'}
+            </p>
+          </div>
         </div>
 
-        {/* Column 1: Title & Category */}
-        <div className="flex-1 min-w-0 flex flex-col justify-center">
-          <h3 className="font-bold text-gray-900 group-hover:text-ivy-primary truncate">
-            {typeof service.name === 'string' ? service.name : service.name?.[lang]}
-          </h3>
-          <p className="text-xs text-gray-500 truncate">
-            {(category?.name && typeof category.name === 'object' ? category.name[lang] : (category as any)?.title?.[lang] || category?.name) || (service as any).categoryName || 'Service'}
-          </p>
-        </div>
-
-        {/* Column 2: Duration */}
-        <div className="w-24 flex-shrink-0 text-gray-500 text-sm flex items-center gap-1">
-          <Clock className="w-3 h-3" />
+        {/* Column 2: Duration (Centered) */}
+        <div className="w-32 flex-shrink-0 flex items-center justify-center text-gray-500 text-sm gap-2">
+          <Clock className="w-4 h-4 text-ivy-primary/70" />
           <span>{service.duration ? `${service.duration} min` : '--'}</span>
         </div>
 
-        {/* Column 3: Price */}
-        <div className="w-24 flex-shrink-0 font-semibold text-ivy-primary text-right">
-          {service.price ? formatCurrency(service.price, effectiveCurrency, effectiveLocale) : 'Contact'}
+        {/* Column 3: Price (Right Aligned) */}
+        <div className="w-32 flex-shrink-0 text-right">
+          <span className="font-bold text-ivy-primary text-lg">
+            {service.price ? formatCurrency(service.price, effectiveCurrency, effectiveLocale) : 'Contact'}
+          </span>
         </div>
 
-        {/* Column 4: Quantity (Show on Hover or Selected) */}
-        <div className={cn(
-          "w-28 flex-shrink-0 flex items-center justify-end transition-opacity duration-200",
-          (selected || quantity > 0) ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-        )}>
-          {onQuantityChange ? (
-            <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-1 border border-gray-200" onClick={(e) => e.stopPropagation()}>
-              <button
-                onClick={() => onQuantityChange(Math.max(0, quantity - 1))}
-                className="w-7 h-7 flex items-center justify-center rounded bg-white shadow-sm hover:bg-gray-100 text-gray-600 disabled:opacity-50"
-                disabled={quantity <= 0}
-              >
-                -
-              </button>
-              <span className="w-6 text-center text-sm font-medium">{quantity}</span>
-              <button
-                onClick={() => onQuantityChange(quantity + 1)}
-                className="w-7 h-7 flex items-center justify-center rounded bg-white shadow-sm hover:bg-gray-100 text-gray-600"
-              >
-                +
-              </button>
-            </div>
-          ) : (
-            selectable && (
-              <div className={cn(
-                "w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors",
-                selected ? "border-ivy-primary bg-ivy-primary text-white" : "border-gray-300"
-              )}>
-                {selected && <div className="w-2 h-2 bg-white rounded-full" />}
-              </div>
-            )
-          )}
-        </div>
+        {/* Selection Indicator (if selectable) */}
+        {selectable && !onQuantityChange && (
+          <div className={cn(
+            "w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ml-2",
+            selected ? "border-ivy-primary bg-ivy-primary text-white" : "border-gray-300"
+          )}>
+            {selected && <div className="w-2 h-2 bg-white rounded-full" />}
+          </div>
+        )}
       </div>
     );
   }

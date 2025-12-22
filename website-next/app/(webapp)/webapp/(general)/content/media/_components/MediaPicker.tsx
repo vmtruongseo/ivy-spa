@@ -26,7 +26,7 @@ export default function MediaPicker({ value, onSelect, trigger }: MediaPickerPro
   const [page, setPage] = useState(1);
   const { mutate } = useSWRConfig();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
+
   // Debounce search could be added here, but for now simple state
   const query = qs.stringify({
     limit: 12,
@@ -56,7 +56,8 @@ export default function MediaPicker({ value, onSelect, trigger }: MediaPickerPro
 
     const formData = new FormData();
     formData.append('file', file);
-    
+    formData.append('alt', file.name.split('.')[0] || 'uploaded-image');
+
     const toastId = toast.loading("Uploading...");
 
     try {
@@ -64,7 +65,7 @@ export default function MediaPicker({ value, onSelect, trigger }: MediaPickerPro
         method: 'POST',
         body: formData,
       });
-      
+
       if (res.ok) {
         toast.success("Image uploaded", { id: toastId });
         // Revalidate all media queries
@@ -75,7 +76,7 @@ export default function MediaPicker({ value, onSelect, trigger }: MediaPickerPro
     } catch (err) {
       toast.error("Upload error", { id: toastId });
     }
-    
+
     // Reset input
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
@@ -96,7 +97,7 @@ export default function MediaPicker({ value, onSelect, trigger }: MediaPickerPro
         <DialogHeader>
           <DialogTitle>Select Media</DialogTitle>
         </DialogHeader>
-        
+
         <div className="flex items-center space-x-2 py-4">
           <div className="relative flex-1">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -110,10 +111,10 @@ export default function MediaPicker({ value, onSelect, trigger }: MediaPickerPro
               className="pl-8"
             />
           </div>
-          <input 
-            type="file" 
-            ref={fileInputRef} 
-            className="hidden" 
+          <input
+            type="file"
+            ref={fileInputRef}
+            className="hidden"
             accept="image/*"
             onChange={handleUpload}
           />
@@ -161,13 +162,13 @@ export default function MediaPicker({ value, onSelect, trigger }: MediaPickerPro
                       <span className="text-xs break-all p-2">{item.filename}</span>
                     </div>
                   )}
-                  
+
                   {selectedId === item.id && (
                     <div className="absolute top-2 right-2 bg-primary text-primary-foreground rounded-full p-1 shadow-sm">
                       <Check className="h-3 w-3" />
                     </div>
                   )}
-                  
+
                   <div className="absolute inset-x-0 bottom-0 bg-black/60 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <p className="text-xs text-white truncate">{item.filename}</p>
                   </div>

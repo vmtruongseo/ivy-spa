@@ -28,7 +28,7 @@ export default async function ProductsPage({
 
   // Construct query
   const where: any = {};
-  
+
   if (query) {
     where['or'] = [
       { 'name.vi': { like: query } },
@@ -53,7 +53,7 @@ export default async function ProductsPage({
   }
 
   // Fetch data
-  const { docs, totalPages } = await payload.find({
+  const { docs, totalPages, totalDocs } = await payload.find({
     collection: 'products',
     where,
     page,
@@ -73,13 +73,15 @@ export default async function ProductsPage({
     <div className="h-[calc(100vh-6rem)] flex flex-col p-6">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900 font-playfair">Products Catalog</h1>
-        <p className="text-gray-500">Manage your retail products and inventory definitions.</p>
+        <p className="text-gray-500">Manage your retail products and inventory items.</p>
       </div>
 
-      <ProductListClient 
-        data={docs} 
-        totalPages={totalPages} 
+      <ProductListClient
+        data={docs}
+        totalPages={totalPages}
         currentPage={page}
+        totalItems={totalDocs}
+        itemsPerPage={limit}
         permissions={permissions}
       />
     </div>

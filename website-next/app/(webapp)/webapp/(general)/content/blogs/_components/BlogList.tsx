@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Post } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { FileText, Calendar, Tag, LayoutGrid, List, MoreHorizontal, Edit, Trash2, Filter, Eye } from 'lucide-react';
 import { format } from 'date-fns';
 import Link from 'next/link';
@@ -32,12 +32,16 @@ interface BlogListProps {
   data: Post[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function BlogList({ 
-  data, 
-  totalPages, 
+export default function BlogList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: BlogListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const router = useRouter();
@@ -83,7 +87,7 @@ export default function BlogList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search posts..." />
         </div>
-        
+
         <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -155,7 +159,7 @@ export default function BlogList({
                           {post.publishedDate ? format(new Date(post.publishedDate), 'MMM d, yyyy') : 'Draft'}
                         </span>
                       </div>
-                      
+
                       {post.categories && (post.categories as any[]).length > 0 && (
                         <div className="flex items-center gap-2">
                           <Tag className="w-4 h-4" />
@@ -166,7 +170,7 @@ export default function BlogList({
                               </span>
                             ))}
                             {(post.categories as any[]).length > 2 && (
-                              <span className="text-xs text-gray-400">+{ (post.categories as any[]).length - 2 }</span>
+                              <span className="text-xs text-gray-400">+{(post.categories as any[]).length - 2}</span>
                             )}
                           </div>
                         </div>
@@ -241,7 +245,7 @@ export default function BlogList({
                           </Badge>
                         ))}
                         {post.categories && (post.categories as any[]).length > 2 && (
-                          <span className="text-xs text-gray-500">+{ (post.categories as any[]).length - 2 }</span>
+                          <span className="text-xs text-gray-500">+{(post.categories as any[]).length - 2}</span>
                         )}
                       </div>
                     </TableCell>
@@ -278,7 +282,13 @@ export default function BlogList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={safeData.length}
+        />
       )}
     </div>
   );

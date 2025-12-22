@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Review, Service, Staff } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Star, MessageSquare, User, Calendar, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -33,12 +33,16 @@ interface ReviewListProps {
   data: Review[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function ReviewList({ 
-  data, 
-  totalPages, 
+export default function ReviewList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: ReviewListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -135,7 +139,7 @@ export default function ReviewList({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        
+
         <div className="flex items-center gap-2 border rounded-md p-1 bg-gray-50">
           <Button
             variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
@@ -179,9 +183,9 @@ export default function ReviewList({
                         <CardTitle className="text-base">{reviewerName}</CardTitle>
                         <div className="flex items-center gap-1 mt-1">
                           {Array.from({ length: 5 }).map((_, i) => (
-                            <Star 
-                              key={i} 
-                              className={`w-3 h-3 ${i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} 
+                            <Star
+                              key={i}
+                              className={`w-3 h-3 ${i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
                             />
                           ))}
                         </div>
@@ -218,7 +222,7 @@ export default function ReviewList({
                   <p className="text-sm text-gray-600 line-clamp-3 mb-4">
                     "{content}"
                   </p>
-                  
+
                   <div className="flex flex-wrap gap-2 text-xs text-gray-500">
                     {serviceName && (
                       <div className="flex items-center gap-1 bg-gray-100 px-2 py-1 rounded">
@@ -276,9 +280,9 @@ export default function ReviewList({
                     <TableCell>
                       <div className="flex items-center gap-1">
                         {Array.from({ length: 5 }).map((_, i) => (
-                          <Star 
-                            key={i} 
-                            className={`w-3 h-3 ${i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} 
+                          <Star
+                            key={i}
+                            className={`w-3 h-3 ${i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
                           />
                         ))}
                       </div>
@@ -332,7 +336,13 @@ export default function ReviewList({
         </div>
       )}
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

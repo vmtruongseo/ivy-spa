@@ -47,10 +47,11 @@ export default async function BlogsPage({
         }}
       />
 
-      <BlogList 
+      <BlogList
         data={posts.docs || []}
         totalPages={posts.totalPages}
         currentPage={posts.page || 1}
+        totalItems={posts.totalDocs}
       />
     </div>
   );

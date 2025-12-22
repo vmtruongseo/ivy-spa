@@ -23,6 +23,7 @@ import LexicalEditor from '@/components/editor/LexicalEditor';
 import { cn } from '@/lib/utils';
 import { analyzeReadability } from '@/modules/content/utils/readability';
 import { Badge } from '@/components/ui/badge';
+import MediaPicker from '../../media/_components/MediaPicker';
 
 const blogSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -33,6 +34,7 @@ const blogSchema = z.object({
   author: z.string().optional(),
   categories: z.array(z.string()).optional(),
   tags: z.array(z.string()).optional(),
+  image: z.any().optional(),
   publishedDate: z.string().optional(),
   meta: z.object({
     title: z.string().optional(),
@@ -64,10 +66,12 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
       author: typeof post?.author === 'object' ? post?.author?.id : post?.author || undefined,
       categories: post?.categories?.map(c => typeof c === 'object' ? c.id : c) || [],
       tags: post?.tags?.map(t => t.tag).filter((t): t is string => typeof t === 'string') || [],
+      image: post?.image || undefined,
       publishedDate: post?.publishedDate ? new Date(post.publishedDate).toISOString().split('T')[0] : undefined,
       meta: {
         title: post?.meta?.title || '',
         description: post?.meta?.description || '',
+        image: post?.meta?.image || undefined,
       }
     }
   });
@@ -78,7 +82,7 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
   const [searchTerm, setSearchTerm] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [editorKey, setEditorKey] = useState(0);
-  
+
   // Advanced AI Features
   const [contentText, setContentText] = useState('');
   const [internalLinks, setInternalLinks] = useState<any[]>([]);
@@ -88,35 +92,35 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
 
   const analyzeLinks = async () => {
     if (!contentText) {
-        toast.error("Please write some content first.");
-        return;
+      toast.error("Please write some content first.");
+      return;
     }
     setIsAnalyzingLinks(true);
     try {
-        const res = await fetch('/api/ai/writer', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ type: 'internal-links', prompt: contentText })
-        });
-        const data = await res.json();
-        if (data.content) {
-            // Handle both stringified JSON and direct object
-            const links = typeof data.content === 'string' ? JSON.parse(data.content) : data.content;
-            setInternalLinks(links);
-            toast.success("Found link suggestions!");
-        }
+      const res = await fetch('/api/ai/writer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'internal-links', prompt: contentText })
+      });
+      const data = await res.json();
+      if (data.content) {
+        // Handle both stringified JSON and direct object
+        const links = typeof data.content === 'string' ? JSON.parse(data.content) : data.content;
+        setInternalLinks(links);
+        toast.success("Found link suggestions!");
+      }
     } catch (e) {
-        console.error(e);
-        toast.error("Failed to analyze links");
+      console.error(e);
+      toast.error("Failed to analyze links");
     } finally {
-        setIsAnalyzingLinks(false);
+      setIsAnalyzingLinks(false);
     }
   };
 
   const generateAIContent = async (type: string, prompt: string, fieldName: any) => {
     if (!prompt) {
-        toast.error("Please enter a title or content first.");
-        return;
+      toast.error("Please enter a title or content first.");
+      return;
     }
     setIsGenerating(true);
     try {
@@ -131,11 +135,11 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
         // If it's content/outline, we might want to wrap it in HTML or just pass string
         // LexicalEditor handles string as HTML/Text
         if (fieldName === 'content') {
-             // Convert Markdown to HTML if possible, or just pass as text
-             // For now, let's assume simple text/markdown is fine or Lexical handles it
-             // Actually, LexicalEditor treats string as HTML. Markdown might look raw.
-             // But for outline, it's fine.
-             setEditorKey(prev => prev + 1);
+          // Convert Markdown to HTML if possible, or just pass as text
+          // For now, let's assume simple text/markdown is fine or Lexical handles it
+          // Actually, LexicalEditor treats string as HTML. Markdown might look raw.
+          // But for outline, it's fine.
+          setEditorKey(prev => prev + 1);
         }
         form.setValue(fieldName, content);
         toast.success('Generated successfully');
@@ -152,7 +156,7 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
   const handleAddTag = (e: React.KeyboardEvent<HTMLInputElement> | React.MouseEvent) => {
     if (e.type === 'keydown' && (e as React.KeyboardEvent).key !== 'Enter') return;
     e.preventDefault();
-    
+
     const tag = tagInput.trim();
     if (!tag) return;
 
@@ -246,7 +250,7 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                       <p className="text-sm text-red-500">{form.formState.errors.title.message}</p>
                     )}
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label>Slug</Label>
                     <Input {...form.register('slug')} placeholder="post-slug" />
@@ -256,30 +260,44 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                   </div>
 
                   <div className="space-y-2">
+                    <Label>Featured Image</Label>
+                    <Controller
+                      control={form.control}
+                      name="image"
+                      render={({ field }) => (
+                        <MediaPicker
+                          value={field.value}
+                          onSelect={field.onChange}
+                        />
+                      )}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
                     <Label>Excerpt</Label>
                     <Textarea {...form.register('excerpt')} placeholder="Short summary..." />
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                        <Label>Body</Label>
-                        <Button 
-                            type="button" 
-                            variant="ghost" 
-                            size="sm"
-                            className="h-8 text-xs"
-                            disabled={isGenerating}
-                            onClick={() => generateAIContent('outline', form.getValues('title'), 'content')}
-                        >
-                            {isGenerating ? <Loader2 className="w-3 h-3 mr-1 animate-spin" /> : <Sparkles className="w-3 h-3 mr-1" />}
-                            Generate Outline
-                        </Button>
+                      <Label>Body</Label>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 text-xs"
+                        disabled={isGenerating}
+                        onClick={() => generateAIContent('outline', form.getValues('title'), 'content')}
+                      >
+                        {isGenerating ? <Loader2 className="w-3 h-3 mr-1 animate-spin" /> : <Sparkles className="w-3 h-3 mr-1" />}
+                        Generate Outline
+                      </Button>
                     </div>
                     <Controller
                       control={form.control}
                       name="content"
                       render={({ field }) => (
-                        <LexicalEditor 
+                        <LexicalEditor
                           key={editorKey}
                           initialValue={field.value}
                           onTextChange={setContentText}
@@ -314,9 +332,9 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                     </div>
                     <div className="flex gap-2">
                       <Input {...form.register('meta.title')} placeholder="SEO Title" />
-                      <Button 
-                        type="button" 
-                        variant="outline" 
+                      <Button
+                        type="button"
+                        variant="outline"
                         size="icon"
                         disabled={isGenerating}
                         onClick={() => generateAIContent('meta-title', form.getValues('title') || form.getValues('content'), 'meta.title')}
@@ -339,9 +357,9 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                     </div>
                     <div className="flex gap-2">
                       <Textarea {...form.register('meta.description')} placeholder="SEO Description" />
-                      <Button 
-                        type="button" 
-                        variant="outline" 
+                      <Button
+                        type="button"
+                        variant="outline"
                         size="icon"
                         disabled={isGenerating}
                         onClick={() => generateAIContent('meta-description', form.getValues('content') || form.getValues('title'), 'meta.description')}
@@ -350,6 +368,20 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                         {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                       </Button>
                     </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Meta Image</Label>
+                    <Controller
+                      control={form.control}
+                      name="meta.image"
+                      render={({ field }) => (
+                        <MediaPicker
+                          value={field.value}
+                          onSelect={field.onChange}
+                        />
+                      )}
+                    />
                   </div>
 
                   <div className="mt-6 p-4 border rounded-lg bg-white">
@@ -375,61 +407,61 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                     <div className="p-4 border rounded-lg bg-slate-50">
-                        <h4 className="font-semibold mb-2 flex items-center gap-2">
-                            <Activity className="w-4 h-4" /> Readability Score
-                        </h4>
-                        <div className="space-y-2 text-sm">
-                            <div className="flex justify-between">
-                                <span>Flesch-Kincaid Grade:</span>
-                                <span className="font-bold">{readability.fleschKincaidGrade}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span>Reading Ease:</span>
-                                <span className={cn("font-bold", readability.readingEase > 60 ? "text-green-600" : "text-orange-500")}>
-                                    {readability.readingEase}/100
-                                </span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span>Reading Time:</span>
-                                <span>{readability.readingTimeMinutes} min</span>
-                            </div>
-                            <div className="flex justify-between text-muted-foreground text-xs pt-2 border-t">
-                                <span>Words: {readability.wordCount}</span>
-                                <span>Sentences: {readability.sentenceCount}</span>
-                            </div>
+                      <h4 className="font-semibold mb-2 flex items-center gap-2">
+                        <Activity className="w-4 h-4" /> Readability Score
+                      </h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Flesch-Kincaid Grade:</span>
+                          <span className="font-bold">{readability.fleschKincaidGrade}</span>
                         </div>
+                        <div className="flex justify-between">
+                          <span>Reading Ease:</span>
+                          <span className={cn("font-bold", readability.readingEase > 60 ? "text-green-600" : "text-orange-500")}>
+                            {readability.readingEase}/100
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Reading Time:</span>
+                          <span>{readability.readingTimeMinutes} min</span>
+                        </div>
+                        <div className="flex justify-between text-muted-foreground text-xs pt-2 border-t">
+                          <span>Words: {readability.wordCount}</span>
+                          <span>Sentences: {readability.sentenceCount}</span>
+                        </div>
+                      </div>
                     </div>
 
                     <div className="p-4 border rounded-lg bg-slate-50">
-                        <div className="flex justify-between items-center mb-2">
-                            <h4 className="font-semibold flex items-center gap-2">
-                                <LinkIcon className="w-4 h-4" /> Internal Links
-                            </h4>
-                            <Button 
-                                type="button" 
-                                variant="ghost" 
-                                size="sm" 
-                                onClick={analyzeLinks}
-                                disabled={isAnalyzingLinks}
-                            >
-                                {isAnalyzingLinks ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
-                            </Button>
-                        </div>
-                        
-                        {internalLinks.length === 0 ? (
-                            <p className="text-xs text-muted-foreground">
-                                Click refresh to get AI suggestions for internal linking.
-                            </p>
-                        ) : (
-                            <div className="space-y-2 max-h-[150px] overflow-y-auto">
-                                {internalLinks.map((link, i) => (
-                                    <div key={i} className="text-xs p-2 bg-white rounded border">
-                                        <div className="font-medium text-blue-600">{link.text}</div>
-                                        <div className="text-muted-foreground truncate">{link.url}</div>
-                                    </div>
-                                ))}
+                      <div className="flex justify-between items-center mb-2">
+                        <h4 className="font-semibold flex items-center gap-2">
+                          <LinkIcon className="w-4 h-4" /> Internal Links
+                        </h4>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={analyzeLinks}
+                          disabled={isAnalyzingLinks}
+                        >
+                          {isAnalyzingLinks ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
+                        </Button>
+                      </div>
+
+                      {internalLinks.length === 0 ? (
+                        <p className="text-xs text-muted-foreground">
+                          Click refresh to get AI suggestions for internal linking.
+                        </p>
+                      ) : (
+                        <div className="space-y-2 max-h-[150px] overflow-y-auto">
+                          {internalLinks.map((link, i) => (
+                            <div key={i} className="text-xs p-2 bg-white rounded border">
+                              <div className="font-medium text-blue-600">{link.text}</div>
+                              <div className="text-muted-foreground truncate">{link.url}</div>
                             </div>
-                        )}
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </CardContent>
@@ -506,9 +538,9 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                             className="w-full justify-between"
                           >
                             {field.value?.[0]
-                              ? categoriesList.find((category) => category.id === field.value?.[0])?.name 
-                                ? (typeof categoriesList.find((category) => category.id === field.value?.[0])?.name === 'string' 
-                                  ? categoriesList.find((category) => category.id === field.value?.[0])?.name 
+                              ? categoriesList.find((category) => category.id === field.value?.[0])?.name
+                                ? (typeof categoriesList.find((category) => category.id === field.value?.[0])?.name === 'string'
+                                  ? categoriesList.find((category) => category.id === field.value?.[0])?.name
                                   : (categoriesList.find((category) => category.id === field.value?.[0])?.name as any)?.en)
                                 : "Select category..."
                               : "Select category..."}
@@ -522,9 +554,9 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                               <CommandEmpty>
                                 <div className="p-2">
                                   <p className="text-sm text-muted-foreground mb-2">No category found.</p>
-                                  <Button 
-                                    variant="outline" 
-                                    size="sm" 
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
                                     className="w-full"
                                     onClick={async () => {
                                       if (!searchTerm) return;
@@ -569,10 +601,10 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                       </Popover>
                     )}
                   />
-                  <Button 
-                    type="button" 
-                    size="icon" 
-                    variant="outline" 
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="outline"
                     onClick={() => setOpenCategory(true)}
                     title="Add Category"
                   >
@@ -584,7 +616,7 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
               <div className="space-y-2">
                 <Label>Tags</Label>
                 <div className="flex gap-2">
-                  <Input 
+                  <Input
                     value={tagInput}
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyDown={handleAddTag}
@@ -603,8 +635,8 @@ export default function BlogEditor({ post, categories, users }: BlogEditorProps)
                         {field.value?.map((tag, index) => (
                           <div key={index} className="flex items-center gap-1 bg-secondary text-secondary-foreground px-2 py-1 rounded-md text-sm">
                             <span>{tag}</span>
-                            <button 
-                              type="button" 
+                            <button
+                              type="button"
                               onClick={() => removeTag(tag)}
                               className="hover:text-destructive"
                             >

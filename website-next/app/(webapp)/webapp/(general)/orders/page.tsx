@@ -26,7 +26,7 @@ export default async function OrdersPage({
 
   // Construct query
   const where: any = {};
-  
+
   if (query) {
     // Search by ID or Customer Name (requires relationship query if supported, or just ID for now)
     // Note: Searching relationship fields in Payload requires specific syntax or might be limited in 'like' queries.
@@ -39,7 +39,7 @@ export default async function OrdersPage({
   }
 
   // Fetch data
-  const { docs, totalPages } = await payload.find({
+  const { docs, totalPages, totalDocs } = await payload.find({
     collection: 'orders',
     where,
     page,
@@ -62,10 +62,12 @@ export default async function OrdersPage({
         <p className="text-gray-500">Track and manage customer orders and payments.</p>
       </div>
 
-      <OrderListClient 
-        data={docs} 
-        totalPages={totalPages} 
+      <OrderListClient
+        data={docs}
+        totalPages={totalPages}
         currentPage={page}
+        totalItems={totalDocs}
+        itemsPerPage={limit}
         permissions={permissions}
       />
     </div>

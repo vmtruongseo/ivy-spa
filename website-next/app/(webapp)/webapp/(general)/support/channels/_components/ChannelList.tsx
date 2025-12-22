@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { ChannelConfig } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Settings, Edit, CheckCircle, XCircle, Globe, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,16 @@ interface ChannelListProps {
   data: ChannelConfig[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function ChannelList({ 
-  data, 
-  totalPages, 
+export default function ChannelList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: ChannelListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -124,7 +128,7 @@ export default function ChannelList({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        
+
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-2 border rounded-md p-1 bg-gray-50">
             <Button
@@ -279,7 +283,13 @@ export default function ChannelList({
         </div>
       )}
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

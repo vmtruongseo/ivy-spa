@@ -11,7 +11,7 @@ import InventoryFilters from "@/modules/sales/components/Inventory/InventoryFilt
 import InventoryItemActions from "@/modules/sales/components/Inventory/InventoryItemActions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DashboardFilters from "@/components/admin/DashboardFilters";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { getDateRange } from "@/lib/date-utils";
 import { format } from "date-fns";
 import SyncInventoryButton from "./SyncInventoryButton";
@@ -43,7 +43,7 @@ export default async function InventoryPage({
   const status = resolvedParams?.status || 'all';
   const type = resolvedParams?.type || 'all';
   const supplier = resolvedParams?.supplier || 'all';
-  
+
   let start: Date;
   let end: Date;
 
@@ -60,7 +60,7 @@ export default async function InventoryPage({
   }
 
   const payload = await getPayloadClient();
-  
+
   // Fetch locations and items for actions
   const { docs: locations } = await payload.find({
     collection: 'locations',
@@ -84,7 +84,7 @@ export default async function InventoryPage({
 
   if (query || type !== 'all' || supplier !== 'all') {
     let itemWhere: any = {};
-    
+
     if (query) {
       itemWhere['or'] = [
         { name: { like: query } },
@@ -111,7 +111,7 @@ export default async function InventoryPage({
     if (itemIds.length > 0) {
       stockWhere['item'] = { in: itemIds };
     } else {
-      stockWhere['id'] = { equals: 'non-existent-id' }; 
+      stockWhere['id'] = { equals: 'non-existent-id' };
     }
   }
 
@@ -158,7 +158,7 @@ export default async function InventoryPage({
             <a href="/webapp/inventory/purchase-orders">Purchase Orders</a>
           </Button>
           <SyncInventoryButton />
-          <InventoryActions 
+          <InventoryActions
             locations={locations.map(l => ({ id: l.id, name: l.name }))}
             items={allItems.map(i => ({ id: i.id, name: i.name }))}
             stockData={stockLevels}
@@ -175,22 +175,22 @@ export default async function InventoryPage({
         <TabsContent value="stock" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card className="bg-white border-none shadow-sm">
-                <CardContent className="p-6 flex items-center gap-4">
-                    <div className="p-3 bg-blue-100 text-blue-600 rounded-lg">
-                        <Package size={24} />
-                    </div>
-                    <div>
-                        <p className="text-sm text-gray-500 font-medium">Total Stock Entries</p>
-                        <h3 className="text-2xl font-bold text-gray-900">{totalItems}</h3>
-                    </div>
-                </CardContent>
+              <CardContent className="p-6 flex items-center gap-4">
+                <div className="p-3 bg-blue-100 text-blue-600 rounded-lg">
+                  <Package size={24} />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 font-medium">Total Stock Entries</p>
+                  <h3 className="text-2xl font-bold text-gray-900">{totalItems}</h3>
+                </div>
+              </CardContent>
             </Card>
           </div>
 
           <div className="flex gap-4 items-center bg-white p-4 rounded-lg shadow-sm border border-gray-100">
             <SearchInput placeholder="Search by item name or SKU..." />
-            <InventoryFilters 
-              locations={locations.map(l => ({ id: l.id, name: l.name }))} 
+            <InventoryFilters
+              locations={locations.map(l => ({ id: l.id, name: l.name }))}
               suppliers={suppliers.map(s => ({ id: s.id, name: s.name }))}
             />
           </div>
@@ -217,57 +217,64 @@ export default async function InventoryPage({
                   ) : (
                     stockLevels.map((stock: any) => {
                       const isLow = (stock.quantity || 0) < (stock.minThreshold || 0);
-                      
+
                       if (status === 'low' && !isLow) return null;
                       if (status === 'out' && (stock.quantity || 0) > 0) return null;
 
                       return (
-                      <tr key={stock.id} className="hover:bg-gray-50/50 transition-colors">
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="flex items-center gap-3">
+                        <tr key={stock.id} className="hover:bg-gray-50/50 transition-colors">
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <div className="flex items-center gap-3">
                               <div className="w-8 h-8 rounded bg-gray-100 flex items-center justify-center text-gray-500">
-                                  <Package size={16} />
+                                <Package size={16} />
                               </div>
                               <div>
-                                  <p className="font-medium text-gray-900">{stock.item?.name || 'Unknown Item'}</p>
-                                  <p className="text-xs text-gray-500">SKU: {stock.item?.sku || 'N/A'}</p>
+                                <p className="font-medium text-gray-900">{stock.item?.name || 'Unknown Item'}</p>
+                                <p className="text-xs text-gray-500">SKU: {stock.item?.sku || 'N/A'}</p>
                               </div>
-                          </div>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-                          {stock.location?.name || 'Unknown Branch'}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-right font-medium text-gray-900">
-                          <QuickStockAdjust 
-                            stockId={stock.id} 
-                            currentQuantity={stock.quantity} 
-                            unit={stock.item?.unit || 'pcs'} 
-                          />
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-right">
-                          {isLow ? (
+                            </div>
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                            {stock.location?.name || 'Unknown Branch'}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-right font-medium text-gray-900">
+                            <QuickStockAdjust
+                              stockId={stock.id}
+                              currentQuantity={stock.quantity}
+                              unit={stock.item?.unit || 'pcs'}
+                            />
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-right">
+                            {isLow ? (
                               <Badge variant="destructive" className="bg-red-100 text-red-700 hover:bg-red-200 border-red-200">Low Stock</Badge>
-                          ) : (
+                            ) : (
                               <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">In Stock</Badge>
-                          )}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-right">
-                          <InventoryItemActions stockId={stock.id} />
-                        </td>
-                      </tr>
-                    )})
+                            )}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-right">
+                            <InventoryItemActions stockId={stock.id} />
+                          </td>
+                        </tr>
+                      )
+                    })
                   )}
                 </tbody>
               </table>
             </CardContent>
           </Card>
-          
-          <Pagination totalPages={Math.ceil(totalStockDocs / 50)} currentPage={currentPage} />
+
+          <ListPagination
+            totalPages={Math.ceil(totalStockDocs / 50)}
+            currentPage={currentPage}
+            totalItems={totalStockDocs}
+            itemsPerPage={50}
+            showingCount={stockLevels.length}
+          />
         </TabsContent>
 
         <TabsContent value="history" className="space-y-6">
           <DashboardFilters showShift={false} />
-          
+
           <Card className="border-none shadow-sm">
             <CardContent className="p-0">
               <table className="w-full">
@@ -300,8 +307,8 @@ export default async function InventoryPage({
                         <td className="px-6 py-4 whitespace-nowrap">
                           <Badge variant="outline" className={
                             move.type === 'in' ? 'bg-green-50 text-green-700 border-green-200' :
-                            move.type === 'out' ? 'bg-red-50 text-red-700 border-red-200' :
-                            'bg-blue-50 text-blue-700 border-blue-200'
+                              move.type === 'out' ? 'bg-red-50 text-red-700 border-red-200' :
+                                'bg-blue-50 text-blue-700 border-blue-200'
                           }>
                             {move.type.toUpperCase()}
                           </Badge>

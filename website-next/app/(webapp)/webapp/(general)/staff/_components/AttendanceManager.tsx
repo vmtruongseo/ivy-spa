@@ -3,12 +3,12 @@
 import React from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { format } from 'date-fns';
-import { 
-  Calendar as CalendarIcon, 
-  MapPin, 
-  Clock, 
-  CheckCircle, 
-  XCircle, 
+import {
+  Calendar as CalendarIcon,
+  MapPin,
+  Clock,
+  CheckCircle,
+  XCircle,
   AlertCircle,
   Filter,
   Download
@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { cn } from '@/lib/utils';
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 
 interface AttendanceRecord {
   id: string;
@@ -50,12 +50,16 @@ interface AttendanceManagerProps {
   data: AttendanceRecord[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
 export default function AttendanceManager({
   data,
   totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: AttendanceManagerProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -120,8 +124,8 @@ export default function AttendanceManager({
         <CardContent className="p-4 flex flex-col sm:flex-row gap-4 items-end sm:items-center">
           <div className="grid gap-2 w-full sm:w-auto">
             <label className="text-sm font-medium">Date</label>
-            <Input 
-              type="date" 
+            <Input
+              type="date"
               className="w-full sm:w-[180px]"
               defaultValue={searchParams.get('date') || ''}
               onChange={(e) => handleDateChange(e.target.value)}
@@ -130,8 +134,8 @@ export default function AttendanceManager({
 
           <div className="grid gap-2 w-full sm:w-auto">
             <label className="text-sm font-medium">Status</label>
-            <Select 
-              defaultValue={searchParams.get('status') || 'all'} 
+            <Select
+              defaultValue={searchParams.get('status') || 'all'}
               onValueChange={handleStatusChange}
             >
               <SelectTrigger className="w-full sm:w-[180px]">
@@ -148,7 +152,7 @@ export default function AttendanceManager({
           </div>
 
           <div className="flex-1"></div>
-          
+
           <Button variant="outline" onClick={() => {
             const params = new URLSearchParams(searchParams);
             window.open(`/api/attendance/export?${params.toString()}`, '_blank');
@@ -156,7 +160,7 @@ export default function AttendanceManager({
             <Download className="w-4 h-4 mr-2" />
             Export CSV
           </Button>
-          
+
           <Button variant="outline" onClick={() => router.push(pathname + '?tab=attendance')}>
             <Filter className="w-4 h-4 mr-2" />
             Clear Filters
@@ -237,9 +241,12 @@ export default function AttendanceManager({
           </Table>
 
           <div className="mt-4">
-            <Pagination 
+            <ListPagination
               currentPage={currentPage}
               totalPages={totalPages}
+              totalItems={totalItems}
+              itemsPerPage={itemsPerPage}
+              showingCount={data.length}
             />
           </div>
         </CardContent>

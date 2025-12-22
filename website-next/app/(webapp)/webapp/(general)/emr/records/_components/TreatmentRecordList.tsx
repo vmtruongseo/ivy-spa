@@ -4,7 +4,7 @@ import React from 'react';
 import { TreatmentRecord } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { FileText, User, Calendar, Lock } from 'lucide-react';
 import { format } from 'date-fns';
 
@@ -12,12 +12,16 @@ interface TreatmentRecordListProps {
   data: TreatmentRecord[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function TreatmentRecordList({ 
-  data, 
-  totalPages, 
+export default function TreatmentRecordList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: TreatmentRecordListProps) {
 
   if (!data || data.length === 0) {
@@ -72,7 +76,13 @@ export default function TreatmentRecordList({
       </div>
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

@@ -25,12 +25,12 @@ export default async function BookingsPage({
   const query = resolvedParams?.query || '';
   const status = resolvedParams?.status || 'all';
   const location = resolvedParams?.location || 'all';
-  
+
   // Date Range Logic
   const now = new Date();
   const defaultStart = subDays(now, 7).toISOString();
   const defaultEnd = addDays(now, 7).toISOString();
-  
+
   const startDateStr = resolvedParams?.startDate || defaultStart;
   const endDateStr = resolvedParams?.endDate || defaultEnd;
 
@@ -67,7 +67,7 @@ export default async function BookingsPage({
   }
 
   // Fetch Bookings
-  const { docs: bookings, totalPages } = await payload.find({
+  const { docs: bookings, totalPages, totalDocs } = await payload.find({
     collection: 'bookings',
     where,
     page,
@@ -102,10 +102,12 @@ export default async function BookingsPage({
         <p className="text-gray-500">View and manage appointments, check-ins, and status.</p>
       </div>
 
-      <BookingListClient 
+      <BookingListClient
         data={bookings as any}
         totalPages={totalPages}
         currentPage={page}
+        totalItems={totalDocs}
+        itemsPerPage={limit}
         staffList={staffList}
         locationsList={locationsList}
         servicesList={servicesList}

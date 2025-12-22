@@ -36,7 +36,7 @@ export default async function CustomerProfilePage({
         <h1 className="text-2xl font-bold text-red-600">Permission Denied</h1>
         <p>You do not have permission to view this customer.</p>
         <p className="mt-4 font-mono text-sm bg-gray-100 p-4 rounded">
-          Required: crm:customers:read<br/>
+          Required: crm:customers:read<br />
           Your Roles: {JSON.stringify(currentUser?.roles, null, 2)}
         </p>
       </div>
@@ -54,6 +54,10 @@ export default async function CustomerProfilePage({
   let reviews: any[] = [];
   let chatSessions: any[] = [];
 
+  // Fetch FinanceSettings for currency
+  const financeSettings = await payload.findGlobal({ slug: 'finance-settings' }) as any;
+  const currency = financeSettings?.currency?.code || 'CAD';
+
   // Check if it's a guest (starts with 'guest-') or a registered user
   if (id.startsWith('guest-')) {
     const phone = id.replace('guest-', '');
@@ -66,7 +70,7 @@ export default async function CustomerProfilePage({
       depth: 2, // Ensure staff relationship is populated
     });
     bookings = bookingRes.docs;
-    
+
     if (bookings.length > 0) {
       const firstBooking = bookings[0];
       customer = {
@@ -83,19 +87,19 @@ export default async function CustomerProfilePage({
 
     // Try to find CRM record by phone
     const crmRes = await payload.find({
-        collection: 'customers',
-        where: { phone: { equals: phone } },
-        limit: 1,
+      collection: 'customers',
+      where: { phone: { equals: phone } },
+      limit: 1,
     });
     if (crmRes.docs.length > 0) {
-        crmCustomer = crmRes.docs[0];
-        // Fetch reviews for guest if CRM record exists
-        const reviewRes = await payload.find({
-            collection: 'reviews',
-            where: { customer: { equals: crmCustomer.id } },
-            limit: 100,
-        });
-        reviews = reviewRes.docs;
+      crmCustomer = crmRes.docs[0];
+      // Fetch reviews for guest if CRM record exists
+      const reviewRes = await payload.find({
+        collection: 'reviews',
+        where: { customer: { equals: crmCustomer.id } },
+        limit: 100,
+      });
+      reviews = reviewRes.docs;
     }
 
   } else {
@@ -105,7 +109,7 @@ export default async function CustomerProfilePage({
         collection: 'customers',
         id: id,
       });
-      
+
       if (crmCustomer) {
         // Construct customer object from CRM data
         customer = {
@@ -139,7 +143,7 @@ export default async function CustomerProfilePage({
         const bookingConditions: any[] = [];
         if (customer.phone) bookingConditions.push({ 'customer.phone': { equals: customer.phone } });
         if (customer.user?.id) bookingConditions.push({ 'customer.user': { equals: customer.user.id } });
-        
+
         if (bookingConditions.length > 0) {
           const bookingRes = await payload.find({
             collection: 'bookings',
@@ -153,9 +157,9 @@ export default async function CustomerProfilePage({
 
         // Fetch reviews
         const reviewRes = await payload.find({
-            collection: 'reviews',
-            where: { customer: { equals: crmCustomer.id } },
-            limit: 100,
+          collection: 'reviews',
+          where: { customer: { equals: crmCustomer.id } },
+          limit: 100,
         });
         reviews = reviewRes.docs;
       }
@@ -167,7 +171,7 @@ export default async function CustomerProfilePage({
           id: id,
         });
         customer.type = 'Member';
-        
+
         // Fetch bookings
         const bookingRes = await payload.find({
           collection: 'bookings',
@@ -188,9 +192,9 @@ export default async function CustomerProfilePage({
           crmCustomer = crmRes.docs[0];
           // Fetch reviews
           const reviewRes = await payload.find({
-              collection: 'reviews',
-              where: { customer: { equals: crmCustomer.id } },
-              limit: 100,
+            collection: 'reviews',
+            where: { customer: { equals: crmCustomer.id } },
+            limit: 100,
           });
           reviews = reviewRes.docs;
         }
@@ -206,38 +210,38 @@ export default async function CustomerProfilePage({
 
   // Fetch Treatment Records if CRM customer exists
   if (crmCustomer) {
-      const trRes = await payload.find({
-          collection: 'treatment-records',
-          where: { customer: { equals: crmCustomer.id } },
-          sort: '-createdAt',
-      });
-      treatmentRecords = trRes.docs;
+    const trRes = await payload.find({
+      collection: 'treatment-records',
+      where: { customer: { equals: crmCustomer.id } },
+      sort: '-createdAt',
+    });
+    treatmentRecords = trRes.docs;
 
-      // Fetch Treatment Courses
-      const tcRes = await payload.find({
-          collection: 'treatment-courses',
-          where: { customer: { equals: crmCustomer.id } },
-          sort: '-createdAt',
-      });
-      treatmentCourses = tcRes.docs;
+    // Fetch Treatment Courses
+    const tcRes = await payload.find({
+      collection: 'treatment-courses',
+      where: { customer: { equals: crmCustomer.id } },
+      sort: '-createdAt',
+    });
+    treatmentCourses = tcRes.docs;
 
-      // Fetch Beauty Journeys
-      const bjRes = await payload.find({
-          collection: 'beauty-journeys',
-          where: { customer: { equals: crmCustomer.id } },
-          sort: '-createdAt',
-      });
-      beautyJourneys = bjRes.docs;
+    // Fetch Beauty Journeys
+    const bjRes = await payload.find({
+      collection: 'beauty-journeys',
+      where: { customer: { equals: crmCustomer.id } },
+      sort: '-createdAt',
+    });
+    beautyJourneys = bjRes.docs;
   }
 
   // Fetch Orders (by phone or user ID)
   if (customer.phone) {
     const orderRes = await payload.find({
       collection: 'orders',
-      where: { 
+      where: {
         or: [
-            { 'customerInfo.phone': { equals: customer.phone } },
-            ...(customer.id && !id.startsWith('guest-') ? [{ 'customerInfo.user': { equals: customer.id } }] : [])
+          { 'customerInfo.phone': { equals: customer.phone } },
+          ...(customer.id && !id.startsWith('guest-') ? [{ 'customerInfo.user': { equals: customer.id } }] : [])
         ]
       },
       sort: '-createdAt',
@@ -251,43 +255,43 @@ export default async function CustomerProfilePage({
   // For now, let's just list consents linked to the bookings we found
   const bookingIds = bookings.map(b => b.id);
   if (bookingIds.length > 0) {
-      // This query might need adjustment based on SignedConsents schema
-      // Currently SignedConsents are linked to Booking
-      /* 
-      const consentRes = await payload.find({
-          collection: 'signed-consents',
-          where: { booking: { in: bookingIds } },
-      });
-      consents = consentRes.docs;
-      */
+    // This query might need adjustment based on SignedConsents schema
+    // Currently SignedConsents are linked to Booking
+    /* 
+    const consentRes = await payload.find({
+        collection: 'signed-consents',
+        where: { booking: { in: bookingIds } },
+    });
+    consents = consentRes.docs;
+    */
   }
 
   // Fetch Chat Sessions
   if (crmCustomer) {
-      try {
-        const chatRes = await payload.find({
-            collection: 'chat-sessions',
-            where: { customer: { equals: crmCustomer.id } },
-            sort: '-updatedAt',
-            limit: 20,
-        });
-        chatSessions = chatRes.docs;
-      } catch (e) {
-        console.warn('Failed to fetch chat sessions', e);
-      }
+    try {
+      const chatRes = await payload.find({
+        collection: 'chat-sessions',
+        where: { customer: { equals: crmCustomer.id } },
+        sort: '-updatedAt',
+        limit: 20,
+      });
+      chatSessions = chatRes.docs;
+    } catch (e) {
+      console.warn('Failed to fetch chat sessions', e);
+    }
   } else if (customer.phone) {
-      // Try to find by externalId (phone) if no CRM record
-      try {
-        const chatRes = await payload.find({
-            collection: 'chat-sessions',
-            where: { externalId: { equals: customer.phone } },
-            sort: '-updatedAt',
-            limit: 20,
-        });
-        chatSessions = chatRes.docs;
-      } catch (e) {
-        console.warn('Failed to fetch chat sessions by phone', e);
-      }
+    // Try to find by externalId (phone) if no CRM record
+    try {
+      const chatRes = await payload.find({
+        collection: 'chat-sessions',
+        where: { externalId: { equals: customer.phone } },
+        sort: '-updatedAt',
+        limit: 20,
+      });
+      chatSessions = chatRes.docs;
+    } catch (e) {
+      console.warn('Failed to fetch chat sessions by phone', e);
+    }
   }
 
   return (
@@ -303,6 +307,7 @@ export default async function CustomerProfilePage({
       reviews={reviews}
       consents={consents}
       chatSessions={chatSessions}
+      currency={currency}
     />
   );
 }

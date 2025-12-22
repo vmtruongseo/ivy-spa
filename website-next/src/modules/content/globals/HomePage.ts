@@ -20,8 +20,6 @@ export const HomePage: GlobalConfig = {
       name: 'heroSlides',
       type: 'array',
       label: 'Hero Slider',
-      minRows: 1,
-      maxRows: 5,
       fields: [
         {
           name: 'type',
@@ -31,7 +29,6 @@ export const HomePage: GlobalConfig = {
             { label: 'Video', value: 'video' },
           ],
           defaultValue: 'image',
-          required: true,
         },
         {
           name: 'image',
@@ -63,7 +60,6 @@ export const HomePage: GlobalConfig = {
         {
           name: 'title',
           type: 'text',
-          required: true,
           localized: true,
         },
         {
@@ -197,7 +193,6 @@ export const HomePage: GlobalConfig = {
             { label: 'Users (Team)', value: 'Users' },
             { label: 'Microscope (Technology)', value: 'Microscope' },
           ],
-          required: true,
         },
         {
           name: 'title',
@@ -246,21 +241,17 @@ export const HomePage: GlobalConfig = {
       name: 'socialProof',
       type: 'array',
       label: 'Social Proof Stats',
-      minRows: 3,
-      maxRows: 3,
       fields: [
         {
           name: 'value',
           type: 'text',
           label: 'Value (e.g. 4.9, 10,000+)',
-          required: true,
         },
         {
           name: 'label',
           type: 'text',
           label: 'Label',
           localized: true,
-          required: true,
         },
         {
           name: 'sublabel',

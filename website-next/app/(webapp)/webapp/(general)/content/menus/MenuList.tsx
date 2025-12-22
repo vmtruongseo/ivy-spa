@@ -13,19 +13,23 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import SearchInput from '@/components/admin/SearchInput';
 
 interface MenuListProps {
   data: Navigation[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function MenuList({ 
-  data, 
-  totalPages, 
+export default function MenuList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 10,
 }: MenuListProps) {
   return (
     <div className="space-y-6">
@@ -84,7 +88,13 @@ export default function MenuList({
         </Table>
       </div>
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

@@ -54,3 +54,80 @@ export async function getServices() {
     return { success: false, error: 'Failed to fetch services' };
   }
 }
+
+export async function getStaff() {
+  const payload = await getPayloadClient();
+  try {
+    const result = await payload.find({
+      collection: 'staff',
+      limit: 100,
+      sort: 'name',
+    });
+    return { success: true, data: result.docs };
+  } catch (error) {
+    console.error('Error fetching staff:', error);
+    return { success: false, error: 'Failed to fetch staff' };
+  }
+}
+
+export async function getCategories() {
+  const payload = await getPayloadClient();
+  try {
+    const result = await payload.find({
+      collection: 'categories',
+      limit: 100,
+      sort: 'name',
+    });
+    return { success: true, data: result.docs };
+  } catch (error) {
+    console.error('Error fetching categories:', error);
+    return { success: false, error: 'Failed to fetch categories' };
+  }
+}
+
+export async function getPackages() {
+  const payload = await getPayloadClient();
+  try {
+    const result = await payload.find({
+      collection: 'packages',
+      limit: 100,
+      sort: 'name',
+    });
+    return { success: true, data: result.docs };
+  } catch (error) {
+    console.error('Error fetching packages:', error);
+    return { success: false, error: 'Failed to fetch packages' };
+  }
+}
+
+export async function getProducts() {
+  const payload = await getPayloadClient();
+  try {
+    const result = await payload.find({
+      collection: 'products',
+      limit: 100,
+      sort: 'name',
+      depth: 0,
+    });
+    return { success: true, data: result.docs };
+  } catch (error) {
+    console.error('Error fetching products:', error);
+    return { success: false, error: 'Failed to fetch products' };
+  }
+}
+
+export async function getReviews() {
+  const payload = await getPayloadClient();
+  try {
+    const result = await payload.find({
+      collection: 'reviews',
+      limit: 100,
+      sort: '-createdAt',
+      depth: 0,
+    });
+    return { success: true, data: result.docs };
+  } catch (error) {
+    console.error('Error fetching reviews:', error);
+    return { success: false, error: 'Failed to fetch reviews' };
+  }
+}

@@ -20,6 +20,7 @@ import { CertificatesBlock } from './CertificatesBlock';
 import { TestimonialsBlock } from './TestimonialsBlock';
 import { FAQBlock } from './FAQBlock';
 import { BlogPreviewBlock } from './BlogPreviewBlock';
+import { TeamBlock } from './TeamBlock';
 
 const blockComponents = {
   hero: HeroBlock,
@@ -41,6 +42,7 @@ const blockComponents = {
   testimonials: TestimonialsBlock,
   faq: FAQBlock,
   blogPreview: BlogPreviewBlock,
+  team: TeamBlock,
 };
 
 export const RenderBlocks = ({ blocks }: { blocks: any[] }) => {

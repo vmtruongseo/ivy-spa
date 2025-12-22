@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react'
 import { Card, CardHeader, CardContent } from "@/components/ui/card"
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { ChevronLeft, ChevronRight, Check, Calendar as CalendarIcon, Clock, User, Phone, Sparkles } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Check, Calendar as CalendarIcon, Clock, User, Phone, Sparkles, LayoutGrid, ChevronDown, ChevronUp } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
@@ -33,38 +33,48 @@ function CategoriesFilter({ categories, selectedCategory, onSelectCategory, lang
             <Badge
                 variant={selectedCategory === "all" ? "default" : "outline"}
                 onClick={() => onSelectCategory("all")}
-                className={cn("cursor-pointer rounded-full px-4 py-2 text-sm hover:scale-105 transition-all",
+                className={cn("cursor-pointer rounded-full px-4 py-2 text-sm hover:scale-105 transition-all flex items-center gap-2",
                     selectedCategory === "all" ? "bg-ivy-primary hover:bg-ivy-primary/90" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50")}
             >
+                <LayoutGrid className="w-4 h-4" />
                 All Services
             </Badge>
-            {visibleCategories.map((cat: any) => (
-                <Badge
-                    key={cat.id}
-                    variant={selectedCategory === cat.id ? "default" : "outline"}
-                    onClick={() => onSelectCategory(cat.id)}
-                    className={cn("cursor-pointer rounded-full px-4 py-2 text-sm hover:scale-105 transition-all",
-                        selectedCategory === cat.id ? "bg-ivy-primary hover:bg-ivy-primary/90" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50")}
-                >
-                    {cat.name && typeof cat.name === 'object' ? cat.name[lang] : cat.name || cat.title || "Category"}
-                </Badge>
-            ))}
+            {visibleCategories.map((cat: any) => {
+                const iconUrl = typeof cat.image === 'object' ? cat.image?.url : typeof cat.image === 'string' ? cat.image : null;
+
+                return (
+                    <Badge
+                        key={cat.id}
+                        variant={selectedCategory === cat.id ? "default" : "outline"}
+                        onClick={() => onSelectCategory(cat.id)}
+                        className={cn("cursor-pointer rounded-full px-4 py-2 text-sm hover:scale-105 transition-all flex items-center gap-2",
+                            selectedCategory === cat.id ? "bg-ivy-primary hover:bg-ivy-primary/90" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50")}
+                    >
+                        {iconUrl ? (
+                            <Image src={iconUrl} alt="" width={16} height={16} className="w-4 h-4 object-contain" />
+                        ) : (
+                            <Sparkles className="w-4 h-4" />
+                        )}
+                        {cat.name && typeof cat.name === 'object' ? cat.name[lang] : cat.name || cat.title || "Category"}
+                    </Badge>
+                )
+            })}
             {!showAll && (
                 <Badge
                     variant="outline"
                     onClick={() => setExpanded(true)}
-                    className="cursor-pointer rounded-full px-3 py-2 text-sm bg-gray-50 text-gray-500 border-dashed border-gray-300 hover:bg-gray-100"
+                    className="cursor-pointer rounded-full px-3 py-2 text-sm bg-gray-50 text-gray-500 border-dashed border-gray-300 hover:bg-gray-100 flex items-center gap-1"
                 >
-                    +{categories.length - limit} more
+                    +{categories.length - limit} more <ChevronDown className="w-4 h-4" />
                 </Badge>
             )}
             {expanded && categories.length > limit && (
                 <Badge
                     variant="outline"
                     onClick={() => setExpanded(false)}
-                    className="cursor-pointer rounded-full px-3 py-2 text-sm bg-gray-50 text-gray-500 border-dashed border-gray-300 hover:bg-gray-100"
+                    className="cursor-pointer rounded-full pl-3 pr-2 py-2 text-sm bg-gray-50 text-gray-500 border-dashed border-gray-300 hover:bg-gray-100 flex items-center gap-1"
                 >
-                    Show Less
+                    Show Less <ChevronUp className="w-4 h-4" />
                 </Badge>
             )}
         </div>

@@ -60,11 +60,11 @@ export function ServiceReviews({ reviews }: ServiceReviewsProps) {
     <section className="py-20 bg-gray-50" id="serviceReviews">
       <Container>
         <div className="text-center mb-12">
-          <h2 className="font-playfair text-3xl md:text-4xl font-bold text-spa-ink mb-4">
+          <h2 className="font-playfair text-3xl md:text-4xl font-bold text-ivy-ink mb-4">
             {language === 'vi' ? 'Khách Hàng Nói Gì' : 'Client Testimonials'}
           </h2>
           <p className="font-futura text-lg text-gray-600">
-            {language === 'vi' 
+            {language === 'vi'
               ? 'Những chia sẻ chân thực từ khách hàng đã trải nghiệm dịch vụ'
               : 'Real feedback from our valued clients'}
           </p>
@@ -90,22 +90,22 @@ export function ServiceReviews({ reviews }: ServiceReviewsProps) {
                   )}
                 </div>
                 <div>
-                  <h4 className="font-montserrat font-bold text-spa-ink">{review.reviewerName}</h4>
-                  <div className="flex text-spa-gold">
+                  <h4 className="font-montserrat font-bold text-ivy-ink">{review.reviewerName}</h4>
+                  <div className="flex text-ivy-gold">
                     {[...Array(5)].map((_, i) => (
-                      <Star 
-                        key={i} 
-                        className={`w-3 h-3 ${i < review.rating ? 'fill-current' : 'text-gray-300'}`} 
+                      <Star
+                        key={i}
+                        className={`w-3 h-3 ${i < review.rating ? 'fill-current' : 'text-gray-300'}`}
                       />
                     ))}
                   </div>
                 </div>
               </div>
-              
+
               <p className="font-futura text-gray-600 italic leading-relaxed">
                 "{review.content}"
               </p>
-              
+
               <div className="mt-4 text-xs text-gray-400 font-medium uppercase tracking-wider">
                 {new Date(review.date).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US')}
               </div>

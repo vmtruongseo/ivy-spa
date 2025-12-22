@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Invoice, Customer } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { FileText, Edit, Download, Eye, LayoutGrid, List, MoreHorizontal, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,16 @@ interface InvoiceListProps {
   data: Invoice[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function InvoiceList({ 
-  data, 
-  totalPages, 
+export default function InvoiceList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 10,
 }: InvoiceListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
 
@@ -245,7 +249,13 @@ export default function InvoiceList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

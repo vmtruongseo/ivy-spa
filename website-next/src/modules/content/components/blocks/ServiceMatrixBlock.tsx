@@ -12,6 +12,7 @@ type ServiceMatrixBlockProps = {
     relationTo: 'categories';
     value: PayloadCategory | string;
   }[];
+  imageAspectRatio?: string;
 };
 
 export const ServiceMatrixBlock = async (props: ServiceMatrixBlockProps) => {
@@ -62,5 +63,5 @@ export const ServiceMatrixBlock = async (props: ServiceMatrixBlockProps) => {
 
   const validCategories = mappedCategories.filter(Boolean) as ServiceCategory[];
 
-  return <ServiceMatrix categories={validCategories} />;
+  return <ServiceMatrix categories={validCategories} imageAspectRatio={props.imageAspectRatio} />;
 };

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Membership } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Crown, DollarSign, LayoutGrid, List, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -34,12 +34,16 @@ interface MembershipListProps {
   data: Membership[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function MembershipList({ 
-  data, 
-  totalPages, 
+export default function MembershipList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: MembershipListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const router = useRouter();
@@ -113,7 +117,7 @@ export default function MembershipList({
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem 
+                    <DropdownMenuItem
                       className="text-red-600 focus:text-red-600 cursor-pointer"
                       onClick={() => handleDelete(membership.id)}
                     >
@@ -138,7 +142,7 @@ export default function MembershipList({
                     <DollarSign className="w-4 h-4" />
                     <span>Min Spend: {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(membership.minSpend || 0)}</span>
                   </div>
-                  
+
                   {membership.benefits && (
                     <div className="mt-2 text-xs text-gray-500">
                       Includes exclusive member benefits.
@@ -193,7 +197,7 @@ export default function MembershipList({
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem 
+                        <DropdownMenuItem
                           className="text-red-600 focus:text-red-600 cursor-pointer"
                           onClick={() => handleDelete(membership.id)}
                         >
@@ -210,7 +214,13 @@ export default function MembershipList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

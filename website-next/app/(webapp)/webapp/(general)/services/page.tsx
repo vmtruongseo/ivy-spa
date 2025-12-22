@@ -27,7 +27,7 @@ export default async function ServicesPage({
 
   // Construct query
   const where: any = {};
-  
+
   if (query) {
     where['or'] = [
       { 'name.vi': { like: query } },
@@ -44,7 +44,7 @@ export default async function ServicesPage({
   }
 
   // Fetch data
-  const { docs, totalPages } = await payload.find({
+  const { docs, totalPages, totalDocs } = await payload.find({
     collection: 'services',
     where,
     page,
@@ -67,10 +67,11 @@ export default async function ServicesPage({
         <p className="text-gray-500">Manage your service menu, pricing, and descriptions.</p>
       </div>
 
-      <ServiceListClient 
-        data={docs} 
-        totalPages={totalPages} 
+      <ServiceListClient
+        data={docs}
+        totalPages={totalPages}
         currentPage={page}
+        totalItems={totalDocs}
         permissions={permissions}
       />
     </div>

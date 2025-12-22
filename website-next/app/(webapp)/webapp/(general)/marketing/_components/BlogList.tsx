@@ -26,7 +26,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import SearchInput from "@/components/admin/SearchInput";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 
@@ -34,12 +34,16 @@ interface BlogListProps {
   data: Post[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function BlogList({ 
-  data, 
-  totalPages, 
+export default function BlogList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: BlogListProps) {
   const router = useRouter();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -56,7 +60,7 @@ export default function BlogList({
         <div className="flex gap-2 flex-1 w-full max-w-md">
           <SearchInput placeholder="Search blogs..." />
         </div>
-        
+
         <div className="flex gap-2 items-center">
           <div className="flex items-center gap-2 bg-gray-100 p-1 rounded-lg">
             <Button
@@ -96,10 +100,10 @@ export default function BlogList({
               <Card key={blog.id} className="overflow-hidden hover:shadow-md transition-shadow flex flex-col group relative">
                 <div className="relative aspect-video bg-gray-100">
                   {blog.image && typeof blog.image === 'object' && blog.image.url ? (
-                    <Image 
-                      src={blog.image.url} 
-                      alt={getLocalized(blog.title)} 
-                      fill 
+                    <Image
+                      src={blog.image.url}
+                      alt={getLocalized(blog.title)}
+                      fill
                       className="object-cover"
                     />
                   ) : (
@@ -167,10 +171,10 @@ export default function BlogList({
                       <div className="flex items-center gap-3">
                         <div className="relative w-10 h-10 rounded overflow-hidden bg-gray-100 flex-shrink-0">
                           {blog.image && typeof blog.image === 'object' && blog.image.url ? (
-                            <Image 
-                              src={blog.image.url} 
-                              alt={getLocalized(blog.title)} 
-                              fill 
+                            <Image
+                              src={blog.image.url}
+                              alt={getLocalized(blog.title)}
+                              fill
                               className="object-cover"
                             />
                           ) : (
@@ -222,7 +226,13 @@ export default function BlogList({
 
       {/* Pagination */}
       <div className="mt-auto pt-4 border-t">
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       </div>
     </div>
   );

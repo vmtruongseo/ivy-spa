@@ -9,7 +9,11 @@ import { formatCurrency } from '@/lib/utils';
 export default async function PaymentDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const payload = await getPayloadClient();
-  
+
+  // Fetch FinanceSettings for currency
+  const financeSettings = await payload.findGlobal({ slug: 'finance-settings' }) as any;
+  const currency = financeSettings?.currency?.code || 'CAD';
+
   let payment;
   try {
     payment = await payload.findByID({
@@ -37,7 +41,7 @@ export default async function PaymentDetailPage({ params }: { params: Promise<{ 
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <span className="font-semibold">Amount:</span> {formatCurrency(payment.amount)}
+              <span className="font-semibold">Amount:</span> {formatCurrency(payment.amount, currency)}
             </div>
             <div>
               <span className="font-semibold">Method:</span> <Badge variant="outline">{payment.method}</Badge>
@@ -48,14 +52,14 @@ export default async function PaymentDetailPage({ params }: { params: Promise<{ 
             <div>
               <span className="font-semibold">Date:</span> {new Date(payment.createdAt).toLocaleString()}
             </div>
-             <div>
+            <div>
               <span className="font-semibold">Order:</span> {typeof payment.order === 'object' ? payment.order?.id : payment.order}
             </div>
           </CardContent>
         </Card>
 
         <Card>
-           <CardHeader>
+          <CardHeader>
             <CardTitle>Raw Data</CardTitle>
           </CardHeader>
           <CardContent>

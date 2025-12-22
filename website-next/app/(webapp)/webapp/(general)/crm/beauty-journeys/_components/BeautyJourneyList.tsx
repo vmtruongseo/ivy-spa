@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { BeautyJourney } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Sparkles, User, Calendar, LayoutGrid, List, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import Link from 'next/link';
@@ -32,12 +32,16 @@ interface BeautyJourneyListProps {
   data: BeautyJourney[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function BeautyJourneyList({ 
-  data, 
-  totalPages, 
+export default function BeautyJourneyList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: BeautyJourneyListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
@@ -202,7 +206,13 @@ export default function BeautyJourneyList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

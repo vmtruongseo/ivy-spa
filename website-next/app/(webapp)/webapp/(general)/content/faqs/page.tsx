@@ -37,6 +37,7 @@ export default async function FAQsPage({
         data={faqs.docs}
         totalPages={faqs.totalPages}
         currentPage={faqs.page || 1}
+        totalItems={faqs.totalDocs}
       />
     </div>
   );

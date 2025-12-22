@@ -5,7 +5,7 @@ import { ConsentForm } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { FileText, CheckCircle, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye, Trash2, Edit, CheckSquare, XSquare } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -36,6 +36,8 @@ interface ConsentFormListProps {
   data: ConsentForm[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
 // Helper function to get form title safely
@@ -73,6 +75,8 @@ export default function ConsentFormList({
   data,
   totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: ConsentFormListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -474,7 +478,13 @@ export default function ConsentFormList({
           Showing {(currentPage - 1) * 10 + 1}-{Math.min(currentPage * 10, totalPages * 10)} (Total Pages: {totalPages})
         </div>
         {totalPages > 1 && (
-          <Pagination totalPages={totalPages} currentPage={currentPage} />
+          <ListPagination
+            totalPages={totalPages}
+            currentPage={currentPage}
+            totalItems={totalItems}
+            itemsPerPage={itemsPerPage}
+            showingCount={data.length}
+          />
         )}
       </div>
 

@@ -19,13 +19,20 @@ import {
 
 interface PurchaseOrderDetailViewProps {
   po: PurchaseOrder;
+  currency?: string;
 }
 
-export default function PurchaseOrderDetailView({ po }: PurchaseOrderDetailViewProps) {
+export default function PurchaseOrderDetailView({ po, currency = 'CAD' }: PurchaseOrderDetailViewProps) {
   const router = useRouter();
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+    const currencyConfig: Record<string, { locale: string; currency: string }> = {
+      'VND': { locale: 'vi-VN', currency: 'VND' },
+      'CAD': { locale: 'en-CA', currency: 'CAD' },
+      'USD': { locale: 'en-US', currency: 'USD' },
+    };
+    const config = currencyConfig[currency] || currencyConfig['CAD'];
+    return new Intl.NumberFormat(config.locale, { style: 'currency', currency: config.currency }).format(amount);
   };
 
   return (
@@ -53,7 +60,7 @@ export default function PurchaseOrderDetailView({ po }: PurchaseOrderDetailViewP
         </div>
         <div className="flex gap-2">
           {po.status === 'ordered' && (
-             <Button>Receive Stock</Button>
+            <Button>Receive Stock</Button>
           )}
           <Button variant="outline">Edit Order</Button>
         </div>
@@ -90,7 +97,7 @@ export default function PurchaseOrderDetailView({ po }: PurchaseOrderDetailViewP
                   ))}
                 </TableBody>
               </Table>
-              
+
               <div className="mt-6 flex justify-end">
                 <div className="flex justify-between w-full max-w-xs text-lg font-bold border-t pt-2">
                   <span>Total Amount:</span>
@@ -123,7 +130,7 @@ export default function PurchaseOrderDetailView({ po }: PurchaseOrderDetailViewP
               <div className="flex items-center gap-2">
                 <Truck className="h-4 w-4 text-muted-foreground" />
                 <span className="font-medium">
-                   {typeof po.supplier === 'object' ? (po.supplier as any).name : 'Unknown Supplier'}
+                  {typeof po.supplier === 'object' ? (po.supplier as any).name : 'Unknown Supplier'}
                 </span>
               </div>
               {/* Add more supplier details if available */}
@@ -136,16 +143,16 @@ export default function PurchaseOrderDetailView({ po }: PurchaseOrderDetailViewP
               <CardTitle>Timeline</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-               <div>
-                  <span className="text-sm font-medium text-muted-foreground">Created</span>
-                  <p>{format(new Date(po.createdAt), 'PPP')}</p>
-               </div>
-               {po.receivedDate && (
-                 <div>
-                    <span className="text-sm font-medium text-muted-foreground">Received</span>
-                    <p>{format(new Date(po.receivedDate), 'PPP')}</p>
-                 </div>
-               )}
+              <div>
+                <span className="text-sm font-medium text-muted-foreground">Created</span>
+                <p>{format(new Date(po.createdAt), 'PPP')}</p>
+              </div>
+              {po.receivedDate && (
+                <div>
+                  <span className="text-sm font-medium text-muted-foreground">Received</span>
+                  <p>{format(new Date(po.receivedDate), 'PPP')}</p>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>

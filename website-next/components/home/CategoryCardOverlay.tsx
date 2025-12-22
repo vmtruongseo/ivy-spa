@@ -3,20 +3,20 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { 
-  ArrowRight, 
+import {
+  ArrowRight,
   ChevronRight,
-  Sparkles, 
-  Stethoscope, 
-  Microscope, 
-  Smile, 
-  Brain, 
-  Activity, 
-  Flower2, 
-  Palette, 
-  Eye, 
-  Gift, 
-  Scissors, 
+  Sparkles,
+  Stethoscope,
+  Microscope,
+  Smile,
+  Brain,
+  Activity,
+  Flower2,
+  Palette,
+  Eye,
+  Gift,
+  Scissors,
   Zap,
   Clock,
   LucideIcon
@@ -44,27 +44,40 @@ const ICON_MAP: Record<string, LucideIcon> = {
 interface CategoryCardOverlayProps {
   category: ServiceCategory;
   serviceCount?: number;
+  aspectRatio?: string;
 }
 
-export function CategoryCardOverlay({ 
-  category, 
-  serviceCount = 0
+export function CategoryCardOverlay({
+  category,
+  serviceCount = 0,
+  aspectRatio = '3/4'
 }: CategoryCardOverlayProps) {
   const { format } = useCurrency();
   const Icon = ICON_MAP[category.icon] || Sparkles;
 
   const categoryUrl = `/services/category/${category.slug || category.id}`;
-  
+
   // Determine badge text based on category properties or random logic for demo
-  const showBadge = true; 
-  const badgeText = "Featured"; 
+  const showBadge = true;
+  const badgeText = "Featured";
+
+  // Map aspect ratio string to Tailwind classes
+  const aspectClass = {
+    '1/1': 'aspect-square',
+    '4/3': 'aspect-[4/3]',
+    '3/4': 'aspect-[3/4]',
+    '16/9': 'aspect-video',
+  }[aspectRatio] || 'aspect-[3/4]';
 
   return (
-    <div className="group/card relative h-[400px] w-full overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white">
+    <div className={cn(
+      "group/card relative w-full overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white",
+      aspectClass
+    )}>
       {/* Main Link covering the card (background only) */}
-      <Link 
-        href={categoryUrl} 
-        className="absolute inset-0 z-10" 
+      <Link
+        href={categoryUrl}
+        className="absolute inset-0 z-10"
         aria-label={`Xem danh mục ${category.name.vi}`}
       />
 
@@ -89,7 +102,7 @@ export function CategoryCardOverlay({
 
       {/* Content Overlay - White Glassmorphism & Expand Effect */}
       <div className="absolute inset-0 w-full h-full transform transition-transform duration-[700ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] translate-y-[calc(100%-100px)] group-hover/card:translate-y-0 z-20 pointer-events-none">
-        <div 
+        <div
           className="flex flex-col h-full p-6 text-ivy-ink pointer-events-auto"
           style={{
             background: 'rgba(255, 250, 251, 0.75)',
@@ -117,8 +130,8 @@ export function CategoryCardOverlay({
             {category.services && category.services.length > 0 && (
               <div className="flex-1 overflow-y-auto pr-2 space-y-2 mb-4 scrollbar-thin scrollbar-thumb-gray-300">
                 {category.services.slice(0, 5).map((service) => (
-                  <Link 
-                    key={service.id} 
+                  <Link
+                    key={service.id}
                     href={`/services/${service.slug || service.id}`}
                     className="group/item flex items-center justify-between w-full gap-2 p-2 rounded-lg hover:bg-white/50 transition-colors"
                   >
@@ -146,8 +159,8 @@ export function CategoryCardOverlay({
             )}
 
             <div className="mt-auto pt-2">
-              <Link 
-                href={categoryUrl} 
+              <Link
+                href={categoryUrl}
                 className="flex items-center justify-center gap-2 rounded-full bg-ivy-primary py-2.5 text-sm font-medium text-white transition-colors hover:bg-ivy-primary/90 shadow-lg shadow-ivy-primary/30 w-full"
               >
                 Xem Chi Tiết

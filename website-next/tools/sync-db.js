@@ -1,21 +1,19 @@
-/**
- * MongoDB Sync Script (Local -> Atlas)
- * Usage: node tools/sync-db.js <source_uri> <target_uri>
- * Example: node tools/sync-db.js mongodb://localhost/cms mongodb+srv://user:pass@cluster.mongodb.net/cms
- */
-
 import { MongoClient } from 'mongodb';
-import 'dotenv/config';
+import { config } from 'dotenv';
+
+// Load env vars, prioritizing .env.local
+config({ path: '.env.local' });
+config({ path: '.env' });
 
 async function syncDB() {
     const args = process.argv.slice(2);
     const sourceUri = args[0] || process.env.DATABASE_URI; // Default to local from env if not passed
-    const targetUri = args[1] || process.env.ATLAS_URI;
+    const targetUri = args[1] || process.env.ATLAS_URI || process.env.MONGODB_URI;
 
     if (!sourceUri || !targetUri) {
         console.error('❌ Error: Missing Connection URIs');
         console.error('Usage: node tools/sync-db.js <source_uri> <target_uri>');
-        console.error('   OR set DATABASE_URI and ATLAS_URI in .env');
+        console.error('   OR set DATABASE_URI and ATLAS_URI (or MONGODB_URI) in .env');
         console.log('Example: node tools/sync-db.js mongodb://localhost:27017/ivyspa-cms "mongodb+srv://user:pass@.../"');
         process.exit(1);
     }

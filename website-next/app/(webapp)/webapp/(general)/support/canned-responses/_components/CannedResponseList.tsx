@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { CannedResponse } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { MessageSquare, Edit, Trash2, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -30,12 +30,16 @@ interface CannedResponseListProps {
   data: CannedResponse[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function CannedResponseList({ 
-  data, 
-  totalPages, 
+export default function CannedResponseList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: CannedResponseListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('table');
 
@@ -70,7 +74,7 @@ export default function CannedResponseList({
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <SearchInput placeholder="Search responses..." />
         </div>
-        
+
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-2 border rounded-md p-1 bg-gray-50">
             <Button
@@ -196,7 +200,13 @@ export default function CannedResponseList({
         </div>
       )}
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Popup, Media } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Image as ImageIcon, Calendar, Link as LinkIcon, Eye, LayoutGrid, List, MoreHorizontal, Edit, Trash2, Filter } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -32,12 +32,16 @@ interface PopupListProps {
   data: Popup[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function PopupList({ 
-  data, 
-  totalPages, 
+export default function PopupList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: PopupListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const router = useRouter();
@@ -85,7 +89,7 @@ export default function PopupList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search popups..." />
         </div>
-        
+
         <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -160,13 +164,13 @@ export default function PopupList({
                         </Badge>
                       </div>
                     </div>
-                    
+
                     <CardHeader className="p-4 pb-2">
                       <CardTitle className="text-base line-clamp-1" title={popup.title}>
                         {popup.title}
                       </CardTitle>
                     </CardHeader>
-                    
+
                     <CardContent className="p-4 pt-0 space-y-2">
                       {popup.link && (
                         <div className="flex items-center gap-2 text-sm text-blue-600 truncate">
@@ -174,12 +178,12 @@ export default function PopupList({
                           <span className="truncate">{popup.link}</span>
                         </div>
                       )}
-                      
+
                       <div className="flex items-center gap-2 text-xs text-gray-500">
                         <Calendar className="w-3 h-3 shrink-0" />
                         <span>
-                          {popup.startDate ? new Date(popup.startDate).toLocaleDateString() : 'Now'} 
-                          {' - '} 
+                          {popup.startDate ? new Date(popup.startDate).toLocaleDateString() : 'Now'}
+                          {' - '}
                           {popup.endDate ? new Date(popup.endDate).toLocaleDateString() : 'Forever'}
                         </span>
                       </div>
@@ -240,8 +244,8 @@ export default function PopupList({
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm text-gray-500">
-                        {popup.startDate ? new Date(popup.startDate).toLocaleDateString() : 'Now'} 
-                        {' - '} 
+                        {popup.startDate ? new Date(popup.startDate).toLocaleDateString() : 'Now'}
+                        {' - '}
                         {popup.endDate ? new Date(popup.endDate).toLocaleDateString() : 'Forever'}
                       </TableCell>
                       <TableCell className="max-w-[200px] truncate text-sm text-blue-600">
@@ -276,7 +280,13 @@ export default function PopupList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

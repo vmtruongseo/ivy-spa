@@ -38,6 +38,7 @@ export default async function GalleriesPage({
         data={galleries.docs}
         totalPages={galleries.totalPages}
         currentPage={galleries.page || 1}
+        totalItems={galleries.totalDocs}
       />
     </div>
   );

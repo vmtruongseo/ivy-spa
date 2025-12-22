@@ -17,7 +17,7 @@ export default async function PagesListPage({
   const limit = 20;
 
   const payload = await getPayloadClient();
-  
+
   const pages = await payload.find({
     collection: 'pages',
     page,
@@ -54,6 +54,8 @@ export default async function PagesListPage({
         data={pages.docs}
         totalPages={pages.totalPages}
         currentPage={pages.page || 1}
+        totalItems={pages.totalDocs}
+        itemsPerPage={pages.limit}
       />
     </div>
   );

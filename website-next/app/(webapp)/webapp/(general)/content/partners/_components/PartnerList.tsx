@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Partner } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Edit, Trash2, MoreHorizontal, LayoutGrid, List, Globe, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -33,12 +33,16 @@ interface PartnerListProps {
   data: Partner[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function PartnerList({ 
-  data, 
-  totalPages, 
+export default function PartnerList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: PartnerListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -68,7 +72,7 @@ export default function PartnerList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search partners..." />
         </div>
-        
+
         <div className="flex items-center gap-2">
           <div className="bg-gray-100 p-1 rounded-md flex items-center">
             <Button
@@ -110,8 +114,8 @@ export default function PartnerList({
                   <TableCell>
                     {partner.logo && typeof partner.logo !== 'string' && (partner.logo as Media).url ? (
                       <div className="relative w-10 h-10 rounded-md overflow-hidden border bg-gray-50">
-                        <Image 
-                          src={(partner.logo as Media).url || ''} 
+                        <Image
+                          src={(partner.logo as Media).url || ''}
                           alt={partner.name}
                           fill
                           className="object-contain p-1"
@@ -128,9 +132,9 @@ export default function PartnerList({
                   </TableCell>
                   <TableCell>
                     {partner.website ? (
-                      <a 
-                        href={partner.website} 
-                        target="_blank" 
+                      <a
+                        href={partner.website}
+                        target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-1 text-blue-600 hover:underline text-sm"
                       >
@@ -180,8 +184,8 @@ export default function PartnerList({
               <div className="aspect-video relative bg-gray-50 border-b flex items-center justify-center p-4">
                 {partner.logo && typeof partner.logo !== 'string' && (partner.logo as Media).url ? (
                   <div className="relative w-full h-full">
-                    <Image 
-                      src={(partner.logo as Media).url || ''} 
+                    <Image
+                      src={(partner.logo as Media).url || ''}
                       alt={partner.name}
                       fill
                       className="object-contain"
@@ -216,11 +220,11 @@ export default function PartnerList({
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
-                
+
                 {partner.website && (
-                  <a 
-                    href={partner.website} 
-                    target="_blank" 
+                  <a
+                    href={partner.website}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-blue-600 hover:underline flex items-center gap-1 mb-2 truncate"
                   >
@@ -228,7 +232,7 @@ export default function PartnerList({
                     {partner.website.replace(/^https?:\/\//, '')}
                   </a>
                 )}
-                
+
                 <div className="text-xs text-gray-500 mt-2">
                   Order: {partner.order || 0}
                 </div>
@@ -239,7 +243,13 @@ export default function PartnerList({
       )}
 
       {/* Pagination */}
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

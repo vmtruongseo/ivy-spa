@@ -2020,12 +2020,31 @@ export interface Page {
   id: string;
   title: string;
   slug: string;
+  featuredImage?: (string | null) | Media;
+  settings?: {
+    hideHeader?: boolean | null;
+    hideFooter?: boolean | null;
+    fullWidth?: boolean | null;
+    showBreadcrumbs?: boolean | null;
+  };
   layout?:
     | (
         | {
             heading: string;
             subheading?: string | null;
             backgroundImage: string | Media;
+            /**
+             * Universal settings for this block (padding, background, ID)
+             */
+            settings?: {
+              id?: string | null;
+              className?: string | null;
+              itemOffset?: number | null;
+              paddingTop?: ('none' | 'sm' | 'md' | 'lg' | 'xl') | null;
+              paddingBottom?: ('none' | 'sm' | 'md' | 'lg' | 'xl') | null;
+              backgroundColor?: ('transparent' | 'white' | 'gray' | 'black' | 'primary') | null;
+              theme?: ('light' | 'dark') | null;
+            };
             id?: string | null;
             blockName?: string | null;
             blockType: 'hero';
@@ -2198,6 +2217,14 @@ export interface Page {
         | {
             heading?: string | null;
             subheading?: string | null;
+            /**
+             * Select categories to display. Leave empty to show all service categories.
+             */
+            categories?: (string | Category)[] | null;
+            /**
+             * Aspect ratio for the category card images
+             */
+            imageAspectRatio?: ('1/1' | '3/4' | '4/3' | '16/9') | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'serviceMatrix';
@@ -2325,13 +2352,14 @@ export interface Page {
             blockType: 'about';
           }
         | {
-            title?: string | null;
-            subtitle?: string | null;
-            description?: string | null;
-            mode?: ('manual' | 'group') | null;
-            group?: ('founder' | 'bod' | 'staff') | null;
-            members?: (string | Staff)[] | null;
-            layout?: ('1-col' | '2-col' | '3-col' | '4-col') | null;
+            groups?:
+              | {
+                  title?: string | null;
+                  members?: (string | Staff)[] | null;
+                  layout?: ('1' | '2' | '3' | '4') | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'team';
@@ -2475,6 +2503,520 @@ export interface Page {
             blockName?: string | null;
             blockType: 'trackOrder';
           }
+        | {
+            layout?: ('1' | '2' | '3' | '4' | '1-2' | '2-1') | null;
+            /**
+             * Universal settings for this block (padding, background, ID)
+             */
+            settings?: {
+              id?: string | null;
+              className?: string | null;
+              itemOffset?: number | null;
+              paddingTop?: ('none' | 'sm' | 'md' | 'lg' | 'xl') | null;
+              paddingBottom?: ('none' | 'sm' | 'md' | 'lg' | 'xl') | null;
+              backgroundColor?: ('transparent' | 'white' | 'gray' | 'black' | 'primary') | null;
+              theme?: ('light' | 'dark') | null;
+            };
+            columns?:
+              | {
+                  content?:
+                    | (
+                        | {
+                            heading: string;
+                            subheading?: string | null;
+                            backgroundImage: string | Media;
+                            /**
+                             * Universal settings for this block (padding, background, ID)
+                             */
+                            settings?: {
+                              id?: string | null;
+                              className?: string | null;
+                              itemOffset?: number | null;
+                              paddingTop?: ('none' | 'sm' | 'md' | 'lg' | 'xl') | null;
+                              paddingBottom?: ('none' | 'sm' | 'md' | 'lg' | 'xl') | null;
+                              backgroundColor?: ('transparent' | 'white' | 'gray' | 'black' | 'primary') | null;
+                              theme?: ('light' | 'dark') | null;
+                            };
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'hero';
+                          }
+                        | {
+                            content: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            };
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'content';
+                          }
+                        | {
+                            heading?: string | null;
+                            images?:
+                              | {
+                                  image: string | Media;
+                                  caption?: string | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'gallery';
+                          }
+                        | {
+                            heading: string;
+                            subheading?: string | null;
+                            buttonText: string;
+                            buttonLink: string;
+                            backgroundImage?: (string | null) | Media;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'cta';
+                          }
+                        | {
+                            heading?: string | null;
+                            description?: string | null;
+                            services: (string | Service)[];
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'serviceGrid';
+                          }
+                        | {
+                            heading: string;
+                            subheading?: string | null;
+                            description?: string | null;
+                            pillars?:
+                              | {
+                                  title?: string | null;
+                                  description?: string | null;
+                                  icon?: ('brain' | 'heart' | 'handHeart') | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'aboutIntro';
+                          }
+                        | {
+                            items?:
+                              | {
+                                  year: string;
+                                  title: string;
+                                  description?: string | null;
+                                  icon?: ('store' | 'trendingUp' | 'trophy' | 'zap') | null;
+                                  highlights?:
+                                    | {
+                                        text?: string | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'timeline';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            hotline?: string | null;
+                            email?: string | null;
+                            facebook?: string | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'contactHero';
+                          }
+                        | {
+                            title?: string | null;
+                            description?: string | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'contactLocations';
+                          }
+                        | {
+                            title?: string | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'contactMap';
+                          }
+                        | {
+                            title?: string | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'contactAlternative';
+                          }
+                        | {
+                            title?: string | null;
+                            description?: string | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'contactForm';
+                          }
+                        | {
+                            slides?:
+                              | {
+                                  type: 'image' | 'video';
+                                  image?: (string | null) | Media;
+                                  videoUrl?: string | null;
+                                  title: string;
+                                  highlightText?: string | null;
+                                  description?: string | null;
+                                  primaryAction?: {
+                                    label?: string | null;
+                                    type?: ('link' | 'booking') | null;
+                                    url?: string | null;
+                                  };
+                                  secondaryAction?: {
+                                    label?: string | null;
+                                    type?: ('link' | 'booking') | null;
+                                    url?: string | null;
+                                  };
+                                  badges?:
+                                    | {
+                                        label: string;
+                                        icon?: ('star' | 'shield' | 'award' | 'users' | 'heart') | null;
+                                        gold?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'heroSlider';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            limit?: number | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'bestSeller';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            /**
+                             * Select categories to display. Leave empty to show all service categories.
+                             */
+                            categories?: (string | Category)[] | null;
+                            /**
+                             * Aspect ratio for the category card images
+                             */
+                            imageAspectRatio?: ('1/1' | '3/4' | '4/3' | '16/9') | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'serviceMatrix';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            limit?: number | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'testimonials';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            limit?: number | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'blogPreview';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            source?: ('manual' | 'collection') | null;
+                            questions?:
+                              | {
+                                  question: string;
+                                  answer: {
+                                    root: {
+                                      type: string;
+                                      children: {
+                                        type: any;
+                                        version: number;
+                                        [k: string]: unknown;
+                                      }[];
+                                      direction: ('ltr' | 'rtl') | null;
+                                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                      indent: number;
+                                      version: number;
+                                    };
+                                    [k: string]: unknown;
+                                  };
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * Leave empty to show all categories
+                             */
+                            selectedCategories?:
+                              | ('general' | 'services' | 'booking' | 'payment' | 'aftercare')[]
+                              | null;
+                            limit?: number | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'faq';
+                          }
+                        | {
+                            heading?: string | null;
+                            images?:
+                              | {
+                                  image: string | Media;
+                                  caption?: string | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'certificates';
+                          }
+                        | {
+                            stats?:
+                              | {
+                                  value: string;
+                                  label: string;
+                                  icon: 'users' | 'star' | 'award' | 'calendar';
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'socialProof';
+                          }
+                        | {
+                            heading?: string | null;
+                            steps?:
+                              | {
+                                  title: string;
+                                  description: string;
+                                  icon?: ('calendar' | 'search' | 'sparkles' | 'heart') | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'process';
+                          }
+                        | {
+                            heading?: string | null;
+                            features?:
+                              | {
+                                  title: string;
+                                  description: string;
+                                  icon?: ('award' | 'users' | 'shieldCheck' | 'sparkles') | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'whyChooseUs';
+                          }
+                        | {
+                            badge?: string | null;
+                            title?: string | null;
+                            subtitle?: string | null;
+                            description1?: string | null;
+                            description2?: string | null;
+                            stats?:
+                              | {
+                                  value: string;
+                                  label: string;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            image?: (string | null) | Media;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'about';
+                          }
+                        | {
+                            groups?:
+                              | {
+                                  title?: string | null;
+                                  members?: (string | Staff)[] | null;
+                                  layout?: ('1' | '2' | '3' | '4') | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'team';
+                          }
+                        | {
+                            title?: string | null;
+                            description?: string | null;
+                            categories?: (string | Category)[] | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'pricing';
+                          }
+                        | {
+                            title?: string | null;
+                            items?:
+                              | (
+                                  | {
+                                      relationTo: 'coupons';
+                                      value: string | Coupon;
+                                    }
+                                  | {
+                                      relationTo: 'promotions';
+                                      value: string | Promotion;
+                                    }
+                                )[]
+                              | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'promotions';
+                          }
+                        | {
+                            title?: string | null;
+                            subtitle?: string | null;
+                            packages?: (string | Package)[] | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'featured-packages';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            tabs?: {
+                              reviewsLabel?: string | null;
+                              galleryLabel?: string | null;
+                              storiesLabel?: string | null;
+                              testimonialsLabel?: string | null;
+                            };
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'reviewsHub';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            limit?: number | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'beautyJourneys';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            defaultViewMode?: ('grid' | 'list' | 'card') | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'serviceSearch';
+                          }
+                        | {
+                            title?: string | null;
+                            targetCollection: 'services' | 'products' | 'posts';
+                            filterType?: ('category' | 'price' | 'tags' | 'availability')[] | null;
+                            layout?: ('sidebar' | 'topbar') | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'filter';
+                          }
+                        | {
+                            title?: string | null;
+                            placeholder?: string | null;
+                            targetCollection: 'all' | 'services' | 'products' | 'posts';
+                            showResults?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'search';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            benefits?:
+                              | {
+                                  text?: string | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            buttonText?: string | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'newsletter';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            packages?: (string | Service)[] | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'packagesList';
+                          }
+                        | {
+                            heading?: string | null;
+                            subheading?: string | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'productsList';
+                          }
+                        | {
+                            heading?: string | null;
+                            category?: (string | null) | Category;
+                            limit?: number | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'productGrid';
+                          }
+                        | {
+                            product: string | Product;
+                            showRelated?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'productDetail';
+                          }
+                        | {
+                            heading?: string | null;
+                            videos?: (string | Video)[] | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'videoGallery';
+                          }
+                        | {
+                            heading?: string | null;
+                            description?: string | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'trackOrder';
+                          }
+                      )[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'section';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            /**
+             * Select locations to display. If empty, potentially all active locations will be shown.
+             */
+            selectedLocations?: (string | Location)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'facilities';
+          }
       )[]
     | null;
   updatedAt: string;
@@ -2493,6 +3035,18 @@ export interface Block {
             heading: string;
             subheading?: string | null;
             backgroundImage: string | Media;
+            /**
+             * Universal settings for this block (padding, background, ID)
+             */
+            settings?: {
+              id?: string | null;
+              className?: string | null;
+              itemOffset?: number | null;
+              paddingTop?: ('none' | 'sm' | 'md' | 'lg' | 'xl') | null;
+              paddingBottom?: ('none' | 'sm' | 'md' | 'lg' | 'xl') | null;
+              backgroundColor?: ('transparent' | 'white' | 'gray' | 'black' | 'primary') | null;
+              theme?: ('light' | 'dark') | null;
+            };
             id?: string | null;
             blockName?: string | null;
             blockType: 'hero';
@@ -2646,6 +3200,14 @@ export interface Block {
         | {
             heading?: string | null;
             subheading?: string | null;
+            /**
+             * Select categories to display. Leave empty to show all service categories.
+             */
+            categories?: (string | Category)[] | null;
+            /**
+             * Aspect ratio for the category card images
+             */
+            imageAspectRatio?: ('1/1' | '3/4' | '4/3' | '16/9') | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'serviceMatrix';
@@ -2773,13 +3335,14 @@ export interface Block {
             blockType: 'about';
           }
         | {
-            title?: string | null;
-            subtitle?: string | null;
-            description?: string | null;
-            mode?: ('manual' | 'group') | null;
-            group?: ('founder' | 'bod' | 'staff') | null;
-            members?: (string | Staff)[] | null;
-            layout?: ('1-col' | '2-col' | '3-col' | '4-col') | null;
+            groups?:
+              | {
+                  title?: string | null;
+                  members?: (string | Staff)[] | null;
+                  layout?: ('1' | '2' | '3' | '4') | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'team';
@@ -6027,6 +6590,15 @@ export interface ContactSubmissionsSelect<T extends boolean = true> {
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  featuredImage?: T;
+  settings?:
+    | T
+    | {
+        hideHeader?: T;
+        hideFooter?: T;
+        fullWidth?: T;
+        showBreadcrumbs?: T;
+      };
   layout?:
     | T
     | {
@@ -6036,6 +6608,17 @@ export interface PagesSelect<T extends boolean = true> {
               heading?: T;
               subheading?: T;
               backgroundImage?: T;
+              settings?:
+                | T
+                | {
+                    id?: T;
+                    className?: T;
+                    itemOffset?: T;
+                    paddingTop?: T;
+                    paddingBottom?: T;
+                    backgroundColor?: T;
+                    theme?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -6212,6 +6795,8 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               heading?: T;
               subheading?: T;
+              categories?: T;
+              imageAspectRatio?: T;
               id?: T;
               blockName?: T;
             };
@@ -6331,13 +6916,14 @@ export interface PagesSelect<T extends boolean = true> {
         team?:
           | T
           | {
-              title?: T;
-              subtitle?: T;
-              description?: T;
-              mode?: T;
-              group?: T;
-              members?: T;
-              layout?: T;
+              groups?:
+                | T
+                | {
+                    title?: T;
+                    members?: T;
+                    layout?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -6486,6 +7072,512 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        section?:
+          | T
+          | {
+              layout?: T;
+              settings?:
+                | T
+                | {
+                    id?: T;
+                    className?: T;
+                    itemOffset?: T;
+                    paddingTop?: T;
+                    paddingBottom?: T;
+                    backgroundColor?: T;
+                    theme?: T;
+                  };
+              columns?:
+                | T
+                | {
+                    content?:
+                      | T
+                      | {
+                          hero?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                backgroundImage?: T;
+                                settings?:
+                                  | T
+                                  | {
+                                      id?: T;
+                                      className?: T;
+                                      itemOffset?: T;
+                                      paddingTop?: T;
+                                      paddingBottom?: T;
+                                      backgroundColor?: T;
+                                      theme?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          content?:
+                            | T
+                            | {
+                                content?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          gallery?:
+                            | T
+                            | {
+                                heading?: T;
+                                images?:
+                                  | T
+                                  | {
+                                      image?: T;
+                                      caption?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          cta?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                buttonText?: T;
+                                buttonLink?: T;
+                                backgroundImage?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          serviceGrid?:
+                            | T
+                            | {
+                                heading?: T;
+                                description?: T;
+                                services?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          aboutIntro?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                description?: T;
+                                pillars?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      description?: T;
+                                      icon?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          timeline?:
+                            | T
+                            | {
+                                items?:
+                                  | T
+                                  | {
+                                      year?: T;
+                                      title?: T;
+                                      description?: T;
+                                      icon?: T;
+                                      highlights?:
+                                        | T
+                                        | {
+                                            text?: T;
+                                            id?: T;
+                                          };
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          contactHero?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                hotline?: T;
+                                email?: T;
+                                facebook?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          contactLocations?:
+                            | T
+                            | {
+                                title?: T;
+                                description?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          contactMap?:
+                            | T
+                            | {
+                                title?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          contactAlternative?:
+                            | T
+                            | {
+                                title?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          contactForm?:
+                            | T
+                            | {
+                                title?: T;
+                                description?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          heroSlider?:
+                            | T
+                            | {
+                                slides?:
+                                  | T
+                                  | {
+                                      type?: T;
+                                      image?: T;
+                                      videoUrl?: T;
+                                      title?: T;
+                                      highlightText?: T;
+                                      description?: T;
+                                      primaryAction?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            type?: T;
+                                            url?: T;
+                                          };
+                                      secondaryAction?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            type?: T;
+                                            url?: T;
+                                          };
+                                      badges?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            icon?: T;
+                                            gold?: T;
+                                            id?: T;
+                                          };
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          bestSeller?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                limit?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          serviceMatrix?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                categories?: T;
+                                imageAspectRatio?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          testimonials?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                limit?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          blogPreview?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                limit?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          faq?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                source?: T;
+                                questions?:
+                                  | T
+                                  | {
+                                      question?: T;
+                                      answer?: T;
+                                      id?: T;
+                                    };
+                                selectedCategories?: T;
+                                limit?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          certificates?:
+                            | T
+                            | {
+                                heading?: T;
+                                images?:
+                                  | T
+                                  | {
+                                      image?: T;
+                                      caption?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          socialProof?:
+                            | T
+                            | {
+                                stats?:
+                                  | T
+                                  | {
+                                      value?: T;
+                                      label?: T;
+                                      icon?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          process?:
+                            | T
+                            | {
+                                heading?: T;
+                                steps?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      description?: T;
+                                      icon?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          whyChooseUs?:
+                            | T
+                            | {
+                                heading?: T;
+                                features?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      description?: T;
+                                      icon?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          about?:
+                            | T
+                            | {
+                                badge?: T;
+                                title?: T;
+                                subtitle?: T;
+                                description1?: T;
+                                description2?: T;
+                                stats?:
+                                  | T
+                                  | {
+                                      value?: T;
+                                      label?: T;
+                                      id?: T;
+                                    };
+                                image?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          team?:
+                            | T
+                            | {
+                                groups?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      members?: T;
+                                      layout?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          pricing?:
+                            | T
+                            | {
+                                title?: T;
+                                description?: T;
+                                categories?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          promotions?:
+                            | T
+                            | {
+                                title?: T;
+                                items?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          'featured-packages'?:
+                            | T
+                            | {
+                                title?: T;
+                                subtitle?: T;
+                                packages?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          reviewsHub?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                tabs?:
+                                  | T
+                                  | {
+                                      reviewsLabel?: T;
+                                      galleryLabel?: T;
+                                      storiesLabel?: T;
+                                      testimonialsLabel?: T;
+                                    };
+                                id?: T;
+                                blockName?: T;
+                              };
+                          beautyJourneys?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                limit?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          serviceSearch?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                defaultViewMode?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          filter?:
+                            | T
+                            | {
+                                title?: T;
+                                targetCollection?: T;
+                                filterType?: T;
+                                layout?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          search?:
+                            | T
+                            | {
+                                title?: T;
+                                placeholder?: T;
+                                targetCollection?: T;
+                                showResults?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          newsletter?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                benefits?:
+                                  | T
+                                  | {
+                                      text?: T;
+                                      id?: T;
+                                    };
+                                buttonText?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          packagesList?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                packages?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          productsList?:
+                            | T
+                            | {
+                                heading?: T;
+                                subheading?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          productGrid?:
+                            | T
+                            | {
+                                heading?: T;
+                                category?: T;
+                                limit?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          productDetail?:
+                            | T
+                            | {
+                                product?: T;
+                                showRelated?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          videoGallery?:
+                            | T
+                            | {
+                                heading?: T;
+                                videos?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          trackOrder?:
+                            | T
+                            | {
+                                heading?: T;
+                                description?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        facilities?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              selectedLocations?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -6505,6 +7597,17 @@ export interface BlocksSelect<T extends boolean = true> {
               heading?: T;
               subheading?: T;
               backgroundImage?: T;
+              settings?:
+                | T
+                | {
+                    id?: T;
+                    className?: T;
+                    itemOffset?: T;
+                    paddingTop?: T;
+                    paddingBottom?: T;
+                    backgroundColor?: T;
+                    theme?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -6659,6 +7762,8 @@ export interface BlocksSelect<T extends boolean = true> {
           | {
               heading?: T;
               subheading?: T;
+              categories?: T;
+              imageAspectRatio?: T;
               id?: T;
               blockName?: T;
             };
@@ -6778,13 +7883,14 @@ export interface BlocksSelect<T extends boolean = true> {
         team?:
           | T
           | {
-              title?: T;
-              subtitle?: T;
-              description?: T;
-              mode?: T;
-              group?: T;
-              members?: T;
-              layout?: T;
+              groups?:
+                | T
+                | {
+                    title?: T;
+                    members?: T;
+                    layout?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -9000,11 +10106,11 @@ export interface HomePage {
   title?: string | null;
   heroSlides?:
     | {
-        type: 'image' | 'video';
+        type?: ('image' | 'video') | null;
         image?: (string | null) | Media;
         imageUrl?: string | null;
         videoUrl?: string | null;
-        title: string;
+        title?: string | null;
         highlightText?: string | null;
         description?: string | null;
         primaryAction?: {
@@ -9036,7 +10142,7 @@ export interface HomePage {
   };
   coreValues?:
     | {
-        icon: 'ShieldCheck' | 'Users' | 'Microscope';
+        icon?: ('ShieldCheck' | 'Users' | 'Microscope') | null;
         title?: string | null;
         description?: string | null;
         features?:
@@ -9053,8 +10159,8 @@ export interface HomePage {
   faqs?: (string | Faq)[] | null;
   socialProof?:
     | {
-        value: string;
-        label: string;
+        value?: string | null;
+        label?: string | null;
         sublabel?: string | null;
         icon?: ('Star' | 'Users' | 'BadgeCheck') | null;
         id?: string | null;

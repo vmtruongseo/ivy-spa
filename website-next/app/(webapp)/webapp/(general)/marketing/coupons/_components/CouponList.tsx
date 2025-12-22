@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Coupon } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Ticket, Calendar, Users, DollarSign, Percent, Filter, ArrowUpDown, LayoutGrid, List, MoreHorizontal, Edit, Trash } from 'lucide-react';
 import Link from 'next/link';
 import { Progress } from "@/components/ui/progress";
@@ -32,12 +32,16 @@ interface CouponListProps {
   data: Coupon[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function CouponList({ 
-  data, 
-  totalPages, 
+export default function CouponList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: CouponListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -93,7 +97,7 @@ export default function CouponList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search coupons..." />
         </div>
-        
+
         <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -202,7 +206,7 @@ export default function CouponList({
                             <span className="font-medium">{coupon.minOrderValue.toLocaleString()}</span>
                           </div>
                         )}
-                        
+
                         <div className="flex justify-between items-center">
                           <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> Valid until:</span>
                           <span className={`font-medium ${expired ? 'text-red-500' : ''}`}>
@@ -223,7 +227,7 @@ export default function CouponList({
                     </CardContent>
                   </Card>
                 </Link>
-                
+
                 {/* Quick Actions */}
                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                   <DropdownMenu>
@@ -267,7 +271,7 @@ export default function CouponList({
                 {data.map((coupon) => {
                   const title = (coupon.title as any)?.en || (typeof coupon.title === 'string' ? coupon.title : 'Untitled');
                   const expired = isExpired(coupon.endDate);
-                  
+
                   return (
                     <TableRow key={coupon.id}>
                       <TableCell className="font-mono font-medium">
@@ -319,7 +323,13 @@ export default function CouponList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

@@ -22,7 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Checkbox } from "@/components/ui/checkbox";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import SearchInput from '@/components/admin/SearchInput';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -34,12 +34,16 @@ interface PageListProps {
   data: Page[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function PageList({ 
-  data, 
-  totalPages, 
+export default function PageList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 10,
 }: PageListProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -81,7 +85,7 @@ export default function PageList({
   // Delete handlers
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this page?')) return;
-    
+
     setIsDeleting(true);
     const result = await deletePage(id);
     setIsDeleting(false);
@@ -118,9 +122,9 @@ export default function PageList({
             <SearchInput placeholder="Search pages..." />
           </div>
           {selectedIds.length > 0 && (
-            <Button 
-              variant="destructive" 
-              size="sm" 
+            <Button
+              variant="destructive"
+              size="sm"
               onClick={handleBulkDelete}
               disabled={isDeleting}
             >
@@ -139,7 +143,7 @@ export default function PageList({
           <TableHeader className="bg-gray-50/50">
             <TableRow>
               <TableHead className="w-[50px]">
-                <Checkbox 
+                <Checkbox
                   checked={selectedIds.length === data.length && data.length > 0}
                   onCheckedChange={handleSelectAll}
                 />
@@ -170,7 +174,7 @@ export default function PageList({
             {data.map((page) => (
               <TableRow key={page.id} className="hover:bg-gray-50/50 transition-colors">
                 <TableCell>
-                  <Checkbox 
+                  <Checkbox
                     checked={selectedIds.includes(page.id)}
                     onCheckedChange={(checked) => handleSelectOne(page.id, checked as boolean)}
                   />
@@ -190,8 +194,8 @@ export default function PageList({
                   </div>
                 </TableCell>
                 <TableCell>
-                  <Badge 
-                    variant="outline" 
+                  <Badge
+                    variant="outline"
                     className="bg-green-50 text-green-700 border-green-200 font-normal"
                   >
                     Published
@@ -227,7 +231,7 @@ export default function PageList({
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem 
+                      <DropdownMenuItem
                         className="text-red-600 focus:text-red-600"
                         onClick={() => handleDelete(page.id)}
                       >
@@ -253,7 +257,13 @@ export default function PageList({
         </Table>
       </div>
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

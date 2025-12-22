@@ -11,7 +11,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-    ...fixupConfigRules(compat.extends("next/core-web-vitals")),
+    ...compat.extends("next/core-web-vitals"),
     {
         ignores: [
             ".next/**",

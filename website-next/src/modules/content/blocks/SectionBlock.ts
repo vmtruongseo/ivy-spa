@@ -1,4 +1,5 @@
 import { Block } from 'payload';
+import { baseBlockSettings } from '../fields/baseBlockSettings';
 
 export const SectionBlock: Block = {
     slug: 'section',
@@ -23,37 +24,7 @@ export const SectionBlock: Block = {
                 width: '50%',
             },
         },
-        {
-            name: 'settings',
-            type: 'group',
-            admin: {
-                width: '50%',
-            },
-            fields: [
-                {
-                    name: 'backgroundColor',
-                    type: 'select',
-                    options: [
-                        { label: 'White', value: 'white' },
-                        { label: 'Gray', value: 'gray' },
-                        { label: 'Black', value: 'black' },
-                        { label: 'Transparent', value: 'transparent' },
-                    ],
-                    defaultValue: 'transparent',
-                },
-                {
-                    name: 'padding',
-                    type: 'select',
-                    options: [
-                        { label: 'None', value: 'none' },
-                        { label: 'Small', value: 'sm' },
-                        { label: 'Medium', value: 'md' },
-                        { label: 'Large', value: 'lg' },
-                    ],
-                    defaultValue: 'md',
-                }
-            ]
-        },
+        baseBlockSettings,
         {
             name: 'columns',
             type: 'array',

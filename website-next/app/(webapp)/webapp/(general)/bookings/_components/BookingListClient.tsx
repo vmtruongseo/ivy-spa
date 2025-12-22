@@ -3,8 +3,8 @@
 import React, { useState } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { format, parseISO, startOfDay, endOfDay, subDays, addDays, isValid } from 'date-fns';
-import { 
-  Search, Filter, ChevronLeft, ChevronRight, MapPin, 
+import {
+  Search, Filter, ChevronLeft, ChevronRight, MapPin,
   LayoutGrid, List as ListIcon, Send, MoreHorizontal, Plus, Kanban as KanbanIcon, Users, Video, Trash
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -39,7 +39,7 @@ import BookingDetailsCard from '@/modules/service-ops/components/Shared/BookingD
 import CheckInModal from '@/modules/service-ops/components/Dashboard/CheckInModal';
 import { ConsentFlow } from "@/modules/service-ops/components/Consent/ConsentFlow";
 import ConsentStatusButton from '@/modules/sales/components/POS/ConsentStatusButton';
-import Pagination from '@/components/admin/Pagination';
+import ListPagination from '@/components/admin/ListPagination';
 import SearchInput from '@/components/admin/SearchInput';
 import BookingKanban from './BookingKanban';
 import BookingStaffView from './BookingStaffView';
@@ -76,6 +76,8 @@ interface BookingListClientProps {
   data: Booking[];
   totalPages: number;
   currentPage: number;
+  totalItems: number;
+  itemsPerPage: number;
   staffList: any[];
   locationsList: any[];
   startDate: string;
@@ -86,16 +88,18 @@ export default function BookingListClient({
   data,
   totalPages,
   currentPage,
+  totalItems,
+  itemsPerPage,
   staffList,
   locationsList,
   startDate,
   endDate,
-  servicesList = [] // Add this prop
+  servicesList = []
 }: BookingListClientProps & { servicesList?: any[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  
+
   const [viewMode, setViewMode] = useState<'table' | 'grid' | 'kanban' | 'staff'>('table');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [checkInModalOpen, setCheckInModalOpen] = useState(false);
@@ -121,7 +125,7 @@ export default function BookingListClient({
 
   const handleBulkDelete = async () => {
     if (!confirm(`Are you sure you want to delete ${selectedIds.length} bookings?`)) return;
-    
+
     try {
       const result = await bulkDeleteBookings(selectedIds);
       if (result.success) {
@@ -177,11 +181,11 @@ export default function BookingListClient({
     setViewMode(mode);
     const params = new URLSearchParams(searchParams.toString());
     if (mode === 'kanban' || mode === 'staff') {
-        params.set('limit', '200'); // Load more items for board views to avoid fragmented columns
-        params.set('page', '1');
+      params.set('limit', '200'); // Load more items for board views to avoid fragmented columns
+      params.set('page', '1');
     } else {
-        params.delete('limit'); // Reset to default pagination
-        params.set('page', '1');
+      params.delete('limit'); // Reset to default pagination
+      params.set('page', '1');
     }
     router.push(`${pathname}?${params.toString()}`);
   };
@@ -254,25 +258,25 @@ export default function BookingListClient({
   const handleConfirmCheckIn = async (staffData: any) => {
     if (!checkInBooking) return;
     try {
-        const body: any = { status: 'checked-in' };
-        if (typeof staffData === 'string') {
-            body.staff = staffData;
-        } else if (typeof staffData === 'object') {
-            const staffIds = Object.values(staffData);
-            if (staffIds.length > 0) body.staff = staffIds[0];
-            body.serviceStaff = staffData;
-        }
-        const res = await fetch(`/api/bookings/${checkInBooking.id}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-        });
-        if (!res.ok) throw new Error('Failed to update booking status');
-        router.refresh();
-        toast.success('Checked in successfully');
-        setCheckInModalOpen(false);
+      const body: any = { status: 'checked-in' };
+      if (typeof staffData === 'string') {
+        body.staff = staffData;
+      } else if (typeof staffData === 'object') {
+        const staffIds = Object.values(staffData);
+        if (staffIds.length > 0) body.staff = staffIds[0];
+        body.serviceStaff = staffData;
+      }
+      const res = await fetch(`/api/bookings/${checkInBooking.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error('Failed to update booking status');
+      router.refresh();
+      toast.success('Checked in successfully');
+      setCheckInModalOpen(false);
     } catch (err) {
-        toast.error('Failed to check in');
+      toast.error('Failed to check in');
     }
   };
 
@@ -294,8 +298,8 @@ export default function BookingListClient({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Button 
-              variant="destructive" 
+            <Button
+              variant="destructive"
               size="sm"
               onClick={handleBulkDelete}
               className="gap-2"
@@ -313,24 +317,24 @@ export default function BookingListClient({
           <div className="w-full sm:w-64">
             <SearchInput placeholder="Search bookings..." />
           </div>
-          
+
           {/* Date Navigation */}
           <div className="flex items-center bg-gray-50 rounded-lg border border-gray-200 p-1">
             <Button variant="ghost" size="sm" onClick={() => handleDateChange(subDays(start, 7), subDays(end, 7))}>
-                <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4" />
             </Button>
             <span className="text-sm font-medium px-2 whitespace-nowrap">
-                {format(start, 'dd/MM')} - {format(end, 'dd/MM')}
+              {format(start, 'dd/MM')} - {format(end, 'dd/MM')}
             </span>
             <Button variant="ghost" size="sm" onClick={() => handleDateChange(addDays(start, 7), addDays(end, 7))}>
-                <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4" />
             </Button>
           </div>
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto">
-          <Select 
-            value={searchParams.get('location') || 'all'} 
+          <Select
+            value={searchParams.get('location') || 'all'}
             onValueChange={(val) => handleFilterChange('location', val)}
           >
             <SelectTrigger className="w-[150px]">
@@ -340,13 +344,13 @@ export default function BookingListClient({
             <SelectContent>
               <SelectItem value="all">All Locations</SelectItem>
               {locationsList.map(loc => (
-                  <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
+                <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
               ))}
             </SelectContent>
           </Select>
 
-          <Select 
-            value={searchParams.get('status') || 'all'} 
+          <Select
+            value={searchParams.get('status') || 'all'}
             onValueChange={(val) => handleFilterChange('status', val)}
           >
             <SelectTrigger className="w-[150px]">
@@ -399,8 +403,8 @@ export default function BookingListClient({
               <Users className="h-4 w-4" />
             </Button>
           </div>
-          
-          <Button 
+
+          <Button
             className="bg-ivy-primary hover:bg-ivy-primary/90 text-white"
             onClick={() => router.push('/admin/collections/bookings/create')}
           >
@@ -412,19 +416,19 @@ export default function BookingListClient({
 
       {/* Content */}
       {viewMode === 'staff' ? (
-        <BookingStaffView 
-            bookings={data}
-            staffList={staffList}
-            onSelectBooking={setSelectedBooking}
+        <BookingStaffView
+          bookings={data}
+          staffList={staffList}
+          onSelectBooking={setSelectedBooking}
         />
       ) : viewMode === 'kanban' ? (
-        <BookingKanban 
-            bookings={data} 
-            onStatusChange={(id, status) => {
-                setSelectedBooking(data.find(b => b.id === id) || null);
-                handleStatusUpdate(status);
-            }}
-            onSelectBooking={setSelectedBooking}
+        <BookingKanban
+          bookings={data}
+          onStatusChange={(id, status) => {
+            setSelectedBooking(data.find(b => b.id === id) || null);
+            handleStatusUpdate(status);
+          }}
+          onSelectBooking={setSelectedBooking}
         />
       ) : viewMode === 'table' ? (
         <div className="bg-white rounded-lg border shadow-sm overflow-hidden">
@@ -433,7 +437,7 @@ export default function BookingListClient({
               <thead className="bg-gray-50 text-gray-500 font-medium border-b">
                 <tr>
                   <th className="p-4 w-[40px]">
-                    <Checkbox 
+                    <Checkbox
                       checked={selectedIds.length === data.length && data.length > 0}
                       onCheckedChange={toggleSelectAll}
                     />
@@ -449,12 +453,12 @@ export default function BookingListClient({
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {data.length === 0 ? (
-                   <tr><td colSpan={8} className="p-8 text-center text-gray-500">No bookings found.</td></tr>
+                  <tr><td colSpan={8} className="p-8 text-center text-gray-500">No bookings found.</td></tr>
                 ) : (
                   data.map(booking => (
                     <tr key={booking.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => setSelectedBooking(booking)}>
                       <td className="p-4" onClick={(e) => e.stopPropagation()}>
-                        <Checkbox 
+                        <Checkbox
                           checked={selectedIds.includes(booking.id)}
                           onCheckedChange={() => toggleSelectOne(booking.id)}
                         />
@@ -472,94 +476,94 @@ export default function BookingListClient({
                       </td>
                       <td className="p-4">
                         <div className="font-medium">
-                            {Array.isArray(booking.service) ? (
-                                <ul className="list-disc list-inside text-xs">
-                                    {booking.service.map((s: any, i: number) => (
-                                        <li key={i}>{getLocalizedName(s)}</li>
-                                    ))}
-                                </ul>
-                            ) : (
-                                getLocalizedName(booking.service) || 'Service'
-                            )}
+                          {Array.isArray(booking.service) ? (
+                            <ul className="list-disc list-inside text-xs">
+                              {booking.service.map((s: any, i: number) => (
+                                <li key={i}>{getLocalizedName(s)}</li>
+                              ))}
+                            </ul>
+                          ) : (
+                            getLocalizedName(booking.service) || 'Service'
+                          )}
                         </div>
                         <div className="text-xs text-gray-500">
-                            {Array.isArray(booking.service) 
-                                ? booking.service.reduce((acc: number, s: any) => acc + (s.duration || 0), 0) 
-                                : booking.service?.duration} min
+                          {Array.isArray(booking.service)
+                            ? booking.service.reduce((acc: number, s: any) => acc + (s.duration || 0), 0)
+                            : booking.service?.duration} min
                         </div>
                       </td>
                       <td className="p-4">
                         {booking.location ? (
-                            <div className="flex items-center gap-1 text-gray-600 text-sm">
-                                {booking.location.type === 'virtual' ? <Video className="w-3 h-3 text-blue-500" /> : <MapPin className="w-3 h-3" />}
-                                <span>{typeof booking.location === 'string' ? 'Location' : booking.location.name}</span>
-                            </div>
+                          <div className="flex items-center gap-1 text-gray-600 text-sm">
+                            {booking.location.type === 'virtual' ? <Video className="w-3 h-3 text-blue-500" /> : <MapPin className="w-3 h-3" />}
+                            <span>{typeof booking.location === 'string' ? 'Location' : booking.location.name}</span>
+                          </div>
                         ) : (
-                            <span className="text-gray-400 text-xs">-</span>
+                          <span className="text-gray-400 text-xs">-</span>
                         )}
                       </td>
                       <td className="p-4">
                         <div onClick={(e) => e.stopPropagation()}>
-                            <BookingStatusSelector 
-                                bookingId={booking.id}
-                                currentStatus={booking.status as any}
-                                onStatusChange={() => router.refresh()}
-                            />
+                          <BookingStatusSelector
+                            bookingId={booking.id}
+                            currentStatus={booking.status as any}
+                            onStatusChange={() => router.refresh()}
+                          />
                         </div>
                       </td>
                       <td className="p-4 text-right">
                         <div className="flex justify-end gap-2">
-                            {booking.status === 'confirmed' && (
-                              <Button 
-                                variant="outline" 
-                                size="sm" 
-                                onClick={(e) => { 
-                                  e.stopPropagation(); 
-                                  handleSendInstructions(booking, 'pre-treatment'); 
-                                }}
-                                title="Send Pre-Treatment Instructions"
-                                className="text-blue-600 border-blue-200 hover:bg-blue-50 h-8 w-8 p-0"
-                              >
-                                <Send className="w-4 h-4" />
+                          {booking.status === 'confirmed' && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleSendInstructions(booking, 'pre-treatment');
+                              }}
+                              title="Send Pre-Treatment Instructions"
+                              className="text-blue-600 border-blue-200 hover:bg-blue-50 h-8 w-8 p-0"
+                            >
+                              <Send className="w-4 h-4" />
+                            </Button>
+                          )}
+                          <ConsentStatusButton
+                            bookingId={booking.id}
+                            serviceId={(() => {
+                              const s = booking.service;
+                              if (!s) return [];
+                              if (Array.isArray(s)) {
+                                return s
+                                  .map((item: any) => (item && typeof item === 'string') ? item : (item?.id || ''))
+                                  .filter((id: string) => id && id.length > 0);
+                              }
+                              const singleId = typeof s === 'string' ? s : (s?.id || '');
+                              return singleId ? [singleId] : [];
+                            })()}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setQuickSignBooking(booking);
+                            }}
+                          />
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon" className="h-8 w-8">
+                                <MoreHorizontal className="w-4 h-4" />
                               </Button>
-                            )}
-                            <ConsentStatusButton
-                                bookingId={booking.id}
-                                serviceId={(() => {
-                                    const s = booking.service;
-                                    if (!s) return [];
-                                    if (Array.isArray(s)) {
-                                        return s
-                                            .map((item: any) => (item && typeof item === 'string') ? item : (item?.id || ''))
-                                            .filter((id: string) => id && id.length > 0);
-                                    }
-                                    const singleId = typeof s === 'string' ? s : (s?.id || '');
-                                    return singleId ? [singleId] : [];
-                                })()}
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setQuickSignBooking(booking);
-                                }}
-                            />
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon" className="h-8 w-8">
-                                  <MoreHorizontal className="w-4 h-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}>
-                                  Quick Edit
-                                </DropdownMenuItem>
-                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/bookings/${booking.id}`, '_blank'); }}>
-                                  Full Edit (CMS)
-                                </DropdownMenuItem>
-                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/webapp/pos?bookingId=${booking.id}`, '_blank'); }}>
-                                  Go to POS
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
-                          </div>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}>
+                                Quick Edit
+                              </DropdownMenuItem>
+                              <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/admin/collections/bookings/${booking.id}`, '_blank'); }}>
+                                Full Edit (CMS)
+                              </DropdownMenuItem>
+                              <DropdownMenuItem onClick={(e) => { e.stopPropagation(); window.open(`/webapp/pos?bookingId=${booking.id}`, '_blank'); }}>
+                                Go to POS
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
                       </td>
                     </tr>
                   ))
@@ -571,8 +575,8 @@ export default function BookingListClient({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {data.map(booking => (
-            <div 
-              key={booking.id} 
+            <div
+              key={booking.id}
               className="bg-white p-4 rounded-lg border shadow-sm hover:shadow-md transition-shadow cursor-pointer"
               onClick={() => setSelectedBooking(booking)}
             >
@@ -582,13 +586,13 @@ export default function BookingListClient({
                   <span className="font-bold text-lg">{format(parseISO(booking.startTime), 'HH:mm')}</span>
                   <span className="text-xs text-gray-500">{format(parseISO(booking.startTime), 'dd/MM/yyyy')}</span>
                 </div>
-                <BookingStatusSelector 
-                    bookingId={booking.id}
-                    currentStatus={booking.status as any}
-                    onStatusChange={() => router.refresh()}
+                <BookingStatusSelector
+                  bookingId={booking.id}
+                  currentStatus={booking.status as any}
+                  onStatusChange={() => router.refresh()}
                 />
               </div>
-              
+
               <div className="space-y-2 mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
@@ -601,31 +605,31 @@ export default function BookingListClient({
                     <div className="text-xs text-gray-500">{booking.customer?.phone}</div>
                   </div>
                 </div>
-                
+
                 <div className="p-2 bg-gray-50 rounded text-sm">
                   <div className="font-medium">
-                      {Array.isArray(booking.service) ? (
-                          <span className="text-xs">
-                              {booking.service.map((s: any) => getLocalizedName(s)).join(', ')}
-                          </span>
-                      ) : (
-                          getLocalizedName(booking.service) || 'Service'
-                      )}
+                    {Array.isArray(booking.service) ? (
+                      <span className="text-xs">
+                        {booking.service.map((s: any) => getLocalizedName(s)).join(', ')}
+                      </span>
+                    ) : (
+                      getLocalizedName(booking.service) || 'Service'
+                    )}
                   </div>
                   <div className="text-xs text-gray-500">
-                      {Array.isArray(booking.service) 
-                          ? booking.service.reduce((acc: number, s: any) => acc + (s.duration || 0), 0) 
-                          : booking.service?.duration} min
+                    {Array.isArray(booking.service)
+                      ? booking.service.reduce((acc: number, s: any) => acc + (s.duration || 0), 0)
+                      : booking.service?.duration} min
                   </div>
                 </div>
               </div>
 
               <div className="flex justify-between items-center pt-2 border-t">
-                 <div className="text-xs text-gray-500 flex items-center gap-1">
-                    <MapPin className="w-3 h-3" />
-                    {booking.location?.name || 'Location'}
-                 </div>
-                 <Button variant="ghost" size="sm" className="text-xs">Details</Button>
+                <div className="text-xs text-gray-500 flex items-center gap-1">
+                  <MapPin className="w-3 h-3" />
+                  {booking.location?.name || 'Location'}
+                </div>
+                <Button variant="ghost" size="sm" className="text-xs">Details</Button>
               </div>
             </div>
           ))}
@@ -633,7 +637,13 @@ export default function BookingListClient({
       )}
 
       {(viewMode === 'table' || viewMode === 'grid') && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
 
       {/* Details Modal */}
@@ -645,8 +655,8 @@ export default function BookingListClient({
               ID: #{selectedBooking?.id.slice(-6).toUpperCase()}
             </DialogDescription>
           </DialogHeader>
-          
-          <BookingDetailsCard 
+
+          <BookingDetailsCard
             booking={selectedBooking}
             staffList={staffList}
             servicesList={servicesList}
@@ -672,14 +682,14 @@ export default function BookingListClient({
               {quickSignBooking?.customer?.name || 'Guest'} - #{quickSignBooking?.id.slice(-6).toUpperCase()}
             </DialogDescription>
           </DialogHeader>
-          
+
           <div className="flex-1 overflow-y-auto p-4">
-             {quickSignBooking && (
-                <ConsentFlow 
-                    bookingId={quickSignBooking.id} 
-                    customer={quickSignBooking.customer} 
-                />
-             )}
+            {quickSignBooking && (
+              <ConsentFlow
+                bookingId={quickSignBooking.id}
+                customer={quickSignBooking.customer}
+              />
+            )}
           </div>
 
           <div className="flex justify-end pt-4 border-t mt-2">
@@ -688,9 +698,9 @@ export default function BookingListClient({
         </DialogContent>
       </Dialog>
 
-      <CheckInModal 
-        isOpen={checkInModalOpen} 
-        onClose={() => setCheckInModalOpen(false)} 
+      <CheckInModal
+        isOpen={checkInModalOpen}
+        onClose={() => setCheckInModalOpen(false)}
         bookingId={checkInBooking?.id || ''}
         onCheckIn={handleConfirmCheckIn}
       />

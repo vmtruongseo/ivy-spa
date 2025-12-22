@@ -13,10 +13,12 @@ export default async function CustomersPage({
   searchParams: Promise<{
     page?: string;
     query?: string;
+    segment?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
   const page = Number(resolvedParams?.page) || 1;
+  const segment = resolvedParams?.segment || 'all';
   const query = resolvedParams?.query || '';
   const limit = 12;
 
@@ -31,12 +33,24 @@ export default async function CustomersPage({
     ];
   }
 
-  const { docs: customers, totalPages } = await payload.find({
+  // Handle segments
+  let sort = '-createdAt';
+  if (segment === 'top-spender') {
+    sort = '-loyaltyPoints';
+    where['loyaltyPoints'] = { greater_than: 0 };
+  } else if (segment === 'birthday') {
+    sort = 'dob'; // Approximation: show customers with DOB set
+    where['dob'] = { exists: true };
+  } else if (segment === 'new') {
+    sort = '-createdAt';
+  }
+
+  const { docs: customers, totalPages, totalDocs } = await payload.find({
     collection: 'customers',
     where,
     page,
     limit,
-    sort: '-createdAt',
+    sort,
   });
 
   return (
@@ -46,10 +60,12 @@ export default async function CustomersPage({
         <p className="text-gray-500">Manage customer profiles and history.</p>
       </div>
 
-      <CustomerListClient 
+      <CustomerListClient
         data={customers as any}
         totalPages={totalPages}
         currentPage={page}
+        totalItems={totalDocs}
+        itemsPerPage={limit}
       />
     </div>
   );

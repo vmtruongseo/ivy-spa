@@ -28,15 +28,18 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import SearchInput from "@/components/admin/SearchInput";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { useRouter, useSearchParams } from 'next/navigation';
 import ServiceCreateDialog from './service-create-dialog';
 import { bulkDeleteServices } from '../actions';
+import { useCurrency } from '@/hooks/useCurrency';
 
 interface ServiceListClientProps {
   data: Service[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
   permissions: {
     canCreate: boolean;
     canUpdate: boolean;
@@ -44,16 +47,19 @@ interface ServiceListClientProps {
   };
 }
 
-export default function ServiceListClient({ 
-  data, 
-  totalPages, 
+export default function ServiceListClient({
+  data,
+  totalPages,
   currentPage,
-  permissions 
+  totalItems = 0,
+  itemsPerPage = 12,
+  permissions
 }: ServiceListClientProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { formatPrice } = useCurrency();
 
   const toggleSelectAll = () => {
     if (selectedIds.length === data.length) {
@@ -73,7 +79,7 @@ export default function ServiceListClient({
 
   const handleBulkDelete = async () => {
     if (!confirm(`Are you sure you want to delete ${selectedIds.length} services?`)) return;
-    
+
     try {
       const result = await bulkDeleteServices(selectedIds);
       if (result.success) {
@@ -111,10 +117,6 @@ export default function ServiceListClient({
     return field?.vi || field?.en || '';
   };
 
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
-  };
-
   return (
     <div className="space-y-6 h-full flex flex-col">
       {/* Bulk Actions Bar */}
@@ -129,8 +131,8 @@ export default function ServiceListClient({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Button 
-              variant="destructive" 
+            <Button
+              variant="destructive"
               size="sm"
               onClick={handleBulkDelete}
               className="gap-2"
@@ -146,7 +148,7 @@ export default function ServiceListClient({
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-md">
           <SearchInput placeholder="Search services..." />
-          
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" title="Filter">
@@ -179,27 +181,27 @@ export default function ServiceListClient({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        
+
         <div className="flex gap-2 items-center">
           <div className="flex items-center border rounded-md bg-gray-50 p-1">
-            <Button 
-              variant={viewMode === 'table' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'table' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('table')}
             >
               <List size={16} />
             </Button>
-            <Button 
-              variant={viewMode === 'grid' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('grid')}
             >
               <LayoutGrid size={16} />
             </Button>
           </div>
-          
+
           {permissions.canCreate && (
             <ServiceCreateDialog />
           )}
@@ -219,7 +221,7 @@ export default function ServiceListClient({
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-[50px]">
-                    <Checkbox 
+                    <Checkbox
                       checked={selectedIds.length === data.length && data.length > 0}
                       onCheckedChange={toggleSelectAll}
                     />
@@ -236,15 +238,15 @@ export default function ServiceListClient({
                 {data.map((service) => (
                   <TableRow key={service.id}>
                     <TableCell onClick={(e) => e.stopPropagation()}>
-                      <Checkbox 
+                      <Checkbox
                         checked={selectedIds.includes(service.id)}
                         onCheckedChange={() => toggleSelectOne(service.id)}
                       />
                     </TableCell>
                     <TableCell>
-                      <ItemImage 
-                        image={service.image as any} 
-                        alt={getLocalized(service.name)} 
+                      <ItemImage
+                        image={service.image as any}
+                        alt={getLocalized(service.name)}
                         className="w-12 h-12 rounded-md"
                         fallbackIcon={Sparkles}
                       />
@@ -274,9 +276,9 @@ export default function ServiceListClient({
             {data.map((service) => (
               <Card key={service.id} className="overflow-hidden hover:shadow-md transition-shadow flex flex-col">
                 <div className="relative">
-                  <ItemImage 
-                    image={service.image as any} 
-                    alt={getLocalized(service.name)} 
+                  <ItemImage
+                    image={service.image as any}
+                    alt={getLocalized(service.name)}
                     className="aspect-[4/3] w-full"
                     fallbackIcon={Sparkles}
                   />
@@ -307,10 +309,16 @@ export default function ServiceListClient({
           </div>
         )}
       </div>
-      
+
       {/* 3. Pagination */}
       <div className="mt-auto pt-4 border-t">
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       </div>
     </div>
   );

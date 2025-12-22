@@ -6,7 +6,7 @@ import { SignedConsent } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { format } from 'date-fns';
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { FileText, User, Calendar, LayoutGrid, List, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import {
@@ -48,12 +48,16 @@ interface SignedConsentListProps {
   data: SignedConsent[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function SignedConsentList({ 
-  data, 
-  totalPages, 
+export default function SignedConsentList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: SignedConsentListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -85,11 +89,11 @@ export default function SignedConsentList({
     return data.reduce((acc, consent) => {
       let key = 'Unknown';
       if (groupBy === 'booking') {
-         const booking = consent.booking;
-         key = booking ? (typeof booking === 'object' ? ((booking as any).code || booking.id) : booking) : 'No Booking';
+        const booking = consent.booking;
+        key = booking ? (typeof booking === 'object' ? ((booking as any).code || booking.id) : booking) : 'No Booking';
       } else if (groupBy === 'customer') {
-         const customer = consent.customer;
-         key = customer ? (typeof customer === 'object' ? ((customer as any).fullName || (customer as any).name || customer.email) : 'Unknown Customer') : 'Unknown Customer';
+        const customer = consent.customer;
+        key = customer ? (typeof customer === 'object' ? ((customer as any).fullName || (customer as any).name || customer.email) : 'Unknown Customer') : 'Unknown Customer';
       }
       if (!acc[key]) acc[key] = [];
       acc[key].push(consent);
@@ -100,12 +104,12 @@ export default function SignedConsentList({
   // Navigation Logic for Quick View
   const siblings = useMemo(() => {
     if (!selectedConsent) return [];
-    
+
     // Find all consents with the same booking ID
-    const bookingId = typeof selectedConsent.booking === 'object' 
-      ? selectedConsent.booking.id 
+    const bookingId = typeof selectedConsent.booking === 'object'
+      ? selectedConsent.booking.id
       : selectedConsent.booking;
-      
+
     if (!bookingId) return [selectedConsent];
 
     return data.filter(c => {
@@ -140,9 +144,9 @@ export default function SignedConsentList({
             <DialogTitle>Quick View: Signed Consent</DialogTitle>
           </DialogHeader>
           {selectedConsent && (
-            <SignedConsentDetailView 
-              consent={selectedConsent} 
-              isModal={true} 
+            <SignedConsentDetailView
+              consent={selectedConsent}
+              isModal={true}
               onNext={handleNext}
               onPrev={handlePrev}
               hasNext={currentIndex < siblings.length - 1}
@@ -158,7 +162,7 @@ export default function SignedConsentList({
           <div className="w-full sm:w-64">
             <SearchInput placeholder="Search consents..." />
           </div>
-          
+
           <Select onValueChange={handleSort} defaultValue={searchParams.get('sort') || '-createdAt'}>
             <SelectTrigger className="w-full sm:w-[160px]">
               <SelectValue placeholder="Sort by" />
@@ -225,12 +229,12 @@ export default function SignedConsentList({
             <div key={groupTitle} className="space-y-4">
               {groupBy !== 'none' && (
                 <div className="flex items-center gap-2 pb-2 border-b">
-                  {groupBy === 'booking' ? <Calendar className="w-5 h-5 text-ivy-primary"/> : <User className="w-5 h-5 text-ivy-primary"/>}
+                  {groupBy === 'booking' ? <Calendar className="w-5 h-5 text-ivy-primary" /> : <User className="w-5 h-5 text-ivy-primary" />}
                   <h3 className="font-semibold text-lg text-gray-800">{groupTitle}</h3>
                   <Badge variant="secondary" className="ml-2">{groupItems.length}</Badge>
                 </div>
               )}
-              
+
               {viewMode === 'grid' ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {groupItems.map((consent) => (
@@ -362,7 +366,13 @@ export default function SignedConsentList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

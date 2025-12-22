@@ -13,7 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import SearchInput from '@/components/admin/SearchInput';
 import { Badge } from '@/components/ui/badge';
 import { deleteBlock } from './actions';
@@ -23,16 +23,20 @@ interface BlockListProps {
   data: Block[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function BlockList({ 
-  data, 
-  totalPages, 
+export default function BlockList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 10,
 }: BlockListProps) {
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this block?')) return;
-    
+
     const result = await deleteBlock(id);
     if (result.success) {
       toast.success('Block deleted successfully');
@@ -90,9 +94,9 @@ export default function BlockList({
                         <Edit className="w-4 h-4" />
                       </Link>
                     </Button>
-                    <Button 
-                      variant="ghost" 
-                      size="sm" 
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       onClick={() => handleDelete(block.id)}
                       title="Delete"
                       className="text-red-500 hover:text-red-600 hover:bg-red-50"
@@ -114,7 +118,13 @@ export default function BlockList({
         </Table>
       </div>
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

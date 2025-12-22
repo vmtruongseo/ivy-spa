@@ -339,7 +339,7 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
   const getLocalized = (content: any) => {
     if (typeof content === 'string') return content;
     if (!content) return '';
-    return content[language] || content['en'] || '';
+    return content[language] || content['en'] || content['vi'] || Object.values(content)[0] || '';
   };
 
   // Helper to check for YouTube URL and extract ID
@@ -368,8 +368,8 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
           <div
             key={slide.id}
             className={`absolute top-0 left-0 w-full h-full transition-all duration-1000 ease-in-out ${currentSlide === slide.id
-                ? 'opacity-100 visible z-10'
-                : 'opacity-0 invisible z-0'
+              ? 'opacity-100 visible z-10'
+              : 'opacity-0 invisible z-0'
               }`}
           >
             {/* Background Overlay */}
@@ -397,7 +397,7 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                   title={getLocalized(slide.alt)}
                 />
               </div>
-            ) : (
+            ) : src ? (
               <video
                 src={src}
                 autoPlay
@@ -407,24 +407,24 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                 className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 object-cover z-0"
                 aria-label={getLocalized(slide.alt)}
               />
-            )}
+            ) : null}
 
             {/* Content */}
             <div className="relative z-[2] flex items-end justify-center h-full pb-32 pt-32 px-8 text-center">
               <div className="max-w-[900px] mx-auto text-white">
-                <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6 text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+                <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6 text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]" suppressHydrationWarning>
                   {getLocalized(slide.title)}
                   {getLocalized(slide.highlightText) && (
                     <>
                       <br />
-                      <span className="text-[var(--ivy-hero-highlight)] block mt-2">
+                      <span className="text-[var(--ivy-hero-highlight)] block mt-2" suppressHydrationWarning>
                         {getLocalized(slide.highlightText)}
                       </span>
                     </>
                   )}
                 </h1>
 
-                <p className="font-futura text-lg md:text-xl leading-relaxed text-white/95 mb-10 drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] max-w-[700px] mx-auto">
+                <p className="font-futura text-lg md:text-xl leading-relaxed text-white/95 mb-10 drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] max-w-[700px] mx-auto" suppressHydrationWarning>
                   {getLocalized(slide.description)}
                 </p>
 
@@ -435,7 +435,7 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                       href={slide.primaryAction.href || '#'}
                       className="group relative inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#0ABAB5] text-[#2B2C28] font-semibold text-[15px] overflow-hidden transition-all hover:bg-[#089994] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(10,186,181,0.4)]"
                     >
-                      <span className="relative z-10 flex items-center gap-2">
+                      <span className="relative z-10 flex items-center gap-2" suppressHydrationWarning>
                         {slide.primaryAction.icon}
                         {getLocalized(slide.primaryAction.label)}
                       </span>
@@ -445,7 +445,7 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                       onClick={() => openBooking()}
                       className="group relative inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#0ABAB5] text-[#2B2C28] font-semibold text-[15px] overflow-hidden transition-all hover:bg-[#089994] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(10,186,181,0.4)]"
                     >
-                      <span className="relative z-10 flex items-center gap-2">
+                      <span className="relative z-10 flex items-center gap-2" suppressHydrationWarning>
                         {slide.primaryAction.icon}
                         {getLocalized(slide.primaryAction.label)}
                       </span>
@@ -483,8 +483,8 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
                       <div
                         key={index}
                         className={`flex items-center gap-2 px-5 py-3 rounded-full backdrop-blur-md border text-sm font-semibold ${badge.gold
-                            ? 'bg-[rgba(191,152,80,0.2)] text-[#BF9850] border-[rgba(191,152,80,0.3)]'
-                            : 'bg-white/10 text-white/90 border-white/20'
+                          ? 'bg-[rgba(191,152,80,0.2)] text-[#BF9850] border-[rgba(191,152,80,0.3)]'
+                          : 'bg-white/10 text-white/90 border-white/20'
                           } ${index === 2 ? 'hidden md:flex' : ''} ${index === 1 ? 'hidden sm:flex' : ''}`}
                       >
                         <span className={badge.gold ? 'text-[#BF9850]' : 'text-[#0ABAB5]'}>
@@ -524,8 +524,8 @@ const HeroSlider = ({ initialSlides }: HeroSliderProps): React.JSX.Element => {
             key={slide.id}
             onClick={() => { goToSlide(slide.id); resetAutoplay(); }}
             className={`h-3 rounded-full transition-all duration-300 ${currentSlide === slide.id
-                ? 'w-9 bg-[#0ABAB5] border border-white'
-                : 'w-3 bg-white/40 hover:bg-white/60 border-2 border-transparent'
+              ? 'w-9 bg-[#0ABAB5] border border-white'
+              : 'w-3 bg-white/40 hover:bg-white/60 border-2 border-transparent'
               }`}
             aria-label={`Go to slide ${slide.id}`}
           />

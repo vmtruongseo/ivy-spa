@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { updateCategory } from '@/actions/catalog';
@@ -22,6 +22,7 @@ import { toast } from 'sonner';
 import { Edit } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import MediaPicker from '../../../../content/media/_components/MediaPicker';
 
 const categorySchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -29,6 +30,7 @@ const categorySchema = z.object({
   description: z.string().optional(),
   slug: z.string().optional(),
   order: z.coerce.number().optional(),
+  image: z.any().optional(),
 });
 
 type CategoryFormValues = z.infer<typeof categorySchema>;
@@ -42,7 +44,7 @@ export default function CategoryEditDialog({ category }: CategoryEditDialogProps
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<CategoryFormValues>({
+  const form = useForm<CategoryFormValues>({
     resolver: zodResolver(categorySchema),
     defaultValues: {
       name: category.name,
@@ -50,8 +52,11 @@ export default function CategoryEditDialog({ category }: CategoryEditDialogProps
       description: category.description || '',
       slug: category.slug || '',
       order: category.order || 0,
+      image: category.image || undefined,
     },
   });
+
+  const { register, handleSubmit, setValue, watch, control, formState: { errors } } = form;
 
   const onSubmit = async (data: CategoryFormValues) => {
     setIsLoading(true);
@@ -91,12 +96,12 @@ export default function CategoryEditDialog({ category }: CategoryEditDialogProps
               Name
             </Label>
             <div className="col-span-3">
-                <Input
+              <Input
                 id="name"
                 {...register("name")}
                 className={errors.name ? "border-red-500" : ""}
-                />
-                {errors.name && <span className="text-xs text-red-500">{errors.name.message}</span>}
+              />
+              {errors.name && <span className="text-xs text-red-500">{errors.name.message}</span>}
             </div>
           </div>
 
@@ -105,20 +110,20 @@ export default function CategoryEditDialog({ category }: CategoryEditDialogProps
               Type
             </Label>
             <div className="col-span-3">
-                <Select 
-                    onValueChange={(val) => setValue('type', val as any)} 
-                    defaultValue={category.type || undefined}
-                >
-                    <SelectTrigger>
-                        <SelectValue placeholder="Select type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="service">Service</SelectItem>
-                        <SelectItem value="product">Product</SelectItem>
-                        <SelectItem value="blog">Blog</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                    </SelectContent>
-                </Select>
+              <Select
+                onValueChange={(val) => setValue('type', val as any)}
+                defaultValue={category.type || undefined}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select type" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="service">Service</SelectItem>
+                  <SelectItem value="product">Product</SelectItem>
+                  <SelectItem value="blog">Blog</SelectItem>
+                  <SelectItem value="other">Other</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
@@ -127,10 +132,10 @@ export default function CategoryEditDialog({ category }: CategoryEditDialogProps
               Slug
             </Label>
             <div className="col-span-3">
-                <Input
+              <Input
                 id="slug"
                 {...register("slug")}
-                />
+              />
             </div>
           </div>
 
@@ -139,11 +144,11 @@ export default function CategoryEditDialog({ category }: CategoryEditDialogProps
               Order
             </Label>
             <div className="col-span-3">
-                <Input
+              <Input
                 id="order"
                 type="number"
                 {...register("order")}
-                />
+              />
             </div>
           </div>
 
@@ -152,10 +157,28 @@ export default function CategoryEditDialog({ category }: CategoryEditDialogProps
               Description
             </Label>
             <div className="col-span-3">
-                <Textarea
+              <Textarea
                 id="description"
                 {...register("description")}
-                />
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label className="text-right">
+              Image
+            </Label>
+            <div className="col-span-3">
+              <Controller
+                control={control}
+                name="image"
+                render={({ field }) => (
+                  <MediaPicker
+                    value={field.value}
+                    onSelect={field.onChange}
+                  />
+                )}
+              />
             </div>
           </div>
 

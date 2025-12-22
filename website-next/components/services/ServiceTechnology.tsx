@@ -37,12 +37,12 @@ export function ServiceTechnology({ technologies }: ServiceTechnologyProps) {
     <section id="serviceTechnology" className="py-20 bg-white">
       <Container>
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="font-playfair text-3xl font-bold text-spa-ink mb-4">
+          <h2 className="font-playfair text-3xl font-bold text-ivy-ink mb-4">
             {language === 'vi' ? 'Công Nghệ & Thiết Bị' : 'Technology & Equipment'}
           </h2>
           <p className="text-gray-600">
-            {language === 'vi' 
-              ? 'Công nghệ hiện đại được sử dụng trong liệu trình' 
+            {language === 'vi'
+              ? 'Công nghệ hiện đại được sử dụng trong liệu trình'
               : 'Modern technology used in the treatment'}
           </p>
         </div>
@@ -50,19 +50,19 @@ export function ServiceTechnology({ technologies }: ServiceTechnologyProps) {
         <div className="max-w-4xl mx-auto">
           {displayTechnologies.map((tech, index) => (
             <div key={index} className="bg-white border border-gray-100 rounded-xl p-8 shadow-sm mb-8 last:mb-0">
-              <h3 className="font-playfair text-2xl font-bold text-spa-primary mb-4">
+              <h3 className="font-playfair text-2xl font-bold text-ivy-primary mb-4">
                 {tech.name[language]}
               </h3>
               <p className="text-gray-600 font-futura mb-6 leading-relaxed">
                 {tech.description[language]}
               </p>
-              
+
               {tech.features && tech.features.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {tech.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center gap-3 bg-spa-primary/5 p-4 rounded-lg">
-                      <Zap className="w-5 h-5 text-spa-primary" />
-                      <span className="text-sm font-medium text-spa-ink">{feature}</span>
+                    <div key={idx} className="flex items-center gap-3 bg-ivy-primary/5 p-4 rounded-lg">
+                      <Zap className="w-5 h-5 text-ivy-primary" />
+                      <span className="text-sm font-medium text-ivy-ink">{feature}</span>
                     </div>
                   ))}
                 </div>

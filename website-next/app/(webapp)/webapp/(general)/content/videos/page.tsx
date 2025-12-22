@@ -38,6 +38,7 @@ export default async function VideosPage({
         data={videos.docs}
         totalPages={videos.totalPages}
         currentPage={videos.page || 1}
+        totalItems={videos.totalDocs}
       />
     </div>
   );

@@ -25,7 +25,7 @@ const Media: CollectionConfig = {
         },
       };
     },
-    create: ({ req: { user } }) => !!user,
+    create: () => true,
     update: ({ req: { user } }) => !!user,
     delete: isAdminOrManager,
   },

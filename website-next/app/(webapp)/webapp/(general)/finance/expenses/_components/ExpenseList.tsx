@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Expense, Location } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { DollarSign, Calendar, FileText, Edit, Paperclip, LayoutGrid, List, MoreHorizontal, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,16 @@ interface ExpenseListProps {
   data: Expense[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function ExpenseList({ 
-  data, 
-  totalPages, 
+export default function ExpenseList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 10,
 }: ExpenseListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
 
@@ -230,7 +234,13 @@ export default function ExpenseList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

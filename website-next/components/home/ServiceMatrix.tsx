@@ -10,6 +10,7 @@ import { CategoryCardOverlay } from "./CategoryCardOverlay";
 
 interface ServiceMatrixProps {
   categories?: ServiceCategory[];
+  imageAspectRatio?: string;
 }
 
 const SERVICE_COUNTS: Record<string, number> = {
@@ -27,7 +28,7 @@ const SERVICE_COUNTS: Record<string, number> = {
   "laser-hair-removal": 6
 };
 
-export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
+export default function ServiceMatrix({ categories = [], imageAspectRatio }: ServiceMatrixProps) {
   const [showAll, setShowAll] = useState(false);
 
   const sortedCategories = useMemo(() => {
@@ -37,7 +38,7 @@ export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
 
     // If categories are provided, filter them to ensure they have services
     if (cats.length > 0) {
-       validCats = cats.filter(c => c.services && c.services.length > 0);
+      validCats = cats.filter(c => c.services && c.services.length > 0);
     }
 
     // 2. Fallback to DEFAULT_CATEGORIES if provided categories are empty or invalid (no services)
@@ -51,7 +52,7 @@ export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
       // 1. Featured first
       if (a.isFeatured && !b.isFeatured) return -1;
       if (!a.isFeatured && b.isFeatured) return 1;
-      
+
       // 2. Then by Order
       return (a.order || 999) - (b.order || 999);
     });
@@ -59,7 +60,7 @@ export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
 
   const visibleCategories = showAll ? sortedCategories : sortedCategories.slice(0, 6);
   const hasMore = sortedCategories.length > 6;
-  
+
   // Infinite scroll trigger
   const loadMoreRef = useRef(null);
   const isInView = useInView(loadMoreRef, { margin: "100px" });
@@ -74,7 +75,7 @@ export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
     <section className="py-20 bg-white dark:bg-ivy-body-dark overflow-hidden">
       <div className="w-full px-4 md:px-8">
         {/* Header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -88,12 +89,12 @@ export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
             Danh Mục <span className="text-ivy-primary">Dịch Vụ</span>
           </h2>
           <p className="font-futura text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            12 danh mục dịch vụ làm đẹp toàn diện với 60+ dịch vụ chuyên sâu, 
+            12 danh mục dịch vụ làm đẹp toàn diện với 60+ dịch vụ chuyên sâu,
             đáp ứng mọi nhu cầu chăm sóc sắc đẹp của bạn.
           </p>
           <div className="mt-8">
-            <Link 
-              href="/pricing" 
+            <Link
+              href="/pricing"
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-ivy-primary text-white font-montserrat font-semibold rounded-lg shadow-[0_4px_16px_rgba(10,186,181,0.2)] hover:bg-[#088C88] hover:shadow-[0_6px_24px_rgba(10,186,181,0.3)] hover:-translate-y-0.5 transition-all duration-300"
             >
               Xem Bảng Giá Đầy Đủ
@@ -115,6 +116,7 @@ export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
               <CategoryCardOverlay
                 category={category}
                 serviceCount={category.services?.length || SERVICE_COUNTS[category.id] || 5}
+                aspectRatio={imageAspectRatio}
               />
             </motion.div>
           ))}
@@ -123,7 +125,7 @@ export default function ServiceMatrix({ categories = [] }: ServiceMatrixProps) {
         {/* Load More Trigger (Invisible Sentinel) */}
         {hasMore && !showAll && (
           <div ref={loadMoreRef} className="h-20 w-full flex items-center justify-center">
-             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ivy-primary"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ivy-primary"></div>
           </div>
         )}
       </div>

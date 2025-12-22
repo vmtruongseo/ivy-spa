@@ -34,7 +34,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import Link from 'next/link';
 import SearchInput from "@/components/admin/SearchInput";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { format } from 'date-fns';
 import { bulkDeleteOrders } from '../actions';
@@ -43,6 +43,8 @@ interface OrderListClientProps {
   data: Order[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
   permissions: {
     canCreate: boolean;
     canUpdate: boolean;
@@ -50,11 +52,13 @@ interface OrderListClientProps {
   };
 }
 
-export default function OrderListClient({ 
-  data, 
-  totalPages, 
+export default function OrderListClient({
+  data,
+  totalPages,
   currentPage,
-  permissions 
+  totalItems = 0,
+  itemsPerPage = 10,
+  permissions
 }: OrderListClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -80,7 +84,7 @@ export default function OrderListClient({
 
   const handleBulkDelete = async () => {
     if (!confirm(`Are you sure you want to delete ${selectedIds.length} orders?`)) return;
-    
+
     try {
       const result = await bulkDeleteOrders(selectedIds);
       if (result.success) {
@@ -139,8 +143,8 @@ export default function OrderListClient({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Button 
-              variant="destructive" 
+            <Button
+              variant="destructive"
               size="sm"
               onClick={handleBulkDelete}
               className="gap-2"
@@ -156,9 +160,9 @@ export default function OrderListClient({
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-2xl">
           <SearchInput placeholder="Search orders (ID, Customer)..." />
-          
-          <Select 
-            defaultValue={searchParams.get('status') || 'all'} 
+
+          <Select
+            defaultValue={searchParams.get('status') || 'all'}
             onValueChange={handleStatusChange}
           >
             <SelectTrigger className="w-[180px]">
@@ -173,8 +177,8 @@ export default function OrderListClient({
             </SelectContent>
           </Select>
 
-          <Select 
-            defaultValue={searchParams.get('sort') || '-createdAt'} 
+          <Select
+            defaultValue={searchParams.get('sort') || '-createdAt'}
             onValueChange={handleSortChange}
           >
             <SelectTrigger className="w-[180px]">
@@ -188,7 +192,7 @@ export default function OrderListClient({
             </SelectContent>
           </Select>
         </div>
-        
+
         <div className="flex gap-2 items-center">
           <div className="flex items-center gap-2 bg-gray-100 p-1 rounded-lg">
             <Button
@@ -225,7 +229,7 @@ export default function OrderListClient({
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[50px]">
-                  <Checkbox 
+                  <Checkbox
                     checked={selectedIds.length === data.length && data.length > 0}
                     onCheckedChange={toggleSelectAll}
                   />
@@ -249,7 +253,7 @@ export default function OrderListClient({
                 data.map((order) => (
                   <TableRow key={order.id}>
                     <TableCell onClick={(e) => e.stopPropagation()}>
-                      <Checkbox 
+                      <Checkbox
                         checked={selectedIds.includes(order.id)}
                         onCheckedChange={() => toggleSelectOne(order.id)}
                       />
@@ -322,10 +326,16 @@ export default function OrderListClient({
           ))}
         </div>
       )}
-      
+
       {/* Pagination */}
       <div className="mt-auto pt-4 border-t">
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { ChatSession, Customer, Staff } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { MessageSquare, User as UserIcon, Clock, AlertCircle, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,16 @@ interface SessionListProps {
   data: ChatSession[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function SessionList({ 
-  data, 
-  totalPages, 
+export default function SessionList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: SessionListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -150,7 +154,7 @@ export default function SessionList({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        
+
         <div className="flex items-center gap-2 border rounded-md p-1 bg-gray-50">
           <Button
             variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
@@ -322,7 +326,13 @@ export default function SessionList({
         </div>
       )}
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

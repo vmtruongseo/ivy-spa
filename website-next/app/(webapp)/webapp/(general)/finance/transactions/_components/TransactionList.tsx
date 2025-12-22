@@ -4,7 +4,7 @@ import React from 'react';
 import { Transaction } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { ArrowUpRight, ArrowDownLeft, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -20,12 +20,16 @@ interface TransactionListProps {
   data: Transaction[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function TransactionList({ 
-  data, 
-  totalPages, 
+export default function TransactionList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 10,
 }: TransactionListProps) {
 
   if (!data || data.length === 0) {
@@ -84,7 +88,13 @@ export default function TransactionList({
       </Card>
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

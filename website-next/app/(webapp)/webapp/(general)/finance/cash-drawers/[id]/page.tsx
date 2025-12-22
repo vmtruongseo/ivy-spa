@@ -9,7 +9,11 @@ import { formatCurrency } from '@/lib/utils';
 export default async function CashDrawerDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const payload = await getPayloadClient();
-  
+
+  // Fetch FinanceSettings for currency
+  const financeSettings = await payload.findGlobal({ slug: 'finance-settings' }) as any;
+  const currency = financeSettings?.currency?.code || 'CAD';
+
   let drawer;
   try {
     drawer = await payload.findByID({
@@ -45,7 +49,7 @@ export default async function CashDrawerDetailPage({ params }: { params: Promise
             <div>
               <span className="font-semibold">Closed At:</span> {drawer.closedAt ? new Date(drawer.closedAt).toLocaleString() : 'Active'}
             </div>
-             <div>
+            <div>
               <span className="font-semibold">Closed By:</span> {drawer.closedBy ? (typeof drawer.closedBy === 'object' ? drawer.closedBy?.name : drawer.closedBy) : '-'}
             </div>
           </CardContent>
@@ -56,20 +60,20 @@ export default async function CashDrawerDetailPage({ params }: { params: Promise
             <CardTitle>Totals</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-             <div>
-              <span className="font-semibold">Opening Balance:</span> {formatCurrency(drawer.openingBalance)}
+            <div>
+              <span className="font-semibold">Opening Balance:</span> {formatCurrency(drawer.openingBalance, currency)}
             </div>
-             <div>
-              <span className="font-semibold">Closing Balance:</span> {drawer.closingBalance ? formatCurrency(drawer.closingBalance) : '-'}
+            <div>
+              <span className="font-semibold">Closing Balance:</span> {drawer.closingBalance ? formatCurrency(drawer.closingBalance, currency) : '-'}
             </div>
-             <div>
-              <span className="font-semibold">Discrepancy:</span> {drawer.discrepancy ? formatCurrency(drawer.discrepancy) : '-'}
+            <div>
+              <span className="font-semibold">Discrepancy:</span> {drawer.discrepancy ? formatCurrency(drawer.discrepancy, currency) : '-'}
             </div>
           </CardContent>
         </Card>
 
         <Card className="md:col-span-2">
-           <CardHeader>
+          <CardHeader>
             <CardTitle>Raw Data</CardTitle>
           </CardHeader>
           <CardContent>

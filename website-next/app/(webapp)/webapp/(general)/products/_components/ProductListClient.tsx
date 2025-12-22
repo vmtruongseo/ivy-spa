@@ -28,17 +28,20 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import SearchInput from "@/components/admin/SearchInput";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { useRouter } from 'next/navigation';
 import { updateProductStock } from '@/actions/inventory';
 import { bulkDeleteProducts } from '../actions';
 import { toast } from "sonner";
 import ProductCreateDialog from './product-create-dialog';
+import { useCurrency } from '@/hooks/useCurrency';
 
 interface ProductListClientProps {
   data: Product[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
   permissions: {
     canCreate: boolean;
     canUpdate: boolean;
@@ -46,16 +49,19 @@ interface ProductListClientProps {
   };
 }
 
-export default function ProductListClient({ 
-  data, 
-  totalPages, 
+export default function ProductListClient({
+  data,
+  totalPages,
   currentPage,
-  permissions 
+  totalItems = 0,
+  itemsPerPage = 12,
+  permissions
 }: ProductListClientProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
+  const { formatPrice } = useCurrency();
 
   const toggleSelectAll = () => {
     if (selectedIds.length === data.length) {
@@ -75,7 +81,7 @@ export default function ProductListClient({
 
   const handleBulkDelete = async () => {
     if (!confirm(`Are you sure you want to delete ${selectedIds.length} products?`)) return;
-    
+
     setIsDeleting(true);
     try {
       const result = await bulkDeleteProducts(selectedIds);
@@ -98,14 +104,10 @@ export default function ProductListClient({
     return field?.vi || field?.en || '';
   };
 
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
-  };
-
   const handleStockUpdate = async (productId: string, currentStock: number, change: number) => {
     const newStock = Math.max(0, (currentStock || 0) + change);
     const result = await updateProductStock(productId, newStock);
-    
+
     if (result.success) {
       toast.success("Stock updated");
       router.refresh();
@@ -144,8 +146,8 @@ export default function ProductListClient({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Button 
-              variant="destructive" 
+            <Button
+              variant="destructive"
               size="sm"
               onClick={handleBulkDelete}
               className="gap-2"
@@ -175,7 +177,7 @@ export default function ProductListClient({
                 All Products
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleFilterChange('low-stock')}>
-                Low Stock (≤ 5)
+                Low Stock ({'<= 5'})
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleFilterChange('out-of-stock')}>
                 Out of Stock
@@ -200,27 +202,27 @@ export default function ProductListClient({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        
+
         <div className="flex gap-2 items-center">
           <div className="flex items-center border rounded-md bg-gray-50 p-1">
-            <Button 
-              variant={viewMode === 'table' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'table' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('table')}
             >
               <List size={16} />
             </Button>
-            <Button 
-              variant={viewMode === 'grid' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('grid')}
             >
               <LayoutGrid size={16} />
             </Button>
           </div>
-          
+
           {permissions.canCreate && (
             <ProductCreateDialog />
           )}
@@ -240,7 +242,7 @@ export default function ProductListClient({
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-[40px]">
-                    <Checkbox 
+                    <Checkbox
                       checked={selectedIds.length === data.length && data.length > 0}
                       onCheckedChange={toggleSelectAll}
                     />
@@ -258,15 +260,15 @@ export default function ProductListClient({
                 {data.map((product) => (
                   <TableRow key={product.id}>
                     <TableCell>
-                      <Checkbox 
+                      <Checkbox
                         checked={selectedIds.includes(product.id)}
                         onCheckedChange={() => toggleSelectOne(product.id)}
                       />
                     </TableCell>
                     <TableCell>
-                      <ItemImage 
-                        image={product.image as any} 
-                        alt={getLocalized(product.name)} 
+                      <ItemImage
+                        image={product.image as any}
+                        alt={getLocalized(product.name)}
                         className="w-12 h-12 rounded-md"
                         fallbackIcon={Package}
                       />
@@ -286,9 +288,9 @@ export default function ProductListClient({
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <Button 
-                          variant="outline" 
-                          size="icon" 
+                        <Button
+                          variant="outline"
+                          size="icon"
                           className="h-6 w-6"
                           onClick={() => handleStockUpdate(product.id, product.stockQuantity || 0, -1)}
                           disabled={!permissions.canUpdate}
@@ -301,9 +303,9 @@ export default function ProductListClient({
                         )}>
                           {product.stockQuantity || 0}
                         </span>
-                        <Button 
-                          variant="outline" 
-                          size="icon" 
+                        <Button
+                          variant="outline"
+                          size="icon"
                           className="h-6 w-6"
                           onClick={() => handleStockUpdate(product.id, product.stockQuantity || 0, 1)}
                           disabled={!permissions.canUpdate}
@@ -326,9 +328,9 @@ export default function ProductListClient({
             {data.map((product) => (
               <Card key={product.id} className="overflow-hidden hover:shadow-md transition-shadow flex flex-col">
                 <div className="relative">
-                  <ItemImage 
-                    image={product.image as any} 
-                    alt={getLocalized(product.name)} 
+                  <ItemImage
+                    image={product.image as any}
+                    alt={getLocalized(product.name)}
                     className="aspect-square w-full"
                     fallbackIcon={Package}
                   />
@@ -369,10 +371,16 @@ export default function ProductListClient({
           </div>
         )}
       </div>
-      
+
       {/* Pagination */}
       <div className="mt-auto pt-4 border-t">
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       </div>
     </div>
   );

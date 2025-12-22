@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Payment, Invoice } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { CreditCard, DollarSign, Calendar, CheckCircle, XCircle, Clock, LayoutGrid, List, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,16 @@ interface PaymentListProps {
   data: Payment[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function PaymentList({ 
-  data, 
-  totalPages, 
+export default function PaymentList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 10,
 }: PaymentListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
 
@@ -109,7 +113,7 @@ export default function PaymentList({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {data.map((payment) => {
                 const invoice = payment.invoice as Invoice;
-                
+
                 return (
                   <Card key={payment.id} className="hover:shadow-md transition-shadow group relative">
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -187,7 +191,7 @@ export default function PaymentList({
                 <TableBody>
                   {data.map((payment) => {
                     const invoice = payment.invoice as Invoice;
-                    
+
                     return (
                       <TableRow key={payment.id}>
                         <TableCell>
@@ -247,7 +251,13 @@ export default function PaymentList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

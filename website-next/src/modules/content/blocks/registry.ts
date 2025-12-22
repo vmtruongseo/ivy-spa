@@ -37,6 +37,8 @@ import { ProductGridBlock } from './ProductGridBlock';
 import { ProductDetailBlock } from './ProductDetailBlock';
 import { VideoGalleryBlock } from './VideoGalleryBlock';
 import { TrackOrderBlock } from './TrackOrderBlock';
+import { SectionBlock } from './SectionBlock';
+import { FacilitiesBlock } from './FacilitiesBlock';
 
 export const contentBlocks = [
   HeroBlock,
@@ -78,4 +80,10 @@ export const contentBlocks = [
   ProductDetailBlock,
   VideoGalleryBlock,
   TrackOrderBlock,
+  SectionBlock,
+  FacilitiesBlock,
 ];
+
+// Populate recursive fields for SectionBlock
+// @ts-ignore
+SectionBlock.fields[2].fields[0].blocks = contentBlocks.filter(b => b.slug !== 'section' && b.slug !== 'sectionBlock' && b.slug !== 'facilities' && b.slug !== 'facilitiesBlock');

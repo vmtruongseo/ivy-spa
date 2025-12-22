@@ -2,9 +2,9 @@
 
 import React, { useState, useTransition } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { 
-  LayoutGrid, List as ListIcon, MoreHorizontal, 
-  User, Phone, Mail, Star, Edit, Trash, Plus, Trash2 
+import {
+  LayoutGrid, List as ListIcon, MoreHorizontal,
+  User, Phone, Mail, Star, Edit, Trash, Plus, Trash2
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent } from "@/components/ui/card";
 import SearchInput from "@/components/admin/SearchInput";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { DataTable } from "@/components/ui/data-table";
@@ -38,24 +38,28 @@ interface StaffListClientProps {
   data: Staff[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
 const getStaffName = (name: string | { vi: string; en: string } | undefined) => {
-    if (!name) return '';
-    if (typeof name === 'string') return name;
-    return name.vi || name.en || '';
+  if (!name) return '';
+  if (typeof name === 'string') return name;
+  return name.vi || name.en || '';
 };
 
 const getStaffTitle = (title: string | { vi: string; en: string } | undefined) => {
-    if (!title) return '';
-    if (typeof title === 'string') return title;
-    return title.vi || title.en || '';
+  if (!title) return '';
+  if (typeof title === 'string') return title;
+  return title.vi || title.en || '';
 };
 
 export default function StaffListClient({
   data,
   totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: StaffListClientProps) {
   const router = useRouter();
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid'); // Default to grid for staff
@@ -93,8 +97,8 @@ export default function StaffListClient({
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
           {Object.keys(rowSelection).length > 0 && (
-            <Button 
-              variant="destructive" 
+            <Button
+              variant="destructive"
               size="sm"
               onClick={() => setShowDeleteDialog(true)}
               disabled={isPending}
@@ -122,7 +126,7 @@ export default function StaffListClient({
               <LayoutGrid className="h-4 w-4" />
             </Button>
           </div>
-          
+
           <Button className="bg-ivy-primary hover:bg-ivy-primary/90 text-white" onClick={() => router.push('/admin/collections/staff/create')}>
             <Plus className="w-4 h-4 mr-2" />
             Add Staff
@@ -133,9 +137,9 @@ export default function StaffListClient({
       {/* Content */}
       {viewMode === 'table' ? (
         <div className="bg-white rounded-lg border shadow-sm overflow-hidden">
-          <DataTable 
-            columns={columns} 
-            data={data} 
+          <DataTable
+            columns={columns}
+            data={data}
             rowSelection={rowSelection}
             onRowSelectionChange={setRowSelection}
           />
@@ -143,48 +147,48 @@ export default function StaffListClient({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {data.map(staff => (
-            <Card 
-              key={staff.id} 
+            <Card
+              key={staff.id}
               className="hover:shadow-md transition-shadow cursor-pointer overflow-hidden"
               onClick={() => handleViewDetails(staff.id)}
             >
               <div className="aspect-square relative bg-gray-100 group">
                 {staff.avatar?.url ? (
-                    <Image src={staff.avatar.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
+                  <Image src={staff.avatar.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
                 ) : (
-                    <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-gray-300">
-                        {getStaffName(staff.name)?.charAt(0) || 'S'}
-                    </div>
+                  <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-gray-300">
+                    {getStaffName(staff.name)?.charAt(0) || 'S'}
+                  </div>
                 )}
                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Button 
-                        variant="secondary" 
-                        size="icon" 
-                        className="h-8 w-8 bg-white/90 hover:bg-white shadow-sm"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            router.push(`/webapp/staff/${staff.id}/edit`);
-                        }}
-                    >
-                        <Edit className="h-4 w-4 text-gray-700" />
-                    </Button>
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    className="h-8 w-8 bg-white/90 hover:bg-white shadow-sm"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      router.push(`/webapp/staff/${staff.id}/edit`);
+                    }}
+                  >
+                    <Edit className="h-4 w-4 text-gray-700" />
+                  </Button>
                 </div>
               </div>
               <CardContent className="p-4">
                 <h3 className="font-bold text-lg mb-1">{getStaffName(staff.name)}</h3>
                 <p className="text-sm text-ivy-primary font-medium mb-2">{getStaffTitle(staff.title)}</p>
-                
+
                 <div className="flex gap-1 flex-wrap mb-4">
-                    {staff.roles?.map((role: any, idx) => (
-                        <Badge key={idx} variant="secondary" className="text-xs">
-                            {role.name || role.slug}
-                        </Badge>
-                    ))}
+                  {staff.roles?.map((role: any, idx) => (
+                    <Badge key={idx} variant="secondary" className="text-xs">
+                      {role.name || role.slug}
+                    </Badge>
+                  ))}
                 </div>
 
                 <div className="space-y-1 text-sm text-gray-500">
-                    {staff.phone && <div className="flex items-center gap-2"><Phone className="w-3 h-3" /> {staff.phone}</div>}
-                    {staff.email && <div className="flex items-center gap-2"><Mail className="w-3 h-3" /> {staff.email}</div>}
+                  {staff.phone && <div className="flex items-center gap-2"><Phone className="w-3 h-3" /> {staff.phone}</div>}
+                  {staff.email && <div className="flex items-center gap-2"><Mail className="w-3 h-3" /> {staff.email}</div>}
                 </div>
               </CardContent>
             </Card>
@@ -192,7 +196,13 @@ export default function StaffListClient({
         </div>
       )}
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
 
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>

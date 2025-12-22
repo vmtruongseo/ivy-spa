@@ -13,7 +13,7 @@ interface ServiceDetailBreadcrumbProps {
 
 export function ServiceDetailBreadcrumb({ categoryName, categorySlug, serviceName }: ServiceDetailBreadcrumbProps) {
   return (
-    <div className="bg-spa-body border-b border-gray-100">
+    <div className="bg-ivy-body-bg border-b border-gray-100">
       <Container>
         <nav className="flex items-center text-sm text-ivy-ink/60 py-4 font-futura" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-ivy-primary transition-colors flex items-center">

@@ -43,12 +43,12 @@ export function ServiceFAQ({ faqs }: ServiceFAQProps) {
     <section className="py-20 bg-gray-50" id="serviceFAQ">
       <Container>
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="font-playfair text-3xl font-bold text-spa-ink mb-4">
+          <h2 className="font-playfair text-3xl font-bold text-ivy-ink mb-4">
             {language === 'vi' ? 'Câu Hỏi Thường Gặp' : 'Frequently Asked Questions'}
           </h2>
           <p className="text-gray-600">
-            {language === 'vi' 
-              ? 'Giải đáp những thắc mắc phổ biến về dịch vụ này' 
+            {language === 'vi'
+              ? 'Giải đáp những thắc mắc phổ biến về dịch vụ này'
               : 'Answers to common questions about this service'}
           </p>
         </div>
@@ -56,12 +56,12 @@ export function ServiceFAQ({ faqs }: ServiceFAQProps) {
         <div className="max-w-3xl mx-auto">
           <Accordion type="single" collapsible className="w-full space-y-4">
             {displayFaqs.map((faq, index) => (
-              <AccordionItem 
-                key={index} 
+              <AccordionItem
+                key={index}
                 value={`item-${index}`}
                 className="bg-white border border-gray-100 rounded-sm px-6"
               >
-                <AccordionTrigger className="text-left font-medium text-spa-ink hover:text-spa-primary py-4">
+                <AccordionTrigger className="text-left font-medium text-ivy-ink hover:text-ivy-primary py-4">
                   {faq.question[language]}
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-600 pb-4 leading-relaxed">

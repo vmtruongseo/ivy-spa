@@ -34,6 +34,48 @@ export const Pages: CollectionConfig = {
       index: true,
     },
     {
+      name: 'featuredImage',
+      type: 'upload',
+      relationTo: 'media',
+      required: false,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'settings',
+      type: 'group',
+      admin: {
+        position: 'sidebar',
+      },
+      fields: [
+        {
+          name: 'hideHeader',
+          type: 'checkbox',
+          label: 'Hide Header',
+          defaultValue: false,
+        },
+        {
+          name: 'hideFooter',
+          type: 'checkbox',
+          label: 'Hide Footer',
+          defaultValue: false,
+        },
+        {
+          name: 'fullWidth',
+          type: 'checkbox',
+          label: 'Full Width Layout',
+          defaultValue: false,
+        },
+        {
+          name: 'showBreadcrumbs',
+          type: 'checkbox',
+          label: 'Show Breadcrumbs',
+          defaultValue: true,
+        },
+      ],
+    },
+    {
       name: 'blockSelector',
       type: 'ui',
       admin: {

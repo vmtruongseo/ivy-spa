@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { 
-  MoreHorizontal, 
+import {
+  MoreHorizontal,
   Calendar,
   CheckCircle,
   XCircle,
@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent } from "@/components/ui/card";
 import SearchInput from "@/components/admin/SearchInput";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { format } from 'date-fns';
 
 interface LeaveRequest {
@@ -46,6 +46,8 @@ interface LeaveRequestListProps {
   data: LeaveRequest[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
 const getStatusBadge = (status: string) => {
@@ -70,7 +72,13 @@ const getTypeLabel = (type: string) => {
   return types[type] || type;
 };
 
-export default function LeaveRequestList({ data, totalPages, currentPage }: LeaveRequestListProps) {
+export default function LeaveRequestList({
+  data,
+  totalPages,
+  currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
+}: LeaveRequestListProps) {
   const router = useRouter();
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
 
@@ -152,7 +160,13 @@ export default function LeaveRequestList({ data, totalPages, currentPage }: Leav
         </Table>
       </div>
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
 import ControlBar from '@/components/admin/ControlBar';
+import ListPagination from '@/components/admin/ListPagination';
 import { FileText, MoreHorizontal, Edit, Trash2, Eye } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -82,7 +83,7 @@ export default function InstructionsList({ instructions }: InstructionsListProps
     try {
       const deletePromises = selectedItems.map(id => deleteInstruction(id));
       const results = await Promise.all(deletePromises);
-      
+
       const successCount = results.filter(r => r.success).length;
       const failCount = results.length - successCount;
 
@@ -92,7 +93,7 @@ export default function InstructionsList({ instructions }: InstructionsListProps
       if (failCount > 0) {
         toast.error(`Failed to delete ${failCount} instruction${failCount > 1 ? 's' : ''}`);
       }
-      
+
       setSelectedItems([]);
       router.refresh();
     } catch (error) {
@@ -135,9 +136,9 @@ export default function InstructionsList({ instructions }: InstructionsListProps
             <Button variant="outline" size="sm" onClick={() => setSelectedItems([])}>
               Clear Selection
             </Button>
-            <Button 
-              variant="destructive" 
-              size="sm" 
+            <Button
+              variant="destructive"
+              size="sm"
               onClick={handleBulkDelete}
               disabled={selectedItems.length === 0}
             >
@@ -170,8 +171,8 @@ export default function InstructionsList({ instructions }: InstructionsListProps
               </TableHeader>
               <TableBody>
                 {instructions.docs.map((instruction: any) => (
-                  <TableRow 
-                    key={instruction.id} 
+                  <TableRow
+                    key={instruction.id}
                     className="cursor-pointer hover:bg-muted/50"
                     onClick={() => handleQuickView(instruction)}
                   >
@@ -209,8 +210,8 @@ export default function InstructionsList({ instructions }: InstructionsListProps
                     <TableCell className="text-right">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button 
-                            variant="ghost" 
+                          <Button
+                            variant="ghost"
                             size="icon"
                             onClick={(e) => e.stopPropagation()}
                           >
@@ -228,7 +229,7 @@ export default function InstructionsList({ instructions }: InstructionsListProps
                               Edit
                             </Link>
                           </DropdownMenuItem>
-                          <DropdownMenuItem 
+                          <DropdownMenuItem
                             className="text-red-600"
                             onClick={(e) => { e.stopPropagation(); handleDeleteClick(instruction); }}
                           >
@@ -254,8 +255,8 @@ export default function InstructionsList({ instructions }: InstructionsListProps
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {instructions.docs.map((instruction: any) => (
-            <Card 
-              key={instruction.id} 
+            <Card
+              key={instruction.id}
               className="hover:shadow-md transition-shadow cursor-pointer"
               onClick={() => handleQuickView(instruction)}
             >
@@ -281,10 +282,10 @@ export default function InstructionsList({ instructions }: InstructionsListProps
                     Updated {format(new Date(instruction.updatedAt), 'MMM d, yyyy')}
                   </p>
                   <div className="flex gap-2 mt-2">
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="flex-1" 
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex-1"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleQuickView(instruction);
@@ -293,10 +294,10 @@ export default function InstructionsList({ instructions }: InstructionsListProps
                       <Eye className="w-4 h-4 mr-2" />
                       View
                     </Button>
-                    <Button 
-                      variant="default" 
-                      size="sm" 
-                      className="flex-1" 
+                    <Button
+                      variant="default"
+                      size="sm"
+                      className="flex-1"
                       asChild
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -348,7 +349,7 @@ export default function InstructionsList({ instructions }: InstructionsListProps
             <div className="prose prose-sm max-w-none dark:prose-invert">
               <RichTextRenderer content={selectedInstruction?.content} />
             </div>
-            
+
             {selectedInstruction?.applyTo === 'category' && selectedInstruction.relatedCategories?.length > 0 && (
               <div className="border-t pt-4">
                 <h4 className="text-sm font-medium mb-2">Applied Categories:</h4>
@@ -404,6 +405,15 @@ export default function InstructionsList({ instructions }: InstructionsListProps
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <div className="mt-auto pt-4 border-t">
+        <ListPagination
+          totalPages={instructions.totalPages}
+          currentPage={instructions.page}
+          totalItems={instructions.totalDocs}
+          itemsPerPage={instructions.limit}
+          showingCount={instructions.docs.length}
+        />
+      </div>
     </div>
   );
 }

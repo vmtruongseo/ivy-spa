@@ -81,8 +81,8 @@ export function ServiceDetailTabs() {
               className={cn(
                 "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-montserrat font-medium whitespace-nowrap transition-all",
                 activeTab === tab.id
-                  ? "bg-spa-primary/10 text-spa-primary"
-                  : "text-gray-500 hover:text-spa-ink hover:bg-gray-50"
+                  ? "bg-ivy-primary/10 text-ivy-primary"
+                  : "text-gray-500 hover:text-ivy-ink hover:bg-gray-50"
               )}
             >
               <tab.icon className="w-4 h-4" />

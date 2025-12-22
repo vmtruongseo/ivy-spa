@@ -4,7 +4,7 @@ import React from 'react';
 import { KnowledgeBase } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { BookOpen, Edit, CheckCircle, XCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -21,12 +21,16 @@ interface KnowledgeBaseListProps {
   data: KnowledgeBase[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function KnowledgeBaseList({ 
-  data, 
-  totalPages, 
+export default function KnowledgeBaseList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: KnowledgeBaseListProps) {
 
   if (!data || data.length === 0) {
@@ -98,7 +102,13 @@ export default function KnowledgeBaseList({
       </Card>
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

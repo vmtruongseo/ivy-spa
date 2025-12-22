@@ -1,7 +1,7 @@
 import React from 'react';
 import { getPayloadClient } from '@/lib/payload';
 import { Metadata } from 'next';
-import CategoryList from './_components/CategoryList';
+import CategoryList from './_components/CategoryListClient';
 import PageHeader from '@/components/admin/PageHeader';
 
 export const metadata: Metadata = {
@@ -27,6 +27,27 @@ export default async function CategoriesPage({
     sort: 'order',
   });
 
+  // Fetch stats for each category
+  const stats: Record<string, { products: number; services: number }> = {};
+
+  await Promise.all(categories.docs.map(async (cat: any) => {
+    const [products, services] = await Promise.all([
+      payload.count({
+        collection: 'products',
+        where: { category: { equals: cat.id } },
+      }),
+      payload.count({
+        collection: 'services',
+        where: { category: { equals: cat.id } },
+      }),
+    ]);
+
+    stats[cat.id] = {
+      products: products.totalDocs,
+      services: services.totalDocs,
+    };
+  }));
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -38,10 +59,13 @@ export default async function CategoriesPage({
         }}
       />
 
-      <CategoryList 
+      <CategoryList
         data={categories.docs}
         totalPages={categories.totalPages}
         currentPage={categories.page || 1}
+        totalItems={categories.totalDocs}
+        itemsPerPage={limit}
+        stats={stats}
       />
     </div>
   );

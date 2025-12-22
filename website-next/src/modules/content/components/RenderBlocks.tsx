@@ -38,6 +38,8 @@ import { ProductGridBlock } from './blocks/ProductGridBlock';
 import { ProductDetailBlock } from './blocks/ProductDetailBlock';
 import { VideoGalleryBlock } from './blocks/VideoGalleryBlock';
 import { TrackOrderBlock } from './blocks/TrackOrderBlock';
+import { SectionBlock } from './blocks/SectionBlock';
+import { FacilitiesBlock } from './blocks/FacilitiesBlock';
 
 const blockComponents = {
   'hero': HeroBlock,
@@ -79,6 +81,8 @@ const blockComponents = {
   'productDetail': ProductDetailBlock,
   'videoGallery': VideoGalleryBlock,
   'trackOrder': TrackOrderBlock,
+  'section': SectionBlock,
+  'facilities': FacilitiesBlock,
 };
 
 type RenderBlocksProps = {

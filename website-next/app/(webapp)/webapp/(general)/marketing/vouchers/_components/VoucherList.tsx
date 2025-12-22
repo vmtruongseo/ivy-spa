@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Voucher } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Gift, Edit, Copy, Search, Filter, LayoutGrid, List as ListIcon, MoreHorizontal, Eye, Trash2, Calendar, User } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -32,12 +32,16 @@ interface VoucherListProps {
   data: Voucher[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function VoucherList({ 
-  data, 
-  totalPages, 
+export default function VoucherList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: VoucherListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -140,7 +144,7 @@ export default function VoucherList({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        
+
         <div className="flex items-center gap-2 border rounded-md p-1 bg-gray-50">
           <Button
             variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
@@ -248,10 +252,10 @@ export default function VoucherList({
                   <TableCell className="font-mono font-medium">
                     <div className="flex items-center gap-2">
                       {voucher.code}
-                      <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        className="h-6 w-6" 
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6"
                         onClick={() => copyCode(voucher.code)}
                       >
                         <Copy className="w-3 h-3" />
@@ -303,7 +307,13 @@ export default function VoucherList({
         </div>
       )}
 
-      <Pagination totalPages={totalPages} currentPage={currentPage} />
+      <ListPagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        totalItems={totalItems}
+        itemsPerPage={itemsPerPage}
+        showingCount={data.length}
+      />
     </div>
   );
 }

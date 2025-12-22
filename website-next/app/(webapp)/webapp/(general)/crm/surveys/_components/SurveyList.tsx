@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Survey } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { MessageSquare, User, Star, LayoutGrid, List, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import Link from 'next/link';
@@ -33,27 +33,31 @@ interface SurveyListProps {
   data: Survey[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function SurveyList({ 
-  data, 
-  totalPages, 
+export default function SurveyList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: SurveyListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   const handleSelect = (id: string) => {
-    setSelectedIds(prev => 
+    setSelectedIds(prev =>
       prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
     );
   };
 
   const handleSelectAll = () => {
     if (selectedIds.length === data.length) {
-        setSelectedIds([]);
+      setSelectedIds([]);
     } else {
-        setSelectedIds(data.map(d => d.id));
+      setSelectedIds(data.map(d => d.id));
     }
   };
 
@@ -69,21 +73,21 @@ export default function SurveyList({
 
   return (
     <div className="space-y-6">
-      <ControlBar 
+      <ControlBar
         currentView={viewMode}
         onViewChange={setViewMode}
         selectedCount={selectedIds.length}
         onBulkAction={(action) => console.log(action, selectedIds)}
         placeholder="Search surveys..."
         sortOptions={[
-            { label: "Newest First", value: "newest" },
-            { label: "Oldest First", value: "oldest" },
-            { label: "Rating (High-Low)", value: "rating-desc" },
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+          { label: "Rating (High-Low)", value: "rating-desc" },
         ]}
         filterOptions={[
-            { label: "5 Stars", value: "5" },
-            { label: "4 Stars", value: "4" },
-            { label: "Negative (<3)", value: "negative" },
+          { label: "5 Stars", value: "5" },
+          { label: "4 Stars", value: "4" },
+          { label: "Negative (<3)", value: "negative" },
         ]}
       />
 
@@ -92,9 +96,9 @@ export default function SurveyList({
           {data.map((survey) => (
             <Card key={survey.id} className={cn("hover:shadow-md transition-shadow group relative", selectedIds.includes(survey.id) && "ring-2 ring-primary")}>
               <div className="absolute top-2 left-2 z-10">
-                <Checkbox 
-                    checked={selectedIds.includes(survey.id)}
-                    onCheckedChange={() => handleSelect(survey.id)}
+                <Checkbox
+                  checked={selectedIds.includes(survey.id)}
+                  onCheckedChange={() => handleSelect(survey.id)}
                 />
               </div>
               <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
@@ -139,7 +143,7 @@ export default function SurveyList({
                       {typeof (survey as any).customer === 'object' ? ((survey as any).customer as any)?.fullName || ((survey as any).customer as any)?.email : 'Unknown Customer'}
                     </span>
                   </div>
-                  
+
                   {(survey as any).rating && (
                     <div className="flex items-center gap-1 text-yellow-500">
                       <Star className="w-4 h-4 fill-current" />
@@ -163,10 +167,10 @@ export default function SurveyList({
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[50px]">
-                    <Checkbox 
-                        checked={selectedIds.length === data.length && data.length > 0}
-                        onCheckedChange={handleSelectAll}
-                    />
+                  <Checkbox
+                    checked={selectedIds.length === data.length && data.length > 0}
+                    onCheckedChange={handleSelectAll}
+                  />
                 </TableHead>
                 <TableHead>Booking</TableHead>
                 <TableHead>Customer</TableHead>
@@ -179,9 +183,9 @@ export default function SurveyList({
               {data.map((survey) => (
                 <TableRow key={survey.id} className={selectedIds.includes(survey.id) ? "bg-muted/50" : ""}>
                   <TableCell>
-                    <Checkbox 
-                        checked={selectedIds.includes(survey.id)}
-                        onCheckedChange={() => handleSelect(survey.id)}
+                    <Checkbox
+                      checked={selectedIds.includes(survey.id)}
+                      onCheckedChange={() => handleSelect(survey.id)}
                     />
                   </TableCell>
                   <TableCell className="font-medium">
@@ -234,7 +238,13 @@ export default function SurveyList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

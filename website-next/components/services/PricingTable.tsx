@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
+import {
   Check, Clock, ChevronDown, ChevronUp, Search, Filter, ArrowUpDown,
   Sparkles, Stethoscope, HeartPulse, Smile, Zap, Brush, Eye, Brain, Flower2
 } from 'lucide-react';
@@ -24,15 +24,15 @@ type SortOrder = 'default' | 'price-asc' | 'price-desc' | 'name-asc' | 'name-des
 
 const getCategoryIcon = (iconName: string) => {
   switch (iconName) {
-    case 'spa': return <Flower2 className="w-6 h-6 text-spa-primary" />;
-    case 'medical_services': return <Stethoscope className="w-6 h-6 text-spa-primary" />;
-    case 'healing': return <HeartPulse className="w-6 h-6 text-spa-primary" />;
-    case 'face': return <Smile className="w-6 h-6 text-spa-primary" />;
-    case 'self_improvement': return <Zap className="w-6 h-6 text-spa-primary" />;
-    case 'brush': return <Brush className="w-6 h-6 text-spa-primary" />;
-    case 'visibility': return <Eye className="w-6 h-6 text-spa-primary" />;
-    case 'psychology': return <Brain className="w-6 h-6 text-spa-primary" />;
-    default: return <Sparkles className="w-6 h-6 text-spa-primary" />;
+    case 'spa': return <Flower2 className="w-6 h-6 text-ivy-primary" />;
+    case 'medical_services': return <Stethoscope className="w-6 h-6 text-ivy-primary" />;
+    case 'healing': return <HeartPulse className="w-6 h-6 text-ivy-primary" />;
+    case 'face': return <Smile className="w-6 h-6 text-ivy-primary" />;
+    case 'self_improvement': return <Zap className="w-6 h-6 text-ivy-primary" />;
+    case 'brush': return <Brush className="w-6 h-6 text-ivy-primary" />;
+    case 'visibility': return <Eye className="w-6 h-6 text-ivy-primary" />;
+    case 'psychology': return <Brain className="w-6 h-6 text-ivy-primary" />;
+    default: return <Sparkles className="w-6 h-6 text-ivy-primary" />;
   }
 };
 
@@ -44,8 +44,8 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
   const [sortOrder, setSortOrder] = useState<SortOrder>('default');
 
   const toggleCategory = (categoryId: string) => {
-    setExpandedCategories(prev => 
-      prev.includes(categoryId) 
+    setExpandedCategories(prev =>
+      prev.includes(categoryId)
         ? prev.filter(id => id !== categoryId)
         : [...prev, categoryId]
     );
@@ -62,8 +62,8 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
       // Filter by search term
       if (searchTerm) {
         const term = searchTerm.toLowerCase();
-        categoryServices = categoryServices.filter(s => 
-          s.name.vi.toLowerCase().includes(term) || 
+        categoryServices = categoryServices.filter(s =>
+          s.name.vi.toLowerCase().includes(term) ||
           s.description?.vi.toLowerCase().includes(term)
         );
       }
@@ -99,8 +99,8 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
       <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex flex-col md:flex-row gap-4 items-center justify-between sticky top-30 z-10">
         <div className="relative w-full md:w-96">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-          <Input 
-            placeholder="Tìm kiếm dịch vụ..." 
+          <Input
+            placeholder="Tìm kiếm dịch vụ..."
             className="pl-10"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -109,26 +109,26 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
 
         <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
           <div className="flex items-center gap-2 border-r border-gray-200 pr-4 mr-2">
-            <Button 
-              variant="ghost" 
-              size="sm" 
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={expandAll}
-              className="text-gray-500 hover:text-spa-primary whitespace-nowrap"
+              className="text-gray-500 hover:text-ivy-primary whitespace-nowrap"
             >
               Mở tất cả
             </Button>
-            <Button 
-              variant="ghost" 
-              size="sm" 
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={collapseAll}
-              className="text-gray-500 hover:text-spa-primary whitespace-nowrap"
+              className="text-gray-500 hover:text-ivy-primary whitespace-nowrap"
             >
               Đóng tất cả
             </Button>
           </div>
 
-          <select 
-            className="text-sm border-gray-200 rounded-md focus:ring-spa-primary focus:border-spa-primary"
+          <select
+            className="text-sm border-gray-200 rounded-md focus:ring-ivy-primary focus:border-ivy-primary"
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as SortOrder)}
           >
@@ -150,16 +150,16 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
         ) : (
           processedCategories.map(category => {
             const isExpanded = expandedCategories.includes(category.id);
-            
+
             return (
               <div key={category.id} className="bg-white rounded-sm border border-gray-100 overflow-hidden shadow-sm transition-all duration-300">
-                <div 
+                <div
                   className="bg-gray-50 p-6 border-b border-gray-100 flex items-center justify-between cursor-pointer hover:bg-gray-100 transition-colors"
                   onClick={() => toggleCategory(category.id)}
                 >
                   <div className="flex items-center gap-4">
                     {getCategoryIcon(category.icon)}
-                    <h3 className="font-playfair text-2xl font-bold text-spa-ink">
+                    <h3 className="font-playfair text-2xl font-bold text-ivy-ink">
                       {category.name.vi || 'Danh mục dịch vụ'}
                     </h3>
                     <span className="text-sm text-gray-500 font-futura bg-white px-3 py-1 rounded-full border border-gray-200">
@@ -177,14 +177,14 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
                     )}
                   </div>
                 </div>
-                
+
                 <div className={cn(
                   "divide-y divide-gray-100 transition-all duration-300 ease-in-out",
                   isExpanded ? "max-h-[2000px] opacity-100" : "max-h-0 opacity-0 overflow-hidden"
                 )}>
                   {category.services.map(service => {
-                    const imageUrl = typeof service.image === 'string' 
-                      ? service.image 
+                    const imageUrl = typeof service.image === 'string'
+                      ? service.image
                       : service.image?.url || '/images/placeholder-service.svg';
 
                     return (
@@ -203,11 +203,11 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
                         <div className="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-1">
-                              <h4 className="font-montserrat font-semibold text-spa-ink text-lg">
+                              <h4 className="font-montserrat font-semibold text-ivy-ink text-lg">
                                 {service.name.vi || 'Dịch vụ chưa đặt tên'}
                               </h4>
                               {service.isFree && (
-                                <span className="bg-spa-primary/10 text-spa-primary text-xs font-bold px-2 py-0.5 rounded-full">
+                                <span className="bg-ivy-primary/10 text-ivy-primary text-xs font-bold px-2 py-0.5 rounded-full">
                                   MIỄN PHÍ
                                 </span>
                               )}
@@ -227,23 +227,23 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
                               )}
                             </div>
                           </div>
-                          
+
                           <div className="flex items-center gap-6 md:w-auto w-full justify-between md:justify-end">
-                          <div className="text-right min-w-[120px]">
-                            <div className="font-playfair font-bold text-xl text-spa-primary">
-                              {service.price === 0 ? 'Liên hệ' : format(service.price)}
-                            </div>
-                          </div>                            <Button 
-                              size="sm" 
-                              className="bg-white border border-spa-ink text-spa-ink hover:bg-spa-ink hover:text-white transition-colors hidden md:flex"
+                            <div className="text-right min-w-[120px]">
+                              <div className="font-playfair font-bold text-xl text-ivy-primary">
+                                {service.price === 0 ? 'Liên hệ' : format(service.price)}
+                              </div>
+                            </div>                            <Button
+                              size="sm"
+                              className="bg-white border border-ivy-ink text-ivy-ink hover:bg-ivy-ink hover:text-white transition-colors hidden md:flex"
                               onClick={() => openBooking(undefined, service.id)}
                             >
                               Đặt Lịch
                             </Button>
                           </div>
-                          
-                          <Button 
-                            className="w-full md:hidden bg-white border border-spa-ink text-spa-ink hover:bg-spa-ink hover:text-white transition-colors mt-2"
+
+                          <Button
+                            className="w-full md:hidden bg-white border border-ivy-ink text-ivy-ink hover:bg-ivy-ink hover:text-white transition-colors mt-2"
                             onClick={() => openBooking(undefined, service.id)}
                           >
                             Đặt Lịch

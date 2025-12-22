@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Room } from '@/payload-types';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { DoorOpen, Users, LayoutGrid, List, Filter, ArrowUpDown, MoreHorizontal, Edit, Trash2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import SearchInput from "@/components/admin/SearchInput";
@@ -32,12 +32,16 @@ interface RoomListProps {
   data: Room[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function RoomList({ 
-  data, 
-  totalPages, 
+export default function RoomList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: RoomListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const router = useRouter();
@@ -85,7 +89,7 @@ export default function RoomList({
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex gap-2 flex-1 w-full max-w-md">
           <SearchInput placeholder="Search rooms..." />
-          
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" title="Filter">
@@ -121,17 +125,17 @@ export default function RoomList({
 
         <div className="flex gap-2 items-center">
           <div className="flex items-center border rounded-md bg-gray-50 p-1">
-            <Button 
-              variant={viewMode === 'table' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'table' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('table')}
             >
               <List size={16} />
             </Button>
-            <Button 
-              variant={viewMode === 'grid' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('grid')}
             >
@@ -254,7 +258,13 @@ export default function RoomList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

@@ -4,7 +4,7 @@ import React from 'react';
 import { TreatmentCourse } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { ClipboardList, User, Activity } from 'lucide-react';
 import { Progress } from "@/components/ui/progress";
 
@@ -12,12 +12,16 @@ interface TreatmentCourseListProps {
   data: TreatmentCourse[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function TreatmentCourseList({ 
-  data, 
-  totalPages, 
+export default function TreatmentCourseList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: TreatmentCourseListProps) {
 
   if (!data || data.length === 0) {
@@ -59,7 +63,7 @@ export default function TreatmentCourseList({
                       {typeof course.customer === 'object' ? (course.customer as any)?.fullName || (course.customer as any)?.email : 'Unknown Customer'}
                     </span>
                   </div>
-                  
+
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs">
                       <span>Progress</span>
@@ -82,7 +86,13 @@ export default function TreatmentCourseList({
       </div>
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

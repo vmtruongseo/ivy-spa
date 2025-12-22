@@ -26,7 +26,7 @@ export default async function PackagesPage({
 
   // Construct query
   const where: any = {};
-  
+
   if (query) {
     where['or'] = [
       { 'name.vi': { like: query } },
@@ -35,7 +35,7 @@ export default async function PackagesPage({
   }
 
   // Fetch data
-  const { docs, totalPages } = await payload.find({
+  const { docs, totalPages, totalDocs } = await payload.find({
     collection: 'packages' as any,
     where,
     page,
@@ -57,10 +57,11 @@ export default async function PackagesPage({
         <p className="text-gray-500">Manage prepaid packages, combos, and treatment courses.</p>
       </div>
 
-      <PackageListClient 
-        data={docs as unknown as Package[]} 
-        totalPages={totalPages} 
+      <PackageListClient
+        data={docs as unknown as Package[]}
+        totalPages={totalPages}
         currentPage={page}
+        totalItems={totalDocs}
         permissions={permissions}
       />
     </div>

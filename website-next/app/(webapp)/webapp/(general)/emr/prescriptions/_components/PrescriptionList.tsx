@@ -4,7 +4,7 @@ import React from 'react';
 import { Prescription } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Pill, User, Stethoscope } from 'lucide-react';
 import { format } from 'date-fns';
 
@@ -12,12 +12,16 @@ interface PrescriptionListProps {
   data: Prescription[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function PrescriptionList({ 
-  data, 
-  totalPages, 
+export default function PrescriptionList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 12,
 }: PrescriptionListProps) {
 
   if (!data || data.length === 0) {
@@ -55,7 +59,7 @@ export default function PrescriptionList({
                     {typeof prescription.customer === 'object' ? (prescription.customer as any)?.fullName || (prescription.customer as any)?.email : 'Unknown Customer'}
                   </span>
                 </div>
-                
+
                 <div className="flex items-center gap-2">
                   <Stethoscope className="w-4 h-4" />
                   <span>
@@ -85,7 +89,13 @@ export default function PrescriptionList({
       </div>
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

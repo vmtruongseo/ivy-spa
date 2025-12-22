@@ -55,15 +55,33 @@ export const HeroSliderBlock: React.FC<HeroSliderBlockProps> = (props) => {
     let src = '';
 
     if (slide.type === 'image') {
+      // Check uploaded image first
       if (typeof slide.image === 'object' && slide.image?.url) {
         src = slide.image.url;
-      } else if (typeof slide.image === 'string') {
+      } else if (typeof slide.image === 'string' && slide.image) {
         src = slide.image;
       }
+      // Fallback to imageUrl (external URL) - can be localized object or string
+      if (!src && (slide as any).imageUrl) {
+        const imageUrl = (slide as any).imageUrl;
+        if (typeof imageUrl === 'string') {
+          src = imageUrl;
+        } else if (typeof imageUrl === 'object') {
+          // Handle localized: { en: "...", vi: "..." }
+          src = imageUrl.vi || imageUrl.en || '';
+        }
+      }
     } else if (slide.type === 'video') {
-      // Check videoUrl first (from config), then fallback to video (if media upload was used previously)
+      // Check videoUrl first (from config), then externalVideoUrl
       if (slide.videoUrl) {
         src = slide.videoUrl;
+      } else if ((slide as any).externalVideoUrl) {
+        const extVideo = (slide as any).externalVideoUrl;
+        if (typeof extVideo === 'string') {
+          src = extVideo;
+        } else if (typeof extVideo === 'object') {
+          src = extVideo.vi || extVideo.en || '';
+        }
       } else if (typeof slide.video === 'object' && slide.video?.url) {
         src = slide.video.url;
       } else if (typeof slide.video === 'string') {

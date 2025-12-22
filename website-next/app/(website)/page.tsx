@@ -22,31 +22,72 @@ import { Calendar, Compass } from "lucide-react";
 
 export default async function Home() {
   const payload = await getPayloadClient();
-  
+
   // 1. Try to fetch Home Page from 'Pages' collection (New Block-based approach)
   let homePage: any = null;
+  let homeGlobal: any = null;
+
   try {
-    const result = await payload.find({
-      collection: 'pages',
-      where: {
-        slug: {
-          equals: 'home',
-        },
-      },
-      depth: 2,
-    });
-    if (result.docs.length > 0) {
-      homePage = result.docs[0];
+    const [pagesResult, globalResult] = await Promise.all([
+      payload.find({
+        collection: 'pages',
+        where: { slug: { equals: 'home' } },
+        depth: 2,
+      }),
+      payload.findGlobal({
+        slug: 'home-page' as any,
+        depth: 2,
+        locale: 'all',
+      }),
+    ]);
+
+    if (pagesResult.docs.length > 0) {
+      homePage = pagesResult.docs[0];
     }
+    homeGlobal = globalResult;
   } catch (error) {
-    console.error("Error fetching home page from Pages collection:", error);
+    console.error("Error fetching home page data:", error);
   }
 
-  // If we have a layout from CMS, use it
+  // If we have a layout from CMS, use it - but merge heroSlides from global if heroSlider block has no media
   if (homePage && homePage.layout && homePage.layout.length > 0) {
+    // Check if heroSlider block exists and needs media from global
+    const mergedLayout = homePage.layout.map((block: any) => {
+      if (block.blockType === 'heroSlider' && homeGlobal?.heroSlides) {
+        // Check if any slide has image/video data
+        const hasMedia = block.slides?.some((s: any) =>
+          s.image || s.imageUrl || s.videoUrl || s.externalVideoUrl
+        );
+        if (!hasMedia) {
+          // Merge slides from global, mapping to block format
+          const globalSlides = homeGlobal.heroSlides.vi || homeGlobal.heroSlides.en || homeGlobal.heroSlides;
+          if (Array.isArray(globalSlides) && globalSlides.length > 0) {
+            return {
+              ...block,
+              slides: globalSlides.map((gs: any) => ({
+                type: gs.type || 'image',
+                image: gs.image,
+                imageUrl: typeof gs.imageUrl === 'object' ? (gs.imageUrl.vi || gs.imageUrl.en) : gs.imageUrl,
+                videoUrl: typeof gs.videoUrl === 'object' ? (gs.videoUrl.vi || gs.videoUrl.en) : gs.videoUrl,
+                externalVideoUrl: typeof gs.externalVideoUrl === 'object' ? (gs.externalVideoUrl.vi || gs.externalVideoUrl.en) : gs.externalVideoUrl,
+                title: typeof gs.title === 'object' ? (gs.title.vi || gs.title.en) : gs.title,
+                highlightText: typeof gs.highlightText === 'object' ? (gs.highlightText.vi || gs.highlightText.en) : gs.highlightText,
+                description: typeof gs.description === 'object' ? (gs.description.vi || gs.description.en) : gs.description,
+                primaryAction: gs.primaryAction,
+                secondaryAction: gs.secondaryAction,
+                badges: gs.badges,
+                id: gs.id,
+              })),
+            };
+          }
+        }
+      }
+      return block;
+    });
+
     return (
       <main className="min-h-screen">
-        <RenderBlocks layout={homePage.layout} />
+        <RenderBlocks layout={mergedLayout} />
       </main>
     );
   }
@@ -94,7 +135,7 @@ export default async function Home() {
       }),
       // Fetch Latest Blog Posts
       payload.find({
-        collection: 'posts', 
+        collection: 'posts',
         limit: 3,
         sort: '-publishedDate'
       }),
@@ -155,7 +196,7 @@ export default async function Home() {
     }
 
     if (socialFeedsResult.docs.length > 0) {
-        socialFeeds = socialFeedsResult.docs;
+      socialFeeds = socialFeedsResult.docs;
     }
 
     homeGlobalData = homeGlobalResult;
@@ -166,9 +207,10 @@ export default async function Home() {
 
   // Handle localized heroSlides (if locale='all' returns object with en/vi)
   const heroSlidesData = homeGlobalData?.heroSlides?.vi || homeGlobalData?.heroSlides?.en || homeGlobalData?.heroSlides;
-  
+
   // Map slides with fallback logic
   const mappedSlides = mapPayloadToSlides(heroSlidesData);
+
   // If mappedSlides is undefined or empty, use DEFAULT_SLIDES
   const finalHeroSlides = (mappedSlides && mappedSlides.length > 0) ? mappedSlides : DEFAULT_SLIDES;
 
@@ -244,7 +286,7 @@ const mapPayloadToCategory = (doc: any): ServiceCategory => {
 const mapPayloadToBlogPost = (doc: any): BlogPost => {
   const title = typeof doc.title === 'string' ? { vi: doc.title, en: doc.title } : (doc.title || { vi: '', en: '' });
   const excerpt = typeof doc.excerpt === 'string' ? { vi: doc.excerpt, en: doc.excerpt } : (doc.excerpt || { vi: '', en: '' });
-  
+
   return {
     id: doc.id,
     slug: doc.slug,
@@ -306,15 +348,25 @@ const mapPayloadToSlides = (slides: any[]): SlideData[] | undefined => {
     const defaultSlide = DEFAULT_SLIDES[index % DEFAULT_SLIDES.length];
 
     const getSrc = (locale: 'en' | 'vi') => {
-       const imgUrl = slide.imageUrl?.[locale] || (typeof slide.imageUrl === 'string' ? slide.imageUrl : null);
-       const imgUpload = slide.image?.[locale]?.url || (slide.image?.url) || null;
-       const vidUrl = slide.videoUrl?.[locale] || (typeof slide.videoUrl === 'string' ? slide.videoUrl : null);
-       
-       if (slide.type === 'image') {
-          return imgUpload || imgUrl || (typeof defaultSlide.src === 'string' ? defaultSlide.src : (defaultSlide.src as any)[locale]);
-       } else {
-          return vidUrl || (typeof defaultSlide.src === 'string' ? defaultSlide.src : (defaultSlide.src as any)[locale]);
-       }
+      // Helper to try all locales for a value
+      const getAnyLocale = (val: any) => {
+        if (!val) return null;
+        if (typeof val === 'string') return val;
+        return val[locale] || val['vi'] || val['en'] || Object.values(val)[0] || null;
+      };
+
+      const imgUrl = getAnyLocale(slide.imageUrl);
+      const imgUpload = slide.image?.[locale]?.url || slide.image?.vi?.url || slide.image?.en?.url || slide.image?.url || null;
+
+      const vidUrl = getAnyLocale(slide.videoUrl) || getAnyLocale(slide.externalVideoUrl);
+
+      const defaultSrc = typeof defaultSlide.src === 'string' ? defaultSlide.src : (defaultSlide.src as any)[locale];
+
+      if (slide.type === 'image') {
+        return imgUpload || imgUrl || defaultSrc;
+      } else {
+        return vidUrl || defaultSrc;
+      }
     };
 
     const src = {
@@ -328,21 +380,21 @@ const mapPayloadToSlides = (slides: any[]): SlideData[] | undefined => {
       src: src,
       alt: slide.title || defaultSlide.alt,
       title: slide.title || defaultSlide.title,
-      highlightText: slide.highlightText, 
+      highlightText: slide.highlightText,
       description: slide.description || defaultSlide.description,
       primaryAction: {
         label: slide.primaryAction?.label || defaultSlide.primaryAction.label,
         type: slide.primaryAction?.type || 'button',
         action: slide.primaryAction?.type === 'booking' ? 'booking' : undefined,
         href: slide.primaryAction?.url || '#',
-        icon: <Calendar className="w-5 h-5" /> 
+        icon: <Calendar className="w-5 h-5" />
       },
       secondaryAction: {
         label: slide.secondaryAction?.label || defaultSlide.secondaryAction.label,
         type: slide.secondaryAction?.type || 'link',
         action: slide.secondaryAction?.type === 'booking' ? 'booking' : undefined,
         href: slide.secondaryAction?.url || '#',
-        icon: <Compass className="w-5 h-5" /> 
+        icon: <Compass className="w-5 h-5" />
       }
     };
   });
@@ -380,7 +432,7 @@ const mapPayloadToFAQ = (faqs: any[]): any[] | undefined => {
   return faqs.map(f => {
     const faq = typeof f === 'string' ? null : f;
     if (!faq) return null;
-    
+
     return {
       id: faq.id,
       question: (typeof faq.question === 'string' ? faq.question : faq.question?.vi) || '',

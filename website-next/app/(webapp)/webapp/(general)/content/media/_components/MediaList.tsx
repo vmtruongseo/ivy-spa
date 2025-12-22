@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Media } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { Image as ImageIcon, File, LayoutGrid, List, MoreHorizontal, Trash2, Eye } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -29,12 +29,16 @@ interface MediaListProps {
   data: Media[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
 }
 
-export default function MediaList({ 
-  data, 
-  totalPages, 
+export default function MediaList({
+  data,
+  totalPages,
   currentPage,
+  totalItems = 0,
+  itemsPerPage = 20,
 }: MediaListProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const router = useRouter();
@@ -64,7 +68,7 @@ export default function MediaList({
         <div className="w-full sm:w-72">
           <SearchInput placeholder="Search media..." />
         </div>
-        
+
         <div className="flex items-center gap-2">
           <div className="flex items-center border rounded-md overflow-hidden">
             <Button
@@ -220,7 +224,13 @@ export default function MediaList({
       )}
 
       {totalPages > 1 && (
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       )}
     </div>
   );

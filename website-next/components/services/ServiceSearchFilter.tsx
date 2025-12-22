@@ -4,9 +4,9 @@ import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
-import { 
+import {
   Search, Filter, Clock, Tag, X, ChevronDown, ChevronUp, LayoutGrid, ArrowUpDown,
-  Sparkles, Stethoscope, Activity, Smile, Flower2, User, Heart, Palette, Eye, Gift, Droplets, Zap, LucideIcon 
+  Sparkles, Stethoscope, Activity, Smile, Flower2, User, Heart, Palette, Eye, Gift, Droplets, Zap, LucideIcon
 } from 'lucide-react';
 import { ServiceCardOverlay } from './ServiceCardOverlay';
 import { useBooking } from '@/components/features/booking/BookingContext';
@@ -41,9 +41,9 @@ interface ServiceSearchFilterProps {
   hideCategoryFilter?: boolean;
 }
 
-export function ServiceSearchFilter({ 
-  services = SERVICES, 
-  categories = CATEGORIES, 
+export function ServiceSearchFilter({
+  services = SERVICES,
+  categories = CATEGORIES,
   initialCategory = 'all',
   hideCategoryFilter = false
 }: ServiceSearchFilterProps) {
@@ -54,7 +54,7 @@ export function ServiceSearchFilter({
   const [sortOption, setSortOption] = useState('default');
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
   const filterRef = React.useRef<HTMLDivElement>(null);
-  
+
   // Infinite scroll state
   const [visibleCount, setVisibleCount] = useState(12);
   const loadMore = () => setVisibleCount(prev => prev + 12);
@@ -95,10 +95,10 @@ export function ServiceSearchFilter({
 
   const filteredServices = useMemo(() => {
     let result = services.filter(service => {
-      const matchesSearch = 
+      const matchesSearch =
         (service.name?.vi?.toLowerCase() || '').includes(searchQuery.toLowerCase()) ||
         (service.name?.en?.toLowerCase() || '').includes(searchQuery.toLowerCase());
-      
+
       const matchesCategory = selectedCategory === 'all' || service.categoryId === selectedCategory;
 
       return matchesSearch && matchesCategory;
@@ -122,8 +122,8 @@ export function ServiceSearchFilter({
     return result;
   }, [searchQuery, selectedCategory, services, sortOption]);
 
-  const activeCategoryName = selectedCategory === 'all' 
-    ? 'Tất cả danh mục' 
+  const activeCategoryName = selectedCategory === 'all'
+    ? 'Tất cả danh mục'
     : categories.find(c => c.id === selectedCategory)?.name.vi || 'Danh mục';
 
   const resetFilters = () => {
@@ -145,10 +145,10 @@ export function ServiceSearchFilter({
               placeholder="Tìm kiếm dịch vụ..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 bg-white border-gray-200 focus:border-spa-primary focus:ring-spa-primary h-11"
+              className="pl-10 bg-white border-gray-200 focus:border-ivy-primary focus:ring-ivy-primary h-11"
             />
             {searchQuery && (
-              <button 
+              <button
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
@@ -162,7 +162,7 @@ export function ServiceSearchFilter({
               <select
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
-                className="appearance-none h-11 pl-4 pr-10 rounded-lg border border-gray-200 bg-white text-sm font-medium text-spa-ink focus:outline-none focus:border-spa-primary focus:ring-1 focus:ring-spa-primary cursor-pointer"
+                className="appearance-none h-11 pl-4 pr-10 rounded-lg border border-gray-200 bg-white text-sm font-medium text-ivy-ink focus:outline-none focus:border-ivy-primary focus:ring-1 focus:ring-ivy-primary cursor-pointer"
               >
                 <option value="default">Mặc định</option>
                 <option value="price-asc">Giá: Thấp đến Cao</option>
@@ -178,9 +178,9 @@ export function ServiceSearchFilter({
                 onClick={() => setIsFilterExpanded(!isFilterExpanded)}
                 className={cn(
                   "hidden md:flex items-center justify-between gap-3 px-5 py-2.5 rounded-lg border transition-all w-full md:w-[280px] h-11 bg-white",
-                  isFilterExpanded 
-                    ? "border-spa-primary bg-spa-primary/5 text-spa-primary" 
-                    : "border-gray-200 hover:border-spa-primary/50 text-spa-ink"
+                  isFilterExpanded
+                    ? "border-ivy-primary bg-ivy-primary/5 text-ivy-primary"
+                    : "border-gray-200 hover:border-ivy-primary/50 text-ivy-ink"
                 )}
               >
                 <div className="flex items-center gap-2">
@@ -239,13 +239,13 @@ export function ServiceSearchFilter({
                 className={cn(
                   "flex flex-col items-center justify-center gap-2 p-4 rounded-xl border transition-all hover:shadow-md text-center h-full min-h-[100px]",
                   selectedCategory === 'all'
-                    ? "border-spa-primary bg-spa-primary/5 text-spa-primary"
-                    : "border-gray-100 hover:border-spa-primary/30 text-gray-600 hover:text-spa-primary"
+                    ? "border-ivy-primary bg-ivy-primary/5 text-ivy-primary"
+                    : "border-gray-100 hover:border-ivy-primary/30 text-gray-600 hover:text-ivy-primary"
                 )}
               >
                 <div className={cn(
                   "w-10 h-10 rounded-full flex items-center justify-center mb-1",
-                  selectedCategory === 'all' ? "bg-spa-primary text-white" : "bg-gray-100 text-gray-500"
+                  selectedCategory === 'all' ? "bg-ivy-primary text-white" : "bg-gray-100 text-gray-500"
                 )}>
                   <LayoutGrid className="w-5 h-5" />
                 </div>
@@ -265,13 +265,13 @@ export function ServiceSearchFilter({
                     className={cn(
                       "flex flex-col items-center justify-center gap-2 p-4 rounded-xl border transition-all hover:shadow-md text-center h-full min-h-[100px]",
                       selectedCategory === cat.id
-                        ? "border-spa-primary bg-spa-primary/5 text-spa-primary"
-                        : "border-gray-100 hover:border-spa-primary/30 text-gray-600 hover:text-spa-primary"
+                        ? "border-ivy-primary bg-ivy-primary/5 text-ivy-primary"
+                        : "border-gray-100 hover:border-ivy-primary/30 text-gray-600 hover:text-ivy-primary"
                     )}
                   >
                     <div className={cn(
                       "w-10 h-10 rounded-full flex items-center justify-center mb-1",
-                      selectedCategory === cat.id ? "bg-spa-primary text-white" : "bg-gray-100 text-gray-500"
+                      selectedCategory === cat.id ? "bg-ivy-primary text-white" : "bg-gray-100 text-gray-500"
                     )}>
                       <Icon className="w-5 h-5" />
                     </div>
@@ -292,11 +292,11 @@ export function ServiceSearchFilter({
               Hiển thị {filteredServices.length} dịch vụ
             </span>
             {hasActiveFilters && (
-              <Button 
-                variant="ghost" 
-                size="sm" 
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={resetFilters}
-                className="text-spa-primary hover:text-spa-primary/80 hover:bg-spa-primary/10 h-8 px-2 text-xs font-medium"
+                className="text-ivy-primary hover:text-ivy-primary/80 hover:bg-ivy-primary/10 h-8 px-2 text-xs font-medium"
               >
                 <X className="h-3 w-3 mr-1" />
                 Xóa bộ lọc
@@ -311,18 +311,18 @@ export function ServiceSearchFilter({
         {filteredServices.length > 0 ? (
           <>
             {filteredServices.slice(0, visibleCount).map(service => (
-              <ServiceCardOverlay 
-                key={service.id} 
-                service={service} 
+              <ServiceCardOverlay
+                key={service.id}
+                service={service}
                 variant="grid"
                 className="h-[400px]"
               />
             ))}
-            
+
             {/* Infinite Scroll Sentinel */}
             {visibleCount < filteredServices.length && (
               <div ref={loadMoreRef} className="col-span-full py-8 flex justify-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-spa-primary"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ivy-primary"></div>
               </div>
             )}
           </>

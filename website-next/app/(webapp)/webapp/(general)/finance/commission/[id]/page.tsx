@@ -9,7 +9,11 @@ import { formatCurrency } from '@/lib/utils';
 export default async function CommissionDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const payload = await getPayloadClient();
-  
+
+  // Fetch FinanceSettings for currency
+  const financeSettings = await payload.findGlobal({ slug: 'finance-settings' }) as any;
+  const currency = financeSettings?.currency?.code || 'CAD';
+
   let commission;
   try {
     commission = await payload.findByID({
@@ -26,7 +30,7 @@ export default async function CommissionDetailPage({ params }: { params: Promise
     <div className="space-y-6">
       <PageHeader
         title={`Commission #${commission.id}`}
-        description={`Staff: ${typeof commission.staff === 'object' ? commission.staff?.name : commission.staff}`}
+        description={`Staff: ${typeof commission.staff === 'object' ? (commission.staff as any)?.name : commission.staff}`}
         backHref="/webapp/finance/commission"
       />
 
@@ -37,7 +41,7 @@ export default async function CommissionDetailPage({ params }: { params: Promise
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <span className="font-semibold">Amount:</span> {formatCurrency(commission.amount)}
+              <span className="font-semibold">Amount:</span> {formatCurrency(commission.amount, currency)}
             </div>
             <div>
               <span className="font-semibold">Type:</span> <Badge variant="outline">{commission.type}</Badge>
@@ -45,20 +49,20 @@ export default async function CommissionDetailPage({ params }: { params: Promise
             <div>
               <span className="font-semibold">Status:</span> <Badge>{commission.status}</Badge>
             </div>
-             <div>
-              <span className="font-semibold">Order:</span> {typeof commission.order === 'object' ? commission.order?.id : commission.order}
+            <div>
+              <span className="font-semibold">Order:</span> {typeof commission.order === 'object' ? (commission.order as any)?.id : commission.order}
             </div>
-             <div>
-              <span className="font-semibold">Sale Value:</span> {commission.saleValue ? formatCurrency(commission.saleValue) : 'N/A'}
+            <div>
+              <span className="font-semibold">Sale Value:</span> {commission.saleValue ? formatCurrency(commission.saleValue, currency) : 'N/A'}
             </div>
-             <div>
+            <div>
               <span className="font-semibold">Rate Used:</span> {commission.rateUsed ? `${commission.rateUsed}%` : 'N/A'}
             </div>
           </CardContent>
         </Card>
 
         <Card>
-           <CardHeader>
+          <CardHeader>
             <CardTitle>Raw Data</CardTitle>
           </CardHeader>
           <CardContent>

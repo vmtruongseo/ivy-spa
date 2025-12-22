@@ -25,13 +25,16 @@ import {
 } from "@/components/ui/table";
 import Link from 'next/link';
 import SearchInput from "@/components/admin/SearchInput";
-import Pagination from "@/components/admin/Pagination";
+import ListPagination from "@/components/admin/ListPagination";
 import { useRouter } from 'next/navigation';
+import { useCurrency } from '@/hooks/useCurrency';
 
 interface PackageListClientProps {
   data: Package[];
   totalPages: number;
   currentPage: number;
+  totalItems?: number;
+  itemsPerPage?: number;
   permissions: {
     canCreate: boolean;
     canUpdate: boolean;
@@ -39,23 +42,22 @@ interface PackageListClientProps {
   };
 }
 
-export default function PackageListClient({ 
-  data, 
-  totalPages, 
+export default function PackageListClient({
+  data,
+  totalPages,
   currentPage,
-  permissions 
+  totalItems = 0,
+  itemsPerPage = 12,
+  permissions
 }: PackageListClientProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
   const router = useRouter();
+  const { formatPrice } = useCurrency();
 
   // Helper to get localized string
   const getLocalized = (field: any) => {
     if (typeof field === 'string') return field;
     return field?.vi || field?.en || '';
-  };
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   };
 
   return (
@@ -65,27 +67,27 @@ export default function PackageListClient({
         <div className="flex gap-2 flex-1 w-full max-w-md">
           <SearchInput placeholder="Search packages..." />
         </div>
-        
+
         <div className="flex gap-2 items-center">
           <div className="flex items-center border rounded-md bg-gray-50 p-1">
-            <Button 
-              variant={viewMode === 'table' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'table' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('table')}
             >
               <List size={16} />
             </Button>
-            <Button 
-              variant={viewMode === 'grid' ? 'secondary' : 'ghost'} 
-              size="sm" 
+            <Button
+              variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
+              size="sm"
               className="h-8 px-2"
               onClick={() => setViewMode('grid')}
             >
               <LayoutGrid size={16} />
             </Button>
           </div>
-          
+
           {permissions.canCreate && (
             <Link href="/webapp/services/packages/create">
               <Button className="bg-ivy-primary hover:bg-ivy-primary/90 text-white">
@@ -110,9 +112,9 @@ export default function PackageListClient({
                 {data.map((pkg) => (
                   <Card key={pkg.id} className="overflow-hidden hover:shadow-md transition-shadow flex flex-col">
                     <div className="relative">
-                      <ItemImage 
-                        image={null} 
-                        alt={getLocalized(pkg.name)} 
+                      <ItemImage
+                        image={null}
+                        alt={getLocalized(pkg.name)}
                         className="aspect-[2/1] w-full"
                         fallbackIcon={PackageIcon}
                       />
@@ -127,11 +129,11 @@ export default function PackageListClient({
                             {pkg.isActive ? 'Active' : 'Inactive'}
                           </Badge>
                         </div>
-                        
+
                         <div className="text-ivy-primary font-bold text-lg">
                           {formatPrice(pkg.price)}
                         </div>
-                        
+
                         <div className="text-sm text-gray-500">
                           {pkg.items?.length || 0} items included
                         </div>
@@ -181,9 +183,9 @@ export default function PackageListClient({
                     {data.map((pkg) => (
                       <TableRow key={pkg.id}>
                         <TableCell>
-                          <ItemImage 
-                            image={null} 
-                            alt={getLocalized(pkg.name)} 
+                          <ItemImage
+                            image={null}
+                            alt={getLocalized(pkg.name)}
                             className="w-12 h-12 rounded-md"
                             fallbackIcon={PackageIcon}
                           />
@@ -226,7 +228,13 @@ export default function PackageListClient({
 
       {/* 3. Pagination */}
       <div className="py-4 border-t">
-        <Pagination totalPages={totalPages} currentPage={currentPage} />
+        <ListPagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalItems={totalItems}
+          itemsPerPage={itemsPerPage}
+          showingCount={data.length}
+        />
       </div>
     </div>
   );

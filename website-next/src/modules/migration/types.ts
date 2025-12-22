@@ -12,7 +12,7 @@ export interface MigrationAdapter {
     parseClients: (fileContent: string) => Promise<any[]>;
     parseSales: (fileContent: string) => Promise<any[]>;
     transformCustomer: (row: any) => Promise<any>; // Returns payload for payload.create
-    transformOrder: (row: any, customerIdMap?: Map<string, string>) => Promise<any>;
+    transformOrder: (row: any, customerIdMap?: Map<string, string | { id: string, phone?: string, email?: string }>) => Promise<any>;
 }
 
 export type MangoMintClientRow = {
