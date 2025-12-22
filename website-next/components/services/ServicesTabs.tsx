@@ -24,13 +24,15 @@ interface ServicesTabsProps {
   services?: Service[];
   categories?: ServiceCategory[];
   packages?: Package[];
+  defaultTab?: Tab;
+  defaultCategory?: string;
 }
 
-export function ServicesTabs({ services, categories, packages = [] }: ServicesTabsProps) {
+export function ServicesTabs({ services, categories, packages = [], defaultTab = 'categories', defaultCategory }: ServicesTabsProps) {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category');
   const tabParam = searchParams.get('tab');
-  const [activeTab, setActiveTab] = useState<Tab>('categories');
+  const [activeTab, setActiveTab] = useState<Tab>(defaultTab);
 
   useEffect(() => {
     if (categoryParam) {
@@ -139,7 +141,7 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
-                <ServiceSearchFilter services={services} categories={categories} initialCategory={categoryParam || 'all'} />
+                <ServiceSearchFilter services={services} categories={categories} initialCategory={categoryParam || defaultCategory || 'all'} />
               </motion.div>
             )}
             {activeTab === 'pricing' && (
@@ -202,7 +204,7 @@ export function ServicesTabs({ services, categories, packages = [] }: ServicesTa
                 </div>
               </AccordionTrigger>
               <AccordionContent className="pt-4 pb-6">
-                <ServiceSearchFilter services={services} categories={categories} initialCategory={categoryParam || 'all'} />
+                <ServiceSearchFilter services={services} categories={categories} initialCategory={categoryParam || defaultCategory || 'all'} />
               </AccordionContent>
             </AccordionItem>
 

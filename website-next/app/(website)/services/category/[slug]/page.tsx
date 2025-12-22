@@ -1,154 +1,179 @@
-﻿import { Metadata } from 'next';
-import { Container } from '@/components/ui/container';
-import { ReviewSummaryStats } from '@/components/reviews/ReviewSummaryStats';
-import { ReviewsList } from '@/components/reviews/ReviewsList';
-import { REVIEWS, REVIEW_SUMMARY } from '@/data/reviews';
+﻿import React, { Suspense } from 'react';
+import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { ServicesHero } from '@/components/services/ServicesHero';
+import { ServicesTabs } from '@/components/services/ServicesTabs';
+import { ServiceProcess } from '@/components/services/ServiceProcess';
+import { WhyChooseIvy } from '@/components/services/WhyChooseIvy';
+import { PreFooterCTA } from '@/components/layout/PreFooterCTA';
 import { getPayloadClient } from '@/lib/payload';
-import { Review, ReviewSummary } from '@/types/review';
-import { RenderBlocks } from '@/modules/content/components/RenderBlocks';
+import { getServiceImage } from '@/lib/image-fallback';
+import { Service, ServiceCategory } from '@/types/service';
+import { SERVICES, CATEGORIES } from '@/data/services';
 
-export const metadata: Metadata = {
-  title: 'Khách Hàng Nói Gì Về IVY | IVY Beauty & Spa',
-  description: 'Đọc những đánh giá chân thực từ khách hàng đã trải nghiệm dịch vụ tại IVY Beauty & Spa. Chúng tôi tự hào với 98% khách hàng hài lòng.',
+// Helper to extract text from Lexical JSON
+const extractTextFromLexical = (node: any): string => {
+  if (!node) return '';
+  if (typeof node === 'string') return node;
+  if (node.text) return node.text;
+  if (node.children && Array.isArray(node.children)) {
+    return node.children.map(extractTextFromLexical).join('');
+  }
+  if (node.root && node.root.children) {
+    return node.root.children.map(extractTextFromLexical).join('');
+  }
+  return '';
 };
 
-export default async function ReviewsPage() {
+type Props = {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const resolvedParams = await params;
+  const slug = resolvedParams.slug;
   const payload = await getPayloadClient();
 
-  // 1. Try to fetch Reviews Page from 'Pages' collection
-  let cmsPage: any = null;
-  try {
-    const result = await payload.find({
-      collection: 'pages',
-      where: {
-        slug: {
-          equals: 'reviews',
-        },
-      },
-      depth: 2,
-    });
-    if (result.docs.length > 0) {
-      cmsPage = result.docs[0];
-    }
-  } catch (error) {
-    console.error("Error fetching reviews page from Pages collection:", error);
+  const { docs } = await payload.find({
+    collection: 'categories',
+    where: { slug: { equals: slug } },
+    depth: 0,
+    limit: 1,
+  });
+
+  if (docs.length === 0) {
+    return {
+      title: 'Category Not Found | IVY Beauty & Spa',
+    };
   }
 
-  // If we have a layout from CMS, use it
-  if (cmsPage && cmsPage.layout && cmsPage.layout.length > 0) {
-    return (
-      <main className="min-h-screen">
-        <RenderBlocks layout={cmsPage.layout} />
-      </main>
-    );
+  const category = docs[0];
+  const categoryName = typeof category.name === 'string' ? category.name : (category.name as any)?.vi || 'Category';
+
+  return {
+    title: `${categoryName} | Dịch Vụ | IVY Beauty & Spa`,
+    description: `Khám phá các dịch vụ ${categoryName} chuyên nghiệp tại IVY Beauty & Spa.`,
+  };
+}
+
+export default async function ServiceCategoryPage({ params }: Props) {
+  const resolvedParams = await params;
+  const { slug } = resolvedParams;
+  const payload = await getPayloadClient();
+
+  // 1. Fetch Category
+  const categoryResult = await payload.find({
+    collection: 'categories',
+    where: { slug: { equals: slug } },
+    depth: 1,
+    limit: 1,
+    locale: 'all',
+  });
+
+  if (!categoryResult.docs.length) {
+    notFound();
   }
 
-  let reviews: Review[] = [];
-  let summary: ReviewSummary = REVIEW_SUMMARY;
+  const categoryDoc: any = categoryResult.docs[0];
 
-  try {
-    // const payload = await getPayloadClient(); // Already fetched above
-    const { docs } = await payload.find({
-      collection: 'reviews',
-      where: {
-        status: {
-          equals: 'approved',
-        },
-      },
-      depth: 1,
-      limit: 100,
-      sort: '-date',
-    });
+  // 2. Fetch Services for this category
+  const servicesResult = await payload.find({
+    collection: 'services',
+    where: {
+      category: { equals: categoryDoc.id },
+      isActive: { equals: true }
+    },
+    depth: 2,
+    limit: 100,
+    locale: 'all',
+  });
 
-    if (docs.length > 0) {
-      reviews = docs.map((doc: any) => ({
+  // 3. Transform Data
+  let services: Service[] = [];
+
+  if (servicesResult.docs.length > 0) {
+    services = servicesResult.docs.map((doc: any) => {
+      // Adapt Payload doc to ServiceCategory interface for the helper
+      const categoryForHelper = {
+        ...(categoryDoc as any),
+        image: (categoryDoc as any).imageUrl || (categoryDoc as any).image?.url || '',
+        icon: (categoryDoc as any).icon || ''
+      } as unknown as ServiceCategory;
+
+      const imageUrl = getServiceImage(doc, categoryForHelper);
+
+      return {
         id: doc.id,
-        reviewerId: doc.id,
-        reviewerName: typeof doc.reviewerName === 'string' ? { vi: doc.reviewerName, en: doc.reviewerName } : (doc.reviewerName || { vi: 'Khách hàng', en: 'Customer' }),
-        reviewerAvatar: doc.avatar?.url || doc.imageUrl || '/images/avatars/default.jpg',
-        rating: doc.rating,
-        serviceId: typeof doc.service === 'object' ? doc.service?.id : doc.service,
-        serviceName: typeof doc.service === 'object' ? { vi: doc.service?.name || '', en: doc.service?.name || '' } : undefined,
-        title: typeof doc.title === 'string' ? { vi: doc.title, en: doc.title } : (doc.title || { vi: '', en: '' }),
-        content: typeof doc.content === 'string' ? { vi: doc.content, en: doc.content } : (doc.content || { vi: '', en: '' }),
-        date: doc.date,
-        verified: true, // Assuming approved reviews are verified
-        helpful: 0,
-        photos: [], // Not in schema yet
-      }));
-
-      // Calculate summary
-      const totalReviews = reviews.length;
-      const totalRating = reviews.reduce((acc, r) => acc + r.rating, 0);
-      const averageRating = totalReviews > 0 ? Number((totalRating / totalReviews).toFixed(1)) : 5.0;
-      
-      const ratingDistribution: Record<string, number> = {
-        '5': 0, '4': 0, '3': 0, '2': 0, '1': 0
+        categoryId: categoryDoc.id,
+        name: doc.name,
+        image: imageUrl,
+        duration: doc.duration || 60,
+        price: doc.price || 0,
+        description: {
+          vi: extractTextFromLexical(doc.description?.vi) || 'Mô tả dịch vụ đang cập nhật...',
+          en: extractTextFromLexical(doc.description?.en) || 'Service description updating...',
+        },
+        slug: doc.slug,
+        isFree: doc.isFree,
+        isPopular: doc.isPopular,
+        isBestSeller: doc.isBestSeller,
+        isFirstTimeOnly: doc.isFirstTimeOnly,
+        highlights: doc.highlights?.map((h: any) => ({
+          icon: h.icon,
+          text: h.text
+        })),
+        benefits: doc.benefits?.map((b: any) => ({
+          icon: b.icon,
+          title: b.title,
+          description: b.description
+        }))
       };
-      
-      reviews.forEach(r => {
-        const rating = Math.round(r.rating).toString();
-        if (ratingDistribution[rating] !== undefined) {
-          ratingDistribution[rating]++;
-        }
-      });
-
-      // Convert counts to percentages
-      Object.keys(ratingDistribution).forEach(key => {
-        ratingDistribution[key] = Math.round((ratingDistribution[key] / totalReviews) * 100);
-      });
-
-      summary = {
-        totalReviews,
-        averageRating,
-        ratingDistribution,
-        verifiedPercent: 100,
-        withPhotos: 0,
-        responseRate: 100,
-      };
-    } else {
-      // Fallback to static data if no CMS data
-      reviews = REVIEWS;
-    }
-  } catch (error) {
-    console.error('Failed to fetch reviews:', error);
-    reviews = REVIEWS;
+    });
   }
+
+  // Prepare Category object for UI
+  const currentCategory: ServiceCategory = {
+    id: categoryDoc.id,
+    slug: categoryDoc.slug || categoryDoc.id,
+    name: categoryDoc.name,
+    icon: categoryDoc.icon || 'spa',
+    image: categoryDoc.imageUrl || categoryDoc.image?.url || '/images/placeholder-category.svg',
+    description: categoryDoc.description || { vi: '', en: '' },
+    services: services
+  };
+
+  // 4. Fetch Packages (optional, can be filtered if they link to category, but usually global or separate)
+  // For now, let's fetch active packages just in case valid for display
+  const packageResult = await payload.find({
+    collection: 'packages' as any,
+    limit: 10,
+    where: { isActive: { equals: true } }
+  });
+
 
   return (
-    <div className="bg-gray-50 min-h-screen py-12">
-      <Container>
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-3xl md:text-4xl font-playfair font-bold text-gray-900 mb-4">
-              Khách Hàng Nói Gì Về IVY
-            </h1>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Sự hài lòng của quý khách là niềm tự hào và động lực để IVY không ngừng hoàn thiện mỗi ngày.
-            </p>
-          </div>
-
-          <ReviewSummaryStats summary={summary} />
-          
-          <div className="mb-8 flex justify-between items-center border-b border-gray-200 pb-4">
-            <h2 className="text-xl font-playfair font-bold text-gray-900">
-              Đánh giá gần đây ({reviews.length})
-            </h2>
-            {/* Filter dropdown could go here */}
-            <div className="flex gap-2">
-               {/* Placeholder for filters */}
-            </div>
-          </div>
-
-          <ReviewsList reviews={reviews} />
-          
-          <div className="mt-12 text-center">
-            <button className="px-8 py-3 bg-white border border-gray-200 text-gray-900 font-medium rounded-full hover:bg-gray-50 transition-colors shadow-sm hover:shadow-md">
-              Xem thêm đánh giá
-            </button>
-          </div>
+    <main className="min-h-screen bg-spa-body">
+      <ServicesHero />
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold mb-4 font-playfair">{typeof currentCategory.name === 'object' ? (currentCategory.name as any).vi : currentCategory.name}</h1>
+          {/* Optional: Add category description here */}
         </div>
-      </Container>
-    </div>
+      </div>
+
+      <Suspense fallback={<div className="py-12 text-center">Loading services...</div>}>
+        <ServicesTabs
+          services={services}
+          categories={[currentCategory]}
+          packages={packageResult.docs}
+          defaultTab="search"
+          defaultCategory={currentCategory.id}
+        />
+      </Suspense>
+
+      <WhyChooseIvy />
+      <ServiceProcess />
+      <PreFooterCTA />
+    </main>
   );
 }
