@@ -41,3 +41,40 @@ export async function bulkDeleteCategories(ids: string[]) {
 export async function deleteCategory(id: string) {
     return bulkDeleteCategories([id]);
 }
+
+export async function updateCategoryOrder(items: { id: string; order: number }[]) {
+    try {
+        const payload = await getPayloadClient();
+        const errors: string[] = [];
+        let updatedCount = 0;
+
+        for (const item of items) {
+            try {
+                await payload.update({
+                    collection: 'categories',
+                    id: item.id,
+                    data: {
+                        order: item.order,
+                    },
+                });
+                updatedCount++;
+            } catch (error: any) {
+                errors.push(`Failed to update order for ${item.id}: ${error.message}`);
+            }
+        }
+
+        revalidatePath('/webapp/catalog/categories');
+
+        if (errors.length > 0) {
+            return {
+                success: updatedCount > 0,
+                message: `Updated ${updatedCount} items, ${errors.length} failed`,
+                errors
+            };
+        }
+
+        return { success: true, message: 'Category order updated' };
+    } catch (error: any) {
+        return { success: false, message: error.message };
+    }
+}

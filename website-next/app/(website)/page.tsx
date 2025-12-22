@@ -106,9 +106,21 @@ export default async function Home() {
   let reviews: Review[] = [];
   let socialFeeds: any[] = [];
   let homeGlobalData: any = null;
+  let galleries: any[] = [];
+  let videos: any[] = [];
 
   try {
-    const [servicesResult, categoriesResult, postsResult, reviewsResult, allServicesResult, homeGlobalResult, socialFeedsResult] = await Promise.all([
+    const [
+      servicesResult,
+      categoriesResult,
+      postsResult,
+      reviewsResult,
+      allServicesResult,
+      homeGlobalResult,
+      socialFeedsResult,
+      galleriesResult,
+      videosResult
+    ] = await Promise.all([
       // Fetch Best Seller Services
       payload.find({
         collection: 'services',
@@ -174,6 +186,18 @@ export default async function Home() {
         limit: 12,
         sort: '-postedAt'
       }),
+      // Fetch Galleries (Before/After)
+      payload.find({
+        collection: 'galleries',
+        limit: 6,
+        depth: 2
+      }),
+      // Fetch Videos
+      payload.find({
+        collection: 'videos',
+        limit: 6,
+        depth: 2
+      })
     ]);
 
     if (servicesResult.docs.length > 0) {
@@ -205,6 +229,14 @@ export default async function Home() {
       socialFeeds = socialFeedsResult.docs;
     }
 
+    if (galleriesResult.docs.length > 0) {
+      galleries = galleriesResult.docs;
+    }
+
+    if (videosResult.docs.length > 0) {
+      videos = videosResult.docs;
+    }
+
     homeGlobalData = homeGlobalResult;
 
   } catch (e) {
@@ -232,7 +264,12 @@ export default async function Home() {
       <FAQAccordion items={mapPayloadToFAQ(homeGlobalData?.faqs)} />
       <SocialProofStats stats={mapPayloadToStats(homeGlobalData?.socialProof)} />
       <Testimonials reviews={reviews} />
-      <MediaGallery />
+      <Testimonials reviews={reviews} />
+      <MediaGallery
+        beforeAfterItems={mapPayloadToBeforeAfter(galleries)}
+        videos={mapPayloadToVideos(videos)}
+        facilities={mapPayloadToFacilities(homeGlobalData?.facilityGallery)}
+      />
       <div className="container mx-auto px-4 py-16 bg-gray-50/50">
         <SocialFeedGallery posts={socialFeeds} />
       </div>
@@ -461,5 +498,38 @@ const mapPayloadToStats = (stats: any[]): any[] | undefined => {
     label: (typeof s.label === 'string' ? s.label : s.label?.vi) || '',
     sublabel: (typeof s.sublabel === 'string' ? s.sublabel : s.sublabel?.vi) || '',
     icon: s.icon
+  }));
+};
+
+const mapPayloadToBeforeAfter = (docs: any[]): any[] | undefined => {
+  if (!docs || !Array.isArray(docs)) return undefined;
+  return docs.map((doc, index) => ({
+    id: doc.id || index,
+    category: typeof doc.service === 'object' ? (doc.service?.category?.slug || 'facial') : 'facial', // Simple fallback mapping
+    before: doc.beforeImage?.url || '',
+    after: doc.afterImage?.url || '',
+    title: (typeof doc.title === 'string' ? doc.title : doc.title?.vi) || '',
+    description: (typeof doc.description === 'string' ? doc.description : doc.description?.vi) || ''
+  }));
+};
+
+const mapPayloadToVideos = (docs: any[]): any[] | undefined => {
+  if (!docs || !Array.isArray(docs)) return undefined;
+  return docs.map((doc, index) => ({
+    id: doc.id || index,
+    thumbnail: doc.thumbnail?.url || '',
+    title: (typeof doc.title === 'string' ? doc.title : doc.title?.vi) || '',
+    duration: doc.duration || '',
+    views: '1K', // Mock or add field
+    likes: '100' // Mock or add field
+  }));
+};
+
+const mapPayloadToFacilities = (items: any[]): any[] | undefined => {
+  if (!items || !Array.isArray(items)) return undefined;
+  return items.map((item, index) => ({
+    id: item.id || index,
+    image: item.image?.url || '',
+    title: (typeof item.title === 'string' ? item.title : item.title?.vi) || ''
   }));
 };

@@ -10288,6 +10288,13 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
+  facilityGallery?:
+    | {
+        image: string | Media;
+        title?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -10973,6 +10980,13 @@ export interface HomePageSelect<T extends boolean = true> {
         label?: T;
         sublabel?: T;
         icon?: T;
+        id?: T;
+      };
+  facilityGallery?:
+    | T
+    | {
+        image?: T;
+        title?: T;
         id?: T;
       };
   updatedAt?: T;

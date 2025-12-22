@@ -668,7 +668,7 @@ Firm, tone, and detox. A focused abdominal massage stimulates circulation, suppo
 
 *Curated experiences – better together*
 
-| *ombo* | *Name* | *Inclusions* | *Duration* | *Price* |
+| *Combo* | *Name* | *Inclusions* | *Duration* | *Price* |
 | ----- | ----- | ----- | ----- | ----- |
 |  |  |  |  |  |
 | ***1*** | ***Breeze** (Gió)* | *Facial \+ Body Massage (save $50)* | *120 min* | *$190* |

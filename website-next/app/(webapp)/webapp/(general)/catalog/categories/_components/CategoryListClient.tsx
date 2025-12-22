@@ -5,7 +5,7 @@ import { Category } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import ListPagination from "@/components/admin/ListPagination";
-import { Folder, Star, Layers, LayoutGrid, List, Filter, ArrowUpDown, Package, Zap, MoreHorizontal, Edit, Trash, Loader2 } from 'lucide-react';
+import { Folder, Star, Layers, LayoutGrid, List, Filter, ArrowUpDown, Package, Zap, MoreHorizontal, Edit, Trash, Loader2, GripVertical } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import SearchInput from "@/components/admin/SearchInput";
@@ -29,7 +29,24 @@ import {
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { bulkDeleteCategories } from '../actions';
+import { bulkDeleteCategories, updateCategoryOrder } from '../actions';
+import {
+    DndContext,
+    closestCenter,
+    KeyboardSensor,
+    PointerSensor,
+    useSensor,
+    useSensors,
+    DragEndEvent,
+} from '@dnd-kit/core';
+import {
+    arrayMove,
+    SortableContext,
+    sortableKeyboardCoordinates,
+    verticalListSortingStrategy,
+    useSortable,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 
 interface CategoryListProps {
     data: Category[];
@@ -55,10 +72,47 @@ export default function CategoryList({
     permissions = { canCreate: true, canUpdate: true, canDelete: true },
 }: CategoryListProps) {
     const [viewMode, setViewMode] = useState<'grid' | 'table'>('table');
+    const [items, setItems] = useState(data);
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [isDeleting, setIsDeleting] = useState(false);
     const router = useRouter();
     const searchParams = useSearchParams();
+
+    React.useEffect(() => {
+        setItems(data);
+    }, [data]);
+
+    const sensors = useSensors(
+        useSensor(PointerSensor),
+        useSensor(KeyboardSensor, {
+            coordinateGetter: sortableKeyboardCoordinates,
+        })
+    );
+
+    const handleDragEnd = (event: DragEndEvent) => {
+        const { active, over } = event;
+
+        if (over && active.id !== over.id) {
+            setItems((items) => {
+                const oldIndex = items.findIndex((item) => item.id === active.id);
+                const newIndex = items.findIndex((item) => item.id === over.id);
+                const newItems = arrayMove(items, oldIndex, newIndex);
+
+                const updates = newItems.map((item, index) => ({
+                    id: item.id,
+                    order: index + ((currentPage - 1) * itemsPerPage)
+                }));
+
+                updateCategoryOrder(updates).then((res) => {
+                    if (!res.success) {
+                        toast.error('Failed to update order');
+                    }
+                });
+
+                return newItems;
+            });
+        }
+    };
 
     const toggleSelectAll = () => {
         if (selectedIds.length === data.length) {
@@ -285,9 +339,10 @@ export default function CategoryList({
                     <Table>
                         <TableHeader>
                             <TableRow>
+                                <TableHead className="w-[40px]"></TableHead>
                                 <TableHead className="w-[40px]">
                                     <Checkbox
-                                        checked={selectedIds.length === data.length && data.length > 0}
+                                        checked={selectedIds.length === items.length && items.length > 0}
                                         onCheckedChange={toggleSelectAll}
                                     />
                                 </TableHead>
@@ -309,43 +364,54 @@ export default function CategoryList({
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {data.map((category) => (
-                                <TableRow key={category.id} className="hover:bg-gray-50">
-                                    <TableCell onClick={(e) => e.stopPropagation()}>
-                                        <Checkbox
-                                            checked={selectedIds.includes(category.id)}
-                                            onCheckedChange={() => toggleSelectOne(category.id)}
-                                        />
-                                    </TableCell>
-                                    <TableCell className="font-medium cursor-pointer" onClick={() => router.push(`/webapp/catalog/categories/${category.id}`)}>
-                                        <div className="flex items-center gap-2">
-                                            <Folder className="w-4 h-4 text-ivy-primary" />
-                                            {getLocalized(category.name)}
-                                        </div>
-                                    </TableCell>
-                                    <TableCell className="capitalize">{category.type}</TableCell>
-                                    <TableCell>
-                                        <div className="flex gap-3 text-xs text-gray-500">
-                                            <span className="flex items-center gap-1"><Package size={12} /> {stats[category.id]?.products || 0}</span>
-                                            <span className="flex items-center gap-1"><Zap size={12} /> {stats[category.id]?.services || 0}</span>
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>{category.slug}</TableCell>
-                                    <TableCell>
-                                        {category.parent && (typeof category.parent === 'object' ? getLocalized(category.parent.name) : category.parent)}
-                                    </TableCell>
-                                    <TableCell>
-                                        {category.isFeatured && (
-                                            <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
-                                                Featured
-                                            </Badge>
-                                        )}
-                                    </TableCell>
-                                    <TableCell className="text-right">
-                                        <CategoryActions id={category.id} permissions={permissions} />
-                                    </TableCell>
-                                </TableRow>
-                            ))}
+                            <DndContext
+                                sensors={sensors}
+                                collisionDetection={closestCenter}
+                                onDragEnd={handleDragEnd}
+                            >
+                                <SortableContext
+                                    items={items.map(i => i.id)}
+                                    strategy={verticalListSortingStrategy}
+                                >
+                                    {items.map((category) => (
+                                        <SortableRow key={category.id} id={category.id}>
+                                            <TableCell onClick={(e) => e.stopPropagation()}>
+                                                <Checkbox
+                                                    checked={selectedIds.includes(category.id)}
+                                                    onCheckedChange={() => toggleSelectOne(category.id)}
+                                                />
+                                            </TableCell>
+                                            <TableCell className="font-medium cursor-pointer" onClick={() => router.push(`/webapp/catalog/categories/${category.id}`)}>
+                                                <div className="flex items-center gap-2">
+                                                    <Folder className="w-4 h-4 text-ivy-primary" />
+                                                    {getLocalized(category.name)}
+                                                </div>
+                                            </TableCell>
+                                            <TableCell className="capitalize">{category.type}</TableCell>
+                                            <TableCell>
+                                                <div className="flex gap-3 text-xs text-gray-500">
+                                                    <span className="flex items-center gap-1"><Package size={12} /> {stats[category.id]?.products || 0}</span>
+                                                    <span className="flex items-center gap-1"><Zap size={12} /> {stats[category.id]?.services || 0}</span>
+                                                </div>
+                                            </TableCell>
+                                            <TableCell>{category.slug}</TableCell>
+                                            <TableCell>
+                                                {category.parent && (typeof category.parent === 'object' ? getLocalized(category.parent.name) : category.parent)}
+                                            </TableCell>
+                                            <TableCell>
+                                                {category.isFeatured && (
+                                                    <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
+                                                        Featured
+                                                    </Badge>
+                                                )}
+                                            </TableCell>
+                                            <TableCell className="text-right">
+                                                <CategoryActions id={category.id} permissions={permissions} />
+                                            </TableCell>
+                                        </SortableRow>
+                                    ))}
+                                </SortableContext>
+                            </DndContext>
                         </TableBody>
                     </Table>
                 </div>
@@ -359,6 +425,35 @@ export default function CategoryList({
                 showingCount={data.length}
             />
         </div>
+    );
+}
+
+
+function SortableRow({ children, id }: { children: React.ReactNode; id: string }) {
+    const {
+        attributes,
+        listeners,
+        setNodeRef,
+        transform,
+        transition,
+        isDragging,
+    } = useSortable({ id });
+
+    const style = {
+        transform: CSS.Transform.toString(transform),
+        transition,
+        zIndex: isDragging ? 10 : 1,
+        opacity: isDragging ? 0.5 : 1,
+        position: 'relative' as const,
+    };
+
+    return (
+        <TableRow ref={setNodeRef} style={style} className={isDragging ? 'bg-blue-50' : 'hover:bg-gray-50'}>
+            <TableCell width="40px" className="cursor-grab touch-none" {...attributes} {...listeners}>
+                <GripVertical className="h-4 w-4 text-gray-400" />
+            </TableCell>
+            {children}
+        </TableRow>
     );
 }
 

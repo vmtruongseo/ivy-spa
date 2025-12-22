@@ -19,69 +19,6 @@ const BEFORE_AFTER_CATEGORIES = [
   { id: "lash-brow", label: "Mi & Chân Mày" },
 ];
 
-const DEFAULT_BEFORE_AFTER_ITEMS: BeforeAfterItem[] = [
-  {
-    id: 1,
-    category: "facial",
-    before: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80",
-    after: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80&sat=50", // Mocking 'after' with saturation change
-    title: "Trị Mụn Chuyên Sâu",
-    description: "Kết quả sau 1 liệu trình 6 buổi"
-  },
-  {
-    id: 2,
-    category: "medical-treatment",
-    before: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80",
-    after: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&sat=50",
-    title: "Trị Nám Laser Pico",
-    description: "Mờ nám 90% sau 3 buổi"
-  },
-  {
-    id: 3,
-    category: "lash-brow",
-    before: "https://images.unsplash.com/photo-1588510701259-2c3436529345?w=600&q=80",
-    after: "https://images.unsplash.com/photo-1588510701259-2c3436529345?w=600&q=80&sat=50",
-    title: "Điêu Khắc Chân Mày 6D",
-    description: "Dáng mày tự nhiên, sợi siêu thực"
-  }
-];
-
-const DEFAULT_VIDEOS: VideoItem[] = [
-  {
-    id: 1,
-    thumbnail: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&h=400&q=80&fit=crop",
-    title: "Quy Trình Điêu Khắc Chân Mày 6D",
-    duration: "3:45",
-    views: "45K",
-    likes: "1.2K"
-  },
-  {
-    id: 2,
-    thumbnail: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&h=400&q=80&fit=crop",
-    title: "Trị Nám Bằng Pico Laser",
-    duration: "5:12",
-    views: "32K",
-    likes: "890"
-  },
-  {
-    id: 3,
-    thumbnail: "https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=600&h=400&q=80&fit=crop",
-    title: "Tour Không Gian IVY Beauty Spa",
-    duration: "2:30",
-    views: "28K",
-    likes: "720"
-  }
-];
-
-const DEFAULT_FACILITIES: FacilityItem[] = [
-  { id: 1, image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&h=600&q=80&fit=crop", title: "Khu Vực Tiếp Tân" },
-  { id: 2, image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&h=600&q=80&fit=crop", title: "Phòng Điều Trị" },
-  { id: 3, image: "https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=800&h=600&q=80&fit=crop", title: "Phòng VIP" },
-  { id: 4, image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&h=600&q=80&fit=crop", title: "Trang Thiết Bị" },
-  { id: 5, image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=600&q=80&fit=crop", title: "Khu Thư Giãn" },
-  { id: 6, image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&h=600&q=80&fit=crop", title: "Khu Vực Vệ Sinh" }
-];
-
 interface MediaGalleryProps {
   beforeAfterItems?: BeforeAfterItem[];
   videos?: VideoItem[];
@@ -89,15 +26,15 @@ interface MediaGalleryProps {
 }
 
 export default function MediaGallery({
-  beforeAfterItems = DEFAULT_BEFORE_AFTER_ITEMS,
-  videos = DEFAULT_VIDEOS,
-  facilities = DEFAULT_FACILITIES
+  beforeAfterItems = [],
+  videos = [],
+  facilities = []
 }: MediaGalleryProps) {
   const [activeTab, setActiveTab] = useState("before-after");
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const filteredBeforeAfter = activeCategory === "all" 
-    ? beforeAfterItems 
+  const filteredBeforeAfter = activeCategory === "all"
+    ? beforeAfterItems
     : beforeAfterItems.filter(item => item.category === activeCategory);
 
   return (
@@ -164,10 +101,10 @@ export default function MediaGallery({
                   <div key={item.id} className="group relative bg-white dark:bg-[#262929] rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800">
                     <div className="relative h-[250px] flex">
                       <div className="w-1/2 relative border-r border-white/20">
-                        <Image 
-                          src={item.before} 
-                          alt="Before" 
-                          fill 
+                        <Image
+                          src={item.before}
+                          alt="Before"
+                          fill
                           className="object-cover"
                           sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 16vw"
                           quality={90}
@@ -175,10 +112,10 @@ export default function MediaGallery({
                         <span className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded">Trước</span>
                       </div>
                       <div className="w-1/2 relative">
-                        <Image 
-                          src={item.after} 
-                          alt="After" 
-                          fill 
+                        <Image
+                          src={item.after}
+                          alt="After"
+                          fill
                           className="object-cover"
                           sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 16vw"
                           quality={90}
@@ -202,10 +139,10 @@ export default function MediaGallery({
               {videos.map((video) => (
                 <div key={video.id} className="group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer">
                   <div className="relative h-[250px]">
-                    <Image 
-                      src={video.thumbnail} 
-                      alt={video.title} 
-                      fill 
+                    <Image
+                      src={video.thumbnail}
+                      alt={video.title}
+                      fill
                       className="object-cover transition-transform duration-500 group-hover:scale-110"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       quality={90}
@@ -238,10 +175,10 @@ export default function MediaGallery({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in duration-500">
               {facilities.map((item) => (
                 <div key={item.id} className="group relative h-[250px] rounded-2xl overflow-hidden cursor-pointer">
-                  <Image 
-                    src={item.image} 
-                    alt={item.title} 
-                    fill 
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     quality={90}

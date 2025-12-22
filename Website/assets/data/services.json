@@ -1,1055 +1,886 @@
 {
   "categories": [
     {
-      "id": "facial",
+      "id": "professional-facials",
       "name": {
         "en": "Professional Facials",
-        "vi": "Chăm Sóc Da Chuyên Sâu"
+        "vi": "Professional Facials"
       },
       "description": {
-        "en": "Deep Cleansing · Relaxation · Radiant Glow",
-        "vi": "Làm sạch sâu · Thư giãn · Bừng sáng làn da"
+        "en": "Professional Facials at IVY Beauty & Spa are designed to address the skin’s needs from cleansing and hydration to lifting, brightening, and overall rejuvenation. Each treatment is carefully customized based on expert skin analysis, combining advanced techniques with medical-grade products to deliver visible, long-lasting results. These facials not only improve skin health but also provide deep relaxation and a radiant, balanced complexion.",
+        "vi": "Professional Facials at IVY Beauty & Spa are designed to address the skin’s needs from cleansing and hydration to lifting, brightening, and overall rejuvenation. Each treatment is carefully customized based on expert skin analysis, combining advanced techniques with medical-grade products to deliver visible, long-lasting results. These facials not only improve skin health but also provide deep relaxation and a radiant, balanced complexion."
       },
-      "image": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&h=800&fit=crop&q=85",
-      "icon": "spa"
+      "image": "",
+      "icon": "spa",
+      "order": 10
     },
     {
-      "id": "special-facial",
+      "id": "special-facial-treatments",
       "name": {
         "en": "Special Facial Treatments",
-        "vi": "Các Liệu Trình Da Mặt Đặc Biệt"
+        "vi": "Special Facial Treatments"
       },
       "description": {
-        "en": "Advanced targeted skin solutions",
-        "vi": "Các giải pháp da mặt chuyên sâu"
+        "en": "Special Facial Treatments at IVY Beauty & Spa are designed for clients seeking advanced, targeted skin solutions beyond traditional facials. These treatments combine cutting-edge technologies, bio-active ingredients, and medical-grade protocols to address specific concerns such as dehydration, aging, loss of elasticity, uneven texture, and congested skin—delivering visible, refined results.",
+        "vi": "Special Facial Treatments at IVY Beauty & Spa are designed for clients seeking advanced, targeted skin solutions beyond traditional facials. These treatments combine cutting-edge technologies, bio-active ingredients, and medical-grade protocols to address specific concerns such as dehydration, aging, loss of elasticity, uneven texture, and congested skin—delivering visible, refined results."
       },
       "image": "",
-      "icon": "spa"
+      "icon": "spa",
+      "order": 20
     },
     {
-      "id": "medical-treatment",
+      "id": "medical-skin-treatments",
       "name": {
         "en": "Medical Skin Treatments",
-        "vi": "Điều Trị Da Y Khoa"
+        "vi": "Medical Skin Treatments"
       },
       "description": {
-        "en": "Melasma · Acne · Aging · Total Skin Rejuvenation",
-        "vi": "Nám · Mụn · Lão hóa · Tái sinh toàn diện làn da"
+        "en": "Medical Skin Treatments at IVY Beauty & Spa are designed to address complex skin concerns such as melasma, acne, aging, and overall skin deterioration. Each treatment is built on medical-grade protocols and advanced technologies to deeply repair, restore, and rejuvenate the skin from within—delivering visible and long-lasting improvements.",
+        "vi": "Medical Skin Treatments at IVY Beauty & Spa are designed to address complex skin concerns such as melasma, acne, aging, and overall skin deterioration. Each treatment is built on medical-grade protocols and advanced technologies to deeply repair, restore, and rejuvenate the skin from within—delivering visible and long-lasting improvements."
       },
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
-      "icon": "medical_services"
+      "image": "",
+      "icon": "spa",
+      "order": 30
     },
     {
-      "id": "advanced-treatment",
+      "id": "the-ivy-signature-package",
       "name": {
-        "en": "Skin Conditions - Advanced Treatments",
-        "vi": "Điều Trị Các Vấn Đề Da Nâng Cao"
+        "en": "The Ivy Signature Package",
+        "vi": "The Ivy Signature Package"
       },
       "description": {
-        "en": "For Acne · Scars · Oily Skin · Enlarged Pores",
-        "vi": "Mụn · Sẹo · Dầu thừa · Lỗ chân lông to"
+        "en": "The IVY Signature Package is a fully personalized skin transformation journey, created for clients seeking comprehensive, long-term results. By combining top-tier medical technologies, advanced treatments, and expert skin analysis, this exclusive program is designed to dramatically improve skin quality, structure, and overall appearance.",
+        "vi": "The IVY Signature Package is a fully personalized skin transformation journey, created for clients seeking comprehensive, long-term results. By combining top-tier medical technologies, advanced treatments, and expert skin analysis, this exclusive program is designed to dramatically improve skin quality, structure, and overall appearance."
       },
-      "image": "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&h=800&fit=crop&q=85",
-      "icon": "healing"
+      "image": "",
+      "icon": "spa",
+      "order": 40
     },
     {
-      "id": "injectables",
+      "id": "skin-conditions-advanced-treatments",
+      "name": {
+        "en": "Skin Conditions – Advanced Treatments",
+        "vi": "Skin Conditions – Advanced Treatments"
+      },
+      "description": {
+        "en": "Our Advanced Skin Condition Treatments are specifically developed to correct acne, scars, oily skin, enlarged pores, and post-acne damage. Each protocol targets the root cause of the condition while supporting skin healing, regeneration, and long-term balance using medical-grade solutions.",
+        "vi": "Our Advanced Skin Condition Treatments are specifically developed to correct acne, scars, oily skin, enlarged pores, and post-acne damage. Each protocol targets the root cause of the condition while supporting skin healing, regeneration, and long-term balance using medical-grade solutions."
+      },
+      "image": "",
+      "icon": "spa",
+      "order": 50
+    },
+    {
+      "id": "medical-aesthetic-injectable-services",
       "name": {
         "en": "Medical Aesthetic Injectable Services",
-        "vi": "Thẩm Mỹ Tiêm Y Khoa"
+        "vi": "Medical Aesthetic Injectable Services"
       },
       "description": {
-        "en": "Botox · Fillers · Biostimulators · PRP",
-        "vi": "Botox · Fillers · Biostimulators · PRP"
+        "en": "Medical Aesthetic Injectable Services at IVY Beauty & Spa are designed to enhance facial harmony, restore volume, and rejuvenate the skin with precision and safety. Using clinically approved injectables such as Botox®, dermal fillers, biostimulators, and PRP/PRF, each treatment is carefully customized to achieve natural-looking, balanced, and long-lasting results.",
+        "vi": "Medical Aesthetic Injectable Services at IVY Beauty & Spa are designed to enhance facial harmony, restore volume, and rejuvenate the skin with precision and safety. Using clinically approved injectables such as Botox®, dermal fillers, biostimulators, and PRP/PRF, each treatment is carefully customized to achieve natural-looking, balanced, and long-lasting results."
       },
       "image": "",
-      "icon": "spa"
+      "icon": "spa",
+      "order": 60
     },
     {
-      "id": "iv-therapy",
+      "id": "iv-therapy-wellness-infusions",
       "name": {
-        "en": "IV Therapy & Wellness Infusions",
-        "vi": "Truyền Dưỡng Chất & Vitamin"
+        "en": "IV Therapy  &  Wellness Infusions",
+        "vi": "IV Therapy  &  Wellness Infusions"
       },
       "description": {
-        "en": "Vitamins · Nutrients · Wellness",
-        "vi": "Vitamin · Dưỡng chất · Sức khỏe"
+        "en": "IV Therapy & Wellness Infusions at IVY Beauty & Spa deliver essential vitamins and nutrients directly into the bloodstream for maximum absorption and optimal effectiveness. Designed to support skin health, energy levels, immune function, and overall well-being, these infusions offer a powerful inside-out approach to beauty and wellness.",
+        "vi": "IV Therapy & Wellness Infusions at IVY Beauty & Spa deliver essential vitamins and nutrients directly into the bloodstream for maximum absorption and optimal effectiveness. Designed to support skin health, energy levels, immune function, and overall well-being, these infusions offer a powerful inside-out approach to beauty and wellness."
       },
       "image": "",
-      "icon": "spa"
+      "icon": "spa",
+      "order": 70
     },
     {
-      "id": "xerf-lifting",
+      "id": "xerf-skin-lifting",
       "name": {
         "en": "XERF Skin Lifting",
-        "vi": "Nâng Cơ XERF"
+        "vi": "XERF Skin Lifting"
       },
       "description": {
-        "en": "Non-invasive Rejuvenation",
-        "vi": "Trẻ hóa không xâm lấn"
+        "en": "XERF Skin Lifting is a next-generation, non-invasive rejuvenation technology designed to lift, firm, and restore facial structure from deep within the skin. By targeting the dermis and subcutaneous layers, XERF stimulates collagen and elastin regeneration, delivering immediate tightening and long-term structural rejuvenation—without needles or downtime.",
+        "vi": "XERF Skin Lifting is a next-generation, non-invasive rejuvenation technology designed to lift, firm, and restore facial structure from deep within the skin. By targeting the dermis and subcutaneous layers, XERF stimulates collagen and elastin regeneration, delivering immediate tightening and long-term structural rejuvenation—without needles or downtime."
       },
       "image": "",
-      "icon": "spa"
+      "icon": "spa",
+      "order": 80
     },
     {
       "id": "head-spa",
       "name": {
         "en": "Head Spa",
-        "vi": "Gội Đầu Dưỡng Sinh"
+        "vi": "Head Spa"
       },
       "description": {
-        "en": "Relaxation for Mind & Scalp",
-        "vi": "Thư giãn cho tâm trí & da đầu"
+        "en": "IVY Oriental Head Spa is a deeply relaxing, ritual-inspired treatment that restores balance to both body and mind. Combining herbal cleansing, acupressure massage, and gentle facial lifting techniques, this experience relieves tension in the scalp, neck, shoulders, and upper back while promoting circulation and mental clarity.",
+        "vi": "IVY Oriental Head Spa is a deeply relaxing, ritual-inspired treatment that restores balance to both body and mind. Combining herbal cleansing, acupressure massage, and gentle facial lifting techniques, this experience relieves tension in the scalp, neck, shoulders, and upper back while promoting circulation and mental clarity."
       },
-      "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&h=800&fit=crop&q=85",
-      "icon": "self_improvement"
+      "image": "",
+      "icon": "spa",
+      "order": 90
     },
     {
-      "id": "body-treatment",
+      "id": "body-treatments",
       "name": {
         "en": "Body Treatments",
-        "vi": "Chăm Sóc Cơ Thể"
+        "vi": "Body Treatments"
       },
       "description": {
-        "en": "Smooth · Brighten · Rejuvenate",
-        "vi": "Mịn màng · Sáng da · Trẻ hóa"
+        "en": "Body Treatments at IVY Beauty & Spa are designed to smooth, brighten, and rejuvenate the skin while supporting detoxification and overall body confidence. Using advanced exfoliation, brightening protocols, and targeted treatments, each service improves skin texture, tone, and comfort.",
+        "vi": "Body Treatments at IVY Beauty & Spa are designed to smooth, brighten, and rejuvenate the skin while supporting detoxification and overall body confidence. Using advanced exfoliation, brightening protocols, and targeted treatments, each service improves skin texture, tone, and comfort."
       },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
-      "icon": "accessibility_new"
+      "image": "",
+      "icon": "spa",
+      "order": 100
     },
     {
-      "id": "massage",
+      "id": "sweden-relaxation-massage",
       "name": {
         "en": "Sweden Relaxation Massage",
-        "vi": "Massage Thư Giãn Thụy Điển"
+        "vi": "Sweden Relaxation Massage"
       },
       "description": {
-        "en": "Release tension · Calm the mind",
-        "vi": "Giải tỏa căng thẳng · Thư giãn tâm trí"
+        "en": "Sweden Relaxation Massage focuses on releasing physical tension while calming the nervous system. Through rhythmic strokes, warm stones, and herbal techniques, this massage promotes circulation, muscle relaxation, and deep mental ease.",
+        "vi": "Sweden Relaxation Massage focuses on releasing physical tension while calming the nervous system. Through rhythmic strokes, warm stones, and herbal techniques, this massage promotes circulation, muscle relaxation, and deep mental ease."
       },
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
-      "icon": "hot_tub"
+      "image": "",
+      "icon": "spa",
+      "order": 110
     },
     {
-      "id": "pmu",
+      "id": "permanent-makeup-pmu",
       "name": {
-        "en": "Permanent Makeup (PMU)",
-        "vi": "Phun Xăm Thẩm Mỹ"
+        "en": "Permanent Makeup (pmu)",
+        "vi": "Permanent Makeup (pmu)"
       },
       "description": {
-        "en": "Brows · Lips · Eyeliner",
-        "vi": "Chân mày · Môi · Mí mắt"
+        "en": "Permanent Makeup at IVY Beauty & Spa enhances natural features with precision, balance, and long-lasting definition. Each PMU service is carefully customized to complement facial structure, skin tone, and personal style while maintaining a soft, natural look.",
+        "vi": "Permanent Makeup at IVY Beauty & Spa enhances natural features with precision, balance, and long-lasting definition. Each PMU service is carefully customized to complement facial structure, skin tone, and personal style while maintaining a soft, natural look."
       },
-      "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85",
-      "icon": "brush"
+      "image": "",
+      "icon": "spa",
+      "order": 120
     },
     {
-      "id": "lashes",
+      "id": "eyelash-extensions-waxing-laser-hair-removal",
       "name": {
-        "en": "Eyelash Extensions",
-        "vi": "Nối Mi"
+        "en": "Eyelash Extensions, Waxing  &  Laser Hair Removal",
+        "vi": "Eyelash Extensions, Waxing  &  Laser Hair Removal"
       },
       "description": {
-        "en": "Volume · Definition",
-        "vi": "Độ dày · Sắc nét"
+        "en": "This service group offers complete beauty refinement—from enhancing the eyes to achieving smooth, hair-free skin. Using professional techniques and advanced technology, each treatment focuses on comfort, precision, and long-lasting results.",
+        "vi": "This service group offers complete beauty refinement—from enhancing the eyes to achieving smooth, hair-free skin. Using professional techniques and advanced technology, each treatment focuses on comfort, precision, and long-lasting results."
       },
-      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
-      "icon": "visibility"
+      "image": "",
+      "icon": "spa",
+      "order": 130
     },
     {
-      "id": "waxing",
-      "name": {
-        "en": "Waxing",
-        "vi": "Waxing"
-      },
-      "description": {
-        "en": "Smooth skin",
-        "vi": "Da mịn màng"
-      },
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
-      "icon": "soap"
-    },
-    {
-      "id": "laser-hair-removal",
-      "name": {
-        "en": "Laser Hair Removal",
-        "vi": "Triệt Lông Laser"
-      },
-      "description": {
-        "en": "Safe · Effective · Long-lasting",
-        "vi": "An toàn · Hiệu quả · Lâu dài"
-      },
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
-      "icon": "flash_on"
-    },
-    {
-      "id": "packages",
+      "id": "value-packages",
       "name": {
         "en": "Value Packages",
-        "vi": "Gói Ưu Đãi"
+        "vi": "Value Packages"
       },
       "description": {
-        "en": "Curated experiences",
-        "vi": "Trải nghiệm được chọn lọc"
+        "en": "IVY Value Packages are thoughtfully curated combinations designed to deliver the ultimate spa experience at exceptional value. By pairing complementary treatments, these packages provide deeper relaxation, enhanced skin benefits, and extended self-care in one seamless journey.",
+        "vi": "IVY Value Packages are thoughtfully curated combinations designed to deliver the ultimate spa experience at exceptional value. By pairing complementary treatments, these packages provide deeper relaxation, enhanced skin benefits, and extended self-care in one seamless journey."
       },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
-      "icon": "card_giftcard"
+      "image": "",
+      "icon": "spa",
+      "order": 140
     }
   ],
   "services": [
     {
       "id": "ivys-signature-facial",
       "slug": "ivys-signature-facial",
-      "image": "",
-      "category": "facial",
       "name": {
-        "en": "Ivy's Signature Facial",
-        "vi": "Liệu Trình Chăm Sóc Da Ivy Signature"
+        "en": "Ivy’s Signature Facial",
+        "vi": "Ivy’s Signature Facial"
       },
-      "duration": 90,
-      "price": 125,
       "description": {
         "en": "A fully customized facial based on expert skin analysis. This treatment deeply cleanses, hydrates, and restores your skin’s natural glow. Ideal for all skin types looking for balanced, radiant skin.",
-        "vi": "Liệu trình chăm sóc da tùy chỉnh dựa trên phân tích da chuyên sâu. Làm sạch sâu, cấp ẩm và phục hồi vẻ rạng rỡ tự nhiên. Phù hợp cho mọi loại da cần cân bằng và sáng khỏe."
-      }
+        "vi": "A fully customized facial based on expert skin analysis. This treatment deeply cleanses, hydrates, and restores your skin’s natural glow. Ideal for all skin types looking for balanced, radiant skin."
+      },
+      "price": 90,
+      "category": "professional-facials",
+      "image": "",
+      "duration": 90
     },
     {
       "id": "detox-co-facial",
       "slug": "detox-co-facial",
-      "image": "",
-      "category": "facial",
       "name": {
         "en": "Detox CO₂ Facial",
-        "vi": "Liệu Trình Thải Độc CO₂"
+        "vi": "Detox CO₂ Facial"
       },
-      "duration": 90,
-      "price": 190,
       "description": {
         "en": "A skin detox powerhouse. CO₂ infusion removes toxins, targets acne-causing bacteria, and oxygenates the skin – leaving it visibly clearer, brighter, and refreshed.",
-        "vi": "Giải pháp thải độc da mạnh mẽ. CO₂ loại bỏ độc tố, diệt khuẩn mụn và cung cấp oxy cho da – mang lại làn da sạch, sáng và tươi mới."
-      }
+        "vi": "A skin detox powerhouse. CO₂ infusion removes toxins, targets acne-causing bacteria, and oxygenates the skin – leaving it visibly clearer, brighter, and refreshed."
+      },
+      "price": 90,
+      "category": "professional-facials",
+      "image": "",
+      "duration": 90
     },
     {
       "id": "lift-tone-facial",
-      "categoryId": "facial",
+      "slug": "lift-tone-facial",
       "name": {
         "en": "Lift & Tone Facial",
-        "vi": "Liệu Trình Nâng Cơ & Săn Chắc"
+        "vi": "Lift & Tone Facial"
       },
-      "duration": 90,
-      "price": 250,
-      "aftercareId": "lift-tone-facial",
       "description": {
         "en": "A non-invasive facial workout. Microcurrent lifts and tones facial muscles, while radiofrequency firms and tightens the skin. Reduces fine lines, boosts collagen, and restores youthful definition.",
-        "vi": "Bài tập không xâm lấn cho cơ mặt. Dòng điện vi mô nâng cơ, kết hợp sóng RF làm săn chắc da. Giảm nếp nhăn, tăng sinh collagen và định hình đường nét khuôn mặt."
+        "vi": "A non-invasive facial workout. Microcurrent lifts and tones facial muscles, while radiofrequency firms and tightens the skin. Reduces fine lines, boosts collagen, and restores youthful definition."
       },
-      "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=800&fit=crop&q=85",
-      "requiredConsentForms": [
-        "medical-history",
-        "facials-technology",
-        "photo-consent"
-      ],
-      "category": "facial"
+      "price": 90,
+      "category": "professional-facials",
+      "image": "",
+      "duration": 90
     },
     {
       "id": "snow-white-brightening-facial",
       "slug": "snow-white-brightening-facial",
-      "image": "",
-      "category": "facial",
       "name": {
         "en": "Snow White Brightening Facial",
-        "vi": "Liệu Trình Dưỡng Trắng Snow White"
+        "vi": "Snow White Brightening Facial"
       },
-      "duration": 90,
-      "price": 250,
       "description": {
         "en": "Designed to combat dullness and uneven skin tone. Helps fade dark spots and acne marks, unveiling a brighter, more luminous complexion.",
-        "vi": "Giải pháp cho da xỉn màu. Làm mờ thâm nám, đốm nâu và mang lại làn da trắng sáng, rạng rỡ."
-      }
+        "vi": "Designed to combat dullness and uneven skin tone. Helps fade dark spots and acne marks, unveiling a brighter, more luminous complexion."
+      },
+      "price": 90,
+      "category": "professional-facials",
+      "image": "",
+      "duration": 90
     },
     {
       "id": "hydrafacial",
-      "categoryId": "facial",
       "slug": "hydrafacial",
       "name": {
         "en": "HydraFacial",
         "vi": "HydraFacial"
       },
-      "image": "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&h=800&fit=crop&q=85",
-      "duration": 90,
-      "price": 250,
-      "sessions": 6,
-      "aftercareId": "hydrafacial",
       "description": {
         "en": "A multi-step treatment using advanced Vortex technology. Gently exfoliates, deeply extracts impurities, and infuses hydration for instantly smooth, radiant, healthy-looking skin.",
-        "vi": "Liệu trình đa bước sử dụng công nghệ Vortex tiên tiến. Tẩy da chết nhẹ nhàng, hút sạch tạp chất và cấp ẩm sâu cho làn da căng bóng, khỏe mạnh tức thì."
+        "vi": "A multi-step treatment using advanced Vortex technology. Gently exfoliates, deeply extracts impurities, and infuses hydration for instantly smooth, radiant, healthy-looking skin."
       },
-      "highlights": [
-        {
-          "icon": "opacity",
-          "text": {
-            "vi": "Cấp ẩm sâu",
-            "en": "Deep Hydration"
-          }
-        },
-        {
-          "icon": "soap",
-          "text": {
-            "vi": "Làm sạch sâu",
-            "en": "Deep Cleansing"
-          }
-        },
-        {
-          "icon": "wb_sunny",
-          "text": {
-            "vi": "Da sáng ngay sau 1 buổi",
-            "en": "Instant Glow"
-          }
-        }
-      ],
-      "requiredConsentForms": [
-        "medical-history",
-        "facials-technology",
-        "photo-consent"
-      ],
-      "category": "special-facial"
+      "price": 90,
+      "category": "special-facial-treatments",
+      "image": "",
+      "duration": 90
     },
     {
       "id": "nano-diamond-silk-facial",
       "slug": "nano-diamond-silk-facial",
-      "image": "",
-      "category": "special-facial",
       "name": {
         "en": "Nano Diamond Silk Facial",
-        "vi": "Liệu Trình Nano Diamond Silk"
+        "vi": "Nano Diamond Silk Facial"
       },
-      "duration": 90,
-      "price": 250,
       "description": {
-        "en": "Nano diamond technology combined with bio-active serums helps reconnect broken collagen fibers, activate cell regeneration, enhance nutrient absorption, and increase skin elasticity.",
-        "vi": "Công nghệ kim cương nano kết hợp huyết thanh sinh học giúp nối liền sợi collagen gãy, tái tạo tế bào, tăng hấp thu dưỡng chất và độ đàn hồi da."
-      }
+        "en": "Nano diamond technology combined with bio-active serums helps reconnect broken collagen fibers, activate cell regeneration, enhance nutrient absorption, and increase skin elasticity. ---",
+        "vi": "Nano diamond technology combined with bio-active serums helps reconnect broken collagen fibers, activate cell regeneration, enhance nutrient absorption, and increase skin elasticity. ---"
+      },
+      "price": 90,
+      "category": "special-facial-treatments",
+      "image": "",
+      "duration": 90
     },
     {
       "id": "24k-pure-gold-facial",
       "slug": "24k-pure-gold-facial",
-      "image": "",
-      "category": "special-facial",
       "name": {
         "en": "24K Pure Gold Facial",
-        "vi": "Liệu Trình Vàng 24K Nguyên Chất"
+        "vi": "24K Pure Gold Facial"
       },
-      "duration": 90,
-      "price": 290,
       "description": {
         "en": "An ultra-luxurious experience with 24K gold mask. Stimulates collagen production, firms the skin, boosts elasticity, and delivers a radiant “red-carpet” glow.",
-        "vi": "Trải nghiệm xa xỉ với mặt nạ vàng 24K. Kích thích collagen, săn chắc da, tăng đàn hồi và mang lại vẻ rạng rỡ như trên thảm đỏ."
-      }
+        "vi": "An ultra-luxurious experience with 24K gold mask. Stimulates collagen production, firms the skin, boosts elasticity, and delivers a radiant “red-carpet” glow."
+      },
+      "price": 90,
+      "category": "special-facial-treatments",
+      "image": "",
+      "duration": 90
     },
     {
       "id": "eye-collagen-treatment",
       "slug": "eye-collagen-treatment",
-      "image": "",
-      "category": "special-facial",
       "name": {
         "en": "Eye Collagen Treatment",
-        "vi": "Trị Liệu Collagen Vùng Mắt"
+        "vi": "Eye Collagen Treatment"
       },
-      "duration": 60,
-      "price": 100,
       "description": {
         "en": "Targets puffiness, dark circles, and fine lines. Collagen infusion revitalizes the delicate eye area, improves elasticity, and restores brightness.",
-        "vi": "Giảm bọng mắt, quầng thâm và nếp nhăn. Cung cấp collagen phục hồi vùng da mắt mỏng manh, tăng độ đàn hồi và độ sáng."
-      }
+        "vi": "Targets puffiness, dark circles, and fine lines. Collagen infusion revitalizes the delicate eye area, improves elasticity, and restores brightness."
+      },
+      "price": 60,
+      "category": "special-facial-treatments",
+      "image": "",
+      "duration": 60
     },
     {
       "id": "back-facial",
-      "categoryId": "facial",
+      "slug": "back-facial",
       "name": {
         "en": "Back Facial",
-        "vi": "Chăm Sóc Da Lưng"
+        "vi": "Back Facial"
       },
-      "duration": 90,
-      "price": 350,
       "description": {
         "en": "A deep-cleansing and exfoliating treatment designed to address acne and congestion on the back. Clears pores, smooths texture, and refreshes the skin.",
-        "vi": "Làm sạch sâu và tẩy tế bào chết cho mụn lưng. Làm thông thoáng lỗ chân lông, mịn da và mang lại cảm giác tươi mới."
+        "vi": "A deep-cleansing and exfoliating treatment designed to address acne and congestion on the back. Clears pores, smooths texture, and refreshes the skin."
       },
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
-      "category": "special-facial"
+      "price": 90,
+      "category": "special-facial-treatments",
+      "image": "",
+      "duration": 90
     },
     {
-      "id": "skin-detox-medical",
-      "slug": "skin-detox-medical",
-      "image": "",
-      "category": "medical-treatment",
+      "id": "skin-detox",
+      "slug": "skin-detox",
       "name": {
-        "en": "Skin Detox (Medical)",
-        "vi": "Thải Độc Da Y Khoa"
+        "en": "Skin Detox",
+        "vi": "Skin Detox"
       },
-      "price": 500,
-      "sessions": 1,
       "description": {
         "en": "Hit reset on your skin. This deep-cleansing treatment flushes out toxins, unclogs pores, and reboots your skin’s health.",
-        "vi": "Khởi động lại làn da. Liệu trình làm sạch sâu này loại bỏ độc tố, thông thoáng lỗ chân lông và phục hồi sức khỏe làn da."
-      }
+        "vi": "Hit reset on your skin. This deep-cleansing treatment flushes out toxins, unclogs pores, and reboots your skin’s health."
+      },
+      "price": 0,
+      "category": "medical-skin-treatments",
+      "image": ""
     },
     {
       "id": "skin-renewal-treatment",
       "slug": "skin-renewal-treatment",
-      "image": "",
-      "category": "medical-treatment",
       "name": {
         "en": "Skin Renewal Treatment",
-        "vi": "Tái Tạo Da Toàn Diện"
+        "vi": "Skin Renewal Treatment"
       },
-      "price": 800,
-      "priceMax": 1000,
       "description": {
-        "en": "Say goodbye to dull, tired skin. This advanced treatment restores smoothness, bounce, and a healthy glow in just one session.",
-        "vi": "Tạm biệt làn da xỉn màu, mệt mỏi. Liệu trình phục hồi độ mịn màng, đàn hồi và vẻ tươi sáng chỉ sau một buổi."
-      }
+        "en": "Say goodbye to dull, tired skin. This advanced treatment restores smoothness, bounce, and a healthy glow in just one session. ---",
+        "vi": "Say goodbye to dull, tired skin. This advanced treatment restores smoothness, bounce, and a healthy glow in just one session. ---"
+      },
+      "price": 0,
+      "category": "medical-skin-treatments",
+      "image": ""
     },
     {
       "id": "melasma-freckles-solution",
       "slug": "melasma-freckles-solution",
-      "image": "",
-      "category": "medical-treatment",
       "name": {
         "en": "Melasma & Freckles Solution",
-        "vi": "Trị Nám & Tàn Nhang"
+        "vi": "Melasma & Freckles Solution"
       },
-      "price": 2800,
-      "sessions": 3,
-      "isPackage": true,
       "description": {
         "en": "Targeted, powerful, proven. Designed to break down stubborn pigmentation and melasma for clearer, more even-toned skin.",
-        "vi": "Giải pháp điều trị sắc tố hiệu quả. Đánh bay nám và tàn nhang cứng đầu, mang lại làn da đều màu, sáng mịn."
-      }
+        "vi": "Targeted, powerful, proven. Designed to break down stubborn pigmentation and melasma for clearer, more even-toned skin."
+      },
+      "price": 0,
+      "category": "medical-skin-treatments",
+      "image": ""
     },
     {
       "id": "skin-tag-mole-removal",
       "slug": "skin-tag-mole-removal",
-      "image": "",
-      "category": "medical-treatment",
       "name": {
         "en": "Skin Tag & Mole Removal",
-        "vi": "Tẩy Nốt Ruồi & Mụn Thịt"
-      },
-      "price": 50,
-      "priceNote": {
-        "en": "Starting from",
-        "vi": "Giá từ"
+        "vi": "Skin Tag & Mole Removal"
       },
       "description": {
-        "en": "Quick, safe, and precise. Remove unwanted skin tags or moles with zero hassle and minimal downtime.",
-        "vi": "Nhanh chóng, an toàn và chính xác. Loại bỏ nốt ruồi hoặc mụn thịt không mong muốn mà không cần nghỉ dưỡng."
-      }
+        "en": "Quick, safe, and precise. Remove unwanted skin tags or moles with zero hassle and minimal downtime. ---",
+        "vi": "Quick, safe, and precise. Remove unwanted skin tags or moles with zero hassle and minimal downtime. ---"
+      },
+      "price": 0,
+      "category": "medical-skin-treatments",
+      "image": ""
     },
     {
       "id": "vip-whitening-program",
       "slug": "vip-whitening-program",
-      "image": "",
-      "category": "medical-treatment",
       "name": {
         "en": "VIP Whitening Program",
-        "vi": "Liệu Trình Tắm Trắng VIP"
+        "vi": "VIP Whitening Program"
       },
-      "price": 1800,
-      "sessions": 3,
-      "isPackage": true,
       "description": {
         "en": "Turn up the radiance. This exclusive brightening series evens out skin tone, fades discoloration, and reveals a glowing, luminous complexion.",
-        "vi": "Bừng sáng làn da. Liệu trình dưỡng trắng độc quyền làm đều màu da, mờ thâm và mang lại vẻ trắng sáng rạng ngời."
-      }
+        "vi": "Turn up the radiance. This exclusive brightening series evens out skin tone, fades discoloration, and reveals a glowing, luminous complexion."
+      },
+      "price": 0,
+      "category": "medical-skin-treatments",
+      "image": ""
     },
     {
-      "id": "the-ivy-signature-package",
-      "slug": "the-ivy-signature-package",
-      "image": "",
-      "category": "medical-treatment",
+      "id": "skin-detox",
+      "slug": "skin-detox",
       "name": {
-        "en": "The Ivy Signature Package",
-        "vi": "Gói Điều Trị Ivy Signature"
+        "en": "Skin Detox",
+        "vi": "Skin Detox"
       },
-      "price": 5000,
-      "priceMax": 10000,
-      "isCustomizable": true,
       "description": {
-        "en": "Treatment journey gives skin revolution. This fully personalized program combines top-tier medical technologies to dramatically transform your skin. Built on science. Backed by results.",
-        "vi": "Cuộc cách mạng cho làn da. Chương trình cá nhân hóa kết hợp công nghệ y khoa hàng đầu để thay đổi làn da toàn diện. Dựa trên khoa học và chứng minh bằng hiệu quả."
-      }
-    },
-    {
-      "id": "skin-detox-advanced",
-      "slug": "skin-detox-advanced",
-      "image": "",
-      "category": "advanced-treatment",
-      "name": {
-        "en": "Skin Detox (Advanced)",
-        "vi": "Thải Độc Da Nâng Cao"
+        "en": "A skin-reset essential. This deep-purifying facial unclogs pores, detoxifies the skin, and rebalances oil production—leaving your skin clean, calm, and radiant. ---",
+        "vi": "A skin-reset essential. This deep-purifying facial unclogs pores, detoxifies the skin, and rebalances oil production—leaving your skin clean, calm, and radiant. ---"
       },
-      "price": 500,
-      "description": {
-        "en": "A skin-reset essential. This deep-purifying facial unclogs pores, detoxifies the skin, and rebalances oil production—leaving your skin clean, calm, and radiant.",
-        "vi": "Làm sạch sâu, giải độc da và cân bằng dầu - mang lại làn da sạch, dịu nhẹ và rạng rỡ."
-      }
+      "price": 0,
+      "category": "skin-conditions-advanced-treatments",
+      "image": ""
     },
     {
       "id": "acne-scars-blemish-revision",
       "slug": "acne-scars-blemish-revision",
-      "image": "",
-      "category": "advanced-treatment",
       "name": {
         "en": "Acne Scars & Blemish Revision",
-        "vi": "Trị Sẹo Mụn & Thâm"
+        "vi": "Acne Scars & Blemish Revision"
       },
-      "price": 200,
-      "priceNote": {
-        "en": "From",
-        "vi": "Từ"
-      },
-      "packageOptions": [
-        {
-          "sessions": "Package",
-          "price": 4000,
-          "priceMax": 6000
-        }
-      ],
       "description": {
-        "en": "Designed for post-acne recovery, this corrective treatment fades scars, minimizes enlarged pores, and evens out tone for smooth, renewed skin.",
-        "vi": "Phục hồi sau mụn, làm mờ sẹo, thu nhỏ lỗ chân lông và làm đều màu da, mang lại bề mặt da mịn màng."
-      }
+        "en": "Designed for post-acne recovery, this corrective treatment fades scars, minimizes enlarged pores, and evens out tone for smooth, renewed skin. ---",
+        "vi": "Designed for post-acne recovery, this corrective treatment fades scars, minimizes enlarged pores, and evens out tone for smooth, renewed skin. ---"
+      },
+      "price": 0,
+      "category": "skin-conditions-advanced-treatments",
+      "image": ""
     },
     {
       "id": "back-acne-folliculitis-solution",
       "slug": "back-acne-folliculitis-solution",
-      "image": "",
-      "category": "advanced-treatment",
       "name": {
         "en": "Back Acne & Folliculitis Solution",
-        "vi": "Trị Mụn Lưng & Viêm Nang Lông"
+        "vi": "Back Acne & Folliculitis Solution"
       },
-      "price": 2500,
-      "priceMax": 4000,
-      "sessions": 3,
       "description": {
         "en": "A powerful protocol for stubborn body breakouts. Combining biological peels and modern light therapy, it clears active acne, soothes inflammation, and prevents future flare-ups.",
-        "vi": "Giải pháp mụn cơ thể. Kết hợp peel sinh học và ánh sáng trị liệu giúp sạch mụn, giảm viêm và ngăn ngừa tái phát."
-      }
+        "vi": "A powerful protocol for stubborn body breakouts. Combining biological peels and modern light therapy, it clears active acne, soothes inflammation, and prevents future flare-ups."
+      },
+      "price": 0,
+      "category": "skin-conditions-advanced-treatments",
+      "image": ""
     },
     {
       "id": "botulinum-toxin-botox",
       "slug": "botulinum-toxin-botox",
-      "image": "",
-      "category": "injectables",
       "name": {
-        "en": "Botulinum Toxin (Botox®)",
-        "vi": "Botox®"
+        "en": "Botulinum Toxin (botox®)",
+        "vi": "Botulinum Toxin (botox®)"
       },
-      "price": 9.5,
-      "priceUnit": "unit",
       "description": {
-        "en": "Treatment Areas: Forehead lines, Glabellar lines, Brow lift, Nasal lines, Chin dimpling, Masseter reduction, Gummy smile ($80), Neck lines, Hyperhidrosis.",
-        "vi": "Vùng điều trị: Nếp nhăn trán, gian mày, nâng cung mày, vết chân chim, cằm, thon gọn hàm, cười hở lợi ($80), nếp nhăn cổ, trị tăng tiết mồ hôi."
-      }
+        "en": "\\- Glabellar lines (frown lines between the eyebrows) \\- Brow lift \\- Nasal lines (bunny lines) \\- Chin dimpling \\- Masseter reduction for facial slimming (V-line) \\- Gummy smile correction – $80 / per treatment \\- Neck lines \\- Hyperhidrosis treatment (underarms, hands) \\- Nasal flare reduction",
+        "vi": "\\- Glabellar lines (frown lines between the eyebrows) \\- Brow lift \\- Nasal lines (bunny lines) \\- Chin dimpling \\- Masseter reduction for facial slimming (V-line) \\- Gummy smile correction – $80 / per treatment \\- Neck lines \\- Hyperhidrosis treatment (underarms, hands) \\- Nasal flare reduction"
+      },
+      "price": 9,
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
     },
     {
       "id": "dermal-fillers",
       "slug": "dermal-fillers",
-      "image": "",
-      "category": "injectables",
       "name": {
         "en": "Dermal Fillers",
-        "vi": "Tiêm Filler"
+        "vi": "Dermal Fillers"
+      },
+      "description": {
+        "en": "Juvederm\t\\- $649 / 1cc \\- Sunken cheeks and cheek enhancement \\- Lip enhancement \\- Recessed or short chin correction for facial balance \\- Tear trough correction (dark circles, hollowness) \\- Nasolabial folds and marionette lines \\- Temple hollowing \\- Jawline contouring \\- Scar correction \\- Forehead augmentation",
+        "vi": "Juvederm\t\\- $649 / 1cc \\- Sunken cheeks and cheek enhancement \\- Lip enhancement \\- Recessed or short chin correction for facial balance \\- Tear trough correction (dark circles, hollowness) \\- Nasolabial folds and marionette lines \\- Temple hollowing \\- Jawline contouring \\- Scar correction \\- Forehead augmentation"
       },
       "price": 599,
-      "priceNote": {
-        "en": "Stylage $599/cc, Juvederm $649/cc",
-        "vi": "Stylage $599/cc, Juvederm $649/cc"
-      },
-      "description": {
-        "en": "Enhance sunken cheeks, lips, chin, tear troughs, nasolabial folds, temples, jawline, scars, forehead.",
-        "vi": "Làm đầy má hóp, môi, cằm, rãnh lệ, rãnh cười, thái dương, viền hàm, sẹo, trán."
-      }
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
     },
     {
-      "id": "sculptra-bio-stimulator",
-      "slug": "sculptra-bio-stimulator",
-      "image": "",
-      "category": "injectables",
+      "id": "bio-stimulators-collagen-stimulation",
+      "slug": "bio-stimulators-collagen-stimulation",
       "name": {
-        "en": "Sculptra® - Bio Stimulator",
-        "vi": "Nâng Cơ Sinh Học Sculptra®"
+        "en": "Bio Stimulators (collagen Stimulation)",
+        "vi": "Bio Stimulators (collagen Stimulation)"
+      },
+      "description": {
+        "en": "\\- Face \\- Temples \\- Buttocks Sculptra® is an injectable biostimulator formulated with Poly-L-Lactic Acid (PLLA). It works by stimulating the body’s natural collagen production, helping restore facial volume, improve skin texture, and achieve long-lasting rejuvenation from within. As a collagen-stimulating treatment, Sculptra® delivers gradual, natural-looking results with effects that may last up to 2 years.",
+        "vi": "\\- Face \\- Temples \\- Buttocks Sculptra® is an injectable biostimulator formulated with Poly-L-Lactic Acid (PLLA). It works by stimulating the body’s natural collagen production, helping restore facial volume, improve skin texture, and achieve long-lasting rejuvenation from within. As a collagen-stimulating treatment, Sculptra® delivers gradual, natural-looking results with effects that may last up to 2 years."
       },
       "price": 799,
-      "description": {
-        "en": "Stimulates natural collagen production to restore volume and texture. Lasts up to 2 years. Areas: Face, Temples, Buttocks.",
-        "vi": "Kích thích tăng sinh collagen tự nhiên, phục hồi thể tích và kết cấu da. Hiệu quả đến 2 năm. Vùng: Mặt, Thái dương, Mông."
-      }
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
     },
     {
-      "id": "radiesse-bio-stimulator",
-      "slug": "radiesse-bio-stimulator",
-      "image": "",
-      "category": "injectables",
+      "id": "radiesse-biostimulator-structural-filler",
+      "slug": "radiesse-biostimulator-structural-filler",
       "name": {
-        "en": "Radiesse® - Bio Stimulator",
-        "vi": "Radiesse® - Chất Làm Đầy & Kích Thích Collagen"
+        "en": "Radiesse® – Biostimulator  &  Structural Filler",
+        "vi": "Radiesse® – Biostimulator  &  Structural Filler"
+      },
+      "description": {
+        "en": "* Face * Temples * Jawline * Neck * Décolletage * Buttocks enhancement * Hands * Legs * Abdomen * Other areas as clinically indicated",
+        "vi": "* Face * Temples * Jawline * Neck * Décolletage * Buttocks enhancement * Hands * Legs * Abdomen * Other areas as clinically indicated"
       },
       "price": 799,
-      "description": {
-        "en": "Structural filler and biostimulator. Areas: Face, Temples, Jawline, Neck, Hands, etc.",
-        "vi": "Chất làm đầy cấu trúc và kích thích sinh học. Vùng: Mặt, Thái dương, Viền hàm, Cổ, Tay, v.v."
-      }
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
     },
     {
-      "id": "prp-prf-therapy",
-      "slug": "prp-prf-therapy",
-      "image": "",
-      "category": "injectables",
+      "id": "prp-prf-autologous-blood-therapy",
+      "slug": "prp-prf-autologous-blood-therapy",
       "name": {
-        "en": "PRP / PRF Therapy",
-        "vi": "Liệu Pháp Huyết Tương Giàu Tiểu Cầu (PRP/PRF)"
+        "en": "PRP / PRF – Autologous Blood Therapy",
+        "vi": "PRP / PRF – Autologous Blood Therapy"
+      },
+      "description": {
+        "en": "PRP (Platelet-Rich Plasma) and PRF (Platelet-Rich Fibrin) are regenerative aesthetic treatments derived from the client’s **own blood**. Both therapies utilize platelets to promote tissue healing and skin rejuvenation. * Formation of a natural **3D fibrin matrix** * **Slow and sustained release** of growth factors * **No chemical anticoagulants**, reducing the risk of allergic reactions * Enhanced skin and tissue regeneration",
+        "vi": "PRP (Platelet-Rich Plasma) and PRF (Platelet-Rich Fibrin) are regenerative aesthetic treatments derived from the client’s **own blood**. Both therapies utilize platelets to promote tissue healing and skin rejuvenation. * Formation of a natural **3D fibrin matrix** * **Slow and sustained release** of growth factors * **No chemical anticoagulants**, reducing the risk of allergic reactions * Enhanced skin and tissue regeneration"
+      },
+      "price": 0,
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
+    },
+    {
+      "id": "prp",
+      "slug": "prp",
+      "name": {
+        "en": "PRP",
+        "vi": "PRP"
+      },
+      "description": {
+        "en": "* **$600 / full face**",
+        "vi": "* **$600 / full face**"
       },
       "price": 400,
-      "priceNote": {
-        "en": "PRP from $400, PRF from $500",
-        "vi": "PRP từ $400, PRF từ $500"
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
+    },
+    {
+      "id": "prf",
+      "slug": "prf",
+      "name": {
+        "en": "PRF",
+        "vi": "PRF"
       },
       "description": {
-        "en": "Autologous blood therapy using your own platelets for rejuvenation. PRF offers superior regeneration with slow release growth factors. Treats face, under-eyes, hair loss.",
-        "vi": "Liệu pháp sử dụng tiểu cầu tự thân để trẻ hóa. PRF tái tạo vượt trội với yếu tố tăng trưởng giải phóng chậm. Trị liệu mặt, mắt, rụng tóc."
-      }
+        "en": "* **$749 / full face** *(Includes under-eye injections, temples, nasolabial folds, and full-face & neck microneedling)* ---",
+        "vi": "* **$749 / full face** *(Includes under-eye injections, temples, nasolabial folds, and full-face & neck microneedling)* ---"
+      },
+      "price": 500,
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
+    },
+    {
+      "id": "prp-for-hair-loss-treatment",
+      "slug": "prp-for-hair-loss-treatment",
+      "name": {
+        "en": "PRP For Hair Loss Treatment",
+        "vi": "PRP For Hair Loss Treatment"
+      },
+      "description": {
+        "en": "* **$649 / session** – large area or full scalp ---",
+        "vi": "* **$649 / session** – large area or full scalp ---"
+      },
+      "price": 449,
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
+    },
+    {
+      "id": "prf-under-eye-rejuvenation",
+      "slug": "prf-under-eye-rejuvenation",
+      "name": {
+        "en": "PRF Under-eye Rejuvenation",
+        "vi": "PRF Under-eye Rejuvenation"
+      },
+      "description": {
+        "en": "PRF (Platelet-Rich Fibrin) under-eye rejuvenation is a safe autologous treatment that utilizes the patient’s own blood. After centrifugation (without anticoagulants), a fibrin-rich matrix containing platelets, white blood cells, and stem cells is obtained and injected or applied to the under-eye area. This treatment helps **reduce fine lines, dark circles, and acne scars** by stimulating collagen production and tissue regeneration, delivering natural and long-lasting results. * Blood is drawn and centrifuged to obtain PRF, a biologically active fibrin matrix rich in growth factors * Growth factors are released gradually, stimulating collagen and elastin synthesis, angiogenesis, and skin cell renewal * Reduction of fine lines and wrinkles * Improvement of dark circles * Enhanced skin firmness and elasticity * Improvement of shallow acne scars * Safe and biocompatible (autologous material) * Natural rejuvenation through the body’s self-repair mechanism * Long-lasting results, up to **1 year or longer** * Visible improvement typically appears after **4–6 weeks** * Regenerative effects continue over **6–9 months** * Maintenance treatments may be recommended every **3–6 months**, depending on individual skin condition",
+        "vi": "PRF (Platelet-Rich Fibrin) under-eye rejuvenation is a safe autologous treatment that utilizes the patient’s own blood. After centrifugation (without anticoagulants), a fibrin-rich matrix containing platelets, white blood cells, and stem cells is obtained and injected or applied to the under-eye area. This treatment helps **reduce fine lines, dark circles, and acne scars** by stimulating collagen production and tissue regeneration, delivering natural and long-lasting results. * Blood is drawn and centrifuged to obtain PRF, a biologically active fibrin matrix rich in growth factors * Growth factors are released gradually, stimulating collagen and elastin synthesis, angiogenesis, and skin cell renewal * Reduction of fine lines and wrinkles * Improvement of dark circles * Enhanced skin firmness and elasticity * Improvement of shallow acne scars * Safe and biocompatible (autologous material) * Natural rejuvenation through the body’s self-repair mechanism * Long-lasting results, up to **1 year or longer** * Visible improvement typically appears after **4–6 weeks** * Regenerative effects continue over **6–9 months** * Maintenance treatments may be recommended every **3–6 months**, depending on individual skin condition"
+      },
+      "price": 0,
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
     },
     {
       "id": "bap-bio-aesthetic-points",
       "slug": "bap-bio-aesthetic-points",
-      "image": "",
-      "category": "injectables",
       "name": {
-        "en": "BAP (Bio Aesthetic Points)",
-        "vi": "Điểm Thẩm Mỹ Sinh Học (BAP)"
+        "en": "BAP (bio Aesthetic Points)",
+        "vi": "BAP (bio Aesthetic Points)"
       },
-      "price": 799,
       "description": {
-        "en": "Jalupro® or Profhilo® injections for deep hydration and remodeling.",
-        "vi": "Tiêm Jalupro® hoặc Profhilo® để cấp ẩm sâu và tái tạo cấu trúc da."
-      }
+        "en": "---",
+        "vi": "---"
+      },
+      "price": 0,
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
     },
     {
-      "id": "mesotherapy",
-      "slug": "mesotherapy",
-      "image": "",
-      "category": "injectables",
+      "id": "mesotherapy-skin-rejuvenation-injections",
+      "slug": "mesotherapy-skin-rejuvenation-injections",
       "name": {
-        "en": "Mesotherapy",
-        "vi": "Tiêm Vi Điểm (Mesotherapy)"
+        "en": "Mesotherapy – Skin Rejuvenation Injections",
+        "vi": "Mesotherapy – Skin Rejuvenation Injections"
       },
-      "price": 659,
       "description": {
-        "en": "Skin rejuvenation injections. Vamp/Salmon DNA ($690), Exosomes ($790), HA/Peptides ($659).",
-        "vi": "Tiêm trẻ hóa da. Salmon DNA ($690), Exosomes ($790), HA/Peptides ($659)."
-      }
+        "en": "*(Comparable to Rejuran®)* * **Exosome Therapy** – **$790 / session** * **HA / Peptides** – **$659 / session** ---",
+        "vi": "*(Comparable to Rejuran®)* * **Exosome Therapy** – **$790 / session** * **HA / Peptides** – **$659 / session** ---"
+      },
+      "price": 690,
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
     },
     {
       "id": "fat-dissolving-injections",
       "slug": "fat-dissolving-injections",
-      "image": "",
-      "category": "injectables",
       "name": {
         "en": "Fat Dissolving Injections",
-        "vi": "Tiêm Tan Mỡ"
+        "vi": "Fat Dissolving Injections"
+      },
+      "description": {
+        "en": "* Abdomen, arms – **$599 / session**",
+        "vi": "* Abdomen, arms – **$599 / session**"
       },
       "price": 339,
-      "description": {
-        "en": "Double chin ($339), Abdomen/Arms ($599).",
-        "vi": "Nọng cằm ($339), Bụng/Tay ($599)."
-      }
+      "category": "medical-aesthetic-injectable-services",
+      "image": ""
     },
     {
-      "id": "multivitamins-iv",
-      "slug": "multivitamins-iv",
-      "image": "",
-      "category": "iv-therapy",
+      "id": "vitamin-therapy-intravenous-nutrient-infusion",
+      "slug": "vitamin-therapy-intravenous-nutrient-infusion",
       "name": {
-        "en": "Multivitamins IV",
-        "vi": "Truyền Vitamin Tổng Hợp"
+        "en": "Vitamin Therapy (intravenous Nutrient Infusion)",
+        "vi": "Vitamin Therapy (intravenous Nutrient Infusion)"
+      },
+      "description": {
+        "en": "* **Glutathione IV** – **$250 / session** *(skin brightening)* * **Biotin IV** – **$219 / session** *(hair loss support / hair growth stimulation)* --- IV Vitamin Therapy has become increasingly popular worldwide among wellness and aesthetic enthusiasts. This advanced treatment delivers vitamins and essential nutrients **directly into the bloodstream**, allowing for **maximum absorption** and faster, more effective results compared to oral supplementation. * Detoxification support * Increased energy levels * Anti-aging benefits * Immune system enhancement * Support in disease prevention * Whole-body cleansing * Support in reducing arterial blood clot formation * Relief from chronic fatigue ---",
+        "vi": "* **Glutathione IV** – **$250 / session** *(skin brightening)* * **Biotin IV** – **$219 / session** *(hair loss support / hair growth stimulation)* --- IV Vitamin Therapy has become increasingly popular worldwide among wellness and aesthetic enthusiasts. This advanced treatment delivers vitamins and essential nutrients **directly into the bloodstream**, allowing for **maximum absorption** and faster, more effective results compared to oral supplementation. * Detoxification support * Increased energy levels * Anti-aging benefits * Immune system enhancement * Support in disease prevention * Whole-body cleansing * Support in reducing arterial blood clot formation * Relief from chronic fatigue ---"
       },
       "price": 219,
-      "description": {
-        "en": "Delivers essential vitamins directly into the bloodstream for max absorption.",
-        "vi": "Cung cấp vitamin thiết yếu trực tiếp vào máu để hấp thu tối đa."
-      }
+      "category": "iv-therapy-wellness-infusions",
+      "image": ""
     },
     {
-      "id": "glutathione-iv",
-      "slug": "glutathione-iv",
-      "image": "",
-      "category": "iv-therapy",
+      "id": "glutathione-iv-skin-brightening-anti-aging",
+      "slug": "glutathione-iv-skin-brightening-anti-aging",
       "name": {
-        "en": "Glutathione IV",
-        "vi": "Truyền Trắng Glutathione"
+        "en": "Glutathione IV – Skin Brightening  &  Anti-aging",
+        "vi": "Glutathione IV – Skin Brightening  &  Anti-aging"
       },
-      "price": 250,
       "description": {
-        "en": "Antioxidant therapy for skin brightening and anti-aging.",
-        "vi": "Liệu pháp chống oxy hóa giúp làm sáng da và chống lão hóa."
-      }
+        "en": "Glutathione IV therapy contains the powerful antioxidant **glutathione**, which helps **inhibit melanin production**, brighten the skin from within, reduce hyperpigmentation such as melasma and freckles, and support overall anti-aging. * **Melanin inhibition:** Suppresses the enzyme Tyrosinase, reducing the production of dark melanin (eumelanin) while promoting lighter melanin (pheomelanin). * **Strong antioxidant action:** One of the body’s most powerful antioxidants, protecting cells from free radical damage, slowing aging, and strengthening the immune system. --- Biotin, also known as **Vitamin H or Vitamin B7**, is a water-soluble vitamin essential for overall health. It plays a crucial role in **converting carbohydrates, fats, and proteins into energy**. Biotin also helps support: * Healthy hair, skin, and nails * Eye health * Liver function * Nervous system health * Hair strength and growth in cases of thinning or hair loss",
+        "vi": "Glutathione IV therapy contains the powerful antioxidant **glutathione**, which helps **inhibit melanin production**, brighten the skin from within, reduce hyperpigmentation such as melasma and freckles, and support overall anti-aging. * **Melanin inhibition:** Suppresses the enzyme Tyrosinase, reducing the production of dark melanin (eumelanin) while promoting lighter melanin (pheomelanin). * **Strong antioxidant action:** One of the body’s most powerful antioxidants, protecting cells from free radical damage, slowing aging, and strengthening the immune system. --- Biotin, also known as **Vitamin H or Vitamin B7**, is a water-soluble vitamin essential for overall health. It plays a crucial role in **converting carbohydrates, fats, and proteins into energy**. Biotin also helps support: * Healthy hair, skin, and nails * Eye health * Liver function * Nervous system health * Hair strength and growth in cases of thinning or hair loss"
+      },
+      "price": 0,
+      "category": "iv-therapy-wellness-infusions",
+      "image": ""
     },
     {
-      "id": "biotin-iv",
-      "slug": "biotin-iv",
-      "image": "",
-      "category": "iv-therapy",
+      "id": "top-skin-lifting",
+      "slug": "top-skin-lifting",
       "name": {
-        "en": "Biotin IV",
-        "vi": "Truyền Biotin"
+        "en": "Top Skin Lifting",
+        "vi": "Top Skin Lifting"
       },
-      "price": 219,
       "description": {
-        "en": "Supports hair growth, skin, and nail health.",
-        "vi": "Hỗ trợ mọc tóc, sức khỏe da và móng."
-      }
-    },
-    {
-      "id": "xerf-skin-lifting",
-      "categoryId": "anti-aging",
-      "name": {
-        "en": "XERF Skin Lifting",
-        "vi": "Nâng Cơ XERF"
+        "en": "* **Face \\+ Neck - 1 SESSION: $2,000 | Regular: $3,000** * **Half face - 1 SESSION: $1,100 | Regular: $2,000** ✓ No pain. ✓ No needles. ✓ No downtime. ✓ Immediate firming effect on jawline, cheeks, brow, and eyes. ✓ Structural rejuvenation that lasts. It rebuilds collagen and elastin from within, naturally lifting and redefining facial contours.**",
+        "vi": "* **Face \\+ Neck - 1 SESSION: $2,000 | Regular: $3,000** * **Half face - 1 SESSION: $1,100 | Regular: $2,000** ✓ No pain. ✓ No needles. ✓ No downtime. ✓ Immediate firming effect on jawline, cheeks, brow, and eyes. ✓ Structural rejuvenation that lasts. It rebuilds collagen and elastin from within, naturally lifting and redefining facial contours.**"
       },
-      "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&h=800&fit=crop&q=85",
-      "duration": 90,
-      "price": 1500,
-      "sessionsIncluded": 1,
-      "packageOptions": [
-        {
-          "sessions": 1,
-          "price": 2000
-        },
-        {
-          "sessions": 2,
-          "price": 3000
-        }
-      ],
-      "description": {
-        "en": "The Future of Non-Invasive Rejuvenation. No pain, no needles, no downtime. Immediate firming.",
-        "vi": "Tương lai của trẻ hóa không xâm lấn. Không đau, không kim, không nghỉ dưỡng. Săn chắc tức thì."
-      },
-      "category": "xerf-lifting",
-      "priceMax": 2500
+      "price": 1,
+      "category": "xerf-skin-lifting",
+      "image": ""
     },
     {
       "id": "ivy-oriental-head-spa",
       "slug": "ivy-oriental-head-spa",
-      "image": "",
-      "category": "head-spa",
       "name": {
         "en": "IVY Oriental Head Spa",
-        "vi": "Gội Đầu Dưỡng Sinh Ivy Oriental"
+        "vi": "IVY Oriental Head Spa"
       },
-      "duration": 90,
-      "price": 120,
       "description": {
-        "en": "Indulge in an Eastern-inspired renewal ritual. Herbal shampoo, acupressure massage (scalp, neck, shoulders, back), and a lifting mini facial.",
-        "vi": "Nghi thức phục hồi phương Đông. Gội đầu thảo dược, massage bấm huyệt (đầu, cổ, vai, lưng) và facial nâng cơ mini."
-      }
+        "en": "Indulge in an Eastern-inspired renewal ritual. A botanical herbal shampoo merges with acupressure massage across the scalp, neck, shoulders, and back, followed by a lifting mini facial. More than just a treatment—it’s a sanctuary of stillness and restoration for both skin and spirit.",
+        "vi": "Indulge in an Eastern-inspired renewal ritual. A botanical herbal shampoo merges with acupressure massage across the scalp, neck, shoulders, and back, followed by a lifting mini facial. More than just a treatment—it’s a sanctuary of stillness and restoration for both skin and spirit."
+      },
+      "price": 0,
+      "category": "head-spa",
+      "image": ""
     },
     {
       "id": "full-body-scrub-whitening",
       "slug": "full-body-scrub-whitening",
-      "image": "",
-      "category": "body-treatment",
       "name": {
         "en": "Full Body Scrub & Whitening",
-        "vi": "Tẩy Tế Bào Chết & Dưỡng Trắng Toàn Thân"
+        "vi": "Full Body Scrub & Whitening"
       },
-      "price": 2400,
-      "sessions": 3,
-      "isPackage": true,
       "description": {
-        "en": "Reveal smoother, more luminous skin. Gentle exfoliation removes dull buildup, brightens tone, and revives your body.",
-        "vi": "Đánh thức làn da mịn màng, rạng rỡ. Tẩy tế bào chết nhẹ nhàng, làm sáng da và phục hồi cơ thể."
-      }
+        "en": "Reveal smoother, more luminous skin with this luxurious trio. Gentle exfoliation removes dull buildup, brightens tone, and revives your body with lasting radiance and confidence.",
+        "vi": "Reveal smoother, more luminous skin with this luxurious trio. Gentle exfoliation removes dull buildup, brightens tone, and revives your body with lasting radiance and confidence."
+      },
+      "price": 0,
+      "category": "body-treatments",
+      "image": ""
     },
     {
       "id": "underarm-odor-brightening-therapy",
       "slug": "underarm-odor-brightening-therapy",
-      "image": "",
-      "category": "body-treatment",
       "name": {
         "en": "Underarm Odor & Brightening Therapy",
-        "vi": "Trị Thâm & Khử Mùi Vùng Dưới Cánh Tay"
+        "vi": "Underarm Odor & Brightening Therapy"
       },
-      "price": 1200,
-      "sessions": 3,
-      "isPackage": true,
       "description": {
-        "en": "Neutralize odor and visibly lighten underarm skin with biological peeling and laser care.",
-        "vi": "Khử mùi và làm sáng vùng nách với peel sinh học và laser."
-      }
+        "en": "A focused protocol combining biological peeling and laser care to neutralize odor and visibly lighten underarm skin—leaving you fresh, even-toned, and confidently bare.",
+        "vi": "A focused protocol combining biological peeling and laser care to neutralize odor and visibly lighten underarm skin—leaving you fresh, even-toned, and confidently bare."
+      },
+      "price": 0,
+      "category": "body-treatments",
+      "image": ""
     },
     {
-      "id": "keratosis-pilaris-treatment",
-      "slug": "keratosis-pilaris-treatment",
-      "image": "",
-      "category": "body-treatment",
+      "id": "keratosis-pilaris",
+      "slug": "keratosis-pilaris",
       "name": {
-        "en": "Keratosis Pilaris Treatment",
-        "vi": "Điều Trị Viêm Nang Lông"
+        "en": "Keratosis Pilaris",
+        "vi": "Keratosis Pilaris"
       },
-      "price": 2500,
-      "sessions": 3,
-      "isPackage": true,
       "description": {
-        "en": "Target rough, bumpy skin (arms/thighs). Dissolves keratin buildup and improves ingrown hair.",
-        "vi": "Trị da sần sùi (tay/đùi). Loại bỏ sừng hóa và cải thiện lông mọc ngược."
-      }
+        "en": "Target rough, bumpy skin with this gentle resurfacing solution. Dissolves keratin buildup and improves ingrown hair concerns, revealing smoother, softer skin on arms or thighs.",
+        "vi": "Target rough, bumpy skin with this gentle resurfacing solution. Dissolves keratin buildup and improves ingrown hair concerns, revealing smoother, softer skin on arms or thighs."
+      },
+      "price": 0,
+      "category": "body-treatments",
+      "image": ""
     },
     {
       "id": "hot-stone-body-massage",
       "slug": "hot-stone-body-massage",
-      "image": "",
-      "category": "massage",
       "name": {
         "en": "Hot Stone Body Massage",
-        "vi": "Massage Body Đá Nóng"
-      },
-      "price": 60,
-      "priceNote": {
-        "en": "30m $60, 60m $100, 90m $140, 120m $180",
-        "vi": "30p $60, 60p $100, 90p $140, 120p $180"
+        "vi": "Hot Stone Body Massage"
       },
       "description": {
-        "en": "Warm basalt stones melt away tension, paired with expert strokes to restore balance.",
-        "vi": "Đá nóng bazan làm tan biến căng thẳng, kết hợp kỹ thuật chuyên sâu phục hồi cân bằng."
-      }
+        "en": "60 min – $100 90 min – $140 120 min – $180 Warm basalt stones melt away tension, paired with expert strokes to restore balance and deep relaxation throughout the body.",
+        "vi": "60 min – $100 90 min – $140 120 min – $180 Warm basalt stones melt away tension, paired with expert strokes to restore balance and deep relaxation throughout the body."
+      },
+      "price": 30,
+      "category": "sweden-relaxation-massage",
+      "image": ""
     },
     {
       "id": "herbal-foot-massage",
       "slug": "herbal-foot-massage",
-      "image": "",
-      "category": "massage",
       "name": {
         "en": "Herbal Foot Massage",
-        "vi": "Massage Chân Thảo Dược"
-      },
-      "price": 60,
-      "priceNote": {
-        "en": "30m $60, 60m $100",
-        "vi": "30p $60, 60p $100"
+        "vi": "Herbal Foot Massage"
       },
       "description": {
-        "en": "Combines herbal compress and reflexology to relieve leg fatigue and promote circulation.",
-        "vi": "Kết hợp túi thảo dược và bấm huyệt giúp giảm mỏi chân và tăng tuần hoàn."
-      }
+        "en": "60 min – $100 This revitalizing therapy combines ancient herbal compress and reflexology techniques to relieve leg fatigue, promote circulation, and restore grounded calm.",
+        "vi": "60 min – $100 This revitalizing therapy combines ancient herbal compress and reflexology techniques to relieve leg fatigue, promote circulation, and restore grounded calm."
+      },
+      "price": 30,
+      "category": "sweden-relaxation-massage",
+      "image": ""
     },
     {
       "id": "downsize-belly-sculpting-massage",
       "slug": "downsize-belly-sculpting-massage",
-      "image": "",
-      "category": "massage",
       "name": {
         "en": "Downsize Belly Sculpting Massage",
-        "vi": "Massage Giảm Mỡ Bụng"
+        "vi": "Downsize Belly Sculpting Massage"
       },
-      "price": 160,
       "description": {
-        "en": "Firm, tone, and detox. Stimulates circulation and defines the waistline.",
-        "vi": "Săn chắc, thon gọn và thải độc. Kích thích tuần hoàn và định hình vòng eo."
-      }
+        "en": "Firm, tone, and detox. A focused abdominal massage stimulates circulation, supports internal cleansing, and defines the waistline. Ideal for postnatal care or targeted slimming. *Effortless beauty, precisely defined* 1. Initial Application 2. Perfecting Touch-Up within 3 Months",
+        "vi": "Firm, tone, and detox. A focused abdominal massage stimulates circulation, supports internal cleansing, and defines the waistline. Ideal for postnatal care or targeted slimming. *Effortless beauty, precisely defined* 1. Initial Application 2. Perfecting Touch-Up within 3 Months"
+      },
+      "price": 0,
+      "category": "sweden-relaxation-massage",
+      "image": ""
     },
     {
-      "id": "pmu-brows",
-      "slug": "pmu-brows",
-      "image": "",
-      "category": "pmu",
+      "id": "brows",
+      "slug": "brows",
       "name": {
-        "en": "PMU Brows",
-        "vi": "Phun Xăm Chân Mày"
+        "en": "Brows",
+        "vi": "Brows"
       },
-      "price": 500,
-      "priceMax": 650,
       "description": {
-        "en": "Ombre Shading ($500-650). Include 2 sessions. Correction services available.",
-        "vi": "Phun Ombre ($500-650). Bao gồm 2 buổi. Có dịch vụ sửa chân mày."
-      }
+        "en": "Softly shaded brows with a gradient finish for a naturally fuller look. Revise shape or color from previous work. Includes detailed reshaping and tonal correction. For brows with old pigment or incorrect shapes, we offer tailored plans to remove and redefine with precision.",
+        "vi": "Softly shaded brows with a gradient finish for a naturally fuller look. Revise shape or color from previous work. Includes detailed reshaping and tonal correction. For brows with old pigment or incorrect shapes, we offer tailored plans to remove and redefine with precision."
+      },
+      "price": 0,
+      "category": "sweden-relaxation-massage",
+      "image": ""
     },
     {
-      "id": "pmu-lips",
-      "categoryId": "pmu",
+      "id": "lips",
+      "slug": "lips",
       "name": {
-        "en": "PMU Lips",
-        "vi": "Phun Môi Collagen"
-      },
-      "duration": 120,
-      "price": 650,
-      "sessionsIncluded": 2,
-      "aftercareId": "pmu-lips",
-      "sessionNote": {
-        "en": "Includes initial application + touch-up within 3 months",
-        "vi": "Bao gồm buổi đầu + dặm lại trong vòng 3 tháng"
+        "en": "Lips",
+        "vi": "Lips"
       },
       "description": {
-        "en": "Lip Tint / Shading. Adds a soft flush of color and definition.",
-        "vi": "Phun môi pha lê/collagen. Tạo màu sắc tươi tắn và đường nét tự nhiên."
+        "en": "Adds a soft flush of color and youthful definition to lips. Evens tone and enhances shape naturally.",
+        "vi": "Adds a soft flush of color and youthful definition to lips. Evens tone and enhances shape naturally."
       },
-      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1200&h=800&fit=crop&q=85",
-      "category": "pmu"
+      "price": 0,
+      "category": "sweden-relaxation-massage",
+      "image": ""
     },
     {
-      "id": "pmu-eyeliner",
-      "slug": "pmu-eyeliner",
-      "image": "",
-      "category": "pmu",
+      "id": "eyeliner",
+      "slug": "eyeliner",
       "name": {
-        "en": "PMU Eyeliner",
-        "vi": "Phun Mí Mở Tròng"
+        "en": "Eyeliner",
+        "vi": "Eyeliner"
       },
-      "price": 350,
-      "priceMax": 500,
       "description": {
-        "en": "Top Liner ($500), Bottom Liner ($350).",
-        "vi": "Mí trên ($500), Mí dưới ($350)."
-      }
+        "en": "Defines and lifts the eyes with a precise line that stays smudge-free, all day. Enhances the lower lash line subtly for extra depth and balance.",
+        "vi": "Defines and lifts the eyes with a precise line that stays smudge-free, all day. Enhances the lower lash line subtly for extra depth and balance."
+      },
+      "price": 0,
+      "category": "sweden-relaxation-massage",
+      "image": ""
     },
     {
       "id": "eyelash-extensions",
       "slug": "eyelash-extensions",
-      "image": "",
-      "category": "lashes",
       "name": {
         "en": "Eyelash Extensions",
-        "vi": "Nối Mi Nghệ Thuật"
+        "vi": "Eyelash Extensions"
+      },
+      "description": {
+        "en": "*Volume – Definition – All-day glamour* Volume – $200 Mega Volume – $240 Lash Removal – $35 ---",
+        "vi": "*Volume – Definition – All-day glamour* Volume – $200 Mega Volume – $240 Lash Removal – $35 ---"
       },
       "price": 150,
-      "priceNote": {
-        "en": "From",
-        "vi": "Từ"
-      },
-      "description": {
-        "en": "Classic $150, Volume $200, Mega Volume $240. Removal $35.",
-        "vi": "Classic $150, Volume $200, Mega Volume $240. Tháo mi $35."
-      }
+      "category": "eyelash-extensions-waxing-laser-hair-removal",
+      "image": ""
     },
     {
-      "id": "waxing-services",
-      "slug": "waxing-services",
-      "image": "",
-      "category": "waxing",
+      "id": "waxing",
+      "slug": "waxing",
       "name": {
-        "en": "Waxing Services",
-        "vi": "Dịch Vụ Waxing"
-      },
-      "price": 12,
-      "priceNote": {
-        "en": "From",
-        "vi": "Từ"
+        "en": "Waxing",
+        "vi": "Waxing"
       },
       "description": {
-        "en": "Eyebrows $15, Lip/Chin $12, Underarms $20, Legs $30-60, Brazilian $60+, etc.",
-        "vi": "Chân mày $15, Môi/Cằm $12, Nách $20, Chân $30-60, Brazilian $60+, v.v."
-      }
+        "en": "*Smooth skin, perfectly defined* Upper Lip – $12 Half Legs – $30 Full Arms – $40 Chin – $12 Full Legs – $60 Half Arms – $30 Back – $45 Underarms – $20 Full Face – $45 Brazilian – $60+ ---",
+        "vi": "*Smooth skin, perfectly defined* Upper Lip – $12 Half Legs – $30 Full Arms – $40 Chin – $12 Full Legs – $60 Half Arms – $30 Back – $45 Underarms – $20 Full Face – $45 Brazilian – $60+ ---"
+      },
+      "price": 15,
+      "category": "eyelash-extensions-waxing-laser-hair-removal",
+      "image": ""
     },
     {
       "id": "laser-hair-removal",
       "slug": "laser-hair-removal",
-      "image": "",
-      "category": "laser-hair-removal",
       "name": {
         "en": "Laser Hair Removal",
-        "vi": "Triệt Lông Laser"
+        "vi": "Laser Hair Removal"
+      },
+      "description": {
+        "en": "*Safe – Effective – No heat – Comfort – Long-lasting smoothness* Free consultation available. Chin – $70 Full Face – $165 Chest – $210 Lower Legs – $155 Underarms – $105 Full Arms – $165 Brazilian – $115+ Bikini – $165 Full Legs – $290 Full Body – $425 Full Back – $165",
+        "vi": "*Safe – Effective – No heat – Comfort – Long-lasting smoothness* Free consultation available. Chin – $70 Full Face – $165 Chest – $210 Lower Legs – $155 Underarms – $105 Full Arms – $165 Brazilian – $115+ Bikini – $165 Full Legs – $290 Full Body – $425 Full Back – $165"
       },
       "price": 65,
-      "priceNote": {
-        "en": "From",
-        "vi": "Từ"
-      },
-      "description": {
-        "en": "Safe & Effective. Lips $65, Underarms $105, Bikini $165, Legs $155-290, Full Body $425.",
-        "vi": "An toàn & Hiệu quả. Môi $65, Nách $105, Bikini $165, Chân $155-290, Toàn thân $425."
-      }
-    },
-    {
-      "id": "combo-1-facial-body-massage",
-      "slug": "combo-1-facial-body-massage",
-      "image": "",
-      "category": "packages",
-      "name": {
-        "en": "Combo 1: Facial + Body Massage",
-        "vi": "Combo 1: Facial + Massage Body"
-      },
-      "duration": 120,
-      "price": 190,
-      "description": {
-        "en": "Complete relaxation for face and body.",
-        "vi": "Thư giãn toàn diện cho mặt và cơ thể."
-      }
-    },
-    {
-      "id": "combo-23-facial-head-spa-foot",
-      "slug": "combo-23-facial-head-spa-foot",
-      "image": "",
-      "category": "packages",
-      "name": {
-        "en": "Combo 2/3: Facial + Head Spa / Foot",
-        "vi": "Combo 2/3: Facial + Gội Đầu / Massage Chân"
-      },
-      "duration": 120,
-      "price": 190,
-      "description": {
-        "en": "Facial combined with Head Spa or Foot Massage.",
-        "vi": "Facial kết hợp Gội đầu dưỡng sinh hoặc Massage chân."
-      }
-    },
-    {
-      "id": "combo-4-head-spa-body-massage",
-      "slug": "combo-4-head-spa-body-massage",
-      "image": "",
-      "category": "packages",
-      "name": {
-        "en": "Combo 4: Head Spa + Body Massage",
-        "vi": "Combo 4: Gội Đầu + Massage Body"
-      },
-      "duration": 120,
-      "price": 190,
-      "description": {
-        "en": "Relaxing Head Spa paired with Body Massage.",
-        "vi": "Gội đầu dưỡng sinh kết hợp Massage toàn thân."
-      }
-    },
-    {
-      "id": "combo-5-facial-body-head-spa",
-      "slug": "combo-5-facial-body-head-spa",
-      "image": "",
-      "category": "packages",
-      "name": {
-        "en": "Combo 5: Facial + Body + Head Spa",
-        "vi": "Combo 5: Facial + Body + Gội Đầu"
-      },
-      "duration": 180,
-      "price": 280,
-      "description": {
-        "en": "The ultimate 3-hour indulgence.",
-        "vi": "Trải nghiệm thư giãn tuyệt đối 3 giờ."
-      }
-    },
-    {
-      "id": "combo-6-facial-body-foot-head-spa",
-      "slug": "combo-6-facial-body-foot-head-spa",
-      "image": "",
-      "category": "packages",
-      "name": {
-        "en": "Combo 6: Facial + Body + Foot + Head Spa",
-        "vi": "Combo 6: Toàn Diện 4 Bước"
-      },
-      "duration": 240,
-      "price": 360,
-      "description": {
-        "en": "Full body restoration from head to toe (4 hours).",
-        "vi": "Phục hồi toàn diện từ đầu đến chân (4 giờ)."
-      }
+      "category": "eyelash-extensions-waxing-laser-hair-removal",
+      "image": ""
     }
   ]
 }

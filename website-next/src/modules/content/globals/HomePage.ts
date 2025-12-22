@@ -280,5 +280,24 @@ export const HomePage: GlobalConfig = {
         },
       ],
     },
+    {
+      name: 'facilityGallery',
+      type: 'array',
+      label: 'Spa Facilities Gallery',
+      fields: [
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+        },
+        {
+          name: 'title',
+          type: 'text',
+          localized: true,
+          label: 'Title (e.g. Reception Area)',
+        },
+      ],
+    },
   ],
 };

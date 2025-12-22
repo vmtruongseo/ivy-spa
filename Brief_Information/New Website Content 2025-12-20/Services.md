@@ -2,22 +2,22 @@
 
 *Deep Cleansing. Relaxation. Radiant Glow*
 
-### **Ivy’s Signature Facial**
+## **Ivy’s Signature Facial**
 
 **90 mins – $125**  
  A fully customized facial based on expert skin analysis. This treatment deeply cleanses, hydrates, and restores your skin’s natural glow. Ideal for all skin types looking for balanced, radiant skin.
 
-### **Detox CO₂ Facial**
+## **Detox CO₂ Facial**
 
 **90 mins – $190**  
  A skin detox powerhouse. CO₂ infusion removes toxins, targets acne-causing bacteria, and oxygenates the skin – leaving it visibly clearer, brighter, and refreshed.
 
-### **Lift & Tone Facial**
+## **Lift & Tone Facial**
 
 **90 mins – $250**  
  A non-invasive facial workout. Microcurrent lifts and tones facial muscles, while radiofrequency firms and tightens the skin. Reduces fine lines, boosts collagen, and restores youthful definition.
 
-### **Snow White Brightening Facial**
+## **Snow White Brightening Facial**
 
 **90 mins – $250**  
  Designed to combat dullness and uneven skin tone. Helps fade dark spots and acne marks, unveiling a brighter, more luminous complexion.
@@ -86,9 +86,7 @@
 
 # **THE IVY SIGNATURE PACKAGE**
 
-## **THE IVY SIGNATURE PACKAGE**
-
-**$5,000 – $10,000**
+## **THE IVY SIGNATURE PACKAGE**:**$5,000 – $10,000**
 
 Treatment journey gives skin revolution. This fully personalized program combines top-tier medical technologies to dramatically transform your skin.
 
@@ -150,8 +148,8 @@ Botox \- $9.5 / unit
 
 ## **DERMAL FILLERS**
 
-Stylage	\- $599 / 1cc  
-Juvederm	\- $649 / 1cc
+### Stylage	\- $599 / 1cc  
+### Juvederm	\- $649 / 1cc
 
 **Indications / Treatment Areas**  
 \- Sunken cheeks and cheek enhancement  
@@ -314,7 +312,7 @@ IV Vitamin Therapy has become increasingly popular worldwide among wellness and 
 
 ---
 
-## **GLUTATHIONE IV – SKIN BRIGHTENING & ANTI-AGING**
+### **GLUTATHIONE IV – SKIN BRIGHTENING & ANTI-AGING**
 
 **Glutathione IV – $250 / session**
 
@@ -327,7 +325,7 @@ Glutathione IV therapy contains the powerful antioxidant **glutathione**, which 
 
 ---
 
-## **WHAT IS BIOTIN?**
+### **WHAT IS BIOTIN?**
 
 Biotin, also known as **Vitamin H or Vitamin B7**, is a water-soluble vitamin essential for overall health. It plays a crucial role in **converting carbohydrates, fats, and proteins into energy**.
 
@@ -343,39 +341,37 @@ Biotin also helps support:
 
 **The Future of Non-Invasive Rejuvenation**
 
-### **Top Skin Lifting**
+ **Top Skin Lifting**
 
 **1 SESSION**
 
-* **Full face: $1,500 | Regular: $2,500**  
-* **Face \+ Neck: $2,000 | Regular: $3,000**  
-* **Half face: $1,100 | Regular: $2,000**
+* **Full face - 1 SESSION: $1,500 | Regular: $2,500** 
+* **Face \+ Neck - 1 SESSION: $2,000 | Regular: $3,000** 
+* **Half face - 1 SESSION: $1,100 | Regular: $2,000** 
 
-**⸻**
 
 **2 SESSIONS PACKAGE**
 
 **Recommended package**
 
-* **Full face: $3,000 | Regular: $5,000**  
-* **Face \+ Neck: $3,500| Regular: $6,000**  
-* **Half face: $2,100 | Regular: $4,000**  
-  ✓ No pain.  
-  ✓ No needles.  
-  ✓ No downtime.  
-  ✓ Immediate firming effect on jawline, cheeks, brow, and eyes.  
-  ✓ Structural rejuvenation that lasts.
+####  **Full face - 2 SESSIONS: $3,000 | Regular: $5,000** 
+####  **Face \+ Neck - 2 SESSIONS: $3,500| Regular: $6,000** 
+####  **Half face - 2 SESSIONS: $2,100 | Regular: $4,000** 
 
-Harnessing SOFT™ technology by Cynosure Lutronic, XERF reaches where aging begins—deep in the dermis and subcutaneous layers.  
- It rebuilds collagen and elastin from within, naturally lifting and redefining facial contours.
+✓ No pain.  
+✓ No needles.  
+✓ No downtime.  
+✓ Immediate firming effect on jawline, cheeks, brow, and eyes.  
+✓ Structural rejuvenation that lasts.
+
+**Harnessing SOFT™ technology by Cynosure Lutronic, XERF reaches where aging begins—deep in the dermis and subcutaneous layers.  
+ It rebuilds collagen and elastin from within, naturally lifting and redefining facial contours.**
 
 # **HEAD SPA**
 
 **Rooted in Ritual – Relaxation for Mind**
 
-## **IVY Oriental Head Spa**
-
-**$120**
+## **IVY Oriental Head Spa** - **$120**
 
 Indulge in an Eastern-inspired renewal ritual.  
  A botanical herbal shampoo merges with acupressure massage across the scalp, neck, shoulders, and back, followed by a lifting mini facial.  
