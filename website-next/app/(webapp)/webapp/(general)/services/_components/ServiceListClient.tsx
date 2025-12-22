@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react';
-import { Service } from '@/payload-types';
+import { Service, Category } from '@/payload-types';
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
@@ -40,6 +40,7 @@ interface ServiceListClientProps {
   currentPage: number;
   totalItems?: number;
   itemsPerPage?: number;
+  categories?: Category[];
   permissions: {
     canCreate: boolean;
     canUpdate: boolean;
@@ -53,6 +54,7 @@ export default function ServiceListClient({
   currentPage,
   totalItems = 0,
   itemsPerPage = 12,
+  categories = [],
   permissions
 }: ServiceListClientProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
@@ -155,7 +157,16 @@ export default function ServiceListClient({
                 <Filter size={16} />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => handleFilter('category', 'all')}>All Categories</DropdownMenuItem>
+              {categories.map((cat) => (
+                <DropdownMenuItem key={cat.id} onClick={() => handleFilter('category', cat.id)}>
+                  {getLocalized(cat.name)}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
               <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => handleFilter('status', 'all')}>All Status</DropdownMenuItem>
@@ -227,10 +238,25 @@ export default function ServiceListClient({
                     />
                   </TableHead>
                   <TableHead className="w-[80px]">Image</TableHead>
-                  <TableHead>Name</TableHead>
+                  <TableHead className="cursor-pointer hover:text-ivy-primary" onClick={() => handleSort('name')}>
+                    <div className="flex items-center gap-1">
+                      Name
+                      <ArrowUpDown size={14} className="text-gray-400" />
+                    </div>
+                  </TableHead>
                   <TableHead>Category</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead>Duration</TableHead>
+                  <TableHead className="cursor-pointer hover:text-ivy-primary" onClick={() => handleSort('price')}>
+                    <div className="flex items-center gap-1">
+                      Price
+                      <ArrowUpDown size={14} className="text-gray-400" />
+                    </div>
+                  </TableHead>
+                  <TableHead className="cursor-pointer hover:text-ivy-primary" onClick={() => handleSort('duration')}>
+                    <div className="flex items-center gap-1">
+                      Duration
+                      <ArrowUpDown size={14} className="text-gray-400" />
+                    </div>
+                  </TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>

@@ -18,7 +18,7 @@ type SlideType = {
   type: 'image' | 'video';
   image?: Media | string;
   video?: Media | string;
-  videoUrl?: string;
+  videoUrl?: string | { en?: string; vi?: string };
   imageUrl?: string | { en?: string; vi?: string };
   title: string;
   highlightText?: string;
@@ -104,21 +104,36 @@ export const HeroSliderBlock: React.FC<HeroSliderBlockProps> = async (props) => 
         }
       }
     } else if (slide.type === 'video') {
-      // Check videoUrl first (from config), then externalVideoUrl
+      // Check videoUrl first (from config) - can be localized object or string
       if (slide.videoUrl) {
-        src = slide.videoUrl;
-      } else if ((slide as any).externalVideoUrl) {
+        if (typeof slide.videoUrl === 'string') {
+          src = slide.videoUrl;
+        } else {
+          // Handle localized: { en: "...", vi: "..." }
+          const localized = slide.videoUrl as { en?: string; vi?: string };
+          src = localized.vi || localized.en || '';
+        }
+      }
+      // Fallback to externalVideoUrl
+      if (!src && (slide as any).externalVideoUrl) {
         const extVideo = (slide as any).externalVideoUrl;
         if (typeof extVideo === 'string') {
           src = extVideo;
         } else if (typeof extVideo === 'object') {
           src = extVideo.vi || extVideo.en || '';
         }
-      } else if (typeof slide.video === 'object' && slide.video?.url) {
-        src = slide.video.url;
-      } else if (typeof slide.video === 'string') {
-        src = slide.video;
       }
+      // Fallback to video upload field
+      if (!src && slide.video) {
+        if (typeof slide.video === 'object' && slide.video?.url) {
+          src = slide.video.url;
+        } else if (typeof slide.video === 'string') {
+          src = slide.video;
+        }
+      }
+
+      // Debug log for video src
+      console.log('[HeroSliderBlock] Video slide src:', { type: slide.type, videoUrl: slide.videoUrl, extractedSrc: src });
     }
 
     const alt = slide.type === 'image'

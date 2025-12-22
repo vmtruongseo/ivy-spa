@@ -358,6 +358,15 @@ const mapPayloadToSlides = (slides: any[]): SlideData[] | undefined => {
 
       const vidUrl = getAnyLocale(slide.videoUrl) || getAnyLocale(slide.externalVideoUrl);
 
+      // Debug: Log video slides
+      if (slide.type === 'video') {
+        console.log('[Slider Debug] Video slide:', {
+          type: slide.type,
+          videoUrl: slide.videoUrl,
+          extractedVidUrl: vidUrl
+        });
+      }
+
       if (slide.type === 'image') {
         // Prioritize uploaded image, then external URL
         return imgUpload || imgUrl || '';

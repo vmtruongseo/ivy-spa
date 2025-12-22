@@ -16,14 +16,31 @@ export default async function ServicesPage({
     page?: string;
     category?: string;
     type?: string;
+    limit?: string;
+    sort?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
   const query = resolvedParams?.query || '';
   const page = Number(resolvedParams?.page) || 1;
-  const limit = 12; // Grid view looks better with multiples of 3/4
+  const limitParam = resolvedParams?.limit;
+  const limit = limitParam === 'all' ? 0 : (Number(limitParam) || 12);
+  const sort = resolvedParams?.sort || '-createdAt';
 
   const payload = await getPayloadClient();
+
+  // Fetch categories for filter dropdown
+  const categoriesResult = await payload.find({
+    collection: 'categories',
+    where: {
+      or: [
+        { type: { equals: 'service' } },
+        { type: { equals: 'both' } },
+      ],
+    },
+    limit: 100,
+    sort: 'order',
+  });
 
   // Construct query
   const where: any = {};
@@ -47,9 +64,10 @@ export default async function ServicesPage({
   const { docs, totalPages, totalDocs } = await payload.find({
     collection: 'services',
     where,
-    page,
-    limit,
-    sort: 'name',
+    page: limitParam === 'all' ? undefined : page,
+    limit: limitParam === 'all' ? 0 : limit,
+    pagination: limitParam !== 'all',
+    sort,
     depth: 1, // Populate category and image
   });
 
@@ -72,6 +90,8 @@ export default async function ServicesPage({
         totalPages={totalPages}
         currentPage={page}
         totalItems={totalDocs}
+        itemsPerPage={limit || 12}
+        categories={categoriesResult.docs}
         permissions={permissions}
       />
     </div>
