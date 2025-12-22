@@ -5,9 +5,11 @@ import { Category } from '@/payload-types';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import ListPagination from "@/components/admin/ListPagination";
-import { Folder, Star, Layers, LayoutGrid, List, Filter, ArrowUpDown, Package, Zap } from 'lucide-react';
+import { Folder, Star, Layers, LayoutGrid, List, Filter, ArrowUpDown, Package, Zap, MoreHorizontal, Edit, Trash, Loader2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import SearchInput from "@/components/admin/SearchInput";
+import { toast } from "sonner";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -27,6 +29,7 @@ import {
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { bulkDeleteCategories } from '../actions';
 
 interface CategoryListProps {
     data: Category[];
@@ -35,6 +38,11 @@ interface CategoryListProps {
     totalItems?: number;
     itemsPerPage?: number;
     stats?: Record<string, { products: number; services: number }>;
+    permissions?: {
+        canCreate: boolean;
+        canUpdate: boolean;
+        canDelete: boolean;
+    };
 }
 
 export default function CategoryList({
@@ -44,10 +52,48 @@ export default function CategoryList({
     totalItems = 0,
     itemsPerPage = 12,
     stats = {},
+    permissions = { canCreate: true, canUpdate: true, canDelete: true },
 }: CategoryListProps) {
-    const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+    const [viewMode, setViewMode] = useState<'grid' | 'table'>('table');
+    const [selectedIds, setSelectedIds] = useState<string[]>([]);
+    const [isDeleting, setIsDeleting] = useState(false);
     const router = useRouter();
     const searchParams = useSearchParams();
+
+    const toggleSelectAll = () => {
+        if (selectedIds.length === data.length) {
+            setSelectedIds([]);
+        } else {
+            setSelectedIds(data.map((c) => c.id));
+        }
+    };
+
+    const toggleSelectOne = (id: string) => {
+        setSelectedIds((prev) =>
+            prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
+        );
+    };
+
+    const handleBulkDelete = async () => {
+        if (selectedIds.length === 0) return;
+        if (!confirm(`Delete ${selectedIds.length} categories? This cannot be undone.`)) return;
+
+        setIsDeleting(true);
+        try {
+            const result = await bulkDeleteCategories(selectedIds);
+            if (result.success) {
+                toast.success(`Deleted ${result.deletedCount} categories`);
+                setSelectedIds([]);
+                router.refresh();
+            } else {
+                toast.error(result.message || 'Failed to delete categories');
+            }
+        } catch (error) {
+            toast.error('Failed to delete categories');
+        } finally {
+            setIsDeleting(false);
+        }
+    };
 
     const handleSort = (sort: string) => {
         const params = new URLSearchParams(searchParams);
@@ -71,18 +117,21 @@ export default function CategoryList({
         router.push(`${window.location.pathname}?${params.toString()}`);
     };
 
+    const getLocalized = (field: any) => {
+        if (typeof field === 'string') return field;
+        return field?.en || field?.vi || '';
+    };
+
     const SortIcon = () => <ArrowUpDown size={14} className="ml-1 inline-block text-gray-400" />;
 
     if (!data || data.length === 0) {
         return (
             <div className="space-y-6">
-                {/* Control Bar (Empty State) */}
                 <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
                     <div className="flex gap-2 flex-1 w-full max-w-md">
                         <SearchInput placeholder="Search categories..." />
                     </div>
                 </div>
-
                 <div className="text-center py-12 bg-gray-50 rounded-lg border border-dashed border-gray-200">
                     <Folder className="w-12 h-12 text-gray-300 mx-auto mb-4" />
                     <h3 className="text-lg font-medium text-gray-900">No categories found</h3>
@@ -94,6 +143,32 @@ export default function CategoryList({
 
     return (
         <div className="space-y-6">
+            {/* Bulk Actions Bar */}
+            {selectedIds.length > 0 && (
+                <div className="bg-ivy-primary/10 border border-ivy-primary/20 p-4 rounded-lg flex items-center justify-between animate-in fade-in slide-in-from-top-2">
+                    <div className="flex items-center gap-3">
+                        <Badge variant="default" className="bg-ivy-primary text-white hover:bg-ivy-primary">
+                            {selectedIds.length} Selected
+                        </Badge>
+                        <span className="text-sm text-gray-600">Apply actions to selected categories</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        {permissions.canDelete && (
+                            <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={handleBulkDelete}
+                                className="gap-2"
+                                disabled={isDeleting}
+                            >
+                                {isDeleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash className="w-4 h-4" />}
+                                Delete Selected
+                            </Button>
+                        )}
+                    </div>
+                </div>
+            )}
+
             {/* Control Bar */}
             <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center bg-white p-4 rounded-lg border shadow-sm">
                 <div className="flex gap-2 flex-1 w-full max-w-md">
@@ -111,6 +186,7 @@ export default function CategoryList({
                             <DropdownMenuItem onClick={() => handleFilter('all')}>All Types</DropdownMenuItem>
                             <DropdownMenuItem onClick={() => handleFilter('service')}>Service</DropdownMenuItem>
                             <DropdownMenuItem onClick={() => handleFilter('product')}>Product</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleFilter('both')}>Both</DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
 
@@ -126,6 +202,7 @@ export default function CategoryList({
                             <DropdownMenuItem onClick={() => handleSort('-createdAt')}>Newest First</DropdownMenuItem>
                             <DropdownMenuItem onClick={() => handleSort('createdAt')}>Oldest First</DropdownMenuItem>
                             <DropdownMenuItem onClick={() => handleSort('name')}>Name A-Z</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleSort('order')}>Order</DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
@@ -155,14 +232,17 @@ export default function CategoryList({
             {viewMode === 'grid' ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {data.map((category) => (
-                        <Link href={`/webapp/catalog/categories/${category.id}`} key={category.id} className="block">
-                            <Card className="hover:shadow-md transition-shadow h-full">
+                        <Card key={category.id} className="hover:shadow-md transition-shadow h-full relative">
+                            <div className="absolute top-2 right-2 z-10">
+                                <CategoryActions id={category.id} permissions={permissions} />
+                            </div>
+                            <Link href={`/webapp/catalog/categories/${category.id}`} className="block">
                                 <CardContent className="p-6">
                                     <div className="flex justify-between items-start mb-4">
                                         <div className="flex items-center gap-2">
                                             <Folder className="w-5 h-5 text-ivy-primary" />
                                             <span className="font-medium text-gray-900">
-                                                {(category.name as any)?.en || (category.name as any)?.vi || category.name}
+                                                {getLocalized(category.name)}
                                             </span>
                                         </div>
                                         {category.isFeatured && (
@@ -178,17 +258,12 @@ export default function CategoryList({
                                             <Layers className="w-4 h-4" />
                                             <span className="capitalize">{category.type}</span>
                                         </div>
-
-                                        <div className="text-xs text-gray-500">
-                                            Slug: {category.slug}
-                                        </div>
-
+                                        <div className="text-xs text-gray-500">Slug: {category.slug}</div>
                                         {category.parent && (
                                             <div className="text-xs text-gray-500">
-                                                Parent: {typeof category.parent === 'object' ? (category.parent.name as any)?.en || category.parent.name : category.parent}
+                                                Parent: {typeof category.parent === 'object' ? getLocalized(category.parent.name) : category.parent}
                                             </div>
                                         )}
-
                                         <div className="flex gap-4 pt-2 border-t mt-2">
                                             <div className="flex items-center gap-1 text-xs text-gray-500" title="Products">
                                                 <Package size={12} />
@@ -201,8 +276,8 @@ export default function CategoryList({
                                         </div>
                                     </div>
                                 </CardContent>
-                            </Card>
-                        </Link>
+                            </Link>
+                        </Card>
                     ))}
                 </div>
             ) : (
@@ -210,6 +285,12 @@ export default function CategoryList({
                     <Table>
                         <TableHeader>
                             <TableRow>
+                                <TableHead className="w-[40px]">
+                                    <Checkbox
+                                        checked={selectedIds.length === data.length && data.length > 0}
+                                        onCheckedChange={toggleSelectAll}
+                                    />
+                                </TableHead>
                                 <TableHead className="cursor-pointer hover:bg-gray-50" onClick={() => handleSort('name')}>
                                     Name <SortIcon />
                                 </TableHead>
@@ -224,15 +305,22 @@ export default function CategoryList({
                                 <TableHead className="cursor-pointer hover:bg-gray-50" onClick={() => handleSort('isFeatured')}>
                                     Featured <SortIcon />
                                 </TableHead>
+                                <TableHead className="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {data.map((category) => (
-                                <TableRow key={category.id} className="cursor-pointer hover:bg-gray-50" onClick={() => router.push(`/webapp/catalog/categories/${category.id}`)}>
-                                    <TableCell className="font-medium">
+                                <TableRow key={category.id} className="hover:bg-gray-50">
+                                    <TableCell onClick={(e) => e.stopPropagation()}>
+                                        <Checkbox
+                                            checked={selectedIds.includes(category.id)}
+                                            onCheckedChange={() => toggleSelectOne(category.id)}
+                                        />
+                                    </TableCell>
+                                    <TableCell className="font-medium cursor-pointer" onClick={() => router.push(`/webapp/catalog/categories/${category.id}`)}>
                                         <div className="flex items-center gap-2">
                                             <Folder className="w-4 h-4 text-ivy-primary" />
-                                            {(category.name as any)?.en || (category.name as any)?.vi || category.name}
+                                            {getLocalized(category.name)}
                                         </div>
                                     </TableCell>
                                     <TableCell className="capitalize">{category.type}</TableCell>
@@ -244,7 +332,7 @@ export default function CategoryList({
                                     </TableCell>
                                     <TableCell>{category.slug}</TableCell>
                                     <TableCell>
-                                        {category.parent && (typeof category.parent === 'object' ? (category.parent.name as any)?.en || category.parent.name : category.parent)}
+                                        {category.parent && (typeof category.parent === 'object' ? getLocalized(category.parent.name) : category.parent)}
                                     </TableCell>
                                     <TableCell>
                                         {category.isFeatured && (
@@ -252,6 +340,9 @@ export default function CategoryList({
                                                 Featured
                                             </Badge>
                                         )}
+                                    </TableCell>
+                                    <TableCell className="text-right">
+                                        <CategoryActions id={category.id} permissions={permissions} />
                                     </TableCell>
                                 </TableRow>
                             ))}
@@ -268,5 +359,52 @@ export default function CategoryList({
                 showingCount={data.length}
             />
         </div>
+    );
+}
+
+function CategoryActions({ id, permissions }: { id: string; permissions: { canUpdate: boolean; canDelete: boolean } }) {
+    const router = useRouter();
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    const handleDelete = async () => {
+        if (!confirm('Delete this category? This cannot be undone.')) return;
+        setIsDeleting(true);
+        try {
+            const result = await bulkDeleteCategories([id]);
+            if (result.success) {
+                toast.success('Category deleted');
+                router.refresh();
+            } else {
+                toast.error(result.message || 'Failed to delete');
+            }
+        } catch (error) {
+            toast.error('Failed to delete');
+        } finally {
+            setIsDeleting(false);
+        }
+    };
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-8 w-8" disabled={isDeleting}>
+                    {isDeleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <MoreHorizontal className="h-4 w-4" />}
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                {permissions.canUpdate && (
+                    <DropdownMenuItem onClick={() => router.push(`/webapp/catalog/categories/${id}`)}>
+                        <Edit className="mr-2 h-4 w-4" />
+                        Edit
+                    </DropdownMenuItem>
+                )}
+                {permissions.canDelete && (
+                    <DropdownMenuItem onClick={handleDelete} className="text-red-600">
+                        <Trash className="mr-2 h-4 w-4" />
+                        Delete
+                    </DropdownMenuItem>
+                )}
+            </DropdownMenuContent>
+        </DropdownMenu>
     );
 }
