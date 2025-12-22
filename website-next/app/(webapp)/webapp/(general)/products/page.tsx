@@ -16,15 +16,32 @@ export default async function ProductsPage({
     page?: string;
     category?: string;
     filter?: string;
+    limit?: string;
+    sort?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
   const query = resolvedParams?.query || '';
   const page = Number(resolvedParams?.page) || 1;
-  const limit = 12;
+  const limitParam = resolvedParams?.limit;
+  const limit = limitParam === 'all' ? 0 : (Number(limitParam) || 12);
+  const sort = resolvedParams?.sort || '-createdAt';
   const filter = resolvedParams?.filter;
 
   const payload = await getPayloadClient();
+
+  // Fetch categories for filter dropdown
+  const categoriesResult = await payload.find({
+    collection: 'categories',
+    where: {
+      or: [
+        { type: { equals: 'product' } },
+        { type: { equals: 'both' } },
+      ],
+    },
+    limit: 100,
+    sort: 'order',
+  });
 
   // Construct query
   const where: any = {};
@@ -42,12 +59,7 @@ export default async function ProductsPage({
   }
 
   if (filter === 'low-stock') {
-    where['stockQuantity'] = { less_than_equal: 5 }; // Hardcoded threshold for now, ideally use lowStockThreshold field but Payload query limitations might apply
-    // Actually Payload supports comparing fields? No, usually value.
-    // But we can try to query where stockQuantity <= lowStockThreshold if Payload supports it.
-    // For now, let's assume a fixed threshold or just check stockQuantity <= 5.
-    // Or better, if we can't compare fields, we might need to filter in memory or use a more complex query if supported.
-    // Let's stick to a simple check for now.
+    where['stockQuantity'] = { less_than_equal: 5 };
   } else if (filter === 'out-of-stock') {
     where['stockQuantity'] = { less_than_equal: 0 };
   }
@@ -56,9 +68,10 @@ export default async function ProductsPage({
   const { docs, totalPages, totalDocs } = await payload.find({
     collection: 'products',
     where,
-    page,
-    limit,
-    sort: 'name',
+    page: limitParam === 'all' ? undefined : page,
+    limit: limitParam === 'all' ? 0 : limit,
+    pagination: limitParam !== 'all',
+    sort,
     depth: 1,
   });
 
@@ -81,7 +94,8 @@ export default async function ProductsPage({
         totalPages={totalPages}
         currentPage={page}
         totalItems={totalDocs}
-        itemsPerPage={limit}
+        itemsPerPage={limit || 12}
+        categories={categoriesResult.docs}
         permissions={permissions}
       />
     </div>

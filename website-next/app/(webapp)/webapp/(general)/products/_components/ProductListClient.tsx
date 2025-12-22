@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react';
-import { Product } from '@/payload-types';
+import { Product, Category } from '@/payload-types';
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LayoutGrid, List, Plus, MoreHorizontal, Edit, Trash, Eye, Package, Filter, ArrowUpDown, Loader2 } from "lucide-react";
@@ -42,6 +42,7 @@ interface ProductListClientProps {
   currentPage: number;
   totalItems?: number;
   itemsPerPage?: number;
+  categories?: Category[];
   permissions: {
     canCreate: boolean;
     canUpdate: boolean;
@@ -55,6 +56,7 @@ export default function ProductListClient({
   currentPage,
   totalItems = 0,
   itemsPerPage = 12,
+  categories = [],
   permissions
 }: ProductListClientProps) {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
@@ -170,7 +172,21 @@ export default function ProductListClient({
                 <Filter size={16} />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => handleFilterChange('all')}>All Categories</DropdownMenuItem>
+              {categories.map((cat) => (
+                <DropdownMenuItem key={cat.id} onClick={() => {
+                  const params = new URLSearchParams(window.location.search);
+                  params.set('category', cat.id);
+                  params.set('page', '1');
+                  router.push(`${window.location.pathname}?${params.toString()}`);
+                }}>
+                  {getLocalized(cat.name)}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
               <DropdownMenuLabel>Filter by Stock</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => handleFilterChange('all')}>
@@ -248,11 +264,26 @@ export default function ProductListClient({
                     />
                   </TableHead>
                   <TableHead className="w-[80px]">Image</TableHead>
-                  <TableHead>Name</TableHead>
+                  <TableHead className="cursor-pointer hover:text-ivy-primary" onClick={() => handleSortChange('name')}>
+                    <div className="flex items-center gap-1">
+                      Name
+                      <ArrowUpDown size={14} className="text-gray-400" />
+                    </div>
+                  </TableHead>
                   <TableHead>SKU</TableHead>
                   <TableHead>Category</TableHead>
-                  <TableHead>Stock</TableHead>
-                  <TableHead>Price</TableHead>
+                  <TableHead className="cursor-pointer hover:text-ivy-primary" onClick={() => handleSortChange('stockQuantity')}>
+                    <div className="flex items-center gap-1">
+                      Stock
+                      <ArrowUpDown size={14} className="text-gray-400" />
+                    </div>
+                  </TableHead>
+                  <TableHead className="cursor-pointer hover:text-ivy-primary" onClick={() => handleSortChange('price')}>
+                    <div className="flex items-center gap-1">
+                      Price
+                      <ArrowUpDown size={14} className="text-gray-400" />
+                    </div>
+                  </TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
