@@ -43,19 +43,9 @@ export const mapPayloadToAppCategory = (category: PayloadCategory): AppCategory 
     };
 }
 
-export const mapPayloadToAppPackage = (pkg: PayloadPackage): AppPackage => {
-    if (!pkg) {
-        return {
-            id: '',
-            name: { vi: '', en: '' },
-            description: { vi: '', en: '' },
-            image: '',
-            price: 0,
-            items: [],
-            isOutcomeBased: false,
-            updatedAt: '',
-            createdAt: ''
-        } as unknown as AppPackage;
+export const mapPayloadToAppPackage = (pkg: PayloadPackage | undefined | null): AppPackage | null => {
+    if (!pkg || !pkg.id) {
+        return null;
     }
     return {
         id: pkg.id,

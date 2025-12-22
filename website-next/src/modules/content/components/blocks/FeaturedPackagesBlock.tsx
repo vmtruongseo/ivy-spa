@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { PackageCard } from '@/components/packages/PackageCard';
 import { Package as PayloadPackage } from '@/payload-types';
 import { mapPayloadToAppPackage } from '@/src/modules/service-ops/utils/mappers';
+import { Package as AppPackage } from '@/src/types/package-shim';
 
 type FeaturedPackagesBlockProps = {
   title: string;
@@ -14,9 +15,16 @@ type FeaturedPackagesBlockProps = {
   }[];
 };
 
-import { Package as AppPackage } from '@/src/types/package-shim';
-
-// ...
+// Helper to extract localized value
+const getLocalized = (value: any, fallback: string = ''): string => {
+  if (!value) return fallback;
+  if (typeof value === 'string') return value;
+  if (typeof value === 'object') {
+    // Try current locale order: en first for now
+    return value.en || value.vi || fallback;
+  }
+  return fallback;
+};
 
 export const FeaturedPackagesBlock: React.FC<FeaturedPackagesBlockProps> = (props) => {
   const { title, subtitle, packages } = props;
@@ -24,7 +32,7 @@ export const FeaturedPackagesBlock: React.FC<FeaturedPackagesBlockProps> = (prop
   const mappedPackages = packages?.map(p => {
     if (typeof p.value === 'string') return null;
     return mapPayloadToAppPackage(p.value as PayloadPackage);
-  }).filter((pkg): pkg is AppPackage => pkg !== null) || [];
+  }).filter((pkg): pkg is AppPackage => pkg !== null && !!pkg.id) || [];
 
   if (mappedPackages.length === 0) return null;
 
@@ -37,10 +45,10 @@ export const FeaturedPackagesBlock: React.FC<FeaturedPackagesBlockProps> = (prop
             <span className="uppercase tracking-wider text-sm">Best Value Offers</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-playfair font-bold text-gray-900 mb-6">
-            {title}
+            {getLocalized(title)}
           </h2>
           <p className="text-gray-600 text-lg font-futura">
-            {subtitle}
+            {getLocalized(subtitle)}
           </p>
         </div>
 

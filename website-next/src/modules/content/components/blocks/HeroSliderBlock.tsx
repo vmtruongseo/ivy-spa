@@ -1,6 +1,6 @@
 import React from 'react';
 import HeroSlider from '@/components/home/HeroSlider';
-import { Media } from '@/payload-types';
+import { Media, HomePage } from '@/payload-types';
 import {
   Calendar,
   Compass,
@@ -12,41 +12,73 @@ import {
   Users,
   Heart
 } from 'lucide-react';
+import { getPayloadClient } from '@/lib/payload';
 
-type HeroSliderBlockProps = {
-  slides: {
-    type: 'image' | 'video';
-    image?: Media | string;
-    video?: Media | string; // Keep for backward compatibility if needed, but config says videoUrl
-    videoUrl?: string;      // Correct field name from config
-    title: string;
-    highlightText?: string;
-    description: string;
-    primaryAction: {
-      label: string;
-      type: 'link' | 'button';
-      link?: string;
-      action?: 'booking';
-    };
-    secondaryAction?: {
-      label: string;
-      type: 'link' | 'button';
-      link?: string;
-      action?: 'booking';
-    };
-    badges?: {
-      label: string;
-      icon: 'star' | 'shield' | 'award' | 'users' | 'heart';
-      gold?: boolean;
-    }[];
-    id?: string;
+type SlideType = {
+  type: 'image' | 'video';
+  image?: Media | string;
+  video?: Media | string;
+  videoUrl?: string;
+  imageUrl?: string | { en?: string; vi?: string };
+  title: string;
+  highlightText?: string;
+  description: string;
+  primaryAction: {
+    label: string;
+    type: 'link' | 'button';
+    link?: string;
+    url?: string;
+    action?: 'booking';
+  };
+  secondaryAction?: {
+    label: string;
+    type: 'link' | 'button';
+    link?: string;
+    url?: string;
+    action?: 'booking';
+  };
+  badges?: {
+    label: string;
+    icon: 'star' | 'shield' | 'award' | 'users' | 'heart';
+    gold?: boolean;
   }[];
+  id?: string;
 };
 
-export const HeroSliderBlock: React.FC<HeroSliderBlockProps> = (props) => {
-  const { slides } = props;
+type HeroSliderBlockProps = {
+  source?: 'global' | 'inline';
+  slides?: SlideType[];
+  // Global data passed from server component
+  globalSlides?: SlideType[];
+};
 
-  if (!slides || !Array.isArray(slides)) {
+export const HeroSliderBlock: React.FC<HeroSliderBlockProps> = async (props) => {
+  const { source = 'global', slides: inlineSlides, globalSlides } = props;
+
+  let slides: SlideType[] = [];
+
+  if (source === 'global') {
+    // Use globalSlides if already fetched, otherwise fetch from global
+    if (globalSlides && globalSlides.length > 0) {
+      slides = globalSlides;
+    } else {
+      try {
+        const payload = await getPayloadClient();
+        const homePage = await payload.findGlobal({
+          slug: 'home-page',
+          depth: 2,
+        });
+        slides = (homePage?.heroSlides as SlideType[]) || [];
+      } catch (error) {
+        console.error('Failed to fetch global home slider:', error);
+        slides = [];
+      }
+    }
+  } else {
+    slides = inlineSlides || [];
+  }
+
+  if (!slides || !Array.isArray(slides) || slides.length === 0) {
     return null;
   }
 
