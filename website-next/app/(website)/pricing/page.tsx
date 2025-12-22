@@ -18,7 +18,7 @@ const extractTextFromLexical = (node: any): string => {
     return node.children.map(extractTextFromLexical).join('');
   }
   if (node.root && node.root.children) {
-     return node.root.children.map(extractTextFromLexical).join('');
+    return node.root.children.map(extractTextFromLexical).join('');
   }
   return '';
 };
@@ -74,13 +74,26 @@ export default async function PricingPage() {
         depth: 2,
         limit: 100,
         locale: 'all',
+        where: {
+          isActive: {
+            equals: true,
+          },
+        },
       }),
-      // Fetch Categories
+      // Fetch Categories (only service-type categories)
       payload.find({
         collection: 'categories',
         depth: 1,
         limit: 100,
         locale: 'all',
+        sort: 'order',
+        where: {
+          or: [
+            { type: { equals: 'service' } },
+            { type: { equals: 'both' } },
+            { type: { exists: false } },
+          ],
+        },
       }),
       // Fetch Active Coupons
       payload.find({
@@ -129,23 +142,23 @@ export default async function PricingPage() {
 
     // Fallback if no promotions found (Seed data simulation for display if DB empty)
     if (promotions.length === 0) {
-       promotions = [
-         {
-           id: 'seed-1',
-           type: 'coupon',
-           title: 'Ưu Đãi Thành Viên Mới',
-           description: 'Giảm ngay 20% cho lần trải nghiệm dịch vụ đầu tiên tại IVY Spa.',
-           code: 'NEWMEMBER20',
-           color: 'primary'
-         },
-         {
-           id: 'seed-2',
-           type: 'gift-card',
-           title: 'Gift Card Quà Tặng',
-           description: 'Tặng người thân yêu những phút giây thư giãn tuyệt vời nhất.',
-           color: 'gold'
-         }
-       ];
+      promotions = [
+        {
+          id: 'seed-1',
+          type: 'coupon',
+          title: 'Ưu Đãi Thành Viên Mới',
+          description: 'Giảm ngay 20% cho lần trải nghiệm dịch vụ đầu tiên tại IVY Spa.',
+          code: 'NEWMEMBER20',
+          color: 'primary'
+        },
+        {
+          id: 'seed-2',
+          type: 'gift-card',
+          title: 'Gift Card Quà Tặng',
+          description: 'Tặng người thân yêu những phút giây thư giãn tuyệt vời nhất.',
+          color: 'gold'
+        }
+      ];
     }
 
     if (categoryDocs.length > 0) {
@@ -164,7 +177,7 @@ export default async function PricingPage() {
         const categoryId = typeof doc.category === 'object' ? doc.category?.id : doc.category;
         const categoryDoc = categoryDocs.find((c: any) => c.id === categoryId);
         const categoryImage = (categoryDoc?.image && typeof categoryDoc.image === 'object' ? categoryDoc.image.url : '') || '';
-        
+
         // Ensure image is never empty
         const imageUrl = doc.image?.url || doc.imageUrl || categoryImage || '/images/placeholder-service.svg';
 

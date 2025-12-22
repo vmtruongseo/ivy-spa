@@ -58,12 +58,20 @@ const DEFAULT_TESTIMONIALS: Review[] = [
 
 interface TestimonialsProps {
 	reviews?: Review[];
+	title?: string;
+	subtitle?: string;
+	autoPlay?: boolean;
 }
 
-export default function Testimonials({ reviews = [] }: TestimonialsProps) {
+export default function Testimonials({
+	reviews = [],
+	title = "Khách Hàng Nói Gì Về IVY",
+	subtitle = "Hơn 10,000 khách hàng đã tin tưởng và hài lòng với dịch vụ của chúng tôi",
+	autoPlay = true
+}: TestimonialsProps) {
 	const displayReviews = reviews.length > 0 ? reviews : DEFAULT_TESTIMONIALS;
 	const [currentIndex, setCurrentIndex] = useState(0);
-	const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+	const [isAutoPlaying, setIsAutoPlaying] = useState(autoPlay);
 
 	const nextTestimonial = useCallback(() => {
 		setCurrentIndex((prev) => (prev + 1) % displayReviews.length);
@@ -87,10 +95,10 @@ export default function Testimonials({ reviews = [] }: TestimonialsProps) {
 				{/* Header */}
 				<div className="text-center mb-16">
 					<h2 className="font-playfair text-4xl md:text-5xl font-bold text-ivy-ink dark:text-white mb-4">
-						Khách Hàng Nói Gì Về IVY
+						{title}
 					</h2>
 					<p className="font-futura text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-						Hơn 10,000 khách hàng đã tin tưởng và hài lòng với dịch vụ của chúng tôi
+						{subtitle}
 					</p>
 				</div>
 

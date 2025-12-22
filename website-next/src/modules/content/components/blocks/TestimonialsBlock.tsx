@@ -50,5 +50,5 @@ export const TestimonialsBlock: React.FC<TestimonialsBlockProps> = (props) => {
     };
   }).filter(Boolean) as Review[];
 
-  return <Testimonials reviews={mappedReviews} />;
+  return <Testimonials reviews={mappedReviews} title={props.title} subtitle={props.subtitle} />;
 };

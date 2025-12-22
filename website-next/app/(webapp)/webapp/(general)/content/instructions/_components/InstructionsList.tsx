@@ -11,26 +11,35 @@ import { format } from 'date-fns';
 import ControlBar from '@/components/admin/ControlBar';
 import ListPagination from '@/components/admin/ListPagination';
 import { FileText, MoreHorizontal, Edit, Trash2, Eye } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
-import { deleteInstruction } from '@/actions/content';
+import { deleteInstruction, bulkUpdateInstructions } from '@/actions/content';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Checkbox } from '@/components/ui/checkbox';
 import { RichTextRenderer } from '@/modules/service-ops/components/Consent/RichTextRenderer';
+import { BulkAssignmentDialog } from '@/components/admin/BulkAssignmentDialog';
 
 interface InstructionsListProps {
   instructions: any;
+  allServices?: { id: string; label: string }[];
+  allCategories?: { id: string; label: string }[];
 }
 
-export default function InstructionsList({ instructions }: InstructionsListProps) {
+export default function InstructionsList({ instructions, allServices = [], allCategories = [] }: InstructionsListProps) {
   const [view, setView] = useState<'list' | 'grid'>('list');
   const [selectedInstruction, setSelectedInstruction] = useState<any>(null);
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [instructionToDelete, setInstructionToDelete] = useState<any>(null);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
+
+  // Bulk Assign State
+  const [isBulkAssignOpen, setIsBulkAssignOpen] = useState(false);
+  const [bulkAssignType, setBulkAssignType] = useState<'service' | 'category' | null>(null);
+  const [isBulkAssignLoading, setIsBulkAssignLoading] = useState(false);
+
   const router = useRouter();
 
   const handleQuickView = (instruction: any) => {
@@ -100,6 +109,67 @@ export default function InstructionsList({ instructions }: InstructionsListProps
       toast.error('Failed to delete instructions');
     }
   };
+
+  const handleBulkApplyGlobal = async () => {
+    if (selectedItems.length === 0) return;
+    if (!confirm(`Mark ${selectedItems.length} selected instructions as Global (Apply to All)?`)) return;
+
+    try {
+      const result = await bulkUpdateInstructions(selectedItems, { isGlobal: true });
+      if (result.success) {
+        toast.success(`Updated ${result.count} instructions to Global`);
+        setSelectedItems([]);
+        router.refresh();
+      } else {
+        toast.error('Failed to update instructions');
+      }
+    } catch (error) {
+      toast.error('Error applying global setting');
+    }
+  };
+
+  const openBulkAssign = (type: 'service' | 'category') => {
+    setBulkAssignType(type);
+    setIsBulkAssignOpen(true);
+  };
+
+  const handleBulkAssignConfirm = async (ids: string[]) => {
+    if (!bulkAssignType) return;
+    setIsBulkAssignLoading(true);
+
+    try {
+      const data: any = {};
+      if (bulkAssignType === 'service') {
+        data.relatedServices = ids;
+        // If assigning services, typically we might want to unset global? 
+        // Or maybe just add services. Let's assume just adding relation.
+        // However, if isGlobal is true, these won't show in admin usually (conditional).
+        // Let's explicitly set isGlobal to false if we are assigning specific items to avoid confusion, 
+        // or leave it to user? 
+        // Better to set isGlobal to false if assigning specific Scope.
+        data.isGlobal = false;
+      } else if (bulkAssignType === 'category') {
+        data.relatedCategories = ids;
+        data.isGlobal = false;
+      }
+
+      const result = await bulkUpdateInstructions(selectedItems, data);
+      if (result.success) {
+        toast.success(`Updated ${result.count} instructions`);
+        setIsBulkAssignOpen(false);
+        setBulkAssignType(null);
+        setSelectedItems([]);
+        router.refresh();
+      } else {
+        toast.error('Failed to update instructions');
+      }
+    } catch (e) {
+      toast.error('Error executing bulk assignment');
+    } finally {
+      setIsBulkAssignLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -109,6 +179,16 @@ export default function InstructionsList({ instructions }: InstructionsListProps
           label: "New Instruction",
           href: "/webapp/content/instructions/new"
         }}
+      />
+
+      <BulkAssignmentDialog
+        isOpen={isBulkAssignOpen}
+        onClose={() => setIsBulkAssignOpen(false)}
+        onConfirm={handleBulkAssignConfirm}
+        title={bulkAssignType === 'service' ? 'Assign Services' : 'Assign Categories'}
+        description={`Select ${bulkAssignType === 'service' ? 'services' : 'categories'} to assign to the selected ${selectedItems.length} instructions. This will make them non-global.`}
+        options={bulkAssignType === 'service' ? allServices : allCategories}
+        isLoading={isBulkAssignLoading}
       />
 
       <ControlBar
@@ -134,17 +214,31 @@ export default function InstructionsList({ instructions }: InstructionsListProps
           </span>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => setSelectedItems([])}>
-              Clear Selection
+              Clear
             </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              onClick={handleBulkDelete}
-              disabled={selectedItems.length === 0}
-            >
-              <Trash2 className="w-4 h-4 mr-2" />
-              Delete Selected ({selectedItems.length})
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="secondary" size="sm">
+                  Bulk Actions
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem onClick={handleBulkApplyGlobal}>
+                  Set as Global (All Services)
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => openBulkAssign('service')}>
+                  Assign Specific Services
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => openBulkAssign('category')}>
+                  Assign Specific Categories
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="text-red-600" onClick={handleBulkDelete}>
+                  <Trash2 className="w-4 h-4 mr-2" />
+                  Delete Selected
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       )}

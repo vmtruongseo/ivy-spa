@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
-import { bulkDeleteConsentForms, bulkUpdateStatusConsentForms } from "@/actions/consent-forms";
+import { bulkDeleteConsentForms, bulkUpdateStatusConsentForms, bulkUpdateConsentForms } from "@/actions/consent-forms";
 import {
   Table,
   TableBody,
@@ -29,6 +29,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useLanguage } from '@/components/features/language/LanguageContext';
+import { BulkAssignmentDialog } from '@/components/admin/BulkAssignmentDialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import ConsentFormPreview from './ConsentFormPreview';
 
@@ -38,6 +40,8 @@ interface ConsentFormListProps {
   currentPage: number;
   totalItems?: number;
   itemsPerPage?: number;
+  allCategories?: { id: string; label: string }[];
+  allServices?: { id: string; label: string }[];
 }
 
 // Helper function to get form title safely
@@ -47,12 +51,25 @@ const getFormTitle = (title: ConsentForm['title'], locale: 'en' | 'vi'): string 
 };
 
 // Helper function to get category title safely
-const getCategoryTitle = (categories: any, locale: 'en' | 'vi' = 'en'): string => {
+const getCategoryTitle = (categories: any, locale: 'en' | 'vi' = 'en', allCategories: any[] = []): string => {
   if (!categories) return '-';
 
   const extractTitle = (item: any) => {
     if (!item) return 'Unknown';
-    if (typeof item === 'string') return item;
+
+    // If item is string (ID), try to find it in allCategories
+    if (typeof item === 'string') {
+      const found = allCategories.find((cat: any) => cat.id === item);
+      if (found) {
+        // Recursive call with found object
+        return extractTitle(found);
+      }
+      return item;
+    }
+
+    // Handle object structure from different sources (lookup vs direct)
+    // Lookup returns { id, label }
+    if (item.label) return item.label;
 
     let title = item.title || item.name || 'Unknown';
     if (typeof title === 'object' && title !== null) {
@@ -69,14 +86,14 @@ const getCategoryTitle = (categories: any, locale: 'en' | 'vi' = 'en'): string =
   return extractTitle(categories);
 };
 
-import { useLanguage } from '@/components/features/language/LanguageContext';
-
 export default function ConsentFormList({
   data,
   totalPages,
   currentPage,
   totalItems = 0,
   itemsPerPage = 12,
+  allCategories = [],
+  allServices = [],
 }: ConsentFormListProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -85,6 +102,12 @@ export default function ConsentFormList({
   const [selectedForm, setSelectedForm] = useState<ConsentForm | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isBulkActionLoading, setIsBulkActionLoading] = useState(false);
+
+  // Bulk Assign State
+  const [isBulkAssignOpen, setIsBulkAssignOpen] = useState(false);
+  const [bulkAssignType, setBulkAssignType] = useState<'service' | 'category' | null>(null);
+  const [isBulkAssignLoading, setIsBulkAssignLoading] = useState(false);
+
   const [searchQuery, setSearchQuery] = useState(searchParams.get('query') || '');
 
   // Keyboard shortcuts
@@ -180,18 +203,69 @@ export default function ConsentFormList({
     }
   };
 
+  const handleBulkApplyGlobal = async () => {
+    if (selectedIds.size === 0) return;
+    if (!confirm(`Mark ${selectedIds.size} selected forms as Global (Required for All Services)?`)) return;
+
+    setIsBulkActionLoading(true);
+    try {
+      const result = await bulkUpdateConsentForms(Array.from(selectedIds), { isRequiredForAllServices: true });
+      if (result.success) {
+        toast.success(`Updated ${result.count} forms to Global`);
+        setSelectedIds(new Set());
+        router.refresh();
+      } else {
+        toast.error('Failed to update consent forms');
+      }
+    } catch (error) {
+      toast.error('Error applying global setting');
+    } finally {
+      setIsBulkActionLoading(false);
+    }
+  };
+
+  const openBulkAssign = (type: 'service' | 'category') => {
+    setBulkAssignType(type);
+    setIsBulkAssignOpen(true);
+  };
+
+  const handleBulkAssignConfirm = async (ids: string[]) => {
+    if (!bulkAssignType) return;
+    setIsBulkAssignLoading(true);
+
+    try {
+      const payloadData: any = {};
+      if (bulkAssignType === 'service') {
+        payloadData.requiredServices = ids;
+        payloadData.isRequiredForAllServices = false;
+      } else if (bulkAssignType === 'category') {
+        payloadData.requiredCategories = ids;
+        payloadData.isRequiredForAllServices = false;
+      }
+
+      const result = await bulkUpdateConsentForms(Array.from(selectedIds), payloadData);
+      if (result.success) {
+        toast.success(`Updated ${result.count} forms`);
+        setIsBulkAssignOpen(false);
+        setBulkAssignType(null);
+        setSelectedIds(new Set());
+        router.refresh();
+      } else {
+        toast.error('Failed to update forms');
+      }
+    } catch (e) {
+      toast.error('Error executing bulk assignment');
+    } finally {
+      setIsBulkAssignLoading(false);
+    }
+  };
+
   if (!data || data.length === 0) {
     return (
       <div className="space-y-6">
         {/* Control Bar */}
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg border shadow-sm">
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            {/* TODO: Implement search functionality */}
-            {/* <SearchInput
-              placeholder="Search templates..."
-              value={searchQuery}
-              onChange={handleSearch}
-            /> */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="icon">
@@ -226,6 +300,16 @@ export default function ConsentFormList({
 
   return (
     <div className="space-y-6">
+      <BulkAssignmentDialog
+        isOpen={isBulkAssignOpen}
+        onClose={() => setIsBulkAssignOpen(false)}
+        onConfirm={handleBulkAssignConfirm}
+        title={bulkAssignType === 'service' ? 'Assign Services' : 'Assign Categories'}
+        description={`Select ${bulkAssignType === 'service' ? 'services' : 'categories'} to assign to the selected ${selectedIds.size} forms. This will make them non-global.`}
+        options={bulkAssignType === 'service' ? allServices : allCategories}
+        isLoading={isBulkAssignLoading}
+      />
+
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-lg border shadow-sm">
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -297,6 +381,25 @@ export default function ConsentFormList({
             </Button>
           </div>
           <div className="flex items-center gap-2">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="secondary" size="sm" disabled={isBulkActionLoading}>
+                  Bulk Assignment
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem onClick={handleBulkApplyGlobal}>
+                  Set as Global
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => openBulkAssign('service')}>
+                  Assign Services
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => openBulkAssign('category')}>
+                  Assign Categories
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Button
               variant="outline"
               size="sm"
@@ -387,7 +490,7 @@ export default function ConsentFormList({
                   </div>
                   {(form as any).requiredCategories && (form as any).requiredCategories.length > 0 && (
                     <div className="text-xs text-gray-500">
-                      Category: {getCategoryTitle((form as any).requiredCategories, language)}
+                      Category: {getCategoryTitle((form as any).requiredCategories, language, allCategories)}
                     </div>
                   )}
                 </div>
@@ -430,7 +533,7 @@ export default function ConsentFormList({
                   </TableCell>
                   <TableCell>{form.version}</TableCell>
                   <TableCell>
-                    {getCategoryTitle((form as any).requiredCategories, language)}
+                    {getCategoryTitle((form as any).requiredCategories, language, allCategories)}
                   </TableCell>
                   <TableCell>
                     <Badge variant={form.isActive ? 'default' : 'secondary'}>

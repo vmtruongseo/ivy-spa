@@ -22,6 +22,7 @@ export default async function StaffPage({
     date?: string;
     status?: string;
     period?: string;
+    location?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
@@ -34,6 +35,15 @@ export default async function StaffPage({
   const limit = 12;
 
   const payload = await getPayloadClient();
+
+  const location = resolvedParams?.location;
+
+  // Fetch Locations for filter
+  const { docs: locations } = await payload.find({
+    collection: 'locations',
+    sort: 'name',
+    limit: 100,
+  });
 
   // Staff Data Fetch
   let staffData: any[] = [];
@@ -48,6 +58,10 @@ export default async function StaffPage({
         { 'name.en': { like: query } },
         { email: { like: query } },
       ];
+    }
+
+    if (location && location !== 'all') {
+      where['location'] = { equals: location };
     }
 
     const { docs, totalPages } = await payload.find({
@@ -158,15 +172,16 @@ export default async function StaffPage({
       <StaffTabs />
 
       {tab === 'staff' && (
-        <StaffListClient 
+        <StaffListClient
           data={staffData as any}
           totalPages={staffTotalPages}
           currentPage={page}
+          locations={locations}
         />
       )}
 
       {tab === 'attendance' && (
-        <AttendanceManager 
+        <AttendanceManager
           data={attendanceData as any}
           totalPages={attendanceTotalPages}
           currentPage={page}

@@ -54,32 +54,38 @@ export default async function Home() {
     // Check if heroSlider block exists and needs media from global
     const mergedLayout = homePage.layout.map((block: any) => {
       if (block.blockType === 'heroSlider' && homeGlobal?.heroSlides) {
-        // Check if any slide has image/video data
-        const hasMedia = block.slides?.some((s: any) =>
-          s.image || s.imageUrl || s.videoUrl || s.externalVideoUrl
-        );
-        if (!hasMedia) {
-          // Merge slides from global, mapping to block format
-          const globalSlides = homeGlobal.heroSlides.vi || homeGlobal.heroSlides.en || homeGlobal.heroSlides;
-          if (Array.isArray(globalSlides) && globalSlides.length > 0) {
-            return {
-              ...block,
-              slides: globalSlides.map((gs: any) => ({
+        // Always merge slides from global, mapping to block format
+        // This ensures the Global > Home Slider settings are the primary source of truth
+        const globalSlides = homeGlobal.heroSlides.vi || homeGlobal.heroSlides.en || homeGlobal.heroSlides;
+        if (Array.isArray(globalSlides) && globalSlides.length > 0) {
+          return {
+            ...block,
+            slides: globalSlides.map((gs: any) => {
+              // Helper to preserve localized object or return value
+              const getLocalizedValue = (val: any) => {
+                if (!val) return null;
+                if (typeof val === 'string') return val;
+                // If it looks like a localized object (has en/vi), keep it as is
+                if (val.en !== undefined || val.vi !== undefined) return val;
+                return val;
+              };
+
+              return {
                 type: gs.type || 'image',
                 image: gs.image,
-                imageUrl: typeof gs.imageUrl === 'object' ? (gs.imageUrl.vi || gs.imageUrl.en) : gs.imageUrl,
-                videoUrl: typeof gs.videoUrl === 'object' ? (gs.videoUrl.vi || gs.videoUrl.en) : gs.videoUrl,
-                externalVideoUrl: typeof gs.externalVideoUrl === 'object' ? (gs.externalVideoUrl.vi || gs.externalVideoUrl.en) : gs.externalVideoUrl,
-                title: typeof gs.title === 'object' ? (gs.title.vi || gs.title.en) : gs.title,
-                highlightText: typeof gs.highlightText === 'object' ? (gs.highlightText.vi || gs.highlightText.en) : gs.highlightText,
-                description: typeof gs.description === 'object' ? (gs.description.vi || gs.description.en) : gs.description,
+                imageUrl: getLocalizedValue(gs.imageUrl),
+                videoUrl: getLocalizedValue(gs.videoUrl),
+                externalVideoUrl: getLocalizedValue(gs.externalVideoUrl),
+                title: getLocalizedValue(gs.title),
+                highlightText: getLocalizedValue(gs.highlightText),
+                description: getLocalizedValue(gs.description),
                 primaryAction: gs.primaryAction,
                 secondaryAction: gs.secondaryAction,
                 badges: gs.badges,
                 id: gs.id,
-              })),
-            };
-          }
+              };
+            }),
+          };
         }
       }
       return block;

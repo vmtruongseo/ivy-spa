@@ -9,6 +9,7 @@ import { useCurrency } from '@/components/features/finance/CurrencyContext';
 import { Button } from '@/components/ui/button';
 import { useBooking } from '@/components/features/booking/BookingContext';
 import { RichText } from '@/components/ui/RichText';
+import { MarkdownText } from '@/components/ui/markdown-text';
 
 interface ServiceOverviewProps {
   service: Service;
@@ -33,7 +34,7 @@ export function ServiceOverview({ service }: ServiceOverviewProps) {
               {service.content ? (
                 <RichText content={service.content} />
               ) : (
-                <p>{service.description?.[language]}</p>
+                <MarkdownText text={service.description?.[language] || ''} />
               )}
             </div>
 

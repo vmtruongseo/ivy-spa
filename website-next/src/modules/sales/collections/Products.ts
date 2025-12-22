@@ -113,6 +113,16 @@ const Products: CollectionConfig = {
       },
     },
     {
+      name: 'isActive',
+      type: 'checkbox',
+      label: 'Active',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        description: 'If unchecked, this product will be hidden from listings.',
+      },
+    },
+    {
       name: 'sku',
       type: 'text',
       admin: {

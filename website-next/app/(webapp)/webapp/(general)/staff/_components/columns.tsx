@@ -13,28 +13,33 @@ import {
 } from "@/components/ui/dropdown-menu"
 import Image from "next/image"
 import Link from "next/link"
+import { getLocalizedText } from '@/src/utils/localization';
 
-export interface Staff {
+const locale = 'vi'; // Default locale for columns, or get from context if possible (simplification for now)
+
+export type Staff = {
   id: string;
-  name: string | { vi: string; en: string };
-  title?: string | { vi: string; en: string };
-  email?: string;
-  phone?: string;
+  image?: any; // Relaxed to accept Payload Media type (object | string | null)
+  name: string; // localized string or fallback
+  title?: string | null; // localized string or fallback
+  email?: string | null;
+  phone?: string | null;
+  location?: any; // Relaxed to accept string | Location object
+  department?: string | null;
   roles?: any[];
-  avatar?: any;
-  status?: 'active' | 'inactive';
-}
+  status?: 'active' | 'inactive' | 'off' | string | null | undefined; // Relaxed to match Payload types
+};
 
 const getStaffName = (name: string | { vi: string; en: string } | undefined) => {
-    if (!name) return '';
-    if (typeof name === 'string') return name;
-    return name.vi || name.en || '';
+  if (!name) return '';
+  if (typeof name === 'string') return name;
+  return name.vi || name.en || '';
 };
 
 const getStaffTitle = (title: string | { vi: string; en: string } | undefined) => {
-    if (!title) return '';
-    if (typeof title === 'string') return title;
-    return title.vi || title.en || '';
+  if (!title) return '';
+  if (typeof title === 'string') return title;
+  return title.vi || title.en || '';
 };
 
 export const columns: ColumnDef<Staff>[] = [
@@ -66,15 +71,20 @@ export const columns: ColumnDef<Staff>[] = [
       return (
         <div className="flex items-center gap-3">
           <div className="relative w-10 h-10 rounded-full overflow-hidden bg-gray-100">
-            {staff.avatar?.url ? (
-                <Image src={staff.avatar.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
+            {staff.image?.url ? (
+              <Image src={staff.image.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
             ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold">
-                    {getStaffName(staff.name)?.charAt(0) || 'S'}
-                </div>
+              <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold">
+                {getStaffName(staff.name)?.charAt(0) || 'S'}
+              </div>
             )}
           </div>
-          <div className="font-medium text-gray-900">{getStaffName(staff.name)}</div>
+          <div className="flex flex-col">
+            <div className="font-medium text-gray-900">{getStaffName(staff.name)}</div>
+            {staff.title && (
+              <span className="text-sm text-gray-500">{getLocalizedText(staff.title || '', locale)}</span>
+            )}
+          </div>
         </div>
       )
     },
@@ -82,7 +92,7 @@ export const columns: ColumnDef<Staff>[] = [
   {
     accessorKey: "title",
     header: "Title",
-    cell: ({ row }) => <div className="text-gray-600">{getStaffTitle(row.original.title)}</div>,
+    cell: ({ row }) => <div className="text-gray-600">{getStaffTitle(row.original.title || '')}</div>,
   },
   {
     accessorKey: "roles",
@@ -90,9 +100,9 @@ export const columns: ColumnDef<Staff>[] = [
     cell: ({ row }) => (
       <div className="flex gap-1 flex-wrap">
         {row.original.roles?.map((role: any, idx: number) => (
-            <Badge key={idx} variant="outline" className="text-xs">
-                {role.name || role.slug || 'Role'}
-            </Badge>
+          <Badge key={idx} variant="outline" className="text-xs">
+            {role.name || role.slug || 'Role'}
+          </Badge>
         ))}
       </div>
     ),
@@ -104,8 +114,8 @@ export const columns: ColumnDef<Staff>[] = [
       const staff = row.original;
       return (
         <div className="flex flex-col gap-1 text-xs text-gray-500">
-            {staff.phone && <div className="flex items-center gap-1"><Phone className="w-3 h-3" /> {staff.phone}</div>}
-            {staff.email && <div className="flex items-center gap-1"><Mail className="w-3 h-3" /> {staff.email}</div>}
+          {staff.phone && <div className="flex items-center gap-1"><Phone className="w-3 h-3" /> {staff.phone}</div>}
+          {staff.email && <div className="flex items-center gap-1"><Mail className="w-3 h-3" /> {staff.email}</div>}
         </div>
       )
     },
@@ -114,7 +124,7 @@ export const columns: ColumnDef<Staff>[] = [
     id: "actions",
     cell: ({ row }) => {
       const staff = row.original
- 
+
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

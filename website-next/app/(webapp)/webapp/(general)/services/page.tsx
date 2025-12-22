@@ -2,6 +2,11 @@ import React from 'react';
 import { getPayloadClient } from "@/lib/payload";
 import ServiceListClient from './_components/ServiceListClient';
 import { Metadata } from 'next';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { FolderOpen } from 'lucide-react';
+import { DataExportImport } from '@/components/ui/data-export-import';
+import { getAllServices } from './actions';
 
 export const metadata: Metadata = {
   title: 'Services Management | IVY Webapp',
@@ -18,6 +23,7 @@ export default async function ServicesPage({
     type?: string;
     limit?: string;
     sort?: string;
+    status?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
@@ -53,7 +59,19 @@ export default async function ServicesPage({
   }
 
   if (resolvedParams?.category) {
-    where['category'] = { equals: resolvedParams.category };
+    if (resolvedParams.category === 'none') {
+      where['category'] = { exists: false };
+    } else {
+      where['category'] = { equals: resolvedParams.category };
+    }
+  }
+
+  if (resolvedParams?.status) {
+    if (resolvedParams.status === 'active') {
+      where['isActive'] = { equals: true };
+    } else if (resolvedParams.status === 'inactive') {
+      where['isActive'] = { equals: false };
+    }
   }
 
   if (resolvedParams?.type) {
@@ -80,9 +98,23 @@ export default async function ServicesPage({
 
   return (
     <div className="h-[calc(100vh-6rem)] flex flex-col p-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 font-playfair">Services Catalog</h1>
-        <p className="text-gray-500">Manage your service menu, pricing, and descriptions.</p>
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 font-playfair">Services Catalog</h1>
+          <p className="text-gray-500">Manage your service menu, pricing, and descriptions.</p>
+        </div>
+        <div className="flex gap-2">
+          <DataExportImport
+            filename="services_export"
+            fetchData={getAllServices}
+          />
+          <Link href="/webapp/services/categories">
+            <Button variant="outline">
+              <FolderOpen className="w-4 h-4 mr-2" />
+              Manage Categories
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <ServiceListClient

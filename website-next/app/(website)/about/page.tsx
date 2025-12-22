@@ -26,16 +26,30 @@ export default async function AboutPage() {
 
     // Define the complete layout matching original HTML
     const defaultLayout = [
+        {
+            blockType: 'promotions',
+            layout: 'carousel',
+            title: 'Ưu Đãi Mới Nhất'
+        },
         { blockType: 'aboutIntro' },
         { blockType: 'timeline' },
         {
             blockType: 'team',
             enableFounderSpotlight: true,
-            enableDirectorGrid: true
+            enableDirectorGrid: true,
+            title: 'Đội Ngũ Chuyên Gia',
+            subtitle: 'Gặp Gỡ'
         },
         { blockType: 'facilities', title: 'Cơ Sở Đẳng Cấp Của IVY' },
         { blockType: 'awards', title: 'Được Tin Tưởng & Chứng Nhận' },
-        { blockType: 'contactForm' }
+        { blockType: 'contactSection' },
+        {
+            blockType: 'cta',
+            heading: 'Sẵn Sàng Thay Đổi?',
+            subheading: 'Liên hệ ngay để được tư vấn miễn phí',
+            buttonText: 'Gọi Hotline Ngay',
+            buttonLink: 'tel:905-232-7899'
+        }
     ];
 
     // If page exists and has a substantial layout (more than just intro), use it. 
@@ -46,23 +60,7 @@ export default async function AboutPage() {
         : defaultLayout;
 
     // Ensure facilities block is present corresponding to user request
-    const hasFacilities = layoutToRender.some((b: any) => b.blockType === 'facilities');
-    if (!hasFacilities) {
-        const facilitiesBlock = { blockType: 'facilities', title: 'Cơ Sở Đẳng Cấp Của IVY' };
-        // Insert before contactForm if possible, or at end
-        const contactIndex = layoutToRender.findIndex((b: any) => b.blockType === 'contactForm');
 
-        if (contactIndex !== -1) {
-            // Create a new array to avoid mutating the original read-only prop if it came from CMS (though usually it's just JSON)
-            layoutToRender = [
-                ...layoutToRender.slice(0, contactIndex),
-                facilitiesBlock,
-                ...layoutToRender.slice(contactIndex)
-            ];
-        } else {
-            layoutToRender = [...layoutToRender, facilitiesBlock];
-        }
-    }
 
     return (
         <main className="min-h-screen bg-white pt-20">

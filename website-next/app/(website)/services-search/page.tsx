@@ -16,7 +16,7 @@ const extractTextFromLexical = (node: any): string => {
     return node.children.map(extractTextFromLexical).join('');
   }
   if (node.root && node.root.children) {
-     return node.root.children.map(extractTextFromLexical).join('');
+    return node.root.children.map(extractTextFromLexical).join('');
   }
   return '';
 };
@@ -75,6 +75,7 @@ export default async function ServicesSearchPage() {
         depth: 1,
         limit: 100,
         locale: 'all',
+        sort: 'order',
       }),
     ]);
 
@@ -97,7 +98,7 @@ export default async function ServicesSearchPage() {
         const categoryId = typeof doc.category === 'object' ? doc.category?.id : doc.category;
         const categoryDoc = categoryDocs.find((c: any) => c.id === categoryId);
         const categoryImage = (categoryDoc?.image && typeof categoryDoc.image === 'object' ? categoryDoc.image.url : '') || '';
-        
+
         // Ensure image is never empty
         const imageUrl = doc.image?.url || doc.imageUrl || categoryImage || '/images/placeholder-service.svg';
 
@@ -142,7 +143,7 @@ export default async function ServicesSearchPage() {
             Khám phá các liệu trình chăm sóc sắc đẹp chuyên sâu được thiết kế riêng cho bạn.
           </p>
         </div>
-        
+
         <Suspense fallback={<div className="text-center py-12">Loading search...</div>}>
           <ServiceSearchFilter services={services} categories={categories} />
         </Suspense>

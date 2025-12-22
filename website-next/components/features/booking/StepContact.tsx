@@ -100,7 +100,7 @@ export function StepContact({ data, onChange, communicationChannels = [] }: Step
             <div className="space-y-2">
               <Label htmlFor="preferredCommunication" className="flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-ivy-primary" />
-                Kênh liên lạc ưu tiên <span className="text-red-500">*</span>
+                Kênh liên lạc ưu tiên
               </Label>
               <Select
                 value={data.preferredCommunication}
@@ -110,6 +110,9 @@ export function StepContact({ data, onChange, communicationChannels = [] }: Step
                   <SelectValue placeholder="Chọn kênh liên lạc" />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="phone">Điện thoại</SelectItem>
+                  <SelectItem value="zalo">Zalo</SelectItem>
+                  <SelectItem value="email">Email</SelectItem>
                   {communicationChannels?.map((channel) => (
                     <SelectItem key={channel.id} value={channel.id}>
                       {channel.name}

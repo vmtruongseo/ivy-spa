@@ -14,6 +14,8 @@ const DEFAULT_BEST_SELLERS: Service[] = [];
 interface BestSellerServicesProps {
   services?: Service[];
   categories?: ServiceCategory[];
+  title?: string;
+  subtitle?: string;
 }
 
 const getImageSrc = (src: string | { url: string }) => {
@@ -25,10 +27,15 @@ const getImageSrc = (src: string | { url: string }) => {
   return url;
 };
 
-export default function BestSellerServices({ services = [], categories = [] }: BestSellerServicesProps) {
+export default function BestSellerServices({
+  services = [],
+  categories = [],
+  title = "Trải Nghiệm <span class=\"text-ivy-primary\">Đẳng Cấp</span>",
+  subtitle = "Những liệu trình được yêu thích nhất tại IVY Beauty & Spa, mang lại hiệu quả vượt trội và sự hài lòng tuyệt đối."
+}: BestSellerServicesProps) {
   // Limit to 6 items
   const displayServices = services.slice(0, 6);
-  
+
   if (displayServices.length === 0) {
     return null;
   }
@@ -61,7 +68,7 @@ export default function BestSellerServices({ services = [], categories = [] }: B
       const cardWidth = carouselRef.current.children[0]?.clientWidth || 320;
       const gap = 24;
       const itemWidth = cardWidth + gap;
-      
+
       let newScrollLeft;
 
       if (direction === "left") {
@@ -84,7 +91,7 @@ export default function BestSellerServices({ services = [], categories = [] }: B
         left: newScrollLeft,
         behavior: "smooth",
       });
-      
+
       // Update active index after scroll (approximate)
       setTimeout(checkScroll, 300);
     }
@@ -95,7 +102,7 @@ export default function BestSellerServices({ services = [], categories = [] }: B
     if (carouselRef.current) {
       // If deltaX is present (trackpad), use it. Otherwise map deltaY to horizontal scroll
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      
+
       if (Math.abs(delta) > 10) {
         carouselRef.current.scrollLeft += delta;
         // Prevent default page scroll only if we are scrolling horizontally
@@ -109,7 +116,7 @@ export default function BestSellerServices({ services = [], categories = [] }: B
       const cardWidth = carouselRef.current.children[0]?.clientWidth || 320;
       const gap = 24;
       const itemWidth = cardWidth + gap;
-      
+
       carouselRef.current.scrollTo({
         left: index * itemWidth,
         behavior: "smooth",
@@ -126,12 +133,10 @@ export default function BestSellerServices({ services = [], categories = [] }: B
             <span className="text-ivy-gold">★</span>
             Dịch Vụ Nổi Bật
           </div>
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-ivy-ink dark:text-ivy-ink-dark mb-4">
-            Trải Nghiệm <span className="text-ivy-primary">Đẳng Cấp</span>
+          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-ivy-ink dark:text-ivy-ink-dark mb-4" dangerouslySetInnerHTML={{ __html: title }}>
           </h2>
           <p className="font-futura text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Những liệu trình được yêu thích nhất tại IVY Beauty & Spa, mang lại
-            hiệu quả vượt trội và sự hài lòng tuyệt đối.
+            {subtitle}
           </p>
         </div>
 
@@ -242,8 +247,8 @@ export default function BestSellerServices({ services = [], categories = [] }: B
                 onClick={() => scrollToindex(index)}
                 className={cn(
                   "w-2 h-2 rounded-full transition-all duration-300",
-                  activeIndex === index 
-                    ? "w-8 bg-ivy-primary" 
+                  activeIndex === index
+                    ? "w-8 bg-ivy-primary"
                     : "bg-gray-300 hover:bg-ivy-primary/50"
                 )}
                 aria-label={`Go to slide ${index + 1}`}

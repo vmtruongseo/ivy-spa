@@ -41,7 +41,7 @@ export async function createCategory(name: string) {
   try {
     // Simple slug generation
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-    
+
     const result = await payload.create({
       collection: 'categories',
       data: {
@@ -101,5 +101,31 @@ export async function deleteInstruction(id: string) {
   } catch (error) {
     console.error('Error deleting instruction:', error);
     throw error;
+  }
+}
+
+export async function bulkUpdateInstructions(ids: string[], data: any) {
+  const payload = await getPayloadClient();
+  try {
+    // We iterate because Payload's update operation with 'where' might be limited depending on db adapter
+    // AND we want to ensure we're updating specific IDs.
+    // For many items, a loop is acceptable. For huge datasets, we'd want a where `in` query.
+    // Using `payload.update` with `where: { id: { in: ids } }` is more efficient if supported.
+
+    // Attempt efficient bulk update if adapter supports it well, otherwise it will iterate internally or we loop.
+    // Payload `update` with `where` updates all matching documents.
+    const result = await payload.update({
+      collection: 'instructions',
+      where: {
+        id: { in: ids },
+      },
+      data,
+    });
+
+    revalidatePath('/webapp/content/instructions');
+    return { success: true, count: result.docs.length };
+  } catch (error) {
+    console.error('Error bulk updating instructions:', error);
+    return { success: false, error: 'Failed to bulk update instructions' };
   }
 }

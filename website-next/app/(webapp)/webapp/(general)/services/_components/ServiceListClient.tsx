@@ -161,6 +161,7 @@ export default function ServiceListClient({
               <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => handleFilter('category', 'all')}>All Categories</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleFilter('category', 'none')}>No Category</DropdownMenuItem>
               {categories.map((cat) => (
                 <DropdownMenuItem key={cat.id} onClick={() => handleFilter('category', cat.id)}>
                   {getLocalized(cat.name)}

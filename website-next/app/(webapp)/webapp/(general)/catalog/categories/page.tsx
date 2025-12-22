@@ -12,17 +12,33 @@ export const metadata: Metadata = {
 export default async function CategoriesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; limit?: string; type?: string }>;
 }) {
   const resolvedSearchParams = await searchParams;
   const page = Number(resolvedSearchParams?.page) || 1;
-  const limit = 10;
+  const limitParam = resolvedSearchParams?.limit;
+  const limit = limitParam === 'all' ? 0 : (Number(limitParam) || 10);
+  const typeFilter = resolvedSearchParams?.type;
   const payload = await getPayloadClient();
+
+  // Construct where query
+  const where: any = {};
+  if (typeFilter) {
+    if (typeFilter === 'service') {
+      where['or'] = [{ type: { equals: 'service' } }, { type: { equals: 'both' } }];
+    } else if (typeFilter === 'product') {
+      where['or'] = [{ type: { equals: 'product' } }, { type: { equals: 'both' } }];
+    } else if (typeFilter === 'both') {
+      where['type'] = { equals: 'both' };
+    }
+  }
 
   const categories = await payload.find({
     collection: 'categories',
-    limit,
-    page,
+    where,
+    limit: limitParam === 'all' ? 0 : limit,
+    page: limitParam === 'all' ? undefined : page,
+    pagination: limitParam !== 'all',
     depth: 1,
     sort: 'order',
   });

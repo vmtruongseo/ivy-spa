@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function InstructionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ 
+  searchParams: Promise<{
     page?: string;
     q?: string;
     filter?: string;
@@ -50,7 +50,27 @@ export default async function InstructionsPage({
     where,
   });
 
+  // Fetch services and categories for bulk assignment
+  const { docs: services } = await payload.find({
+    collection: 'services',
+    limit: 1000,
+    depth: 0,
+    select: { title: true, name: true },
+    where: { isInternal: { not_equals: true } }
+  });
+
+  const { docs: categories } = await payload.find({
+    collection: 'categories',
+    limit: 1000,
+    depth: 0,
+    select: { name: true },
+  });
+
   return (
-    <InstructionsList instructions={instructions} />
+    <InstructionsList
+      instructions={instructions}
+      allServices={services.map((s: any) => ({ id: s.id, label: s.title || s.name || s.id }))}
+      allCategories={categories.map((c: any) => ({ id: c.id, label: c.name || c.id }))}
+    />
   );
 }

@@ -532,6 +532,18 @@ export interface Service {
    */
   isInternal?: boolean | null;
   /**
+   * If unchecked, this service will be hidden from listings.
+   */
+  isActive?: boolean | null;
+  /**
+   * Show this service in featured sections.
+   */
+  isFeatured?: boolean | null;
+  /**
+   * Mark as a best-selling service.
+   */
+  isBestSeller?: boolean | null;
+  /**
    * Clinical services require EMR & Consent Forms. Wellness services are simplified.
    */
   classification: 'wellness' | 'clinical';
@@ -597,6 +609,10 @@ export interface Service {
    * Duration in minutes
    */
   duration: number;
+  /**
+   * Sort Order (0, 1, 2...)
+   */
+  order?: number | null;
   /**
    * Recommended frequency in weeks (for re-booking reminders)
    */
@@ -702,6 +718,10 @@ export interface Product {
    * If checked, this product (e.g., Medicine) will NOT appear on the public website.
    */
   isInternal?: boolean | null;
+  /**
+   * If unchecked, this product will be hidden from listings.
+   */
+  isActive?: boolean | null;
   sku?: string | null;
   barcode?: string | null;
   unit?: ('pcs' | 'ml' | 'g' | 'box' | 'set') | null;
@@ -826,6 +846,7 @@ export interface Location {
   name: string;
   type: 'physical' | 'virtual';
   isPrimary?: boolean | null;
+  order?: number | null;
   address?: {
     street?: string | null;
     city?: string | null;
@@ -846,6 +867,7 @@ export interface Location {
   image?: (string | null) | Media;
   mainImageCaption?: string | null;
   badge?: string | null;
+  status?: ('active' | 'maintenance' | 'inactive') | null;
   amenities?:
     | {
         icon: 'car' | 'wifi' | 'coffee' | 'accessibility' | 'utensils' | 'info';
@@ -5899,6 +5921,9 @@ export interface ServicesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   isInternal?: T;
+  isActive?: T;
+  isFeatured?: T;
+  isBestSeller?: T;
   classification?: T;
   capacityConfig?:
     | T
@@ -5921,6 +5946,7 @@ export interface ServicesSelect<T extends boolean = true> {
   imageUrl?: T;
   description?: T;
   duration?: T;
+  order?: T;
   frequency?: T;
   isFree?: T;
   isFirstTimeOnly?: T;
@@ -6055,6 +6081,7 @@ export interface ProductsSelect<T extends boolean = true> {
       };
   slug?: T;
   isInternal?: T;
+  isActive?: T;
   sku?: T;
   barcode?: T;
   unit?: T;
@@ -6223,6 +6250,7 @@ export interface LocationsSelect<T extends boolean = true> {
   name?: T;
   type?: T;
   isPrimary?: T;
+  order?: T;
   address?:
     | T
     | {
@@ -6247,6 +6275,7 @@ export interface LocationsSelect<T extends boolean = true> {
   image?: T;
   mainImageCaption?: T;
   badge?: T;
+  status?: T;
   amenities?:
     | T
     | {
@@ -10201,6 +10230,7 @@ export interface HomePage {
         type?: ('image' | 'video') | null;
         image?: (string | null) | Media;
         imageUrl?: string | null;
+        video?: (string | null) | Media;
         videoUrl?: string | null;
         title?: string | null;
         highlightText?: string | null;
@@ -10882,6 +10912,7 @@ export interface HomePageSelect<T extends boolean = true> {
         type?: T;
         image?: T;
         imageUrl?: T;
+        video?: T;
         videoUrl?: T;
         title?: T;
         highlightText?: T;

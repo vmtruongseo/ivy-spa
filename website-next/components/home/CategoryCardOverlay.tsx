@@ -1,8 +1,8 @@
 ﻿"use client";
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { ImageWithFallback } from '@/components/ui/image-with-fallback';
 import {
   ArrowRight,
   ChevronRight,
@@ -83,8 +83,9 @@ export function CategoryCardOverlay({
 
       {/* Background Image */}
       <div className="absolute inset-0 h-full w-full">
-        <Image
-          src={category.image || 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600&h=400&q=80&fit=crop'}
+        <ImageWithFallback
+          src={category.image || '/images/placeholder-category.svg'}
+          fallbackSrc="/images/placeholder-category.svg"
           alt={category.name.vi}
           fill
           className="object-cover transition-transform duration-700 group-hover/card:scale-110"

@@ -2,6 +2,11 @@ import React from 'react';
 import { getPayloadClient } from "@/lib/payload";
 import ProductListClient from './_components/ProductListClient';
 import { Metadata } from 'next';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { FolderOpen } from 'lucide-react';
+import { DataExportImport } from '@/components/ui/data-export-import';
+import { getAllProducts } from './actions';
 
 export const metadata: Metadata = {
   title: 'Products Management | IVY Webapp',
@@ -18,6 +23,7 @@ export default async function ProductsPage({
     filter?: string;
     limit?: string;
     sort?: string;
+    status?: string;
   }>;
 }) {
   const resolvedParams = await searchParams;
@@ -55,7 +61,19 @@ export default async function ProductsPage({
   }
 
   if (resolvedParams?.category) {
-    where['category'] = { equals: resolvedParams.category };
+    if (resolvedParams.category === 'none') {
+      where['category'] = { exists: false };
+    } else {
+      where['category'] = { equals: resolvedParams.category };
+    }
+  }
+
+  if (resolvedParams?.status) {
+    if (resolvedParams.status === 'active') {
+      where['isActive'] = { equals: true };
+    } else if (resolvedParams.status === 'inactive') {
+      where['isActive'] = { equals: false };
+    }
   }
 
   if (filter === 'low-stock') {
@@ -84,9 +102,23 @@ export default async function ProductsPage({
 
   return (
     <div className="h-[calc(100vh-6rem)] flex flex-col p-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 font-playfair">Products Catalog</h1>
-        <p className="text-gray-500">Manage your retail products and inventory items.</p>
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 font-playfair">Products Catalog</h1>
+          <p className="text-gray-500">Manage your retail products and inventory items.</p>
+        </div>
+        <div className="flex gap-2">
+          <DataExportImport
+            filename="products_export"
+            fetchData={getAllProducts}
+          />
+          <Link href="/webapp/products/categories">
+            <Button variant="outline">
+              <FolderOpen className="w-4 h-4 mr-2" />
+              Manage Categories
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <ProductListClient

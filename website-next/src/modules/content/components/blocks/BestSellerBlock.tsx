@@ -9,7 +9,7 @@ type BestSellerBlockProps = {
   subtitle?: string;
   services: {
     relationTo: 'services';
-    value: PayloadService | string; 
+    value: PayloadService | string;
   }[];
 };
 
@@ -27,5 +27,5 @@ export const BestSellerBlock: React.FC<BestSellerBlockProps> = (props) => {
     return mapPayloadToAppService(service as PayloadService);
   }).filter(Boolean) as Service[];
 
-  return <BestSellerServices services={mappedServices} />;
+  return <BestSellerServices services={mappedServices} title={props.title} subtitle={props.subtitle} />;
 };

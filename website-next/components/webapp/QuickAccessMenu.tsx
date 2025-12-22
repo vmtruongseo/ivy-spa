@@ -13,7 +13,8 @@ import {
     Gift,
     Ticket,
     Mail,
-    LayoutGrid
+    LayoutGrid,
+    FileText
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -35,6 +36,7 @@ const quickAccessCategories = [
             { label: "Staff", href: "/webapp/staff", icon: Users, desc: "Employee Schedule" },
             { label: "Client", href: "/webapp/customers", icon: User, desc: "Customer Database" },
             { label: "Consent Form", href: "/webapp/operations/consent-forms", icon: FileSignature, desc: "Digital Forms" },
+            { label: "Instructions", href: "/webapp/operations/instructions", icon: FileText, desc: "Pre/Post Care" },
             { label: "Product Inventory", href: "/webapp/inventory", icon: Package, desc: "Stock management" },
         ]
     },

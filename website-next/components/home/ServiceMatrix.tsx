@@ -32,20 +32,8 @@ export default function ServiceMatrix({ categories = [], imageAspectRatio }: Ser
   const [showAll, setShowAll] = useState(false);
 
   const sortedCategories = useMemo(() => {
-    // 1. Try to use provided categories
-    let cats = categories;
-    let validCats: ServiceCategory[] = [];
-
-    // If categories are provided, filter them to ensure they have services
-    if (cats.length > 0) {
-      validCats = cats.filter(c => c.services && c.services.length > 0);
-    }
-
-    // 2. Fallback to DEFAULT_CATEGORIES if provided categories are empty or invalid (no services)
-    if (validCats.length === 0) {
-      cats = DEFAULT_CATEGORIES;
-      validCats = [...cats]; // Use default categories as-is
-    }
+    // 1. Use provided categories, or fallback to DEFAULT_CATEGORIES
+    let validCats = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
 
     // Sort: Featured first, then by order (asc)
     return [...validCats].sort((a, b) => {
@@ -89,7 +77,7 @@ export default function ServiceMatrix({ categories = [], imageAspectRatio }: Ser
             Danh Mục <span className="text-ivy-primary">Dịch Vụ</span>
           </h2>
           <p className="font-futura text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            12 danh mục dịch vụ làm đẹp toàn diện với 60+ dịch vụ chuyên sâu,
+            {sortedCategories.length} danh mục dịch vụ làm đẹp toàn diện với {sortedCategories.reduce((sum, cat) => sum + (cat.services?.length || SERVICE_COUNTS[cat.id] || 5), 0)}+ dịch vụ chuyên sâu,
             đáp ứng mọi nhu cầu chăm sóc sắc đẹp của bạn.
           </p>
           <div className="mt-8">

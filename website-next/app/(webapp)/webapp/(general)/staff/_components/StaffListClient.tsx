@@ -4,7 +4,7 @@ import React, { useState, useTransition } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import {
   LayoutGrid, List as ListIcon, MoreHorizontal,
-  User, Phone, Mail, Star, Edit, Trash, Plus, Trash2
+  User, Phone, Mail, Star, Edit, Trash, Plus, Trash2, MapPin, Filter
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +13,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuLabel,
+  DropdownMenuSeparator
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent } from "@/components/ui/card";
 import SearchInput from "@/components/admin/SearchInput";
@@ -33,13 +35,15 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Staff as PayloadStaff, Location } from '@/payload-types';
 
 interface StaffListClientProps {
-  data: Staff[];
+  data: PayloadStaff[];
   totalPages: number;
   currentPage: number;
   totalItems?: number;
   itemsPerPage?: number;
+  locations?: Location[];
 }
 
 const getStaffName = (name: string | { vi: string; en: string } | undefined) => {
@@ -60,12 +64,25 @@ export default function StaffListClient({
   currentPage,
   totalItems = 0,
   itemsPerPage = 12,
+  locations = [],
 }: StaffListClientProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid'); // Default to grid for staff
   const [rowSelection, setRowSelection] = useState({});
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [isPending, startTransition] = useTransition();
+
+  const handleFilter = (type: string, value: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value === 'all') {
+      params.delete(type);
+    } else {
+      params.set(type, value);
+    }
+    params.set('page', '1');
+    router.push(`${window.location.pathname}?${params.toString()}`);
+  };
 
   const handleViewDetails = (id: string) => {
     router.push(`/webapp/staff/${id}`);
@@ -96,6 +113,26 @@ export default function StaffListClient({
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" title="Filter by Location">
+                <MapPin className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>Filter by Location</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => handleFilter('location', 'all')}>
+                All Locations
+              </DropdownMenuItem>
+              {locations.map((loc) => (
+                <DropdownMenuItem key={typeof loc === 'string' ? loc : loc.id} onClick={() => handleFilter('location', typeof loc === 'string' ? loc : loc.id)}>
+                  {typeof loc === 'string' ? 'Location' : loc.name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           {Object.keys(rowSelection).length > 0 && (
             <Button
               variant="destructive"
@@ -153,8 +190,8 @@ export default function StaffListClient({
               onClick={() => handleViewDetails(staff.id)}
             >
               <div className="aspect-square relative bg-gray-100 group">
-                {staff.avatar?.url ? (
-                  <Image src={staff.avatar.url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
+                {(staff.image as any)?.url ? (
+                  <Image src={(staff.image as any).url} alt={getStaffName(staff.name) || 'Staff'} fill className="object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-gray-300">
                     {getStaffName(staff.name)?.charAt(0) || 'S'}
@@ -175,8 +212,8 @@ export default function StaffListClient({
                 </div>
               </div>
               <CardContent className="p-4">
-                <h3 className="font-bold text-lg mb-1">{getStaffName(staff.name)}</h3>
-                <p className="text-sm text-ivy-primary font-medium mb-2">{getStaffTitle(staff.title)}</p>
+                <h3 className="font-bold text-lg mb-1">{getStaffName(staff.name as any)}</h3>
+                <p className="text-sm text-ivy-primary font-medium mb-2">{getStaffTitle(staff.title as any)}</p>
 
                 <div className="flex gap-1 flex-wrap mb-4">
                   {staff.roles?.map((role: any, idx) => (

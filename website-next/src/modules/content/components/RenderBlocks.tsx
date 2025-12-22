@@ -11,6 +11,7 @@ import { ContactAlternativeBlock } from './blocks/ContactAlternativeBlock';
 import { ContactFormBlock } from './blocks/ContactFormBlock';
 import { HeroSliderBlock } from './blocks/HeroSliderBlock';
 import { BestSellerBlock } from './blocks/BestSellerBlock';
+import { ContactSectionBlock } from './blocks/ContactSectionBlock';
 import { ServiceMatrixBlock } from './blocks/ServiceMatrixBlock';
 import { TestimonialsBlock } from './blocks/TestimonialsBlock';
 import { BlogPreviewBlock } from './blocks/BlogPreviewBlock';
@@ -83,6 +84,7 @@ const blockComponents = {
   'trackOrder': TrackOrderBlock,
   'section': SectionBlock,
   'facilities': FacilitiesBlock,
+  'contactSection': ContactSectionBlock,
 };
 
 type RenderBlocksProps = {

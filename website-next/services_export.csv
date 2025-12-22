@@ -1,0 +1,174 @@
+Category,Order,Name,Price,Duration,Slug,Description
+Professional Facials,10,Ivy’s Signature Facial,0,60,ivy-s-signature-facial,Category: Ivy’s Signature Facial
+Professional Facials,20,*90 mins,125,90,90-mins,Category: Ivy’s Signature Facial
+Professional Facials,30,Detox CO₂ Facial,0,60,detox-co-facial,Category: Detox CO₂ Facial
+Professional Facials,40,*90 mins,190,90,90-mins,Category: Detox CO₂ Facial
+Professional Facials,50,Lift & Tone Facial,0,60,lift-tone-facial,Category: Lift & Tone Facial
+Professional Facials,60,*90 mins,250,90,90-mins,Category: Lift & Tone Facial
+Professional Facials,70,Snow White Brightening Facial,0,60,snow-white-brightening-facial,Category: Snow White Brightening Facial
+Professional Facials,80,*90 mins,250,90,90-mins,Category: Snow White Brightening Facial
+Special Facial Treatments,10,HydraFacial,0,60,hydrafacial,Category: HydraFacial
+Special Facial Treatments,20,*90 mins,250,90,90-mins,Category: HydraFacial
+Special Facial Treatments,30,Nano Diamond Silk Facial,0,60,nano-diamond-silk-facial,Category: Nano Diamond Silk Facial
+Special Facial Treatments,40,*90 mins,250,90,90-mins,Category: Nano Diamond Silk Facial
+Special Facial Treatments,50,24K Pure Gold Facial,0,60,24k-pure-gold-facial,Category: 24K Pure Gold Facial
+Special Facial Treatments,60,*90 mins,290,90,90-mins,Category: 24K Pure Gold Facial
+Special Facial Treatments,70,Eye Collagen Treatment,0,60,eye-collagen-treatment,Category: Eye Collagen Treatment
+Special Facial Treatments,80,*60 mins,100,60,60-mins,Category: Eye Collagen Treatment
+Special Facial Treatments,90,Back Facial,0,60,back-facial,Category: Back Facial
+Special Facial Treatments,100,*90 mins,350,90,90-mins,Category: Back Facial
+Medical Skin Treatments,10,Skin Detox,0,60,skin-detox,Category: Skin Detox
+Medical Skin Treatments,20,*1 session,500,60,1-session,Category: Skin Detox
+Medical Skin Treatments,30,Skin Renewal Treatment,0,60,skin-renewal-treatment,Category: Skin Renewal Treatment
+Medical Skin Treatments,40,Skin Renewal Treatment Service,800,60,skin-renewal-treatment-service,Category: Skin Renewal Treatment
+Medical Skin Treatments,50,Melasma & Freckles Solution,0,60,melasma-freckles-solution,Category: Melasma & Freckles Solution
+Medical Skin Treatments,60,Melasma & Freckles Solution Service,2800,60,melasma-freckles-solution-service,Category: Melasma & Freckles Solution
+Medical Skin Treatments,70,Skin Tag & Mole Removal,0,60,skin-tag-mole-removal,Category: Skin Tag & Mole Removal
+Medical Skin Treatments,80,*Starting from,50,60,starting-from,Category: Skin Tag & Mole Removal
+Medical Skin Treatments,90,VIP Whitening Program,0,60,vip-whitening-program,Category: VIP Whitening Program
+Medical Skin Treatments,100,VIP Whitening Program Service,1800,60,vip-whitening-program-service,Category: VIP Whitening Program
+THE IVY Signature Package,10,"THE IVY Signature Package**:**$5,000 – $10,000",0,60,the-ivy-signature-package-5-000-10-000,"Treatment journey gives skin revolution. This fully personalized program combines top-tier medical technologies to dramatically transform your skin.
+*Built on science. Backed by results. Trusted by thousands.*"
+Skin Conditions – Advanced Treatments,10,Skin Detox,0,60,skin-detox,Category: Skin Detox
+Skin Conditions – Advanced Treatments,20,Skin Detox Service,500,60,skin-detox-service,Category: Skin Detox
+Skin Conditions – Advanced Treatments,30,Acne Scars & Blemish Revision,0,60,acne-scars-blemish-revision,Category: Acne Scars & Blemish Revision
+Skin Conditions – Advanced Treatments,40,*From,200,60,from,Category: Acne Scars & Blemish Revision
+Skin Conditions – Advanced Treatments,50,*Packages:,4000,60,packages,Category: Acne Scars & Blemish Revision
+Skin Conditions – Advanced Treatments,60,Back Acne & Folliculitis Solution,0,60,back-acne-folliculitis-solution,Category: Back Acne & Folliculitis Solution
+Skin Conditions – Advanced Treatments,70,*3 sessions,2500,60,3-sessions,Category: Back Acne & Folliculitis Solution
+Medical Aesthetic Injectable Services,10,Botulinum Toxin (botox®),0,60,botulinum-toxin-botox,Category: BOTULINUM TOXIN (BOTOX®)
+Medical Aesthetic Injectable Services,20,Botox,9.5,60,botox,Category: BOTULINUM TOXIN (BOTOX®)
+Medical Aesthetic Injectable Services,30,Botulinum Toxin (botox®) Item,80,60,botulinum-toxin-botox-item,Category: BOTULINUM TOXIN (BOTOX®)
+Medical Aesthetic Injectable Services,40,Dermal Fillers,0,60,dermal-fillers,Category: DERMAL FILLERS
+Medical Aesthetic Injectable Services,50,### Stylage,599,60,stylage,Category: DERMAL FILLERS
+Medical Aesthetic Injectable Services,60,### Juvederm,649,60,juvederm,Category: DERMAL FILLERS
+Medical Aesthetic Injectable Services,70,BIO Stimulators (collagen Stimulation),0,60,bio-stimulators-collagen-stimulation,Category: BIO STIMULATORS (COLLAGEN STIMULATION)
+Medical Aesthetic Injectable Services,80,Sculptra®,799,60,sculptra,Category: BIO STIMULATORS (COLLAGEN STIMULATION)
+Medical Aesthetic Injectable Services,90,Radiesse® – Biostimulator & Structural Filler,0,60,radiesse-biostimulator-structural-filler,Category: RADIESSE® – BIOSTIMULATOR & STRUCTURAL FILLER
+Medical Aesthetic Injectable Services,100,Radiesse®,799,60,radiesse,Category: RADIESSE® – BIOSTIMULATOR & STRUCTURAL FILLER
+Medical Aesthetic Injectable Services,110,PRP / PRF – Autologous Blood Therapy,0,60,prp-prf-autologous-blood-therapy,"PRP (Platelet-Rich Plasma) and PRF (Platelet-Rich Fibrin) are regenerative aesthetic treatments derived from the client’s **own blood**. Both therapies utilize platelets to promote tissue healing and skin rejuvenation.
+PRF is an advanced generation treatment**, offering superior benefits compared to PRP:
+* Formation of a natural **3D fibrin matrix
+* **Slow and sustained release** of growth factors
+* **No chemical anticoagulants**, reducing the risk of allergic reactions
+* Enhanced skin and tissue regeneration"
+Medical Aesthetic Injectable Services,120,PRP / PRF Pricing,400,60,prp-prf-pricing,PRP
+Medical Aesthetic Injectable Services,130,PRP / PRF Pricing Item,600,60,prp-prf-pricing-item,Category: PRP / PRF Pricing
+Medical Aesthetic Injectable Services,140,PRP / PRF Pricing Item,500,60,prp-prf-pricing-item,Category: PRP / PRF Pricing
+Medical Aesthetic Injectable Services,150,PRP / PRF Pricing Item,749,60,prp-prf-pricing-item,Category: PRP / PRF Pricing
+Medical Aesthetic Injectable Services,160,PRP FOR Hair Loss Treatment,0,60,prp-for-hair-loss-treatment,Category: PRP FOR HAIR LOSS TREATMENT
+Medical Aesthetic Injectable Services,170,PRP FOR Hair Loss Treatment Item,449,60,prp-for-hair-loss-treatment-item,Category: PRP FOR HAIR LOSS TREATMENT
+Medical Aesthetic Injectable Services,180,PRP FOR Hair Loss Treatment Item,649,60,prp-for-hair-loss-treatment-item,Category: PRP FOR HAIR LOSS TREATMENT
+Medical Aesthetic Injectable Services,190,PRF Under-eye Rejuvenation,0,60,prf-under-eye-rejuvenation,"PRF (Platelet-Rich Fibrin) under-eye rejuvenation is a safe autologous treatment that utilizes the patient’s own blood. After centrifugation (without anticoagulants), a fibrin-rich matrix containing platelets, white blood cells, and stem cells is obtained and injected or applied to the under-eye area.
+This treatment helps **reduce fine lines, dark circles, and acne scars** by stimulating collagen production and tissue regeneration, delivering natural and long-lasting results."
+Medical Aesthetic Injectable Services,200,Mechanism of Action,0,60,mechanism-of-action,"* Blood is drawn and centrifuged to obtain PRF, a biologically active fibrin matrix rich in growth factors
+* Growth factors are released gradually, stimulating collagen and elastin synthesis, angiogenesis, and skin cell renewal"
+Medical Aesthetic Injectable Services,210,Benefits for the Under-Eye Area,0,60,benefits-for-the-under-eye-area,"* Reduction of fine lines and wrinkles
+* Improvement of dark circles
+* Enhanced skin firmness and elasticity
+* Improvement of shallow acne scars"
+Medical Aesthetic Injectable Services,220,Advantages,0,60,advantages,"* Safe and biocompatible (autologous material)
+* Natural rejuvenation through the body’s self-repair mechanism
+* Long-lasting results, up to **1 year or longer"
+Medical Aesthetic Injectable Services,230,Results & Treatment Frequency,0,60,results-treatment-frequency,"* Visible improvement typically appears after **4–6 weeks
+* Regenerative effects continue over **6–9 months
+* Maintenance treatments may be recommended every **3–6 months**, depending on individual skin condition"
+Medical Aesthetic Injectable Services,240,BAP (bio Aesthetic Points),0,60,bap-bio-aesthetic-points,Category: BAP (BIO AESTHETIC POINTS)
+Medical Aesthetic Injectable Services,250,*Jalupro® or Profhilo®,799,60,jalupro-or-profhilo,Category: BAP (BIO AESTHETIC POINTS)
+Medical Aesthetic Injectable Services,260,Mesotherapy – Skin Rejuvenation Injections,0,60,mesotherapy-skin-rejuvenation-injections,Category: MESOTHERAPY – SKIN REJUVENATION INJECTIONS
+Medical Aesthetic Injectable Services,270,Vamp / Salmon DNA,690,60,vamp-salmon-dna,Category: MESOTHERAPY – SKIN REJUVENATION INJECTIONS
+Medical Aesthetic Injectable Services,280,Exosome Therapy,790,60,exosome-therapy,Category: MESOTHERAPY – SKIN REJUVENATION INJECTIONS
+Medical Aesthetic Injectable Services,290,HA / Peptides,659,60,ha-peptides,Category: MESOTHERAPY – SKIN REJUVENATION INJECTIONS
+Medical Aesthetic Injectable Services,300,FAT Dissolving Injections,0,60,fat-dissolving-injections,Category: FAT DISSOLVING INJECTIONS
+Medical Aesthetic Injectable Services,310,Double chin,339,60,double-chin,Category: FAT DISSOLVING INJECTIONS
+Medical Aesthetic Injectable Services,320,"Abdomen, arms",599,60,abdomen-arms,Category: FAT DISSOLVING INJECTIONS
+IV Therapy & Wellness Infusions,10,Vitamin Therapy (intravenous Nutrient Infusion),0,60,vitamin-therapy-intravenous-nutrient-infusion,Category: VITAMIN THERAPY (INTRAVENOUS NUTRIENT INFUSION)
+IV Therapy & Wellness Infusions,20,Multivitamins IV,219,60,multivitamins-iv,Category: VITAMIN THERAPY (INTRAVENOUS NUTRIENT INFUSION)
+IV Therapy & Wellness Infusions,30,Glutathione IV,250,60,glutathione-iv,Category: VITAMIN THERAPY (INTRAVENOUS NUTRIENT INFUSION)
+IV Therapy & Wellness Infusions,40,Biotin IV,219,60,biotin-iv,Category: VITAMIN THERAPY (INTRAVENOUS NUTRIENT INFUSION)
+IV Therapy & Wellness Infusions,50,Benefits OF IV Vitamin Therapy,0,60,benefits-of-iv-vitamin-therapy,"IV Vitamin Therapy has become increasingly popular worldwide among wellness and aesthetic enthusiasts. This advanced treatment delivers vitamins and essential nutrients **directly into the bloodstream**, allowing for **maximum absorption** and faster, more effective results compared to oral supplementation.
+Key benefits of IV Vitamin Therapy include:
+* Detoxification support
+* Increased energy levels
+* Anti-aging benefits
+* Immune system enhancement
+* Support in disease prevention
+* Whole-body cleansing
+* Support in reducing arterial blood clot formation
+* Relief from chronic fatigue"
+IV Therapy & Wellness Infusions,60,Glutathione IV – Skin Brightening & Anti-aging,0,60,glutathione-iv-skin-brightening-anti-aging,Category: GLUTATHIONE IV – SKIN BRIGHTENING & ANTI-AGING
+IV Therapy & Wellness Infusions,70,*Glutathione IV,250,60,glutathione-iv,Category: GLUTATHIONE IV – SKIN BRIGHTENING & ANTI-AGING
+IV Therapy & Wellness Infusions,80,What IS Biotin?,0,60,what-is-biotin,"Biotin, also known as **Vitamin H or Vitamin B7**, is a water-soluble vitamin essential for overall health. It plays a crucial role in **converting carbohydrates, fats, and proteins into energy**.
+Biotin also helps support:
+* Healthy hair, skin, and nails
+* Eye health
+* Liver function
+* Nervous system health
+* Hair strength and growth in cases of thinning or hair loss"
+XERF Skin Lifting,10,Full face,1500,60,full-face,Category: XERF SKIN LIFTING
+XERF Skin Lifting,20,Face \+ Neck,2000,60,face-neck,Category: XERF SKIN LIFTING
+XERF Skin Lifting,30,Half face,1100,60,half-face,Category: XERF SKIN LIFTING
+XERF Skin Lifting,40,####  Full face,3000,60,full-face,Category: XERF SKIN LIFTING
+XERF Skin Lifting,50,####  Face \+ Neck,3500,60,face-neck,Category: XERF SKIN LIFTING
+XERF Skin Lifting,60,####  Half face,2100,60,half-face,Category: XERF SKIN LIFTING
+Head SPA,10,IVY Oriental Head Spa** - **$120,0,60,ivy-oriental-head-spa-120,"Indulge in an Eastern-inspired renewal ritual.
+A botanical herbal shampoo merges with acupressure massage across the scalp, neck, shoulders, and back, followed by a lifting mini facial.
+More than just a treatment—it’s a sanctuary of stillness and restoration for both skin and spirit."
+Body Treatments,10,Full Body Scrub & Whitening,0,60,full-body-scrub-whitening,Category: Full Body Scrub & Whitening
+Body Treatments,20,*3 sessions,2400,60,3-sessions,Category: Full Body Scrub & Whitening
+Body Treatments,30,Underarm Odor & Brightening Therapy,0,60,underarm-odor-brightening-therapy,Category: Underarm Odor & Brightening Therapy
+Body Treatments,40,*3 sessions,1200,60,3-sessions,Category: Underarm Odor & Brightening Therapy
+Body Treatments,50,Keratosis Pilaris,0,60,keratosis-pilaris,Category: Keratosis Pilaris
+Body Treatments,60,Keratosis Pilaris Service,2500,60,keratosis-pilaris-service,Category: Keratosis Pilaris
+Sweden Relaxation Massage,10,Hot Stone Body Massage,60,30,hot-stone-body-massage,Category: Hot Stone Body Massage
+Sweden Relaxation Massage,20,60 min,100,60,60-min,Category: Hot Stone Body Massage
+Sweden Relaxation Massage,30,90 min,140,90,90-min,Category: Hot Stone Body Massage
+Sweden Relaxation Massage,40,120 min,180,120,120-min,Category: Hot Stone Body Massage
+Sweden Relaxation Massage,50,Herbal Foot Massage,60,30,herbal-foot-massage,Category: Herbal Foot Massage
+Sweden Relaxation Massage,60,60 min,100,60,60-min,Category: Herbal Foot Massage
+Sweden Relaxation Massage,70,Downsize Belly Sculpting Massage,160,60,downsize-belly-sculpting-massage,"Firm, tone, and detox. A focused abdominal massage stimulates circulation, supports internal cleansing, and defines the waistline. Ideal for postnatal care or targeted slimming."
+Permanent Makeup,10,Brows,0,60,brows,Category: Brows
+Permanent Makeup,20,*Ombre Shading,500,60,ombre-shading,Category: Brows
+Permanent Makeup,30,*Brows Correction,650,60,brows-correction,Category: Brows
+Permanent Makeup,40,*Combo Laser Removal & Correction,1000,60,combo-laser-removal-correction,Category: Brows
+Permanent Makeup,50,Lips,0,60,lips,Category: Lips
+Permanent Makeup,60,*Lip Tint / Shading,650,60,lip-tint-shading,Category: Lips
+Permanent Makeup,70,Eyeliner,0,60,eyeliner,Category: Eyeliner
+Permanent Makeup,80,*Top Liner,500,60,top-liner,Category: Eyeliner
+Permanent Makeup,90,*Bottom Liner,350,60,bottom-liner,Category: Eyeliner
+"Eyelash Extensions, Waxing & Laser Hair Removal",10,Eyelash Extensions,0,60,eyelash-extensions,*Volume – Definition – All-day glamour*
+"Eyelash Extensions, Waxing & Laser Hair Removal",20,Classic,150,60,classic,Category: EYELASH EXTENSIONS
+"Eyelash Extensions, Waxing & Laser Hair Removal",30,Volume,200,60,volume,Category: EYELASH EXTENSIONS
+"Eyelash Extensions, Waxing & Laser Hair Removal",40,Mega Volume,240,60,mega-volume,Category: EYELASH EXTENSIONS
+"Eyelash Extensions, Waxing & Laser Hair Removal",50,Lash Removal,35,60,lash-removal,Category: EYELASH EXTENSIONS
+"Eyelash Extensions, Waxing & Laser Hair Removal",60,Waxing,0,60,waxing,"*Smooth skin, perfectly defined*"
+"Eyelash Extensions, Waxing & Laser Hair Removal",70,Eyebrows,15,60,eyebrows,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",80,Upper Lip,12,60,upper-lip,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",90,Waxing - Half Legs,30,60,waxing-half-legs,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",100,Waxing - Full Arms,40,60,waxing-full-arms,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",110,Waxing - Chin,12,60,waxing-chin,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",120,Waxing - Full Legs,60,60,waxing-full-legs,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",130,Waxing - Half Arms,30,60,waxing-half-arms,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",140,Waxing - Back,45,60,waxing-back,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",150,Waxing - Underarms,20,60,waxing-underarms,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",160,Waxing - Full Face,45,60,waxing-full-face,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",170,Waxing - Brazilian,60,60,waxing-brazilian,Category: WAXING
+"Eyelash Extensions, Waxing & Laser Hair Removal",180,Laser Hair Removal,0,60,laser-hair-removal,"*Safe – Effective – No heat – Comfort – Long-lasting smoothness*
+Free consultation available."
+"Eyelash Extensions, Waxing & Laser Hair Removal",190,Laser Hair Removal - Lips,65,60,laser-hair-removal-lips,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",200,Laser Hair Removal - Chin,70,60,laser-hair-removal-chin,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",210,Laser Hair Removal - Full Face,165,60,laser-hair-removal-full-face,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",220,Laser Hair Removal - Chest,210,60,laser-hair-removal-chest,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",230,Laser Hair Removal - Lower Legs,155,60,laser-hair-removal-lower-legs,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",240,Laser Hair Removal - Underarms,105,60,laser-hair-removal-underarms,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",250,Laser Hair Removal - Full Arms,165,60,laser-hair-removal-full-arms,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",260,Laser Hair Removal - Brazilian,115,60,laser-hair-removal-brazilian,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",270,Laser Hair Removal - Bikini,165,60,laser-hair-removal-bikini,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",280,Laser Hair Removal - Full Legs,290,60,laser-hair-removal-full-legs,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",290,Full Body,425,60,full-body,Category: LASER HAIR REMOVAL
+"Eyelash Extensions, Waxing & Laser Hair Removal",300,Laser Hair Removal - Full Back,165,60,laser-hair-removal-full-back,Category: LASER HAIR REMOVAL
+Value Packages,10,01 | Combo 1 | Facial \+ Body Massage | 120 min |,190,120,01-combo-1-facial-body-massage-120-min,Category: VALUE PACKAGES
+Value Packages,20,02 03 | Combo 2 Combo 3 | Facial \+ Head Spa Facial \+ Foot Massage  | 120 min 120 min |,190,120,02-03-combo-2-combo-3-facial-head-spa-facial-foot-massage-120-min-120-min,Category: VALUE PACKAGES
+Value Packages,30,04 | Combo 4 | Head Spa \+ Body Massage  | 120 min |,190,120,04-combo-4-head-spa-body-massage-120-min,Category: VALUE PACKAGES
+Value Packages,40,05 | Combo 5 | Facial \+ Body \+ Head Spa   | 180 min |,280,180,05-combo-5-facial-body-head-spa-180-min,Category: VALUE PACKAGES
+Value Packages,50,06 | Combo 6 | Facial \+ Body \+ Foot \+ Head Spa  | 240 min |,360,240,06-combo-6-facial-body-foot-head-spa-240-min,Category: VALUE PACKAGES

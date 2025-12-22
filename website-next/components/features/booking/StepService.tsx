@@ -367,6 +367,19 @@ export function StepService({
                           )}
                         </div>
                       </div>
+                      {/* Category Name */}
+                      {service.categoryId && (() => {
+                        const category = categories.find(c => c.id === service.categoryId);
+                        if (category) {
+                          const catName = typeof category.name === 'string' ? category.name : category.name.vi;
+                          return (
+                            <p className="text-xs text-ivy-primary/70 mt-0.5 hidden md:block">
+                              {catName}
+                            </p>
+                          );
+                        }
+                        return null;
+                      })()}
                       <p className="text-xs text-gray-500 mt-0.5 md:hidden">
                         {service.duration} phút • {service.isFree ? 'Miễn phí' : formatCurrency(service.price, currency)}
                       </p>

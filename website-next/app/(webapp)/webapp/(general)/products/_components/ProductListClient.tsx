@@ -176,6 +176,12 @@ export default function ProductListClient({
               <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => handleFilterChange('all')}>All Categories</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => {
+                const params = new URLSearchParams(window.location.search);
+                params.set('category', 'none');
+                params.set('page', '1');
+                router.push(`${window.location.pathname}?${params.toString()}`);
+              }}>No Category</DropdownMenuItem>
               {categories.map((cat) => (
                 <DropdownMenuItem key={cat.id} onClick={() => {
                   const params = new URLSearchParams(window.location.search);

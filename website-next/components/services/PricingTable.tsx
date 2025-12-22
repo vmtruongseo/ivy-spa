@@ -154,28 +154,42 @@ export function PricingTable({ services = SERVICES, categories = CATEGORIES }: P
             return (
               <div key={category.id} className="bg-white rounded-sm border border-gray-100 overflow-hidden shadow-sm transition-all duration-300">
                 <div
-                  className="bg-gray-50 p-6 border-b border-gray-100 flex items-center justify-between cursor-pointer hover:bg-gray-100 transition-colors"
+                  className="bg-gray-50 p-4 md:p-6 border-b border-gray-100 cursor-pointer hover:bg-gray-100 transition-colors"
                   onClick={() => toggleCategory(category.id)}
                 >
-                  <div className="flex items-center gap-4">
-                    {getCategoryIcon(category.icon)}
-                    <h3 className="font-playfair text-2xl font-bold text-ivy-ink">
-                      {category.name.vi || 'Danh mục dịch vụ'}
-                    </h3>
-                    <span className="text-sm text-gray-500 font-futura bg-white px-3 py-1 rounded-full border border-gray-200">
-                      {category.services.length} dịch vụ
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="text-sm text-gray-500 font-futura hidden md:block">
-                      {category.description?.vi || ''}
+                  {/* Mobile & Desktop Layout */}
+                  <div className="flex items-start md:items-center justify-between gap-3">
+                    {/* Left: Icon + Title + Badge */}
+                    <div className="flex items-start md:items-center gap-3 flex-1 min-w-0">
+                      <div className="shrink-0 mt-1 md:mt-0">
+                        {getCategoryIcon(category.icon)}
+                      </div>
+                      <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-3 min-w-0">
+                        <h3 className="font-playfair text-lg md:text-2xl font-bold text-ivy-ink truncate">
+                          {category.name.vi || 'Danh mục dịch vụ'}
+                        </h3>
+                        <span className="text-xs md:text-sm text-gray-500 font-futura bg-white px-2 py-0.5 md:px-3 md:py-1 rounded-full border border-gray-200 whitespace-nowrap w-fit">
+                          {category.services.length} dịch vụ
+                        </span>
+                      </div>
                     </div>
-                    {isExpanded ? (
-                      <ChevronUp className="h-5 w-5 text-gray-400" />
-                    ) : (
-                      <ChevronDown className="h-5 w-5 text-gray-400" />
-                    )}
+
+                    {/* Right: Chevron */}
+                    <div className="shrink-0 flex items-center">
+                      {isExpanded ? (
+                        <ChevronUp className="h-5 w-5 text-gray-400" />
+                      ) : (
+                        <ChevronDown className="h-5 w-5 text-gray-400" />
+                      )}
+                    </div>
                   </div>
+
+                  {/* Description - Only on larger screens */}
+                  {category.description?.vi && (
+                    <p className="hidden lg:block text-sm text-gray-500 font-futura mt-3 pl-9 line-clamp-2">
+                      {category.description.vi}
+                    </p>
+                  )}
                 </div>
 
                 <div className={cn(

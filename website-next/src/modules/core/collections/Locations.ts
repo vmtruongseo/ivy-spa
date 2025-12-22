@@ -40,6 +40,13 @@ const Locations: CollectionConfig = {
       type: 'checkbox',
     },
     {
+      name: 'order',
+      type: 'number',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'address',
       type: 'group',
       fields: [
@@ -103,6 +110,19 @@ const Locations: CollectionConfig = {
       type: 'text',
       localized: true,
       label: 'Badge (e.g. Flagship Store)',
+    },
+    {
+      name: 'status',
+      type: 'select',
+      options: [
+        { label: 'Active', value: 'active' },
+        { label: 'Maintenance', value: 'maintenance' },
+        { label: 'Inactive', value: 'inactive' },
+      ],
+      defaultValue: 'active',
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'amenities',

@@ -84,57 +84,71 @@ export const HeroSliderBlock: React.FC<HeroSliderBlockProps> = async (props) => 
 
   const mappedSlides = slides.map((slide, index) => {
     // Logic to determine SRC based on type and type-specific fields
-    let src = '';
+    const getSrcForLocale = (locale: 'en' | 'vi') => {
+      // Helper to access localized or string value
+      const getVal = (val: any) => {
+        if (!val) return null;
+        if (typeof val === 'string') return val;
+        // Check for specific locale, fallback to other if not strict, but here we want specific
+        // Actually, Payload fallback might return EN for VI if VI is missing, depending on config.
+        // We will try specific locale first.
+        return val[locale] || val['en'] || val['vi'] || Object.values(val)[0] || '';
+      };
 
-    if (slide.type === 'image') {
-      // Check uploaded image first
-      if (typeof slide.image === 'object' && slide.image?.url) {
-        src = slide.image.url;
-      } else if (typeof slide.image === 'string' && slide.image) {
-        src = slide.image;
-      }
-      // Fallback to imageUrl (external URL) - can be localized object or string
-      if (!src && (slide as any).imageUrl) {
-        const imageUrl = (slide as any).imageUrl;
-        if (typeof imageUrl === 'string') {
-          src = imageUrl;
-        } else if (typeof imageUrl === 'object') {
-          // Handle localized: { en: "...", vi: "..." }
-          src = imageUrl.vi || imageUrl.en || '';
+      if (slide.type === 'image') {
+        // 1. Check uploaded image (Media object)
+        // slide.image might be object with id, url OR localized object { en: Media, vi: Media }
+        let mediaUrl = '';
+        if (slide.image) {
+          if ((slide.image as any)[locale]?.url) {
+            mediaUrl = (slide.image as any)[locale].url;
+          } else if ((slide.image as any).url) {
+            mediaUrl = (slide.image as any).url;
+          } else if (typeof slide.image === 'string') {
+            // ID string or URL string? Assuming URL if string, but typically it is Media object
+            mediaUrl = slide.image;
+          }
         }
-      }
-    } else if (slide.type === 'video') {
-      // Check videoUrl first (from config) - can be localized object or string
-      if (slide.videoUrl) {
-        if (typeof slide.videoUrl === 'string') {
-          src = slide.videoUrl;
-        } else {
-          // Handle localized: { en: "...", vi: "..." }
-          const localized = slide.videoUrl as { en?: string; vi?: string };
-          src = localized.vi || localized.en || '';
-        }
-      }
-      // Fallback to externalVideoUrl
-      if (!src && (slide as any).externalVideoUrl) {
-        const extVideo = (slide as any).externalVideoUrl;
-        if (typeof extVideo === 'string') {
-          src = extVideo;
-        } else if (typeof extVideo === 'object') {
-          src = extVideo.vi || extVideo.en || '';
-        }
-      }
-      // Fallback to video upload field
-      if (!src && slide.video) {
-        if (typeof slide.video === 'object' && slide.video?.url) {
-          src = slide.video.url;
-        } else if (typeof slide.video === 'string') {
-          src = slide.video;
-        }
-      }
+        if (mediaUrl) return mediaUrl;
 
-      // Debug log for video src
-      console.log('[HeroSliderBlock] Video slide src:', { type: slide.type, videoUrl: slide.videoUrl, extractedSrc: src });
-    }
+        // 2. Fallback to imageUrl (external)
+        if ((slide as any).imageUrl) {
+          const extUrl = getVal((slide as any).imageUrl);
+          if (extUrl) return extUrl;
+        }
+      } else if (slide.type === 'video') {
+        // 1. Check videoUrl (text)
+        if (slide.videoUrl) {
+          const vidUrl = getVal(slide.videoUrl);
+          if (vidUrl) return vidUrl;
+        }
+
+        // 2. Check externalVideoUrl (legacy text)
+        if ((slide as any).externalVideoUrl) {
+          const extVidUrl = getVal((slide as any).externalVideoUrl);
+          if (extVidUrl) return extVidUrl;
+        }
+
+        // 3. Check video upload (Media)
+        if (slide.video) {
+          let vidMediaUrl = '';
+          if ((slide.video as any)[locale]?.url) {
+            vidMediaUrl = (slide.video as any)[locale].url;
+          } else if ((slide.video as any).url) {
+            vidMediaUrl = (slide.video as any).url;
+          } else if (typeof slide.video === 'string') {
+            vidMediaUrl = slide.video;
+          }
+          if (vidMediaUrl) return vidMediaUrl;
+        }
+      }
+      return '';
+    };
+
+    const src = {
+      en: getSrcForLocale('en'),
+      vi: getSrcForLocale('vi')
+    };
 
     const alt = slide.type === 'image'
       ? (typeof slide.image === 'object' ? slide.image?.alt : slide.title)

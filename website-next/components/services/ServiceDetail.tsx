@@ -10,6 +10,7 @@ import { Container } from '@/components/ui/container';
 import { getServiceImage, DEFAULT_IMAGES } from '@/lib/image-fallback';
 import { ImageWithFallback } from '@/components/ui/image-with-fallback';
 import { useCurrency } from '@/components/features/finance/CurrencyContext';
+import { MarkdownText } from '@/components/ui/markdown-text';
 
 interface ServiceDetailProps {
   service: Service;
@@ -55,7 +56,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
             </h1>
 
             <p className="font-futura text-lg text-gray-600 mb-8 leading-relaxed max-w-xl">
-              {service.description?.[language]}
+              <MarkdownText text={service.description?.[language] || ''} />
             </p>
 
             <div className="flex flex-wrap items-center gap-8 mb-10 p-6 bg-ivy-body-bg rounded-sm border border-ivy-primary/10">

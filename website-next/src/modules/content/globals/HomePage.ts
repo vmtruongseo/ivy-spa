@@ -49,6 +49,15 @@ export const HomePage: GlobalConfig = {
           },
         },
         {
+          name: 'video',
+          type: 'upload',
+          relationTo: 'media',
+          localized: true,
+          admin: {
+            condition: (_, siblingData) => siblingData?.type === 'video',
+          },
+        },
+        {
           name: 'videoUrl',
           type: 'text',
           label: 'Video URL (Local or External)',

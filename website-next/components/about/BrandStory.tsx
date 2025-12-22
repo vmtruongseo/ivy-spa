@@ -4,11 +4,33 @@ import React, { useState } from 'react';
 import { Store, TrendingUp, Trophy, Zap, Sparkles, CheckCircle2, Calendar, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 
-const timelineData = [
+// Map string keys to Lucide icons
+const iconMap: Record<string, any> = {
+  store: Store,
+  trendingUp: TrendingUp,
+  trophy: Trophy,
+  zap: Zap,
+  sparkles: Sparkles,
+};
+
+export type BrandStoryProps = {
+  timeline?: {
+    year: string;
+    title: string;
+    description: string;
+    icon: string; // string key for icon
+    highlights?: string[];
+    current?: boolean;
+  }[];
+  title?: string;
+  subtitle?: string;
+};
+
+const DEFAULT_TIMELINE = [
   {
     year: '2017',
     title: 'Khởi Đầu Với Tâm Huyết',
-    icon: Store,
+    icon: 'store',
     description: 'IVY Beauty & Spa chính thức khai trương cơ sở đầu tiên tại Hải Phòng với đội ngũ 5 chuyên viên. Sứ mệnh: Mang đến dịch vụ làm đẹp chất lượng cao với công nghệ Hàn Quốc.',
     highlights: [
       'Diện tích 120m² tại trung tâm thành phố',
@@ -19,7 +41,7 @@ const timelineData = [
   {
     year: '2019',
     title: 'Mở Rộng Quy Mô',
-    icon: TrendingUp,
+    icon: 'trendingUp',
     description: 'Khai trương chi nhánh thứ 2 với diện tích gấp đôi. Bổ sung thêm dịch vụ phun xăm thẩm mỹ và chăm sóc da chuyên sâu. Đội ngũ tăng lên 18 nhân viên.',
     highlights: [
       'Diện tích 250m² với 10 phòng điều trị',
@@ -30,7 +52,7 @@ const timelineData = [
   {
     year: '2021',
     title: 'Gặt Hái Thành Công',
-    icon: Trophy,
+    icon: 'trophy',
     description: 'Nhận giải thưởng "Top 10 Spa Uy Tín Hải Phòng" và chứng nhận ISO 9001:2015. Tỷ lệ khách hàng quay lại đạt 92%, đánh giá trung bình 4.9/5 sao.',
     highlights: [
       '3 giải thưởng ngành làm đẹp',
@@ -41,7 +63,7 @@ const timelineData = [
   {
     year: '2023',
     title: 'Đầu Tư Công Nghệ',
-    icon: Zap,
+    icon: 'zap',
     description: 'Nâng cấp toàn bộ hệ thống thiết bị với công nghệ AI skin analysis và laser Pico thế hệ mới. Ra mắt hệ thống đặt lịch online và ứng dụng chăm sóc khách hàng.',
     highlights: [
       'Máy phân tích da AI VISIA',
@@ -52,7 +74,7 @@ const timelineData = [
   {
     year: '2024',
     title: 'Hiện Tại & Tương Lai',
-    icon: Sparkles,
+    icon: 'sparkles',
     description: 'Khai trương chi nhánh thứ 3 tại khu vực trung tâm. Đội ngũ 35+ chuyên viên giàu kinh nghiệm. Đang triển khai dự án franchising và mở rộng ra các tỉnh thành.',
     highlights: [
       '3 cơ sở với diện tích 800m²',
@@ -90,7 +112,8 @@ const testimonials = [
   }
 ];
 
-export default function BrandStory() {
+export default function BrandStory({ timeline, title, subtitle }: BrandStoryProps) {
+  const displayTimeline = timeline || DEFAULT_TIMELINE;
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const nextSlide = () => {
@@ -110,11 +133,10 @@ export default function BrandStory() {
             Hành Trình 8 Năm
           </span>
           <h2 className="text-4xl md:text-5xl font-playfair font-bold text-ivy-text mb-6">
-            Câu Chuyện <span className="text-ivy-gold">IVY Beauty & Spa</span>
+            {title ? <span dangerouslySetInnerHTML={{ __html: title }} /> : <>Câu Chuyện <span className="text-ivy-gold">IVY Beauty & Spa</span></>}
           </h2>
           <p className="text-lg text-gray-600 font-futura">
-            Từ một spa nhỏ đến thương hiệu làm đẹp y khoa uy tín hàng đầu, 
-            IVY luôn đặt chất lượng và sự hài lòng của khách hàng lên trên hết.
+            {subtitle || "Từ một spa nhỏ đến thương hiệu làm đẹp y khoa uy tín hàng đầu, IVY luôn đặt chất lượng và sự hài lòng của khách hàng lên trên hết."}
           </p>
         </div>
 
@@ -124,10 +146,10 @@ export default function BrandStory() {
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 transform md:-translate-x-1/2"></div>
 
           <div className="space-y-12">
-            {timelineData.map((item, index) => {
-              const Icon = item.icon;
+            {displayTimeline.map((item, index) => {
+              const Icon = iconMap[item.icon as keyof typeof iconMap] || Store;
               const isEven = index % 2 === 0;
-              
+
               return (
                 <div key={item.year} className={`relative flex flex-col md:flex-row ${isEven ? 'md:flex-row-reverse' : ''} items-start md:items-center`}>
                   {/* Timeline Dot */}
@@ -142,23 +164,25 @@ export default function BrandStory() {
                         </div>
                         <span className="text-2xl font-playfair font-bold text-ivy-gold">{item.year}</span>
                       </div>
-                      
+
                       <h3 className="text-xl font-playfair font-bold text-ivy-text mb-3">{item.title}</h3>
                       <p className="text-gray-600 mb-6 font-futura text-sm leading-relaxed">
                         {item.description}
                       </p>
-                      
-                      <ul className="space-y-2">
-                        {item.highlights.map((highlight, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
-                            <CheckCircle2 className="w-4 h-4 text-ivy-primary mt-0.5 flex-shrink-0" />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
+
+                      {item.highlights && item.highlights.length > 0 && (
+                        <ul className="space-y-2">
+                          {item.highlights.map((highlight, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
+                              <CheckCircle2 className="w-4 h-4 text-ivy-primary mt-0.5 flex-shrink-0" />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
-                  
+
                   {/* Empty space for the other side */}
                   <div className="hidden md:block w-1/2"></div>
                 </div>
@@ -189,7 +213,7 @@ export default function BrandStory() {
 
           <div className="max-w-4xl mx-auto relative">
             <div className="overflow-hidden">
-              <div 
+              <div
                 className="flex transition-transform duration-500 ease-in-out"
                 style={{ transform: `translateX(-${currentSlide * 100}%)` }}
               >
@@ -215,14 +239,14 @@ export default function BrandStory() {
             </div>
 
             {/* Controls */}
-            <button 
+            <button
               onClick={prevSlide}
               className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-gray-600 hover:text-ivy-primary hover:shadow-lg transition-all"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
-            <button 
+            <button
               onClick={nextSlide}
               className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-gray-600 hover:text-ivy-primary hover:shadow-lg transition-all"
               aria-label="Next testimonial"
@@ -236,9 +260,8 @@ export default function BrandStory() {
                 <button
                   key={index}
                   onClick={() => setCurrentSlide(index)}
-                  className={`w-2.5 h-2.5 rounded-full transition-all ${
-                    currentSlide === index ? 'bg-ivy-primary w-8' : 'bg-gray-300 hover:bg-gray-400'
-                  }`}
+                  className={`w-2.5 h-2.5 rounded-full transition-all ${currentSlide === index ? 'bg-ivy-primary w-8' : 'bg-gray-300 hover:bg-gray-400'
+                    }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
               ))}

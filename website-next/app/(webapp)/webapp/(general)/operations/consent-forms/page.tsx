@@ -44,6 +44,36 @@ export default async function ConsentFormsPage({
     console.log("Consent forms collection not found or empty");
   }
 
+  // Fetch all categories for lookup and bulk assignment
+  let allCategories: any[] = [];
+  try {
+    const { docs } = await payload.find({
+      collection: 'categories',
+      limit: 1000, // Increased limit for bulk assignment
+      depth: 0,
+      locale: 'all',
+      select: { name: true },
+    });
+    allCategories = docs;
+  } catch (e) {
+    console.log("Categories not found");
+  }
+
+  // Fetch all services for bulk assignment
+  let allServices: any[] = [];
+  try {
+    const { docs } = await payload.find({
+      collection: 'services',
+      limit: 1000,
+      depth: 0,
+      select: { title: true, name: true },
+      where: { isInternal: { not_equals: true } }
+    });
+    allServices = docs;
+  } catch (e) {
+    console.log("Services not found");
+  }
+
   return (
     <div className="space-y-6 p-6 h-[calc(100vh-6rem)] flex flex-col">
       <div className="flex justify-between items-center">
@@ -64,6 +94,8 @@ export default async function ConsentFormsPage({
           data={consentFormsData.docs}
           totalPages={consentFormsData.totalPages}
           currentPage={consentFormsData.page}
+          allCategories={allCategories.map((c: any) => ({ id: c.id, label: c.name || c.id }))}
+          allServices={allServices.map((s: any) => ({ id: s.id, label: s.title || s.name || s.id }))}
         />
       </div>
     </div>

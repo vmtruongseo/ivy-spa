@@ -1,5 +1,7 @@
 
-const { MongoClient } = require('mongodb');
+import { MongoClient } from 'mongodb';
+import dotenv from 'dotenv';
+dotenv.config();
 require('dotenv').config();
 
 const SOURCE_URI = process.env.DATABASE_URI || 'mongodb://localhost:27017/ivyspa-cms';

@@ -14,6 +14,7 @@ const __dirname = path.dirname(__filename)
 // Paths to JSON data
 const DATA_DIR = path.resolve(__dirname, '../../../Website/assets/data')
 const SERVICES_FILE = path.join(DATA_DIR, 'services.json')
+const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json')
 
 async function seedCategories() {
     console.log('🌱 Starting Service Categories seeding...')
@@ -47,74 +48,90 @@ async function seedCategories() {
 
     if (servicesData.categories) {
         for (const cat of servicesData.categories) {
+            // Use order from JSON if available, fallback to categoryMeta, then default 100
             const meta = categoryMeta[cat.id] || { order: 100, icon: 'Circle' }
-
-            const existing = await payload.find({
-                collection: 'categories',
-                where: { slug: { equals: cat.id } },
-            })
-
-            if (existing.docs.length > 0) {
-                // FORCE UPDATE existing with ALL new content (name, description, meta)
-                const catId = existing.docs[0].id
-
-                // Update VI locale
-                await payload.update({
-                    collection: 'categories',
-                    id: catId,
-                    data: {
-                        name: cat.name.vi,
-                        description: cat.description?.vi || '',
-                        order: meta.order,
-                        icon: meta.icon,
-                        type: 'service'
-                    } as any,
-                    locale: 'vi'
-                })
-
-                // Update EN locale
-                await payload.update({
-                    collection: 'categories',
-                    id: catId,
-                    data: {
-                        name: cat.name.en,
-                        description: cat.description?.en || ''
-                    } as any,
-                    locale: 'en'
-                })
-
-                console.log(`  - Updated Category: ${cat.name.en}`)
-            } else {
-                const newCat = await payload.create({
-                    collection: 'categories',
-                    data: {
-                        name: cat.name.vi,
-                        slug: cat.id,
-                        type: 'service',
-                        description: cat.description?.vi,
-                        order: meta.order,
-                        icon: meta.icon
-                    },
-                    locale: 'vi'
-                })
-
-                await payload.update({
-                    collection: 'categories',
-                    id: newCat.id,
-                    data: {
-                        name: cat.name.en,
-                        description: cat.description?.en
-                    },
-                    locale: 'en'
-                })
-
-                console.log(`  + Created Category: ${cat.name.en}`)
-            }
+            const effectiveOrder = cat.order ?? meta.order
+            await upsertCategory(payload, cat, { ...meta, order: effectiveOrder }, 'service')
         }
     }
 
-    console.log('✅ Service Categories seeding complete!')
+    // 3. Seed Product Categories
+    console.log('📂 Seeding Product Categories...')
+    const productsData = JSON.parse(fs.readFileSync(PRODUCTS_FILE, 'utf-8'))
+
+    if (productsData.categories) {
+        for (const cat of productsData.categories) {
+            const meta = { order: 100, icon: 'ShoppingBag' } // Default for products
+            await upsertCategory(payload, cat, meta, 'product')
+        }
+    }
+
+    console.log('✅ Service & Product Categories seeding complete!')
     process.exit(0)
+}
+
+async function upsertCategory(payload: any, cat: any, meta: any, type: 'service' | 'product') {
+    const existing = await payload.find({
+        collection: 'categories',
+        where: { slug: { equals: cat.id } },
+    })
+
+    if (existing.docs.length > 0) {
+        // FORCE UPDATE existing with ALL new content (name, description, meta)
+        const catId = existing.docs[0].id
+
+        // Update VI locale
+        await payload.update({
+            collection: 'categories',
+            id: catId,
+            data: {
+                name: cat.name.vi,
+                description: cat.description?.vi || '',
+                order: meta.order,
+                icon: meta.icon,
+                type: type
+            } as any,
+            locale: 'vi'
+        })
+
+        // Update EN locale
+        await payload.update({
+            collection: 'categories',
+            id: catId,
+            data: {
+                name: cat.name.en,
+                description: cat.description?.en || ''
+            } as any,
+            locale: 'en'
+        })
+
+        console.log(`  - Updated Category (${type}): ${cat.name.en}`)
+    } else {
+        const newCat = await payload.create({
+            collection: 'categories',
+            data: {
+                name: cat.name.vi,
+                slug: cat.id,
+                type: type,
+                description: cat.description?.vi,
+                order: meta.order,
+                icon: meta.icon
+            },
+            locale: 'vi'
+        })
+
+        await payload.update({
+            collection: 'categories',
+            id: newCat.id,
+            data: {
+                name: cat.name.en,
+                description: cat.description?.en
+            },
+            locale: 'en'
+        })
+
+        console.log(`  + Created Category (${type}): ${cat.name.en}`)
+    }
 }
 
 seedCategories().catch((err) => {

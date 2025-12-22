@@ -16,7 +16,7 @@ const Categories: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Content',
-    defaultColumns: ['name', 'type', 'order', 'isFeatured'],
+    defaultColumns: ['order', 'name', 'type', 'parent', 'isFeatured'],
   },
   access: {
     read: () => true,
@@ -97,7 +97,7 @@ const Categories: CollectionConfig = {
       type: 'relationship',
       relationTo: 'categories',
       admin: {
-        position: 'sidebar',
+        // Moved to main area
       },
       label: {
         en: 'Parent Category',

@@ -13,7 +13,7 @@ const Services: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Service Ops', // Changed from Content
-    defaultColumns: ['name', 'category', 'price', 'image'],
+    defaultColumns: ['order', 'name', 'category', 'price', 'image'],
     preview: (doc) => {
       return `${process.env.NEXT_PUBLIC_SERVER_URL}/services/${doc.slug}`
     },
@@ -21,7 +21,7 @@ const Services: CollectionConfig = {
   access: {
     read: ({ req: { user } }) => {
       if (user) return true;
-      
+
       return {
         or: [
           {
@@ -83,6 +83,36 @@ const Services: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: 'If checked, this service will NOT appear on the public website.',
+      },
+    },
+    {
+      name: 'isActive',
+      type: 'checkbox',
+      label: 'Active',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        description: 'If unchecked, this service will be hidden from listings.',
+      },
+    },
+    {
+      name: 'isFeatured',
+      type: 'checkbox',
+      label: 'Featured',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Show this service in featured sections.',
+      },
+    },
+    {
+      name: 'isBestSeller',
+      type: 'checkbox',
+      label: 'Best Seller',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Mark as a best-selling service.',
       },
     },
     {
@@ -204,6 +234,15 @@ const Services: CollectionConfig = {
       required: true,
       admin: {
         description: 'Duration in minutes',
+      },
+    },
+    {
+      name: 'order',
+      type: 'number',
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Sort Order (0, 1, 2...)',
       },
     },
     {
