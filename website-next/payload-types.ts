@@ -2148,6 +2148,12 @@ export interface Page {
           }
         | {
             title?: string | null;
+            locations?:
+              | {
+                  location?: (string | null) | Location;
+                  id?: string | null;
+                }[]
+              | null;
             description?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -2155,18 +2161,29 @@ export interface Page {
           }
         | {
             title?: string | null;
+            heading?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'contactMap';
           }
         | {
             title?: string | null;
+            heading?: string | null;
+            subheading?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'contactAlternative';
           }
         | {
             title?: string | null;
+            /**
+             * Legacy heading field (for compatibility)
+             */
+            heading?: string | null;
+            /**
+             * Legacy subheading field (for compatibility)
+             */
+            subheading?: string | null;
             description?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -2640,6 +2657,12 @@ export interface Page {
                           }
                         | {
                             title?: string | null;
+                            locations?:
+                              | {
+                                  location?: (string | null) | Location;
+                                  id?: string | null;
+                                }[]
+                              | null;
                             description?: string | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -2647,18 +2670,29 @@ export interface Page {
                           }
                         | {
                             title?: string | null;
+                            heading?: string | null;
                             id?: string | null;
                             blockName?: string | null;
                             blockType: 'contactMap';
                           }
                         | {
                             title?: string | null;
+                            heading?: string | null;
+                            subheading?: string | null;
                             id?: string | null;
                             blockName?: string | null;
                             blockType: 'contactAlternative';
                           }
                         | {
                             title?: string | null;
+                            /**
+                             * Legacy heading field (for compatibility)
+                             */
+                            heading?: string | null;
+                            /**
+                             * Legacy subheading field (for compatibility)
+                             */
+                            subheading?: string | null;
                             description?: string | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -3150,6 +3184,12 @@ export interface Block {
           }
         | {
             title?: string | null;
+            locations?:
+              | {
+                  location?: (string | null) | Location;
+                  id?: string | null;
+                }[]
+              | null;
             description?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -6716,6 +6756,12 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               title?: T;
+              locations?:
+                | T
+                | {
+                    location?: T;
+                    id?: T;
+                  };
               description?: T;
               id?: T;
               blockName?: T;
@@ -6724,6 +6770,7 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               title?: T;
+              heading?: T;
               id?: T;
               blockName?: T;
             };
@@ -6731,6 +6778,8 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               title?: T;
+              heading?: T;
+              subheading?: T;
               id?: T;
               blockName?: T;
             };
@@ -6738,6 +6787,8 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               title?: T;
+              heading?: T;
+              subheading?: T;
               description?: T;
               id?: T;
               blockName?: T;
@@ -7207,6 +7258,12 @@ export interface PagesSelect<T extends boolean = true> {
                             | T
                             | {
                                 title?: T;
+                                locations?:
+                                  | T
+                                  | {
+                                      location?: T;
+                                      id?: T;
+                                    };
                                 description?: T;
                                 id?: T;
                                 blockName?: T;
@@ -7215,6 +7272,7 @@ export interface PagesSelect<T extends boolean = true> {
                             | T
                             | {
                                 title?: T;
+                                heading?: T;
                                 id?: T;
                                 blockName?: T;
                               };
@@ -7222,6 +7280,8 @@ export interface PagesSelect<T extends boolean = true> {
                             | T
                             | {
                                 title?: T;
+                                heading?: T;
+                                subheading?: T;
                                 id?: T;
                                 blockName?: T;
                               };
@@ -7229,6 +7289,8 @@ export interface PagesSelect<T extends boolean = true> {
                             | T
                             | {
                                 title?: T;
+                                heading?: T;
+                                subheading?: T;
                                 description?: T;
                                 id?: T;
                                 blockName?: T;
@@ -7705,6 +7767,12 @@ export interface BlocksSelect<T extends boolean = true> {
           | T
           | {
               title?: T;
+              locations?:
+                | T
+                | {
+                    location?: T;
+                    id?: T;
+                  };
               description?: T;
               id?: T;
               blockName?: T;

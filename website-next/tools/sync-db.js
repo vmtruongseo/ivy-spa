@@ -1,84 +1,62 @@
-import { MongoClient } from 'mongodb';
-import { config } from 'dotenv';
 
-// Load env vars, prioritizing .env.local
-config({ path: '.env.local' });
-config({ path: '.env' });
+const { MongoClient } = require('mongodb');
+require('dotenv').config();
 
-async function syncDB() {
-    const args = process.argv.slice(2);
-    const sourceUri = args[0] || process.env.DATABASE_URI; // Default to local from env if not passed
-    const targetUri = args[1] || process.env.ATLAS_URI || process.env.MONGODB_URI;
+const SOURCE_URI = process.env.DATABASE_URI || 'mongodb://localhost:27017/ivyspa-cms';
+const DEST_URI = process.env.MONGODB_URI;
 
-    if (!sourceUri || !targetUri) {
-        console.error('❌ Error: Missing Connection URIs');
-        console.error('Usage: node tools/sync-db.js <source_uri> <target_uri>');
-        console.error('   OR set DATABASE_URI and ATLAS_URI (or MONGODB_URI) in .env');
-        console.log('Example: node tools/sync-db.js mongodb://localhost:27017/ivyspa-cms "mongodb+srv://user:pass@.../"');
-        process.exit(1);
-    }
+if (!DEST_URI) {
+    console.error('Error: MONGODB_URI (Atlas) not defined in .env');
+    process.exit(1);
+}
 
-    // Validate URIs simply
-    if (targetUri.includes('...')) {
-        console.error('❌ Error: It looks like you are using a placeholder "..." in your connection string.');
-        console.error('Please replace it with your actual MongoDB Atlas connection string.');
-        process.exit(1);
-    }
+async function sync() {
+    console.log('Starting DB Sync...');
+    console.log('Source:', SOURCE_URI);
+    console.log('Destination:', DEST_URI.split('@')[1]); // Hide credentials
 
-    console.log(`🚀 Starting Sync...`);
-    console.log(`FROM: ${sourceUri.split('@').pop()}`); // Log safely
-    console.log(`TO:   ${targetUri.split('@').pop()}`);
-
-    const sourceClient = new MongoClient(sourceUri);
-    const targetClient = new MongoClient(targetUri);
+    const srcClient = new MongoClient(SOURCE_URI);
+    const destClient = new MongoClient(DEST_URI);
 
     try {
-        await sourceClient.connect();
-        await targetClient.connect();
-        console.log('✅ Connected to both databases.');
+        await srcClient.connect();
+        console.log('Connected to Source');
+        await destClient.connect();
+        console.log('Connected to Destination');
 
-        const sourceDb = sourceClient.db();
-        const targetDb = targetClient.db(); // It will use the db name from URI
+        const srcDb = srcClient.db();
+        const destDb = destClient.db();
 
-        const collections = await sourceDb.listCollections().toArray();
+        const collections = await srcDb.listCollections().toArray();
 
         for (const col of collections) {
-            const colName = col.name;
-            if (colName.startsWith('system.')) continue;
+            if (col.name.startsWith('system.')) continue;
 
-            console.log(`📦 Syncing collection: ${colName}...`);
+            console.log(`Syncing collection: ${col.name}`);
+            const srcColl = srcDb.collection(col.name);
+            const destColl = destDb.collection(col.name);
 
-            const sourceCol = sourceDb.collection(colName);
-            const targetCol = targetDb.collection(colName);
-
-            // Get all documents
-            const docs = await sourceCol.find().toArray();
+            const docs = await srcColl.find().toArray();
 
             if (docs.length > 0) {
-                // Bulk write to target (upsert)
-                const bulkOps = docs.map(doc => ({
-                    replaceOne: {
-                        filter: { _id: doc._id },
-                        replacement: doc,
-                        upsert: true
-                    }
-                }));
-
-                const result = await targetCol.bulkWrite(bulkOps);
-                console.log(`   - Matched: ${result.matchedCount}, Modified: ${result.modifiedCount}, Upserted: ${result.upsertedCount}, Inserted: ${result.insertedCount}`);
+                // Clear destination
+                await destColl.deleteMany({});
+                // Insert
+                await destColl.insertMany(docs);
+                console.log(`  - Copied ${docs.length} documents.`);
             } else {
-                console.log(`   - Skipped (empty)`);
+                console.log(`  - Skipped (Empty)`);
             }
         }
 
-        console.log(`🎉 Sync Completed Successfully!`);
+        console.log('Sync Complete!');
 
     } catch (err) {
-        console.error('❌ Sync Failed:', err);
+        console.error('Sync Error:', err);
     } finally {
-        await sourceClient.close();
-        await targetClient.close();
+        await srcClient.close();
+        await destClient.close();
     }
 }
 
-syncDB();
+sync();

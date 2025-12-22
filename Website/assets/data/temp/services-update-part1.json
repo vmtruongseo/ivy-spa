@@ -1,0 +1,406 @@
+[
+    {
+        "category": "facial",
+        "name": {
+            "en": "Ivy's Signature Facial",
+            "vi": "Liệu Trình Chăm Sóc Da Ivy Signature"
+        },
+        "duration": 90,
+        "price": 125,
+        "description": {
+            "en": "A fully customized facial based on expert skin analysis. This treatment deeply cleanses, hydrates, and restores your skin’s natural glow. Ideal for all skin types looking for balanced, radiant skin.",
+            "vi": "Liệu trình chăm sóc da tùy chỉnh dựa trên phân tích da chuyên sâu. Làm sạch sâu, cấp ẩm và phục hồi vẻ rạng rỡ tự nhiên. Phù hợp cho mọi loại da cần cân bằng và sáng khỏe."
+        }
+    },
+    {
+        "category": "facial",
+        "name": {
+            "en": "Detox CO₂ Facial",
+            "vi": "Liệu Trình Thải Độc CO₂"
+        },
+        "duration": 90,
+        "price": 190,
+        "description": {
+            "en": "A skin detox powerhouse. CO₂ infusion removes toxins, targets acne-causing bacteria, and oxygenates the skin – leaving it visibly clearer, brighter, and refreshed.",
+            "vi": "Giải pháp thải độc da mạnh mẽ. CO₂ loại bỏ độc tố, diệt khuẩn mụn và cung cấp oxy cho da – mang lại làn da sạch, sáng và tươi mới."
+        }
+    },
+    {
+        "category": "facial",
+        "name": {
+            "en": "Lift & Tone Facial",
+            "vi": "Liệu Trình Nâng Cơ & Săn Chắc"
+        },
+        "duration": 90,
+        "price": 250,
+        "description": {
+            "en": "A non-invasive facial workout. Microcurrent lifts and tones facial muscles, while radiofrequency firms and tightens the skin. Reduces fine lines, boosts collagen, and restores youthful definition.",
+            "vi": "Bài tập không xâm lấn cho cơ mặt. Dòng điện vi mô nâng cơ, kết hợp sóng RF làm săn chắc da. Giảm nếp nhăn, tăng sinh collagen và định hình đường nét khuôn mặt."
+        }
+    },
+    {
+        "category": "facial",
+        "name": {
+            "en": "Snow White Brightening Facial",
+            "vi": "Liệu Trình Dưỡng Trắng Snow White"
+        },
+        "duration": 90,
+        "price": 250,
+        "description": {
+            "en": "Designed to combat dullness and uneven skin tone. Helps fade dark spots and acne marks, unveiling a brighter, more luminous complexion.",
+            "vi": "Giải pháp cho da xỉn màu. Làm mờ thâm nám, đốm nâu và mang lại làn da trắng sáng, rạng rỡ."
+        }
+    },
+    {
+        "category": "special-facial",
+        "name": {
+            "en": "HydraFacial",
+            "vi": "HydraFacial"
+        },
+        "duration": 90,
+        "price": 250,
+        "description": {
+            "en": "A multi-step treatment using advanced Vortex technology. Gently exfoliates, deeply extracts impurities, and infuses hydration for instantly smooth, radiant, healthy-looking skin.",
+            "vi": "Liệu trình đa bước sử dụng công nghệ Vortex tiên tiến. Tẩy da chết nhẹ nhàng, hút sạch tạp chất và cấp ẩm sâu cho làn da căng bóng, khỏe mạnh tức thì."
+        }
+    },
+    {
+        "category": "special-facial",
+        "name": {
+            "en": "Nano Diamond Silk Facial",
+            "vi": "Liệu Trình Nano Diamond Silk"
+        },
+        "duration": 90,
+        "price": 250,
+        "description": {
+            "en": "Nano diamond technology combined with bio-active serums helps reconnect broken collagen fibers, activate cell regeneration, enhance nutrient absorption, and increase skin elasticity.",
+            "vi": "Công nghệ kim cương nano kết hợp huyết thanh sinh học giúp nối liền sợi collagen gãy, tái tạo tế bào, tăng hấp thu dưỡng chất và độ đàn hồi da."
+        }
+    },
+    {
+        "category": "special-facial",
+        "name": {
+            "en": "24K Pure Gold Facial",
+            "vi": "Liệu Trình Vàng 24K Nguyên Chất"
+        },
+        "duration": 90,
+        "price": 290,
+        "description": {
+            "en": "An ultra-luxurious experience with 24K gold mask. Stimulates collagen production, firms the skin, boosts elasticity, and delivers a radiant “red-carpet” glow.",
+            "vi": "Trải nghiệm xa xỉ với mặt nạ vàng 24K. Kích thích collagen, săn chắc da, tăng đàn hồi và mang lại vẻ rạng rỡ như trên thảm đỏ."
+        }
+    },
+    {
+        "category": "special-facial",
+        "name": {
+            "en": "Eye Collagen Treatment",
+            "vi": "Trị Liệu Collagen Vùng Mắt"
+        },
+        "duration": 60,
+        "price": 100,
+        "description": {
+            "en": "Targets puffiness, dark circles, and fine lines. Collagen infusion revitalizes the delicate eye area, improves elasticity, and restores brightness.",
+            "vi": "Giảm bọng mắt, quầng thâm và nếp nhăn. Cung cấp collagen phục hồi vùng da mắt mỏng manh, tăng độ đàn hồi và độ sáng."
+        }
+    },
+    {
+        "category": "special-facial",
+        "name": {
+            "en": "Back Facial",
+            "vi": "Chăm Sóc Da Lưng"
+        },
+        "duration": 90,
+        "price": 350,
+        "description": {
+            "en": "A deep-cleansing and exfoliating treatment designed to address acne and congestion on the back. Clears pores, smooths texture, and refreshes the skin.",
+            "vi": "Làm sạch sâu và tẩy tế bào chết cho mụn lưng. Làm thông thoáng lỗ chân lông, mịn da và mang lại cảm giác tươi mới."
+        }
+    },
+    {
+        "category": "medical-treatment",
+        "name": {
+            "en": "Skin Detox (Medical)",
+            "vi": "Thải Độc Da Y Khoa"
+        },
+        "price": 500,
+        "sessions": 1,
+        "description": {
+            "en": "Hit reset on your skin. This deep-cleansing treatment flushes out toxins, unclogs pores, and reboots your skin’s health.",
+            "vi": "Khởi động lại làn da. Liệu trình làm sạch sâu này loại bỏ độc tố, thông thoáng lỗ chân lông và phục hồi sức khỏe làn da."
+        }
+    },
+    {
+        "category": "medical-treatment",
+        "name": {
+            "en": "Skin Renewal Treatment",
+            "vi": "Tái Tạo Da Toàn Diện"
+        },
+        "price": 800,
+        "priceMax": 1000,
+        "description": {
+            "en": "Say goodbye to dull, tired skin. This advanced treatment restores smoothness, bounce, and a healthy glow in just one session.",
+            "vi": "Tạm biệt làn da xỉn màu, mệt mỏi. Liệu trình phục hồi độ mịn màng, đàn hồi và vẻ tươi sáng chỉ sau một buổi."
+        }
+    },
+    {
+        "category": "medical-treatment",
+        "name": {
+            "en": "Melasma & Freckles Solution",
+            "vi": "Trị Nám & Tàn Nhang"
+        },
+        "price": 2800,
+        "sessions": 3,
+        "isPackage": true,
+        "description": {
+            "en": "Targeted, powerful, proven. Designed to break down stubborn pigmentation and melasma for clearer, more even-toned skin.",
+            "vi": "Giải pháp điều trị sắc tố hiệu quả. Đánh bay nám và tàn nhang cứng đầu, mang lại làn da đều màu, sáng mịn."
+        }
+    },
+    {
+        "category": "medical-treatment",
+        "name": {
+            "en": "Skin Tag & Mole Removal",
+            "vi": "Tẩy Nốt Ruồi & Mụn Thịt"
+        },
+        "price": 50,
+        "priceNote": {
+            "en": "Starting from",
+            "vi": "Giá từ"
+        },
+        "description": {
+            "en": "Quick, safe, and precise. Remove unwanted skin tags or moles with zero hassle and minimal downtime.",
+            "vi": "Nhanh chóng, an toàn và chính xác. Loại bỏ nốt ruồi hoặc mụn thịt không mong muốn mà không cần nghỉ dưỡng."
+        }
+    },
+    {
+        "category": "medical-treatment",
+        "name": {
+            "en": "VIP Whitening Program",
+            "vi": "Liệu Trình Tắm Trắng VIP"
+        },
+        "price": 1800,
+        "sessions": 3,
+        "isPackage": true,
+        "description": {
+            "en": "Turn up the radiance. This exclusive brightening series evens out skin tone, fades discoloration, and reveals a glowing, luminous complexion.",
+            "vi": "Bừng sáng làn da. Liệu trình dưỡng trắng độc quyền làm đều màu da, mờ thâm và mang lại vẻ trắng sáng rạng ngời."
+        }
+    },
+    {
+        "category": "medical-treatment",
+        "name": {
+            "en": "The Ivy Signature Package",
+            "vi": "Gói Điều Trị Ivy Signature"
+        },
+        "price": 5000,
+        "priceMax": 10000,
+        "isCustomizable": true,
+        "description": {
+            "en": "Treatment journey gives skin revolution. This fully personalized program combines top-tier medical technologies to dramatically transform your skin. Built on science. Backed by results.",
+            "vi": "Cuộc cách mạng cho làn da. Chương trình cá nhân hóa kết hợp công nghệ y khoa hàng đầu để thay đổi làn da toàn diện. Dựa trên khoa học và chứng minh bằng hiệu quả."
+        }
+    },
+    {
+        "category": "advanced-treatment",
+        "name": {
+            "en": "Skin Detox (Advanced)",
+            "vi": "Thải Độc Da Nâng Cao"
+        },
+        "price": 500,
+        "description": {
+            "en": "A skin-reset essential. This deep-purifying facial unclogs pores, detoxifies the skin, and rebalances oil production—leaving your skin clean, calm, and radiant.",
+            "vi": "Làm sạch sâu, giải độc da và cân bằng dầu - mang lại làn da sạch, dịu nhẹ và rạng rỡ."
+        }
+    },
+    {
+        "category": "advanced-treatment",
+        "name": {
+            "en": "Acne Scars & Blemish Revision",
+            "vi": "Trị Sẹo Mụn & Thâm"
+        },
+        "price": 200,
+        "priceNote": {
+            "en": "From",
+            "vi": "Từ"
+        },
+        "packageOptions": [
+            {
+                "sessions": "Package",
+                "price": 4000,
+                "priceMax": 6000
+            }
+        ],
+        "description": {
+            "en": "Designed for post-acne recovery, this corrective treatment fades scars, minimizes enlarged pores, and evens out tone for smooth, renewed skin.",
+            "vi": "Phục hồi sau mụn, làm mờ sẹo, thu nhỏ lỗ chân lông và làm đều màu da, mang lại bề mặt da mịn màng."
+        }
+    },
+    {
+        "category": "advanced-treatment",
+        "name": {
+            "en": "Back Acne & Folliculitis Solution",
+            "vi": "Trị Mụn Lưng & Viêm Nang Lông"
+        },
+        "price": 2500,
+        "priceMax": 4000,
+        "sessions": 3,
+        "description": {
+            "en": "A powerful protocol for stubborn body breakouts. Combining biological peels and modern light therapy, it clears active acne, soothes inflammation, and prevents future flare-ups.",
+            "vi": "Giải pháp mụn cơ thể. Kết hợp peel sinh học và ánh sáng trị liệu giúp sạch mụn, giảm viêm và ngăn ngừa tái phát."
+        }
+    },
+    {
+        "category": "injectables",
+        "name": {
+            "en": "Botulinum Toxin (Botox®)",
+            "vi": "Botox®"
+        },
+        "price": 9.5,
+        "priceUnit": "unit",
+        "description": {
+            "en": "Treatment Areas: Forehead lines, Glabellar lines, Brow lift, Nasal lines, Chin dimpling, Masseter reduction, Gummy smile ($80), Neck lines, Hyperhidrosis.",
+            "vi": "Vùng điều trị: Nếp nhăn trán, gian mày, nâng cung mày, vết chân chim, cằm, thon gọn hàm, cười hở lợi ($80), nếp nhăn cổ, trị tăng tiết mồ hôi."
+        }
+    },
+    {
+        "category": "injectables",
+        "name": {
+            "en": "Dermal Fillers",
+            "vi": "Tiêm Filler"
+        },
+        "price": 599,
+        "priceNote": {
+            "en": "Stylage $599/cc, Juvederm $649/cc",
+            "vi": "Stylage $599/cc, Juvederm $649/cc"
+        },
+        "description": {
+            "en": "Enhance sunken cheeks, lips, chin, tear troughs, nasolabial folds, temples, jawline, scars, forehead.",
+            "vi": "Làm đầy má hóp, môi, cằm, rãnh lệ, rãnh cười, thái dương, viền hàm, sẹo, trán."
+        }
+    },
+    {
+        "category": "injectables",
+        "name": {
+            "en": "Sculptra® - Bio Stimulator",
+            "vi": "Nâng Cơ Sinh Học Sculptra®"
+        },
+        "price": 799,
+        "description": {
+            "en": "Stimulates natural collagen production to restore volume and texture. Lasts up to 2 years. Areas: Face, Temples, Buttocks.",
+            "vi": "Kích thích tăng sinh collagen tự nhiên, phục hồi thể tích và kết cấu da. Hiệu quả đến 2 năm. Vùng: Mặt, Thái dương, Mông."
+        }
+    },
+    {
+        "category": "injectables",
+        "name": {
+            "en": "Radiesse® - Bio Stimulator",
+            "vi": "Radiesse® - Chất Làm Đầy & Kích Thích Collagen"
+        },
+        "price": 799,
+        "description": {
+            "en": "Structural filler and biostimulator. Areas: Face, Temples, Jawline, Neck, Hands, etc.",
+            "vi": "Chất làm đầy cấu trúc và kích thích sinh học. Vùng: Mặt, Thái dương, Viền hàm, Cổ, Tay, v.v."
+        }
+    },
+    {
+        "category": "injectables",
+        "name": {
+            "en": "PRP / PRF Therapy",
+            "vi": "Liệu Pháp Huyết Tương Giàu Tiểu Cầu (PRP/PRF)"
+        },
+        "price": 400,
+        "priceNote": {
+            "en": "PRP from $400, PRF from $500",
+            "vi": "PRP từ $400, PRF từ $500"
+        },
+        "description": {
+            "en": "Autologous blood therapy using your own platelets for rejuvenation. PRF offers superior regeneration with slow release growth factors. Treats face, under-eyes, hair loss.",
+            "vi": "Liệu pháp sử dụng tiểu cầu tự thân để trẻ hóa. PRF tái tạo vượt trội với yếu tố tăng trưởng giải phóng chậm. Trị liệu mặt, mắt, rụng tóc."
+        }
+    },
+    {
+        "category": "injectables",
+        "name": {
+            "en": "BAP (Bio Aesthetic Points)",
+            "vi": "Điểm Thẩm Mỹ Sinh Học (BAP)"
+        },
+        "price": 799,
+        "description": {
+            "en": "Jalupro® or Profhilo® injections for deep hydration and remodeling.",
+            "vi": "Tiêm Jalupro® hoặc Profhilo® để cấp ẩm sâu và tái tạo cấu trúc da."
+        }
+    },
+    {
+        "category": "injectables",
+        "name": {
+            "en": "Mesotherapy",
+            "vi": "Tiêm Vi Điểm (Mesotherapy)"
+        },
+        "price": 659,
+        "description": {
+            "en": "Skin rejuvenation injections. Vamp/Salmon DNA ($690), Exosomes ($790), HA/Peptides ($659).",
+            "vi": "Tiêm trẻ hóa da. Salmon DNA ($690), Exosomes ($790), HA/Peptides ($659)."
+        }
+    },
+    {
+        "category": "injectables",
+        "name": {
+            "en": "Fat Dissolving Injections",
+            "vi": "Tiêm Tan Mỡ"
+        },
+        "price": 339,
+        "description": {
+            "en": "Double chin ($339), Abdomen/Arms ($599).",
+            "vi": "Nọng cằm ($339), Bụng/Tay ($599)."
+        }
+    },
+    {
+        "category": "iv-therapy",
+        "name": {
+            "en": "Multivitamins IV",
+            "vi": "Truyền Vitamin Tổng Hợp"
+        },
+        "price": 219,
+        "description": {
+            "en": "Delivers essential vitamins directly into the bloodstream for max absorption.",
+            "vi": "Cung cấp vitamin thiết yếu trực tiếp vào máu để hấp thu tối đa."
+        }
+    },
+    {
+        "category": "iv-therapy",
+        "name": {
+            "en": "Glutathione IV",
+            "vi": "Truyền Trắng Glutathione"
+        },
+        "price": 250,
+        "description": {
+            "en": "Antioxidant therapy for skin brightening and anti-aging.",
+            "vi": "Liệu pháp chống oxy hóa giúp làm sáng da và chống lão hóa."
+        }
+    },
+    {
+        "category": "iv-therapy",
+        "name": {
+            "en": "Biotin IV",
+            "vi": "Truyền Biotin"
+        },
+        "price": 219,
+        "description": {
+            "en": "Supports hair growth, skin, and nail health.",
+            "vi": "Hỗ trợ mọc tóc, sức khỏe da và móng."
+        }
+    },
+    {
+        "category": "xerf-lifting",
+        "name": {
+            "en": "XERF Skin Lifting",
+            "vi": "Nâng Cơ XERF"
+        },
+        "price": 1500,
+        "priceMax": 2500,
+        "description": {
+            "en": "The Future of Non-Invasive Rejuvenation. No pain, no needles, no downtime. Immediate firming.",
+            "vi": "Tương lai của trẻ hóa không xâm lấn. Không đau, không kim, không nghỉ dưỡng. Săn chắc tức thì."
+        }
+    }
+]

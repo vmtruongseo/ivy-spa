@@ -1,0 +1,167 @@
+[
+    {
+        "id": "facial",
+        "name": {
+            "en": "Professional Facials",
+            "vi": "Chăm Sóc Da Chuyên Sâu"
+        },
+        "description": {
+            "en": "Deep Cleansing · Relaxation · Radiant Glow",
+            "vi": "Làm sạch sâu · Thư giãn · Bừng sáng làn da"
+        }
+    },
+    {
+        "id": "special-facial",
+        "name": {
+            "en": "Special Facial Treatments",
+            "vi": "Các Liệu Trình Da Mặt Đặc Biệt"
+        },
+        "description": {
+            "en": "Advanced targeted skin solutions",
+            "vi": "Các giải pháp da mặt chuyên sâu"
+        }
+    },
+    {
+        "id": "medical-treatment",
+        "name": {
+            "en": "Medical Skin Treatments",
+            "vi": "Điều Trị Da Y Khoa"
+        },
+        "description": {
+            "en": "Melasma · Acne · Aging · Total Skin Rejuvenation",
+            "vi": "Nám · Mụn · Lão hóa · Tái sinh toàn diện làn da"
+        }
+    },
+    {
+        "id": "advanced-treatment",
+        "name": {
+            "en": "Skin Conditions - Advanced Treatments",
+            "vi": "Điều Trị Các Vấn Đề Da Nâng Cao"
+        },
+        "description": {
+            "en": "For Acne · Scars · Oily Skin · Enlarged Pores",
+            "vi": "Mụn · Sẹo · Dầu thừa · Lỗ chân lông to"
+        }
+    },
+    {
+        "id": "injectables",
+        "name": {
+            "en": "Medical Aesthetic Injectable Services",
+            "vi": "Thẩm Mỹ Tiêm Y Khoa"
+        },
+        "description": {
+            "en": "Botox · Fillers · Biostimulators · PRP",
+            "vi": "Botox · Fillers · Biostimulators · PRP"
+        }
+    },
+    {
+        "id": "iv-therapy",
+        "name": {
+            "en": "IV Therapy & Wellness Infusions",
+            "vi": "Truyền Dưỡng Chất & Vitamin"
+        },
+        "description": {
+            "en": "Vitamins · Nutrients · Wellness",
+            "vi": "Vitamin · Dưỡng chất · Sức khỏe"
+        }
+    },
+    {
+        "id": "xerf-lifting",
+        "name": {
+            "en": "XERF Skin Lifting",
+            "vi": "Nâng Cơ XERF"
+        },
+        "description": {
+            "en": "Non-invasive Rejuvenation",
+            "vi": "Trẻ hóa không xâm lấn"
+        }
+    },
+    {
+        "id": "head-spa",
+        "name": {
+            "en": "Head Spa",
+            "vi": "Gội Đầu Dưỡng Sinh"
+        },
+        "description": {
+            "en": "Relaxation for Mind & Scalp",
+            "vi": "Thư giãn cho tâm trí & da đầu"
+        }
+    },
+    {
+        "id": "body-treatment",
+        "name": {
+            "en": "Body Treatments",
+            "vi": "Chăm Sóc Cơ Thể"
+        },
+        "description": {
+            "en": "Smooth · Brighten · Rejuvenate",
+            "vi": "Mịn màng · Sáng da · Trẻ hóa"
+        }
+    },
+    {
+        "id": "massage",
+        "name": {
+            "en": "Sweden Relaxation Massage",
+            "vi": "Massage Thư Giãn Thụy Điển"
+        },
+        "description": {
+            "en": "Release tension · Calm the mind",
+            "vi": "Giải tỏa căng thẳng · Thư giãn tâm trí"
+        }
+    },
+    {
+        "id": "pmu",
+        "name": {
+            "en": "Permanent Makeup (PMU)",
+            "vi": "Phun Xăm Thẩm Mỹ"
+        },
+        "description": {
+            "en": "Brows · Lips · Eyeliner",
+            "vi": "Chân mày · Môi · Mí mắt"
+        }
+    },
+    {
+        "id": "lashes",
+        "name": {
+            "en": "Eyelash Extensions",
+            "vi": "Nối Mi"
+        },
+        "description": {
+            "en": "Volume · Definition",
+            "vi": "Độ dày · Sắc nét"
+        }
+    },
+    {
+        "id": "waxing",
+        "name": {
+            "en": "Waxing",
+            "vi": "Waxing"
+        },
+        "description": {
+            "en": "Smooth skin",
+            "vi": "Da mịn màng"
+        }
+    },
+    {
+        "id": "laser-hair-removal",
+        "name": {
+            "en": "Laser Hair Removal",
+            "vi": "Triệt Lông Laser"
+        },
+        "description": {
+            "en": "Safe · Effective · Long-lasting",
+            "vi": "An toàn · Hiệu quả · Lâu dài"
+        }
+    },
+    {
+        "id": "packages",
+        "name": {
+            "en": "Value Packages",
+            "vi": "Gói Ưu Đãi"
+        },
+        "description": {
+            "en": "Curated experiences",
+            "vi": "Trải nghiệm được chọn lọc"
+        }
+    }
+]

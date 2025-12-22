@@ -1,0 +1,152 @@
+$(function () {
+    ArticleContentView.init();
+    ArticleContentView.initHover();
+    ArticleContentView.initBannerPopup();// Hiển thị banner popup tại bài viết
+    ArticleContentView.checkRatedArticle($('#ratingArea').data('id'));
+});
+const ArticleContentView = {
+    isSubmitted: false,
+    init: function () {
+
+        /**
+         * @Update: 27/02/2023 - Team Marketing nhờ sửa show ẩn hiện mục lục bài viết
+         * @link: https://work.1app.vn/lam-muc-luc-va-hieu-ung-cta-tren-trang-tin-tuc-nhanh.t503196.p5001?businessId=124
+         */
+        $('.showHideArticleSectionMenu').parent().parent().addClass('articleSectionMenuBox');
+        $('.showHideArticleSectionMenu').prev().text('Nội dung chính');
+        $('.showHideArticleSectionMenu').next().text('');
+        $('.showHideArticleSectionMenu strong').addClass('d-none');
+        /**
+         *	Show Ẩn/Hiện mục lục bài viết
+         *	@link: /mot-so-chieu-marketing-cho-san-pham-hieu-qua-n38241.html
+         * */
+        $('.showHideArticleSectionMenu').click(function(e) {
+            e.preventDefault();
+
+            var ct = $('.boxContentGuide');
+            $('.showHideArticleSectionMenu').toggleClass('active');
+            ct.toggle();
+        });
+
+        $(".nvn_table_of_contents_heading").click(function () {
+            $(this).next().slideToggle();
+        });
+
+        $(document).on('click','#ratingArea .starlist > span',function () {
+            var t = $(this),
+                dataPoint = t.data('point'),
+                id = $('#ratingArea').data('id');
+            $("#ratingArea .starlist > span").unbind('mouseenter mouseleave');
+            if(t.parents('.rated').length > 0){
+                return false;
+            }
+            if(ArticleContentView.isSubmitted) {
+                return false;
+            }
+
+            ArticleContentView.isSubmitted = true;
+            if (resultIp) {
+                AppAjax.post(
+                    '/social/rating/ratingarticle',
+                    {
+                        'ip': resultIp,
+                        'articleId': id,
+                        'point': dataPoint,
+                        'avg': 5
+                    },
+                    function (rs) {
+                        ArticleContentView.renderRatedStar(rs.data);
+                    }
+                );
+            }
+        });
+
+        $(document).on('click','#closeBanner',function (e){
+            e.preventDefault();
+            $('#bannerPopupArticleModal').modal('hide');
+        });
+    },
+    initHover: function(){
+        $("#ratingArea .starlist > span").hover(function() {
+            $(this).prevAll().addClass('checked').removeClass('grey');
+            $(this).addClass('checked').removeClass('grey');
+            $(this).nextAll().addClass('grey').removeClass('checked');
+        });
+    },
+    initBannerPopup: function (){
+        if($('#popupHome').length){
+            setTimeout(function(){
+                $('#myModal').modal('show');
+            }, 15000);
+        }
+    },
+    checkRatedArticle: function (articleId){
+        if(resultIp){
+            AppAjax.post(
+                '/social/rating/checkrated',
+                {
+                    'ip': resultIp,
+                    'articleId': articleId,
+                },
+                function (rs){
+                    ArticleContentView.renderRatedStar(rs.data);
+                }
+            );
+        }
+    },
+    renderRatedStar: function (data){
+        if(!$.isEmptyObject(data) && data.count > 1) {
+            //Do mặc đinh đếm là 1 nên check thêm điều kiện lớn hơn 1 mới ngắt không cho user thao tác nữa
+            if(data.point && data.point > 0) {
+                $("#ratingArea .starlist > span").unbind('mouseenter mouseleave');
+                $("#ratingArea").addClass('rated');
+            }
+            var rateValue = AppFuntions.roundFloatNumberNew(data.avg / data.count,1);
+
+            var span = '';
+            for (let i = 1; i <= rateValue; i++) {
+                span += '<span data-point="'+ i +'" class="fa fa-star checked"></span> ';
+            }
+            if(rateValue < 5){
+                for (let i = 5; rateValue < i; i--) {
+                    span += '<span data-point="'+ i +'" class="fa fa-star grey"></span> ';
+                }
+            }
+            $("#ratingArea .starlist").empty().html(span + " <b>"+rateValue+"/5</b> " + "(<b>"+ data.count +"</b> vote)");
+            if(data.point <= 0) {
+                setTimeout(function () {
+                    ArticleContentView.initHover();
+                }, 800);
+            }
+
+        }
+    },
+    isImgUrl: function(url) {
+        const img = new Image();
+        img.src = url;
+        return new Promise((resolve) => {
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+        });
+    }
+};
+
+$(window).on("load resize", function () {
+    let w = $(document).innerWidth();
+    if ($(".af").length > 0) {
+        let container = $(".container").outerWidth();
+        let wImg = 150;
+        if (w >= 1200 && w <= 1400){
+            wImg = 120;
+        }
+        if (w >= 1270) {
+            let left = (w / 2 - container / 2) - wImg;
+            let right = (w / 2 + container / 2) + 3;
+            $(".af.afl").css('left', left + 'px');
+            $(".af.afr").css('left', right + 'px');
+            $(".af").show();
+        } else {
+            $(".af").hide();
+        }
+    }
+});

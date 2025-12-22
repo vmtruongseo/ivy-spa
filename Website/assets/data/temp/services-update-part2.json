@@ -1,0 +1,252 @@
+[
+    {
+        "category": "head-spa",
+        "name": {
+            "en": "IVY Oriental Head Spa",
+            "vi": "Gội Đầu Dưỡng Sinh Ivy Oriental"
+        },
+        "duration": 90,
+        "price": 120,
+        "description": {
+            "en": "Indulge in an Eastern-inspired renewal ritual. Herbal shampoo, acupressure massage (scalp, neck, shoulders, back), and a lifting mini facial.",
+            "vi": "Nghi thức phục hồi phương Đông. Gội đầu thảo dược, massage bấm huyệt (đầu, cổ, vai, lưng) và facial nâng cơ mini."
+        }
+    },
+    {
+        "category": "body-treatment",
+        "name": {
+            "en": "Full Body Scrub & Whitening",
+            "vi": "Tẩy Tế Bào Chết & Dưỡng Trắng Toàn Thân"
+        },
+        "price": 2400,
+        "sessions": 3,
+        "isPackage": true,
+        "description": {
+            "en": "Reveal smoother, more luminous skin. Gentle exfoliation removes dull buildup, brightens tone, and revives your body.",
+            "vi": "Đánh thức làn da mịn màng, rạng rỡ. Tẩy tế bào chết nhẹ nhàng, làm sáng da và phục hồi cơ thể."
+        }
+    },
+    {
+        "category": "body-treatment",
+        "name": {
+            "en": "Underarm Odor & Brightening Therapy",
+            "vi": "Trị Thâm & Khử Mùi Vùng Dưới Cánh Tay"
+        },
+        "price": 1200,
+        "sessions": 3,
+        "isPackage": true,
+        "description": {
+            "en": "Neutralize odor and visibly lighten underarm skin with biological peeling and laser care.",
+            "vi": "Khử mùi và làm sáng vùng nách với peel sinh học và laser."
+        }
+    },
+    {
+        "category": "body-treatment",
+        "name": {
+            "en": "Keratosis Pilaris Treatment",
+            "vi": "Điều Trị Viêm Nang Lông"
+        },
+        "price": 2500,
+        "sessions": 3,
+        "isPackage": true,
+        "description": {
+            "en": "Target rough, bumpy skin (arms/thighs). Dissolves keratin buildup and improves ingrown hair.",
+            "vi": "Trị da sần sùi (tay/đùi). Loại bỏ sừng hóa và cải thiện lông mọc ngược."
+        }
+    },
+    {
+        "category": "massage",
+        "name": {
+            "en": "Hot Stone Body Massage",
+            "vi": "Massage Body Đá Nóng"
+        },
+        "price": 60,
+        "priceNote": {
+            "en": "30m $60, 60m $100, 90m $140, 120m $180",
+            "vi": "30p $60, 60p $100, 90p $140, 120p $180"
+        },
+        "description": {
+            "en": "Warm basalt stones melt away tension, paired with expert strokes to restore balance.",
+            "vi": "Đá nóng bazan làm tan biến căng thẳng, kết hợp kỹ thuật chuyên sâu phục hồi cân bằng."
+        }
+    },
+    {
+        "category": "massage",
+        "name": {
+            "en": "Herbal Foot Massage",
+            "vi": "Massage Chân Thảo Dược"
+        },
+        "price": 60,
+        "priceNote": {
+            "en": "30m $60, 60m $100",
+            "vi": "30p $60, 60p $100"
+        },
+        "description": {
+            "en": "Combines herbal compress and reflexology to relieve leg fatigue and promote circulation.",
+            "vi": "Kết hợp túi thảo dược và bấm huyệt giúp giảm mỏi chân và tăng tuần hoàn."
+        }
+    },
+    {
+        "category": "massage",
+        "name": {
+            "en": "Downsize Belly Sculpting Massage",
+            "vi": "Massage Giảm Mỡ Bụng"
+        },
+        "price": 160,
+        "description": {
+            "en": "Firm, tone, and detox. Stimulates circulation and defines the waistline.",
+            "vi": "Săn chắc, thon gọn và thải độc. Kích thích tuần hoàn và định hình vòng eo."
+        }
+    },
+    {
+        "category": "pmu",
+        "name": {
+            "en": "PMU Brows",
+            "vi": "Phun Xăm Chân Mày"
+        },
+        "price": 500,
+        "priceMax": 650,
+        "description": {
+            "en": "Ombre Shading ($500-650). Include 2 sessions. Correction services available.",
+            "vi": "Phun Ombre ($500-650). Bao gồm 2 buổi. Có dịch vụ sửa chân mày."
+        }
+    },
+    {
+        "category": "pmu",
+        "name": {
+            "en": "PMU Lips",
+            "vi": "Phun Môi Collagen"
+        },
+        "price": 650,
+        "description": {
+            "en": "Lip Tint / Shading. Adds a soft flush of color and definition.",
+            "vi": "Phun môi pha lê/collagen. Tạo màu sắc tươi tắn và đường nét tự nhiên."
+        }
+    },
+    {
+        "category": "pmu",
+        "name": {
+            "en": "PMU Eyeliner",
+            "vi": "Phun Mí Mở Tròng"
+        },
+        "price": 350,
+        "priceMax": 500,
+        "description": {
+            "en": "Top Liner ($500), Bottom Liner ($350).",
+            "vi": "Mí trên ($500), Mí dưới ($350)."
+        }
+    },
+    {
+        "category": "lashes",
+        "name": {
+            "en": "Eyelash Extensions",
+            "vi": "Nối Mi Nghệ Thuật"
+        },
+        "price": 150,
+        "priceNote": {
+            "en": "From",
+            "vi": "Từ"
+        },
+        "description": {
+            "en": "Classic $150, Volume $200, Mega Volume $240. Removal $35.",
+            "vi": "Classic $150, Volume $200, Mega Volume $240. Tháo mi $35."
+        }
+    },
+    {
+        "category": "waxing",
+        "name": {
+            "en": "Waxing Services",
+            "vi": "Dịch Vụ Waxing"
+        },
+        "price": 12,
+        "priceNote": {
+            "en": "From",
+            "vi": "Từ"
+        },
+        "description": {
+            "en": "Eyebrows $15, Lip/Chin $12, Underarms $20, Legs $30-60, Brazilian $60+, etc.",
+            "vi": "Chân mày $15, Môi/Cằm $12, Nách $20, Chân $30-60, Brazilian $60+, v.v."
+        }
+    },
+    {
+        "category": "laser-hair-removal",
+        "name": {
+            "en": "Laser Hair Removal",
+            "vi": "Triệt Lông Laser"
+        },
+        "price": 65,
+        "priceNote": {
+            "en": "From",
+            "vi": "Từ"
+        },
+        "description": {
+            "en": "Safe & Effective. Lips $65, Underarms $105, Bikini $165, Legs $155-290, Full Body $425.",
+            "vi": "An toàn & Hiệu quả. Môi $65, Nách $105, Bikini $165, Chân $155-290, Toàn thân $425."
+        }
+    },
+    {
+        "category": "packages",
+        "name": {
+            "en": "Combo 1: Facial + Body Massage",
+            "vi": "Combo 1: Facial + Massage Body"
+        },
+        "duration": 120,
+        "price": 190,
+        "description": {
+            "en": "Complete relaxation for face and body.",
+            "vi": "Thư giãn toàn diện cho mặt và cơ thể."
+        }
+    },
+    {
+        "category": "packages",
+        "name": {
+            "en": "Combo 2/3: Facial + Head Spa / Foot",
+            "vi": "Combo 2/3: Facial + Gội Đầu / Massage Chân"
+        },
+        "duration": 120,
+        "price": 190,
+        "description": {
+            "en": "Facial combined with Head Spa or Foot Massage.",
+            "vi": "Facial kết hợp Gội đầu dưỡng sinh hoặc Massage chân."
+        }
+    },
+    {
+        "category": "packages",
+        "name": {
+            "en": "Combo 4: Head Spa + Body Massage",
+            "vi": "Combo 4: Gội Đầu + Massage Body"
+        },
+        "duration": 120,
+        "price": 190,
+        "description": {
+            "en": "Relaxing Head Spa paired with Body Massage.",
+            "vi": "Gội đầu dưỡng sinh kết hợp Massage toàn thân."
+        }
+    },
+    {
+        "category": "packages",
+        "name": {
+            "en": "Combo 5: Facial + Body + Head Spa",
+            "vi": "Combo 5: Facial + Body + Gội Đầu"
+        },
+        "duration": 180,
+        "price": 280,
+        "description": {
+            "en": "The ultimate 3-hour indulgence.",
+            "vi": "Trải nghiệm thư giãn tuyệt đối 3 giờ."
+        }
+    },
+    {
+        "category": "packages",
+        "name": {
+            "en": "Combo 6: Facial + Body + Foot + Head Spa",
+            "vi": "Combo 6: Toàn Diện 4 Bước"
+        },
+        "duration": 240,
+        "price": 360,
+        "description": {
+            "en": "Full body restoration from head to toe (4 hours).",
+            "vi": "Phục hồi toàn diện từ đầu đến chân (4 giờ)."
+        }
+    }
+]

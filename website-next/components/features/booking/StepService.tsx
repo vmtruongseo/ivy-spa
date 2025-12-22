@@ -39,11 +39,11 @@ interface StepServiceProps {
   onRedeemClick?: () => void;
 }
 
-export function StepService({ 
-  selectedIds, 
-  onSelect, 
-  services, 
-  categories, 
+export function StepService({
+  selectedIds,
+  onSelect,
+  services,
+  categories,
   initialCategoryId,
   companionCount = 0,
   onCompanionChange,
@@ -55,9 +55,9 @@ export function StepService({
     const res = await fetch(url);
     return res.json();
   });
-  const currency = (typeof financeSettings?.currency === 'string') 
-      ? financeSettings.currency 
-      : (financeSettings?.currency?.code || 'CAD');
+  const currency = (typeof financeSettings?.currency === 'string')
+    ? financeSettings.currency
+    : (financeSettings?.currency?.code || 'CAD');
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>(initialCategoryId || "all");
@@ -74,7 +74,7 @@ export function StepService({
   const availableCategories = useMemo(() => {
     // Get all unique category IDs from services
     const usedCategoryIds = new Set(services.map(s => s.categoryId));
-    
+
     // Filter categories that exist in the used IDs set
     // Also ensure we handle potential ID mismatches (string vs number if any)
     return categories.filter(c => usedCategoryIds.has(c.id));
@@ -121,7 +121,7 @@ export function StepService({
               <span className="font-medium">Số người đi cùng:</span>
             </div>
             <div className="flex items-center gap-3">
-              <button 
+              <button
                 onClick={() => onCompanionChange(Math.max(0, companionCount - 1))}
                 className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white hover:border-ivy-primary transition-colors"
                 disabled={companionCount <= 0}
@@ -129,7 +129,7 @@ export function StepService({
                 -
               </button>
               <span className="w-8 text-center font-bold text-lg">{companionCount}</span>
-              <button 
+              <button
                 onClick={() => onCompanionChange(Math.min(5, companionCount + 1))}
                 className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white hover:border-ivy-primary transition-colors"
                 disabled={companionCount >= 5}
@@ -154,20 +154,20 @@ export function StepService({
 
           {/* Redeem Package Option */}
           <div className="flex justify-end">
-              <button 
-                  onClick={onRedeemClick}
-                  className="text-sm text-ivy-primary font-medium hover:underline flex items-center gap-1"
-              >
-                  <Gift className="w-4 h-4" />
-                  Bạn có gói liệu trình? Sử dụng ngay
-              </button>
+            <button
+              onClick={onRedeemClick}
+              className="text-sm text-ivy-primary font-medium hover:underline flex items-center gap-1"
+            >
+              <Gift className="w-4 h-4" />
+              Bạn có gói liệu trình? Sử dụng ngay
+            </button>
           </div>
 
           <div className="relative">
             <div className={cn(
               "flex gap-2 transition-all duration-300",
-              isExpanded 
-                ? "flex-wrap" 
+              isExpanded
+                ? "flex-wrap"
                 : "overflow-x-auto pb-2 scrollbar-hide pr-12"
             )}>
               <button
@@ -201,7 +201,7 @@ export function StepService({
                 );
               })}
             </div>
-            
+
             {/* Expand/Collapse Button */}
             <button
               onClick={() => setIsExpanded(!isExpanded)}
@@ -217,9 +217,17 @@ export function StepService({
         </div>
       </div>
 
-      {/* Service List */}
+      {/* Service List Header */}
+
       <div className="flex-1 overflow-y-auto min-h-[300px] pr-2">
-        <div className="grid grid-cols-1 gap-3">
+        {/* Table Header (Desktop) */}
+        <div className="hidden md:grid grid-cols-12 gap-4 px-4 py-3 bg-gray-50 border-y border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+          <div className="col-span-7">Dịch vụ</div>
+          <div className="col-span-3 text-center">Thời gian</div>
+          <div className="col-span-2 text-right">Giá</div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2">
           {/* Free Gift Card */}
           {freeGiftService && activeCategory === 'all' && !searchQuery && (
             <div className="mb-2 p-4 rounded-xl border border-rose-200 bg-gradient-to-r from-rose-50 to-white relative overflow-hidden group">
@@ -229,9 +237,9 @@ export function StepService({
               <div className="flex items-center gap-4 relative z-10">
                 <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-white border border-rose-100 shadow-sm">
                   {(() => {
-                    const imageUrl = 
-                      (typeof freeGiftService.image === 'string' ? freeGiftService.image : freeGiftService.image?.url) || 
-                      (freeGiftService as any).imageUrl || 
+                    const imageUrl =
+                      (typeof freeGiftService.image === 'string' ? freeGiftService.image : freeGiftService.image?.url) ||
+                      (freeGiftService as any).imageUrl ||
                       DEFAULT_IMAGES.service;
                     return (
                       <Image
@@ -260,8 +268,8 @@ export function StepService({
                     </h4>
                   </div>
                   <p className="text-xs text-gray-500 line-clamp-1 mb-2">
-                    {typeof freeGiftService.description === 'string' 
-                      ? freeGiftService.description 
+                    {typeof freeGiftService.description === 'string'
+                      ? freeGiftService.description
                       : (freeGiftService.description?.vi || 'Dành tặng khách hàng mới')}
                   </p>
                   <button
@@ -294,90 +302,85 @@ export function StepService({
                 key={service.id}
                 onClick={() => toggleService(service.id)}
                 className={cn(
-                  "flex items-center gap-4 p-4 rounded-xl border transition-all duration-200 text-left group hover:shadow-md w-full",
+                  "w-full text-left transition-all duration-200 group hover:shadow-sm", // Basic wrapper
+                  "rounded-lg border",
                   selectedIds.includes(service.id)
                     ? "border-ivy-primary bg-ivy-primary/5"
-                    : "border-gray-100 bg-white hover:border-ivy-primary/30"
+                    : "border-gray-100 bg-white hover:border-gray-200"
                 )}
               >
-                {/* Image */}
-                <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 border border-gray-100">
-                  {(() => {
-                    // Helper to get image URL
-                    const imageUrl = 
-                      (typeof service.image === 'string' ? service.image : service.image?.url) || 
-                      (service as any).imageUrl || 
-                      DEFAULT_IMAGES.service; // Always use fallback
+                <div className="md:grid md:grid-cols-12 md:gap-4 md:items-center p-3">
+                  {/* Column 1: Service Info (7 cols) */}
+                  <div className="flex items-start gap-3 md:col-span-7">
+                    {/* Checkbox visual */}
+                    <div className={cn(
+                      "w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors",
+                      selectedIds.includes(service.id) ? "bg-ivy-primary border-ivy-primary" : "border-gray-300 bg-white"
+                    )}>
+                      {selectedIds.includes(service.id) && <Check className="w-3.5 h-3.5 text-white" />}
+                    </div>
 
-                    return (
-                      <Image
-                        src={imageUrl}
-                        alt={typeof service.name === 'string' ? service.name : service.name.vi}
-                        fill
-                        className="object-cover"
-                        onError={(e) => {
-                          // Fallback on error
-                          const target = e.target as HTMLImageElement;
-                          // Prevent loop by checking if we're already using fallback
-                          if (target.src.includes(DEFAULT_IMAGES.service)) return;
-                          target.src = DEFAULT_IMAGES.service;
-                          target.srcset = DEFAULT_IMAGES.service;
-                        }}
-                      />
-                    );
-                  })()}
-                </div>
+                    {/* Image */}
+                    <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 border border-gray-100 hidden sm:block">
+                      {(() => {
+                        const imageUrl =
+                          (typeof service.image === 'string' ? service.image : service.image?.url) ||
+                          (service as any).imageUrl ||
+                          DEFAULT_IMAGES.service;
 
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex flex-col gap-1">
+                        return (
+                          <Image
+                            src={imageUrl}
+                            alt={typeof service.name === 'string' ? service.name : service.name.vi}
+                            fill
+                            className="object-cover"
+                            onError={(e) => {
+                              const target = e.target as HTMLImageElement;
+                              if (target.src.includes(DEFAULT_IMAGES.service)) return;
+                              target.src = DEFAULT_IMAGES.service;
+                              target.srcset = DEFAULT_IMAGES.service;
+                            }}
+                          />
+                        );
+                      })()}
+                    </div>
+
+                    <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h4 className={cn(
-                          "font-montserrat font-semibold text-sm md:text-base truncate pr-2",
-                          selectedIds.includes(service.id) ? "text-ivy-primary" : "text-gray-900"
+                          "font-medium text-sm text-gray-900",
+                          selectedIds.includes(service.id) && "text-ivy-primary"
                         )}>
                           {typeof service.name === 'string' ? service.name : service.name.vi}
                         </h4>
-                        {/* Badges */}
-                        <div className="flex items-center gap-1 flex-wrap">
+
+                        {/* Badges Inline */}
+                        <div className="flex items-center gap-1">
                           {service.isBestSeller && (
-                            <Badge variant="secondary" className="bg-amber-100 text-amber-700 hover:bg-amber-100 text-[10px] px-1.5 h-5 whitespace-nowrap border-amber-200">
-                              Best Seller
-                            </Badge>
-                          )}
-                          {service.isPopular && (
-                            <Badge variant="secondary" className="bg-blue-100 text-blue-700 hover:bg-blue-100 text-[10px] px-1.5 h-5 whitespace-nowrap border-blue-200">
-                              Hot
-                            </Badge>
-                          )}
-                          {(service as any).isNew && (
-                            <Badge variant="secondary" className="bg-green-100 text-green-700 hover:bg-green-100 text-[10px] px-1.5 h-5 whitespace-nowrap border-green-200">
-                              Mới
-                            </Badge>
+                            <Badge variant="secondary" className="bg-amber-100 text-amber-700 text-[10px] px-1 h-4 border-amber-200 rounded-sm">Best Seller</Badge>
                           )}
                           {/* Free Gift Badge */}
                           {((service as any).hasGift || (service as any).gift) && (
-                            <Badge variant="secondary" className="bg-rose-100 text-rose-700 hover:bg-rose-100 text-[10px] px-1.5 h-5 whitespace-nowrap border-rose-200 flex items-center gap-1">
-                              <Gift className="w-3 h-3" />
-                              Quà tặng
+                            <Badge variant="secondary" className="bg-rose-100 text-rose-700 text-[10px] px-1 h-4 border-rose-200 rounded-sm flex items-center gap-0.5">
+                              <Gift className="w-2.5 h-2.5" />Gift
                             </Badge>
                           )}
                         </div>
                       </div>
+                      <p className="text-xs text-gray-500 mt-0.5 md:hidden">
+                        {service.duration} phút • {service.isFree ? 'Miễn phí' : formatCurrency(service.price, currency)}
+                      </p>
                     </div>
-                    {selectedIds.includes(service.id) && (
-                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-ivy-primary text-white flex items-center justify-center mt-1">
-                        <Check className="w-3 h-3" />
-                      </div>
-                    )}
                   </div>
-                  
-                  <div className="flex items-center gap-3 text-xs md:text-sm text-gray-500 mt-1">
-                    <span>{service.duration} phút</span>
-                    <span className="w-1 h-1 rounded-full bg-gray-300" />
-                    <span className="font-medium text-ivy-primary">
-                      {service.isFree ? 'Miễn phí' : formatCurrency(service.price, currency)}
-                    </span>
+
+                  {/* Column 2: Duration (3 cols) */}
+                  <div className="hidden md:flex md:col-span-3 items-center justify-center text-sm text-gray-600">
+                    {service.duration} phút
+                  </div>
+
+                  {/* Column 3: Price (2 cols) */}
+                  <div className="hidden md:flex md:col-span-2 items-center justify-end font-medium text-gray-900 text-sm">
+                    {service.isFree ? <span className="text-ivy-primary">Miễn phí</span> : formatCurrency(service.price, currency)}
                   </div>
                 </div>
               </button>
@@ -396,7 +399,7 @@ export function StepService({
           <span className="text-gray-600">
             Đã chọn <strong className="text-ivy-primary">{selectedIds.length}</strong> dịch vụ
           </span>
-          <button 
+          <button
             onClick={() => onSelect([])}
             className="text-gray-400 hover:text-red-500 transition-colors"
           >

@@ -12,6 +12,18 @@ export const ContactAlternativeBlock: Block = {
       type: 'text',
       localized: true,
       defaultValue: 'Kênh Hỗ Trợ Khác'
-    }
+    },
+    {
+      name: 'heading',
+      type: 'text',
+      localized: true,
+      label: 'Heading',
+    },
+    {
+      name: 'subheading',
+      type: 'text',
+      localized: true,
+      label: 'Subheading',
+    },
   ],
 };

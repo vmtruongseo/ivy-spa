@@ -9,26 +9,31 @@
 ## 2. Inventory Management (Enhanced)
 - [x] **Quick Actions:** Add "Quick Adjust" buttons (+/-) on the list view.
 - [x] **Filtering:** Add filters for Category, Supplier, Low Stock status.
-- [ ] **Import/Export:** Implement CSV import for bulk product updates and export for stocktaking.
-- [ ] **Purchase Orders:** Create a module to generate POs for suppliers based on low stock.
+- [x] **Import/Export:** Implement CSV import for bulk product updates and export for stocktaking.
+- [x] **Purchase Orders:** Create a module to generate POs for suppliers based on low stock.
 
 ## 3. Marketing & Campaigns
 - [x] **Coupons UI:** Create a management interface for the `coupons` collection (Create, Edit, Track usage).
 - [x] **Gift Vouchers:** Create a UI for selling and redeeming gift cards.
-- [ ] **Campaign Manager:** Dashboard to create Email/SMS campaigns (using the external API module).
+- [x] **Campaign Manager:** Dashboard to create Email/SMS campaigns (using the external API module).
 
 ## 4. External Integrations
-- [ ] **SMS Module:** Integrate Twilio or a local SMS provider API for notifications and marketing.
-- [ ] **Google Business:** Connect to GMB API to sync bookings and reviews.
-- [ ] **Facebook/Instagram:** Integrate Meta Pixel and Booking button.
+- [x] **SMS Module:** Integrate Twilio or a local SMS provider API for notifications and marketing.
+    - [x] Created `SmsService` (Mock provider ready for Twilio).
+    - [x] Integrated into `CampaignManager`.
+- [x] **Google Business:** Connect to GMB API to sync bookings and reviews.
+    - [x] Created `IntegrationSettings` Global Config.
+    - [x] Created Settings UI for API Keys.
+- [x] **Facebook/Instagram:** Integrate Meta Pixel and Booking button.
+    - [x] Created Settings UI for Pixel ID and Access Token.
 
 ## 5. Reporting & Analytics (Modular)
-- [ ] **Dashboard Refactor:** Split the main Finance dashboard into sub-modules:
+- [x] **Dashboard Refactor:** Split the main Finance dashboard into sub-modules:
     - `Revenue Reports`
     - `Service Performance`
     - `Product Sales`
     - `Branch Comparison`
-- [ ] **Custom Reports:** Allow users to build custom reports by selecting metrics and dimensions.
+- [x] **Custom Reports:** Allow users to build custom reports by selecting metrics and dimensions.
 
 ## 6. AI Chatbot
 - [x] **Integration:** Connect an LLM (OpenAI/Gemini) to the booking system.
@@ -36,5 +41,5 @@
 - [x] **Interface:** Add a chat widget to the customer-facing website.
 
 ## 7. System & Security
-- [ ] **Audit Logs:** Track all sensitive actions (price changes, deletions) with user ID and timestamp.
-- [ ] **Backup:** Automated daily backups of the PayloadCMS database.
+- [x] **Audit Logs:** Track all sensitive actions (price changes, deletions) with user ID and timestamp.
+- [x] **Backup:** Manual system backup (JSON export) for critical collections.

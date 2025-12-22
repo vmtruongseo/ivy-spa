@@ -14,7 +14,7 @@ interface SlideData {
 
 export async function addToHomeSlider(data: SlideData) {
   const payload = await getPayloadClient();
-  
+
   try {
     // 1. Fetch current Home Page data
     const homePage = await payload.findGlobal({
@@ -58,13 +58,81 @@ export async function updateHomeSlider(data: any) {
   const payload = await getPayloadClient();
 
   try {
+    // Extract locale-specific data for slides
+    const slidesForEn = data.heroSlides.map((slide: any) => {
+      const result: any = { ...slide };
+      // Handle localized text fields - extract 'en' value
+      for (const key of ['title', 'description', 'highlightText', 'imageUrl', 'videoUrl']) {
+        if (result[key] && typeof result[key] === 'object' && (result[key].en !== undefined || result[key].vi !== undefined)) {
+          result[key] = result[key].en ?? null;
+        }
+      }
+      // Handle localized image upload - extract 'en' value
+      if (result.image && typeof result.image === 'object' && (result.image.en !== undefined || result.image.vi !== undefined)) {
+        result.image = result.image.en ?? null;
+      }
+      // Handle nested actions
+      if (result.primaryAction) {
+        for (const key of ['label', 'url']) {
+          if (result.primaryAction[key] && typeof result.primaryAction[key] === 'object') {
+            result.primaryAction[key] = result.primaryAction[key].en ?? null;
+          }
+        }
+      }
+      if (result.secondaryAction) {
+        for (const key of ['label', 'url']) {
+          if (result.secondaryAction[key] && typeof result.secondaryAction[key] === 'object') {
+            result.secondaryAction[key] = result.secondaryAction[key].en ?? null;
+          }
+        }
+      }
+      return result;
+    });
+
+    const slidesForVi = data.heroSlides.map((slide: any) => {
+      const result: any = { ...slide };
+      // Handle localized text fields - extract 'vi' value
+      for (const key of ['title', 'description', 'highlightText', 'imageUrl', 'videoUrl']) {
+        if (result[key] && typeof result[key] === 'object' && (result[key].en !== undefined || result[key].vi !== undefined)) {
+          result[key] = result[key].vi ?? null;
+        }
+      }
+      // Handle localized image upload - extract 'vi' value
+      if (result.image && typeof result.image === 'object' && (result.image.en !== undefined || result.image.vi !== undefined)) {
+        result.image = result.image.vi ?? null;
+      }
+      // Handle nested actions
+      if (result.primaryAction) {
+        for (const key of ['label', 'url']) {
+          if (result.primaryAction[key] && typeof result.primaryAction[key] === 'object') {
+            result.primaryAction[key] = result.primaryAction[key].vi ?? null;
+          }
+        }
+      }
+      if (result.secondaryAction) {
+        for (const key of ['label', 'url']) {
+          if (result.secondaryAction[key] && typeof result.secondaryAction[key] === 'object') {
+            result.secondaryAction[key] = result.secondaryAction[key].vi ?? null;
+          }
+        }
+      }
+      return result;
+    });
+
+    // Update EN locale
     await payload.updateGlobal({
       slug: 'home-page',
-      data: {
-        heroSlides: data.heroSlides,
-      },
-      locale: 'all', // Enable localized updates
+      data: { heroSlides: slidesForEn },
+      locale: 'en',
     });
+
+    // Update VI locale
+    await payload.updateGlobal({
+      slug: 'home-page',
+      data: { heroSlides: slidesForVi },
+      locale: 'vi',
+    });
+
     revalidatePath('/webapp/content/home-slider');
     revalidatePath('/');
     return { success: true };

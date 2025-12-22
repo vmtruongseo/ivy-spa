@@ -139,12 +139,12 @@ function SortableSlide({
 
                 <div className="space-y-2">
                   <Label className="flex items-center gap-2">
-                    Subtitle <Globe className="w-3 h-3 text-gray-400" />
+                    Highlight Text <Globe className="w-3 h-3 text-gray-400" />
                   </Label>
                   <Input
-                    value={getLoc(slide.subtitle)}
-                    onChange={(e) => handleUpdateSlide(index, 'subtitle', e.target.value, true)}
-                    placeholder="Slide Subtitle"
+                    value={getLoc(slide.highlightText)}
+                    onChange={(e) => handleUpdateSlide(index, 'highlightText', e.target.value, true)}
+                    placeholder="Colored highlight text"
                   />
                 </div>
 
@@ -430,15 +430,32 @@ export default function HomeSliderEditor({ initialData }: HomeSliderEditorProps)
     setIsSaving(true);
     try {
       const slidesToSave = slides.map(slide => {
+        const extractId = (val: any): string | null => {
+          if (!val) return null;
+          if (typeof val === 'string') return val;
+          if (typeof val === 'number') return String(val);
+          if (typeof val === 'object') {
+            // Handle Media object with id field
+            if (val.id) return typeof val.id === 'string' ? val.id : String(val.id);
+            // Handle case where object has no id (invalid)
+            return null;
+          }
+          return null;
+        };
+
         const processImage = (imgField: any) => {
           if (!imgField) return null;
-          if (imgField.en || imgField.vi) {
-            const result: any = {};
-            if (imgField.en) result.en = typeof imgField.en === 'object' ? imgField.en.id : imgField.en;
-            if (imgField.vi) result.vi = typeof imgField.vi === 'object' ? imgField.vi.id : imgField.vi;
-            return result;
+          // Handle localized object with en/vi keys
+          if (imgField.en !== undefined || imgField.vi !== undefined) {
+            const enId = extractId(imgField.en);
+            const viId = extractId(imgField.vi);
+            // Return null if both are null (no image set)
+            if (!enId && !viId) return null;
+            // Always return both locales for Payload's locale:'all' update
+            return { en: enId, vi: viId };
           }
-          return typeof imgField === 'object' ? imgField.id : imgField;
+          // Handle direct value (non-localized or single value)
+          return extractId(imgField);
         };
         // Remove internal _id before saving if needed, though payload ignores extra fields usually
         const { _id, ...rest } = slide;

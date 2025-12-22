@@ -1,0 +1,159 @@
+jQuery(document).ready(function(){
+  hanlderMenuMobile();
+  hanldlerSCrollMenu();
+  handleForm(
+    ".contact-btn-sub",
+    "formContactSeedo",
+    ".formContactSeedo",
+    "#name_0",
+    "#phone_0",
+    ".phoneVal6",
+    ".nameVal6"
+  );
+    AOS.init();
+});
+
+function hanldlerSCrollMenu(){
+  let header =  document.getElementById("mainHeader");
+  if(header){
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 0) {
+            header.classList.add("active");
+        } else {
+            header.classList.remove("active");
+        }
+    });
+  }
+}
+function hanlderMenuMobile(){
+  let barMob = document.querySelector("#barMob");
+  let closeMenuMob = document.querySelector("#closeMenuMob");
+  let menuMobile = document.querySelector("#menuMobile");
+  let overMenuMob = document.querySelector("#overMenuMob");
+  let arrowToSub = document.querySelectorAll(".arrow-to-show-sub");
+  if(barMob){
+    barMob.onclick = ()=>{
+      menuMobile.style.display = "block";
+      closeMenuMob.style.display = "block";
+      barMob.style.display = "none";
+      overMenuMob.style.display = "block";
+    }
+  }
+  if(closeMenuMob){
+    closeMenuMob.onclick = ()=>{
+      menuMobile.style.display = "none";
+      closeMenuMob.style.display = "none";
+      barMob.style.display = "block";
+      overMenuMob.style.display = "none";
+    }
+  }
+  if(overMenuMob){
+    overMenuMob.onclick = ()=>{
+      menuMobile.style.display = "none";
+      closeMenuMob.style.display = "none";
+      barMob.style.display = "block";
+      overMenuMob.style.display = "none";
+    }
+  }
+  if(arrowToSub){
+    arrowToSub.forEach(element => {
+      element.onclick = ()=>{
+        let idSubMenu = element.getAttribute("data-sub");
+        let submenu = document.getElementById(idSubMenu);
+        submenu.classList.toggle("active");
+        element.classList.toggle("active");
+      }
+    });
+  }
+}
+
+function handleForm(buttonClass,
+  formClass,
+  dataClass,
+  idHoTen,
+  idSdt,
+  phoneVal,
+  nameVal){
+  var submit = jQuery(buttonClass);
+  submit.click(function () {
+    var hoTen = document.forms[formClass]["hoTen"].value;
+    var sdt = document.forms[formClass]["Sdt"].value;
+    var remove_space = jQuery.trim(sdt.replace(/ /g, ""));
+    var vnf_regex = /((09|03|07|08|05)+([0-9]{8})\b)/g;
+    if (hoTen == "" || sdt == "") {
+      if (hoTen == "") {
+        jQuery(nameVal).css("display", "block");
+      }
+      jQuery(idHoTen).click(function () {
+        jQuery(nameVal).css("display", "none");
+      });
+      if (sdt !== "") {
+        if (vnf_regex.test(remove_space) == false) {
+          jQuery(phoneVal)
+            .empty()
+            .append("<span>Số điện thoại không đúng định dạng!</span>");
+          jQuery(phoneVal).css("display", "block");
+        } else {
+          jQuery(phoneVal).empty().append("<span>Số điện thoại hợp lệ!</span>");
+          jQuery(phoneVal).css("display", "block");
+        }
+      } else {
+        jQuery(phoneVal).empty().append("Bạn chưa nhập số điện thoại!");
+        jQuery(phoneVal).css("display", "block");
+      }
+      jQuery(idSdt).click(function () {
+        jQuery(phoneVal).css("display", "none");
+      });
+      return false;
+    }
+    if (hoTen !== "" || sdt !== "") {
+      if (vnf_regex.test(remove_space) == false) {
+        jQuery(phoneVal)
+          .empty()
+          .append("<span>Số điện thoại không đúng định dạng!</span>");
+        jQuery(phoneVal).css("display", "block");
+      } else {
+        jQuery(phoneVal)
+          .empty()
+          .append("<span>Quý khách vui lòng chờ trong giây lát!</span>");
+        jQuery(phoneVal).css("display", "block");
+        var data = jQuery(dataClass).serialize();
+        console.log(data);
+        
+        jQuery.ajax({
+          type: "GET",
+          url: "https://script.google.com/macros/s/AKfycbxgpgs_6I9Xwkl67BHqqs6liuy0ru0cyZz7VriUOZKOJZfMVTt99-yU5LZyTnqqlE9E/exec",
+          dataType: "json",
+          crossDomain: true,
+          data: data,
+          success: function (data) {
+            if (data == "false") {
+              alert("Thêm không thành công");
+            } else {     
+              alert("Đăng ký thành công. Chúng tôi sẽ liên hệ với bạn vào thời gian sớm nhất! ");
+              location.reload()
+            }
+          },
+        });
+        return false;
+      }
+      return false;
+    } else {
+      var data = jQuery(formClass).serialize();
+      jQuery.ajax({
+        type: "GET",
+        url: "https://script.google.com/macros/s/AKfycbxgpgs_6I9Xwkl67BHqqs6liuy0ru0cyZz7VriUOZKOJZfMVTt99-yU5LZyTnqqlE9E/exec",
+        dataType: "json",
+        crossDomain: true,
+        data: data,
+        success: function (data) {
+          if (data == "false") {
+            alert("Thêm không thành công");
+          } else {
+          }
+        },
+      });
+      return false;
+    }
+  });
+}

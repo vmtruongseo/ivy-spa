@@ -12,6 +12,12 @@ export const ContactMapBlock: Block = {
       type: 'text',
       localized: true,
       defaultValue: 'Bản Đồ Chi Nhánh'
-    }
+    },
+    {
+      name: 'heading',
+      type: 'text',
+      localized: true,
+      label: 'Heading',
+    },
   ],
 };

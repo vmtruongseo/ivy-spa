@@ -4,7 +4,7 @@ import { Package as AppPackage } from '@/src/types/package-shim';
 
 export const mapPayloadToAppService = (service: PayloadService): AppService => {
     const categoryId = typeof service.category === 'object' && service.category ? service.category.id : (service.category as string) || '';
-    
+
     return {
         id: service.id,
         categoryId: categoryId,
@@ -16,7 +16,7 @@ export const mapPayloadToAppService = (service: PayloadService): AppService => {
         duration: service.duration,
         price: service.price,
         description: {
-            vi: '', 
+            vi: '',
             en: ''
         },
         slug: service.slug || ''
@@ -39,11 +39,24 @@ export const mapPayloadToAppCategory = (category: PayloadCategory): AppCategory 
         icon: category.icon || '',
         order: category.order || 0,
         isFeatured: category.isFeatured || false,
-        services: [], 
+        services: [],
     };
 }
 
 export const mapPayloadToAppPackage = (pkg: PayloadPackage): AppPackage => {
+    if (!pkg) {
+        return {
+            id: '',
+            name: { vi: '', en: '' },
+            description: { vi: '', en: '' },
+            image: '',
+            price: 0,
+            items: [],
+            isOutcomeBased: false,
+            updatedAt: '',
+            createdAt: ''
+        } as unknown as AppPackage;
+    }
     return {
         id: pkg.id,
         name: {

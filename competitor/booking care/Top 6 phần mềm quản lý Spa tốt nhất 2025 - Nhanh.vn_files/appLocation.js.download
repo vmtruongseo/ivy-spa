@@ -1,0 +1,311 @@
+var AppLocation = {
+    init: function (options) {
+        let elementCountry = options && options.countryId ? options.countryId : '#countryId';
+        let elementCity = options && options.cityLocationId ? options.cityLocationId : '#cityLocationId';
+        let elementDistrict = options && options.districtLocationId ? options.districtLocationId : '#districtLocationId';
+        let elementWard = options && options.wardId ? options.wardId : '#wardLocationId';
+        let districtLocationDefault = options && options.districtLocationDefault ? options.districtLocationDefault : '#districtLocationDefault';
+        let wardLocationDefault = options && options.wardLocationDefault ? options.wardLocationDefault : '#wardLocationDefault';
+
+        $('body').on('change', elementCountry, function () {
+            if ($(this).val() && $(elementCity).length) {
+                AppAjax.post(
+                    '/system/location/load',
+                    {
+                        countryId: $(this).val(),
+                        type: 'city'
+                    },
+                    function (data) {
+                        AppLocation.updateLocationCity(elementCity, data, elementDistrict);
+                    }
+                );
+            } else {
+                AppLocation.updateLocationCity(elementCity, null, elementDistrict);
+            }
+        });
+
+        // Load Quận/Huyện khi thay đổi giá trị Tỉnh/Thành phố
+        $('body').on('change', elementCity, function () {
+            let isValid = true, cityId = $(this).val();
+            if ($(this).attr('multiple') === 'multiple'){
+                /*
+                * https://work.1app.vn/cho-phep-loc-nhieu-tinh-thanh-tai-bao-cao-don-hang-theo-dia-chi.t503878.p1?businessId=124
+                * Nếu lọc nhiều hơn 1 tỉnh thì không load quận huyện
+                * */
+                if (cityId.length > 1){
+                    isValid = false;
+                }
+            }else if(!cityId){
+                isValid = false;
+            }
+
+            if (isValid && $(elementDistrict).length) {
+                AppLocation.getLocationDistricts($(this).val(), elementDistrict, $(districtLocationDefault).val(), options);
+                $(elementWard).val('');
+            }else {
+                if ($(elementDistrict).length) {
+                    $(elementDistrict).html('<option value="" selected> - Quận huyện - </options>');
+                }
+                if ($(elementWard).length) {
+                    $(elementWard).html('<option value="" selected> - Phường xã - </options>');
+                }
+            }
+        });
+
+        // 	Mặc định Load Quận/Huyện khi có giá trị Tỉnh/Thành phố
+        if ($(elementCity).val() && $(elementDistrict).length) {
+            let isValid = true, cityId = $(elementCity).val();
+            if ($(elementCity).attr('multiple') === 'multiple'){
+                /*
+                * https://work.1app.vn/cho-phep-loc-nhieu-tinh-thanh-tai-bao-cao-don-hang-theo-dia-chi.t503878.p1?businessId=124
+                * Nếu lọc nhiều hơn 1 tỉnh thì không load quận huyện
+                * */
+                if (cityId.length > 1){
+                    isValid = false;
+                }
+            }else if(!cityId){
+                isValid = false;
+            }
+            if (isValid){
+                AppLocation.getLocationDistricts(cityId, elementDistrict, $(districtLocationDefault).val(), options);
+            }
+        }
+
+        // Load Phường xã khi thay đổi giá trị quận huyện
+        $('body').on('change', elementDistrict, function () {
+            if ($(this).val() && $(elementWard).length) {
+                AppLocation.getLocationWards($(this).val(), elementWard);
+            }else {
+                if ($(elementWard).length) {
+                    $(elementWard).html('<option value="" selected> - Phường xã - </options>');
+                }
+            }
+        });
+
+        // Mặc định Load Phường xã khi có giá trị quận huyện
+        if ($(elementDistrict).val() && $(elementWard).length) {
+            AppLocation.getLocationWards($(elementDistrict).val(), elementWard, $(wardLocationDefault).val());
+        }
+    },
+
+    updateLocationCity: function (id, data, districtLocationId) {
+        if ($(id).length) {
+            var options = "";
+            for (var i in data) {
+                options += "<option value='" + i + "'>" + data[i] + "</option>";
+            }
+            if (!$(id).find('option:first').val()) {
+                options = "<option value=''>" + $(id).find('option:first').text() + "</option>" + options;
+            }
+            $(id).html(options);
+            AppLocation.getLocationDistricts($(id).val(), districtLocationId);
+        }
+    },
+
+    getLocationDistricts: function (cityLocationId, districtLocationId, districtLocationDefault, options) {
+        if(!cityLocationId) {
+            AppLocation.updateLocationDistrict(districtLocationId, '', districtLocationDefault);
+            if (options && options.responseHandler) {
+                options.responseHandler();
+            }
+        } else {
+            if (typeof cacheDistricts != 'undefined') {
+                $.each(cacheDistricts, function (cId, values) {
+                    if (cityLocationId == cId) {
+                        AppLocation.updateLocationDistrict(districtLocationId, values, districtLocationDefault);
+                        if (options && options.responseHandler) {
+                            options.responseHandler(values);
+                        }
+                    }
+                });
+            } else {
+                AppAjax.post(
+                    '/system/location/load',
+                    {cityId: cityLocationId, type: 'district'},
+                    function (data) {
+                        AppLocation.updateLocationDistrict(districtLocationId, data, districtLocationDefault);
+                        if (options && options.responseHandler) {
+                            options.responseHandler(data);
+                        }
+                    }
+                );
+            }
+        }
+    },
+
+    updateLocationDistrict: function (id, data, districtLocationDefault) {
+        var districtLocationId = districtLocationDefault ? districtLocationDefault : $(id).val();
+        if ($(id).length) {
+            var options = "";
+            if(data) {
+                for (var i in data) {
+                    var selected = districtLocationId == i ? "selected='selected'" : "";
+                    options += "<option value='" + i + "' " + selected + ">" + data[i] + "</option>";
+                }
+            }
+            if (!$(id).find('option:first').val()) {
+                options = "<option value=''>" + $(id).find('option:first').text() + "</option>" + options;
+            }
+            $(id).html(options);
+        }
+    },
+
+    getLocationWards: function (districtLocationId, wardId, wardIdDefault) {
+        if(!districtLocationId) {
+            AppLocation.updateLocationWard(wardId, '', wardIdDefault);
+        } else {
+            if (typeof cacheWards != 'undefined') {
+                $.each(cacheWards, function (dId, values) {
+                    if (districtLocationId == dId) {
+                        AppLocation.updateLocationWard(wardId, values, wardIdDefault);
+                    }
+                });
+            } else {
+                AppAjax.post(
+                    '/system/location/load',
+                    {districtId: districtLocationId, type: 'ward'},
+                    function (data) {
+                        AppLocation.updateLocationWard(wardId, data, wardIdDefault);
+                    }
+                );
+            }
+        }
+    },
+
+    updateLocationWard: function (id, data, wardIdDefault) {
+        var wardId = wardIdDefault ? wardIdDefault : $(id).val();
+        if ($(id).length) {
+            var options = "";
+            if(data) {
+                for (var i in data) {
+                    var selected = wardId == i ? "selected='selected'" : "";
+                    options += "<option value='" + i + "' " + selected + ">" + data[i] + "</option>";
+                }
+            }
+            if (!$(id).find('option:first').val()) {
+                options = "<option value=''>" + $(id).find('option:first').text() + "</option>" + options;
+            }
+            $(id).html(options);
+        }
+    },
+
+    /*
+    * 25/10/2023 Cuongnv
+    * Hàm parser địa chỉ user thành id tỉnh / quận / phường
+    * (https://work.1app.vn/js-xu-ly-dia-chi-do-khach-hang-dien-vao-o-input-dia-chi.t506413.p1?businessId=124)
+    * */
+    parserAddressToArray: function (fullAddress) {
+        let customerAddress = fullAddress.toLowerCase().trim();
+
+        // Thành phố
+        let cities = [];
+        // 16/11/2020 Giapnv: Cho thêm 2 tên viết tắt của Hà Nội, Hồ Chí Minh (để bắt thêm trường hợp user viết tắt)
+        cities.push({
+            id: appConsts.order.cityIdsHNHCM.CITY_LOCATION_ID_HN,
+            name: 'hn'
+        });
+        cities.push({
+            id: appConsts.order.cityIdsHNHCM.CITY_LOCATION_ID_HCM,
+            name: 'hcm'
+        });
+        if (typeof cacheCities != 'undefined') {
+            $.each(cacheCities, function (cId, values) {
+                if(cId) {
+                    cities.push({
+                        id: cId,
+                        name: values.toLowerCase()
+                    });
+                }
+            });
+        }
+
+        let cityId = null;
+        let totalCityMatch = 0;
+
+        if (cities.length) {
+            $.each(cities, function (index, value) {
+                let cityName = value.name;
+                if (customerAddress.indexOf(cityName) !== -1) {
+                    cityId = value.id;
+                    totalCityMatch += 1;
+                }
+            });
+        }
+
+        // Quận huyện
+        let districts = [];
+        if (typeof cacheDistricts != 'undefined' && cacheDistricts[cityId]) {
+            $.each(cacheDistricts[cityId], function (dId, values) {
+                if (dId) {
+                    districts.push({
+                        id: dId,
+                        name: values.toLowerCase().trim()
+                    });
+                }
+            });
+        }
+
+
+        let districtId = null;
+        if (districts.length) {
+            $.each(districts, function (index, value) {
+                let districtName = value.name;
+                /*
+                * - Bỏ từ "huyện" ở tên quận huyện
+                * - Bỏ từ "quận" ở tên quận huyện trong trường hợp số từ lớn hơn 2
+                *   (Vì HCM có tên các quận 1, quận 2, ... nếu bỏ đi thì khi search 1, 2,.. thì sẽ ra nhiều tình huống gây sai)
+                * 02/10/2023 Giapnv: Xóa Thị xã, Thành phố khỏi tên
+                * */
+                districtName = districtName.replace("huyện ", "");
+                districtName = districtName.replace("thị xã ", "");
+                districtName = districtName.replace("thành phố ", "");
+                let arrDistrictName = districtName.split(' ');
+                if (arrDistrictName.length > 2) {
+                    districtName = districtName.replace("quận ", "");
+                }
+                if (customerAddress.indexOf(districtName) !== -1) {
+                    districtId = value.id;
+                }
+            });
+        }
+
+        // Phường xã
+        let wards = [];
+        if (typeof cacheWards != 'undefined' && cacheWards[districtId]) {
+            $.each(cacheWards[districtId], function (dId, values) {
+                if (dId) {
+                    wards.push({
+                        id: dId,
+                        name: values.toLowerCase().trim()
+                    });
+                }
+            });
+        }
+
+        let wardId = null;
+        if (wards.length) {
+            $.each(wards, function (index, value) {
+                let wardName = value.name;
+                /*
+                * - Bỏ từ "xã" ở tên phường xã
+                * - Bỏ từ "phường" ở tên phường xã trong trường hợp số từ lớn hơn 2
+                *   (Vì nhiều khi có tên: phường 1, phường 2, ... nếu bỏ đi thì khi search 1, 2,.. thì sẽ ra nhiều tình huống gây sai)
+                * */
+                wardName = wardName.replace("xã ", "");
+                let arrWardName = wardName.split(' ');
+                if (arrWardName.length > 2) {
+                    wardName = wardName.replace("phường ", "");
+                }
+                if (customerAddress.indexOf(wardName) !== -1) {
+                    wardId = value.id;
+                }
+            });
+        }
+
+        return {
+            provinceId: cityId,
+            districtId: districtId,
+            wardId: wardId,
+        }
+    },
+};

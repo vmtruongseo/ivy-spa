@@ -57,6 +57,46 @@ You are working on the IVY Beauty & Spa website - a luxury medical aesthetics br
 4.  **Implementation:**
     *   **Server Side:** Fetch `finance-settings` global.
     *   **Client Side:** Use a hook (e.g., `useCurrency()`) or pass settings as props.
+    *   **API Route:** `/api/globals/finance-settings`
+    *   **Helper:** Use `formatCurrency(amount, currency)` from `@/lib/utils`.
+
+**Example:**
+```tsx
+// ❌ WRONG
+<span>${price}</span>
+<span>{price} VND</span>
+
+// ✅ CORRECT
+const { data: finance } = useSWR('/api/globals/finance-settings');
+const currency = finance?.currency || 'CAD';
+<span>{formatCurrency(price, currency)}</span>
+```
+
+## ⚙️ SETTINGS & CONFIGURATION COMPLIANCE
+
+**AI Agent must ALWAYS use dynamic settings from WebApp/Global Settings instead of hardcoding values.**
+
+**Rules:**
+
+1.  **No Hardcoded Constants:** Do not hardcode phone numbers, emails, addresses, social links, or API keys.
+2.  **Source of Truth:**
+    *   **General Info:** `GeneralSettings` (Site name, logo, contact info).
+    *   **Social Links:** `SocialSettings` or `GeneralSettings`.
+    *   **Integrations:** `IntegrationSettings` (API Keys, Pixels).
+    *   **Theme/UI:** `WebAppSettings` (Menu items, colors if dynamic).
+3.  **Implementation:**
+    *   **Payload Globals:** Use `payload.findGlobal({ slug: 'slug-name' })`.
+    *   **React Components:** Fetch via API or pass as props from Server Components.
+
+**Example:**
+```typescript
+// ❌ WRONG
+const supportPhone = "0901234567";
+
+// ✅ CORRECT
+const generalSettings = await payload.findGlobal({ slug: 'general-settings' });
+const supportPhone = generalSettings.contact.phone;
+```
 
 ## 🚨 TERMINAL & DEV SERVER SAFETY RULES - CRITICAL
 
@@ -191,6 +231,46 @@ src/modules/<module-name>/
 1.  **No Circular Dependencies:** Modules should interact via defined APIs or shared Core utilities.
 2.  **Colocation:** Keep related logic together. Don't scatter hooks in a root `hooks/` folder.
 3.  **Naming:** Use descriptive names (e.g., `calculateCommissionOnOrder.ts` instead of `calcComm.ts`).
+
+## 🧱 CONTENT BLOCKS ARCHITECTURE - CRITICAL ⚠️
+
+**There are TWO separate `RenderBlocks.tsx` files that MUST be kept in sync:**
+
+| File | Purpose | Used By |
+| :--- | :--- | :--- |
+| `components/blocks/RenderBlocks.tsx` | **Admin Page Editor Preview** | WebApp Page Editor only |
+| `src/modules/content/components/RenderBlocks.tsx` | **Website Frontend Rendering** | Public website pages |
+
+### ⚠️ CRITICAL RULE: When adding a new Content Block
+
+**ALWAYS update BOTH files:**
+
+1. **Backend Block Definition:** `src/modules/content/blocks/YourBlock.ts`
+2. **Admin Preview Component:** `components/blocks/YourBlockComponent.tsx` + register in `components/blocks/RenderBlocks.tsx`
+3. **Website Component:** `src/modules/content/components/blocks/YourBlockComponent.tsx` + register in `src/modules/content/components/RenderBlocks.tsx`
+
+### Server vs Client Component Rules
+
+```tsx
+/* ❌ WRONG - Server Component imported in Client context */
+// In a 'use client' component:
+import { SomeBlockWithPayload } from './blocks/SomeBlock'; // Uses getPayloadClient()
+
+/* ✅ CORRECT - Use dynamic import for Server Components */
+const SomeBlockWithPayload = dynamic(() => 
+  import('./blocks/SomeBlock').then(mod => mod.SomeBlockWithPayload)
+);
+```
+
+**Blocks that use `getPayloadClient()` or Payload imports MUST be dynamically imported** to prevent server code from leaking into client bundles.
+
+### Common Mistake: Block Not Rendering
+
+**Symptom:** Block shows in Admin Editor but doesn't render on website
+
+**Root Cause:** Block is registered in `components/blocks/RenderBlocks.tsx` but NOT in `src/modules/content/components/RenderBlocks.tsx`
+
+**Fix:** Add the block mapping to BOTH files.
 
 ## 🚀 UNIFIED STACK STRATEGY (PAYLOAD CMS + NEXT.JS)
 
@@ -1140,6 +1220,53 @@ export default async function ServicesPage() {
 - **Type Safety:** Always import generated types from `@/payload-types`.
 - **Local API:** Prefer `payload.find()` over `fetch('http://localhost:3000/api/...')` for performance.
 - **Images:** Use the `Media` type for image fields and handle `url` and `alt` correctly.
+
+#### NOTE: REtina and Supper Retina Image
+📅 AI Instruction: Xử lý Hình ảnh & Giao diện cho Màn hình Retina (HiDPI)
+Mục tiêu: Đảm bảo tất cả tài nguyên hình ảnh và giao diện sắc nét trên các thiết bị có mật độ điểm ảnh cao (@2x, @3x).
+
+1. Nguyên tắc về Asset (Hình ảnh)
+Ưu tiên Vector: Luôn ưu tiên sử dụng định dạng SVG cho icon, logo và các hình đồ họa đơn giản để tự động tương thích với mọi độ phân giải.
+
+Cấu trúc ảnh Bitmap: Khi sử dụng ảnh Raster (PNG, JPG, WebP), phải yêu cầu/cung cấp đủ 3 phiên bản:
+
+image.png (Standard - @1x)
+
+image@2x.png (Retina - @2x)
+
+image@3x.png (Super Retina - @3x)
+
+Tư duy Logic px vs Physical px: Khi code CSS/Layout, AI phải hiểu rằng 1px trong CSS là 1 điểm ảnh logic (Point). Nếu màn hình là Retina 2x, giá trị thực tế hiển thị sẽ là 2px vật lý.
+
+2. Triển khai Code (Web Development)
+Responsive Images: Luôn sử dụng thuộc tính srcset và sizes cho thẻ <img>.
+
+HTML
+
+<img src="photo.jpg" 
+     srcset="photo@2x.jpg 2x, photo@3x.jpg 3x" 
+     alt="Mô tả ảnh">
+CSS Background: Sử dụng media-query với min-device-pixel-ratio hoặc min-resolution để xử lý ảnh nền.
+
+CSS
+
+.icon {
+  background-image: url('icon.png');
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .icon { background-image: url('icon@2x.png'); }
+}
+Border 1px: Đối với các đường viền siêu mảnh (hairline), hãy sử dụng giải pháp transform: scale(0.5) hoặc box-shadow để đạt được độ dày 1px vật lý trên màn hình @2x.
+
+3. Phát triển Mobile App (iOS/Android)
+iOS: Tự động gán tài nguyên vào Assets.xcassets với các slot tương ứng 1x, 2x, 3x.
+
+Android: Sử dụng hệ thống thư mục drawable-mdpi (1x), drawable-hdpi (1.5x), drawable-xhdpi (2x), drawable-xxhdpi (3x).
+
+Đơn vị: Sử dụng pt (iOS) và dp (Android) thay vì px để đảm bảo tính nhất quán về kích thước vật lý.
+
+4. Kiểm tra (Quality Assurance)
+Luôn nhắc nhở User kiểm tra giao diện bằng công cụ mô phỏng (Simulator) hoặc Device Mode trong DevTools với mức "Device pixel ratio" được chỉnh lên 2.0 hoặc 3.0.
 
 ### 7. Migration Checklist per Component
 

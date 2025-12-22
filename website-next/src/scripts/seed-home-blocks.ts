@@ -34,7 +34,7 @@ async function seedHomeBlocks() {
             image: placeholderImage,
             title: locale === 'vi' ? 'Vẻ Đẹp Vượt Thời Gian' : 'Timeless Beauty',
             highlightText: locale === 'vi' ? 'Timeless Beauty' : 'Timeless Beauty',
-            description: locale === 'vi' 
+            description: locale === 'vi'
               ? 'Trải nghiệm dịch vụ chăm sóc sắc đẹp đẳng cấp 5 sao tại IVY Beauty & Spa. Nơi vẻ đẹp tự nhiên của bạn được tôn vinh.'
               : 'Experience 5-star beauty care at IVY Beauty & Spa. Where your natural beauty is celebrated.',
             ctaText: locale === 'vi' ? 'Đặt Lịch Ngay' : 'Book Now',
@@ -66,15 +66,15 @@ async function seedHomeBlocks() {
       // 3. About Section
       {
         blockType: 'about',
-        badge: locale === 'vi' ? 'Về Chúng Tôi' : 'About Us',
-        title: locale === 'vi' ? 'Nâng Tầm Vẻ Đẹp Tự Nhiên' : 'Elevating Natural Beauty',
-        subtitle: locale === 'vi' ? 'Hành trình 10 năm kiến tạo vẻ đẹp Việt' : '10 years of creating Vietnamese beauty',
+        badge: locale === 'vi' ? 'Khám Phá Triết Lý IVY' : 'Discover Our Philosophy',
+        title: locale === 'vi' ? 'Câu Chuyện Thương Hiệu' : 'BRAND STORY',
+        subtitle: locale === 'vi' ? 'Về IVY' : 'About IVY',
         description1: locale === 'vi'
-          ? 'Tại IVY Beauty & Spa, chúng tôi tin rằng vẻ đẹp đích thực đến từ sự khỏe mạnh bên trong và rạng rỡ bên ngoài. Mỗi liệu trình đều được thiết kế cá nhân hóa để đánh thức vẻ đẹp tiềm ẩn của bạn.'
-          : 'At IVY Beauty & Spa, we believe true beauty comes from inner health and outer radiance. Each treatment is personalized to awaken your hidden beauty.',
+          ? 'Tại IVY Beauty & Spa, thẩm mỹ y khoa tiên tiến được kết hợp tinh tế với các liệu pháp spa toàn diện để mang lại hiệu quả rõ rệt, lâu dài.'
+          : 'At IVY Beauty & Spa, advanced medical aesthetics are thoughtfully combined with holistic spa rituals to deliver visible, lasting results.',
         description2: locale === 'vi'
-          ? 'Với đội ngũ chuyên gia hàng đầu và công nghệ tiên tiến, chúng tôi cam kết mang lại hiệu quả vượt trội và an toàn tuyệt đối.'
-          : 'With top experts and advanced technology, we commit to superior results and absolute safety.',
+          ? 'Mọi liệu trình đều được dẫn dắt bởi chuyên môn, sự chăm sóc tận tâm và cam kết chân thành đối với sức khỏe của khách hàng.'
+          : 'Every treatment is guided by professional expertise, personalized care, and a genuine commitment to client wellbeing.',
         stats: [
           { value: '10+', label: locale === 'vi' ? 'Năm Kinh Nghiệm' : 'Years Experience' },
           { value: '5000+', label: locale === 'vi' ? 'Khách Hàng' : 'Customers' },
@@ -87,39 +87,39 @@ async function seedHomeBlocks() {
         blockType: 'serviceMatrix',
         heading: locale === 'vi' ? 'Danh Mục Dịch Vụ' : 'Service Categories',
         subheading: locale === 'vi' ? 'Khám phá các giải pháp làm đẹp toàn diện' : 'Discover comprehensive beauty solutions',
-        categories: categories.docs.map(c => ({ relationTo: 'categories', value: c.id })),
+        categories: categories.docs.map(c => c.id),
       },
       // 5. Best Seller
       {
         blockType: 'bestSeller',
         heading: locale === 'vi' ? 'Dịch Vụ Nổi Bật' : 'Best Sellers',
         subheading: locale === 'vi' ? 'Được khách hàng yêu thích nhất tại IVY' : 'Most loved by customers at IVY',
-        services: services.docs.map(s => ({ relationTo: 'services', value: s.id })),
+        services: services.docs.map(s => s.id),
       },
       // 6. Why Choose Us
       {
         blockType: 'whyChooseUs',
         heading: locale === 'vi' ? 'Tại Sao Chọn IVY Beauty & Spa?' : 'Why Choose IVY Beauty & Spa?',
         features: [
-          { 
-            title: locale === 'vi' ? 'Đội Ngũ Chuyên Gia' : 'Expert Team', 
-            description: locale === 'vi' ? 'Bác sĩ da liễu và kỹ thuật viên giàu kinh nghiệm.' : 'Experienced dermatologists and technicians.', 
-            icon: 'users' 
+          {
+            title: locale === 'vi' ? 'Đội Ngũ Chuyên Gia' : 'Expert Team',
+            description: locale === 'vi' ? 'Bác sĩ da liễu và kỹ thuật viên giàu kinh nghiệm.' : 'Experienced dermatologists and technicians.',
+            icon: 'users'
           },
-          { 
-            title: locale === 'vi' ? 'Công Nghệ Hiện Đại' : 'Modern Technology', 
-            description: locale === 'vi' ? 'Trang thiết bị nhập khẩu chính hãng từ Châu Âu.' : 'Equipment imported directly from Europe.', 
-            icon: 'sparkles' 
+          {
+            title: locale === 'vi' ? 'Công Nghệ Hiện Đại' : 'Modern Technology',
+            description: locale === 'vi' ? 'Trang thiết bị nhập khẩu chính hãng từ Châu Âu.' : 'Equipment imported directly from Europe.',
+            icon: 'sparkles'
           },
-          { 
-            title: locale === 'vi' ? 'Sản Phẩm Chính Hãng' : 'Authentic Products', 
-            description: locale === 'vi' ? 'Cam kết sử dụng dược mỹ phẩm cao cấp.' : 'Committed to using premium cosmeceuticals.', 
-            icon: 'shieldCheck' 
+          {
+            title: locale === 'vi' ? 'Sản Phẩm Chính Hãng' : 'Authentic Products',
+            description: locale === 'vi' ? 'Cam kết sử dụng dược mỹ phẩm cao cấp.' : 'Committed to using premium cosmeceuticals.',
+            icon: 'shieldCheck'
           },
-          { 
-            title: locale === 'vi' ? 'Không Gian Thư Giãn' : 'Relaxing Space', 
-            description: locale === 'vi' ? 'Thiết kế sang trọng, mang lại sự bình yên.' : 'Luxurious design, bringing peace.', 
-            icon: 'award' 
+          {
+            title: locale === 'vi' ? 'Không Gian Thư Giãn' : 'Relaxing Space',
+            description: locale === 'vi' ? 'Thiết kế sang trọng, mang lại sự bình yên.' : 'Luxurious design, bringing peace.',
+            icon: 'award'
           },
         ]
       },
@@ -156,13 +156,41 @@ async function seedHomeBlocks() {
         heading: locale === 'vi' ? 'Câu Hỏi Thường Gặp' : 'FAQ',
         subheading: locale === 'vi' ? 'Giải đáp thắc mắc của bạn' : 'Answering your questions',
         questions: [
-          { 
-            question: locale === 'vi' ? 'Dịch vụ nào phù hợp với da mụn?' : 'Which service is good for acne?', 
-            answer: locale === 'vi' ? 'Chúng tôi có liệu trình Acne Clear chuyên sâu...' : 'We have specialized Acne Clear treatment...' 
+          {
+            question: locale === 'vi' ? 'Dịch vụ nào phù hợp với da mụn?' : 'Which service is good for acne?',
+            answer: {
+              root: {
+                type: 'root',
+                children: [
+                  {
+                    type: 'paragraph',
+                    children: [{ type: 'text', text: locale === 'vi' ? 'Chúng tôi có liệu trình Acne Clear chuyên sâu...' : 'We have specialized Acne Clear treatment...' }]
+                  }
+                ],
+                direction: 'ltr',
+                format: '',
+                indent: 0,
+                version: 1
+              }
+            }
           },
-          { 
-            question: locale === 'vi' ? 'Tôi có cần đặt lịch trước không?' : 'Do I need to book in advance?', 
-            answer: locale === 'vi' ? 'Để đảm bảo phục vụ tốt nhất, bạn nên đặt lịch trước.' : 'To ensure best service, please book in advance.' 
+          {
+            question: locale === 'vi' ? 'Tôi có cần đặt lịch trước không?' : 'Do I need to book in advance?',
+            answer: {
+              root: {
+                type: 'root',
+                children: [
+                  {
+                    type: 'paragraph',
+                    children: [{ type: 'text', text: locale === 'vi' ? 'Để đảm bảo phục vụ tốt nhất, bạn nên đặt lịch trước.' : 'To ensure best service, please book in advance.' }]
+                  }
+                ],
+                direction: 'ltr',
+                format: '',
+                indent: 0,
+                version: 1
+              }
+            }
           },
         ]
       },

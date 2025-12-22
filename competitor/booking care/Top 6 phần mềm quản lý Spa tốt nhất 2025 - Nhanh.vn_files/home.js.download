@@ -1,0 +1,85 @@
+$(function() {
+    AppForm.init();
+    AppDateTime.init();
+    AppLocation.init();
+    AppCommon.initTooltip();
+    AppCommon.toggleBoxPluginChat();
+    AppFuntions.initAutoNumeric('.autoNumeric');
+
+    $('.menuBar').on('click', function(){
+        $('#menuTopMobile').toggleClass('menuDisplay');
+    });
+
+    // show or hide password in /signin/index
+    $('.btn-show-pass').on('click', function(){
+    	$(this).find('i').toggleClass('fa-eye-slash');
+    	if($(this).find('i').hasClass('fa-eye-slash')) {
+    		$(this).next('input').attr('type','text');
+    	} else {
+    		$(this).next('input').attr('type','password');
+    	}
+    	$(this).next('input').focus();
+    });
+
+    $('.extra-header .menu-active').on('click', function () {
+        var menu = $('.extra-header');
+        if (menu.hasClass('show-menu')) {
+            menu.removeClass('show-menu');
+            $('.extra-header .menu').slideUp();
+            $(this).find('i').removeClass('fa-angle-up').addClass('fa-angle-down');
+        } else {
+            menu.addClass('show-menu');
+            $('.extra-header .menu').slideDown();
+            $(this).find('i').addClass('fa-angle-up').removeClass('fa-angle-down');
+        }
+    });
+
+    if(document.getElementById("mobile")){
+        autoNumber(document.getElementById("mobile"),
+            function(value) {
+                return /^-?\d*$/.test(value);
+            });
+    }
+   /**
+    * Active slide banner header home page
+   * */
+    var t = $('div[data-id="slideCarousel"]');
+    t.carousel();
+
+    // Callnumber from app mobile
+    $(document).on('click','#phonering-alo-phoneIcon',function (){
+        if (typeof MobileAppNative !== 'undefined') {
+            MobileAppNative.callPhoneNumber("19002812");
+        }
+    });
+
+    //Thu gọn đoạn văn bản dùng cho các trang có mô tả quá dài
+    //@link: /phan-mem-quan-ly-ban-hang-online, /gioi-thieu-tinh-nang-website
+    $(document).on('click','#boxDescriptionLanding .btn-view-more',function (){
+        if($('#contentArea').hasClass('overHeight')) {
+            $('#contentArea').removeClass('overHeight');
+            $('#boxDescriptionLanding .btn-view-more').removeClass('before').find('a').html('Thu gọn  <i class="fa fa-caret-up" aria-hidden="true"></i>');
+        } else {
+            $('#contentArea').addClass('overHeight');
+            $('#boxDescriptionLanding .btn-view-more').addClass('before').find('a').html('Xem thêm  <i class="fa fa-caret-down" aria-hidden="true"></i>');
+        }
+    });
+
+
+});
+function autoNumber(textbox, inputFilter) {
+    ["input", "keydown", "keyup", "mousedown", "mouseup", "select", "contextmenu", "drop"].forEach(function(event) {
+        textbox.addEventListener(event, function() {
+            if (inputFilter(this.value)) {
+                this.oldValue = this.value;
+                this.oldSelectionStart = this.selectionStart;
+                this.oldSelectionEnd = this.selectionEnd;
+            } else if (this.hasOwnProperty("oldValue")) {
+                this.value = this.oldValue;
+                this.setSelectionRange(this.oldSelectionStart, this.oldSelectionEnd);
+            } else {
+                this.value = "";
+            }
+        });
+    });
+}

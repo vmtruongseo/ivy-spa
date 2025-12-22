@@ -1,0 +1,138 @@
+.hc-luckywheel {
+    position: relative;
+    width: 350px;
+    height: 350px;
+}
+.hc-luckywheel ul,
+.hc-luckywheel li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.hc-luckywheel ul {
+    background: url("../../frontend/images/wheel/t2_2025/luckywheel.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    /* border-radius: 100%; */
+    overflow: hidden;
+    transform: scale(1.08);
+}
+.hc-luckywheel-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: inherit;
+    height: inherit;
+    border-radius: inherit;
+    background-clip: padding-box;
+    -webkit-transition: transform 6s ease;
+    transition: transform 6s ease;
+}
+.hc-luckywheel-container canvas {
+    width: inherit;
+    height: inherit;
+    border-radius: 50%;
+    background: transparent !important;
+}
+.hc-luckywheel-list {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: inherit;
+    height: inherit;
+    z-index: 2;
+}
+.hc-luckywheel-item {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    color: #e4370e;
+    font-weight: bold;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+.hc-luckywheel-item span {
+    position: relative;
+    display: block;
+    padding-top: 20px;
+    /* width: 50px; */
+    margin: 0 auto;
+    text-align: center;
+    /* Nhớ thay đổi phần này để vòng quay chính xác hơn lấy width vòng quay / 2 */
+    -webkit-transform-origin: 50% 175px;
+    -ms-transform-origin: 50% 175px;
+    transform-origin: 50% 175px;
+}
+.hc-luckywheel-item img {
+    display: none;
+    position: relative;
+    top: -20px;
+    left: 0px;
+    width: 100px;
+    height: 100px;
+}
+.hc-luckywheel-item p {
+    /* display: none; */
+    display: block;
+}
+.hc-luckywheel-btn.disabled {
+    pointer-events: none;
+}
+/* .hc-luckywheel:before {
+    content: "";
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    background-image: url("../../frontend/images/wheel-circle.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+} */
+.hc-luckywheel-btn {
+    z-index: 3;
+    width: 50%;
+}
+
+@keyframes aniscale {
+    0% {
+        transform: scale(0.9);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(0.9);
+    }
+}
+
+@keyframes anifilter {
+    0% {
+        filter: saturate(100%);
+        -webkit-filter: saturate(100%);
+        -moz-filter: saturate(100%);
+    }
+
+    50% {
+        filter: saturate(200%);
+        -webkit-filter: saturate(200%);
+        -moz-filter: saturate(200%);
+    }
+
+    100% {
+        filter: saturate(100%);
+        -webkit-filter: saturate(100%);
+        -moz-filter: saturate(100%);
+    }
+}
+@media screen and (max-width: 767.98px) {
+    /* .hc-luckywheel {
+        width: 280px;
+        height: 280px;
+    } */
+}

@@ -1,0 +1,125 @@
+(function(FS) {
+  var session = FS.getCurrentSession(), sessionUrl = FS.getCurrentSessionURL();
+  function retryWithBackoff(condition, callback, maxWait, failureMsg, timeoutCallback) {
+    var totalTimeExpired = 0;
+    var wait = 64;
+    var resultFn = function() {
+      if (condition()) {
+        callback();
+        return;
+      }
+      wait = Math.min(wait * 2, 1024);
+      if (totalTimeExpired > maxWait) {
+        FS.log('warn', failureMsg);
+        !!timeoutCallback && timeoutCallback(failureMsg);
+        return;
+      }
+      totalTimeExpired += wait
+      setTimeout(resultFn, wait);
+    };
+    return resultFn;
+  }
+  function loadSession(key) {
+	var lastSession = window['localStorage'].getItem(key);
+    if (!lastSession) {
+      lastSession = FS._cookies()[key];
+    }
+    return lastSession
+  }
+  function saveSession(key, session) {
+    window['localStorage'].setItem(key, session);
+  }
+
+  (function() {
+    var bs;
+	var bugsnagSessionUrl = sessionUrl + '?integration_src=bugsnag';
+    if (window['bugsnagClient']) {
+      // For bugsnag API versions 4 through 6
+      bs = window.bugsnagClient;
+    } else if (window['Bugsnag']) {
+      // For bugsnag API version 3, or 7+ (as of Dec. 2020)
+      bs = window.Bugsnag;
+    } else {
+      FS.log("warn", "Bugsnag script was not loaded even though the Bugsnag integration is turned on.");
+      FS('stat', {
+        eventType: 'INTEGRATION_INITIALIZED',
+        payload: {
+          provider_id: 'bugsnag',
+          event_status: 'FAILURE',
+          metadata: { detail: "Bugsnag script was not loaded even though the Bugsnag integration is turned on.", sessionUrl: bugsnagSessionUrl }
+        }
+      })
+      return;
+    }
+    if (bs.addMetadata) {
+      // Recent versions have this API
+      bs.addMetadata('fullstory', { url: bugsnagSessionUrl })
+    } else {
+      if (!bs.metaData) {
+        bs.metaData = {};
+      }
+      if (!bs.metaData.fullstory) {
+        bs.metaData.fullstory = {};
+      }
+      bs.metaData.fullstory.url = bugsnagSessionUrl;
+    }
+    FS('stat', {
+      eventType: 'INTEGRATION_INITIALIZED',
+      payload: {
+        provider_id: 'bugsnag',
+        event_status: 'SUCCESS',
+        metadata: { sessionUrl: bugsnagSessionUrl }
+      }
+    })
+  })();
+  
+	var intercomSessionUrl = sessionUrl + '?integration_src=intercom';
+	var intercomSessionId = encodeURIComponent(session);
+    function intercomOnPage() {
+      return window['Intercom'] && typeof(Intercom)=="function";
+    }
+    function intercomBooted() {
+      return document.querySelector(".intercom-app, .intercom-lightweight-app");
+    }
+    function fsIntercomInit() {
+      var lastSession = loadSession('fs_intercom');
+      if (session != lastSession) {
+        saveSession('fs_intercom', session);
+        var fsMetadata = {
+	      "Session Link": {
+	        value: "Play in Fullstory",
+            url: intercomSessionUrl,
+            sessionId: intercomSessionId
+          },
+          "Session Time": (new Date()).toUTCString()
+        };
+
+        Intercom('trackEvent', 'New Fullstory Session', fsMetadata);
+        retryWithBackoff(intercomBooted, intercomUpdateAttrAsync, 8000, 'The Fullstory integration with Intercom loaded, but did not detect that Intercom booted successfully.', intercomInitFailure)();
+      }
+    }
+    retryWithBackoff(intercomOnPage, fsIntercomInit, 30000, 'The Fullstory integration with Intercom loaded, but did not detect Intercom on the page.', intercomInitFailure)();
+
+    function intercomUpdateAttrAsync() {
+      Intercom('update', {'Latest FullStory Session': intercomSessionUrl, 'Latest FullStory Session ID': intercomSessionId});
+      FS('stat', {
+        eventType: 'INTEGRATION_INITIALIZED',
+        payload: {
+          provider_id: 'intercom',
+          event_status: 'SUCCESS'
+        }
+      });
+    }
+
+    function intercomInitFailure(message) {
+      FS('stat', {
+        eventType: 'INTEGRATION_INITIALIZED',
+        payload: {
+          provider_id: 'intercom',
+          event_status: 'FAILURE',
+          metadata: { detail: message }
+        }
+      });
+    }
+	
+})(window['_fs_namespace'] ? window[window['_fs_namespace']] : window['FS'])

@@ -6,318 +6,266 @@
         "en": "Professional Facials",
         "vi": "Chăm Sóc Da Chuyên Sâu"
       },
-      "icon": "spa",
-      "image": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&h=800&fit=crop&q=85",
       "description": {
         "en": "Deep Cleansing · Relaxation · Radiant Glow",
         "vi": "Làm sạch sâu · Thư giãn · Bừng sáng làn da"
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&h=800&fit=crop&q=85",
+      "icon": "spa"
+    },
+    {
+      "id": "special-facial",
+      "name": {
+        "en": "Special Facial Treatments",
+        "vi": "Các Liệu Trình Da Mặt Đặc Biệt"
+      },
+      "description": {
+        "en": "Advanced targeted skin solutions",
+        "vi": "Các giải pháp da mặt chuyên sâu"
+      },
+      "image": "",
+      "icon": "spa"
     },
     {
       "id": "medical-treatment",
       "name": {
         "en": "Medical Skin Treatments",
-        "vi": "Điều Trị Da Chuyên Sâu – Y Khoa"
+        "vi": "Điều Trị Da Y Khoa"
       },
-      "icon": "medical_services",
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
       "description": {
         "en": "Melasma · Acne · Aging · Total Skin Rejuvenation",
         "vi": "Nám · Mụn · Lão hóa · Tái sinh toàn diện làn da"
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+      "icon": "medical_services"
     },
     {
       "id": "advanced-treatment",
       "name": {
         "en": "Skin Conditions - Advanced Treatments",
-        "vi": "Điều Trị Da Nâng Cao"
+        "vi": "Điều Trị Các Vấn Đề Da Nâng Cao"
       },
-      "icon": "healing",
-      "image": "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&h=800&fit=crop&q=85",
       "description": {
         "en": "For Acne · Scars · Oily Skin · Enlarged Pores",
         "vi": "Mụn · Sẹo · Dầu thừa · Lỗ chân lông to"
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&h=800&fit=crop&q=85",
+      "icon": "healing"
     },
     {
-      "id": "anti-aging",
+      "id": "injectables",
       "name": {
-        "en": "Anti-Aging & Skin Lifting",
-        "vi": "Nâng Cơ & Trẻ Hoá Da"
+        "en": "Medical Aesthetic Injectable Services",
+        "vi": "Thẩm Mỹ Tiêm Y Khoa"
       },
-      "icon": "face_retouching_natural",
-      "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&h=800&fit=crop&q=85",
       "description": {
-        "en": "Firming · Contouring · Youth Reawakening",
-        "vi": "Săn chắc · Định hình đường nét · Tái sinh làn da"
-      }
+        "en": "Botox · Fillers · Biostimulators · PRP",
+        "vi": "Botox · Fillers · Biostimulators · PRP"
+      },
+      "image": "",
+      "icon": "spa"
+    },
+    {
+      "id": "iv-therapy",
+      "name": {
+        "en": "IV Therapy & Wellness Infusions",
+        "vi": "Truyền Dưỡng Chất & Vitamin"
+      },
+      "description": {
+        "en": "Vitamins · Nutrients · Wellness",
+        "vi": "Vitamin · Dưỡng chất · Sức khỏe"
+      },
+      "image": "",
+      "icon": "spa"
+    },
+    {
+      "id": "xerf-lifting",
+      "name": {
+        "en": "XERF Skin Lifting",
+        "vi": "Nâng Cơ XERF"
+      },
+      "description": {
+        "en": "Non-invasive Rejuvenation",
+        "vi": "Trẻ hóa không xâm lấn"
+      },
+      "image": "",
+      "icon": "spa"
     },
     {
       "id": "head-spa",
       "name": {
         "en": "Head Spa",
-        "vi": "Chăm Sóc Da Đầu & Tóc"
+        "vi": "Gội Đầu Dưỡng Sinh"
       },
-      "icon": "self_improvement",
-      "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&h=800&fit=crop&q=85",
       "description": {
-        "en": "Rooted in Ritual · Relaxation for Mind & Scalp",
-        "vi": "Thư giãn truyền thống – Nuôi dưỡng sâu từ gốc"
-      }
+        "en": "Relaxation for Mind & Scalp",
+        "vi": "Thư giãn cho tâm trí & da đầu"
+      },
+      "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&h=800&fit=crop&q=85",
+      "icon": "self_improvement"
     },
     {
       "id": "body-treatment",
       "name": {
         "en": "Body Treatments",
-        "vi": "Liệu Trình Body"
+        "vi": "Chăm Sóc Cơ Thể"
       },
-      "icon": "accessibility_new",
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
       "description": {
-        "en": "Smooth · Brighten · Renew",
-        "vi": "Mịn màng · Sáng bật · Tái sinh làn da toàn thân"
-      }
+        "en": "Smooth · Brighten · Rejuvenate",
+        "vi": "Mịn màng · Sáng da · Trẻ hóa"
+      },
+      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+      "icon": "accessibility_new"
     },
     {
       "id": "massage",
       "name": {
-        "en": "Relaxation Massage",
-        "vi": "Massage & Thư Giãn"
+        "en": "Sweden Relaxation Massage",
+        "vi": "Massage Thư Giãn Thụy Điển"
       },
-      "icon": "hot_tub",
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
       "description": {
-        "en": "Ease the body. Quiet the mind.",
-        "vi": "Thả lỏng cơ thể – Lắng dịu tâm trí"
-      }
+        "en": "Release tension · Calm the mind",
+        "vi": "Giải tỏa căng thẳng · Thư giãn tâm trí"
+      },
+      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+      "icon": "hot_tub"
     },
     {
       "id": "pmu",
       "name": {
-        "en": "Permanent Makeup",
+        "en": "Permanent Makeup (PMU)",
         "vi": "Phun Xăm Thẩm Mỹ"
       },
-      "icon": "brush",
-      "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85",
       "description": {
-        "en": "Effortless beauty, precisely defined",
-        "vi": "Vẻ đẹp sắc nét – tự nhiên – không tốn công chăm sóc"
-      }
+        "en": "Brows · Lips · Eyeliner",
+        "vi": "Chân mày · Môi · Mí mắt"
+      },
+      "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85",
+      "icon": "brush"
     },
     {
       "id": "lashes",
       "name": {
         "en": "Eyelash Extensions",
-        "vi": "Nối Mi Chuyên Nghiệp"
+        "vi": "Nối Mi"
       },
-      "icon": "visibility",
+      "description": {
+        "en": "Volume · Definition",
+        "vi": "Độ dày · Sắc nét"
+      },
       "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
-      "description": {
-        "en": "Volume · Definition · All-day glamour",
-        "vi": "Độ dày · Độ cong · Sắc nét cả ngày dài"
-      }
-    },
-    {
-      "id": "packages",
-      "name": {
-        "en": "Value Packages",
-        "vi": "Gói Chăm Sóc Ưu Đãi"
-      },
-      "icon": "card_giftcard",
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
-      "description": {
-        "en": "Curated experiences – better together",
-        "vi": "Lấy cảm hứng từ thiên nhiên – Làm dịu cơ thể & khơi sáng tâm hồn"
-      }
+      "icon": "visibility"
     },
     {
       "id": "waxing",
       "name": {
         "en": "Waxing",
-        "vi": "Waxing – Triệt Lông Thẩm Mỹ"
+        "vi": "Waxing"
       },
-      "icon": "soap",
+      "description": {
+        "en": "Smooth skin",
+        "vi": "Da mịn màng"
+      },
       "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
-      "description": {
-        "en": "Smooth skin, perfectly defined",
-        "vi": "Làn da mịn màng – Đường nét sắc sảo"
-      }
-    },
-    {
-      "id": "body",
-      "name": {
-        "en": "Body Care & Wellness",
-        "vi": "Chăm Sóc & Trị Liệu Toàn Thân"
-      },
-      "icon": "accessibility_new",
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
-      "description": {
-        "en": "Body treatments, massage, and wellness therapies",
-        "vi": "Các liệu trình dưỡng thể, massage và thư giãn toàn diện"
-      }
-    },
-    {
-      "id": "laser",
-      "name": {
-        "en": "Laser & Advanced Technology",
-        "vi": "Công Nghệ Laser & Trị Liệu Cao Cấp"
-      },
-      "icon": "flash_on",
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85",
-      "description": {
-        "en": "Advanced laser treatments for skin rejuvenation and hair removal",
-        "vi": "Các liệu trình laser tiên tiến cho trẻ hóa da và triệt lông"
-      }
+      "icon": "soap"
     },
     {
       "id": "laser-hair-removal",
       "name": {
         "en": "Laser Hair Removal",
-        "vi": "Triệt Lông Công Nghệ Cao (Laser)"
+        "vi": "Triệt Lông Laser"
       },
-      "icon": "flash_on",
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
       "description": {
-        "en": "Safe · Effective · Comfort · Long-lasting smoothness",
-        "vi": "An toàn · Êm dịu · Không nóng rát · Hiệu quả lâu dài"
-      }
+        "en": "Safe · Effective · Long-lasting",
+        "vi": "An toàn · Hiệu quả · Lâu dài"
+      },
+      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
+      "icon": "flash_on"
+    },
+    {
+      "id": "packages",
+      "name": {
+        "en": "Value Packages",
+        "vi": "Gói Ưu Đãi"
+      },
+      "description": {
+        "en": "Curated experiences",
+        "vi": "Trải nghiệm được chọn lọc"
+      },
+      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
+      "icon": "card_giftcard"
     }
   ],
   "services": [
     {
-      "id": "skin-analysis",
-      "categoryId": "facial",
-      "slug": "skin-analysis",
-      "name": {
-        "en": "Skin Analysis by Medical Esthetician",
-        "vi": "Phân Tích Da Bởi Chuyên Gia Y Khoa"
-      },
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
-      "duration": 30,
-      "price": 0,
-      "isFree": true,
-      "isFirstTimeOnly": true,
-      "description": {
-        "en": "Complimentary professional skin analysis for first-time clients",
-        "vi": "Phân tích da miễn phí cho khách hàng lần đầu"
-      },
-      "highlights": [
-        {
-          "icon": "science",
-          "text": {
-            "vi": "Công nghệ y khoa",
-            "en": "Medical Technology"
-          }
-        },
-        {
-          "icon": "verified",
-          "text": {
-            "vi": "Chuyên gia da liễu",
-            "en": "Licensed Esthetician"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ivy-signature-facial",
-      "categoryId": "facial",
+      "id": "ivys-signature-facial",
+      "slug": "ivys-signature-facial",
+      "image": "",
+      "category": "facial",
       "name": {
         "en": "Ivy's Signature Facial",
-        "vi": "Ivy's Standard Facial"
+        "vi": "Liệu Trình Chăm Sóc Da Ivy Signature"
       },
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85",
       "duration": 90,
       "price": 125,
       "description": {
-        "en": "A fully customized facial based on expert skin analysis. This treatment deeply cleanses, hydrates, and restores your skin's natural glow. Ideal for all skin types looking for balanced, radiant skin.",
-        "vi": "Liệu trình cá nhân hoá 100% dựa trên phân tích làn da chuyên sâu. Làm sạch sâu, cấp ẩm và phục hồi ánh sáng tự nhiên cho da. Phù hợp với mọi loại da đang cần sự cân bằng và tươi mới."
+        "en": "A fully customized facial based on expert skin analysis. This treatment deeply cleanses, hydrates, and restores your skin’s natural glow. Ideal for all skin types looking for balanced, radiant skin.",
+        "vi": "Liệu trình chăm sóc da tùy chỉnh dựa trên phân tích da chuyên sâu. Làm sạch sâu, cấp ẩm và phục hồi vẻ rạng rỡ tự nhiên. Phù hợp cho mọi loại da cần cân bằng và sáng khỏe."
+      }
+    },
+    {
+      "id": "detox-co-facial",
+      "slug": "detox-co-facial",
+      "image": "",
+      "category": "facial",
+      "name": {
+        "en": "Detox CO₂ Facial",
+        "vi": "Liệu Trình Thải Độc CO₂"
       },
-      "benefits": [
-        {
-          "icon": "psychology",
-          "title": {
-            "vi": "Phân Tích Da Chuyên Sâu",
-            "en": "Expert Skin Analysis"
-          },
-          "description": {
-            "vi": "Đánh giá tình trạng da bằng công nghệ hiện đại, tùy chỉnh liệu trình 100% phù hợp với nhu cầu của bạn",
-            "en": "Modern technology skin assessment with 100% customized treatment tailored to your needs"
-          }
-        },
-        {
-          "icon": "water_drop",
-          "title": {
-            "vi": "Làm Sạch & Cấp Ẩm Sâu",
-            "en": "Deep Cleansing & Hydration"
-          },
-          "description": {
-            "vi": "Loại bỏ tế bào chết và bụi bẩn tích tụ sâu trong lỗ chân lông, cấp ẩm tức thì cho làn da khỏe đẹp",
-            "en": "Remove dead cells and deep-seated dirt from pores, instant hydration for healthy glowing skin"
-          }
-        },
-        {
-          "icon": "auto_awesome",
-          "title": {
-            "vi": "Da Sáng Rạng Rỡ Tự Nhiên",
-            "en": "Natural Radiant Glow"
-          },
-          "description": {
-            "vi": "Phục hồi ánh sáng tự nhiên của da, cân bằng độ ẩm, mang lại làn da mịn màng tươi trẻ rạng rỡ",
-            "en": "Restore skin's natural luminosity, balance moisture levels, achieve smooth youthful radiant skin"
-          }
-        }
-      ]
+      "duration": 90,
+      "price": 190,
+      "description": {
+        "en": "A skin detox powerhouse. CO₂ infusion removes toxins, targets acne-causing bacteria, and oxygenates the skin – leaving it visibly clearer, brighter, and refreshed.",
+        "vi": "Giải pháp thải độc da mạnh mẽ. CO₂ loại bỏ độc tố, diệt khuẩn mụn và cung cấp oxy cho da – mang lại làn da sạch, sáng và tươi mới."
+      }
     },
     {
       "id": "lift-tone-facial",
       "categoryId": "facial",
       "name": {
         "en": "Lift & Tone Facial",
-        "vi": "Lift & Tone Facial"
+        "vi": "Liệu Trình Nâng Cơ & Săn Chắc"
       },
       "duration": 90,
       "price": 250,
       "aftercareId": "lift-tone-facial",
       "description": {
         "en": "A non-invasive facial workout. Microcurrent lifts and tones facial muscles, while radiofrequency firms and tightens the skin. Reduces fine lines, boosts collagen, and restores youthful definition.",
-        "vi": "\"Gym\" cho làn da - sử dụng dòng điện vi mô nâng cơ, kết hợp sóng RF để làm săn chắc tức thì. Giảm nếp nhăn, tái tạo độ đàn hồi và định hình đường nét gương mặt."
+        "vi": "Bài tập không xâm lấn cho cơ mặt. Dòng điện vi mô nâng cơ, kết hợp sóng RF làm săn chắc da. Giảm nếp nhăn, tăng sinh collagen và định hình đường nét khuôn mặt."
       },
       "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=800&fit=crop&q=85",
       "requiredConsentForms": [
         "medical-history",
         "facials-technology",
         "photo-consent"
-      ]
+      ],
+      "category": "facial"
     },
     {
-      "id": "detox-co2-facial",
-      "categoryId": "facial",
-      "name": {
-        "en": "Detox CO₂ Facial",
-        "vi": "Detox CO₂ Facial"
-      },
-      "duration": 90,
-      "price": 190,
-      "description": {
-        "en": "A skin detox powerhouse. CO₂ infusion removes toxins, targets acne-causing bacteria, and oxygenates the skin - leaving it visibly clearer, brighter, and refreshed.",
-        "vi": "Liệu trình thải độc và làm sạch da chuyên sâu. CO₂ giúp loại bỏ độc tố, tiêu diệt vi khuẩn gây mụn và tăng cường oxy cho làn da sáng sạch, khỏe khoắn từ bên trong."
-      },
-      "image": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "snow-white-facial",
-      "categoryId": "facial",
+      "id": "snow-white-brightening-facial",
+      "slug": "snow-white-brightening-facial",
+      "image": "",
+      "category": "facial",
       "name": {
         "en": "Snow White Brightening Facial",
-        "vi": "Snow White Brightening Facial"
+        "vi": "Liệu Trình Dưỡng Trắng Snow White"
       },
       "duration": 90,
       "price": 250,
       "description": {
         "en": "Designed to combat dullness and uneven skin tone. Helps fade dark spots and acne marks, unveiling a brighter, more luminous complexion.",
-        "vi": "Chuyên biệt dành cho da xỉn màu, thâm sạm. Làm đều màu da, làm mờ đốm nâu và vết thâm mụn, giúp da trắng sáng, rạng rỡ như tuyết đầu mùa."
-      },
-      "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1200&h=800&fit=crop&q=85"
+        "vi": "Giải pháp cho da xỉn màu. Làm mờ thâm nám, đốm nâu và mang lại làn da trắng sáng, rạng rỡ."
+      }
     },
     {
       "id": "hydrafacial",
@@ -333,8 +281,8 @@
       "sessions": 6,
       "aftercareId": "hydrafacial",
       "description": {
-        "en": "A multi-step, high-performance facial using advanced Vortex technology. Gently exfoliates, extracts impurities, and delivers intense hydration for instantly smoother, glowing skin.",
-        "vi": "Liệu trình đa bước với công nghệ Vortex hiện đại. Tẩy tế bào chết nhẹ nhàng, hút sạch bã nhờn và dưỡng ẩm sâu cho làn da tức thì mịn mướt, sáng khoẻ."
+        "en": "A multi-step treatment using advanced Vortex technology. Gently exfoliates, deeply extracts impurities, and infuses hydration for instantly smooth, radiant, healthy-looking skin.",
+        "vi": "Liệu trình đa bước sử dụng công nghệ Vortex tiên tiến. Tẩy da chết nhẹ nhàng, hút sạch tạp chất và cấp ẩm sâu cho làn da căng bóng, khỏe mạnh tức thì."
       },
       "highlights": [
         {
@@ -363,281 +311,417 @@
         "medical-history",
         "facials-technology",
         "photo-consent"
-      ]
+      ],
+      "category": "special-facial"
     },
     {
-      "id": "nano-diamond-facial",
-      "categoryId": "facial",
+      "id": "nano-diamond-silk-facial",
+      "slug": "nano-diamond-silk-facial",
+      "image": "",
+      "category": "special-facial",
       "name": {
         "en": "Nano Diamond Silk Facial",
-        "vi": "Nano Diamond Silk Facial"
+        "vi": "Liệu Trình Nano Diamond Silk"
       },
       "duration": 90,
       "price": 250,
       "description": {
-        "en": "Luxury meets performance. Diamond nano-particles help reconnect collagen fibers, boost cellular regeneration, and improve nutrient absorption - resulting in firmer, more elastic skin.",
-        "vi": "Công nghệ kim cương nano kết hợp tinh chất sinh học giúp kết nối lại sợi collagen bị đứt gãy, kích hoạt tế bào, hỗ trợ hấp thu dưỡng chất và tăng độ đàn hồi cho da."
-      },
-      "image": "https://images.unsplash.com/photo-1596178060810-4dd9470d40d9?w=1200&h=800&fit=crop&q=85"
+        "en": "Nano diamond technology combined with bio-active serums helps reconnect broken collagen fibers, activate cell regeneration, enhance nutrient absorption, and increase skin elasticity.",
+        "vi": "Công nghệ kim cương nano kết hợp huyết thanh sinh học giúp nối liền sợi collagen gãy, tái tạo tế bào, tăng hấp thu dưỡng chất và độ đàn hồi da."
+      }
     },
     {
-      "id": "24k-gold-facial",
-      "categoryId": "facial",
+      "id": "24k-pure-gold-facial",
+      "slug": "24k-pure-gold-facial",
+      "image": "",
+      "category": "special-facial",
       "name": {
         "en": "24K Pure Gold Facial",
-        "vi": "24K Pure Gold Facial"
+        "vi": "Liệu Trình Vàng 24K Nguyên Chất"
       },
-      "image": "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=1200&h=800&fit=crop&q=85",
       "duration": 90,
       "price": 290,
-      "aftercareId": "24k-gold-facial",
       "description": {
-        "en": "An opulent facial experience using 24K gold to stimulate collagen, firm the skin, and deliver a radiant, \"red carpet\" glow. The ultimate indulgence for aging or tired skin.",
-        "vi": "Trải nghiệm đỉnh cao của sự xa xỉ với mặt nạ vàng 24K. Kích thích sản sinh collagen, làm săn chắc da và mang lại làn da căng bóng, toả sáng như trên thảm đỏ."
-      },
-      "requiredConsentForms": [
-        "medical-history",
-        "facials-technology",
-        "photo-consent"
-      ]
+        "en": "An ultra-luxurious experience with 24K gold mask. Stimulates collagen production, firms the skin, boosts elasticity, and delivers a radiant “red-carpet” glow.",
+        "vi": "Trải nghiệm xa xỉ với mặt nạ vàng 24K. Kích thích collagen, săn chắc da, tăng đàn hồi và mang lại vẻ rạng rỡ như trên thảm đỏ."
+      }
     },
     {
-      "id": "eye-collagen",
-      "categoryId": "facial",
+      "id": "eye-collagen-treatment",
+      "slug": "eye-collagen-treatment",
+      "image": "",
+      "category": "special-facial",
       "name": {
         "en": "Eye Collagen Treatment",
-        "vi": "Eye Collagen Treatment"
+        "vi": "Trị Liệu Collagen Vùng Mắt"
       },
       "duration": 60,
       "price": 100,
       "description": {
-        "en": "A targeted treatment to reduce puffiness, dark circles, and fine lines. Infused with collagen to restore firmness and refresh the delicate eye area.",
-        "vi": "Giải pháp phục hồi vùng mắt: giảm bọng, quầng thâm và nếp nhăn. Collagen giúp tái tạo, tăng đàn hồi và làm sáng vùng da mắt mỏng manh."
-      },
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
+        "en": "Targets puffiness, dark circles, and fine lines. Collagen infusion revitalizes the delicate eye area, improves elasticity, and restores brightness.",
+        "vi": "Giảm bọng mắt, quầng thâm và nếp nhăn. Cung cấp collagen phục hồi vùng da mắt mỏng manh, tăng độ đàn hồi và độ sáng."
+      }
     },
     {
       "id": "back-facial",
       "categoryId": "facial",
       "name": {
         "en": "Back Facial",
-        "vi": "Back Facial"
+        "vi": "Chăm Sóc Da Lưng"
       },
       "duration": 90,
       "price": 350,
       "description": {
-        "en": "A deep-cleansing and exfoliating treatment designed for back acne. Clarifies pores, smooths skin texture, and promotes a clean, healthy back.",
-        "vi": "Đặc biệt dành cho da lưng bị mụn. Làm sạch sâu và tẩy tế bào chết cho vùng lưng. Làm thông thoáng lỗ chân lông, mịn da và mang lại làn da lưng tươi mới, khoẻ mạnh."
+        "en": "A deep-cleansing and exfoliating treatment designed to address acne and congestion on the back. Clears pores, smooths texture, and refreshes the skin.",
+        "vi": "Làm sạch sâu và tẩy tế bào chết cho mụn lưng. Làm thông thoáng lỗ chân lông, mịn da và mang lại cảm giác tươi mới."
       },
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85"
+      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
+      "category": "special-facial"
     },
     {
-      "id": "skin-detox",
-      "categoryId": "medical-treatment",
+      "id": "skin-detox-medical",
+      "slug": "skin-detox-medical",
+      "image": "",
+      "category": "medical-treatment",
       "name": {
-        "en": "Skin Detox",
-        "vi": "Thải Độc Da Chuyên Sâu"
+        "en": "Skin Detox (Medical)",
+        "vi": "Thải Độc Da Y Khoa"
       },
-      "duration": 60,
       "price": 500,
-      "sessionsIncluded": 1,
+      "sessions": 1,
       "description": {
-        "en": "Hit reset on your skin. This deep-cleansing treatment flushes out toxins, unclogs pores, and reboots your skin's clarity from within.",
-        "vi": "Làm mới làn da từ bên trong. Liệu trình làm sạch sâu, loại bỏ độc tố và bít tắc tận gốc, giúp da thông thoáng, tươi sáng và khoẻ mạnh tức thì."
-      },
-      "image": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&h=800&fit=crop&q=85"
+        "en": "Hit reset on your skin. This deep-cleansing treatment flushes out toxins, unclogs pores, and reboots your skin’s health.",
+        "vi": "Khởi động lại làn da. Liệu trình làm sạch sâu này loại bỏ độc tố, thông thoáng lỗ chân lông và phục hồi sức khỏe làn da."
+      }
     },
     {
-      "id": "skin-renewal",
-      "categoryId": "medical-treatment",
+      "id": "skin-renewal-treatment",
+      "slug": "skin-renewal-treatment",
+      "image": "",
+      "category": "medical-treatment",
       "name": {
         "en": "Skin Renewal Treatment",
-        "vi": "Tái Tạo Làn Da Toàn Diện"
+        "vi": "Tái Tạo Da Toàn Diện"
       },
-      "duration": 90,
       "price": 800,
-      "sessionsIncluded": 1,
+      "priceMax": 1000,
       "description": {
         "en": "Say goodbye to dull, tired skin. This advanced treatment restores smoothness, bounce, and a healthy glow in just one session.",
-        "vi": "Giải pháp cho làn da xỉn màu, thiếu sức sống. Chỉ sau một buổi, làn da trở nên mịn màng, săn chắc và bừng sáng khoẻ khoắn."
-      },
-      "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&h=800&fit=crop&q=85"
+        "vi": "Tạm biệt làn da xỉn màu, mệt mỏi. Liệu trình phục hồi độ mịn màng, đàn hồi và vẻ tươi sáng chỉ sau một buổi."
+      }
     },
     {
-      "id": "vip-whitening",
-      "categoryId": "medical-treatment",
-      "name": {
-        "en": "VIP Whitening Program",
-        "vi": "Liệu Trình Trắng Sáng Da VIP"
-      },
-      "duration": 90,
-      "price": 1800,
-      "sessionsIncluded": 3,
-      "isPackage": true,
-      "description": {
-        "en": "Turn up the radiance. This exclusive brightening series evens out skin tone, fades discoloration, and reveals a glowing, luminous complexion.",
-        "vi": "Thắp sáng làn da của bạn. Bộ liệu trình cao cấp giúp làm đều màu, giảm thâm sạm, và khơi dậy vẻ trắng sáng, rạng rỡ từ bên trong."
-      },
-      "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "melasma-treatment",
-      "categoryId": "medical-treatment",
+      "id": "melasma-freckles-solution",
+      "slug": "melasma-freckles-solution",
+      "image": "",
+      "category": "medical-treatment",
       "name": {
         "en": "Melasma & Freckles Solution",
-        "vi": "Điều Trị Nám & Tàn Nhang Chuyên Sâu"
+        "vi": "Trị Nám & Tàn Nhang"
       },
-      "duration": 90,
-      "price": 2000,
-      "sessionsIncluded": 5,
+      "price": 2800,
+      "sessions": 3,
       "isPackage": true,
       "description": {
         "en": "Targeted, powerful, proven. Designed to break down stubborn pigmentation and melasma for clearer, more even-toned skin.",
-        "vi": "Tác động chính xác, hiệu quả rõ rệt. Đánh bay các mảng nám cứng đầu và đốm sắc tố, phục hồi làn da đều màu, tươi sáng hơn từng ngày."
-      },
-      "image": "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&h=800&fit=crop&q=85"
+        "vi": "Giải pháp điều trị sắc tố hiệu quả. Đánh bay nám và tàn nhang cứng đầu, mang lại làn da đều màu, sáng mịn."
+      }
     },
     {
-      "id": "skin-tag-removal",
-      "categoryId": "medical-treatment",
+      "id": "skin-tag-mole-removal",
+      "slug": "skin-tag-mole-removal",
+      "image": "",
+      "category": "medical-treatment",
       "name": {
         "en": "Skin Tag & Mole Removal",
-        "vi": "Loại Bỏ Mụn Thịt / Nốt Ruồi"
+        "vi": "Tẩy Nốt Ruồi & Mụn Thịt"
       },
-      "duration": 30,
       "price": 50,
       "priceNote": {
         "en": "Starting from",
-        "vi": "Từ"
+        "vi": "Giá từ"
       },
       "description": {
         "en": "Quick, safe, and precise. Remove unwanted skin tags or moles with zero hassle and minimal downtime.",
-        "vi": "Loại bỏ nhanh chóng và an toàn các nốt mụn thịt hay nốt ruồi nhỏ – không đau, không để lại dấu vết, không cần thời gian nghỉ dưỡng."
-      },
-      "image": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1200&h=800&fit=crop&q=85"
+        "vi": "Nhanh chóng, an toàn và chính xác. Loại bỏ nốt ruồi hoặc mụn thịt không mong muốn mà không cần nghỉ dưỡng."
+      }
     },
     {
-      "id": "ivy-signature-package",
-      "categoryId": "medical-treatment",
+      "id": "vip-whitening-program",
+      "slug": "vip-whitening-program",
+      "image": "",
+      "category": "medical-treatment",
+      "name": {
+        "en": "VIP Whitening Program",
+        "vi": "Liệu Trình Tắm Trắng VIP"
+      },
+      "price": 1800,
+      "sessions": 3,
+      "isPackage": true,
+      "description": {
+        "en": "Turn up the radiance. This exclusive brightening series evens out skin tone, fades discoloration, and reveals a glowing, luminous complexion.",
+        "vi": "Bừng sáng làn da. Liệu trình dưỡng trắng độc quyền làm đều màu da, mờ thâm và mang lại vẻ trắng sáng rạng ngời."
+      }
+    },
+    {
+      "id": "the-ivy-signature-package",
+      "slug": "the-ivy-signature-package",
+      "image": "",
+      "category": "medical-treatment",
       "name": {
         "en": "The Ivy Signature Package",
-        "vi": "Gói Điều Trị Y Khoa Cao Cấp Ivy Signature"
+        "vi": "Gói Điều Trị Ivy Signature"
       },
-      "duration": 0,
       "price": 5000,
       "priceMax": 10000,
-      "isPackage": true,
       "isCustomizable": true,
       "description": {
-        "en": "Treatment journey gives skin revolution. This fully personalized program combines top-tier medical technologies to dramatically transform your skin. Built on science. Backed by results. Trusted by thousands.",
-        "vi": "Liệu trình điều trị mang đến cuộc cách mạng cho làn da. Phác đồ cá nhân hoá toàn diện, kết hợp các công nghệ y khoa hàng đầu để biến đổi làn da mạnh mẽ. Dựa trên khoa học - Kiểm chứng bằng kết quả - Tin tưởng bởi hàng ngàn khách hàng."
-      },
-      "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&h=800&fit=crop&q=85"
+        "en": "Treatment journey gives skin revolution. This fully personalized program combines top-tier medical technologies to dramatically transform your skin. Built on science. Backed by results.",
+        "vi": "Cuộc cách mạng cho làn da. Chương trình cá nhân hóa kết hợp công nghệ y khoa hàng đầu để thay đổi làn da toàn diện. Dựa trên khoa học và chứng minh bằng hiệu quả."
+      }
     },
     {
-      "id": "acne-scar-treatment",
-      "categoryId": "advanced-treatment",
-      "slug": "acne-scar-treatment",
+      "id": "skin-detox-advanced",
+      "slug": "skin-detox-advanced",
+      "image": "",
+      "category": "advanced-treatment",
+      "name": {
+        "en": "Skin Detox (Advanced)",
+        "vi": "Thải Độc Da Nâng Cao"
+      },
+      "price": 500,
+      "description": {
+        "en": "A skin-reset essential. This deep-purifying facial unclogs pores, detoxifies the skin, and rebalances oil production—leaving your skin clean, calm, and radiant.",
+        "vi": "Làm sạch sâu, giải độc da và cân bằng dầu - mang lại làn da sạch, dịu nhẹ và rạng rỡ."
+      }
+    },
+    {
+      "id": "acne-scars-blemish-revision",
+      "slug": "acne-scars-blemish-revision",
+      "image": "",
+      "category": "advanced-treatment",
       "name": {
         "en": "Acne Scars & Blemish Revision",
-        "vi": "Xoá Sẹo Mụn & Làm Đều Màu Da"
+        "vi": "Trị Sẹo Mụn & Thâm"
       },
-      "duration": 60,
       "price": 200,
-      "sessions": 10,
-      "aftercareId": "acne-scar-treatment",
-      "warranty": {
-        "vi": "6 tháng",
-        "en": "6 months"
-      },
       "priceNote": {
         "en": "From",
         "vi": "Từ"
       },
-      "packagePrice": {
-        "min": 4000,
-        "max": 6000
-      },
+      "packageOptions": [
+        {
+          "sessions": "Package",
+          "price": 4000,
+          "priceMax": 6000
+        }
+      ],
       "description": {
         "en": "Designed for post-acne recovery, this corrective treatment fades scars, minimizes enlarged pores, and evens out tone for smooth, renewed skin.",
-        "vi": "Liệu trình phục hồi sau mụn giúp mờ sẹo, thu nhỏ lỗ chân lông và làm đều sắc tố – tái tạo làn da láng mịn, đầy sức sống."
-      },
-      "highlights": [
-        {
-          "icon": "healing",
-          "text": {
-            "vi": "Xóa sẹo hiệu quả",
-            "en": "Effective scar removal"
-          }
-        },
-        {
-          "icon": "verified",
-          "text": {
-            "vi": "Bảo hành 6 tháng",
-            "en": "6-month warranty"
-          }
-        },
-        {
-          "icon": "science",
-          "text": {
-            "vi": "Công nghệ y khoa",
-            "en": "Medical Technology"
-          }
-        }
-      ],
-      "image": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&h=800&fit=crop&q=85"
+        "vi": "Phục hồi sau mụn, làm mờ sẹo, thu nhỏ lỗ chân lông và làm đều màu da, mang lại bề mặt da mịn màng."
+      }
     },
     {
-      "id": "back-acne-treatment",
-      "categoryId": "advanced-treatment",
+      "id": "back-acne-folliculitis-solution",
+      "slug": "back-acne-folliculitis-solution",
+      "image": "",
+      "category": "advanced-treatment",
       "name": {
         "en": "Back Acne & Folliculitis Solution",
-        "vi": "Điều Trị Mụn Lưng & Viêm Nang Lông"
+        "vi": "Trị Mụn Lưng & Viêm Nang Lông"
       },
-      "duration": 90,
       "price": 2500,
       "priceMax": 4000,
-      "sessionsIncluded": 3,
-      "isPackage": true,
+      "sessions": 3,
       "description": {
-        "en": "A powerful protocol for stubborn body breakouts. Combining biological peels and nano light therapy, it clears active acne, soothes inflammation, and prevents future flare-ups.",
-        "vi": "Kết hợp peeling sinh học và công nghệ ánh sáng nano – làm sạch sâu, tiêu viêm và ngăn ngừa tái phát hiệu quả."
+        "en": "A powerful protocol for stubborn body breakouts. Combining biological peels and modern light therapy, it clears active acne, soothes inflammation, and prevents future flare-ups.",
+        "vi": "Giải pháp mụn cơ thể. Kết hợp peel sinh học và ánh sáng trị liệu giúp sạch mụn, giảm viêm và ngăn ngừa tái phát."
+      }
+    },
+    {
+      "id": "botulinum-toxin-botox",
+      "slug": "botulinum-toxin-botox",
+      "image": "",
+      "category": "injectables",
+      "name": {
+        "en": "Botulinum Toxin (Botox®)",
+        "vi": "Botox®"
       },
-      "highlights": [
-        {
-          "icon": "healing",
-          "text": {
-            "vi": "Trị mụn hiệu quả",
-            "en": "Effective Acne Treatment"
-          }
-        },
-        {
-          "icon": "tungsten",
-          "text": {
-            "vi": "Công nghệ ánh sáng nano",
-            "en": "Nano Light Therapy"
-          }
-        },
-        {
-          "icon": "event_repeat",
-          "text": {
-            "vi": "3 buổi liệu trình",
-            "en": "3 Sessions Included"
-          }
-        }
-      ],
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85"
+      "price": 9.5,
+      "priceUnit": "unit",
+      "description": {
+        "en": "Treatment Areas: Forehead lines, Glabellar lines, Brow lift, Nasal lines, Chin dimpling, Masseter reduction, Gummy smile ($80), Neck lines, Hyperhidrosis.",
+        "vi": "Vùng điều trị: Nếp nhăn trán, gian mày, nâng cung mày, vết chân chim, cằm, thon gọn hàm, cười hở lợi ($80), nếp nhăn cổ, trị tăng tiết mồ hôi."
+      }
+    },
+    {
+      "id": "dermal-fillers",
+      "slug": "dermal-fillers",
+      "image": "",
+      "category": "injectables",
+      "name": {
+        "en": "Dermal Fillers",
+        "vi": "Tiêm Filler"
+      },
+      "price": 599,
+      "priceNote": {
+        "en": "Stylage $599/cc, Juvederm $649/cc",
+        "vi": "Stylage $599/cc, Juvederm $649/cc"
+      },
+      "description": {
+        "en": "Enhance sunken cheeks, lips, chin, tear troughs, nasolabial folds, temples, jawline, scars, forehead.",
+        "vi": "Làm đầy má hóp, môi, cằm, rãnh lệ, rãnh cười, thái dương, viền hàm, sẹo, trán."
+      }
+    },
+    {
+      "id": "sculptra-bio-stimulator",
+      "slug": "sculptra-bio-stimulator",
+      "image": "",
+      "category": "injectables",
+      "name": {
+        "en": "Sculptra® - Bio Stimulator",
+        "vi": "Nâng Cơ Sinh Học Sculptra®"
+      },
+      "price": 799,
+      "description": {
+        "en": "Stimulates natural collagen production to restore volume and texture. Lasts up to 2 years. Areas: Face, Temples, Buttocks.",
+        "vi": "Kích thích tăng sinh collagen tự nhiên, phục hồi thể tích và kết cấu da. Hiệu quả đến 2 năm. Vùng: Mặt, Thái dương, Mông."
+      }
+    },
+    {
+      "id": "radiesse-bio-stimulator",
+      "slug": "radiesse-bio-stimulator",
+      "image": "",
+      "category": "injectables",
+      "name": {
+        "en": "Radiesse® - Bio Stimulator",
+        "vi": "Radiesse® - Chất Làm Đầy & Kích Thích Collagen"
+      },
+      "price": 799,
+      "description": {
+        "en": "Structural filler and biostimulator. Areas: Face, Temples, Jawline, Neck, Hands, etc.",
+        "vi": "Chất làm đầy cấu trúc và kích thích sinh học. Vùng: Mặt, Thái dương, Viền hàm, Cổ, Tay, v.v."
+      }
+    },
+    {
+      "id": "prp-prf-therapy",
+      "slug": "prp-prf-therapy",
+      "image": "",
+      "category": "injectables",
+      "name": {
+        "en": "PRP / PRF Therapy",
+        "vi": "Liệu Pháp Huyết Tương Giàu Tiểu Cầu (PRP/PRF)"
+      },
+      "price": 400,
+      "priceNote": {
+        "en": "PRP from $400, PRF from $500",
+        "vi": "PRP từ $400, PRF từ $500"
+      },
+      "description": {
+        "en": "Autologous blood therapy using your own platelets for rejuvenation. PRF offers superior regeneration with slow release growth factors. Treats face, under-eyes, hair loss.",
+        "vi": "Liệu pháp sử dụng tiểu cầu tự thân để trẻ hóa. PRF tái tạo vượt trội với yếu tố tăng trưởng giải phóng chậm. Trị liệu mặt, mắt, rụng tóc."
+      }
+    },
+    {
+      "id": "bap-bio-aesthetic-points",
+      "slug": "bap-bio-aesthetic-points",
+      "image": "",
+      "category": "injectables",
+      "name": {
+        "en": "BAP (Bio Aesthetic Points)",
+        "vi": "Điểm Thẩm Mỹ Sinh Học (BAP)"
+      },
+      "price": 799,
+      "description": {
+        "en": "Jalupro® or Profhilo® injections for deep hydration and remodeling.",
+        "vi": "Tiêm Jalupro® hoặc Profhilo® để cấp ẩm sâu và tái tạo cấu trúc da."
+      }
+    },
+    {
+      "id": "mesotherapy",
+      "slug": "mesotherapy",
+      "image": "",
+      "category": "injectables",
+      "name": {
+        "en": "Mesotherapy",
+        "vi": "Tiêm Vi Điểm (Mesotherapy)"
+      },
+      "price": 659,
+      "description": {
+        "en": "Skin rejuvenation injections. Vamp/Salmon DNA ($690), Exosomes ($790), HA/Peptides ($659).",
+        "vi": "Tiêm trẻ hóa da. Salmon DNA ($690), Exosomes ($790), HA/Peptides ($659)."
+      }
+    },
+    {
+      "id": "fat-dissolving-injections",
+      "slug": "fat-dissolving-injections",
+      "image": "",
+      "category": "injectables",
+      "name": {
+        "en": "Fat Dissolving Injections",
+        "vi": "Tiêm Tan Mỡ"
+      },
+      "price": 339,
+      "description": {
+        "en": "Double chin ($339), Abdomen/Arms ($599).",
+        "vi": "Nọng cằm ($339), Bụng/Tay ($599)."
+      }
+    },
+    {
+      "id": "multivitamins-iv",
+      "slug": "multivitamins-iv",
+      "image": "",
+      "category": "iv-therapy",
+      "name": {
+        "en": "Multivitamins IV",
+        "vi": "Truyền Vitamin Tổng Hợp"
+      },
+      "price": 219,
+      "description": {
+        "en": "Delivers essential vitamins directly into the bloodstream for max absorption.",
+        "vi": "Cung cấp vitamin thiết yếu trực tiếp vào máu để hấp thu tối đa."
+      }
+    },
+    {
+      "id": "glutathione-iv",
+      "slug": "glutathione-iv",
+      "image": "",
+      "category": "iv-therapy",
+      "name": {
+        "en": "Glutathione IV",
+        "vi": "Truyền Trắng Glutathione"
+      },
+      "price": 250,
+      "description": {
+        "en": "Antioxidant therapy for skin brightening and anti-aging.",
+        "vi": "Liệu pháp chống oxy hóa giúp làm sáng da và chống lão hóa."
+      }
+    },
+    {
+      "id": "biotin-iv",
+      "slug": "biotin-iv",
+      "image": "",
+      "category": "iv-therapy",
+      "name": {
+        "en": "Biotin IV",
+        "vi": "Truyền Biotin"
+      },
+      "price": 219,
+      "description": {
+        "en": "Supports hair growth, skin, and nail health.",
+        "vi": "Hỗ trợ mọc tóc, sức khỏe da và móng."
+      }
     },
     {
       "id": "xerf-skin-lifting",
       "categoryId": "anti-aging",
       "name": {
-        "en": "XERF Skin Lifting – The Future of Non-Invasive Rejuvenation",
-        "vi": "XERF – Giải Pháp Nâng Cơ Không Xâm Lấn Hàng Đầu"
+        "en": "XERF Skin Lifting",
+        "vi": "Nâng Cơ XERF"
       },
       "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&h=800&fit=crop&q=85",
       "duration": 90,
-      "price": 2000,
+      "price": 1500,
       "sessionsIncluded": 1,
       "packageOptions": [
         {
@@ -650,272 +734,154 @@
         }
       ],
       "description": {
-        "en": "No pain. No needles. No downtime. Immediate firming effect on jawline, cheeks, brow, and eyes. Structural rejuvenation that lasts. Harnessing SOFT™ technology by Cynosure Lutronic, XERF reaches where aging begins—deep in the dermis and subcutaneous layers. It rebuilds collagen and elastin from within, naturally lifting and redefining facial contours.",
-        "vi": "Không đau – Không kim tiêm – Không nghỉ dưỡng. Nâng cơ rõ rệt ở vùng hàm, má, trán và quanh mắt. Hiệu quả trẻ hoá cấu trúc sâu – không chỉ bề mặt. Sử dụng công nghệ SOFT™ từ Cynosure Lutronic, XERF tác động chính xác vào lớp trung bì và mô mỡ dưới da – nơi lão hoá bắt đầu."
-      }
+        "en": "The Future of Non-Invasive Rejuvenation. No pain, no needles, no downtime. Immediate firming.",
+        "vi": "Tương lai của trẻ hóa không xâm lấn. Không đau, không kim, không nghỉ dưỡng. Săn chắc tức thì."
+      },
+      "category": "xerf-lifting",
+      "priceMax": 2500
     },
     {
-      "id": "oriental-head-spa",
-      "categoryId": "head-spa",
+      "id": "ivy-oriental-head-spa",
+      "slug": "ivy-oriental-head-spa",
+      "image": "",
+      "category": "head-spa",
       "name": {
         "en": "IVY Oriental Head Spa",
-        "vi": "IVY Oriental Head Spa"
+        "vi": "Gội Đầu Dưỡng Sinh Ivy Oriental"
       },
-      "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&h=800&fit=crop&q=85",
       "duration": 90,
-      "price": 110,
+      "price": 120,
       "description": {
-        "en": "Indulge in an Eastern-inspired renewal ritual. A botanical herbal shampoo merges with acupressure massage across the scalp, neck, shoulders, and back, followed by a lifting mini facial. More than just a treatment—it's a sanctuary of stillness and restoration for both skin and spirit.",
-        "vi": "Một nghi lễ dưỡng sinh phục hồi từ Đông phương. Gội đầu bằng thảo dược thiên nhiên kết hợp massage bấm huyệt vùng da đầu, cổ, vai, lưng, cùng với mini facial nâng cơ thư giãn. Hơn cả một liệu trình – đây là khoảng lặng chữa lành cho làn da và tâm trí."
+        "en": "Indulge in an Eastern-inspired renewal ritual. Herbal shampoo, acupressure massage (scalp, neck, shoulders, back), and a lifting mini facial.",
+        "vi": "Nghi thức phục hồi phương Đông. Gội đầu thảo dược, massage bấm huyệt (đầu, cổ, vai, lưng) và facial nâng cơ mini."
       }
     },
     {
-      "id": "body-scrub-whitening",
-      "categoryId": "body-treatment",
+      "id": "full-body-scrub-whitening",
+      "slug": "full-body-scrub-whitening",
+      "image": "",
+      "category": "body-treatment",
       "name": {
         "en": "Full Body Scrub & Whitening",
         "vi": "Tẩy Tế Bào Chết & Dưỡng Trắng Toàn Thân"
       },
-      "duration": 90,
-      "price": 2000,
-      "sessionsIncluded": 3,
+      "price": 2400,
+      "sessions": 3,
       "isPackage": true,
       "description": {
-        "en": "Reveal smoother, more luminous skin with this luxurious trio. Gentle exfoliation removes dull buildup, brightens tone, and revives your body with lasting radiance and confidence.",
-        "vi": "Lột bỏ lớp sần xỉn màu, đánh thức làn da mượt mà và rạng rỡ. Bộ ba liệu trình giúp tái tạo bề mặt da, làm đều màu và tiếp thêm sự tự tin từ làn da sáng khỏe."
-      },
-      "image": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "underarm-treatment",
-      "categoryId": "body-treatment",
-      "name": {
-        "en": "Underarm Odor & Brightening Therapy",
-        "vi": "Liệu Pháp Khử Mùi & Làm Sáng Vùng Dưới Cánh Tay"
-      },
-      "duration": 60,
-      "price": 1200,
-      "sessionsIncluded": 3,
-      "isPackage": true,
-      "description": {
-        "en": "A focused protocol combining biological peeling and laser care to neutralize odor and visibly lighten underarm skin—leaving you fresh, even-toned, and confidently bare.",
-        "vi": "Chăm sóc chuyên biệt cho vùng da nhạy cảm. Kết hợp peeling sinh học và laser hiện đại để loại bỏ mùi, làm sáng và giúp vùng dưới cánh tay đều màu, sạch thoáng, tự tin khoe da."
-      },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "keratosis-pilaris",
-      "categoryId": "body-treatment",
-      "name": {
-        "en": "Keratosis Pilaris Smoothing Treatment",
-        "vi": "Điều Trị Viêm Nang Lông & Dày Sừng Nang Lông"
-      },
-      "duration": 60,
-      "price": 2000,
-      "priceMax": 2500,
-      "sessionsIncluded": 3,
-      "isPackage": true,
-      "description": {
-        "en": "Target rough, bumpy skin with this gentle resurfacing solution. Dissolves keratin buildup and improves ingrown hair concerns, revealing smoother, softer skin on arms or thighs.",
-        "vi": "Dành riêng cho làn da sần sùi ở tay, đùi. Liệu trình giúp loại bỏ lớp sừng tắc nghẽn, cải thiện tình trạng lông mọc ngược, làm dịu và làm mềm da hiệu quả."
-      },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "hot-stone-massage-30",
-      "categoryId": "massage",
-      "name": {
-        "en": "Hot Stone Body Massage - 30 min",
-        "vi": "Massage Đá Nóng Toàn Thân - 30 phút"
-      },
-      "duration": 30,
-      "price": 60,
-      "description": {
-        "en": "Warm basalt stones melt away tension, paired with expert strokes to restore balance and deep relaxation throughout the body.",
-        "vi": "Đá nóng tự nhiên kết hợp kỹ thuật massage chuyên sâu giúp giải phóng căng thẳng, làm dịu cơ bắp và khơi lại trạng thái cân bằng trọn vẹn."
-      },
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "hot-stone-massage-60",
-      "categoryId": "massage",
-      "name": {
-        "en": "Hot Stone Body Massage - 60 min",
-        "vi": "Massage Đá Nóng Toàn Thân - 60 phút"
-      },
-      "duration": 60,
-      "price": 100,
-      "description": {
-        "en": "Warm basalt stones melt away tension, paired with expert strokes to restore balance and deep relaxation throughout the body.",
-        "vi": "Đá nóng tự nhiên kết hợp kỹ thuật massage chuyên sâu giúp giải phóng căng thẳng, làm dịu cơ bắp và khơi lại trạng thái cân bằng trọn vẹn."
-      },
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
-      "requiredConsentForms": [
-        "medical-history",
-        "body-massage"
-      ]
-    },
-    {
-      "id": "hot-stone-massage-90",
-      "categoryId": "massage",
-      "name": {
-        "en": "Hot Stone Body Massage - 90 min",
-        "vi": "Massage Đá Nóng Toàn Thân - 90 phút"
-      },
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85",
-      "duration": 90,
-      "price": 140,
-      "description": {
-        "en": "Warm basalt stones melt away tension, paired with expert strokes to restore balance and deep relaxation throughout the body.",
-        "vi": "Đá nóng tự nhiên kết hợp kỹ thuật massage chuyên sâu giúp giải phóng căng thẳng, làm dịu cơ bắp và khơi lại trạng thái cân bằng trọn vẹn."
+        "en": "Reveal smoother, more luminous skin. Gentle exfoliation removes dull buildup, brightens tone, and revives your body.",
+        "vi": "Đánh thức làn da mịn màng, rạng rỡ. Tẩy tế bào chết nhẹ nhàng, làm sáng da và phục hồi cơ thể."
       }
     },
     {
-      "id": "hot-stone-massage-120",
-      "categoryId": "massage",
+      "id": "underarm-odor-brightening-therapy",
+      "slug": "underarm-odor-brightening-therapy",
+      "image": "",
+      "category": "body-treatment",
       "name": {
-        "en": "Hot Stone Body Massage - 120 min",
-        "vi": "Massage Đá Nóng Toàn Thân - 120 phút"
+        "en": "Underarm Odor & Brightening Therapy",
+        "vi": "Trị Thâm & Khử Mùi Vùng Dưới Cánh Tay"
       },
-      "duration": 120,
-      "price": 180,
+      "price": 1200,
+      "sessions": 3,
+      "isPackage": true,
       "description": {
-        "en": "Warm basalt stones melt away tension, paired with expert strokes to restore balance and deep relaxation throughout the body.",
-        "vi": "Đá nóng tự nhiên kết hợp kỹ thuật massage chuyên sâu giúp giải phóng căng thẳng, làm dịu cơ bắp và khơi lại trạng thái cân bằng trọn vẹn."
-      },
-      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&h=800&fit=crop&q=85"
+        "en": "Neutralize odor and visibly lighten underarm skin with biological peeling and laser care.",
+        "vi": "Khử mùi và làm sáng vùng nách với peel sinh học và laser."
+      }
     },
     {
-      "id": "foot-massage-30",
-      "categoryId": "massage",
+      "id": "keratosis-pilaris-treatment",
+      "slug": "keratosis-pilaris-treatment",
+      "image": "",
+      "category": "body-treatment",
       "name": {
-        "en": "Herbal Foot Massage - 30 min",
-        "vi": "Massage Chân Thảo Dược - 30 phút"
+        "en": "Keratosis Pilaris Treatment",
+        "vi": "Điều Trị Viêm Nang Lông"
       },
-      "duration": 30,
+      "price": 2500,
+      "sessions": 3,
+      "isPackage": true,
+      "description": {
+        "en": "Target rough, bumpy skin (arms/thighs). Dissolves keratin buildup and improves ingrown hair.",
+        "vi": "Trị da sần sùi (tay/đùi). Loại bỏ sừng hóa và cải thiện lông mọc ngược."
+      }
+    },
+    {
+      "id": "hot-stone-body-massage",
+      "slug": "hot-stone-body-massage",
+      "image": "",
+      "category": "massage",
+      "name": {
+        "en": "Hot Stone Body Massage",
+        "vi": "Massage Body Đá Nóng"
+      },
       "price": 60,
-      "description": {
-        "en": "This revitalizing therapy combines ancient herbal compress and reflexology techniques to relieve leg fatigue, promote circulation, and restore grounded calm.",
-        "vi": "Liệu pháp truyền thống kết hợp túi thảo dược và ấn huyệt vùng bàn chân giúp giảm mỏi, tăng tuần hoàn và mang lại cảm giác thư giãn trọn vẹn từ bước chân."
+      "priceNote": {
+        "en": "30m $60, 60m $100, 90m $140, 120m $180",
+        "vi": "30p $60, 60p $100, 90p $140, 120p $180"
       },
-      "image": "https://images.unsplash.com/photo-1598662779094-110c2bad80b5?w=1200&h=800&fit=crop&q=85"
+      "description": {
+        "en": "Warm basalt stones melt away tension, paired with expert strokes to restore balance.",
+        "vi": "Đá nóng bazan làm tan biến căng thẳng, kết hợp kỹ thuật chuyên sâu phục hồi cân bằng."
+      }
     },
     {
-      "id": "foot-massage-60",
-      "categoryId": "massage",
+      "id": "herbal-foot-massage",
+      "slug": "herbal-foot-massage",
+      "image": "",
+      "category": "massage",
       "name": {
-        "en": "Herbal Foot Massage - 60 min",
-        "vi": "Massage Chân Thảo Dược - 60 phút"
+        "en": "Herbal Foot Massage",
+        "vi": "Massage Chân Thảo Dược"
       },
-      "duration": 60,
-      "price": 100,
+      "price": 60,
+      "priceNote": {
+        "en": "30m $60, 60m $100",
+        "vi": "30p $60, 60p $100"
+      },
       "description": {
-        "en": "This revitalizing therapy combines ancient herbal compress and reflexology techniques to relieve leg fatigue, promote circulation, and restore grounded calm.",
-        "vi": "Liệu pháp truyền thống kết hợp túi thảo dược và ấn huyệt vùng bàn chân giúp giảm mỏi, tăng tuần hoàn và mang lại cảm giác thư giãn trọn vẹn từ bước chân."
-      },
-      "image": "https://images.unsplash.com/photo-1598662779094-110c2bad80b5?w=1200&h=800&fit=crop&q=85"
+        "en": "Combines herbal compress and reflexology to relieve leg fatigue and promote circulation.",
+        "vi": "Kết hợp túi thảo dược và bấm huyệt giúp giảm mỏi chân và tăng tuần hoàn."
+      }
     },
     {
-      "id": "belly-massage",
-      "categoryId": "massage",
+      "id": "downsize-belly-sculpting-massage",
+      "slug": "downsize-belly-sculpting-massage",
+      "image": "",
+      "category": "massage",
       "name": {
         "en": "Downsize Belly Sculpting Massage",
-        "vi": "Massage Tạo Dáng Vùng Bụng"
+        "vi": "Massage Giảm Mỡ Bụng"
       },
-      "duration": 60,
       "price": 160,
       "description": {
-        "en": "Firm, tone, and detox. A focused abdominal massage stimulates circulation, supports internal cleansing, and defines the waistline. Ideal for postnatal care or targeted slimming.",
-        "vi": "Định hình cơ bụng là trọng tâm. Massage chuyên sâu vùng bụng giúp kích hoạt tuần hoàn máu, hỗ trợ thải độc, giải phóng khí tồn đọng và làm gọn vòng eo rõ rệt. Hoàn hảo cho phụ nữ sau sinh hoặc người cần cải thiện vóc dáng vùng bụng."
-      },
-      "image": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1200&h=800&fit=crop&q=85"
+        "en": "Firm, tone, and detox. Stimulates circulation and defines the waistline.",
+        "vi": "Săn chắc, thon gọn và thải độc. Kích thích tuần hoàn và định hình vòng eo."
+      }
     },
     {
-      "id": "pmu-brows-ombre",
-      "categoryId": "pmu",
+      "id": "pmu-brows",
+      "slug": "pmu-brows",
+      "image": "",
+      "category": "pmu",
       "name": {
-        "en": "Ombre Shading Brows",
-        "vi": "Chân Mày Ombre Shading"
+        "en": "PMU Brows",
+        "vi": "Phun Xăm Chân Mày"
       },
-      "duration": 120,
       "price": 500,
-      "sessionsIncluded": 2,
-      "aftercareId": "pmu-brows-ombre",
-      "sessionNote": {
-        "en": "Includes initial application + touch-up within 3 months",
-        "vi": "Bao gồm buổi đầu + dặm lại trong vòng 3 tháng"
-      },
+      "priceMax": 650,
       "description": {
-        "en": "Softly shaded brows with a gradient finish for a naturally fuller look.",
-        "vi": "Hiệu ứng chuyển sắc tự nhiên, tạo dáng mày mềm mại, đều màu, giúp khuôn mặt rạng rỡ mà vẫn giữ nét hài hòa."
-      },
-      "highlights": [
-        {
-          "icon": "brush",
-          "text": {
-            "vi": "Tạo dáng tự nhiên",
-            "en": "Natural Shaping"
-          }
-        },
-        {
-          "icon": "palette",
-          "text": {
-            "vi": "Chuyển sắc ombre",
-            "en": "Gradient Ombre"
-          }
-        },
-        {
-          "icon": "schedule",
-          "text": {
-            "vi": "Bao gồm dặm lại",
-            "en": "Touch-up Included"
-          }
-        }
-      ],
-      "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "pmu-brows-correction",
-      "categoryId": "pmu",
-      "name": {
-        "en": "Brows Correction",
-        "vi": "Sửa Dáng/Màu Chân Mày"
-      },
-      "duration": 120,
-      "price": 600,
-      "sessionsIncluded": 2,
-      "sessionNote": {
-        "en": "Includes initial application + touch-up within 3 months",
-        "vi": "Bao gồm buổi đầu + dặm lại trong vòng 3 tháng"
-      },
-      "description": {
-        "en": "Revise shape or color from previous work. Includes detailed reshaping and tonal correction.",
-        "vi": "Hiệu chỉnh dáng hoặc màu mày đã xăm cũ. Thiết kế lại đường nét chuẩn xác, lên màu cân đối và khắc phục lỗi cũ."
-      },
-      "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "pmu-brows-removal",
-      "categoryId": "pmu",
-      "name": {
-        "en": "Combo Laser Removal & Correction",
-        "vi": "Xoá + Chỉnh Sửa Chân Mày"
-      },
-      "duration": 0,
-      "price": 0,
-      "isConsultation": true,
-      "description": {
-        "en": "For brows with old pigment or incorrect shapes, we offer tailored plans to remove and redefine with precision.",
-        "vi": "Dành cho chân mày có mực cũ hoặc dáng sai lệch. Kết hợp công nghệ xoá mực và chỉnh sửa để tái tạo dáng mày mới, chuẩn từng đường nét."
-      },
-      "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85"
+        "en": "Ombre Shading ($500-650). Include 2 sessions. Correction services available.",
+        "vi": "Phun Ombre ($500-650). Bao gồm 2 buổi. Có dịch vụ sửa chân mày."
+      }
     },
     {
       "id": "pmu-lips",
       "categoryId": "pmu",
       "name": {
-        "en": "Lip Tint / Shading",
-        "vi": "Phun Môi Tự Nhiên"
+        "en": "PMU Lips",
+        "vi": "Phun Môi Collagen"
       },
       "duration": 120,
       "price": 650,
@@ -926,2165 +892,164 @@
         "vi": "Bao gồm buổi đầu + dặm lại trong vòng 3 tháng"
       },
       "description": {
-        "en": "Adds a soft flush of color and youthful definition to lips. Evens tone and enhances shape naturally.",
-        "vi": "Tạo sắc môi hồng hào, tươi tắn và mềm mịn. Che khuyết điểm môi thâm, cải thiện viền môi nhạt màu."
+        "en": "Lip Tint / Shading. Adds a soft flush of color and definition.",
+        "vi": "Phun môi pha lê/collagen. Tạo màu sắc tươi tắn và đường nét tự nhiên."
       },
-      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1200&h=800&fit=crop&q=85"
+      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1200&h=800&fit=crop&q=85",
+      "category": "pmu"
     },
     {
-      "id": "pmu-eyeliner-top",
-      "categoryId": "pmu",
+      "id": "pmu-eyeliner",
+      "slug": "pmu-eyeliner",
+      "image": "",
+      "category": "pmu",
       "name": {
-        "en": "Top Eyeliner",
-        "vi": "Mí Trên"
+        "en": "PMU Eyeliner",
+        "vi": "Phun Mí Mở Tròng"
       },
-      "duration": 90,
-      "price": 500,
-      "sessionsIncluded": 2,
-      "aftercareId": "pmu-eyeliner-top",
-      "sessionNote": {
-        "en": "Includes initial application + touch-up within 3 months",
-        "vi": "Bao gồm buổi đầu + dặm lại trong vòng 3 tháng"
-      },
-      "description": {
-        "en": "Defines and lifts the eyes with a precise line that stays smudge-free, all day.",
-        "vi": "Tạo đường kẻ mắt sắc nét, nâng mí nhẹ nhàng giúp đôi mắt trông sâu và có hồn."
-      },
-      "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "pmu-eyeliner-bottom",
-      "categoryId": "pmu",
-      "name": {
-        "en": "Bottom Eyeliner",
-        "vi": "Mí Dưới"
-      },
-      "duration": 60,
       "price": 350,
-      "sessionsIncluded": 2,
-      "sessionNote": {
-        "en": "Includes initial application + touch-up within 3 months",
-        "vi": "Bao gồm buổi đầu + dặm lại trong vòng 3 tháng"
-      },
+      "priceMax": 500,
       "description": {
-        "en": "Enhances the lower lash line subtly for extra depth and balance.",
-        "vi": "Nhấn mí dưới nhẹ nhàng, cân đối ánh nhìn và tăng chiều sâu tự nhiên cho đôi mắt."
-      },
-      "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "lash-classic",
-      "categoryId": "lashes",
-      "name": {
-        "en": "Classic Lashes",
-        "vi": "Nối Mi Classic"
-      },
-      "duration": 90,
-      "price": 120,
-      "refillPrice": 80,
-      "aftercareId": "lash-extensions-classic",
-      "refillNote": {
-        "en": "Refill requires at least 40% of lashes remaining",
-        "vi": "Chạm mi chỉ áp dụng khi còn ít nhất 40% lượng mi cũ"
-      },
-      "description": {
-        "en": "One extension per lash for a clean, natural enhancement.",
-        "vi": "Nối 1 sợi/mi tự nhiên, phù hợp phong cách nhẹ nhàng, thanh lịch."
-      },
-      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
-      "requiredConsentForms": [
-        "medical-history",
-        "eyelash-extensions"
-      ]
-    },
-    {
-      "id": "lash-volume",
-      "categoryId": "lashes",
-      "name": {
-        "en": "Volume Lashes",
-        "vi": "Nối Mi Volume"
-      },
-      "duration": 120,
-      "price": 170,
-      "refillPrice": 100,
-      "refillNote": {
-        "en": "Refill requires at least 40% of lashes remaining",
-        "vi": "Chạm mi chỉ áp dụng khi còn ít nhất 40% lượng mi cũ"
-      },
-      "description": {
-        "en": "Multiple ultra-light lashes per natural lash to build fullness.",
-        "vi": "Nối nhiều sợi siêu mảnh/mi tạo độ dày vừa phải, mềm mại và nổi bật."
-      },
-      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
-      "requiredConsentForms": [
-        "medical-history",
-        "eyelash-extensions"
-      ]
-    },
-    {
-      "id": "lash-mega-volume",
-      "categoryId": "lashes",
-      "name": {
-        "en": "Mega Volume Lashes",
-        "vi": "Nối Mi Mega Volume"
-      },
-      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85",
-      "duration": 150,
-      "price": 200,
-      "refillPrice": 140,
-      "refillNote": {
-        "en": "Refill requires at least 40% of lashes remaining",
-        "vi": "Chạm mi chỉ áp dụng khi còn ít nhất 40% lượng mi cũ"
-      },
-      "description": {
-        "en": "Dramatic, ultra-dense volume for maximum impact.",
-        "vi": "Phong cách đậm nét, ấn tượng – phù hợp đi tiệc hoặc muốn thu hút ánh nhìn."
+        "en": "Top Liner ($500), Bottom Liner ($350).",
+        "vi": "Mí trên ($500), Mí dưới ($350)."
       }
     },
     {
-      "id": "lash-removal",
-      "categoryId": "lashes",
+      "id": "eyelash-extensions",
+      "slug": "eyelash-extensions",
+      "image": "",
+      "category": "lashes",
       "name": {
-        "en": "Lash Removal",
-        "vi": "Tháo Mi"
+        "en": "Eyelash Extensions",
+        "vi": "Nối Mi Nghệ Thuật"
       },
-      "duration": 30,
-      "price": 25,
-      "description": {
-        "en": "Safe and gentle removal of lash extensions.",
-        "vi": "Tháo mi an toàn và nhẹ nhàng."
-      },
-      "image": "https://images.unsplash.com/photo-1511207538754-e8555f2bc187?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "package-breeze",
-      "categoryId": "packages",
-      "name": {
-        "en": "Breeze (Gió)",
-        "vi": "Gió (Breeze)"
-      },
-      "duration": 120,
-      "price": 190,
-      "savings": 50,
-      "isPackage": true,
-      "includes": {
-        "en": "Facial + Body Massage",
-        "vi": "Facial + Massage body"
-      },
-      "description": {
-        "en": "Facial treatment combined with full body massage for complete relaxation.",
-        "vi": "Liệu trình chăm sóc da mặt kết hợp massage toàn thân để thư giãn trọn vẹn."
-      },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "package-blossom",
-      "categoryId": "packages",
-      "name": {
-        "en": "Blossom (Hoa)",
-        "vi": "Hoa (Blossom)"
-      },
-      "duration": 120,
-      "price": 190,
-      "savings": 35,
-      "isPackage": true,
-      "includes": {
-        "en": "Facial + Hair Wash",
-        "vi": "Facial + Gội đầu dưỡng sinh"
-      },
-      "description": {
-        "en": "Facial treatment with relaxing hair wash ritual.",
-        "vi": "Liệu trình chăm sóc da mặt kết hợp gội đầu dưỡng sinh."
-      },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "package-wave",
-      "categoryId": "packages",
-      "name": {
-        "en": "Wave (Sóng)",
-        "vi": "Sóng (Wave)"
-      },
-      "duration": 120,
-      "price": 190,
-      "savings": 30,
-      "isPackage": true,
-      "includes": {
-        "en": "Body Massage + Hair Wash",
-        "vi": "Massage body + Gội đầu dưỡng sinh"
-      },
-      "description": {
-        "en": "Full body massage combined with hair wash for total relaxation.",
-        "vi": "Massage toàn thân kết hợp gội đầu để thư giãn hoàn toàn."
-      },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "package-cloud",
-      "categoryId": "packages",
-      "name": {
-        "en": "Cloud (Mây)",
-        "vi": "Mây (Cloud)"
-      },
-      "duration": 120,
-      "price": 190,
-      "savings": 35,
-      "isPackage": true,
-      "includes": {
-        "en": "Facial + Foot Massage",
-        "vi": "Facial + Massage chân thảo dược"
-      },
-      "description": {
-        "en": "Facial treatment with therapeutic foot massage.",
-        "vi": "Liệu trình chăm sóc da mặt kết hợp massage chân thảo dược."
-      },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "package-stream",
-      "categoryId": "packages",
-      "name": {
-        "en": "Stream (Suối) - Best Seller",
-        "vi": "Suối (Stream) - Khách Yêu Thích Nhất"
-      },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85",
-      "duration": 180,
-      "price": 280,
-      "savings": 55,
-      "isPackage": true,
-      "isBestSeller": true,
-      "includes": {
-        "en": "Facial + Body + Hair Wash",
-        "vi": "Facial + Body + Gội đầu"
-      },
-      "description": {
-        "en": "Complete wellness package combining facial, body massage, and hair wash.",
-        "vi": "Gói chăm sóc toàn diện kết hợp facial, massage body và gội đầu."
-      }
-    },
-    {
-      "id": "package-flora",
-      "categoryId": "packages",
-      "name": {
-        "en": "Flora (Hoa nở)",
-        "vi": "Hoa Nở (Flora)"
-      },
-      "duration": 240,
-      "price": 360,
-      "savings": 65,
-      "isPackage": true,
-      "includes": {
-        "en": "Facial + Body + Foot + Hair Wash",
-        "vi": "Facial + Body + Chân + Gội đầu"
-      },
-      "description": {
-        "en": "The ultimate relaxation experience with facial, body massage, foot massage, and hair wash.",
-        "vi": "Trải nghiệm thư giãn tối đa với facial, massage body, massage chân và gội đầu."
-      },
-      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-eyebrows",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Eyebrows",
-        "vi": "Chân mày"
-      },
-      "price": 15,
-      "duration": 15,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-upper-lip",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Upper Lip",
-        "vi": "Mé môi"
-      },
-      "price": 12,
-      "duration": 10,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-chin",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Chin",
-        "vi": "Cằm"
-      },
-      "price": 12,
-      "duration": 10,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-full-legs",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Full Legs",
-        "vi": "Chân (cả)"
-      },
-      "price": 60,
-      "duration": 45,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-half-legs",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Half Legs",
-        "vi": "Chân (nửa)"
-      },
-      "price": 35,
-      "duration": 30,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-full-arms",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Full Arms",
-        "vi": "Tay (cả)"
-      },
-      "price": 40,
-      "duration": 30,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-half-arms",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Half Arms",
-        "vi": "Tay (nửa)"
-      },
-      "price": 30,
-      "duration": 20,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-underarms",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Underarms",
-        "vi": "Nách"
-      },
-      "price": 20,
-      "duration": 15,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-full-face",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Full Face",
-        "vi": "Toàn mặt"
-      },
-      "price": 45,
-      "duration": 30,
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "wax-brazilian",
-      "categoryId": "waxing",
-      "name": {
-        "en": "Brazilian",
-        "vi": "Vùng bikini"
-      },
-      "price": 60,
-      "duration": 30,
+      "price": 150,
       "priceNote": {
-        "en": "Starting from",
+        "en": "From",
         "vi": "Từ"
       },
       "description": {
-        "en": "Starting from $60",
-        "vi": "Từ 60$"
-      },
-      "image": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&h=800&fit=crop&q=85"
+        "en": "Classic $150, Volume $200, Mega Volume $240. Removal $35.",
+        "vi": "Classic $150, Volume $200, Mega Volume $240. Tháo mi $35."
+      }
     },
     {
-      "id": "laser-lips",
-      "categoryId": "laser-hair-removal",
+      "id": "waxing-services",
+      "slug": "waxing-services",
+      "image": "",
+      "category": "waxing",
       "name": {
-        "en": "Lips",
-        "vi": "Môi"
+        "en": "Waxing Services",
+        "vi": "Dịch Vụ Waxing"
+      },
+      "price": 12,
+      "priceNote": {
+        "en": "From",
+        "vi": "Từ"
+      },
+      "description": {
+        "en": "Eyebrows $15, Lip/Chin $12, Underarms $20, Legs $30-60, Brazilian $60+, etc.",
+        "vi": "Chân mày $15, Môi/Cằm $12, Nách $20, Chân $30-60, Brazilian $60+, v.v."
+      }
+    },
+    {
+      "id": "laser-hair-removal",
+      "slug": "laser-hair-removal",
+      "image": "",
+      "category": "laser-hair-removal",
+      "name": {
+        "en": "Laser Hair Removal",
+        "vi": "Triệt Lông Laser"
       },
       "price": 65,
-      "duration": 20,
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
+      "priceNote": {
+        "en": "From",
+        "vi": "Từ"
+      },
+      "description": {
+        "en": "Safe & Effective. Lips $65, Underarms $105, Bikini $165, Legs $155-290, Full Body $425.",
+        "vi": "An toàn & Hiệu quả. Môi $65, Nách $105, Bikini $165, Chân $155-290, Toàn thân $425."
+      }
     },
     {
-      "id": "laser-chin",
-      "categoryId": "laser-hair-removal",
+      "id": "combo-1-facial-body-massage",
+      "slug": "combo-1-facial-body-massage",
+      "image": "",
+      "category": "packages",
       "name": {
-        "en": "Chin",
-        "vi": "Cằm"
+        "en": "Combo 1: Facial + Body Massage",
+        "vi": "Combo 1: Facial + Massage Body"
       },
-      "price": 70,
-      "duration": 20,
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
+      "duration": 120,
+      "price": 190,
+      "description": {
+        "en": "Complete relaxation for face and body.",
+        "vi": "Thư giãn toàn diện cho mặt và cơ thể."
+      }
     },
     {
-      "id": "laser-full-face",
-      "categoryId": "laser-hair-removal",
+      "id": "combo-23-facial-head-spa-foot",
+      "slug": "combo-23-facial-head-spa-foot",
+      "image": "",
+      "category": "packages",
       "name": {
-        "en": "Full Face",
-        "vi": "Toàn mặt"
+        "en": "Combo 2/3: Facial + Head Spa / Foot",
+        "vi": "Combo 2/3: Facial + Gội Đầu / Massage Chân"
       },
-      "price": 130,
-      "duration": 40,
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
+      "duration": 120,
+      "price": 190,
+      "description": {
+        "en": "Facial combined with Head Spa or Foot Massage.",
+        "vi": "Facial kết hợp Gội đầu dưỡng sinh hoặc Massage chân."
+      }
     },
     {
-      "id": "laser-underarms",
-      "categoryId": "laser-hair-removal",
-      "slug": "laser-underarms",
+      "id": "combo-4-head-spa-body-massage",
+      "slug": "combo-4-head-spa-body-massage",
+      "image": "",
+      "category": "packages",
       "name": {
-        "en": "Underarms",
-        "vi": "Nách"
+        "en": "Combo 4: Head Spa + Body Massage",
+        "vi": "Combo 4: Gội Đầu + Massage Body"
       },
-      "price": 70,
-      "duration": 20,
-      "sessions": 8,
-      "highlights": [
-        {
-          "icon": "flash_on",
-          "text": {
-            "vi": "Công nghệ Laser an toàn",
-            "en": "Safe Laser Technology"
-          }
-        },
-        {
-          "icon": "verified",
-          "text": {
-            "vi": "Triệt lông vĩnh viễn",
-            "en": "Permanent Hair Removal"
-          }
-        },
-        {
-          "icon": "spa",
-          "text": {
-            "vi": "Không đau không kích ứng",
-            "en": "Painless & Gentle"
-          }
-        }
-      ],
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
+      "duration": 120,
+      "price": 190,
+      "description": {
+        "en": "Relaxing Head Spa paired with Body Massage.",
+        "vi": "Gội đầu dưỡng sinh kết hợp Massage toàn thân."
+      }
     },
     {
-      "id": "laser-full-arms",
-      "categoryId": "laser-hair-removal",
+      "id": "combo-5-facial-body-head-spa",
+      "slug": "combo-5-facial-body-head-spa",
+      "image": "",
+      "category": "packages",
       "name": {
-        "en": "Full Arms",
-        "vi": "Tay (cả)"
+        "en": "Combo 5: Facial + Body + Head Spa",
+        "vi": "Combo 5: Facial + Body + Gội Đầu"
       },
-      "price": 200,
-      "duration": 60,
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "laser-chest",
-      "categoryId": "laser-hair-removal",
-      "name": {
-        "en": "Chest",
-        "vi": "Ngực"
-      },
-      "price": 210,
-      "duration": 45,
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "laser-bikini",
-      "categoryId": "laser-hair-removal",
-      "name": {
-        "en": "Bikini Line",
-        "vi": "Viền bikini"
-      },
-      "price": 80,
-      "duration": 30,
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "laser-full-legs",
-      "categoryId": "laser-hair-removal",
-      "name": {
-        "en": "Full Legs",
-        "vi": "Chân (cả)"
-      },
-      "price": 290,
-      "duration": 90,
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
-    },
-    {
-      "id": "laser-full-body",
-      "categoryId": "laser-hair-removal",
-      "name": {
-        "en": "Full Body",
-        "vi": "Toàn thân"
-      },
-      "price": 780,
       "duration": 180,
+      "price": 280,
       "description": {
-        "en": "Free consultation available. Please shave the area within 24 hours of your session to maximise the effect.",
-        "vi": "Miễn phí tư vấn. Quý khách vui lòng cạo vùng da cần triệt lông trong vòng 24h trước buổi hẹn để đạt hiệu quả tối ưu."
-      },
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=85"
+        "en": "The ultimate 3-hour indulgence.",
+        "vi": "Trải nghiệm thư giãn tuyệt đối 3 giờ."
+      }
     },
     {
-      "id": "body-care",
-      "categoryId": "body",
-      "slug": "body-care",
+      "id": "combo-6-facial-body-foot-head-spa",
+      "slug": "combo-6-facial-body-foot-head-spa",
+      "image": "",
+      "category": "packages",
       "name": {
-        "vi": "Chăm Sóc Toàn Thân",
-        "en": "Body Care"
+        "en": "Combo 6: Facial + Body + Foot + Head Spa",
+        "vi": "Combo 6: Toàn Diện 4 Bước"
       },
-      "image": "/assets/images/services/body-care.jpg",
-      "icon": "spa",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
+      "duration": 240,
+      "price": 360,
       "description": {
-        "vi": "Dịch vụ Chăm Sóc Toàn Thân chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Body Care service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "spa",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "massage-body",
-      "categoryId": "body",
-      "slug": "massage-body",
-      "name": {
-        "vi": "Massage Toàn Thân",
-        "en": "Full Body Massage"
-      },
-      "image": "/assets/images/services/massage-body.jpg",
-      "icon": "self_improvement",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Massage Toàn Thân chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Full Body Massage service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "self_improvement",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "massage-mat",
-      "categoryId": "body",
-      "slug": "massage-mat",
-      "name": {
-        "vi": "Massage Mặt",
-        "en": "Facial Massage"
-      },
-      "image": "/assets/images/services/massage-mat.jpg",
-      "icon": "face_retouching_natural",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Massage Mặt chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Facial Massage service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "face_retouching_natural",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "massage-thai",
-      "categoryId": "body",
-      "slug": "massage-thai",
-      "name": {
-        "vi": "Massage Thái",
-        "en": "Thai Massage"
-      },
-      "image": "/assets/images/services/massage-thai.jpg",
-      "icon": "fitness_center",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Massage Thái chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Thai Massage service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "fitness_center",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "tam-trang",
-      "categoryId": "body",
-      "slug": "tam-trang",
-      "name": {
-        "vi": "Tẩy Tế Bào Chết & Làm Sáng Toàn Thân",
-        "en": "Full Body Whitening Scrub"
-      },
-      "image": "/assets/images/services/tam-trang.jpg",
-      "icon": "water_drop",
-      "duration": 120,
-      "price": 667,
-      "isFree": false,
-      "description": {
-        "vi": "Liệu trình sử dụng hỗn hợp tẩy tế bào chết từ đường, muối khoáng và tinh dầu thiên nhiên, giúp loại bỏ lớp sừng và tế bào chết trên bề mặt da. Kết hợp massage kích thích tuần hoàn và tái tạo tế bào, mang lại làn da mịn màng, tươi sáng, đều màu và giúp ngăn ngừa mụn cơ thể.",
-        "en": "Treatment using sugar, mineral salt and natural essential oils to remove dead skin cells. Combined with circulation-boosting massage for smooth, bright, even-toned skin that prevents body acne."
-      },
-      "highlights": [
-        {
-          "icon": "water_drop",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ],
-      "benefits": [
-        {
-          "icon": "auto_fix_high",
-          "title": {
-            "vi": "Tẩy tế bào chết",
-            "en": "Deep Exfoliation"
-          },
-          "description": {
-            "vi": "Loại bỏ lớp sừng, da chết",
-            "en": "Removes dead skin cells"
-          }
-        },
-        {
-          "icon": "wb_sunny",
-          "title": {
-            "vi": "Làm sáng da",
-            "en": "Skin Brightening"
-          },
-          "description": {
-            "vi": "Da đều màu, tươi sáng",
-            "en": "Even, radiant skin tone"
-          }
-        },
-        {
-          "icon": "spa",
-          "title": {
-            "vi": "Mịn màng",
-            "en": "Silky Smooth"
-          },
-          "description": {
-            "vi": "Da mềm mại, không khô ráp",
-            "en": "Soft, hydrated skin"
-          }
-        }
-      ],
-      "sessions": "3 sessions"
-    },
-    {
-      "id": "giam-mo",
-      "categoryId": "body",
-      "slug": "giam-mo",
-      "name": {
-        "vi": "Giảm Mỡ & Săn Cơ Vùng Bụng",
-        "en": "Belly Contouring"
-      },
-      "image": "/assets/images/services/giam-mo.jpg",
-      "icon": "monitor_weight",
-      "duration": 90,
-      "price": 160,
-      "isFree": false,
-      "description": {
-        "vi": "Liệu trình kết hợp kỹ thuật massage thủ công chuyên sâu cùng thiết bị tạo hình cơ thể hiện đại, giúp tác động trực tiếp vào lớp mỡ dưới da, hỗ trợ phân giải mỡ thừa và săn chắc vùng bụng một cách an toàn, hiệu quả.",
-        "en": "Treatment combining expert manual massage with modern body contouring devices to directly target subcutaneous fat, helping break down excess fat and firm the belly area safely and effectively."
-      },
-      "highlights": [
-        {
-          "icon": "monitor_weight",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ],
-      "benefits": [
-        {
-          "icon": "fitness_center",
-          "title": {
-            "vi": "Giảm mỡ bụng",
-            "en": "Fat Reduction"
-          },
-          "description": {
-            "vi": "Phân giải mỡ thừa",
-            "en": "Breaks down excess fat"
-          }
-        },
-        {
-          "icon": "straighten",
-          "title": {
-            "vi": "Săn chắc",
-            "en": "Firming"
-          },
-          "description": {
-            "vi": "Tạo hình vùng bụng",
-            "en": "Contours belly area"
-          }
-        },
-        {
-          "icon": "spa",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe & Effective"
-          },
-          "description": {
-            "vi": "Không xâm lấn",
-            "en": "Non-invasive"
-          }
-        }
-      ]
-    },
-    {
-      "id": "cham-soc-toan-than",
-      "categoryId": "body",
-      "slug": "cham-soc-toan-than",
-      "name": {
-        "vi": "Chăm Sóc Toàn Diện",
-        "en": "Complete Body Care"
-      },
-      "image": "/assets/images/services/cham-soc-toan-than.jpg",
-      "icon": "favorite",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Chăm Sóc Toàn Diện chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Complete Body Care service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "favorite",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "facial-care",
-      "categoryId": "facial",
-      "slug": "facial-care",
-      "name": {
-        "vi": "Chăm Sóc Da Mặt",
-        "en": "Facial Care"
-      },
-      "image": "/assets/images/services/facial-care.jpg",
-      "icon": "face",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Chăm Sóc Da Mặt chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Facial Care service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "face",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "skin-treatment",
-      "categoryId": "facial",
-      "slug": "skin-treatment",
-      "name": {
-        "vi": "Điều Trị Da",
-        "en": "Skin Treatment"
-      },
-      "image": "/assets/images/services/skin-treatment.jpg",
-      "icon": "healing",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Điều Trị Da chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Skin Treatment service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "healing",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "cham-soc-mun",
-      "categoryId": "facial",
-      "slug": "cham-soc-mun",
-      "name": {
-        "vi": "Chăm Sóc Mụn",
-        "en": "Acne Care"
-      },
-      "image": "/assets/images/services/cham-soc-mun.jpg",
-      "icon": "auto_fix_high",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Chăm Sóc Mụn chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Acne Care service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "auto_fix_high",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "cham-soc-lao-hoa",
-      "categoryId": "facial",
-      "slug": "cham-soc-lao-hoa",
-      "name": {
-        "vi": "Chăm Sóc Lão Hóa",
-        "en": "Anti-Aging Care"
-      },
-      "image": "/assets/images/services/cham-soc-lao-hoa.jpg",
-      "icon": "face_retouching_natural",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Chăm Sóc Lão Hóa chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Anti-Aging Care service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "face_retouching_natural",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "oxy-led",
-      "categoryId": "facial",
-      "slug": "oxy-led",
-      "name": {
-        "vi": "Oxy LED",
-        "en": "Oxy LED Therapy"
-      },
-      "image": "/assets/images/services/oxy-led.jpg",
-      "icon": "lightbulb",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Oxy LED chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Oxy LED Therapy service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "lightbulb",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "laser-pico",
-      "categoryId": "laser",
-      "slug": "laser-pico",
-      "name": {
-        "vi": "Laser Pico",
-        "en": "Pico Laser"
-      },
-      "image": "/assets/images/services/laser-pico.jpg",
-      "icon": "flash_on",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "aftercareId": "laser-pico",
-      "description": {
-        "vi": "Dịch vụ Laser Pico chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Pico Laser service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "flash_on",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ipl-sac-to",
-      "categoryId": "laser",
-      "slug": "ipl-sac-to",
-      "name": {
-        "vi": "IPL Sạc Tố",
-        "en": "IPL Pigmentation Treatment"
-      },
-      "image": "/assets/images/services/ipl-sac-to.jpg",
-      "icon": "wb_sunny",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ IPL Sạc Tố chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional IPL Pigmentation Treatment service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "wb_sunny",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "triet-long",
-      "categoryId": "laser",
-      "slug": "triet-long",
-      "name": {
-        "vi": "Triệt Lông",
-        "en": "Hair Removal"
-      },
-      "image": "/assets/images/services/triet-long.jpg",
-      "icon": "content_cut",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Triệt Lông chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Hair Removal service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "content_cut",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "xoa-xam-cu",
-      "categoryId": "laser",
-      "slug": "xoa-xam-cu",
-      "name": {
-        "vi": "Xóa Xăm Cũ",
-        "en": "Tattoo Removal"
-      },
-      "image": "/assets/images/services/xoa-xam-cu.jpg",
-      "icon": "delete_forever",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Xóa Xăm Cũ chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Tattoo Removal service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "delete_forever",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "lash-extensions",
-      "categoryId": "lashes",
-      "slug": "lash-extensions",
-      "name": {
-        "vi": "Nối Mi",
-        "en": "Eyelash Extensions"
-      },
-      "image": "/assets/images/services/lash-extensions.jpg",
-      "icon": "visibility",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Nối Mi chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Eyelash Extensions service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "visibility",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "noi-mi-classic",
-      "categoryId": "lashes",
-      "slug": "noi-mi-classic",
-      "name": {
-        "vi": "Nối Mi Classic - Full Set",
-        "en": "Classic Lash Extensions - Full Set"
-      },
-      "image": "/assets/images/services/noi-mi-classic.jpg",
-      "icon": "remove_red_eye",
-      "duration": 120,
-      "price": 100,
-      "isFree": false,
-      "description": {
-        "vi": "Phong cách Classic – mỗi sợi mi giả nối vào một sợi mi thật, mang lại vẻ đẹp tự nhiên, thanh lịch và tinh tế. Phù hợp cho khách hàng thích phong cách nhẹ nhàng, dễ chăm sóc hàng ngày.",
-        "en": "Classic style - one extension per natural lash for natural, elegant and refined beauty. Perfect for clients preferring gentle style with easy daily care."
-      },
-      "highlights": [
-        {
-          "icon": "remove_red_eye",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "noi-mi-volume",
-      "categoryId": "lashes",
-      "slug": "noi-mi-volume",
-      "name": {
-        "vi": "Nối Mi Volume - Full Set",
-        "en": "Volume Lash Extensions - Full Set"
-      },
-      "image": "/assets/images/services/noi-mi-volume.jpg",
-      "icon": "visibility",
-      "duration": 150,
-      "price": 120,
-      "isFree": false,
-      "description": {
-        "vi": "Tạo hàng mi dày vừa phải, tơi nhẹ và mềm mại, giúp ánh nhìn sâu và cuốn hút mà vẫn tự nhiên.",
-        "en": "Creates moderately thick, fluffy and soft lashes for deep, attractive yet natural gaze."
-      },
-      "highlights": [
-        {
-          "icon": "visibility",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "noi-mi-hybrid",
-      "categoryId": "lashes",
-      "slug": "noi-mi-hybrid",
-      "name": {
-        "vi": "Nối Mi Hybrid",
-        "en": "Hybrid Lash Extensions"
-      },
-      "image": "/assets/images/services/noi-mi-hybrid.jpg",
-      "icon": "auto_awesome",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Nối Mi Hybrid chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Hybrid Lash Extensions service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "auto_awesome",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "noi-mi-3d",
-      "categoryId": "lashes",
-      "slug": "noi-mi-3d",
-      "name": {
-        "vi": "Nối Mi 3D",
-        "en": "3D Lash Extensions"
-      },
-      "image": "/assets/images/services/noi-mi-3d.jpg",
-      "icon": "view_in_ar",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Nối Mi 3D chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional 3D Lash Extensions service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "view_in_ar",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "noi-mi-4d",
-      "categoryId": "lashes",
-      "slug": "noi-mi-4d",
-      "name": {
-        "vi": "Nối Mi 4D",
-        "en": "4D Lash Extensions"
-      },
-      "image": "/assets/images/services/noi-mi-4d.jpg",
-      "icon": "view_in_ar",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Nối Mi 4D chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional 4D Lash Extensions service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "view_in_ar",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "noi-mi-5d",
-      "categoryId": "lashes",
-      "slug": "noi-mi-5d",
-      "name": {
-        "vi": "Nối Mi Mega Volume - Full Set",
-        "en": "Mega Volume Lash Extensions - Full Set"
-      },
-      "image": "/assets/images/services/noi-mi-5d.jpg",
-      "icon": "view_in_ar",
-      "duration": 180,
-      "price": 150,
-      "isFree": false,
-      "description": {
-        "vi": "Kỹ thuật nối mi Mega Volume giúp tạo hiệu ứng mi dày, cong và đậm nét vượt trội. Phù hợp cho khách hàng yêu thích phong cách ấn tượng, quyến rũ và nổi bật trên sân khấu hoặc sự kiện.",
-        "en": "Mega Volume technique creates exceptionally thick, curled and dramatic lashes. Perfect for clients who love impressive, glamorous style that stands out on stage or at events."
-      },
-      "highlights": [
-        {
-          "icon": "view_in_ar",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "nhuom-mi",
-      "categoryId": "lashes",
-      "slug": "nhuom-mi",
-      "name": {
-        "vi": "Nhuộm Mi",
-        "en": "Lash Tint"
-      },
-      "image": "/assets/images/services/nhuom-mi.jpg",
-      "icon": "palette",
-      "duration": 30,
-      "price": 40,
-      "isFree": false,
-      "description": {
-        "vi": "Giúp làm đậm màu sợi mi thật, tạo cảm giác dày và rõ nét hơn mà không cần chuốt mascara.",
-        "en": "Darkens natural lashes for thicker, more defined look without mascara."
-      },
-      "highlights": [
-        {
-          "icon": "palette",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "duong-mi",
-      "categoryId": "lashes",
-      "slug": "duong-mi",
-      "name": {
-        "vi": "Uốn Mi Tự Nhiên (Lash Lift)",
-        "en": "Lash Lift"
-      },
-      "image": "/assets/images/services/duong-mi.jpg",
-      "icon": "favorite_border",
-      "duration": 50,
-      "price": 60,
-      "isFree": false,
-      "description": {
-        "vi": "Kỹ thuật uốn cong mi tự nhiên giúp hàng mi cong nhẹ, mở rộng ánh nhìn và tôn nét mềm mại của đôi mắt. Phù hợp với những ai không muốn nối mi nhưng vẫn muốn ánh nhìn tươi sáng và cuốn hút.",
-        "en": "Natural lash curling technique gently curls lashes, opens up gaze and enhances soft eye features. Perfect for those who prefer not to get extensions but want bright, attractive eyes."
-      },
-      "highlights": [
-        {
-          "icon": "favorite_border",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "phun-may-6d",
-      "categoryId": "pmu",
-      "slug": "phun-may-6d",
-      "name": {
-        "vi": "Phun Mày Ombre Shading",
-        "en": "Ombre Shading Brows"
-      },
-      "image": "/assets/images/services/phun-may-6d.jpg",
-      "icon": "brush",
-      "duration": 120,
-      "price": 500,
-      "isFree": false,
-      "description": {
-        "vi": "Kỹ thuật điêu khắc mày Ombre mang lại dáng mày mềm mại, tự nhiên với hiệu ứng chuyển màu nhẹ nhàng từ đậm đến nhạt. Phù hợp cho những ai muốn sở hữu hàng chân mày thanh thoát, sang trọng và vẫn giữ nét tự nhiên của khuôn mặt.",
-        "en": "Ombre brow technique creates soft, natural brows with gentle gradient effect from dark to light. Perfect for those wanting elegant, sophisticated brows that maintain natural facial features."
-      },
-      "highlights": [
-        {
-          "icon": "brush",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ],
-      "benefits": [
-        {
-          "icon": "palette",
-          "title": {
-            "vi": "Hiệu ứng tự nhiên",
-            "en": "Natural Effect"
-          },
-          "description": {
-            "vi": "Chuyển màu gradient mềm mại",
-            "en": "Soft gradient transition"
-          }
-        },
-        {
-          "icon": "schedule",
-          "title": {
-            "vi": "Bền lâu",
-            "en": "Long-lasting"
-          },
-          "description": {
-            "vi": "Duy trì 1-3 năm",
-            "en": "Lasts 1-3 years"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Mực hữu cơ chuẩn y khoa",
-            "en": "Medical-grade organic ink"
-          }
-        }
-      ],
-      "warranty": "2 sessions included"
-    },
-    {
-      "id": "phun-may-nano",
-      "categoryId": "pmu",
-      "slug": "phun-may-nano",
-      "name": {
-        "vi": "Phun Mày Nano",
-        "en": "Nano Brows"
-      },
-      "image": "/assets/images/services/phun-may-nano.jpg",
-      "icon": "blur_on",
-      "duration": 60,
-      "price": 0,
-      "isFree": false,
-      "description": {
-        "vi": "Dịch vụ Phun Mày Nano chuyên nghiệp tại IVY Beauty & Spa. Đang cập nhật thông tin chi tiết.",
-        "en": "Professional Nano Brows service at IVY Beauty & Spa. Details coming soon."
-      },
-      "highlights": [
-        {
-          "icon": "blur_on",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ]
-    },
-    {
-      "id": "phun-mi-digital",
-      "categoryId": "pmu",
-      "slug": "phun-mi-digital",
-      "name": {
-        "vi": "Phun Mí Digital",
-        "en": "Digital Eyeliner"
-      },
-      "image": "/assets/images/services/phun-mi-digital.jpg",
-      "icon": "create",
-      "duration": 90,
-      "price": 400,
-      "isFree": false,
-      "description": {
-        "vi": "Kỹ thuật phun mí tinh tế giúp định hình đôi mắt rõ nét và sâu hơn, tạo hiệu ứng mắt to, sắc sảo nhưng vẫn tự nhiên. Phù hợp với mọi dáng mắt, đặc biệt giúp làm nổi bật ánh nhìn mà không cần kẻ mắt hàng ngày.",
-        "en": "Delicate digital eyeliner technique defines eyes more clearly and deeply, creating bigger, sharper yet natural-looking eyes. Suitable for all eye shapes, highlights your gaze without daily eyeliner."
-      },
-      "highlights": [
-        {
-          "icon": "create",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ],
-      "warranty": "2 sessions included"
-    },
-    {
-      "id": "phun-moi-collagen",
-      "categoryId": "pmu",
-      "slug": "phun-moi-collagen",
-      "name": {
-        "vi": "Phun Môi Collagen",
-        "en": "Collagen Lip Tattoo"
-      },
-      "image": "/assets/images/services/phun-moi-collagen.jpg",
-      "icon": "water_drop",
-      "duration": 120,
-      "price": 450,
-      "isFree": false,
-      "description": {
-        "vi": "Giúp tăng sắc hồng tự nhiên, cải thiện viền môi và tạo hiệu ứng môi căng mọng, mềm mịn. Sử dụng màu mực hữu cơ an toàn, không sạm thâm – cho làn môi hồng hào, tươi tắn và quyến rũ mỗi ngày mà không cần son.",
-        "en": "Enhances natural pink tone, improves lip line and creates plump, soft lip effect. Using safe organic ink that won't darken - for rosy, fresh and attractive lips daily without lipstick."
-      },
-      "highlights": [
-        {
-          "icon": "water_drop",
-          "title": {
-            "vi": "Chuyên nghiệp",
-            "en": "Professional"
-          },
-          "description": {
-            "vi": "Đội ngũ chuyên gia giàu kinh nghiệm",
-            "en": "Expert team"
-          }
-        },
-        {
-          "icon": "verified",
-          "title": {
-            "vi": "An toàn",
-            "en": "Safe"
-          },
-          "description": {
-            "vi": "Quy trình chuẩn y khoa",
-            "en": "Medical standards"
-          }
-        },
-        {
-          "icon": "star",
-          "title": {
-            "vi": "Chất lượng",
-            "en": "Quality"
-          },
-          "description": {
-            "vi": "Sản phẩm chính hãng",
-            "en": "Authentic products"
-          }
-        }
-      ],
-      "warranty": "2 sessions included"
+        "en": "Full body restoration from head to toe (4 hours).",
+        "vi": "Phục hồi toàn diện từ đầu đến chân (4 giờ)."
+      }
     }
-  ],
-  "notes": {
-    "laserHairRemoval": {
-      "en": "Please shave the area within 24 hours of your session to maximise the effect. Free consultation available.",
-      "vi": "Quý khách vui lòng cạo vùng da cần triệt lông trong vòng 24h trước buổi hẹn để đạt hiệu quả tối ưu. Miễn phí tư vấn."
-    },
-    "pmu": {
-      "en": "All Ivy PMU services include 2 sessions: Initial Application + Perfecting Touch-Up within 3 Months",
-      "vi": "Tất cả dịch vụ phun xăm tại Ivy đều bao gồm 2 buổi: Buổi đầu + Dặm lại hoàn thiện trong vòng 3 tháng"
-    }
-  }
+  ]
 }

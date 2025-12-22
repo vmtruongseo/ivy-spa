@@ -1,4 +1,4 @@
-# oIVY Beauty & Spa - Medical Aesthetics Platform Overview & Roadmap
+# IVY Beauty & Spa - Medical Aesthetics Platform Overview & Roadmap
 
 **Date:** December 3, 2025
 **Version:** 2.2.1 (Launch Ready)
@@ -58,8 +58,18 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 16** and **P
 #### 4. Marketing & Loyalty
 
 - **Campaign Manager:** Create and track Coupons and Vouchers.
-- **Automated Notifications:** SMS/Email reminders for appointments and aftercare.
+- **Automated Notifications:** SMS/Email reminders with Location & Contact Info injection.
 - **SEO Optimization:** Dynamic sitemaps, `llm.txt` for AI indexing, and structured data.
+- **Social Hub:** Unified inbox and content planner for Facebook, TikTok, Zalo.
+- **Reputation Management:** Automated review collection and sentiment analysis.
+
+#### 5. Automation & Workflows (New)
+
+- **Workflow Engine:** Visual builder for creating automation rules (e.g., "If VIP books, send gift").
+- **Triggers & Actions:** Integration with all platform modules (Booking, CRM, Marketing).
+- **Reference Docs:**
+  - [Social Channels &amp; Marketing Hub](docs/DOCS_MODULE_SOCIAL-CHANNEL.md)
+  - [Workflow Automation Engine](docs/DOCS_MODULE_WORKFLOW-ENGINE-SYSTEM.md)
 
 #### 6. HR & Payroll
 
@@ -92,6 +102,19 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 16** and **P
 - **Purchase Orders:** Full workflow (Draft -> Sent -> Received) for supplier replenishment.
 - **Stock Tracking:** Real-time inventory levels with low-stock alerts.
 
+#### 10. Omnichannel Retail (eGuru Integration)
+
+- **Channel Manager:** Sync products, inventory, and orders with Shopee, Lazada, TikTok Shop.
+- **Advanced OMS:** Centralized order processing, shipping gateway integration (GHTK, GHN), and RMA (Returns) workflow.
+- **Call Center (VoIP):** Click-to-call, call recording, and popup customer info (Stringee/CMC integration).
+
+#### 11. Advanced Tech Features (SmartMeal Migration)
+
+- **NFC Management:** Issue and manage NFC member cards for check-in and payments.
+- **Template Design System:** Drag-and-drop builder for email, invoice, and voucher templates.
+- **Offline Mode (PWA):** Cache critical data (appointments, tickets) for offline access.
+- **Affiliate System:** Partner portal for KOLs/KOCs with tracking links and commission payouts.
+
 ---
 
 ## 3. Technology Stack
@@ -101,12 +124,33 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 16** and **P
 - **Database:** MongoDB (Scalable, Document-oriented).
 - **AI:** OpenAI (GPT-4o) & Google Gemini (Flash 1.5) Hybrid Strategy.
 - **Infrastructure:** Vercel (Hosting), AWS S3 (Media Storage).
+- **Mobile:** PWA (Progressive Web App) with Offline Support & Push Notifications.
+- **Hardware:** NFC Readers, Thermal Printers (ESC/POS).
 
 ---
 
 ## 4. Roadmap for Expansion
 
-### Phase 4.5: Operational Intelligence & Automation (Q1 2026)
+### Phase 4.2: System-Wide Automation Integration (Q1 2026)
+
+*Foundation: Connecting all modules to the central Workflow Engine.*
+
+#### 1. Event Bus & Trigger Standardization
+
+- **Unified Event Registry:** Define standard events for all modules (`booking.*`, `crm.*`, `inventory.*`, `pos.*`).
+- **Real-time Webhooks:** Ensure all modules emit events to the Workflow Engine immediately.
+
+#### 2. Action Registry Implementation
+
+- **Module APIs:** Expose internal functions as "Actions" (e.g., `crm.update_score`, `marketing.send_zns`).
+- **Security & Context:** Ensure actions run with correct permissions and data context.
+
+#### 3. Legacy Logic Migration
+
+- **Refactoring:** Move hardcoded business logic (e.g., "Send SMS on Birthday") into the Workflow Engine.
+- **Testing:** Verify that automated workflows replace hardcoded scripts 1:1.
+
+### Phase 4.5: Operational Intelligence & Automation (Q2 2026)
 
 *Focus on efficiency, compliance, and granular tracking.*
 
@@ -116,11 +160,12 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 16** and **P
 - **Per-Service Staff Assignment:** Assign different specialists for multi-service bookings (e.g., Facial by Staff A, Massage by Staff B).
 - **Actual vs. Planned Duration:** Analyze service efficiency and optimize scheduling slots.
 
-#### 2. SOP & Automation Workflows
+#### 2. Operational SOPs & Smart Triggers (Powered by Workflow Engine)
 
 - **Smart Task Triggers:** Auto-assign tasks based on events (e.g., "Room 1 needs cleaning" after Checkout).
 - **Compliance Checklists:** Mandatory SOP steps for staff before/during/after treatments.
 - **Automated Follow-ups:** Trigger personalized care sequences based on treatment outcomes.
+- **Implementation:** Built on top of the [Workflow Automation Engine](docs/DOCS_MODULE_WORKFLOW-ENGINE-SYSTEM.md).
 
 #### 3. Advanced KPI & Performance Dashboard
 
@@ -128,19 +173,19 @@ Built on a modern **Modular Monolith Architecture** using **Next.js 16** and **P
 - **Operational Efficiency:** Room utilization heatmaps and Equipment usage tracking.
 - **Financial Forecasting:** AI-driven revenue predictions based on booking trends.
 
-### Phase 5: Customer Portal 2.0 (Q2 2026)
+### Phase 5: Customer Portal 2.0 (Q3 2026)
 
 - **Loyalty Program:** Points accumulation and redemption.
 - **Self-Service Dashboard:** Advanced re-booking and membership management.
 - **Wallet:** Store prepaid cards and gift vouchers.
 
-### Phase 6: Native Mobile App (Q3 2026)
+### Phase 6: Native Mobile App (Q4 2026)
 
 - **iOS & Android App:** Dedicated app for customers.
 - **Push Notifications:** Personalized offers and reminders.
 - **Biometric Login:** FaceID/TouchID for security.
 
-### Phase 7: Advanced Intelligence (Q3 2026)
+### Phase 7: Advanced Intelligence (Q4 2026)
 
 - **Predictive Analytics:** AI forecasting for revenue and inventory.
 - **Personalized Recommendations:** AI-driven product/service suggestions based on history.
@@ -157,3 +202,7 @@ This platform is currently in **Version 2.2.1** and is ready for:
 3. **Operational Training:** Staff onboarding on the WebApp POS and Calendar.
 
 Please review the features listed above and provide feedback on any critical gaps or adjustments needed before the official public launch.
+
+
+
+### Quản lý công việc & vận hành

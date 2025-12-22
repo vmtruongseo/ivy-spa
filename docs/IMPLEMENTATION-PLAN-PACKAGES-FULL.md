@@ -104,20 +104,20 @@
 ## 6. 📝 Implementation Checklist
 
 ### Frontend (Website)
-- [ ] Create `PackageCard.tsx` (UI Component).
-- [ ] Create `PackageDetail` page (`app/(website)/packages/[slug]/page.tsx`).
-- [ ] Update `CartContext` to handle `type: 'package'`.
-- [ ] Add "Packages" section to Homepage and Service Menu.
+- [x] Create `PackageCard.tsx` (UI Component).
+- [x] Create `PackageDetail` page (`app/(website)/packages/[slug]/page.tsx`).
+- [x] Update `CartContext` to handle `type: 'package'`.
+- [x] Add "Packages" section to Homepage and Service Menu.
 
 ### Booking Wizard
-- [ ] Add "Redeem Package" step in Booking Wizard.
-- [ ] Implement OTP Verification for Guest Redemption.
+- [x] Add "Redeem Package" step in Booking Wizard.
+- [x] Implement OTP Verification for Guest Redemption.
 
 ### Backend (API)
-- [ ] `GET /api/packages` (Public list).
-- [ ] `GET /api/customer/wallet` (Protected).
-- [ ] `POST /api/booking/redeem` (Handle deduction).
+- [x] `GET /api/packages` (Public list).
+- [x] `GET /api/customer/wallet` (Protected).
+- [x] `POST /api/booking/redeem` (Handle deduction via `POST /api/bookings`).
 
 ### POS (Webapp)
-- [ ] Update POS Customer View to show "My Wallet".
-- [ ] Add "Redeem" action in POS Cart.
+- [x] Update POS Customer View to show "My Wallet".
+- [x] Add "Redeem" action in POS Cart.

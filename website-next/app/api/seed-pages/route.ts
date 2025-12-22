@@ -16,11 +16,11 @@ const CONTENT = {
             heading: "About IVY",
             subheading: "OUR PHILOSOPHY",
             description: `At IVY Beauty & Spa, we harmonize time-honored Asian skincare rituals with cutting-edge North American aesthetic technologies to deliver visible, long-lasting results. Every treatment is guided by medical knowledge, advanced techniques, and a deep understanding of skin health.\n\nRooted in kindness, clinical precision, and genuine passion, IVY is committed to providing safe, effective, and personalized care. We believe that true beauty begins with proper diagnosis, thoughtful treatment planning, and long-term skin wellness.`,
-            sanctuary: "Trusted by thousands of clients across Canada, IVY Beauty & Spa is more than a medispa—it is a sanctuary for restoration, balance, and confidence. Each space is thoughtfully designed to provide a calm, private, and professional environment."
+            sanctuary: "## YOUR SANCTUARY\n\nTrusted by thousands of clients across Canada, IVY Beauty & Spa is more than a medispa—it is a sanctuary for restoration, balance, and confidence. Each space is thoughtfully designed to provide a calm, private, and professional environment.\n\nAt IVY, clients experience medical-grade treatments in a setting that feels welcoming and serene. Our goal is to ensure every visit brings not only aesthetic improvement, but also peace of mind and renewed energy."
         },
         brandStory: {
             heading: "BRAND STORY",
-            subheading: "About IVY", // Context from UI usually
+            subheading: "About IVY",
             description: `At IVY Beauty & Spa, advanced medical aesthetics are thoughtfully combined with holistic spa rituals to deliver visible, lasting results.\n\nEvery treatment is guided by professional expertise, personalized care, and a genuine commitment to client wellbeing.`,
             badge: "Discover Our Philosophy"
         },
@@ -42,27 +42,49 @@ const CONTENT = {
             }
         ],
         facilities: {
-            title: "Facilities & Locations",
+            title: "FACILITIES & LOCATIONS",
             description: "IVY Beauty & Spa operates three locations within the Greater Toronto Area (GTA), serving clients in Scarborough, North York, and Mississauga. Each location is equipped with modern medical aesthetic devices and professionally designed treatment rooms."
-        }
+        },
+        teamContent: [
+            {
+                role: "FOUNDER",
+                name: "IVY NGUYỄN",
+                bio: "Ivy Nguyễn is the Founder of IVY Beauty & Spa, established with the vision of creating a destination where medical aesthetics and holistic care coexist seamlessly. With a strong passion for skin health and aesthetic excellence, she prioritizes results, safety, and client trust.\n\nIvy Nguyễn is actively involved in shaping IVY’s philosophy, selecting technologies, and defining service standards. Every detail at IVY reflects her commitment to quality, refinement, and personalized client care."
+            },
+            {
+                role: "MEDICAL DIRECTOR",
+                name: "DR. JOHNNY NGUYỄN",
+                bio: "Dr. Johnny Nguyễn serves as the Medical Director at IVY Beauty & Spa, overseeing all medical aesthetic protocols and clinical standards. With extensive medical training and aesthetic experience, he ensures that all treatments meet strict safety and regulatory requirements.\n\nHis role includes treatment oversight, protocol development, and clinical guidance, providing clients with confidence when choosing non-surgical medical aesthetic services at IVY."
+            },
+            {
+                role: "MEDICAL ESTHETICIAN",
+                name: "THANH PHAN",
+                bio: "Thanh Phan is a highly experienced Medical Esthetician at IVY Beauty & Spa, with over 27 years of professional experience in beauty education and aesthetic training in Canada. Her extensive background spans medical-grade skincare, advanced treatment protocols, and professional training standards within the Canadian aesthetic industry.\n\nAt IVY Beauty & Spa, Thanh focuses on in-depth skin analysis and customized treatment plans that prioritize skin health, long-term improvement, and natural results. Her approach embodies IVY’s core values of professionalism, precision, and authenticity, delivering care that meets the highest Canadian medical aesthetic standards."
+            },
+            {
+                role: "NURSE",
+                name: "TIFFANY NGUYỄN",
+                bio: "Tiffany Nguyễn is a Registered Nurse Injector at IVY Beauty & Spa and is directly responsible for performing injectable aesthetic treatments. With advanced training in medical aesthetics, she specializes in Botox, dermal fillers, biostimulators, PRP/PRF, and other non-surgical procedures.\n\nKnown for her meticulous technique and patient-centered approach, Tiffany focuses on achieving natural, balanced results while prioritizing safety and comfort. Her precision and professionalism have earned the trust of clients seeking refined and harmonious aesthetic outcomes."
+            }
+        ]
     },
     vi: {
         about: {
-            heading: "IVY Beauty & Spa\nĐiểm Đến Thẩm Mỹ Y Khoa Hàng Đầu",
-            subheading: "Về Chúng Tôi",
-            description: `Tại IVY Beauty & Spa, chúng tôi kết hợp tinh hoa dưỡng da phương Đông với công nghệ điều trị tiên tiến nhất từ Bắc Mỹ, nhằm mang đến làn da khỏe đẹp với hiệu quả rõ rệt và bền vững.\n\nMỗi liệu trình tại IVY là sự kết tinh giữa <strong>chuyên môn vững vàng</strong>, <strong>sự tận tâm</strong> và <strong>tinh thần tỉ mỉ</strong> - những giá trị mà chúng tôi gìn giữ trong từng bước chăm sóc làn da của khách hàng.`,
-            sanctuary: "Với sự tin yêu của hàng ngàn khách hàng, IVY không chỉ là một medispa - mà còn là nơi bạn tìm thấy sự an tâm, tái sinh và vẻ đẹp hoàn toàn tự tin từ chính làn da của mình."
+            heading: "Về IVY",
+            subheading: "TRIẾT LÝ CỦA CHÚNG TÔI",
+            description: `Tại IVY Beauty & Spa, chúng tôi kết hợp tinh hoa dưỡng da phương Đông với công nghệ điều trị tiên tiến nhất từ Bắc Mỹ, nhằm mang đến làn da khỏe đẹp với hiệu quả rõ rệt và bền vững. Mỗi liệu trình đều được dẫn dắt bởi kiến thức y khoa, kỹ thuật tiên tiến và sự thấu hiểu sâu sắc về sức khỏe làn da.\n\nVới nền tảng là sự tử tế, chính xác trong lâm sàng và niềm đam mê chân thành, IVY cam kết mang lại sự chăm sóc an toàn, hiệu quả và cá nhân hóa. Chúng tôi tin rằng vẻ đẹp thực sự bắt đầu từ chẩn đoán đúng đắn, kế hoạch điều trị chu đáo và sức khỏe làn da lâu dài.`,
+            sanctuary: "## KHÔNG GIAN CỦA BẠN\n\nĐược tin tưởng bởi hàng ngàn khách hàng trên khắp Canada, IVY Beauty & Spa không chỉ là một medispa—đó là nơi trú ẩn để phục hồi, cân bằng và tìm lại sự tự tin. Mỗi không gian đều được thiết kế chu đáo để mang lại môi trường yên tĩnh, riêng tư và chuyên nghiệp.\n\nTại IVY, khách hàng trải nghiệm các liệu trình chuẩn y khoa trong một không gian mang lại cảm giác chào đón và thanh bình. Mục tiêu của chúng tôi là đảm bảo mỗi lần ghé thăm không chỉ mang lại cải thiện về thẩm mỹ mà còn là sự an tâm và năng lượng tươi mới."
         },
         brandStory: {
-            heading: "Câu Chuyện Thương Hiệu",
-            subheading: "Về Chúng Tôi",
-            description: `Tại IVY Beauty & Spa, thẩm mỹ y khoa tiên tiến được kết hợp tinh tế với các liệu pháp spa toàn diện để mang lại hiệu quả rõ rệt và bền vững.\n\nMọi liệu trình đều được dẫn dắt bởi chuyên môn, sự chăm sóc tận tâm và cam kết chân thành đối với sức khỏe của khách hàng.`,
-            badge: "Khám Phá Triết Lý IVY"
+            heading: "CÂU CHUYỆN THƯƠNG HIỆU",
+            subheading: "Về IVY",
+            description: `Tại IVY Beauty & Spa, thẩm mỹ y khoa tiên tiến được kết hợp tinh tế với các liệu pháp spa toàn diện để mang lại hiệu quả rõ rệt, lâu dài.\n\nMọi liệu trình đều được dẫn dắt bởi chuyên môn, sự chăm sóc tận tâm và cam kết chân thành đối với sức khỏe của khách hàng.`,
+            badge: "Khám Phá Triết Lý Của Chúng Tôi"
         },
         pillars: [
             {
                 title: "ĐỘI NGŨ CHUYÊN GIA",
-                description: "Đội ngũ chuyên gia và kỹ thuật viên tại IVY Beauty & Spa được tuyển chọn kỹ lưỡng và đào tạo bài bản để đáp ứng các tiêu chuẩn chuyên môn cao. Mỗi thành viên đều có nền tảng vững chắc về chăm sóc da và thẩm mỹ y khoa.",
+                description: "Đội ngũ chuyên gia và kỹ thuật viên tại IVY Beauty & Spa được tuyển chọn kỹ lưỡng và đào tạo bài bản để đáp ứng các tiêu chuẩn chuyên môn cao. Mỗi thành viên đều có nền tảng vững chắc về chăm sóc da, thẩm mỹ và an toàn y khoa.",
                 icon: "users"
             },
             {
@@ -77,9 +99,31 @@ const CONTENT = {
             }
         ],
         facilities: {
-            title: "Cơ Sở Vật Chất & Địa Điểm",
+            title: "CƠ SỞ VẬT CHẤT & ĐỊA ĐIỂM",
             description: "IVY Beauty & Spa vận hành ba cơ sở tại Greater Toronto Area (GTA), phục vụ khách hàng tại Scarborough, North York và Mississauga. Mỗi cơ sở đều được trang bị thiết bị thẩm mỹ y khoa hiện đại và phòng điều trị chuyên nghiệp."
-        }
+        },
+        teamContent: [
+            {
+                role: "NHÀ SÁNG LẬP",
+                name: "IVY NGUYỄN",
+                bio: "Ivy Nguyễn là Nhà sáng lập của IVY Beauty & Spa, được thành lập với tầm nhìn tạo ra một điểm đến nơi thẩm mỹ y khoa và chăm sóc toàn diện cùng tồn tại hài hòa. Với niềm đam mê mãnh liệt về sức khỏe làn da và sự xuất sắc trong thẩm mỹ, cô ưu tiên kết quả, sự an toàn và niềm tin của khách hàng.\n\nIvy Nguyễn tích cực tham gia vào việc định hình triết lý của IVY, lựa chọn công nghệ và xác định các tiêu chuẩn dịch vụ. Mọi chi tiết tại IVY đều phản ánh cam kết của cô về chất lượng, sự tinh tế và sự chăm sóc khách hàng cá nhân hóa."
+            },
+            {
+                role: "GIÁM ĐỐC Y KHOA",
+                name: "BÁC SĨ JOHNNY NGUYỄN",
+                bio: "Bác sĩ Johnny Nguyễn đảm nhiệm vai trò Giám đốc Y khoa tại IVY Beauty & Spa, giám sát tất cả các quy trình thẩm mỹ y khoa và tiêu chuẩn lâm sàng. Với kinh nghiệm y khoa và thẩm mỹ dày dặn, ông đảm bảo rằng tất cả các phương pháp điều trị đều đáp ứng các yêu cầu nghiêm ngặt về an toàn và quy định.\n\nVai trò của ông bao gồm giám sát điều trị, phát triển quy trình và hướng dẫn lâm sàng, mang lại sự tự tin cho khách hàng khi lựa chọn các dịch vụ thẩm mỹ y khoa không phẫu thuật tại IVY."
+            },
+            {
+                role: "CHUYÊN VIÊN THẨM MỸ Y KHOA",
+                name: "THANH PHAN",
+                bio: "Thanh Phan là Chuyên viên Thẩm mỹ Y khoa giàu kinh nghiệm tại IVY Beauty & Spa, với hơn 27 năm kinh nghiệm chuyên môn trong đào tạo làm đẹp và thẩm mỹ tại Canada. Nền tảng sâu rộng của cô bao gồm chăm sóc da chuẩn y khoa, các quy trình điều trị tiên tiến và tiêu chuẩn đào tạo chuyên nghiệp trong ngành thẩm mỹ Canada.\n\nTại IVY Beauty & Spa, Thanh tập trung vào phân tích da chuyên sâu và các kế hoạch điều trị tùy chỉnh ưu tiên sức khỏe làn da, cải thiện lâu dài và kết quả tự nhiên. Phương pháp tiếp cận của cô thể hiện các giá trị cốt lõi của IVY về sự chuyên nghiệp, chính xác và chân thực."
+            },
+            {
+                role: "Y TÁ",
+                name: "TIFFANY NGUYỄN",
+                bio: "Tiffany Nguyễn là Y tá Tiêm Thẩm mỹ (Registered Nurse Injector) tại IVY Beauty & Spa và trực tiếp chịu trách nhiệm thực hiện các phương pháp điều trị thẩm mỹ tiêm. Với sự đào tạo nâng cao về thẩm mỹ y khoa, cô chuyên về Botox, chất làm đầy, chất kích thích sinh học, PRP/PRF và các thủ thuật không phẫu thuật khác.\n\nNổi tiếng với kỹ thuật tỉ mỉ và phương pháp tiếp cận lấy bệnh nhân làm trung tâm, Tiffany tập trung vào việc đạt được kết quả tự nhiên, cân đối trong khi ưu tiên sự an toàn và thoải mái."
+            }
+        ]
     }
 };
 
@@ -218,6 +262,32 @@ export async function GET() {
                 limit: 1
             });
 
+            const teamContentChildren: any[] = [
+                {
+                    type: 'heading',
+                    tag: 'h2',
+                    children: [{ type: 'text', text: locale === 'vi' ? 'Đội Ngũ Chuyên Gia' : 'The IVY Expert Team' }]
+                }
+            ];
+
+            if ((data as any).teamContent) {
+                (data as any).teamContent.forEach((member: any) => {
+                    teamContentChildren.push({
+                        type: 'heading',
+                        tag: 'h3',
+                        children: [{ type: 'text', text: `${member.role} – ${member.name}` }]
+                    });
+                    teamContentChildren.push({
+                        type: 'paragraph',
+                        children: [{ type: 'text', text: member.bio }]
+                    });
+                    teamContentChildren.push({
+                        type: 'text',
+                        text: ' ' // Spacer
+                    });
+                });
+            }
+
             const aboutLayout = [
                 {
                     blockType: 'aboutIntro',
@@ -225,7 +295,7 @@ export async function GET() {
                     subheading: data.about.subheading,
                     description: data.about.description + "\n\n" + data.about.sanctuary,
                     pillars: data.pillars,
-                    stats: [] // Using Pillars from MD now
+                    stats: []
                 },
                 {
                     blockType: 'facilities',
@@ -237,17 +307,7 @@ export async function GET() {
                     content: {
                         root: {
                             type: 'root',
-                            children: [
-                                {
-                                    type: 'heading',
-                                    tag: 'h2',
-                                    children: [{ type: 'text', text: locale === 'vi' ? 'Đội Ngũ Của Chúng Tôi' : 'Our Team' }]
-                                },
-                                {
-                                    type: 'paragraph',
-                                    children: [{ type: 'text', text: locale === 'vi' ? 'Gặp gỡ đội ngũ chuyên gia tận tâm (Nội dung sắp cập nhật - Chờ Collection Staff).' : 'Meet our dedicated team of experts (Content coming soon - Pending Staff Collection).' }]
-                                }
-                            ],
+                            children: teamContentChildren,
                             direction: 'ltr',
                             format: '',
                             indent: 0,

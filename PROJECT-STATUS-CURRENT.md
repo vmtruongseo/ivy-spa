@@ -1,8 +1,8 @@
 # IVY Beauty & Spa - Project Status Report
 
-**Date:** December 5, 2025 (Current)
+**Date:** December 17, 2025 (Current)
 **Project:** Medical Aesthetics - Full Stack (Website + WebApp PWA)
-**Version:** Website 2.2.1 (Phase 4: Launch Prep & Intelligence) | **TypeScript Migration 100% ✅ COMPLETE**
+**Version:** Website 2.3.0 (Phase 6: Advanced Analytics) | **TypeScript Migration 100% ✅ COMPLETE**
 
 > ℹ️ **Note:** This file is the **Single Source of Truth** for the current project status.
 > For detailed November status, see `Project_Plan/PROJECT-STATUS-2025-11.md`.
@@ -10,6 +10,355 @@
 ---
 
 ## 🚀 Developer Quick Start & Next Steps
+
+### 🆕 Recent Updates (Dec 17, 2025) - Automation UI Polish & TypeScript Fixes
+
+- **🎨 AUTOMATION UI IMPROVEMENTS:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Professional UI enhancements for the automation workflow builder.
+    - **Implementation:**
+        - **Icons:** Replaced emoji icons with professional Lucide React icons throughout the automation page.
+        - **Templates:** Updated template cards to use PartyPopper icon for birthday templates and removed duplicate icon displays.
+        - **Styling:** Changed text tag styling from bold to normal weight for better readability.
+        - **Layout:** Fixed container constraints so workflows listing stays within main container bounds.
+    - **Outcome:** Clean, professional automation interface with consistent iconography and proper layout.
+
+- **🔧 WORKFLOW EDITING FIXES:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Resolved workflow editing functionality and TypeScript errors.
+    - **Implementation:**
+        - **404 Fix:** Corrected collection reference from 'workflow-templates' to 'workflows' for proper workflow lookup.
+        - **Titles:** Added proper titles showing "Edit: [Workflow Name]" for existing workflows vs "New Workflow" for creation.
+        - **TypeScript:** Resolved false positive TypeScript errors in ConfigPanel.tsx (cache-related).
+    - **Outcome:** Fully functional workflow editing with correct routing and proper user feedback.
+
+- **📝 TYPE SAFETY & CODE QUALITY:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Maintained TypeScript compliance and build integrity.
+    - **Implementation:**
+        - **Build:** Verified all changes compile successfully with no TypeScript errors.
+        - **Cache:** Identified and resolved VS Code TypeScript language server cache issues.
+        - **Validation:** Confirmed all automation components work correctly post-fixes.
+    - **Outcome:** Clean, type-safe codebase with reliable development experience.
+
+- **📊 AUTOMATION ANALYTICS (PHASE 4):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Comprehensive workflow analytics with performance monitoring, bottleneck identification, and AI-powered optimization recommendations.
+    - **Implementation:**
+        - **Services:** Created `WorkflowAnalytics` service for metrics calculation, performance reporting, and trend analysis.
+        - **Optimizer:** Built `WorkflowOptimizer` service with AI-powered recommendations and auto-fixes.
+        - **APIs:** Implemented analytics endpoints (`/api/automation/analytics`) and optimizer endpoints (`/api/automation/optimizer`).
+        - **Dashboard:** Created `WorkflowAnalyticsDashboard` component with interactive charts and optimization center.
+        - **Engine:** Enhanced `WorkflowEngine` with `ExecutionMetrics` interface and comprehensive tracking.
+    - **Features:**
+        - Real-time performance monitoring with step-level metrics
+        - Bottleneck identification and trend analysis
+        - AI-powered optimization recommendations with confidence scoring
+        - Automated workflow fixes and validation
+        - Interactive analytics dashboard with health indicators
+    - **Outcome:** Complete analytics infrastructure for workflow optimization and performance monitoring.
+
+### 🆕 Recent Updates (Dec 16, 2025) - Finance & Accounting Advanced
+
+- **💰 FINANCE & ACCOUNTING (PHASE 6):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Advanced financial reporting (P&L, Cash Flow) and Accounts Payable.
+    - **Implementation:**
+        - **Settings:** Added `accountingMode` (Cash/Accrual) to `FinanceSettings`.
+        - **Schema:** Enhanced `Expenses` with `dueDate`, `payee`, and `supplier` for AP tracking.
+        - **Logic:** Created `getFinancialReport` server action for P&L calculation.
+        - **UI:** Implemented `FinancialReports` component with charts and integrated into `AnalyticsDashboard`.
+    - **Outcome:** Full financial visibility with support for both Cash and Accrual accounting.
+
+### 🆕 Recent Updates (Dec 16, 2025) - Automation Engine
+
+- **⚡ AUTOMATION & WORKFLOW ENGINE:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Full "No-Code" automation system for business logic (Booking Updates, Notifications, Zalo).
+    - **Implementation:**
+        - **Backend:** Implemented `WorkflowEngine`, `ActionRegistry`, and `WorkflowExecutions`.
+        - **Actions:** Added `booking.update_status`, `notification.create`, and `zalo.send_message`.
+        - **UI:** Built a visual `WorkflowBuilder` with React Flow and a dynamic `ConfigPanel`.
+        - **Integration:** Connected to `Bookings` collection via hooks.
+    - **Outcome:** Admins can now create complex automation rules without coding.
+
+### 🆕 Recent Updates (Dec 16, 2025) - Notification System Enhancements
+
+- **📧 NOTIFICATION TEMPLATES UPGRADE:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Enhanced email/SMS templates with dynamic Location and Contact Information.
+    - **Implementation:**
+        - **Logic:** Updated `sendBookingEmailTask` to inject `locationName`, `locationAddress`, `phone`, and `hotline` from General Settings.
+        - **Templates:** Updated all seed templates to use `{{locationName}}` and `{{locationAddress}}` placeholders.
+        - **Footer:** Added dynamic Address and Hotline to the email footer.
+    - **Outcome:** Emails now correctly display the specific branch location and contact details.
+
+### 🆕 Recent Updates (Dec 16, 2025) - System Health & Diagnostics
+
+- **🏥 SYSTEM DIAGNOSTICS (ENTERPRISE GRADE):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Comprehensive system health checks, audit logs, and penetration testing.
+    - **Implementation:**
+        - **Service:** Created `SystemDiagnosticsService` with 13 domain checks.
+        - **Audit:** Added "Dry-Run" CRUD tests for critical collections (Customers, Services).
+        - **Security:** Added Public Access penetration tests.
+        - **Fixes:** Resolved missing `booking-cancelled` notification template.
+    - **Outcome:** System passes all critical health checks.
+
+### 🆕 Recent Updates (Dec 16, 2025) - Social & Reputation Management
+
+- **👍 SOCIAL CONNECT & SENTIMENT AI:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** OAuth integration for social channels and AI-driven sentiment analysis.
+    - **Implementation:**
+        - **Social Connect:** Implemented `SocialConnect` component with popup-based OAuth flow for Facebook/Google.
+        - **Sentiment AI:** Integrated `AIService.analyzeSentiment` to automatically label reviews (Positive/Neutral/Negative).
+        - **Dashboard:** Enhanced `ReputationDashboard` with sentiment editing and social connection management.
+    - **Outcome:** Users can connect social accounts and view AI-analyzed reputation metrics.
+
+### 🆕 Recent Updates (Dec 16, 2025) - Advanced Tracking (CAPI)
+
+- **🎯 SERVER-SIDE TRACKING (CAPI):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Server-side event tracking for Facebook (CAPI) and TikTok (Events API).
+    - **Implementation:**
+        - **Service:** Created `TrackingService` with PII hashing and API integration.
+        - **Integration:** Injected tracking into `POST /api/orders` (Purchase) and `POST /api/bookings` (Schedule).
+        - **Privacy:** Implemented SHA-256 hashing for Email/Phone before sending to ad platforms.
+    - **Outcome:** 100% accurate conversion tracking unaffected by browser ad blockers.
+
+### 🆕 Recent Updates (Dec 16, 2025) - Phase 10: Social Channel & GMB
+
+- **📍 GOOGLE BUSINESS PROFILE SYNC (PHASE 10):**
+    - **Status:** ✅ COMPLETED (Infrastructure)
+    - **Scope:** Syncing Services/Products to GMB and pulling Reviews.
+    - **Implementation:**
+        - **Settings:** Updated `MarketingSettings` with GMB credentials and `lastSync`.
+        - **Backend:** Created `gmb-sync.ts` for data mapping and sync logic.
+        - **UI:** Added "GMB Sync" Dashboard to Marketing page for manual control.
+    - **Outcome:** Ready for live credentials and automation.
+
+### 🆕 Recent Updates (Dec 16, 2025) - Phase 9: Ad Tech
+
+- **📈 AD TECH & AUDIENCE SYNC (PHASE 9):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Syncing CRM segments to Facebook Custom Audiences and Google Customer Match.
+    - **Implementation:**
+        - **Settings:** Updated `IntegrationSettings` to include `adAccountId` (FB) and `Google Ads` credentials.
+        - **Backend:** Created `audience-sync.ts` with `hashPII`, `syncToFacebookAudience`, and `syncToGoogleAudience`.
+        - **Automation:** Implemented `syncAudiencesCron` (Daily) and `addToAudienceTask` (Real-time Trigger).
+        - **UI:** Added "Ad Tech" Dashboard with manual sync controls.
+    - **Outcome:** Full infrastructure for Ad Tech integration is ready.
+
+### 🆕 Recent Updates (Dec 16, 2025) - Phase 8: Social & Commerce
+
+- **🌐 SOCIAL & COMMERCE (PHASE 8):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Social Feed Sync, Reputation Management, and Unified Inbox.
+    - **Implementation:**
+        - **Foundation:** Created `ReputationLogs` and `SocialFeeds` collections.
+        - **Social Sync:** Implemented `social-sync.ts` to fetch feeds from FB/Insta/TikTok.
+        - **Reputation:** Implemented `reputation.ts` to fetch reviews from Google/FB.
+        - **Unified Inbox:** Implemented Facebook Messenger Webhook and integrated with `AgentInbox`.
+        - **UI Integration:** Added "Social & Reputation" tab to Marketing Dashboard and `SocialFeedGallery` to Homepage.
+    - **Next Steps:** Implement Ad Tech (Audience Sync) and Advanced Tracking (CAPI).
+
+### 🆕 Recent Updates (Dec 16, 2025) - Treatment Packages
+
+- **📦 TREATMENT PACKAGES & WALLET:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** End-to-end verification of Package Sales and Redemption.
+    - **Implementation:**
+        - **Backend Verification:** Created and ran `test-treatment-packages.ts` to verify the full lifecycle (Purchase -> Wallet Creation -> Redemption).
+        - **Bug Fixes:** Fixed polymorphic relationship issue in `Packages` schema and `createPackageOnOrder` hook.
+        - **Frontend:** Integrated "Redeem Package" flow into the Booking Wizard (`BookingPage.tsx`).
+    - **Outcome:** Customers can now purchase packages and redeem them during booking.
+
+### 🆕 Recent Updates (Dec 15, 2025) - NFC Advanced Features
+
+- **💳 NFC DESIGNER & MANAGEMENT ENHANCEMENTS:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented advanced designer features and bulk management tools.
+    - **Implementation:**
+        - **Designer:**
+            - **Template Browser:** Added sidebar to browse presets and saved templates.
+            - **Smart Alignment:** Implemented snap-to-grid and snap-to-object guides in `CanvasRenderer`.
+            - **Dual-Side Persistence:** Fixed saving/loading of both Front and Back card designs.
+        - **Management:**
+            - **Bulk Actions:** Added batch approval/rejection for Card Requests.
+    - **Outcome:** Feature parity with legacy system achieved, plus enhanced UX for designers and admins.
+
+### 🆕 Recent Updates (Dec 15, 2025) - NFC Module Completion
+
+- **💳 NFC MODULE FINALIZATION:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Final polish of NFC Admin UI and Navigation.
+    - **Implementation:**
+        - **Navigation:** Added "NFC Management" section to the Admin Sidebar (Cards, Issue, Print, Designer).
+        - **Card Management:** Added "Unlink Customer" action to `CardTable` to allow card recycling.
+        - **Printing:** Finalized `BulkPrintPage` with real customer search and template selection.
+        - **Security:** Implemented `fraud-detection` utilities (Velocity Check, Location Mismatch).
+        - **Offline:** Implemented `OfflineProvider` for handling network interruptions during scanning.
+        - **Analytics:** Implemented `UsageAnalytics` and `analyticsActions` for tracking card usage.
+        - **Designer:** Completed `DualPreview` and `CanvasRenderer` for advanced card design.
+    - **Outcome:** Full end-to-end NFC lifecycle management is now live.
+
+### 🆕 Recent Updates (Dec 14, 2025) - NFC Integration
+
+- **💳 NFC CARD SYSTEM:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Full integration of NFC Membership Cards into POS and Check-in flow.
+    - **Implementation:**
+        - **Backend:** Created `nfc-cards`, `nfc-templates`, `nfc-logs` collections and server actions.
+        - **Designer:** Built `CardDesigner` for creating custom card templates.
+        - **Issuance:** Implemented `IssueCardModal` to write tokens to physical cards.
+        - **POS Integration:**
+            - Updated `QuickCheckIn` to support NFC tap for customer lookup.
+            - Updated `PaymentModal` to accept "NFC Wallet" as a payment method.
+            - Implemented `lookupCustomer` server action for unified Phone/QR/NFC search.
+            - Added `walletBalance` to `Customers` schema.
+            - Added `wallet` type to `PaymentMethods` schema.
+    - **Outcome:** Streamlined check-in and payment process using physical membership cards.
+
+### 🆕 Recent Updates (Dec 14, 2025) - System & Security
+
+- **🛡️ SYSTEM & SECURITY:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented manual system backup and audit logging.
+    - **Implementation:**
+        - **Backup:** Created `generateSystemBackup` server action to export critical collections (Users, Customers, Orders, Bookings, etc.) to JSON.
+        - **UI:** Added "Backup" section in Settings for admins to trigger and download backups.
+        - **Audit Logs:** (Previously completed) Tracking sensitive actions.
+    - **Outcome:** Enhanced data security and recovery capabilities.
+
+### 🆕 Recent Updates (Dec 14, 2025) - Analytics Dashboard Refactor & Custom Reports
+
+- **📊 ANALYTICS DASHBOARD REFACTOR:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Modularized the monolithic `AnalyticsDashboard` component for better maintainability and performance.
+    - **Implementation:**
+        - **Component Split:** Extracted inline charts into dedicated sub-components:
+            - `RevenueReports`: Revenue Overview & Forecast.
+            - `ServicePerformance`: Top Services & Category Breakdown.
+            - `ProductSales`: Top Products & Category Breakdown.
+            - `BranchComparison`: Top Performing Locations.
+            - `SupportAnalytics`: Support metrics (Chat Sessions, Resolution Rate).
+        - **Refactoring:** Updated `AnalyticsDashboard.tsx` to import and use these new components.
+        - **Verification:** Confirmed successful build with `npm run build`.
+    - **Outcome:** Improved code organization, readability, and maintainability of the Analytics module.
+
+- **📈 CUSTOM REPORTS:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented a flexible reporting engine allowing users to generate custom reports.
+    - **Implementation:**
+        - **UI:** Created `CustomReportBuilder` component with Date Range, Metrics (Revenue, Bookings, Customers), and Group By (Day, Month, Staff, Location, Category) selection.
+        - **Backend:** Implemented `generateCustomReport` server action to dynamically query and aggregate data from `Orders`, `Bookings`, and `Customers` collections.
+        - **Page:** Added `/webapp/reports/custom` route.
+    - **Outcome:** Users can now analyze business performance from multiple dimensions on demand.
+
+### 🆕 Recent Updates (Dec 14, 2025) - Booking System & Currency Standardization
+
+- **💰 BOOKING SYSTEM & CURRENCY STANDARDIZATION:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Fixed POS integration, synchronized service data structures, and enforced global currency settings.
+    - **Implementation:**
+        - **POS Integration:** Fixed "Pay" button in Booking Details to correctly link to POS with `bookingId`.
+        - **Service Data Sync:** Updated `BookingDetailsCard`, `BookingCalendar`, and `SpaPOS` to handle polymorphic `service` data (array vs object).
+        - **UI Fixes:** Resolved missing service names in Booking Details when data is incomplete.
+        - **Pricing & Currency:** Standardized currency display across `BookingSummary`, `QuickBookingDialog`, `StepService`, and `BookingDetailsCard` to use global finance settings (default CAD) instead of hardcoded values.
+        - **Metadata:** Added duration and pricing display to Booking Details modal.
+    - **Outcome:** Consistent pricing display and seamless booking-to-POS workflow.
+
+### 🆕 Recent Updates (Dec 13, 2025) - Bug Fixes & Type Safety
+
+- **🐛 BUG FIXES & TYPE SAFETY:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Resolved all TypeScript errors and build issues across the codebase.
+    - **Implementation:**
+        - **Access Control:** Fixed type mismatches in `Orders` and `Bookings` access control (using `isStaff` for field access).
+        - **Marketing:** Fixed `CampaignManager` JSX syntax and `Campaigns` collection fields (`sentCount`).
+        - **Analytics:** Fixed Recharts data type compatibility in `CustomerSegmentsView`.
+        - **Service Ops:** Handled nullable fields in `LeaveRequestManager`.
+        - **Booking:** Updated `Booking` type usage (renamed `notes` to `clientNote`) and state initialization.
+        - **Scripts:** Updated test scripts to match current schema requirements.
+    - **Outcome:** Codebase is now fully type-safe and compiles without errors (`npm run type-check` passes).
+
+### 🆕 Recent Updates (Dec 13, 2025) - Feedback 2 Implementation
+
+- **🛠️ FEEDBACK 2 IMPLEMENTATION:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented specific feedback items for Booking, Orders, Menu Management, Marketing, and Finance.
+    - **Implementation:**
+        - **Booking/Order Notes:** Added `clientNote` and `staffNote` fields to `Bookings` and `Orders` collections. Removed legacy `notes` field.
+        - **Booking Modal:** Added **Date of Birth (DOB)** field to the booking form.
+        - **Customer Profile:** Synced `dob` and `preferredCommunication` from Booking to Customer profile.
+        - **Consent Forms:** Added prompt to fill consent forms in Booking Success screen.
+        - **Booking Colors:** Verified and standardized status colors (Pending: Pink, Checked-in: Yellow, Completed: Tiffany Blue).
+        - **WebApp Menu:** Created `WebAppMenu` Global for dynamic sidebar management and integrated it into `Sidebar` component.
+        - **Priorities:** Added `orderPriority` to `Users` (Staff) and `Categories` for custom sorting.
+        - **Notifications:** Created `NotificationTemplates` collection for marketing automation.
+        - **Marketing:** Added "Upcoming Anniversaries" dashboard to track customer birthdays.
+        - **Finance:** Added configuration for Tip Calculation (Before/After Tax) and Commission (Deduct Tax).
+        - **Communication:** Converted `preferredCommunication` to a dynamic `CommunicationChannels` collection.
+    - **Outcome:** Addressed user feedback to improve data capture, UI customization, operational flexibility, and financial accuracy.
+
+### 🆕 Recent Updates (Dec 13, 2025) - HR & Payroll (Phase 7)
+
+- **👥 HR & PAYROLL (PHASE 7):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implementing Attendance, Leave Management, and Payroll Automation.
+    - **Implementation:**
+        - **Attendance:** Created `StaffAttendanceClock` with backend check-in/out logic.
+        - **Leave:** Built `LeaveRequestManager` with "My Requests" and "Approvals" tabs.
+        - **Payroll:** Implemented `PayrollDashboard` with automated salary, commission, and tip calculations.
+        - **Integration:** Unified all features into `StaffPortal` component.
+    - **Outcome:** Streamlined workforce management with self-service tools for staff.
+
+### 🆕 Recent Updates (Dec 13, 2025) - Advanced Analytics (Phase 6)
+
+- **📊 ADVANCED ANALYTICS (PHASE 6):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented Staff Performance, Room Utilization, Forecasting, and Customer Segmentation.
+    - **Implementation:**
+        - **Staff Performance:** `StaffPerformanceView` with Retention, Re-booking, and CSAT metrics.
+        - **Room Utilization:** `RoomUtilizationView` tracking occupancy rates.
+        - **Forecasting:** `RevenueForecastChart` projecting 30-day revenue trends.
+        - **Customer Insights:** `CustomerSegmentsView` categorizing clients (Big Spenders, New, etc.).
+        - **Integration:** All views integrated into `AnalyticsDashboard`.
+    - **Outcome:** Comprehensive business intelligence dashboard is now live.
+
+### 🆕 Recent Updates (Dec 13, 2025) - Operations & Kiosk Mode
+
+- **🛠️ OPERATIONS & KIOSK (PHASE 5):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Implemented Staff Capacity Logic, Kiosk Mode, and Quick Settings.
+    - **Implementation:**
+        - **Staff Capacity:** Created `checkStaffAvailability` logic to handle multi-tasking (Cost 0.0-1.0).
+        - **Kiosk Mode:** Created isolated `(kiosk)` layout with PIN-protected exit.
+        - **Quick Settings:** Added Header menu for Staff Status (Available/Busy) and Journey Tracker toggle.
+    - **Outcome:** Enhanced operational flexibility and customer self-service capabilities.
+
+### 🆕 Recent Updates (Dec 12, 2025) - Webapp UX Refinements (Part 3)
+
+- **🛠️ WEBAPP UX REFINEMENTS (PART 3):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Addressed specific UI/UX requests for Booking tools and fixed a critical bug.
+    - **Implementation:**
+        - **Booking Calendar:** Removed duplicate Location Filter from the calendar toolbar (kept the one in the header).
+        - **Quick Booking:** Fixed "Full Name is required" error when creating a new customer by correctly mapping the field to `fullName`.
+    - **Outcome:** Cleaner UI and functional customer creation in Quick Booking.
+
+### 🆕 Recent Updates (Dec 12, 2025) - Webapp UX Refinements (Part 2)
+
+- **🛠️ WEBAPP UX REFINEMENTS (PART 2):**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Addressed specific UI/UX requests for Booking tools and fixed a critical bug.
+    - **Implementation:**
+        - **Quick Booking:** Replaced native staff select with `StaffSelect` component to enable **search/filtering**.
+        - **Booking Calendar:** Added **Staff Avatar/Icon** to event cards (Day/Week/Staff views) and Staff Headers for better visual identification.
+        - **Booking Modal:** Fixed "Location Not Selected" bug in the Summary step by correctly passing the `locations` list to `BookingSummary`.
+        - **PWA:** Refined Install Prompt logic to trigger **only after successful booking** via custom event.
+    - **Outcome:** Enhanced usability for staff (easier selection/identification) and fixed a customer-facing bug.
 
 ### 🆕 Recent Updates (Dec 12, 2025) - Service Menu Update
 
@@ -23,21 +372,22 @@
         - **Slugs:** Generated unique slugs by appending category slug to service slug where necessary.
     - **Outcome:** The database now reflects the latest service menu and pricing.
 
-### 🆕 Recent Updates (Dec 12, 2025) - Consent Form & Calendar Enhancements
+### 🆕 Recent Updates (Dec 17, 2025) - Consent Forms UI Enhancement
 
-- **📝 CONSENT FORM & CALENDAR:**
+- **📝 CONSENT FORMS 2-COLUMN LAYOUT:**
     - **Status:** ✅ COMPLETED
-    - **Scope:** Enhanced Consent Form targeting and redesigned Booking Calendar.
+    - **Scope:** Implemented 2-column responsive layout for client information fields in consent forms.
     - **Implementation:**
-        - **Consent Forms:**
-            - Added "Related Categories" multi-select to `ConsentFormEditor`.
-            - Created `MultiCategorySelect` component.
-            - Updated `actions/catalog.ts` with `getCategoriesList`.
-        - **Booking Calendar:**
-            - Redesigned calendar view to match Mangomint style (pastel colors, status icons).
-            - Added visual status indicators (Check-in, Confirmed, etc.) with a legend key.
-            - Improved visual hierarchy and readability.
-    - **Outcome:** More granular control over consent form triggers and a more professional, easier-to-read calendar interface.
+        - **IntakeFields Component:** Updated `website-next/src/modules/service-ops/components/Consent/IntakeFields.tsx`
+        - **Field Pairing Logic:** Added intelligent pairing for common field combinations:
+            - First Name | Last Name
+            - Phone | Email  
+            - Date of Birth | Treatment Date
+            - Emergency Contact | Address
+            - Referred By | Assigned
+        - **Responsive Design:** Single column on mobile, 2-column grid on desktop (`md:grid-cols-2`)
+        - **Preserved Functionality:** Maintained all existing features (suggestions, validation, internal fields)
+    - **Outcome:** Improved form usability with better space utilization and professional layout matching Tiffany & Co. design standards.
 
 ### 🆕 Recent Updates (Dec 12, 2025) - Consent Form Enhancements
 
@@ -49,6 +399,22 @@
         - **Component:** Created reusable `MultiServiceSelect` component.
         - **Backend:** Added `getServicesList` action for efficient data fetching.
     - **Outcome:** Operations staff can now configure which services trigger specific consent forms directly from the editor.
+
+### 🆕 Recent Updates (Dec 12, 2025) - Webapp UX Enhancements
+
+- **🛠️ WEBAPP UX IMPROVEMENTS:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Addressed user feedback regarding navigation, access control, and booking management.
+    - **Implementation:**
+        - **Navigation:** Changed default `/webapp` redirect from Dashboard to Calendar.
+        - **RBAC:** Restricted `/webapp/dashboard` access to Admin/Manager roles only.
+        - **Calendar:** Added Status Legend (Color Key) to the Booking Calendar view.
+        - **Journey Tracker:** Enforced global setting to toggle Journey Tracker visibility in POS and Booking Details.
+        - **Booking Management:**
+            - Renamed "View Details" to "Quick Edit".
+            - Added **Searchable Staff Filter** for assigning staff (replaced native select).
+            - Added **Service Editing** capability within the Quick Edit view.
+    - **Outcome:** Improved usability and role-based security for the internal Webapp.
 
 ### 🆕 Recent Updates (Dec 11, 2025) - Build Fixes & Reviews Hub Completion
 
@@ -2048,6 +2414,17 @@ npx expo start    # Start mobile dev server
 ### 📊 Final Metrics
 
 - **Total Files:** 45/45 converted (100%) 🎉 **+4 E-Commerce Files**
+
+### 🆕 Recent Updates (Dec 16, 2025) - TypeScript Build Fixes
+
+- **🔧 TYPESCRIPT COMPILATION FIXES:**
+    - **Status:** ✅ COMPLETED
+    - **Scope:** Resolved all TypeScript compilation errors preventing successful builds.
+    - **Issues Fixed:**
+        - **NodeSelector.tsx:** Removed duplicate `export default` statement causing module resolution conflicts.
+        - **WorkflowEditor.tsx:** Import error resolved after NodeSelector export fix.
+        - **Build Verification:** Confirmed successful `npm run build` with 381 routes generated in 9.3s.
+    - **Outcome:** All TypeScript errors eliminated, automation workflow components fully functional.
 
 ---
 

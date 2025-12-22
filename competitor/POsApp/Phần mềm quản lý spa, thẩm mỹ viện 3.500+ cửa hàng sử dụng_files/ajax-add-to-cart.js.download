@@ -1,0 +1,83 @@
+jQuery(function($) {
+    function trans_num(string){
+        var result="";
+        string=string.split(',');
+        for(var i=0; i <= string.length-1; i++){
+            result = result + string[i];
+        }
+        return result;
+    }
+    function formatNumber(num) {
+        return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,');
+    }
+
+    if(!Number($('.badge').html()) || Number($('.badge').html()) === 0){
+        $('#cart-smartphone-show').css('visibility', 'hidden');
+    }
+    else{
+        $('#cart-smartphone-show').css('visibility', 'visible');
+    }
+
+    jQuery(document).ready(function () {
+        jQuery(document).on('click', '.single_add_to_cart_button', function (e) {
+            e.preventDefault();
+            var $thisbutton = $(this),
+                $form = $thisbutton.closest('form.cart'),
+                id = $thisbutton.val(),
+                product_qty = $form.find('input[name=quantity]').val() || 1,
+                product_id = $form.find('input[name=product_id]').val() || id,
+                variation_id = $form.find('input[name=variation_id]').val() || 0;
+
+            var data = {
+                action: 'woocommerce_ajax_add_to_cart',
+                product_id: product_id,
+                product_sku: '',
+                quantity: product_qty,
+                variation_id: variation_id
+            };
+
+            jQuery(document.body).trigger('adding_to_cart', [$thisbutton, data]);
+            jQuery.ajax({
+                type: 'post',
+                url:my_ajax_object.ajax_url,
+                data: data,
+                beforeSend: function (res) {
+                    $thisbutton.removeClass('added').addClass('loading');
+                },
+                complete: function (response) {
+                    $thisbutton.addClass('added').removeClass('loading');
+                },
+                success: function (response) {
+                    $('.background-modal').css('display','block');
+                    $(".modal-content.addcart").fadeIn();
+                    $(".modal-content.addcart").fadeIn(2000);
+                    $('.modal-content.addcart').fadeOut(2000);
+                    $('.background-modal').css('display','none');
+                    // location.reload();
+                    if(Number($('.badge').html()) && Number($('.badge').html()) !== 0) {
+                        var badge_number = Number($('.badge').html()) + 1;
+                        var amount_old= trans_num($('.amount').html().slice(0,$('.amount').html() .length-1));
+                        var amount_number = Number(amount_old) + Number(trans_num($('.single_add_to_cart_button').attr('name')));
+                        $('.badge').html(badge_number);
+                        $('.amount').html(formatNumber(amount_number) + "đ");
+
+                    }
+                    else{
+                        var text= "<li>\n" +
+                            "<a href=\"https://posapp.vn//gio-hang\" class=\"btn-white btn-small\" style=\"padding-top: 5px; padding-bottom: 5px;\">\n" +
+                            "<span class=\"badge\">1</span>\n" +
+                            "<i class=\"fa fa-shopping-cart\"></i> <span class=\"amount\"></span></a>\n" +
+                            "</li>";
+                        $('.member-actions').append(text);
+                        var amount_number = Number($('.single_add_to_cart_button').attr('name'));
+                        $('.amount').html(amount_number);
+                        $('.amount').html( formatNumber(Number(trans_num($('.single_add_to_cart_button').attr('name'))))+"đ");
+                        $('#cart-smartphone-show').css('visibility', 'visible');
+                        $('#badge_count').html('1');
+                    }
+                }
+            });
+        });
+    });
+});
+

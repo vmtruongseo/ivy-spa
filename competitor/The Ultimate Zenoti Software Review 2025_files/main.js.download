@@ -1,0 +1,225 @@
+(function ($) {
+  $(document).ready(function () {
+    $(".last-modified-timestamp-post").each(function (k, v) {
+      var date = $(v).html().split("@");
+      $(this).parent().find(".entry-date.published").html(date[0]);
+    });
+
+    if ($(".last-modified-timestamp").length > 0) {
+      var date = $(".last-modified-timestamp").html().split("@");
+      $(".entry-date.published").html(date[0]);
+      $(".entry-date.published").css("opacity", "1");
+      $(".last-modified-timestamp").remove();
+    } else {
+      $(".entry-date.published").css("opacity", "1");
+    }
+
+    var svgArrow =
+      '<svg width="11" height="7" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5.5 5.5L10 1" stroke="black" stroke-width="2"/></svg>';
+
+    if ($("#sticky-nav").length > 0) {
+      $(".nav-group").each(function (k, v) {
+        var title = $(this).attr("data-title");
+        var expanded = $(this).hasClass("expanded");
+        var div = $(
+          '<div data-title="' +
+            title +
+            '" class="one-group ' +
+            (expanded ? "always-expanded" : "") +
+            '">\n\
+    <div class="one-group-title">' +
+            title +
+            svgArrow +
+            '</div><div class="one-group-items"></div>\n\
+    </div>'
+        );
+        $("#sticky-nav").append(div);
+      });
+
+      if ($("#sticky-nav > a").length > 1) {
+        var wrapper = $(
+          '<div data-title="All" class="one-group always-expanded">\n\
+    <div class="one-group-items"></div>\n\
+    </div>'
+        );
+
+        $(wrapper)
+          .find(".one-group-items")
+          .append($("#sticky-nav > a").not(":first-child"));
+        $("#sticky-nav").append(wrapper);
+      }
+
+      $(".shortcode-anchor").each(function (k, v) {
+        var title = $(this).attr("data-title");
+        var id = $(this).attr("id");
+
+        id = "system-" + id;
+        $(this).attr("id", id);
+
+        var scrollHigher = $(this).hasClass("scroll-higher");
+
+        var item = $('<a href="#' + id + '">' + title + "</a>");
+
+        if (scrollHigher) {
+          item.addClass("scroll-higher");
+        }
+
+        var group = $(this).closest(".nav-group");
+
+        if ($(group).length > 0) {
+          $(
+            '.one-group[data-title="' +
+              $(group).attr("data-title") +
+              '"] .one-group-items'
+          ).append(item);
+        } else {
+          $("#sticky-nav").append(item);
+        }
+      });
+
+      if ($(".shortcode-anchor").length === 0) {
+        $("#sticky-nav").remove();
+        return;
+      } else {
+        $("#sticky-nav").removeClass("loading");
+      }
+
+      $(".one-group-title").click(function (e) {
+        e.preventDefault();
+        $(this).toggleClass("active");
+        $(this).next().slideToggle(550);
+      });
+
+      $(".one-group a").click(function (e) {
+        e.preventDefault();
+        var href = $(this).attr("href");
+        var anchor = $(href);
+        if (anchor) {
+          var delimiter = 90;
+          if ($(this).hasClass("scroll-higher")) {
+            var delimiter = 150;
+          }
+
+          $("body,html").animate(
+            {
+              scrollTop: $(anchor).offset().top - delimiter,
+            },
+            550
+          );
+        }
+      });
+
+      var offset = 58 + 10;
+      if ($("body").hasClass("admin-bar")) {
+        offset += 32;
+      }
+
+      $("#sticky-nav > a").click(function (e) {
+        e.preventDefault();
+        $(this).toggleClass("active");
+        $(".one-group").slideToggle(550);
+      });
+
+      function setMe(id) {
+        $("#sticky-nav a").removeClass("current");
+        $('#sticky-nav a[href="#' + id + '"]').addClass("current");
+        var group = $('#sticky-nav a[href="#' + id + '"]').closest(
+          ".one-group"
+        );
+        var allGroups = $(".one-group").not(".always-expanded");
+        allGroups.each(function () {
+          if (this === group[0]) {
+            $(this).addClass("active");
+            $(this).find(".one-group-title").addClass("active");
+            $(this).find(".one-group-items").slideDown(550);
+          } else {
+            $(this).removeClass("active");
+            $(this).find(".one-group-title").removeClass("active");
+            $(this).find(".one-group-items").slideUp(550);
+          }
+        });
+      }
+
+      // Remove Waypoints usage and replace with IntersectionObserver
+      // Down direction observer (40% from top)
+      const anchors = document.querySelectorAll(".shortcode-anchor");
+      if ("IntersectionObserver" in window && anchors.length > 0) {
+        const downObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.intersectionRatio > 0) {
+                const id = entry.target.getAttribute("id");
+                setMe(id);
+              }
+            });
+          },
+          {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.4, // 40%
+          }
+        );
+        anchors.forEach((anchor) => downObserver.observe(anchor));
+
+        // Up direction observer (-18% offset)
+        const upObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.intersectionRatio > 0) {
+                const id = entry.target.getAttribute("id");
+                setMe(id);
+              }
+            });
+          },
+          {
+            root: null,
+            rootMargin: "-18% 0px 0px 0px",
+            threshold: 0,
+          }
+        );
+        anchors.forEach((anchor) => upObserver.observe(anchor));
+      }
+
+      // On page load, open the first .one-group (not .always-expanded)
+      var firstGroup = $(".one-group").not(".always-expanded").first();
+      if (firstGroup.length > 0) {
+        firstGroup.addClass("active");
+        firstGroup.find(".one-group-title").addClass("active");
+        firstGroup.find(".one-group-items").show(); // Use show() for immediate open on load
+      }
+    }
+
+    $(".one-faq-question").click(function (e) {
+      e.preventDefault;
+      var wrapper = $(this).closest(".faq-wrapper");
+      var tf = $(this).closest(".one-faq");
+      var of = $(wrapper).find(".one-faq").not(tf);
+      $(tf).toggleClass("active");
+
+      if ($(tf).hasClass("active")) {
+        $(tf).find(".one-faq-answer").slideDown(550);
+      } else {
+        $(tf).find(".one-faq-answer").slideUp(550);
+      }
+
+      $(of).removeClass("active");
+      $(of).find(".one-faq-answer").slideUp(550);
+    });
+
+    $(".info-with-tooltip").on("mouseenter", function (e) {
+      e.preventDefault();
+    });
+
+    if (typeof hideMT === "undefined") {
+      hideMT = false;
+    }
+
+    if ($(".affiliate-disclaimer").length > 0) {
+      var html = $(".affiliate-disclaimer").html();
+      html = html.replace("Disclosure:", "<b>Disclosure:</b>");
+      $(".affiliate-disclaimer").html(html);
+    }
+
+    $(".affiliate-disclaimer a,.crp_related  a").addClass("different-font-a");
+  });
+})(jQuery);

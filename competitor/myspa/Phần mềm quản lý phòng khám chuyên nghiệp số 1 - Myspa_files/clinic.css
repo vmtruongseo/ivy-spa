@@ -1,0 +1,28 @@
+#clinic-page {
+  padding-top: 0;
+}
+#clinic-page .home-text{
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  flex-direction: column;
+}
+@media screen and (max-width: 1023.98px) {
+  #clinic-page{
+    padding-top: 54px;
+  }
+  #clinic-page.banner-clinic{
+    margin-top: 54px !important;
+  }
+}
+@media screen and (max-width: 767.98px) {
+  #clinic-page .home-text{
+    display: block;
+  }
+  #clinic-page{
+    padding-top: 0;
+  }
+  #clinic-page.banner-clinic{
+    margin-top: unset !important;
+  }
+}

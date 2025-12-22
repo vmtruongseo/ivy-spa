@@ -1,0 +1,82 @@
+jQuery(document).ready(function($) {
+    showRegister();
+    checkClass();
+});
+
+
+//Register Account Modal
+function showRegister() { //.register-popup
+    jQuery('.register-popup').click(function() {
+        var modal = jQuery('#registerModal');
+        if (modal.is(":hidden")) {
+            modal.show();
+        }
+    });
+}
+
+function switchToStep2(type) {
+    switch (type) {
+        case 'service':
+            document.location = "https://admin.posapp.vn"; // https://admin.posapp.vn/register
+            break;
+        case 'cuisine':
+        case 'retail':
+        case 'hourly_service':
+        default:
+            document.location = "https://shop.posapp.vn/backend/site/register_shop?lang_code=vi";
+            break;
+    }
+
+    // var data = script_vars.data_shop_type[type];
+
+    // jQuery.ajax({
+    //     type: "POST",
+    //     dataType: "json",
+    //     url: '../posapp_wp/ajax/change-shop-type.php',
+    //     data: {
+    //         type: type,
+    //         data: data,
+    //     },
+    //     success: function(response) {
+    //         jQuery('#register-title').html(response['register_title']);
+    //         jQuery('#register-title-sm').html(response['register_title_sm']);
+    //         jQuery('#business').parent().html(response['business']);
+    //     },
+    // });
+
+    // jQuery('.register-step-step2').css("display", "flex");
+    // jQuery('.register-step-step1').css("display", "none");
+}
+
+function switchToStep1() {
+    jQuery('.register-step-step1').css("display", "flex");
+    jQuery('.register-step-step2').css("display", "none");
+}
+
+function closeRegister() {
+    var modal = jQuery('#registerModal');
+    if (modal.is(":visible")) {
+        modal.hide();
+    }
+}
+
+function checkClass() {
+    if (jQuery('a').hasClass("register-popup-retail")) {
+        type = "retail";
+        switchToStep2(type);
+    }
+    if (jQuery('a').hasClass("register-popup-service")) {
+        type = "service";
+        switchToStep2(type);
+    }
+    if (jQuery('a').hasClass("register-popup-hourly-service")) {
+        type = "hourly-service";
+        switchToStep2(type);
+    }
+    if (jQuery('a').hasClass("register-popup-cuisine")) {
+        type = "cuisine";
+        switchToStep2(type);
+    }
+}
+
+//

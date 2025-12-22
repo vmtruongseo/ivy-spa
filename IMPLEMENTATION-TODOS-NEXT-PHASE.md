@@ -88,3 +88,50 @@
 - [x] **UI:** Update `AgentInbox.tsx`.
     - [x] Add "Start Video Call" action for Online Bookings.
 
+
+## 🤖 MODULE: AI ASSISTANT WRITER (Planned)
+
+**Goal:** Integrate AI writing assistance and SEO optimization into the WebApp Editor.
+
+- [x] **Documentation:** Create docs/DOCS_MODULE_AI_ASSISTANT_WRITER.md (Done).
+- [x] **Editor UI:** Enhance BlogEditor.tsx.
+    - [x] Add Categories Search/Create (Combobox).
+    - [x] Add SEO Plugin UI (Meta Title, Description, Preview).
+- [x] **AI Integration:**
+    - [x] Implement Floating Toolbar for AI actions. (Implemented as buttons)
+    - [x] Connect to AIProviderService.
+- [x] **Advanced Analysis:**
+    - [x] Readability Score (Flesch-Kincaid).
+    - [x] Internal linking suggestions (Context-aware).
+
+## 🚀 PHASE 4: EXPANSION & OPTIMIZATION (New)
+
+**Goal:** Enterprise-grade features, Omnichannel, and UI/UX Polish.
+
+### 🏢 Module: Internal Communications (Company Dashboard)
+- [x] **Dashboard:** KPI tracking, Weekly/Monthly Rankings. (Integrated into Manager Dashboard)
+- [x] **Bulletin Board:** Internal posts, announcements, training materials. (Implemented `Announcements` collection & `StaffPortal`)
+- [x] **Goal:** Increase team engagement and personal development.
+
+### 🌐 Module: Omnichannel & Social
+- [ ] **Social Feed Sync:** Instagram, TikTok, Facebook feeds.
+- [ ] **Interaction:** Handle hashtags, mentions, and reviews centrally.
+- [ ] **Seller Channel:** Unified inbox for social selling.
+
+### 🧾 Module: Finance & Accounting Advanced
+- [ ] **Documents:** Receipt, Bill, Invoice management.
+- [ ] **Accounting Modes:**
+    - [ ] **Easy Mode:** Simplified view for SME owners.
+    - [ ] **Professional Mode:** Standard Financial Statements (P&L, Balance Sheet).
+
+### ⚡ Module: Workflow Engine
+- [x] **Automation:** Custom workflow builder for business logic.
+- [x] **Integration:** Connect Sales, Service, and Marketing triggers.
+- [x] **Reference:** Vercel Workflow Builder.
+
+### 🎨 UI/UX Optimization (Mobile First)
+- [ ] **iOS/iPad Optimization:** Touch-friendly interfaces, Retina support.
+- [ ] **Responsive:** Ensure all modules work on tablet/mobile.
+- [ ] **Next.js 16:** Upgrade for performance and image optimization.
+
+

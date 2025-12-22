@@ -96,6 +96,26 @@
         {
             "filePath": "website-next\\AUDIT-ALL-PAGE-UI-DESIGN.md",
             "group": "Default"
+        },
+        {
+            "filePath": "docs\\IMPLEMENTATION-PLAN-PACKAGES-FULL.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\DOCS_MODULES-PACKAGES.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "IMPLEMENTATION-TODOS-WEBAPP-PAGES.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\ADMIN-LIST-PAGES-STANDARD.md",
+            "group": "Default"
+        },
+        {
+            "filePath": "docs\\UI-POLISHING-AND-SEEDING-TODOS.md",
+            "group": "Default"
         }
     ],
     "favorites.sortOrder": "DESC"

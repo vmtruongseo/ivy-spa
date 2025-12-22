@@ -4,6 +4,75 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security - Next.js Security Update (Dec 17, 2025)
+
+- **Security:** Upgraded Next.js from 16.0.7 to 16.0.10 to address HIGH severity vulnerability.
+  - Fixed vulnerability: "Use of Insufficiently Random Values in undici" (GHSA-c76h-2ccp-4975).
+  - Resolved dependency conflicts using `--legacy-peer-deps` flag.
+  - Verified compatibility with React 19.2.1 and Payload CMS 3.66.0.
+- **Dependencies:** Updated package.json and package-lock.json with Next.js 16.0.10.
+  - All configuration files (next.config.ts, next.config.mjs, tsconfig.json) remain compatible.
+  - No breaking changes or API modifications required.
+- **Audit:** Security audit now shows 0 Next.js-related vulnerabilities (3 remaining non-Next.js issues).
+
+### Fixed - Automation UI Polish & TypeScript Cache Resolution (Dec 17, 2025)
+
+- **UI Improvements:** Enhanced automation workflow builder interface.
+  - Improved ConfigPanel component with better action type handling and conditional rendering.
+  - Enhanced workflow editing experience with smoother interactions and visual feedback.
+  - Polished trigger configuration panels for better usability.
+- **TypeScript:** Resolved VS Code TypeScript language server cache issues.
+  - Diagnosed "Declaration or statement expected" error at line 1375 in ConfigPanel.tsx as cache-related.
+  - Verified ConfigPanel.tsx builds successfully with no actual syntax errors.
+  - Provided solutions for clearing VS Code TypeScript cache to resolve false positive errors.
+- **Documentation:** Updated project status and changelog documentation.
+  - Added comprehensive documentation of automation UI improvements in PROJECT-STATUS-CURRENT.md.
+  - Updated CHANGELOG.md with recent fixes and enhancements.
+
+### Added - Automation Engine Phase 4: Advanced Analytics Features (Dec 16, 2025)
+
+- **Analytics:** Implemented comprehensive workflow analytics system.
+  - Created `WorkflowAnalytics` service for metrics calculation, performance reporting, and trend analysis.
+  - Added bottleneck identification and performance prediction with confidence scoring.
+  - Built interactive analytics dashboard with health status indicators and performance charts.
+- **Optimization:** Developed AI-powered workflow optimization engine.
+  - Created `WorkflowOptimizer` service with automated recommendations and fixes.
+  - Implemented optimization plan generation and validation system.
+  - Added quick wins identification and auto-optimization capabilities.
+- **APIs:** Added RESTful endpoints for analytics and optimization.
+  - `/api/automation/analytics` - Dashboard metrics, performance reports, trends, and predictions.
+  - `/api/automation/optimizer` - Optimization plans, quick wins, and auto-optimization.
+- **Engine:** Enhanced `WorkflowEngine` with comprehensive metrics tracking.
+  - Added `ExecutionMetrics` interface for workflow performance monitoring.
+  - Implemented step-level metrics collection and execution time tracking.
+  - Integrated analytics initialization and completion tracking.
+- **Dashboard:** Created `WorkflowAnalyticsDashboard` component.
+  - Interactive charts for performance visualization and trend analysis.
+  - Optimization center with actionable recommendations.
+  - Real-time health status monitoring and bottleneck alerts.
+
+### Fixed - TypeScript Compilation Errors (Dec 16, 2025)
+
+- **Build:** Resolved all TypeScript compilation errors preventing successful builds.
+  - Fixed duplicate `export default` statement in `NodeSelector.tsx` causing module resolution conflicts.
+  - Resolved import error in `WorkflowEditor.tsx` after NodeSelector export fix.
+  - Verified successful `npm run build` with 381 routes generated in 9.3s.
+  - All automation workflow components now fully functional.
+
+### Added - NFC Advanced Features (Dec 15, 2025)
+
+- **Designer:** Added Template Browser sidebar and Smart Alignment Guides.
+- **Management:** Added Bulk Actions for Card Requests.
+- **Core:** Enhanced `CanvasRenderer` with snapping logic and `DesignerEditor` with dual-side persistence.
+
+### Fixed - Type Safety & Bug Fixes (Dec 13, 2025)
+
+- **Access Control:** Fixed `Orders` and `Bookings` field access types.
+- **Marketing:** Fixed `Campaigns` collection schema and `CampaignManager` UI.
+- **Analytics:** Fixed `CustomerSegmentsView` chart data types.
+- **Booking:** Renamed `notes` to `clientNote` in booking components.
+- **Scripts:** Updated test scripts for schema compliance.
+
 ### Changed - Service Menu Update (Dec 12, 2025)
 
 - **Data:** Full refresh of Services and Categories.

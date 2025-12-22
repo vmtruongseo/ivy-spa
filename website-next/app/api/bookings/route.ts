@@ -76,8 +76,8 @@ export async function POST(req: NextRequest) {
         startTime: start.toISOString(),
         endTime: end.toISOString(),
         customer,
-        notes,
-        preferredCommunication,
+        clientNote: notes, // Map 'notes' from request to 'clientNote' in DB
+        preferredCommunication: preferredCommunication || undefined, // Avoid empty string error
         source: source || 'customer',
         affiliateCode,
         utm,

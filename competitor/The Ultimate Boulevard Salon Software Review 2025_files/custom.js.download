@@ -1,0 +1,129 @@
+(function ($) {
+  // Capture UTM parameters and store in localStorage
+  (function captureUTMParameters() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmParams = ['utm_source', 'utm_medium', 'utm_campaign'];
+
+    utmParams.forEach(param => {
+      const value = urlParams.get(param);
+      if (value) {
+        localStorage.setItem(param, value);
+      }
+    });
+  })();
+
+  let userId;
+  $(window).on("load", function () {
+    // Grab posthog id, apply to outbound links pointing to Mangomint.com
+    setTimeout(() => {
+      userId = posthog.get_distinct_id() || "";
+      document.querySelectorAll("a").forEach((link) => {
+        const linkUrl = link.href;
+        if (linkUrl.includes("mangomint.com")) {
+          const currentUrl = window.location.href.split("/");
+          const pageSlug = currentUrl.pop() || currentUrl.pop(); // handle potential trailing slash
+          let utmParameters;
+          if (userId) {
+            utmParameters = {
+              utm_source: "thesalonbusiness",
+              utm_content: pageSlug,
+              utm_id: userId,
+            };
+          } else {
+            utmParameters = {
+              utm_source: "thesalonbusiness",
+              utm_content: pageSlug,
+            };
+          }
+          const newUrl = addUTMParameters(linkUrl, utmParameters);
+          link.href = newUrl;
+        }
+      });
+    }, 500);
+  });
+  $('a[href*="#"]:not([href="#"])').click(function () {
+    var offset = -50; // <-- change the value here
+    if (
+      location.pathname.replace(/^\//, "") ==
+        this.pathname.replace(/^\//, "") &&
+      location.hostname == this.hostname
+    ) {
+      var target = $(this.hash);
+      target = target.length ? target : $("[name=" + this.hash.slice(1) + "]");
+      if (target.length) {
+        $("html, body").animate(
+          {
+            scrollTop: target.offset().top + offset,
+          },
+          1000
+        );
+        //return false;
+      }
+    }
+  });
+
+  // Add utm paramaters (if missing) to all links that point to mangomint.com
+
+  function addUTMParameters(url, utmParams) {
+    const urlObj = new URL(url);
+    const searchParams = urlObj.searchParams;
+
+    for (const [key, value] of Object.entries(utmParams)) {
+      if (!searchParams.has(key)) {
+        searchParams.set(key, value);
+      }
+    }
+
+    return urlObj.toString();
+  }
+
+  $(window).scroll(function () {
+    var scroll = $(window).scrollTop();
+
+    //>=, not <=
+    if (scroll >= 10) {
+      $("nav.main-navigation").addClass("navbar-scroll");
+    } else {
+      $("nav.main-navigation").removeClass("navbar-scroll");
+    }
+  });
+})(jQuery);
+
+(function ($) {
+  $(".slideout-menu .dropdown-menu-toggle").click(function () {
+    $(this).parent().parent().toggleClass("active");
+  });
+})(jQuery);
+
+(function () {
+  const sections = document.querySelectorAll(
+    ".progress-bar, section, .one-software-review-wrap, article td, .post-card"
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  sections.forEach((section) => {
+    observer.observe(section);
+  });
+})();
+
+// Nav shift transitions
+
+(function ($) {
+  $("li.label").each(function (index) {
+    $(this).css("--navDelay", (index - 4) / 20 + "s");
+  });
+  $("#menu-mega-menu > .menu-item-has-children").mouseenter(function () {
+    let navHeight = $(this).find("> .sub-menu").height();
+    $("#mega-menu").css("--navHeight", navHeight + 35 + "px");
+  });
+})(jQuery);

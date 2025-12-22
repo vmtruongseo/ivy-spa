@@ -1,0 +1,35 @@
+<svg width="2000" height="1400" viewBox="0 0 2000 1400" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_19624_115894)">
+<g opacity="0.6">
+<g filter="url(#filter0_f_19624_115894)">
+<ellipse cx="370.78" cy="261.48" rx="370.78" ry="261.48" transform="matrix(0.985464 0.169886 -0.127789 0.991801 1106.21 244.661)" fill="#5AC43B"/>
+</g>
+<g filter="url(#filter1_f_19624_115894)">
+<ellipse cx="376.061" cy="470.416" rx="376.061" ry="470.416" transform="matrix(0.258819 0.965926 -0.949327 0.314289 1524.34 260.874)" fill="#B1EEA1"/>
+</g>
+<g filter="url(#filter2_f_19624_115894)">
+<ellipse cx="376.061" cy="470.416" rx="376.061" ry="470.416" transform="matrix(0.258819 0.965926 -0.949327 0.314289 1056.17 116.939)" fill="#C5FF00"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_19624_115894" x="800.416" y="29.2155" width="1275.54" height="1075.54" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="135.417" result="effect1_foregroundBlur_19624_115894"/>
+</filter>
+<filter id="filter1_f_19624_115894" x="537.376" y="199.126" width="1275.43" height="1145.68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="90.2778" result="effect1_foregroundBlur_19624_115894"/>
+</filter>
+<filter id="filter2_f_19624_115894" x="69.2032" y="55.1917" width="1275.43" height="1145.68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="90.2778" result="effect1_foregroundBlur_19624_115894"/>
+</filter>
+<clipPath id="clip0_19624_115894">
+<rect width="2000" height="1400" fill="white"/>
+</clipPath>
+</defs>
+</svg>

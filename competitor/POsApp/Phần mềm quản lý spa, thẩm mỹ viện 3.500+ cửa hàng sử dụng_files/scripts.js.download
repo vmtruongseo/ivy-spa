@@ -1,0 +1,602 @@
+jQuery(document).ready(function () {
+	/***************** Waypoints ******************/
+
+	jQuery('.wp1').waypoint(
+		function () {
+			jQuery('.wp1').addClass('animated fadeInUp');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp2').waypoint(
+		function () {
+			jQuery('.wp2').addClass('animated fadeInUp');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp3').waypoint(
+		function () {
+			jQuery('.wp3').addClass('animated fadeInUp');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp4').waypoint(
+		function () {
+			jQuery('.wp4').addClass('animated fadeInUp');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp5').waypoint(
+		function () {
+			jQuery('.wp5').addClass('animated fadeInUp');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp6').waypoint(
+		function () {
+			jQuery('.wp6').addClass('animated fadeInUp');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp7').waypoint(
+		function () {
+			jQuery('.wp7').addClass('animated fadeInUp');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp8').waypoint(
+		function () {
+			jQuery('.wp8').addClass('animated bounceIn');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp9').waypoint(
+		function () {
+			jQuery('.wp9').addClass('animated bounceIn');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp10').waypoint(
+		function () {
+			jQuery('.wp10').addClass('animated bounceIn');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp11').waypoint(
+		function () {
+			jQuery('.wp11').addClass('animated pulse');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp12').waypoint(
+		function () {
+			jQuery('.wp12').addClass('animated pulse');
+		},
+		{
+			offset: '75%',
+		}
+	);
+	jQuery('.wp13').waypoint(
+		function () {
+			jQuery('.wp10').addClass('animated pulse');
+		},
+		{
+			offset: '75%',
+		}
+	);
+
+	/***************** Initiate Flexslider ******************/
+	jQuery('.flexslider').flexslider({
+		animation: 'slide',
+	});
+
+	/***************** Initiate Fancybox ******************/
+
+	jQuery('.single_image').fancybox({
+		padding: 4,
+	});
+
+	/***************** Tooltips ******************/
+	jQuery('[data-toggle="tooltip"]').tooltip();
+
+	/***************** Nav Transformicon ******************/
+
+	/* When user clicks the Icon */
+	jQuery('.nav-toggle').click(function () {
+		jQuery(this).toggleClass('active');
+		jQuery('.header-nav').toggleClass('open');
+		if (jQuery('.header-nav').hasClass('open')) {
+			jQuery('.nav-menu').css({ position: 'fixed', 'background-color': 'rgba(0,0,0,0.4)' });
+			jQuery('.nav-bar').css({ display: 'block' });
+			jQuery('#aml_dk_wrap').css({ display: 'none' });
+			jQuery('#tawkchat-container').css({ display: 'none' });
+			jQuery('#VWTQPJS-1595468222921').css({ display: 'none' });
+		} else {
+			jQuery('.nav-menu').css({ position: '', 'background-color': '' });
+			jQuery('.nav-bar').css({ display: '' });
+			jQuery('#aml_dk_wrap').css({ display: '' });
+			jQuery('#tawkchat-container').css({ display: '' });
+			jQuery('#VWTQPJS-1595468222921').css({ display: '' });
+		}
+		event.preventDefault();
+	});
+	/* When user clicks a link */
+	jQuery('.header-nav li a').click(function () {
+		jQuery('.nav-toggle').toggleClass('active');
+		jQuery('.header-nav').toggleClass('open');
+		jQuery('.nav-menu').css({ position: '', 'background-color': '' });
+		jQuery('.nav-bar').css({ display: '' });
+	});
+
+	jQuery('.drop-menu').click(function () {
+		jQuery(this).find('.sub-menu').first().toggleClass('visible');
+		jQuery(this).find('.group-menu span.arrow').toggleClass('drop');
+	});
+	/***************** Header BG Scroll ******************/
+
+	jQuery(function () {
+		jQuery(window).scroll(function () {
+			var scroll = jQuery(window).scrollTop();
+
+			if (scroll >= 20) {
+				jQuery('section.navigation').addClass('fixed');
+				jQuery('header').css({
+					'border-bottom': 'none',
+					padding: '25px 0',
+				});
+				jQuery('header .member-actions').css({
+					top: '46px',
+				});
+				jQuery('header .navicon').css({
+					top: '34px',
+				});
+			} else {
+				jQuery('section.navigation').removeClass('fixed');
+				jQuery('header').css({
+					'border-bottom': 'solid 1px rgba(255, 255, 255, 0.2)',
+					padding: '25px 0',
+				});
+				jQuery('header .member-actions').css({
+					top: '46px',
+				});
+				jQuery('header .navicon').css({
+					top: '15px',
+				});
+			}
+		});
+	});
+
+	jQuery(document).ready(function () {
+		var $page = 1;
+		var $limit = 10;
+		var $is_loading = false;
+		jQuery('#load_more').click(function (e) {
+			e.preventDefault();
+			var out = jQuery('.art-sp').height();
+
+			$offset = $page * $limit;
+			$url_post = jQuery('#home_url').val() + '/load-more-ajax';
+			$hsx = jQuery('#hsx').val();
+			$q = jQuery('#query').val();
+
+			$data_post = {
+				product_cat: jQuery('#product_cat').val(),
+				offset: $offset,
+				limit: $limit,
+				hsx: $hsx,
+				out: out,
+				q: $q,
+			};
+
+			$.post($url_post, $data_post).success(function (data) {
+				if (data == 'empty') jQuery('#load_more').remove();
+				else {
+					$page++;
+					jQuery('#wrap_product').append(data);
+				}
+			});
+		});
+
+		/*jQuery('.thumbnail_s').each(function(index, el) {
+            w_i = jQuery(this).width()
+            w_d = jQuery(this).parents('.st').width()
+
+            w_t = -((w_i - w_d)/2);
+            jQuery(this).css('marginLeft', w_t+'px');
+            console.log(w_t);
+
+        });*/
+
+		var status = true;
+		jQuery('.btn_plus').click(function () {
+			status = !status;
+			if (status)
+				jQuery(this).css(
+					'background-image',
+					'url("http://posapp.vn/wp-content/themes/twentysixteen-child/images/arrow_down.png")'
+				);
+			else
+				jQuery(this).css(
+					'background-image',
+					'url("http://posapp.vn/wp-content/themes/twentysixteen-child/images/arrow-up.png")'
+				);
+		});
+		jQuery('.panel').on('hidden.bs.collapse', function (e) {
+			jQuery(this).find('.fa').removeClass('fa-minus');
+			jQuery(this).find('.fa').addClass('fa-plus-square');
+		});
+
+		jQuery('.panel').on('shown.bs.collapse', function (e) {
+			jQuery(this).find('.fa').removeClass('fa-plus-square');
+			jQuery(this).find('.fa').addClass('fa-minus');
+		});
+
+		jQuery(document).on('click', '#left ul.nav li.parent > a > span.sign', function () {
+			jQuery(this).find('i:first').toggleClass('icon-minus');
+		});
+
+		// Open Le current menu
+		jQuery('#left ul.nav li.parent.active > a > span.sign').find('i:first').addClass('icon-minus');
+		jQuery('#left ul.nav li.current').parents('ul.children').addClass('in');
+
+		var height = 0;
+
+		//set height
+		jQuery('.art-sp').each(function () {
+			if (height < jQuery(this).height()) height = jQuery(this).height();
+		});
+
+		jQuery('.inner-sp').css('height', height + 'px');
+
+		jQuery('#main_form').prepend(jQuery('.wpcf7-response-output'));
+		jQuery('.wpcf7-not-valid-tip').remove();
+	});
+	/***************** Smooth Scrolling ******************/
+
+	/* 	jQuery(function() {
+
+     jQuery('a[href*=#]:not([href=#])').click(function() {
+     if (location.pathname.replace(/^\//, '') === this.pathname.replace(/^\//, '') && location.hostname === this.hostname) {
+
+     var target = jQuery(this.hash);
+     target = target.length ? target : jQuery('[name=' + this.hash.slice(1) + ']');
+     if (target.length) {
+     jQuery('html,body').animate({
+     scrollTop: target.offset().top
+     }, 2000);
+     return false;
+     }
+     }
+     });
+
+     }); */
+	jQuery(document).on('click', '#register_top_page', function () {
+		var $this = jQuery(this);
+		$url = jQuery('#register-top-page').val();
+		$phone_number = jQuery('#number_phone').val();
+		$email = jQuery('#email').val();
+		$password = jQuery('#password').val();
+		$invite_code = '';
+		if (getCookie('invite_code')) $invite_code = getCookie('invite_code');
+		$flg = 0;
+		if ($phone_number == '') {
+			alert('Vui lòng nhập số điện thoại.');
+			jQuery('#number_phone').focus();
+			return false;
+		}
+		if ($email == '') {
+			alert('Vui lòng nhập email.');
+			jQuery('#email').focus();
+			return false;
+		} else {
+			var emailRegex = new RegExp(/^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$/i);
+			var valid = emailRegex.test($email);
+			if (!valid) {
+				alert('định dạng email không đúng.');
+				jQuery('#email').focus();
+				return false;
+			}
+		}
+		if ($password == '') {
+			alert('Vui lòng nhập mật khẩu.');
+			jQuery('#password').focus();
+			return false;
+		}
+		$.ajax({
+			method: 'post',
+			url: $url,
+			data: { phone_number: $phone_number, email: $email, password: $password, invite_code: $invite_code },
+			dataType: 'json',
+			beforeSend: function () {
+				$this.button('loading');
+			},
+			success: function (res) {
+				$this.button('reset');
+				if (res.status == 'error') {
+					alert(res.message);
+					return false;
+				}
+				window.location.href =
+					'https://posapp.vn/dang-ky-thanh-cong/?user_name=' + $email + '&pass=' + $password + '&email=' + $email;
+			},
+		});
+	});
+});
+
+function invite_code(code) {
+	if (code) {
+		var d = new Date();
+		d.setTime(d.getTime() + 24 * 60 * 60 * 1000);
+		var expires = 'expires=' + d.toUTCString();
+		document.cookie = 'invite_code' + '=' + code + ';' + expires + ';path=/';
+	}
+}
+
+function getCookie(cname) {
+	var name = cname + '=';
+	var ca = document.cookie.split(';');
+	for (var i = 0; i < ca.length; i++) {
+		var c = ca[i];
+		while (c.charAt(0) == ' ') {
+			c = c.substring(1);
+		}
+		if (c.indexOf(name) == 0) {
+			return c.substring(name.length, c.length);
+		}
+	}
+	return '';
+}
+
+jQuery(document).ready(function () {
+	const listenRegister = () => {
+		const loginForms = document.getElementsByTagName('posapp-login') || [];
+
+		for (const loginForm of loginForms) {
+			loginForm.addEventListener('success', (event) => {
+				jQuery('#loginModal').hide();
+			});
+		}
+
+		const grabFoodRegisterForms = document.getElementsByTagName('posapp-grabfood-register') || [];
+		for (const grabFoodRegisterForm of grabFoodRegisterForms) {
+			grabFoodRegisterForm.addEventListener('success', (event) => {
+				jQuery('#grabFoodModal').hide();
+				window.location.href = 'https://posapp.vn/dang-ky-grabfood-qua-posapp';
+			});
+		}
+
+		const registerForms = document.getElementsByTagName('posapp-register') || [];
+
+		for (const registerForm of registerForms) {
+			registerForm.addEventListener('success', (event) => {
+				const { success, main_type, username, password, email } = event.detail;
+				if (success) {
+					jQuery('#registerModal').hide();
+					setTimeout(() => {
+						const MAIN_TYPE_RETAIL = 1;
+						if (main_type == MAIN_TYPE_RETAIL) {
+							window.location.href = `https://posapp.vn/dang-ky-thanh-cong-spa?user_name=${username}&pass=${password}&email=${email}`;
+						} else {
+							window.location.href = `https://posapp.vn/dang-ky-thanh-cong?user_name=${username}&pass=${password}&email=${email}`;
+						}
+					}, 500);
+				}
+			});
+		}
+
+		const contactForms = document.getElementsByTagName('posapp-contact-form') || [];
+
+		for (const contactForm of contactForms) {
+			contactForm.addEventListener('success', (event) => {
+				const { success } = event.detail;
+				if (success) {
+					setTimeout(() => {
+						window.location.href = `https://posapp.vn/xac-nhan-dang-ky-tu-van-thanh-cong/`;
+					}, 500);
+				}
+			});
+		}
+
+		const callMeForms = document.getElementsByTagName('posapp-contact-form') || [];
+
+		for (const callMeForm of callMeForms) {
+			callMeForm.addEventListener('success', (event) => {
+				const { success } = event.detail;
+				if (success) {
+					setTimeout(() => {
+						window.location.href = `https://posapp.vn/xac-nhan-dang-ky-tu-van-thanh-cong/`;
+					}, 500);
+				}
+			});
+		}
+	};
+
+	listenRegister();
+
+	const hideDownloadQuotationsButton = () => {
+		const path = window.location.pathname;
+
+		const download_quotations_exclude_urls = [];
+
+		const found = download_quotations_exclude_urls.find((e) => path.includes(e));
+		document.querySelector('.download-price-list').style.display =
+			found || document.body.clientWidth < 768 ? 'none' : 'flex';
+		document.querySelector('.download-price-list-md').style.display =
+			found || document.body.clientWidth >= 768 ? 'none' : 'block';
+	};
+
+	hideDownloadQuotationsButton();
+
+	document.querySelectorAll('.border-link').forEach((borderLink) => {
+		const link = borderLink.querySelector('a');
+		if (link && link.href) {
+			borderLink.addEventListener('click', () => {
+				link.click();
+			});
+		}
+	});
+
+	document.querySelectorAll("[href='javascript:void(Tawk_API.toggle())']").forEach((link) => {
+		link.href = 'https://m.me/posappvn';
+		link.target = '_blank';
+	});
+
+	$.getScript('/wp-content/themes/twentysixteen-child/js/findAndReplaceDOMText.js', function () {
+		findAndReplaceDOMText(document.body, { find: '6.890.000', replace: '7.890.000' });
+		findAndReplaceDOMText(document.body, { find: '5.900.000', replace: '6.900.000' });
+		// findAndReplaceDOMText(document.body, { find: '5.490.000', replace: '4.790.000' });
+		// findAndReplaceDOMText(document.body, { find: '4.790.000', replace: '5.490.000' });
+		findAndReplaceDOMText(document.body, { find: '4.790.000', replace: '4.890.000' });
+		findAndReplaceDOMText(document.body, { find: '5.490.000', replace: '4.890.000' });
+
+		findAndReplaceDOMText(document.body, { find: '10.950.000', replace: ' 10.450.000' });
+	});
+
+	const retailPostUrls = [
+		'/phan-mem-quan-ly-ban-hang',
+		'/phan-mem-ban-hang-thoi-trang',
+		'/phan-mem-quan-ly-nha-sach',
+		'/quan-ly-cua-hang-dien-thoai-dien-may',
+		'/quan-ly-cua-hang-hoa-qua-tang',
+		'/quan-ly-noi-ngoai-that',
+		'/quan-ly-cua-hang-vat-lieu-xay-dung-vat-tu',
+		'/phan-mem-quan-ly-cua-hang-my-pham',
+		'/phan-mem-ban-hang-sieu-thi',
+		'/phan-mem-ban-hang-tap-hoa-kiot',
+		'/phan-mem-quan-ly-chuoi-nha-thuoc',
+		'/quan-ly-shop-me-va-be',
+		'/quan-ly-shop-thuc-pham-nong-san',
+		'/quan-ly-cua-hang-vat-lieu-xay-dung-vat-tu',
+	];
+
+	const pathname = window.location.pathname;
+
+	const isRetailPost = !!retailPostUrls.find((e) => pathname.includes(e));
+
+	const iosLink = isRetailPost
+		? 'https://apps.apple.com/us/app/posapp-b%C3%A1n-l%E1%BA%BB/id1567872579'
+		: 'https://apps.apple.com/us/app/posapp-quản-lý-cafe-nhà-hàng/id1547214216';
+	const androidLink = isRetailPost
+		? 'https://play.google.com/store/apps/details?id=vn.posapp.retail&hl=vi&gl=US'
+		: 'https://play.google.com/store/apps/details?id=vn.mtouch.posapp';
+
+	document.querySelectorAll("[src='https://posapp.vn/wp-content/uploads/2021/02/posapp-D3.png']").forEach((image) => {
+		image.src = 'https://posapp.vn/wp-content/uploads/2021/02/may-pos-D3.jpg';
+	});
+
+	document
+		.querySelectorAll("[href='https://play.google.com/store/apps/details?id=vn.mtouch.posapp']")
+		.forEach((link) => {
+			link.href = androidLink;
+		});
+
+	document
+		.querySelectorAll("[href='https://play.google.com/store/apps/details?id=vn.mtouch.posapp&hl=vi']")
+		.forEach((link) => {
+			link.href = androidLink;
+		});
+
+	document
+		.querySelectorAll("[href='https://apps.apple.com/us/app/posapp-nh%C3%A2n-vi%C3%AAn/id1308168799?ls=1']")
+		.forEach((link) => {
+			link.href = iosLink;
+		});
+
+	document
+		.querySelectorAll("[href='https://itunes.apple.com/vn/app/posapp-qu%E1%BA%A3n-l%C3%BD/id1171362865?l=vi&mt=8']")
+		.forEach((link) => {
+			link.href = iosLink;
+		});
+
+	document.querySelectorAll("[href='https://shop.posapp.vn']").forEach((link) => {
+		link.href = 'https://admin.posapp.vn/login';
+	});
+
+	document.querySelectorAll("[href='https://shop.posapp.vn/backend/site/register_shop?']").forEach((link) => {
+		link.href = 'https://admin.posapp.vn/login';
+	});
+
+	if (window.orientation !== undefined) {
+		document.body.classList.add('mobile');
+	} else {
+		document.body.classList.add('desktop');
+	}
+});
+
+const PosApp = {
+	register(lineOfBusiness = null) {
+		const card = lineOfBusiness != null ? document.getElementById('line-of-business-item-' + lineOfBusiness) : null;
+		if (card) {
+			card.click();
+			setTimeout(() => {
+				jQuery('#registerModal').show();
+			}, 10);
+		} else {
+			jQuery('#registerModal').show();
+		}
+	},
+	openZaloChatWidget() {
+		PosApp.closeMessengerChatWidget();
+
+		if (window.orientation !== undefined) {
+			window.open('https://zalo.me/4019608353718539751');
+		} else {
+			ZaloSocialSDK.openChatWidget();
+			setTimeout(() => {
+				jQuery('.zalo-chat-widget').show();
+			});
+		}
+	},
+
+	closeZaloChatWidget() {
+		jQuery('.zalo-chat-widget').hide();
+		ZaloSocialSDK.closeChatWidget();
+	},
+	openMessengerChatWidget() {
+		PosApp.closeZaloChatWidget();
+		// if (window.orientation !== undefined) {
+		window.open('https://m.me/posappvn');
+		// } else {
+		FB.CustomerChat.showDialog();
+		// }
+	},
+	closeMessengerChatWidget() {
+		FB.CustomerChat.hideDialog();
+	},
+};
+
+// 2020-11-19: fix lỗi thẻ html bị gán overflow-y = 'hidden'; Chưa tìm được ra nguyên nhân. Tạm thời tạo observer để gán lại
+const htmlElement = document.getElementsByTagName('html')[0];
+
+var observer = new MutationObserver(function (mutations) {
+	mutations.forEach(function (mutation) {
+		if (mutation.type == 'attributes' && mutation.attributeName == 'style') {
+			htmlElement.style.overflowY = 'initial';
+		}
+	});
+});
+
+observer.observe(htmlElement, {
+	attributes: true, //configure it to listen to attribute changes
+});

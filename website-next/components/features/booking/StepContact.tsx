@@ -100,7 +100,7 @@ export function StepContact({ data, onChange, communicationChannels = [] }: Step
             <div className="space-y-2">
               <Label htmlFor="preferredCommunication" className="flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-ivy-primary" />
-                Kênh liên lạc ưu tiên
+                Kênh liên lạc ưu tiên <span className="text-red-500">*</span>
               </Label>
               <Select
                 value={data.preferredCommunication}

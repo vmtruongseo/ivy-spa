@@ -1,0 +1,165 @@
+(function () {
+    'use strict';
+
+    const AppArticle = {
+        showTab: false,
+        urlLoadData: '/load-data-blog',
+        stickHeader: function (scr) {
+            let header = $('.article-header-mobile');
+            if (scr >= header.offset().top) {
+                header.addClass('js-header-fix');
+            } else {
+                header.removeClass("js-header-fix");
+            }
+        },
+
+        /**
+         * Load Article Categories header mobile
+         * */
+        loadCategories: function(){
+            const boxCat = $('.article-header-mobile .header-cate');
+            if (boxCat.length) {
+                boxCat.removeClass('d-none');
+            } else {
+                AppAjax.ajax({
+                    url: AppArticle.urlLoadData,
+                    type: 'POST',
+                    data: {
+                        tab: 'categories'
+                    },
+                    success: function (rs) {
+                        AppArticle.addCategories(rs.data);
+                    }
+                })
+            }
+        },
+        addCategories: function(resArr = []){
+            if (typeof resArr != "undefined" && resArr.length){
+                let
+                html = `<div class="header-mobile-tab header-cate ${AppArticle.showTab === true ? '' : 'd-none'}">`;
+                html += '<ul>';
+                resArr.forEach(function (item, k) {
+                    const childItems = item.childs;
+
+                    html += `<li>`;
+
+                    // Hiển thị danh mục cha
+                    html += `<div class="cat-item">`;
+                    html += `<a href="${item.viewLink}" title="${item.name}">${item.name}</a>`;
+                    if (childItems.length) {
+                        html += `<span class="cat-item-action cursor-pointer"><i class="fa fa-caret-down"></i></span>`;
+                    }
+                    html += `</div>`;
+
+                    // Hiển thị list danh mục con
+                    if (childItems.length) {
+                        html += `<ul class="cat-item-child">`;
+                        childItems.forEach(function (child) {
+                            html += `<li><a href="${child.viewLink}" title="${child.name}">${child.name}</a></li>`;
+                        });
+                        html += `</ul>`;
+                    }
+                    html += `</li>`;
+                });
+                html += '</ul>';
+                html += '</div>';
+                $('.article-header-mobile').append(html);
+            }
+        },
+
+
+        /**
+         * Load Article header mobile
+         * */
+        loadArticle: function(){
+            const boxArticle = $('.article-header-mobile .header-article');
+            if (boxArticle.length) {
+                boxArticle.removeClass('d-none');
+            }else {
+                AppAjax.ajax({
+                    url: AppArticle.urlLoadData,
+                    type: 'POST',
+                    data: {
+                        tab: 'articles'
+                    },
+                    success: function (rs) {
+                        AppArticle.addArticle(rs.data);
+                    }
+                })
+            }
+        },
+        addArticle: function(articles = []){
+            if (typeof articles != "undefined" && articles.length){
+                let
+                html = `<div class="header-mobile-tab header-article ${AppArticle.showTab === true ? '' : 'd-none'}">`;
+                articles.forEach(function (item) {
+                    html += `<div class="item">`;
+                    html += `<div class="item-image"><a href="${item.viewLink}" title="${item.title}"><img src="${item.image}" alt="${item.title}"></a></div>`;
+                    html += `<div class="item-info">`;
+                    html += `<h3><a href="${item.viewLink}" title="${item.title}">${item.title}</a></h3>`;
+                    html += `<span><i class="fal fa-book"></i> ${item.catName}</span>`;
+                    html += `</div>`;
+                    html += `</div>`;
+                });
+                html += '</div>';
+                $('.article-header-mobile').append(html);
+            }
+        },
+    }
+
+    $(function () {
+        $(window).scroll(function () {
+            if (window.innerWidth > 1200) {
+                $('.article-header-mobile').removeClass("js-header-fix");
+            }
+            else {
+                AppArticle.stickHeader($(this).scrollTop());
+            }
+        });
+        $(window).on('resize', function () {
+            if (window.innerWidth > 1200) {
+                $('.article-header-mobile').removeClass("js-header-fix");
+            }
+            else {
+                AppArticle.stickHeader($(this).scrollTop());
+            }
+        });
+
+        $(document).on('click', '.cat-item-action', function () {
+            $(this).toggleClass('active');
+            $(this).closest('li').find('.cat-item-child').slideToggle('medium');
+        })
+
+        // Nav header mobile
+        $(document).on('click', '.js-header-action', function () {
+            let hasCls = $(this).hasClass('active');
+            $('.js-header-action').removeClass('active');
+
+            if (hasCls){
+                $(this).removeClass('active');
+                $('body .header-mobile-tab').addClass('d-none');
+                $('body').removeClass('overflow-hidden');
+            }else{
+                $(this).addClass('active');
+                $('body').addClass('overflow-hidden');
+                $('body .header-mobile-tab').addClass('d-none');
+
+                AppArticle.showTab = true;
+
+                if ($(this).data('tab') === 'cate'){
+                    AppArticle.loadCategories(true);
+                }
+                else if ($(this).data('tab') === 'article'){
+                    AppArticle.loadArticle(true);
+                }
+            }
+        })
+    });
+
+    window.onload = function () {
+        // After page load complete
+        AppArticle.loadCategories();
+        AppArticle.loadArticle();
+    }
+}());
+

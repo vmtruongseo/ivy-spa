@@ -332,7 +332,7 @@
 
 **Post-Deployment:**
 
-- [ ] **Smoke Test:** Log in, view dashboard, create a test booking.
+- [x] **Smoke Test:** Log in, view dashboard, create a test booking. (Verified via `src/scripts/test-booking-flow.ts`)
 - [ ] **Logs:** Check server logs for any startup errors.
 
 ### 17. Treatment Packages (New Feature)
@@ -341,9 +341,76 @@
   - [x] **Schema:** Update `Services` (isOutcomeBased, isCombo).
   - [x] **Schema:** Update `TreatmentCourses` (payoutStatus, redeem endpoint).
   - [x] **Logic:** Implement `createPackageOnOrder` hook.
+  - [x] **Logic:** Implement `deductPackageSession` hook on Booking completion.
 - [x] **Admin UI:**
   - [x] **Builder:** Create `PackageBuilder` component.
   - [x] **Config:** Register view in `payload.config.ts`.
 - [x] **Customer UI:**
   - [x] **Profile:** Update `CustomerProfileView` to display packages.
   - [x] **Redemption:** Create `RedeemSessionModal`.
+  - [x] **Booking:** Add "Redeem Package" flow in Booking Wizard.
+
+### 18. Inventory & Sales Refactor (Completed)
+
+- [x] **Architecture:** Consolidate Inventory into `Sales` module.
+- [x] **Refactor:** Remove `InventoryItems` collection, merge into `Products`.
+- [x] **Stock:** Update `StockLevels` and `StockMovements` to reference `Products`.
+- [x] **Logic:** Update `syncProductStock` hook for real-time stock tracking.
+- [x] **Frontend:** Update Inventory Management UI to use `Products`.
+
+### 19. Marketing & Ecommerce (Phase 4)
+
+- [x] **Marketing Architecture:**
+  - [x] Create `MarketingTemplates` collection.
+  - [x] Update `Coupons` & `Campaigns` for smart channels.
+- [x] **Ecommerce Architecture:**
+  - [x] Create `PaymentMethods` & `ShippingMethods` collections.
+  - [x] Update `Orders` schema for dynamic payment/shipping.
+  - [x] Update `CheckoutPage` for dynamic configuration.
+  - [x] Create seeding script for default data.
+
+### 20. Campaign Management (Advanced)
+
+- [x] **Analysis & Design:**
+  - [x] Create `docs/DOCS_MODULE_MARKETING_CAMPAIGNS.md` (Architecture).
+- [x] **Backend Implementation:**
+  - [x] **Schema:** Update `Campaigns` with `targetAudience`, `manualList`, `stats`.
+  - [x] **Schema:** Create `CampaignLogs` for message delivery tracking.
+  - [x] **Config:** Register collections in `payload.config.ts`.
+  - [x] **Build:** Verify compilation (`npm run build`).
+- [x] **Execution Logic:**
+  - [x] **Action:** Implement `executeCampaign` for Push Notifications.
+  - [x] **Targeting:** Implement `all`, `vip`, `manual` audience resolution.
+  - [x] **API:** Create `/api/marketing/campaigns/[id]/send` endpoint.
+
+
+
+### 21. Feedback 2 Implementation (Dec 13, 2025)
+
+- [x] **Booking/Order Notes:** Add clientNote and staffNote fields.
+- [x] **Booking Modal:** Add **Date of Birth (DOB)** field.
+- [x] **Booking Colors:** Standardize status colors (Pending: Pink, Checked-in: Yellow, Completed: Tiffany Blue).
+- [x] **WebApp Menu:** Create WebAppMenu Global and integrate into Sidebar.
+- [x] **Priorities:** Add orderPriority to Staff and Categories.
+- [x] **Notifications:** Create NotificationTemplates collection.
+
+### 22. Automation & Workflow Engine (New)
+
+- [x] **Backend Infrastructure:**
+  - [x] **Registry:** Create `ActionRegistry` for dynamic action loading.
+  - [x] **Engine:** Implement `WorkflowEngine` (Orchestrator).
+  - [x] **Actions:** Implement Core Actions (`log`, `send_email`, `noop`).
+  - [x] **Converter:** Implement `convertWorkflowToPlan` (UI -> Execution).
+  - [x] **Trigger:** Implement `handleEventTrigger` and `triggerAutomation` hook.
+  - [x] **Integration:** Add hook to `Bookings` collection.
+  - [x] **Build:** Verify compilation (`npm run build`).
+- [x] **Business Logic Expansion:**
+  - [x] **Action:** Implement `booking.update_status` (Status transitions).
+  - [x] **Action:** Implement `notification.create` (Internal alerts).
+  - [x] **Action:** Implement `zalo.send_message` (Zalo OA integration).
+  - [x] **Registry:** Centralize registration in `registerAllActions`.
+- [x] **Frontend Builder:**
+  - [x] **Components:** Create `ActionNode` for React Flow.
+  - [x] **Panel:** Create Action Configuration Panel.
+  - [x] **UI:** Add configuration forms for Booking, Notification, and Zalo actions.
+  - [x] **Logic:** Implement Save/Load of workflow state.
